@@ -1,0 +1,20 @@
+{
+  "_": "Hospitais da lista de soro sem posição no CNES ou com posição errada (longe da cidade). Procurados no OpenStreetMap em 24/12/2026. precisao: endereco (prédio ou rua), cidade (só o centro) ou confirmada (longe da sede, mas o CNES está certo).",
+  "2101547": {"lat": -13.346084, "lon": -44.631258, "precisao": "endereco", "motivo": "Correntina: Hospital Municipal na Avenida Tancredo Neves"},
+  "9054122": {"lat": -12.515321, "lon": -40.311074, "precisao": "endereco", "motivo": "Itaberaba: UPA na Rua Antônio José dos Santos"},
+  "0717573": {"lat": -13.014268, "lon": -42.671474, "precisao": "endereco", "motivo": "Macaúbas: UPA 24 Horas"},
+  "2770012": {"lat": -10.461587, "lon": -40.183011, "precisao": "endereco", "motivo": "Senhor do Bonfim: Hospital Dom Antônio Monteiro, Praça Duque de Caxias"},
+  "4037594": {"lat": -12.758418, "lon": -43.950091, "precisao": "cidade", "motivo": "Serra Dourada: praça não achada no mapa"},
+  "2400693": {"lat": -13.853725, "lon": -40.079085, "precisao": "endereco", "motivo": "Jequié: Rua São Cristóvão; o CNES aponta 88 km fora"},
+  "2386569": {"lat": -14.203729, "lon": -41.675152, "precisao": "endereco", "motivo": "Brumado: Hospital Professor Magalhães Neto; o CNES aponta 62 km fora"},
+  "7592191": {"lat": -14.524722, "lon": -40.374266, "precisao": "endereco", "motivo": "Poções: bairro Indaiá; o CNES aponta 62 km fora"},
+  "9078673": {"lat": -11.175385, "lon": -40.542354, "precisao": "endereco", "motivo": "Jacobina: UPA 24 Horas junto à Avenida Centenário; o CNES aponta 34 km fora"},
+  "2412713": {"lat": -12.649377, "lon": -42.217248, "precisao": "cidade", "motivo": "Ibitiara: prédio não achado no mapa; o CNES aponta 28 km fora"},
+  "2597586": {"lat": -9.903638, "lon": -39.027988, "precisao": "endereco", "motivo": "Canudos: hospital na Avenida Enok Canário; o CNES aponta 17 km fora"},
+  "2598191": {"lat": -11.411006, "lon": -39.460788, "precisao": "endereco", "motivo": "Valente: Rua Presidente Costa e Silva; o CNES aponta 16 km fora"},
+  "4024370": {"lat": -13.333739, "lon": -42.291924, "precisao": "endereco", "motivo": "Caturama: Hospital Municipal São Sebastião; o CNES aponta 10 km fora"},
+  "2498804": {"precisao": "confirmada", "motivo": "Mucuri: fica no distrito de Itabatã, a 35 km da sede"},
+  "0211680": {"precisao": "confirmada", "motivo": "Jaguaquara: fica no Entroncamento, a 9 km da sede"},
+  "2802090": {"precisao": "confirmada", "motivo": "Porto Seguro: BR-367, bairro Cambolo"},
+  "7596871": {"precisao": "confirmada", "motivo": "Salvador: Cabula"}
+}

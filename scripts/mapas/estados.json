@@ -1,0 +1,19 @@
+{
+  "BA": {
+    "nome": "Bahia",
+    "caixa": [-46.7, -18.4, -37.3, -8.5],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/bahia-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/bahia",
+    "rotas": ["W50_S20", "W50_S15", "W50_S10", "W45_S20", "W45_S15", "W45_S10", "W40_S20", "W40_S15", "W40_S10"],
+    "satelite": {
+      "itaberaba": {
+        "nome": "Itaberaba", "caixa": [-40.36, -12.58, -40.25, -12.47],
+        "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20230416_197_129"}]
+      },
+      "salvador": {
+        "nome": "Salvador", "caixa": [-38.56, -13.02, -38.30, -12.80],
+        "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20240703_195_129"}, {"id": "CBERS4A_WPM_PCA_RGB321_20250710_195_129", "caixa": [-38.60, -13.05, -38.415, -12.945]}]
+      }
+    }
+  }
+}

@@ -69,10 +69,14 @@ until PRAZO=10 adb get-state >/dev/null 2>&1; do
   sleep 2
 done
 timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
-adb root >/dev/null; adb wait-for-device
+# Logo depois de ligar, o Android derruba a conexão uma ou duas vezes. Só no preparo vale insistir.
+insistir() { local vez; for vez in 1 2 3 4 5 6 7 8 9 10; do if "$@"; then return 0; fi; sleep 3; done; falha "O preparo do emulador falhou: $*"; }
+adb root >/dev/null 2>&1 || true; sleep 3
+insistir adb wait-for-device
 timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
-for escala in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $escala 0; done
-adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+for escala in window_animation_scale transition_animation_scale animator_duration_scale; do insistir adb shell settings put global $escala 0; done
+insistir adb shell input keyevent KEYCODE_WAKEUP; insistir adb shell wm dismiss-keyguard
+[ "$(adb shell id -u | tr -d '\r')" = 0 ] || insistir adb root
 # "Ligou" ainda não quer dizer pronto: espera o usuário destravado e a tela inicial no ar.
 timeout 180 bash -c 'until adb shell dumpsys activity activities 2>/dev/null | grep -i "ResumedActivity" | grep -qi launcher; do sleep 2; done' || falha "A tela inicial do Android não apareceu"
 sleep 5

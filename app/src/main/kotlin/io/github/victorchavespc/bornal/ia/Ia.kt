@@ -67,6 +67,8 @@ class Ia(
     private var comFoto = false
     private var adeus: Job? = null
     private var trabalho: Job? = null
+    /** Desligada, Ligando ou Descansando: para onde o último trabalho pedido leva. Comparar com o estado, que muda depois, carregaria o modelo duas vezes. */
+    private var rumo: EstadoDaIa = EstadoDaIa.Desligada
     private val energia = contexto.getSystemService(PowerManager::class.java)
     private var bateriaBaixa = false
     private var vigiando = false
@@ -80,8 +82,11 @@ class Ia(
     fun entrar(foto: Boolean = false) = synchronized(this) {
         telas++
         adeus?.cancel(); adeus = null
+        val faltaAParteDaFoto = foto && !comFoto && rumo == EstadoDaIa.Ligando
+        if (foto) comFoto = true
+        // Ligar a vigia já pode chamar [reavaliar] de volta.
         vigiar(true)
-        if (foto && !comFoto) { comFoto = true; recomecar() } else reavaliar()
+        if (faltaAParteDaFoto) recomecar() else reavaliar()
     }
 
     /** Sai da memória pouco depois: abrir a página de uma fonte e voltar não pode custar outros 10 segundos. */
@@ -94,12 +99,12 @@ class Ia(
         if (telas > 0) return@synchronized
         comFoto = false
         vigiar(false)
-        trocar { soltar(); _estado.value = EstadoDaIa.Desligada }
+        irPara(EstadoDaIa.Desligada)
     }
 
     /** Outro modelo foi escolhido, ou a pessoa pediu para tentar de novo. */
     fun recomecar() = synchronized(this) {
-        if (telas > 0 && motivoParaDescansar() == null) trocar { soltar(); ligar() } else { trocar { soltar(); _estado.value = EstadoDaIa.Desligada }; reavaliar() }
+        if (telas > 0 && motivoParaDescansar() == null) irPara(EstadoDaIa.Ligando, obrigar = true) else { irPara(EstadoDaIa.Desligada, obrigar = true); reavaliar() }
     }
 
     /** A pessoa quer dar outra chance à placa de vídeo. */
@@ -113,7 +118,7 @@ class Ia(
     /** Quem abriu a tela no mesmo instante em que o modelo chegou já o está carregando: não carrega de novo. */
     private suspend fun mudouDeModelo(caminho: String?) {
         while (true) {
-            trabalho?.join()
+            synchronized(this) { trabalho }?.join()
             val resolvido = synchronized(this) { (trabalho?.isActive != true).also { if (it && carregado != caminho) recomecar() } }
             if (resolvido) return
         }
@@ -121,10 +126,15 @@ class Ia(
 
     private fun reavaliar() = synchronized(this) {
         val motivo = motivoParaDescansar()
-        val atual = _estado.value
-        when {
-            motivo != null && atual != EstadoDaIa.Descansando(motivo) -> trocar { soltar(); _estado.value = EstadoDaIa.Descansando(motivo) }
-            motivo == null && telas > 0 && (atual == EstadoDaIa.Desligada || atual == EstadoDaIa.SemModelo || atual is EstadoDaIa.Descansando) -> trocar { ligar() }
+        if (motivo != null) irPara(EstadoDaIa.Descansando(motivo)) else if (telas > 0) irPara(EstadoDaIa.Ligando)
+    }
+
+    private fun irPara(novo: EstadoDaIa, obrigar: Boolean = false) {
+        if (novo == rumo && !obrigar) return
+        rumo = novo
+        trocar {
+            if (obrigar || novo != EstadoDaIa.Ligando) soltar()
+            if (novo == EstadoDaIa.Ligando) ligar() else _estado.value = novo
         }
     }
 

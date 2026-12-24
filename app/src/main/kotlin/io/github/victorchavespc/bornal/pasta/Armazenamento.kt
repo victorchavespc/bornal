@@ -36,6 +36,8 @@ data class EstadoPasta(
     val problemas: Int,
     /** Faz parte do estado: trocar um pacote por outro do mesmo tamanho também é mudança. */
     val indice: Indice = Indice(),
+    /** Muda quando entra, sai ou troca de nome qualquer arquivo. Um que acabou de ser gravado só troca de nome: o tamanho da pasta é o mesmo. */
+    val marca: Int = 0,
 )
 
 /** Decide onde fica a pasta Bornal e a mantém pronta. Todo acesso a arquivo parte de [EstadoPasta.pasta]. */
@@ -77,6 +79,7 @@ class Armazenamento(private val contexto: Context) {
             porTipo = indice.tamanhoPorTipo(),
             problemas = pasta.conferir(completo = false).size,
             indice = indice,
+            marca = pasta.arquivos.listar().hashCode(),
         )
     }
 

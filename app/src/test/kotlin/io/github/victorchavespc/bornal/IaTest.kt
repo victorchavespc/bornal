@@ -158,6 +158,24 @@ class IaTest {
         assertEquals(Modo.entries, ligados.toList())
     }
 
+    @Test fun duasTelasSeguidasCarregamUmaVezSo() = runBlocking<Unit> {
+        naoLiga = setOf(Modo.PLACA_COM_RASCUNHO, Modo.PLACA)
+        porModelo(); ia.entrar(); ia.entrar(foto = true); ia.sair(); ia.entrar()
+        estado { it is EstadoDaIa.Pronta }
+        // Só a tela de foto obriga a recarregar, e o que foi interrompido não termina.
+        assertEquals(ligados.toString(), listOf(Modo.PLACA, Modo.PROCESSADOR), ligados.takeLast(2)); assertEquals(1, abertos); assertTrue(ligados.toString(), ligados.size <= 2 * Modo.entries.size)
+        ligados.clear(); ia.sair(); ia.entrar(); kotlinx.coroutines.delay(300)
+        assertEquals("já estava pronta", emptyList<Modo>(), ligados.toList())
+    }
+
+    @Test fun arquivoQueSoTrocouDeNomeEVisto() = runBlocking<Unit> {
+        val pasta = servicos.armazenamento.pasta().arquivos
+        pasta.gravarTexto("ia/outro.litertlm.copiando", "LITERTLM de mentira"); servicos.armazenamento.medir()
+        withTimeout(PRAZO) { modelos.naPasta.filterNotNull().first() }
+        pasta.promover("ia/outro.litertlm.copiando", "ia/outro.litertlm"); servicos.armazenamento.medir()
+        withTimeout(PRAZO) { modelos.naPasta.first { m -> m?.todos.orEmpty().any { "outro" in it.caminho } } }
+    }
+
     @Test fun nadaLigaDizQueFalhouEDeixaTentar() = runBlocking<Unit> {
         naoLiga = Modo.entries.toSet()
         porModelo(); ia.entrar(); estado { it == EstadoDaIa.Falhou }

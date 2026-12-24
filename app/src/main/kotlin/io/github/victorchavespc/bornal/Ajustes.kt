@@ -33,6 +33,14 @@ class Ajustes(contexto: Context) {
         _soWifi.value = ligado
     }
 
+    /** Documentos podem ser particulares: só aparecem no Farol se a pessoa quiser. */
+    private val _farolDocumentos = MutableStateFlow(guardado.getBoolean("farol_documentos", false))
+    val farolDocumentos: StateFlow<Boolean> = _farolDocumentos
+    fun mudarFarolDocumentos(ligado: Boolean) {
+        guardado.edit { putBoolean("farol_documentos", ligado) }
+        _farolDocumentos.value = ligado
+    }
+
     /** Fila de downloads, para continuar depois de fechar o app ou reiniciar o celular. */
     var filaDeDownloads by Texto("fila_de_downloads")
 

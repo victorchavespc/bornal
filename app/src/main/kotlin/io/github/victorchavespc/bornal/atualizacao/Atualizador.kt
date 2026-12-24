@@ -18,9 +18,16 @@ import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.Presenca
 import io.github.victorchavespc.bornal.nucleo.Avaliacao
+import io.github.victorchavespc.bornal.nucleo.Baixador
+import io.github.victorchavespc.bornal.nucleo.Conexao
+import io.github.victorchavespc.bornal.nucleo.DownloadRecusado
+import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.ManifestoVersao
+import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.RegrasAtualizacao
+import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.versaoDoApk
 import io.github.victorchavespc.bornal.servicos
 import kotlinx.coroutines.Dispatchers
@@ -31,8 +38,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
 import java.util.concurrent.TimeUnit
 
 sealed interface EstadoAtualizacao {
@@ -61,6 +66,7 @@ class Atualizador(
     )
     val estado: StateFlow<EstadoAtualizacao> = _estado
     private val instalador = Instalador(contexto)
+    private val conexao = Conexao()
     /** Temporário na área interna; vira definitivo só quando o sistema instala. */
     private val temporarios = RaizSegura(File(contexto.cacheDir, "atualizacao"))
 
@@ -104,21 +110,26 @@ class Atualizador(
     }
 
     /** @param pedida a pessoa tocou em "Atualizar agora": instala mesmo com o app na tela. */
-    suspend fun executar(pedida: Boolean): Boolean = withContext(Dispatchers.IO) {
+    suspend fun executar(pedida: Boolean): Boolean = tentar {
+        _estado.value = EstadoAtualizacao.Consultando
+        val manifesto = consultar()
+        ajustes.ultimaConsulta = System.currentTimeMillis()
+        when (val resultado = RegrasAtualizacao.avaliar(manifesto, BuildConfig.VERSION_CODE.toLong(), Build.VERSION.SDK_INT)) {
+            Avaliacao.EmDia -> concluir(EstadoAtualizacao.EmDia)
+            is Avaliacao.Recusar -> throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, resultado.motivo)
+            is Avaliacao.Baixar -> {
+                baixar(manifesto.versionName, manifesto.versionCode, manifesto.url, manifesto.tamanho, manifesto.sha256, conexao)
+                _estado.value = EstadoAtualizacao.Pronta(manifesto.versionName)
+                instalarSePuder(pedida)
+            }
+        }
+    }
+
+    /** Falso quando a rede faltou e vale tentar de novo. */
+    private suspend fun tentar(tarefa: () -> Unit): Boolean = withContext(Dispatchers.IO) {
         trava.withLock {
             try {
-                _estado.value = EstadoAtualizacao.Consultando
-                val manifesto = consultar()
-                ajustes.ultimaConsulta = System.currentTimeMillis()
-                when (val resultado = RegrasAtualizacao.avaliar(manifesto, BuildConfig.VERSION_CODE.toLong(), Build.VERSION.SDK_INT)) {
-                    Avaliacao.EmDia -> concluir(EstadoAtualizacao.EmDia)
-                    is Avaliacao.Recusar -> throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, resultado.motivo)
-                    is Avaliacao.Baixar -> {
-                        baixar(manifesto)
-                        _estado.value = EstadoAtualizacao.Pronta(manifesto.versionName)
-                        instalarSePuder(pedida)
-                    }
-                }
+                tarefa()
                 true
             } catch (erro: ErroDeAtualizacao) {
                 Log.w(MARCA, erro.message, erro)
@@ -157,35 +168,28 @@ class Atualizador(
         instalador.instalar(apk)
     }
 
-    private fun consultar(): ManifestoVersao = conectar(RegrasAtualizacao.ENDERECO_MANIFESTO) { conexao ->
-        val texto = conexao.inputStream.use { entrada -> entrada.lerAte(LIMITE_MANIFESTO).toString(Charsets.UTF_8) }
+    private fun consultar(): ManifestoVersao = conexao.baixar(RegrasAtualizacao.ENDERECO_MANIFESTO, LIMITE_MANIFESTO).toString(Charsets.UTF_8).let { texto ->
         runCatching { ManifestoVersao.ler(texto) }.getOrElse { throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, "versao.json ilegível") }
     }
 
-    private fun baixar(manifesto: ManifestoVersao) {
-        val nome = nomeDoArquivo(manifesto.versionCode)
-        if (temporarios.existe(nome) && temporarios.sha256(nome) == manifesto.sha256) return
+    private fun baixar(versao: String, codigo: Long, url: String, tamanho: Long, sha256: String, conexao: Conexao) {
         temporarios.raiz.mkdirs()
-        if (temporarios.raiz.usableSpace < manifesto.tamanho * 3) throw ErroDeAtualizacao(Falha.SEM_ESPACO, "Pouco espaço")
-        val gravado = conectar(manifesto.url) { conexao ->
-            temporarios.gravar(nome) { saida ->
-                conexao.inputStream.use { entrada ->
-                    val bloco = ByteArray(1 shl 16)
-                    var total = 0L
-                    while (true) {
-                        val lidos = entrada.read(bloco)
-                        if (lidos < 0) break
-                        total += lidos
-                        if (total > manifesto.tamanho) throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, "Arquivo maior que o anunciado")
-                        saida.write(bloco, 0, lidos)
-                        _estado.value = EstadoAtualizacao.Baixando(manifesto.versionName, total.toFloat() / manifesto.tamanho)
-                    }
-                }
+        if (temporarios.raiz.usableSpace < tamanho * 3) throw ErroDeAtualizacao(Falha.SEM_ESPACO, "Pouco espaço")
+        try {
+            Baixador(temporarios, conexao).baixar(Pacote("app", versao, TipoItem.APP, versao, url, tamanho, nomeDoArquivo(codigo), sha256 = sha256), parar = { false }) { feito, total ->
+                _estado.value = EstadoAtualizacao.Baixando(versao, feito.toFloat() / total)
             }
+        } catch (erro: DownloadRecusado) {
+            throw ErroDeAtualizacao(if (erro.falha == FalhaDeDownload.SEM_ESPACO) Falha.SEM_ESPACO else Falha.ARQUIVO_INVALIDO, "Download recusado: ${erro.falha}")
         }
-        if (gravado.tamanho != manifesto.tamanho || gravado.sha256 != manifesto.sha256) {
-            temporarios.apagar(nome)
-            throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, "SHA-256 não confere")
+    }
+
+    /** Versão mais nova vinda de outro Bornal na rede local: a prova de que é legítima é a assinatura, conferida antes de instalar. */
+    suspend fun receberDeVizinho(versao: String, codigo: Long, instalador: ItemIndice, url: String, vizinho: Conexao) = tentar {
+        if (codigo > BuildConfig.VERSION_CODE) {
+            baixar(versao, codigo, url, instalador.tamanho, instalador.sha256, vizinho)
+            _estado.value = EstadoAtualizacao.Pronta(versao)
+            instalarSePuder(pedida = true)
         }
     }
 
@@ -243,38 +247,12 @@ class Atualizador(
         tentarInstalarDepois(minutos = 60)
     }
 
-    private fun <T> conectar(endereco: String, usar: (HttpURLConnection) -> T): T {
-        val conexao = URL(endereco).openConnection() as HttpURLConnection
-        conexao.connectTimeout = 15_000
-        conexao.readTimeout = 30_000
-        conexao.setRequestProperty("User-Agent", "Bornal")
-        try {
-            if (conexao.responseCode != 200) throw IOException("Resposta ${conexao.responseCode}")
-            // Os desvios do GitHub continuam em HTTPS; qualquer outra coisa é recusada.
-            if (conexao.url.protocol != "https") throw IOException("Conexão sem proteção")
-            return usar(conexao)
-        } finally {
-            conexao.disconnect()
-        }
-    }
-
     private companion object {
         const val MARCA = "BornalAtualiza"
         const val DIARIO = "atualizar-diario"
         const val AO_ABRIR = "atualizar-ao-abrir"
         const val INSTALAR = "atualizar-instalar"
         const val LIMITE_MANIFESTO = 1 shl 18
-    }
-}
-
-private fun java.io.InputStream.lerAte(limite: Int): ByteArray {
-    val saida = java.io.ByteArrayOutputStream()
-    val bloco = ByteArray(8192)
-    while (true) {
-        val lidos = read(bloco)
-        if (lidos < 0) return saida.toByteArray()
-        saida.write(bloco, 0, lidos)
-        if (saida.size() > limite) throw IOException("Resposta grande demais")
     }
 }
 

@@ -65,6 +65,8 @@ object Rota {
     const val KIT = "montar-kit"
     const val CATALOGO = "catalogo"
     const val CODIGO = "baixar-codigo"
+    const val MURAL = "mural"
+    const val RECEBER = "receber"
     const val ESPACO = "espaco"
     const val ARQUIVO = "arquivo"
     const val LIVRO = "livro"
@@ -105,6 +107,7 @@ fun AppBornal() {
         composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
 
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
+        telasDoFarol(voltar, abrir)
         telasDeSocorro({ guias }, voltar, abrir)
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }

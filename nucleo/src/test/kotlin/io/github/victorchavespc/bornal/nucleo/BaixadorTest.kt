@@ -57,7 +57,7 @@ class BaixadorTest {
     private fun pacote(caminho: String = "livro.zim", tamanho: Long = conteudo.size.toLong(), sha256: String? = sha) =
         Pacote("livro", "Livro", TipoItem.BIBLIOTECA, "2026-12", "http://127.0.0.1:${servidor.address.port}/$caminho", tamanho, "biblioteca/livro.zim", sha256 = sha256)
 
-    private fun baixador(livre: Long = Long.MAX_VALUE) = Baixador(raiz, Conexao(deAparelhoVizinho = true)) { livre }
+    private fun baixador(livre: Long = Long.MAX_VALUE) = Baixador(raiz, Conexao(javax.net.SocketFactory.getDefault())) { livre }
     private fun lido() = raiz.abrir("biblioteca/livro.zim").use { it.readBytes() }
 
     @Test fun baixaConfereESegueDesvio() {

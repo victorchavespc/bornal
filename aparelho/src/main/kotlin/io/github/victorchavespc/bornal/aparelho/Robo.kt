@@ -11,6 +11,7 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import java.io.File
+import java.util.regex.Pattern
 
 const val PACOTE = "io.github.victorchavespc.bornal"
 const val NOTA = "Nota criada antes da atualização"
@@ -54,6 +55,12 @@ class Robo {
     fun confirmar(texto: String) {
         aparelho.waitForIdle()
         aparelho.findObjects(By.pkg(PACOTE).text(texto)).last().click()
+        aparelho.waitForIdle()
+    }
+
+    /** Aceita o pedido de permissão do Android, se ele aparecer. */
+    fun permitir() {
+        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow_button"))), ESPERA)?.click()
         aparelho.waitForIdle()
     }
 

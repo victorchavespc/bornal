@@ -32,6 +32,8 @@ data class Indice(val formato: Int = 1, val itens: List<ItemIndice> = emptyList(
 
     fun tamanhoPorTipo(): Map<TipoItem, Long> = itens.groupBy { it.tipo }.mapValues { (_, lista) -> lista.sumOf { it.tamanho } }
 
+    internal fun limpo() = copy(itens = itens.filter { it.tamanho >= 0 && it.sha256.ehSha256() && !PastaBornal.ehPessoal(it.caminho) && caminhoLimpo(it.caminho) })
+
     fun paraTexto(): String = FORMATO.encodeToString(serializer(), this)
 
     companion object {
@@ -39,8 +41,7 @@ data class Indice(val formato: Int = 1, val itens: List<ItemIndice> = emptyList(
 
         /** A pasta pode ter vindo de outro aparelho: item com caminho pessoal ou número inválido é descartado. */
         fun ler(texto: String): Indice {
-            val lido = FORMATO.decodeFromString(serializer(), texto)
-            return lido.copy(itens = lido.itens.filter { it.tamanho >= 0 && it.sha256.ehSha256() && !PastaBornal.ehPessoal(it.caminho) && caminhoLimpo(it.caminho) })
+            return FORMATO.decodeFromString(serializer(), texto).limpo()
         }
 
         private fun caminhoLimpo(caminho: String) = caminho.isNotEmpty() && !caminho.startsWith("/") &&

@@ -2,9 +2,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Rede: só para atualização e downloads. -->
+    <!-- Rede: só para atualização, downloads e o que a pessoa ligar na rede local. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Farol e cópia entre aparelhos, pedidos só na hora do uso. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
 
     <!-- Pasta única em /storage/emulated/0/Bornal. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
@@ -129,6 +135,13 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/atalhos" />
         </receiver>
 
+        <!-- Entrega o instalador ao Quick Share e ao Bluetooth. Só o que está no índice, e só a quem a pessoa escolher. -->
+        <provider
+            android:name=".farol.Entregador"
+            android:authorities="io.github.victorchavespc.bornal.entregador"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <receiver android:name=".atualizacao.RecebeResultado" android:exported="false" />
         <receiver android:name=".atualizacao.RecebeAtualizado" android:exported="false">
             <intent-filter>
@@ -148,7 +161,7 @@
             android:foregroundServiceType="mediaPlayback|specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Sinal luminoso de socorro ligado pela pessoa, que precisa continuar com a tela apagada" />
+                android:value="Tarefa ligada pela pessoa que precisa continuar com a tela apagada: sinal luminoso de socorro, Farol na rede local e cópia de arquivos" />
         </service>
 
         <service

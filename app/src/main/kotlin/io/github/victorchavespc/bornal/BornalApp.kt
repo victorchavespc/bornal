@@ -17,6 +17,8 @@ import io.github.victorchavespc.bornal.dados.Cofre
 import io.github.victorchavespc.bornal.dados.CofreDoAparelho
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.farol.Farol
+import io.github.victorchavespc.bornal.farol.Visita
 import io.github.victorchavespc.bornal.ferramentas.Cronometros
 import io.github.victorchavespc.bornal.ferramentas.Lanterna
 import io.github.victorchavespc.bornal.ferramentas.Localizacao
@@ -69,6 +71,8 @@ class Servicos(app: Application) {
     val catalogo by lazy { Catalogo(app) }
     val downloads by lazy { Downloads(app, ajustes, armazenamento) }
     val atualizador by lazy { Atualizador(app, ajustes, presenca) }
+    val farol by lazy { Farol(app, escopo, ajustes, presenca, armazenamento, { guias.value }, biblioteca, cofre) }
+    val visita by lazy { Visita(app, escopo, armazenamento, presenca, atualizador) }
     val fala by lazy { Fala(app) }
     val rcp by lazy { SessaoRcp(app, escopo, presenca) }
     val sensores by lazy { Sensores(app) }

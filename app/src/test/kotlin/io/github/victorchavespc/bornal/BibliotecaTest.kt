@@ -53,7 +53,7 @@ class BibliotecaTest {
 
     private fun pacote(nome: String, versao: String, sha256: String?) = Pacote("teste", "Teste", TipoItem.CODIGO, versao, "http://127.0.0.1:${servidor.address.port}/$nome", 0, "biblioteca/codigo/$versao.zip", sha256 = sha256)
 
-    private fun downloads() = Downloads(app, app.servicos.ajustes, app.servicos.armazenamento) { Baixador(it, Conexao(deAparelhoVizinho = true)) }
+    private fun downloads() = Downloads(app, app.servicos.ajustes, app.servicos.armazenamento) { Baixador(it, Conexao(javax.net.SocketFactory.getDefault())) }
 
     @Test fun baixaPoeNoIndiceETrocaAVersaoAntiga() = runBlocking<Unit> {
         val armazenamento = app.servicos.armazenamento

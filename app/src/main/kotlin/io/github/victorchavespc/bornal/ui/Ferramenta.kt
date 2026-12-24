@@ -33,6 +33,8 @@ enum class Ferramenta(
     NIVEL("nivel", R.string.nivel_titulo, R.string.nivel_palavras, R.drawable.ic_nivel, Grupo.AGUA_E_TEMPO),
     RADIACAO("radiacao", R.string.radiacao_titulo, R.string.radiacao_palavras, R.drawable.ic_radiacao, Grupo.AGUA_E_TEMPO),
     CONVERSOR("conversor", R.string.conversor_titulo, R.string.conversor_palavras, R.drawable.ic_conversor, Grupo.AGUA_E_TEMPO),
+    FAROL("farol", R.string.farol_titulo, R.string.farol_palavras, R.drawable.ic_farol, Grupo.COMPARTILHAR),
+    PASSAR("passar", R.string.passar_titulo, R.string.passar_palavras, R.drawable.ic_passar, Grupo.COMPARTILHAR),
     FICHA("ficha", R.string.ficha_titulo, R.string.ficha_palavras, R.drawable.ic_ficha, Grupo.PESSOAL),
     PLANO("plano", R.string.plano_titulo, R.string.plano_palavras, R.drawable.ic_familia, Grupo.PESSOAL),
     MANTIMENTOS("mantimentos", R.string.mantimentos_titulo, R.string.mantimentos_palavras, R.drawable.ic_mantimentos, Grupo.PESSOAL),
@@ -41,7 +43,7 @@ enum class Ferramenta(
 
     enum class Grupo(@param:StringRes val titulo: Int) {
         SOCORRO(R.string.grupo_socorro), SINAL(R.string.grupo_sinal), ORIENTACAO(R.string.grupo_orientacao),
-        AGUA_E_TEMPO(R.string.grupo_agua_e_tempo), PESSOAL(R.string.grupo_pessoal),
+        AGUA_E_TEMPO(R.string.grupo_agua_e_tempo), COMPARTILHAR(R.string.grupo_compartilhar), PESSOAL(R.string.grupo_pessoal),
     }
 
     companion object {

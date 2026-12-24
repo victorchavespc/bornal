@@ -19,10 +19,13 @@ A conta gratuita só aceita pacote "nunca visto no Android". Depois da primeira 
 6. Devices: dar um nome ao celular, abrir o link (ou QR Code) nele, gerar o código, digitar o código no console e tocar em Add device. O link vale 7 dias.
 
 ## Limites
-- Até 50 celulares ao mesmo tempo. Celular não autorizado não instala nem atualiza.
+- Até 50 celulares, autorizados um a um. Em celular não autorizado o Android pode recusar a instalação e a atualização.
+- As páginas em developer.android.com não dizem o que acontece num celular não autorizado sem internet: falta testar em aparelho.
+- Saída oficial para celular não autorizado: liberar apps não registrados nas opções do desenvolvedor (espera única de 1 dia).
 - Conta gratuita pode virar completa depois; o contrário não.
 
 ## Fontes
 - https://support.google.com/android-developer-console/answer/17131204
 - https://support.google.com/android-developer-console/answer/16640821
 - https://developer.android.com/developer-verification/guides/limited-distribution
+- https://developer.android.com/developer-verification/guides/faq

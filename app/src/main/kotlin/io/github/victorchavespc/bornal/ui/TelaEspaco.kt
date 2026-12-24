@@ -104,7 +104,7 @@ fun UsarEspaco(voltar: () -> Unit) {
                 val indice = pasta.indice.itens.filter { it.tipo != TipoItem.APP }
                 // Arquivo que a pessoa copiou à mão para a pasta também ocupa espaço.
                 val avulsos = pasta.pasta.arquivos.listar().filter { caminho -> '/' in caminho && !PastaBornal.ehPessoal(caminho) && !caminho.endsWith(".parcial") && !caminho.startsWith("exportados/") && indice.none { it.caminho == caminho } }
-                    .map { ItemIndice(it, Mudanca.tipoPeloCaminho(it), "", it.substringAfterLast('/'), pasta.pasta.arquivos.tamanho(it), "") }
+                    .map { ItemIndice(it, Mudanca.tipoPeloCaminho(it), "", acervo?.firstOrNull { livro -> livro.caminho == it }?.nome ?: it.substringAfterLast('/'), pasta.pasta.arquivos.tamanho(it), "") }
                 val discos = CopiarTudo.discos(contexto).map { NoDisco(it, servicos.guardador.noDisco(it).filter { item -> item.tipo != TipoItem.APP }) }
                 DadosEspaco(pasta.tamanhoTotal, pasta.pasta.arquivos.raiz.usableSpace, indice + avulsos, discos)
             }

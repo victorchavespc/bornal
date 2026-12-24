@@ -33,6 +33,7 @@ compilar() { # pasta do código, versionCode, destino
 }
 APKS="$(mktemp -d)"
 compilar "$RAIZ" 1001 "$APKS/nova"
+./gradlew :nucleo:test --tests '*ArquivosDeProvaTest' -q
 
 # A versão anterior é a última publicada. Antes da primeira publicação, a própria versão atual com número menor.
 ANTERIOR="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)"
@@ -117,6 +118,41 @@ liberar
 testar PercorreTelas
 testar KitSemInternet
 conferir_pasta "$APKS/nova/app.apk"
+adb shell mkdir -p $PASTA/biblioteca/documentos $PASTA/biblioteca/codigo
+adb push nucleo/build/prova/prova.zim $PASTA/biblioteca/prova.zim >/dev/null
+adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
+adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
+testar LeBiblioteca
+
+aviso "Farol, visitado de fora com a tela apagada"
+adb shell svc wifi enable
+timeout 120 bash -c 'until adb shell ip -4 addr show wlan0 2>/dev/null | grep -q inet; do sleep 2; done' || falha "O Wi-Fi do emulador não ligou"
+testar LigaFarol
+adb shell input keyevent KEYCODE_SLEEP; sleep 20
+adb forward tcp:18080 tcp:8080 >/dev/null
+adb shell "echo segredo > $PASTA/pessoal/segredo.txt"
+FAROL=http://127.0.0.1:18080
+visitar() { curl -sS --max-time 60 --path-as-is "$@"; }
+visitar -f "$FAROL/" >"$SAIDA/farol.html" || falha "O Farol não respondeu com a tela apagada"
+grep -q "Primeiros socorros" "$SAIDA/farol.html" || falha "A página do Farol veio sem os guias"
+livro="$(grep -o "/livro/[0-9a-f]*/" "$SAIDA/farol.html" | head -1)"
+[ -n "$livro" ] || falha "O livro não aparece no Farol"
+visitar -fL "$FAROL$livro" | grep -q "Ferva a água" || falha "O livro não abre pelo Farol"
+soma="$(sha256sum "$APKS/nova/app.apk" | cut -c1-64)"
+[ "$(visitar -f "$FAROL/Bornal.apk" | sha256sum | cut -c1-64)" = "$soma" ] || falha "O instalador do Farol não confere"
+[ "$( (visitar -f -r 0-999999 "$FAROL/Bornal.apk"; visitar -f -r 1000000- "$FAROL/Bornal.apk") | sha256sum | cut -c1-64)" = "$soma" ] || falha "A retomada do Farol não confere"
+for ruim in /pacote/pessoal/segredo.txt /pacote/../pessoal/segredo.txt /pacote/biblioteca/..%2F..%2Fpessoal%2Fsegredo.txt /pacote/indice.json /../../data/system/packages.xml; do
+  [ "$(visitar -o /dev/null -w '%{http_code}' "$FAROL$ruim")" -ge 400 ] || falha "O Farol entregou $ruim"
+done
+[ "$(visitar -o /dev/null -w '%{http_code}' -d 'quem=Ana&texto=Recado de prova' "$FAROL/mural")" = 303 ] || falha "O mural não aceitou o recado"
+adb shell rm "$PASTA/pessoal/segredo.txt"
+echo "passou: páginas, livro, instalador com retomada, caminhos maliciosos e mural"
+adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+testar UsaFarol
+if visitar -f --max-time 5 "$FAROL/" >/dev/null 2>&1; then falha "O Farol continuou no ar depois de desligado"; fi
+adb forward --remove tcp:18080
+adb shell svc wifi disable
+
 soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
 [ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"
 [ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"

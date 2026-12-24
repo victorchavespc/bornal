@@ -131,12 +131,7 @@ private fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes
                 Situacao.NA_FILA -> stringResource(if (haOutra) R.string.baixa_vez else if (soWifi) R.string.baixa_fila_wifi else R.string.baixa_fila)
                 Situacao.PAUSADO -> stringResource(R.string.baixa_pausada, feito)
                 Situacao.FALHOU -> stringResource(
-                    when (baixa.falha) {
-                        FalhaDeDownload.SEM_ESPACO -> R.string.falha_baixa_espaco
-                        FalhaDeDownload.NAO_EXISTE -> R.string.falha_baixa_sumiu
-                        FalhaDeDownload.INSEGURO -> R.string.falha_baixa_insegura
-                        FalhaDeDownload.NAO_CONFERE, null -> R.string.falha_baixa_confere
-                    },
+                    baixa.falha.texto(),
                 )
             },
         )
@@ -305,4 +300,12 @@ fun TelaBaixarCodigo(aoVoltar: () -> Unit, aoBaixar: (String) -> Unit) = Tela(ti
         supportingText = if (errado) ({ Text(stringResource(R.string.codigo_invalido)) }) else null,
     )
     BotaoCheio(stringResource(R.string.codigo_baixar), habilitado = digitado.isNotBlank(), icone = R.drawable.ic_baixar) { Projeto.ler(digitado)?.let(aoBaixar) ?: run { errado = true } }
+}
+
+@StringRes
+fun FalhaDeDownload?.texto(): Int = when (this) {
+    FalhaDeDownload.SEM_ESPACO -> R.string.falha_baixa_espaco
+    FalhaDeDownload.NAO_EXISTE -> R.string.falha_baixa_sumiu
+    FalhaDeDownload.INSEGURO -> R.string.falha_baixa_insegura
+    FalhaDeDownload.NAO_CONFERE, null -> R.string.falha_baixa_confere
 }

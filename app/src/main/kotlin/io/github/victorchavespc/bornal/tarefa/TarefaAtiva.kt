@@ -32,8 +32,9 @@ class ServicoAtivo : Service() {
         if (ativas.isEmpty()) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
-        } else if (acordado == null) {
-            acordado = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "bornal:tarefa").apply { acquire(LIMITE) }
+        } else {
+            val trava = acordado ?: getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "bornal:tarefa").apply { setReferenceCounted(false) }.also { acordado = it }
+            trava.acquire(LIMITE)
         }
         return START_NOT_STICKY
     }
@@ -75,6 +76,9 @@ class ServicoAtivo : Service() {
         fun desligar(contexto: Context, nome: String) {
             if (tarefas.remove(nome) != null) avisar(contexto)
         }
+
+        /** Para tarefa que passa de um dia para o outro, como o Farol: o prazo do bloqueio de sono recomeça. */
+        fun renovar(contexto: Context) = avisar(contexto)
 
         private fun avisar(contexto: Context) {
             val pedido = Intent(contexto, ServicoAtivo::class.java)

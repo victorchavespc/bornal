@@ -1,12 +1,19 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.concurrent.thread
 
 /** Cada classe é chamada separadamente por scripts/ci/emulador.sh, na ordem certa e com as permissões certas. */
 
@@ -99,8 +106,131 @@ class KitSemInternet {
     private companion object {
         val FERRAMENTAS = listOf(
             "RCP", "Emergência em outros países", "Frases de emergência", "Respiração guiada", "Lanterna", "Apito", "Código Morse", "Bússola", "Sol e lua", "Mapa do céu",
-            "Tratamento de água", "Distância do raio", "Barômetro", "Nível e altura", "Precipitação nuclear", "Conversor de unidades", "Ficha médica", "Plano de família", "Mantimentos",
+            "Tratamento de água", "Distância do raio", "Barômetro", "Nível e altura", "Precipitação nuclear", "Conversor de unidades", "Farol", "Passar adiante", "Ficha médica", "Plano de família", "Mantimentos",
         )
+    }
+}
+
+/** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
+@RunWith(AndroidJUnit4::class)
+class LeBiblioteca {
+    @Test fun livroPdfEProjeto() = Robo().run {
+        abrir()
+        ver("Arquivos conferidos")
+        // Busca única: guia primeiro, livro e documento depois.
+        escrever(0, "cascav")
+        tocar("cascavel")
+        ver("Serpente com chocalho.")
+        fotografar("60-achado-no-livro")
+        voltar()
+        escrever(0, "")
+
+        tocar("Biblioteca")
+        fotografar("61-biblioteca")
+        tocar("Livro de prova")
+        fotografar("62-livro")
+        tocar("Abrir a página inicial")
+        ver("Ferva a água.")
+        fotografar("63-pagina")
+        tocar("Marcar a página")
+        tocar("Tirar a marca")
+        tocar("Procurar na página")
+        escrever(0, "ferva")
+        ver("1 de 1")
+        tocar("Fechar")
+        tocar("Ir ao abrigo")
+        ver("Folhas secas.")
+        tocar("Link de fora")
+        ver("https://example.com/fora")
+        tocar("Cancelar")
+        voltar()
+        ver("Ferva a água.")
+        voltar()
+        semSairParaARede()
+        voltar()
+
+        tocar("manual.pdf")
+        ver("Página 1 de 2")
+        fotografar("65-pdf")
+        voltar()
+        tocar("projeto.zip")
+        tocar("fonte")
+        tocar("principal.c")
+        ver("bornal_prova")
+        fotografar("66-codigo")
+        voltar()
+        voltar()
+        escrever(0, "bornal_prova")
+        ver("principal.c")
+        fotografar("67-busca-no-codigo")
+        voltar()
+        tocar("Espaço e discos")
+        ver("Livro de prova")
+        fotografar("68-espaco")
+        voltar()
+        Unit
+    }
+
+    private fun Robo.semSairParaARede() {
+        val chegadas = AtomicInteger()
+        ServerSocket(38917, 50, InetAddress.getByName("127.0.0.1")).use { porta ->
+            thread(isDaemon = true) { runCatching { while (true) porta.accept().use { chegadas.incrementAndGet() } } }
+            // O vigia funciona? Sem isto, zero não provaria nada.
+            Socket("127.0.0.1", 38917).close()
+            SystemClock.sleep(500)
+            assertEquals(1, chegadas.get())
+            escrever(0, "red")
+            tocar("Rede")
+            ver("Tentativas feitas")
+            SystemClock.sleep(8_000)
+            fotografar("64-tentou-sair")
+            assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())
+        }
+        voltar()
+    }
+}
+
+/** Na rede Wi-Fi do emulador. Depois disto, emulador.sh visita a página de fora, com a tela apagada. */
+@RunWith(AndroidJUnit4::class)
+class LigaFarol {
+    @Test fun naRedeAtual() = Robo().run {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Farol")
+        assertTrue("o app não viu a rede Wi-Fi", aparelho.wait(Until.gone(By.pkg(PACOTE).textContains("Nenhuma rede local agora")), 20_000))
+        tocar("Ligar na rede Wi-Fi atual")
+        permitir()
+        ver("Aponte a câmera")
+        fotografar("70-farol")
+    }
+}
+
+/** O recado deixado pela página aparece no app; o próprio aparelho se visita como se fosse outro Bornal; e o Farol desliga. */
+@RunWith(AndroidJUnit4::class)
+class UsaFarol {
+    @Test fun muralReceberEDesligar() = Robo().run {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Farol")
+        tocar("Mural de recados")
+        ver("Recado de prova")
+        fotografar("71-mural")
+        voltar()
+        voltar()
+        tocar("Passar adiante")
+        tocar("Receber de outro Bornal")
+        escrever(0, "127.0.0.1:8080")
+        tocar("Abrir")
+        ver("Livro de prova")
+        ver("Já está neste celular")
+        fotografar("72-receber")
+        voltar()
+        voltar()
+        voltar()
+        tocar("Farol")
+        tocar("Desligar o Farol")
+        ver("Ligar na rede Wi-Fi atual")
+        Unit
     }
 }
 
@@ -151,7 +281,8 @@ class RestauraDados {
     @Test fun comASenha() = Robo().run {
         abrir()
         ver("Encontrei seus dados pessoais")
-        escrever(0, SENHA)
+        // O primeiro campo da tela é a busca.
+        escrever(1, SENHA)
         tocar("Abrir")
         fotografar("11-restaurar")
         tocar("Ferramentas")

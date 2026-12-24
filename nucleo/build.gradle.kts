@@ -27,6 +27,8 @@ dependencies {
 }
 
 tasks.test {
+    // Nome de arquivo com acento, como no Android, seja qual for o idioma da máquina.
+    environment("LC_ALL", "C.UTF-8")
     // O teste de FAT32 depende de um disco de prova: mudar a variável tem de rodar os testes de novo.
     inputs.property("fat32", providers.environmentVariable("BORNAL_FAT32").orElse(""))
     // Os guias moram no módulo app, mas são conferidos aqui, sem Android.

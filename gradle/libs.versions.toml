@@ -14,6 +14,7 @@ serialization = "1.13.0"
 profileinstaller = "1.4.1"
 zstd = "1.5.7-29"
 xz = "1.13"
+zxing = "3.6.0"
 junit = "4.13.2"
 robolectric = "4.18.1"
 roborazzi = "1.83.0"
@@ -47,6 +48,7 @@ robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectr
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }
 xz = { module = "org.tukaani:xz", version.ref = "xz" }
+zxing = { module = "com.google.zxing:core", version.ref = "zxing" }
 zstd = { module = "com.github.luben:zstd-jni", version.ref = "zstd" }
 
 [plugins]

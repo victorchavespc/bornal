@@ -5,7 +5,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Próximo passo
 1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
 2. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
-3. Começar a Fase 2: downloads com pausa e conferência, biblioteca e Farol.
+3. Fechar a Fase 2: atualização separada dos pacotes e o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
+4. Começar a Fase 3: mapas e rotas.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -36,6 +37,13 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Barômetro avisa de tempestade com queda de 3,6 hPa ou mais em 3 horas (Met Office), conferida a cada 15 minutos, o mínimo do Android.
 - Créditos e textos das licenças ficam em `app/src/main/assets/licencas`; a tela lê de lá.
 - No Actions, todo comando no emulador tem prazo: travamento vira erro com registro.
+- Leitor de ZIM próprio, em Kotlin, no lugar da libkiwix citada no pedido: ela é GPL e obrigaria o Bornal inteiro a ser GPL. Compressão com zstd-jni e XZ for Java.
+- A busca nos livros usa o índice de títulos e o índice de texto que já vêm no arquivo: nada a gerar no celular.
+- Página de livro abre num endereço inventado e tudo é respondido pelo app: sem rede e sem JavaScript em livro que não precisa dele.
+- Servidor HTTP próprio no Farol: só responde em rede local, nunca pela rede do celular, e só conhece guias, mural e itens do índice.
+- Cópia entre aparelhos por conexão própria, só para endereço numérico da rede local: o app segue proibido de usar HTTP comum na internet.
+- Documentos ficam fora do Farol até a pessoa ligar a chave: podem ser particulares. O mural fica cifrado na área interna.
+- App mais novo recebido de outro Bornal passa pela mesma conferência de assinatura da atualização pela internet.
 
 ## Fase 0: base
 | Função | Situação |
@@ -101,17 +109,17 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |
 |---|---|
-| Kit por espaço, prioridade e região | não iniciado |
-| Download com pausa, retomada e SHA-256 | não iniciado |
-| Catálogo do Kiwix | não iniciado |
-| Leitor ZIM com fonte, busca na página e marcadores | não iniciado |
-| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | não iniciado |
-| Busca única em guias, livros, documentos, lugares e código | não iniciado |
-| Tela de espaço: ver, apagar e mover | não iniciado |
-| Código-fonte de projetos públicos | não iniciado |
-| Farol com QR Code e mural | não iniciado |
-| Passar adiante: Quick Share, ponto de acesso e Farol | não iniciado |
-| Cópia de pacotes entre aparelhos | não iniciado |
+| Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade; região depende dos pacotes de mapa da Fase 3 |
+| Download com pausa, retomada e SHA-256 | parcial: testado sem aparelho com servidor de verdade; falta conferir no S26 |
+| Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
+| Leitor ZIM com fonte, busca na página e marcadores | em andamento: testado com livros reais, sem aparelho; confirmar no emulador |
+| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
+| Busca única em guias, livros, documentos, lugares e código | parcial: faltam os lugares, que chegam com os mapas |
+| Tela de espaço: ver, apagar e mover | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
+| Código-fonte de projetos públicos | em andamento: testado sem aparelho; confirmar no emulador |
+| Farol com QR Code e mural | em andamento: servidor, páginas, mural e códigos testados sem aparelho; confirmar no emulador, e a rede própria no S26 com outro celular |
+| Passar adiante: Quick Share, ponto de acesso e Farol | em andamento: testado sem aparelho; falta passar de verdade do S26 a outro celular |
+| Cópia de pacotes entre aparelhos | em andamento: retomada e SHA-256 testadas sem aparelho; falta testar com dois celulares |
 
 ## Fase 3: mapas e rotas
 | Função | Situação |
@@ -160,7 +168,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Desempenho e bateria no S26 Ultra | não iniciado |
 | Acessibilidade | não iniciado |
-| Licenças e créditos | parcial: tela pronta para o que já existe; crescer com mapas, livros e IA |
+| Licenças e créditos | parcial: em dia com o que já existe; crescer com mapas e IA |
 | Política de privacidade | não iniciado |
 | PDF dos guias para revisão profissional | não iniciado |
 | Demais estados do Brasil | não iniciado |

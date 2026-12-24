@@ -148,12 +148,12 @@ private fun BarraDeBusca(consulta: String, contagem: Pair<Int, Int>?, aoMudar: (
     title = {
         OutlinedTextField(
             value = consulta, onValueChange = aoMudar, singleLine = true, modifier = Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.leitor_procurar)) },
-            suffix = { contagem?.let { (atual, total) -> Text(if (total == 0) stringResource(R.string.leitor_nenhum) else stringResource(R.string.leitor_contagem, atual + 1, total), style = MaterialTheme.typography.bodySmall) } },
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next), keyboardActions = KeyboardActions(onNext = { aoAndar(true) }),
         )
     },
     navigationIcon = { IconButton(onClick = aoFechar) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.fechar)) } },
     actions = {
+        contagem?.let { (atual, total) -> Text(if (total == 0) stringResource(R.string.leitor_nenhum) else stringResource(R.string.leitor_contagem, atual + 1, total), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall) }
         IconButton(onClick = { aoAndar(false) }) { Icon(painterResource(R.drawable.ic_acima), stringResource(R.string.leitor_anterior)) }
         IconButton(onClick = { aoAndar(true) }) { Icon(painterResource(R.drawable.ic_abaixo), stringResource(R.string.leitor_proximo)) }
     },

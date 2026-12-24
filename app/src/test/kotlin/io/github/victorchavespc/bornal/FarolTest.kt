@@ -1,0 +1,158 @@
+package io.github.victorchavespc.bornal
+
+import android.content.Intent
+import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.victorchavespc.bornal.dados.Cofre
+import io.github.victorchavespc.bornal.farol.Entregador
+import io.github.victorchavespc.bornal.farol.Farol
+import io.github.victorchavespc.bornal.farol.RedePropria
+import io.github.victorchavespc.bornal.farol.Visita
+import io.github.victorchavespc.bornal.farol.Vizinho
+import io.github.victorchavespc.bornal.farol.paraQr
+import io.github.victorchavespc.bornal.nucleo.Mural
+import io.github.victorchavespc.bornal.nucleo.Ocupacao
+import io.github.victorchavespc.bornal.nucleo.PastaBornal
+import io.github.victorchavespc.bornal.nucleo.TipoItem
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.annotation.Config
+import java.io.FileNotFoundException
+import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URLEncoder
+
+/** O Farol inteiro, com pasta e guias de verdade, visitado pela rede do próprio computador. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [29, 36], application = AppDeTeste::class)
+class FarolTest {
+    private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
+    private val servicos get() = app.servicos
+    /** O Keystore não existe fora do aparelho. */
+    private val cofre = object : Cofre {
+        override fun cifrar(aberto: ByteArray) = aberto.map { (it.toInt() xor 90).toByte() }.toByteArray()
+        override fun decifrar(cifrado: ByteArray) = cifrar(cifrado)
+    }
+    private fun novoFarol() = Farol(app, servicos.escopo, servicos.ajustes, servicos.presenca, servicos.armazenamento, { servicos.guias.value }, servicos.biblioteca, cofre, listOf(0))
+    private lateinit var farol: Farol
+    private lateinit var pasta: PastaBornal
+    private val raiz get() = "http://127.0.0.1:${farol.estado.value.porta}"
+
+    @Before fun ligar() = runBlocking {
+        servicos.guias.filterNotNull().first()
+        servicos.armazenamento.reavaliar()
+        pasta = servicos.armazenamento.pasta()
+        pasta.arquivos.gravarTexto("biblioteca/documentos/recibo.txt", "PARTICULAR")
+        pasta.registrar("biblioteca/documentos/recibo.txt", TipoItem.DOCUMENTO, "", "recibo.txt")
+        pasta.arquivos.gravar("biblioteca/codigo/p.zip") { it.write(ByteArray(700_000) { b -> b.toByte() }) }
+        pasta.registrar("biblioteca/codigo/p.zip", TipoItem.CODIGO, "1", "dono/<projeto>")
+        pasta.arquivos.gravarTexto("pessoal/copia-pessoal.bornal", "SEGREDO")
+        farol = novoFarol(); farol.ligar()
+        assertTrue(farol.estado.value.ligado)
+    }
+
+    @After fun desligar() = farol.desligar()
+
+    private fun pegar(caminho: String, corpo: String? = null): Pair<Int, String> = (URI("$raiz$caminho").toURL().openConnection() as HttpURLConnection).run {
+        instanceFollowRedirects = false
+        if (corpo != null) { doOutput = true; outputStream.use { it.write(corpo.toByteArray()) } }
+        val codigo = responseCode
+        codigo to (if (codigo < 400) inputStream else errorStream)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
+    }
+
+    @Test fun mostraGuiasEBusca() {
+        val (codigo, inicio) = pegar("/")
+        assertEquals(200, codigo); assertTrue("Primeiros socorros" in inicio && "Mural de recados" in inicio && "dono/&lt;projeto&gt;" in inicio)
+        // Todo link da página inicial e dos temas abre.
+        val links = Regex("href='(/[^']*)'").findAll(inicio).map { it.groupValues[1] }.toSet()
+        assertTrue(links.size > 10)
+        links.forEach { assertEquals(it, 200, pegar(it).first) }
+        servicos.guias.value!!.todos.forEach { guia -> pegar("/guia/${guia.id}").let { (c, texto) -> assertEquals(200, c); assertTrue("não revisado" in texto && guia.fontes.first().endereco.substringBefore('&') in texto) } }
+        val (_, busca) = pegar("/busca?q=" + URLEncoder.encode("picada de cobra", "UTF-8"))
+        assertTrue(busca.indexOf("/guia/") > 0)
+        assertTrue("&lt;script&gt;alert(1)" in pegar("/busca?q=" + URLEncoder.encode("<script>alert(1)", "UTF-8")).second)
+        assertEquals(404, pegar("/nada").first); assertEquals(404, pegar("/guia/../../pessoal").first)
+    }
+
+    @Test fun nadaPessoalSai() {
+        assertFalse("recibo" in pegar("/").second); assertFalse("recibo" in pegar("/bornal.json").second); assertFalse("copia-pessoal" in pegar("/bornal.json").second)
+        for (caminho in listOf("biblioteca/documentos/recibo.txt", "pessoal/copia-pessoal.bornal", "biblioteca/../pessoal/copia-pessoal.bornal", "biblioteca%2F..%2Fpessoal%2Fcopia-pessoal.bornal", "PESSOAL/copia-pessoal.bornal", "indice.json", "%2e%2e/%2e%2e/etc/passwd")) {
+            val (codigo, texto) = pegar("/pacote/$caminho")
+            assertEquals(caminho, 404, codigo); assertFalse("SEGREDO" in texto || "PARTICULAR" in texto)
+        }
+        servicos.ajustes.mudarFarolDocumentos(true)
+        assertEquals(200 to "PARTICULAR", pegar("/pacote/biblioteca/documentos/recibo.txt")); assertEquals(404, pegar("/pacote/pessoal/copia-pessoal.bornal").first)
+        servicos.ajustes.mudarFarolDocumentos(false)
+    }
+
+    @Test fun muralPeloNavegador() {
+        assertEquals(303, pegar("/mural", "quem=Ana&texto=" + URLEncoder.encode("<b>Água</b> na praça", "UTF-8")).first)
+        val texto = pegar("/mural").second
+        assertTrue("&lt;b&gt;Água&lt;/b&gt; na praça" in texto && "Ana" in texto && "<b>Água" !in texto)
+        repeat(Mural.POR_JANELA) { pegar("/mural", "texto=n$it") }
+        assertEquals(429, pegar("/mural", "texto=mais").first)
+        // Continua lá depois de reabrir o app, e no disco não há texto aberto.
+        assertEquals(farol.mural.todos(), novoFarol().mural.todos()); assertTrue(farol.mural.todos().isNotEmpty())
+        val guardado = java.io.File(app.noBackupFilesDir, "farol/mural").readBytes().toString(Charsets.UTF_8)
+        assertFalse("Ana" in guardado || "praça" in guardado)
+    }
+
+    @Test fun ocupaEnquantoLigadoELiberaAoDesligar() {
+        assertTrue(Ocupacao.FAROL in servicos.presenca.ocupacoes.value)
+        val antes = raiz
+        farol.desligar()
+        assertFalse(Ocupacao.FAROL in servicos.presenca.ocupacoes.value); assertFalse(farol.estado.value.ligado)
+        assertTrue(runCatching { URI("$antes/").toURL().openConnection().getInputStream() }.isFailure)
+        farol.ligar(); assertEquals(200, pegar("/").first)
+    }
+
+    @Test fun outroBornalCopiaTudoEConfere() = runBlocking<Unit> {
+        val visita = Visita(app, servicos.escopo, servicos.armazenamento, servicos.presenca, servicos.atualizador, espera = 100)
+        val vizinho = visita.visitar(raiz)!!
+        assertEquals(BuildConfig.VERSION_NAME, vizinho.vitrine.versao); assertEquals(listOf("dono/<projeto>"), vizinho.vitrine.itens.map { it.nome })
+        assertNull(visita.visitar("http://127.0.0.1:1")); assertNull(visita.visitar("http://192.0.2.1:8080")); assertNull(visita.visitar("$raiz/guia"))
+        // Este celular perde o pacote e o recebe de volta do vizinho, que aqui é ele mesmo com outro nome de arquivo.
+        val item = vizinho.vitrine.itens.single()
+        val outro = item.copy(caminho = "biblioteca/codigo/recebido.zip")
+        val falso = Vizinho(raiz, vizinho.vitrine)
+        visita.copiar(falso, listOf(outro, item))
+        val fim = withTimeout(20_000) { visita.copia.filterNotNull().first { it.terminou } }
+        assertEquals(setOf(item.caminho), fim.prontos); assertEquals(setOf(outro.caminho), fim.falhas.keys)
+        assertTrue(pasta.lerIndice().itens.none { it.caminho == outro.caminho }); assertFalse(pasta.arquivos.existe(outro.caminho))
+        withTimeout(5_000) { servicos.presenca.ocupacoes.first { Ocupacao.COPIA !in it } }
+        visita.fechar(); assertNull(visita.copia.value)
+    }
+
+    @Test fun enderecoDigitado() {
+        mapOf(
+            "192.168.0.5" to "http://192.168.0.5:8080", " http://192.168.0.5:8081/ " to "http://192.168.0.5:8081", "192.168.0.5:8080/instalar" to "http://192.168.0.5:8080",
+            "192.168.0.500" to null, "exemplo.com" to null, "192.168.0.5:99999" to null, "https://192.168.0.5" to null, "" to null,
+        ).forEach { (digitado, certo) -> assertEquals(digitado, certo, Visita.ler(digitado)) }
+        assertEquals("""WIFI:T:WPA;S:Casa\; 2;P:a\\b\:c;;""", RedePropria("Casa; 2", """a\b:c""").paraQr())
+    }
+
+    @Test fun enviaOInstaladorENadaMais() {
+        val envio = Entregador.enviarApp(app)!!
+        @Suppress("DEPRECATION") val dentro = envio.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)!!
+        @Suppress("DEPRECATION") val uri = dentro.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)!!
+        val entregador = Robolectric.setupContentProvider(Entregador::class.java, "io.github.victorchavespc.bornal.entregador")
+        assertEquals("application/vnd.android.package-archive", entregador.getType(uri))
+        entregador.openFile(uri, "r").use { assertEquals(pasta.arquivos.tamanho(PastaBornal.INSTALADOR), it.statSize) }
+        entregador.query(uri, null, null, null, null).use { it.moveToFirst(); assertEquals("Bornal.apk", it.getString(0)) }
+        for (ruim in listOf("pessoal/copia-pessoal.bornal", "../pessoal/copia-pessoal.bornal", "indice.json", "")) assertTrue(ruim, runCatching { entregador.openFile(Entregador.endereco(app, ruim), "r") }.exceptionOrNull() is FileNotFoundException)
+        assertTrue(runCatching { entregador.openFile(uri, "rw") }.exceptionOrNull() is FileNotFoundException)
+    }
+
+}

@@ -21,6 +21,26 @@ licença: d3-celestial
 BRouter, de Arndt Brenschede e colaboradores.
 licença: brouter
 
+# Leitura dos livros
+Zstandard, da Meta.
+licença: zstandard
+
+# Zstandard no Android
+zstd-jni, de Luben Karavelov.
+licença: zstd-jni
+
+# Livros em formato XZ
+XZ for Java, de Lasse Collin e colaboradores.
+licença: xz
+
+# Busca por radical das palavras
+Algoritmo para o português do projeto Snowball.
+licença: snowball
+
+# QR Code
+ZXing, do projeto de mesmo nome. Licença Apache 2.0.
+licença: apache
+
 # Ícones
 Material Symbols, do Google. Licença Apache 2.0.
 licença: apache

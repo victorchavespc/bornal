@@ -47,22 +47,22 @@ class Baixador(private val destino: RaizSegura, private val conexao: Conexao = C
     private fun receber(pacote: Pacote, tenho: Long, esperado: Long, parar: () -> Boolean, aoAndar: (Long, Long) -> Unit): Long? = conexao.pedir(pacote.url, tenho) { resposta ->
         val inicio: Long
         val total: Long
-        when (resposta.responseCode) {
+        when (resposta.codigo) {
             206 -> {
-                val faixa = FAIXA.find(resposta.getHeaderField("Content-Range").orEmpty()) ?: throw IOException("Resposta sem faixa")
+                val faixa = FAIXA.find(resposta.cabecalho("Content-Range").orEmpty()) ?: throw IOException("Resposta sem faixa")
                 inicio = faixa.groupValues[1].toLong(); total = faixa.groupValues[2].toLong()
                 if (inicio != tenho || esperado in 1..<total || esperado > total) { destino.apagarParcial(pacote.caminho); return@pedir null }
             }
-            200 -> { inicio = 0; total = resposta.contentLengthLong.takeIf { it > 0 } ?: esperado }
+            200 -> { inicio = 0; total = resposta.tamanho.takeIf { it > 0 } ?: esperado }
             416 -> { destino.apagarParcial(pacote.caminho); return@pedir null }
             404, 410 -> throw DownloadRecusado(FalhaDeDownload.NAO_EXISTE)
-            else -> throw IOException("Resposta ${resposta.responseCode}")
+            else -> throw IOException("Resposta ${resposta.codigo}")
         }
         if (esperado > 0 && total != esperado) throw DownloadRecusado(FalhaDeDownload.NAO_CONFERE)
         if (total > 0 && livre() < total - inicio + FOLGA) throw DownloadRecusado(FalhaDeDownload.SEM_ESPACO)
         var feito = inicio
         destino.acrescentar(pacote.caminho, desdeOComeco = inicio == 0L).use { saida ->
-            resposta.inputStream.use { entrada ->
+            resposta.entrada.use { entrada ->
                 val bloco = ByteArray(1 shl 16)
                 while (true) {
                     if (parar()) throw DownloadParado()

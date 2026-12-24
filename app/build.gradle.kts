@@ -75,6 +75,7 @@ android {
             it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
             it.systemProperty("robolectric.graphicsMode", "NATIVE")
             it.systemProperty("roborazzi.test.record", "true")
+            it.environment("LC_ALL", "C.UTF-8")
             it.maxHeapSize = "2g"
             it.maxParallelForks = 2
         }
@@ -120,6 +121,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     // No aparelho vale o pacote para Android; nos testes, o de Linux que o nucleo já usa.
     implementation(variantOf(libs.zstd) { artifactType("aar") })
+    implementation(libs.zxing)
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.zstd)

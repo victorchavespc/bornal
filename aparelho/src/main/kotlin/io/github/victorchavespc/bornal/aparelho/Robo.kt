@@ -2,9 +2,11 @@ package io.github.victorchavespc.bornal.aparelho
 
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
@@ -21,16 +23,37 @@ class Robo {
 
     fun abrir() {
         aparelho.wakeUp()
-        aparelho.pressHome()
-        val tela = contexto.packageManager.getLaunchIntentForPackage(PACOTE)!!
-        contexto.startActivity(tela.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK))
-        check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) { "O Bornal não abriu" }
+        val tela = contexto.packageManager.getLaunchIntentForPackage(PACOTE)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+        // Logo depois de ligar, a tela inicial do Android ainda pode passar por cima.
+        repeat(3) {
+            aparelho.pressHome()
+            aparelho.waitForIdle()
+            contexto.startActivity(tela)
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) return
+        }
+        error("O Bornal não abriu")
     }
 
-    fun ver(texto: String): UiObject2 = achar(By.pkg(PACOTE).textContains(texto), texto)
+    fun ver(texto: String): UiObject2 = achar(texto, By.pkg(PACOTE).textContains(texto))
 
+    /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */
     fun tocar(texto: String) {
-        achar(By.pkg(PACOTE).text(texto), texto).click()
+        repeat(5) {
+            try {
+                achar(texto, By.pkg(PACOTE).text(texto), By.pkg(PACOTE).desc(texto)).click()
+                aparelho.waitForIdle()
+                return
+            } catch (_: StaleObjectException) {
+                // A tela se redesenhou entre achar e tocar.
+            }
+        }
+        error("A tela não parou de mudar: $texto")
+    }
+
+    /** Toca no último igual: o botão da pergunta fica por cima do que a abriu. */
+    fun confirmar(texto: String) {
+        aparelho.waitForIdle()
+        aparelho.findObjects(By.pkg(PACOTE).text(texto)).last().click()
         aparelho.waitForIdle()
     }
 
@@ -52,20 +75,29 @@ class Robo {
         aparelho.takeScreenshot(File(contexto.getExternalFilesDir(null), "$nome.png"))
     }
 
-    private fun achar(seletor: BySelector, texto: String): UiObject2 {
-        aparelho.wait(Until.findObject(seletor), ESPERA)?.let { return it }
+    private fun achar(texto: String, vararg seletores: BySelector): UiObject2 {
+        esperar(ESPERA, seletores)?.let { return it }
         // Fora da área visível: rola até o fim e depois volta ao começo.
-        for (paraBaixo in listOf(true, false)) repeat(8) {
+        for (paraBaixo in listOf(true, false)) repeat(12) {
             val meio = aparelho.displayWidth / 2
             val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
             aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
-            aparelho.wait(Until.findObject(seletor), 700)?.let { return it }
+            esperar(500, seletores)?.let { return it }
         }
         fotografar("falhou-procurando")
         error("Não achei na tela: $texto")
     }
 
+    private fun esperar(prazo: Long, seletores: Array<out BySelector>): UiObject2? {
+        val fim = SystemClock.uptimeMillis() + prazo
+        do {
+            seletores.firstNotNullOfOrNull { aparelho.findObject(it) }?.let { return it }
+            SystemClock.sleep(100)
+        } while (SystemClock.uptimeMillis() < fim)
+        return null
+    }
+
     private companion object {
-        const val ESPERA = 10_000L
+        const val ESPERA = 5_000L
     }
 }

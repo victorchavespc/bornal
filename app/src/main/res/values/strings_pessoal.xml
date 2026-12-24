@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mudar">Mudar</string>
+    <string name="ligar_para">Ligar: %1$s</string>
+    <string name="contato_nome">Nome</string>
+    <string name="contato_telefone">Telefone</string>
+    <string name="mais_contato">Mais um contato</string>
+    <string name="tirar_contato">Tirar contato</string>
+
+    <string name="ficha_titulo">Ficha médica</string>
+    <string name="ficha_palavras">sangue alergia remédio doença contato saúde</string>
+    <string name="ficha_explica">Uma para cada pessoa da família. Fica cifrada neste celular.</string>
+    <string name="ficha_nova">Nova ficha</string>
+    <string name="ficha_sem_nome">Sem nome</string>
+    <string name="ficha_nome">Nome completo</string>
+    <string name="ficha_nascimento">Data de nascimento</string>
+    <string name="ficha_nasceu">Nascimento: %1$s</string>
+    <string name="ficha_sangue">Tipo de sangue</string>
+    <string name="ficha_alergias">Alergias</string>
+    <string name="ficha_remedios">Remédios em uso, com a dose</string>
+    <string name="ficha_doencas">Doenças e cirurgias</string>
+    <string name="ficha_observacoes">Outras informações (plano de saúde, gravidez, marca-passo)</string>
+    <string name="ficha_contatos">Avisar em emergência</string>
+    <string name="ficha_bloqueada">Mostrar com o celular bloqueado</string>
+    <string name="ficha_bloqueada_texto">Um socorrista lê sem a sua senha, pelo bloco ou pelo widget. Quem pegar o celular também.</string>
+    <string name="ficha_nenhuma_liberada">Nenhuma ficha liberada para o celular bloqueado. Desbloqueie, abra a ficha médica no Bornal e ligue “Mostrar com o celular bloqueado”.</string>
+    <string name="ficha_apagar_pergunta">Apagar esta ficha?</string>
+
+    <string name="plano_titulo">Plano de família</string>
+    <string name="plano_palavras">encontro contato crianças combinar evacuação</string>
+    <string name="plano_vazio">Combine com a família agora, antes de precisar. Leva uns 10 minutos.</string>
+    <string name="plano_comecar">Começar o plano</string>
+    <string name="plano_enviar">Enviar</string>
+    <string name="plano_guia">Como fazer um bom plano</string>
+    <string name="plano_perto">Encontro perto de casa</string>
+    <string name="plano_longe">Encontro em outro bairro</string>
+    <string name="plano_de_fora">Contato de fora da cidade</string>
+    <string name="plano_combinados">Combinados</string>
+    <string name="plano_quem_busca">Quem busca crianças, idosos e animais</string>
+    <string name="plano_caminhos">Dois caminhos para sair</string>
+    <string name="plano_desligar">Onde desligar luz, água e gás</string>
+    <string name="plano_perigos">Perigos daqui</string>
+    <string name="plano_treino">Último treino</string>
+    <string name="plano_pessoas">Telefones da família</string>
+
+    <string name="mantimentos_titulo">Mantimentos</string>
+    <string name="mantimentos_palavras">estoque despensa validade água comida dias remédio vencimento</string>
+    <string name="mantimentos_novo">Novo item</string>
+    <string name="mantimentos_vazio">Anote o que você tem em casa. O Bornal conta os dias e avisa 30 dias antes de vencer, 7 dias antes e no dia.</string>
+    <string name="mantimentos_conta">Conta feita com 4 litros de água e 2.000 kcal por pessoa por dia, sem o que já venceu.</string>
+    <string name="mantimentos_agua">Água</string>
+    <string name="mantimentos_comida">Comida</string>
+    <string name="mantimentos_remedio">Remédio</string>
+    <string name="mantimentos_outro">Outro</string>
+    <string name="mantimentos_escolher">Escolher da lista (opcional)</string>
+    <string name="mantimentos_litros">Litros</string>
+    <string name="mantimentos_quilos">Quilos</string>
+    <string name="mantimentos_unidades">Quantidade</string>
+    <string name="mantimentos_kcal">Kcal em 100 g, do rótulo (opcional)</string>
+    <string name="mantimentos_kcal_taco">Sem o rótulo, uso %1$d kcal em 100 g (tabela TACO, Unicamp).</string>
+    <string name="mantimentos_kcal_ajuda">Sem escolher da lista nem pôr as kcal, o item não entra na conta dos dias.</string>
+    <string name="mantimentos_por_validade">Pôr a validade</string>
+    <string name="mantimentos_sem_validade">Sem validade</string>
+    <string name="mantimentos_lugar">Onde está guardado</string>
+    <string name="mantimentos_vence">vence em %1$s</string>
+    <string name="mantimentos_vencido">venceu em %1$s</string>
+    <string name="mantimentos_vence_hoje">vence hoje</string>
+    <string name="mantimentos_apagar_pergunta">Apagar este item?</string>
+    <string name="mantimentos_aviso">Mantimento perto de vencer</string>
+    <string name="canal_validade">Validade dos mantimentos</string>
+    <string name="quantidade_litros">%1$s L</string>
+    <string name="quantidade_quilos">%1$s kg</string>
+    <string name="quantidade_unidades">%1$s un.</string>
+    <string name="menos_um">−</string>
+    <string name="mais_um">+</string>
+    <plurals name="mantimentos_pessoas">
+        <item quantity="one">Para %1$d pessoa</item>
+        <item quantity="many">Para %1$d de pessoas</item>
+        <item quantity="other">Para %1$d pessoas</item>
+    </plurals>
+    <plurals name="mantimentos_vence_em">
+        <item quantity="one">vence em %1$d dia</item>
+        <item quantity="many">vence em %1$d de dias</item>
+        <item quantity="other">vence em %1$d dias</item>
+    </plurals>
+    <plurals name="dias">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d de dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+
+    <string name="frases_titulo">Frases de emergência</string>
+    <string name="frases_curto">Frases</string>
+    <string name="frases_palavras">tradução idioma inglês espanhol viagem falar estrangeiro</string>
+    <string name="frases_idioma">Idioma: %1$s</string>
+    <string name="frases_nao_revisadas">Traduções ainda não revisadas por quem fala cada idioma.</string>
+    <string name="frases_sem_voz">Este celular não tem voz de %1$s sem internet. Mostre a frase na tela.</string>
+    <string name="frases_falar">Falar</string>
+    <string name="frases_mostrar">Mostrar</string>
+
+    <string name="telefones_titulo">Emergência em outros países</string>
+    <string name="telefones_palavras">telefone viagem exterior ambulância polícia bombeiros 911 112 país</string>
+    <string name="telefones_brasil">No Brasil: SAMU 192, bombeiros 193, polícia 190, Defesa Civil 199.</string>
+    <string name="telefones_procurar">Procurar país</string>
+    <string name="telefones_nada">Nenhum país com esse nome.</string>
+    <string name="telefones_aqui">Seu chip está neste país.</string>
+    <string name="telefones_geral">Emergência %1$s</string>
+    <string name="telefones_ambulancia">Ambulância %1$s</string>
+    <string name="telefones_bombeiros">Bombeiros %1$s</string>
+    <string name="telefones_policia">Polícia %1$s</string>
+    <string name="fonte_fcdo">Ministério das Relações Exteriores do Reino Unido (gov.uk), consulta em 24/12/2026. Os números podem mudar: confirme ao chegar</string>
+    <string name="socorro_outro_pais">Telefones de outros países</string>
+
+    <string name="bloco_socorro">Socorro</string>
+    <string name="widget_nome">Socorro, lanterna e ficha</string>
+    <string name="widget_texto">Abre SOCORRO, lanterna e ficha médica sem desbloquear o celular.</string>
+    <string name="acesso_titulo">Acesso rápido</string>
+    <string name="acesso_texto">SOCORRO, lanterna e ficha médica nas Configurações Rápidas, mesmo com o celular bloqueado.</string>
+    <string name="acesso_a_mao">Abra as Configurações Rápidas, toque em editar e arraste os blocos do Bornal.</string>
+    <string name="acesso_bloco">Pôr o bloco: %1$s</string>
+    <string name="acesso_widget">Pôr o widget na tela inicial</string>
+
+    <string name="creditos_titulo">Créditos e licenças</string>
+    <string name="creditos_licenca">Ler a licença</string>
+</resources>

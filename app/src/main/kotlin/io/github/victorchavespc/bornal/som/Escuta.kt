@@ -86,8 +86,8 @@ class Escuta(private val contexto: Context, private val aoOuvir: (Comando) -> Un
         override fun onEndOfSpeech() = Unit
         override fun onEvent(tipo: Int, dados: Bundle?) = Unit
     }
-
-    companion object {
-        fun disponivel(contexto: Context) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(contexto)
-    }
 }
+
+/** Verdadeiro quando o aparelho reconhece fala sem mandar nada para a internet. */
+fun podeEscutarSemInternet(contexto: Context): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(contexto)

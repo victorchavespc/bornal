@@ -194,7 +194,7 @@ fun UsarBussola(aoVoltar: () -> Unit) {
     TelaBussola(
         EstadoBussola(suavizar(leitura?.atitude?.rumo), leitura?.confiavel != false, campo, declinacao, local, sensores.temBussola), aoVoltar, liberar,
         aoCopiar = { contexto.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, it)) },
-        aoEnviar = { contexto.abrir(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, it), null)) },
+        aoEnviar = contexto::enviarTexto,
     )
 }
 

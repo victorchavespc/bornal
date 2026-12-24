@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -27,6 +28,9 @@ import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.LocalBotoesDeVolume
 import io.github.victorchavespc.bornal.nucleo.Comando
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.nucleo.Triagem
@@ -34,9 +38,44 @@ import io.github.victorchavespc.bornal.nucleo.Vitima
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Escuta
 import io.github.victorchavespc.bornal.som.Fala
+import io.github.victorchavespc.bornal.som.podeEscutarSemInternet
 
 /** Abre o telefone com o número pronto. Quem completa a ligação é a pessoa: o Android não deixa um app ligar para emergência. */
-fun Context.discar(numero: String) = abrir(Intent(Intent.ACTION_DIAL, "tel:$numero".toUri()))
+fun Context.discar(numero: String) {
+    val telefone = "tel:$numero".toUri()
+    // Com o celular bloqueado, só o discador de emergência do sistema abre sem senha.
+    if (numero in EMERGENCIA && getSystemService(KeyguardManager::class.java).isKeyguardLocked) {
+        if (runCatching { startActivity(Intent("com.android.phone.EmergencyDialer.DIAL", telefone)) }.isSuccess) return
+    }
+    abrir(Intent(Intent.ACTION_DIAL, telefone))
+}
+
+private val EMERGENCIA = setOf("190", "192", "193", "199", "112", "911")
+
+/** Triagem, passos, RCP e guias: as telas que funcionam também sem desbloquear o celular. */
+fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit) {
+    composable(Rota.SOCORRO) {
+        val triagem = guias()?.triagem.orEmpty()
+        TelaSocorro(triagem, voltar, LocalContext.current::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }, aoOutroPais = { abrir(Ferramenta.TELEFONES.rota) }) { i ->
+            val unica = triagem[i].opcoes.singleOrNull()
+            abrir(if (unica == null) "${Rota.SOCORRO}/$i" else "${Rota.PASSOS}/${unica.guia}")
+        }
+    }
+    composable("${Rota.SOCORRO}/{situacao}") { entrada ->
+        val situacao = guias()?.triagem?.getOrNull(entrada.arguments?.getString("situacao")?.toIntOrNull() ?: -1) ?: return@composable
+        TelaOpcoes(situacao, voltar) { abrir(if (it.guia == Triagem.RCP) Ferramenta.RCP.rota else "${Rota.PASSOS}/${it.guia}") }
+    }
+    composable("${Rota.PASSOS}/{guia}") { entrada ->
+        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+        Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) })
+    }
+    composable(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
+    composable(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
+    composable("${Rota.GUIA}/{guia}") { entrada ->
+        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+        LerGuia(guia, voltar) { abrir("${Rota.PASSOS}/${guia.id}") }
+    }
+}
 
 /** A tela não apaga enquanto isto estiver em uso. */
 @Composable
@@ -60,7 +99,7 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
     var voz by rememberSaveable { mutableStateOf(!servicos.ajustes.semVoz && !contexto.leitorDeTelaLigado()) }
     var escutando by rememberSaveable { mutableStateOf(false) }
     var avisoEscuta by remember { mutableStateOf(false) }
-    val podeEscutar = remember { Escuta.disponivel(contexto) }
+    val podeEscutar = remember { podeEscutarSemInternet(contexto) }
     val texto by rememberUpdatedState(guia.passos[passo])
     fun irPara(novo: Int) { passo = novo.coerceIn(guia.passos.indices) }
 

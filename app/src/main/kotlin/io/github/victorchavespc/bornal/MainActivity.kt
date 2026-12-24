@@ -7,6 +7,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,7 +24,14 @@ class BotoesDeVolume {
 
 val LocalBotoesDeVolume = staticCompositionLocalOf { BotoesDeVolume() }
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Janela() {
+    @Composable override fun Conteudo() = AppBornal()
+}
+
+/** O que toda janela do app tem em comum: aparência escolhida e botões de volume. */
+abstract class Janela : ComponentActivity() {
+    @Composable protected abstract fun Conteudo()
+
     private val volume = BotoesDeVolume()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,7 +40,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
             LaunchedEffect(aparencia) { aplicar(aparencia) }
-            CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { AppBornal() } }
+            CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { Conteudo() } }
         }
     }
 

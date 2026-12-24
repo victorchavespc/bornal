@@ -3,8 +3,9 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Fase 0: ver o resultado dos emuladores no Actions, corrigir o que falhar, publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA e depois a 0.1.1, para ele ver a atualização entrar sozinha.
-2. Fase 1: os 115 guias estão escritos em `app/src/main/assets/guias` e a lógica das ferramentas está no `nucleo`. Faltam as telas: SOCORRO, RCP, guias com busca, abas e ferramentas.
+1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
+2. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
+3. Começar a Fase 2: downloads com pausa e conferência, biblioteca e Farol.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -29,6 +30,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
   - Escorpião com compressa morna e água-viva com compressa fria (Ministério da Saúde), contra água quente.
 - Busca nos guias: primeiros socorros vêm no topo quando o assunto é o do guia, não quando a palavra só aparece solta no texto.
 - Fora dos guias por falta de fonte oficial: como proteger o peito no aperto de multidão, e ligar gerador na tomada (só diz para não ligar).
+- SOCORRO e ficha médica com o celular bloqueado ficam em janela própria (`acesso/SemDesbloquear`), sem caminho para o resto do app. Só aparece a ficha que a pessoa liberou.
+- Telefones de outros países vêm das páginas do governo britânico, que cobre 221 países num só formato. Traduções das frases são próprias e a tela avisa que não foram revisadas.
+- Dias de comida: 2.000 kcal por pessoa (Anvisa, IN 75/2020) e energia da tabela TACO (Unicamp). Dias de água: 4 litros por pessoa (CDC e Ready.gov).
+- Barômetro avisa de tempestade com queda de 3,6 hPa ou mais em 3 horas (Met Office), conferida a cada 15 minutos, o mínimo do Android.
+- Créditos e textos das licenças ficam em `app/src/main/assets/licencas`; a tela lê de lá.
 - No Actions, todo comando no emulador tem prazo: travamento vira erro com registro.
 
 ## Fase 0: base
@@ -58,39 +64,39 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 1: kit sem baixar nada
 | Função | Situação |
 |---|---|
-| Início, abas, busca única, atalhos e espaço por tipo | não iniciado |
-| SOCORRO: triagem, passo a passo, voz, botão de volume, ligações | não iniciado |
-| Telefones de emergência de outros países | não iniciado |
-| RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | não iniciado |
-| Guias: primeiros socorros | parcial: 31 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: Brasil | parcial: 16 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: água | parcial: 8 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: comida | parcial: 8 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: abrigo e fogo | parcial: 9 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: desastres | parcial: 16 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: orientação | parcial: 7 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: energia e comunicação | parcial: 8 guias escritos, com fontes e teste automático; falta a tela |
-| Guias: pessoas | parcial: 12 guias escritos, com fontes e teste automático; falta a tela |
-| Lanterna, SOS, estrobo e tela como lâmpada | não iniciado |
-| Apito | não iniciado |
-| Morse por luz, som e leitura por toque | não iniciado |
-| Bússola com coordenadas | não iniciado |
-| Sol, lua e luz restante | não iniciado |
-| Mapa do céu | não iniciado |
-| Tratamento de água com cronômetro | não iniciado |
-| Relógio de precipitação nuclear | não iniciado |
-| Distância do raio | não iniciado |
-| Barômetro, alerta de tempestade e altitude | não iniciado |
-| Nível, altura e inclinação | não iniciado |
-| Conversor de unidades | não iniciado |
-| Frases de emergência em 22 idiomas | não iniciado |
-| Ficha médica | não iniciado |
-| Plano de família | não iniciado |
-| Mantimentos com validade | não iniciado |
-| Respiração guiada | não iniciado |
-| Notas | em andamento: escrito e cifrado; confirmar no emulador |
-| Aparência automática, escura, sol forte e vermelha | não iniciado |
-| Bloco de Configurações Rápidas, widget e tela bloqueada | não iniciado |
+| Início, abas, busca única, atalhos e espaço por tipo | parcial: testado sem aparelho; falta conferir no S26 |
+| SOCORRO: triagem, passo a passo, voz, botão de volume, ligações | parcial: testado sem aparelho; falta conferir voz, volume e ligação no S26 |
+| Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
+| RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
+| Guias: primeiros socorros | parcial: 31 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: Brasil | parcial: 16 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: água | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: comida | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: abrigo e fogo | parcial: 9 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: desastres | parcial: 16 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: orientação | parcial: 7 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: energia e comunicação | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: pessoas | parcial: 12 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Lanterna, SOS, estrobo e tela como lâmpada | parcial: testado sem aparelho; falta conferir no S26 |
+| Apito | parcial: testado sem aparelho; falta conferir no S26 |
+| Morse por luz, som e leitura por toque | parcial: testado sem aparelho; falta conferir no S26 |
+| Bússola com coordenadas | parcial: testado sem aparelho; falta conferir no S26 |
+| Sol, lua e luz restante | parcial: testado sem aparelho; falta conferir no S26 |
+| Mapa do céu | parcial: testado sem aparelho; falta conferir no S26 |
+| Tratamento de água com cronômetro | parcial: testado sem aparelho; falta conferir no S26 |
+| Relógio de precipitação nuclear | parcial: testado sem aparelho; falta conferir no S26 |
+| Distância do raio | parcial: testado sem aparelho; falta conferir no S26 |
+| Barômetro, alerta de tempestade e altitude | parcial: testado sem aparelho; falta conferir o sensor e o alerta no S26 |
+| Nível, altura e inclinação | parcial: testado sem aparelho; falta conferir no S26 |
+| Conversor de unidades | parcial: testado sem aparelho; falta conferir no S26 |
+| Frases de emergência em 22 idiomas | parcial: testado sem aparelho; faltam a revisão das traduções e conferir as vozes no S26 |
+| Ficha médica | parcial: testado sem aparelho; falta conferir no S26 |
+| Plano de família | parcial: testado sem aparelho; falta conferir no S26 |
+| Mantimentos com validade | parcial: testado sem aparelho; falta conferir no S26 |
+| Respiração guiada | parcial: testado sem aparelho; falta conferir no S26 |
+| Notas | parcial: testado sem aparelho; falta conferir no S26 |
+| Aparência automática, escura, sol forte e vermelha | parcial: testado sem aparelho; falta conferir no S26 |
+| Bloco de Configurações Rápidas, widget e tela bloqueada | parcial: widget e janela testados sem aparelho; falta conferir no S26 com o celular bloqueado |
 
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |
@@ -154,7 +160,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Desempenho e bateria no S26 Ultra | não iniciado |
 | Acessibilidade | não iniciado |
-| Licenças e créditos | não iniciado |
+| Licenças e créditos | parcial: tela pronta para o que já existe; crescer com mapas, livros e IA |
 | Política de privacidade | não iniciado |
 | PDF dos guias para revisão profissional | não iniciado |
 | Demais estados do Brasil | não iniciado |

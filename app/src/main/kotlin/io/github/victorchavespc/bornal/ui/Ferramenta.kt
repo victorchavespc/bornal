@@ -18,6 +18,8 @@ enum class Ferramenta(
     @param:StringRes val curto: Int? = null,
 ) {
     RCP("rcp", R.string.rcp_titulo, R.string.rcp_palavras, R.drawable.ic_rcp, Grupo.SOCORRO),
+    TELEFONES("telefones", R.string.telefones_titulo, R.string.telefones_palavras, R.drawable.ic_mundo, Grupo.SOCORRO),
+    FRASES("frases", R.string.frases_titulo, R.string.frases_palavras, R.drawable.ic_frases, Grupo.SOCORRO, R.string.frases_curto),
     RESPIRACAO("respiracao", R.string.respiracao_titulo, R.string.respiracao_palavras, R.drawable.ic_respiracao, Grupo.SOCORRO),
     LANTERNA("lanterna", R.string.lanterna_titulo, R.string.lanterna_palavras, R.drawable.ic_lanterna, Grupo.SINAL),
     APITO("apito", R.string.apito_titulo, R.string.apito_palavras, R.drawable.ic_apito, Grupo.SINAL),
@@ -31,6 +33,9 @@ enum class Ferramenta(
     NIVEL("nivel", R.string.nivel_titulo, R.string.nivel_palavras, R.drawable.ic_nivel, Grupo.AGUA_E_TEMPO),
     RADIACAO("radiacao", R.string.radiacao_titulo, R.string.radiacao_palavras, R.drawable.ic_radiacao, Grupo.AGUA_E_TEMPO),
     CONVERSOR("conversor", R.string.conversor_titulo, R.string.conversor_palavras, R.drawable.ic_conversor, Grupo.AGUA_E_TEMPO),
+    FICHA("ficha", R.string.ficha_titulo, R.string.ficha_palavras, R.drawable.ic_ficha, Grupo.PESSOAL),
+    PLANO("plano", R.string.plano_titulo, R.string.plano_palavras, R.drawable.ic_familia, Grupo.PESSOAL),
+    MANTIMENTOS("mantimentos", R.string.mantimentos_titulo, R.string.mantimentos_palavras, R.drawable.ic_mantimentos, Grupo.PESSOAL),
     NOTAS("notas", R.string.notas_titulo, R.string.notas_palavras, R.drawable.ic_notas, Grupo.PESSOAL),
     ;
 
@@ -40,7 +45,7 @@ enum class Ferramenta(
     }
 
     companion object {
-        val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, APITO)
+        val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, FRASES)
 
         fun procurar(consulta: String, nomes: Map<Ferramenta, String>): List<Ferramenta> {
             val termos = consulta.semAcento().split(Regex("[^a-z0-9]+")).filter { it.length > 2 }

@@ -1,0 +1,43 @@
+package io.github.victorchavespc.bornal.ui
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import io.github.victorchavespc.bornal.R
+
+/** De onde veio cada coisa que não foi feita para o Bornal. [licenca] é o nome do arquivo com o texto inteiro. */
+data class Credito(val titulo: String, val texto: String, val licenca: String?) {
+    companion object {
+        private const val MARCA = "licença: "
+
+        fun ler(arquivo: String): List<Credito> = arquivo.split(Regex("(?m)^# ")).filter(String::isNotBlank).map { parte ->
+            val linhas = parte.trim().lines()
+            Credito(linhas.first(), linhas.drop(1).filterNot { it.startsWith(MARCA) }.joinToString("\n"), linhas.firstOrNull { it.startsWith(MARCA) }?.removePrefix(MARCA))
+        }
+    }
+}
+
+@Composable
+fun TelaCreditos(creditos: List<Credito>, aoVoltar: () -> Unit, aoLicenca: (String) -> Unit) = Tela(titulo = stringResource(R.string.creditos_titulo), aoVoltar = aoVoltar) {
+    creditos.forEach { credito ->
+        Cartao(credito.titulo) {
+            Text(credito.texto)
+            credito.licenca?.let { BotaoContorno(stringResource(R.string.creditos_licenca)) { aoLicenca(it) } }
+        }
+    }
+}
+
+@Composable
+fun UsarCreditos(aoVoltar: () -> Unit) {
+    var licenca by rememberSaveable { mutableStateOf<String?>(null) }
+    val creditos = lerDosAssets("licencas/creditos.txt", Credito::ler) ?: return
+    val aberta = licenca ?: return TelaCreditos(creditos, aoVoltar) { licenca = it }
+    BackHandler { licenca = null }
+    val paragrafos = lerDosAssets("licencas/$aberta.txt") { texto -> texto.trim().split(Regex("\\n\\s*\\n")).map { it.trim().replace(Regex("\\s+"), " ") } }.orEmpty()
+    Tela(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) { paragrafos.forEach { Text(it) } }
+}

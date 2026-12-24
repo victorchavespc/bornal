@@ -1,0 +1,30 @@
+# Guias
+Cada guia mostra as próprias fontes, com link e data da consulta.
+
+# Telefones de outros países
+Páginas "Getting help" do governo britânico (gov.uk), consulta em 24/12/2026. Contém informações do setor público licenciadas sob a Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+# Energia dos alimentos
+Tabela Brasileira de Composição de Alimentos (TACO), 4ª edição, NEPA/Unicamp, 2011.
+https://www.nepa.unicamp.br/publicacoes/tabela-taco/
+
+# Estrelas
+Yale Bright Star Catalog, 5ª edição (Hoffleit e Warren, 1991), convertido por Bretton Wade.
+licença: catalogo-de-estrelas
+
+# Traços das constelações
+d3-celestial, de Olaf Frohn.
+licença: d3-celestial
+
+# Perfis de rota
+BRouter, de Arndt Brenschede e colaboradores.
+licença: brouter
+
+# Ícones
+Material Symbols, do Google. Licença Apache 2.0.
+licença: apache
+
+# Partes do Android e do Kotlin
+AndroidX, Jetpack Compose e WorkManager, do Android Open Source Project. Kotlin e bibliotecas kotlinx, da JetBrains. Licença Apache 2.0.
+licença: apache

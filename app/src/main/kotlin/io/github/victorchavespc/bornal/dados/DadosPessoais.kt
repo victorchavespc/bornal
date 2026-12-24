@@ -1,10 +1,14 @@
 package io.github.victorchavespc.bornal.dados
 
+import io.github.victorchavespc.bornal.nucleo.Alimento
+import io.github.victorchavespc.bornal.nucleo.Estoque
+import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.util.UUID
@@ -12,7 +16,49 @@ import java.util.UUID
 @Serializable
 data class Nota(val texto: String)
 
-data class NotaGuardada(val id: String, val nota: Nota, val alteradoEm: Long)
+@Serializable
+data class Contato(val nome: String = "", val telefone: String = "")
+
+/** O que um socorrista precisa saber de uma pessoa. */
+@Serializable
+data class Ficha(
+    val nome: String = "", val nascimento: String = "", val sangue: String = "", val alergias: String = "", val remedios: String = "", val doencas: String = "",
+    val observacoes: String = "", val contatos: List<Contato> = emptyList(),
+    /** A pessoa escolheu deixar esta ficha visível sem desbloquear o celular. */
+    val naTelaBloqueada: Boolean = false,
+)
+
+/** O que a família combinou. Há um só por aparelho. */
+@Serializable
+data class Plano(
+    val perigos: String = "", val encontroPerto: String = "", val encontroLonge: String = "", val deFora: Contato = Contato(), val quemBusca: String = "",
+    val caminhos: String = "", val desligar: String = "", val pessoas: List<Contato> = emptyList(), val treino: String = "",
+)
+
+/** [quantidade] em litros para água, em quilos para comida, em unidades para o resto. [validade] em dias desde 1970. */
+@Serializable
+data class Mantimento(
+    val nome: String, val tipo: TipoDeMantimento, val quantidade: Double, val alimento: Alimento? = null, val kcal: Int? = null, val validade: Long? = null, val lugar: String = "",
+) {
+    fun item() = Estoque.Item(tipo, quantidade, kcal ?: alimento?.kcal, validade)
+}
+
+/** Quantas pessoas o estoque precisa atender. */
+@Serializable
+data class Casa(val pessoas: Int = 1)
+
+/** Cada tipo de dado pessoal. O nome fica gravado no banco e na cópia: nunca mude. */
+class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>) {
+    companion object {
+        val NOTA = Tipo("nota", Nota.serializer())
+        val FICHA = Tipo("ficha", Ficha.serializer())
+        val PLANO = Tipo("plano", Plano.serializer())
+        val MANTIMENTO = Tipo("mantimento", Mantimento.serializer())
+        val CASA = Tipo("casa", Casa.serializer())
+    }
+}
+
+data class Guardado<T>(val id: String, val valor: T, val alteradoEm: Long)
 
 /** Um registro decifrado, no formato em que viaja dentro da cópia protegida por senha. */
 @Serializable
@@ -24,15 +70,16 @@ data class Exportacao(val formato: Int = 1, val registros: List<RegistroAberto>)
 class DadosPessoais(private val dao: PessoalDao, private val cofre: Cofre) {
     val marca: Flow<String> = dao.marca()
 
-    val notas: Flow<List<NotaGuardada>> = dao.observar(TIPO_NOTA).map { lista ->
+    fun <T> observar(tipo: Tipo<T>): Flow<List<Guardado<T>>> = dao.observar(tipo.nome).map { lista ->
         lista.mapNotNull { registro ->
-            abrir(registro)?.let { NotaGuardada(registro.id, FORMATO.decodeFromString<Nota>(it), registro.alteradoEm) }
+            abrir(registro)?.let { texto -> runCatching { Guardado(registro.id, FORMATO.decodeFromString(tipo.formato, texto), registro.alteradoEm) }.getOrNull() }
         }
     }.flowOn(Dispatchers.Default)
 
-    suspend fun gravarNota(id: String?, texto: String): String = withContext(Dispatchers.Default) {
+    /** Sem [id], cria um registro novo. Para o que é único no aparelho, use sempre o nome do tipo como id. */
+    suspend fun <T> gravar(tipo: Tipo<T>, valor: T, id: String? = null): String = withContext(Dispatchers.Default) {
         val chave = id ?: UUID.randomUUID().toString()
-        dao.gravar(listOf(fechar(RegistroAberto(chave, TIPO_NOTA, FORMATO.encodeToString(Nota.serializer(), Nota(texto)), agora()))))
+        dao.gravar(listOf(fechar(RegistroAberto(chave, tipo.nome, FORMATO.encodeToString(tipo.formato, valor), agora()))))
         chave
     }
 
@@ -64,7 +111,6 @@ class DadosPessoais(private val dao: PessoalDao, private val cofre: Cofre) {
     private fun agora() = System.currentTimeMillis()
 
     private companion object {
-        const val TIPO_NOTA = "nota"
         val FORMATO = Json { ignoreUnknownKeys = true }
     }
 }

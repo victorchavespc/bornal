@@ -72,6 +72,9 @@ adb root >/dev/null; adb wait-for-device
 timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
 for escala in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $escala 0; done
 adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+# "Ligou" ainda não quer dizer pronto: espera o usuário destravado e a tela inicial no ar.
+timeout 180 bash -c 'until adb shell dumpsys activity activities 2>/dev/null | grep -i "ResumedActivity" | grep -qi launcher; do sleep 2; done' || falha "A tela inicial do Android não apareceu"
+sleep 5
 
 aviso "Modo avião"
 adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null; }
@@ -112,6 +115,7 @@ adb shell am force-stop $PACOTE
 adb shell touch /data/local/tmp/marca; sleep 1
 liberar
 testar PercorreTelas
+testar KitSemInternet
 conferir_pasta "$APKS/nova/app.apk"
 soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
 [ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"

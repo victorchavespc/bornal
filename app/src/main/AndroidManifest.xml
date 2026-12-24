@@ -71,6 +71,60 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".acesso.SemDesbloquear"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:turnScreenOn="true" />
+
+        <service
+            android:name=".acesso.BlocoSocorro"
+            android:exported="true"
+            android:icon="@drawable/ic_sos"
+            android:label="@string/bloco_socorro"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".acesso.BlocoLanterna"
+            android:exported="true"
+            android:icon="@drawable/ic_lanterna"
+            android:label="@string/lanterna_titulo"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+
+        <service
+            android:name=".acesso.BlocoFicha"
+            android:exported="true"
+            android:icon="@drawable/ic_ficha"
+            android:label="@string/ficha_titulo"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".acesso.Atalhos"
+            android:exported="false"
+            android:label="@string/widget_nome">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/atalhos" />
+        </receiver>
+
         <receiver android:name=".atualizacao.RecebeResultado" android:exported="false" />
         <receiver android:name=".atualizacao.RecebeAtualizado" android:exported="false">
             <intent-filter>

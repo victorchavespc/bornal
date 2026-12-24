@@ -11,6 +11,8 @@ import io.github.victorchavespc.bornal.dados.Banco
 import io.github.victorchavespc.bornal.dados.Cofre
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.dados.Nota
+import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import kotlinx.coroutines.flow.first
@@ -58,16 +60,16 @@ class DadosTest {
 
     @Test fun notaFicaCifradaNoBanco() = runBlocking {
         val meus = dados(CofreDeTeste(7))
-        val id = meus.gravarNota(null, "tipo sanguíneo O+")
+        val id = meus.gravar(Tipo.NOTA, Nota("tipo sanguíneo O+"))
         val cru = bancos.last().pessoal().todos().single().conteudo.toString(Charsets.UTF_8)
         assertFalse(cru.contains("O+"))
-        meus.gravarNota(id, "editada")
-        assertEquals(listOf("editada"), meus.notas.first().map { it.nota.texto })
+        meus.gravar(Tipo.NOTA, Nota("editada"), id)
+        assertEquals(listOf("editada"), meus.observar(Tipo.NOTA).first().map { it.valor.texto })
     }
 
     @Test fun outroAparelhoAbreACopiaComASenha() = runBlocking {
         val pasta = Armazenamento(contexto).also { it.reavaliar() }
-        val antigo = dados(CofreDeTeste(7)).also { it.gravarNota(null, "plano de família") }
+        val antigo = dados(CofreDeTeste(7)).also { it.gravar(Tipo.NOTA, Nota("plano de família")) }
         CopiaPessoal(antigo, CofreDeTeste(7), Ajustes(contexto), pasta).definirSenha("senha da família")
         val gravada = pasta.pasta().arquivos.abrir(CopiaPessoal.ARQUIVO).use { it.readBytes() }.toString(Charsets.ISO_8859_1)
         assertFalse(gravada.contains("plano"))
@@ -82,18 +84,18 @@ class DadosTest {
         } catch (_: SenhaOuArquivoInvalido) {
         }
         assertEquals(1, copia.restaurar("senha da família"))
-        assertEquals("plano de família", novo.notas.first().single().nota.texto)
+        assertEquals("plano de família", novo.observar(Tipo.NOTA).first().single().valor.texto)
         assertFalse(copia.haCopiaParaAbrir())
     }
 
     @Test fun importarNaoTrocaONovoPeloAntigo() = runBlocking {
         val meus = dados(CofreDeTeste(7))
-        val id = meus.gravarNota(null, "antiga")
+        val id = meus.gravar(Tipo.NOTA, Nota("antiga"))
         val copia = meus.exportar()
         Thread.sleep(5)
-        meus.gravarNota(id, "nova")
+        meus.gravar(Tipo.NOTA, Nota("nova"), id)
         assertEquals(0, meus.importar(copia))
-        assertEquals("nova", meus.notas.first().single().nota.texto)
+        assertEquals("nova", meus.observar(Tipo.NOTA).first().single().valor.texto)
     }
 
     @Test fun pastaNaAreaPropriaQuandoSemPermissao() = runBlocking {

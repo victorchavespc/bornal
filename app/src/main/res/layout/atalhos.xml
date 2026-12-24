@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_widget"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/socorro"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="2"
+        android:background="@drawable/fundo_socorro"
+        android:gravity="center"
+        android:text="@string/bloco_socorro"
+        android:textAllCaps="true"
+        android:textColor="#FFFFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:id="@+id/lanterna"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:contentDescription="@string/lanterna_titulo"
+        android:padding="8dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_lanterna"
+        android:tint="#FFFFFFFF" />
+
+    <ImageView
+        android:id="@+id/ficha"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:contentDescription="@string/ficha_titulo"
+        android:padding="8dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_ficha"
+        android:tint="#FFFFFFFF" />
+</LinearLayout>

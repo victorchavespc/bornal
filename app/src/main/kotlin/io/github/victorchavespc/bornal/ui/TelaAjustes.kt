@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.acesso.Bloco
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.pasta.Disco
@@ -54,8 +55,12 @@ data class AcoesAjustes(
     val copiarTudo: () -> Unit = {},
     val removerTudo: () -> Unit = {},
     val mudarAparencia: (Aparencia) -> Unit = {},
+    /** Nulo onde o Android não deixa o app oferecer: a pessoa põe à mão. */
+    val porBloco: ((Bloco) -> Unit)? = null,
+    val porWidget: (() -> Unit)? = null,
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
+    val creditos: () -> Unit = {},
 )
 
 @Composable
@@ -68,6 +73,11 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             Column(Modifier.selectableGroup()) {
                 Aparencia.entries.forEach { opcao -> Marcador(stringResource(opcao.nome()), stringResource(opcao.explica()), opcao == dados.aparencia) { acoes.mudarAparencia(opcao) } }
             }
+        }
+        Cartao(stringResource(R.string.acesso_titulo)) {
+            Text(stringResource(R.string.acesso_texto))
+            if (acoes.porBloco == null) Text(stringResource(R.string.acesso_a_mao)) else Bloco.entries.forEach { bloco -> BotaoContorno(stringResource(R.string.acesso_bloco, stringResource(bloco.nome))) { acoes.porBloco(bloco) } }
+            if (acoes.porWidget != null) BotaoContorno(stringResource(R.string.acesso_widget), aoTocar = acoes.porWidget)
         }
         Cartao(stringResource(R.string.ajustes_atualizacao)) {
             Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(R.string.ajustes_atualizar_sozinho_texto), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
@@ -97,6 +107,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             Text(stringResource(R.string.velocidade_texto))
             BotaoContorno(stringResource(R.string.velocidade_titulo), aoTocar = acoes.velocidade)
         }
+        BotaoContorno(stringResource(R.string.creditos_titulo), aoTocar = acoes.creditos)
     }
     if (escolhendoSenha) DialogoSenha(aoCancelar = { escolhendoSenha = false }) {
         escolhendoSenha = false

@@ -17,7 +17,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.Falha
 import io.github.victorchavespc.bornal.dados.Nota
-import io.github.victorchavespc.bornal.dados.NotaGuardada
+import io.github.victorchavespc.bornal.dados.Guardado
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
@@ -83,7 +83,7 @@ class TelasTest {
     @Test fun inicioLetraGrande() = mostrar("inicio-letra-grande", fonte = 1.8f) { TelaInicio(inicio.copy(atualizacao = EstadoAtualizacao.Pronta("0.2.0")), AcoesInicio()) }
 
     @Test fun notas() = mostrar("notas") {
-        TelaNotas(listOf(NotaGuardada("1", Nota("Ponto de encontro: praça da matriz"), 1_798_000_000_000), NotaGuardada("2", Nota("Água: 3 galões na despensa"), 1_797_000_000_000)), {}, {})
+        TelaNotas(listOf(Guardado("1", Nota("Ponto de encontro: praça da matriz"), 1_798_000_000_000), Guardado("2", Nota("Água: 3 galões na despensa"), 1_797_000_000_000)), {}, {})
     }
 
     @Test fun ajustesInteiro() = mostrar("ajustes") { TelaAjustes(ajustes, AcoesAjustes()) }

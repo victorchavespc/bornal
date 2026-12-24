@@ -25,14 +25,17 @@ object Avisos {
     const val ID_COPIA = 4
     const val ID_TAREFA = 5
     private const val ID_TEMPESTADE = 6
+    private const val ID_VALIDADE = 7
     private const val ID_ALARME = 100
     private const val CANAL_ALARME = "alarme"
     private const val CANAL_TEMPESTADE = "tempestade"
+    private const val CANAL_VALIDADE = "validade"
 
     fun criarCanais(contexto: Context) = gerente(contexto).createNotificationChannels(
         listOf(
             NotificationChannel(CANAL_ATUALIZACAO, contexto.getString(R.string.canal_atualizacao), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_TAREFAS, contexto.getString(R.string.canal_tarefas), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CANAL_VALIDADE, contexto.getString(R.string.canal_validade), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_TEMPESTADE, contexto.getString(R.string.canal_tempestade), NotificationManager.IMPORTANCE_HIGH),
             NotificationChannel(CANAL_ALARME, contexto.getString(R.string.canal_alarme), NotificationManager.IMPORTANCE_HIGH).apply {
                 setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
@@ -54,6 +57,8 @@ object Avisos {
     )
 
     fun tempestade(contexto: Context, titulo: String, texto: String) = mostrar(contexto, ID_TEMPESTADE, titulo, texto, abrirApp(contexto), CANAL_TEMPESTADE)
+
+    fun validade(contexto: Context, titulo: String, texto: String) = mostrar(contexto, ID_VALIDADE, titulo, texto, abrirApp(contexto), CANAL_VALIDADE)
 
     /** Toca o som de alarme até a pessoa mexer no aviso. */
     fun alarme(contexto: Context, numero: Int, titulo: String) {

@@ -36,6 +36,8 @@ class Ajustes(contexto: Context) {
     var capitalEscolhida by Texto("capital")
     fun capital(): Capital = Capital.entries.firstOrNull { it.name == capitalEscolhida } ?: Capital.SALVADOR
 
+    var idiomaDasFrases by Texto("idioma_das_frases")
+
     /** A pessoa preferiu seguir sem dar a permissão; não insistir a cada abertura. */
     var dispensouPasta by Logico("dispensou_pasta")
     var dispensouInstalacao by Logico("dispensou_instalacao")

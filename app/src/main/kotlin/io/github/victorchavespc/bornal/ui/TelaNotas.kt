@@ -21,12 +21,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
-import io.github.victorchavespc.bornal.dados.NotaGuardada
+import io.github.victorchavespc.bornal.dados.Guardado
+import io.github.victorchavespc.bornal.dados.Nota
 import java.text.DateFormat
 import java.util.Date
 
 @Composable
-fun TelaNotas(notas: List<NotaGuardada>?, aoVoltar: () -> Unit, aoAbrir: (String?) -> Unit) {
+fun TelaNotas(notas: List<Guardado<Nota>>?, aoVoltar: () -> Unit, aoAbrir: (String?) -> Unit) {
     Tela(
         titulo = stringResource(R.string.notas_titulo),
         aoVoltar = aoVoltar,
@@ -35,7 +36,7 @@ fun TelaNotas(notas: List<NotaGuardada>?, aoVoltar: () -> Unit, aoAbrir: (String
         if (notas != null && notas.isEmpty()) Text(stringResource(R.string.notas_vazio))
         notas.orEmpty().forEach { guardada ->
             Column(Modifier.fillMaxWidth().clickable { aoAbrir(guardada.id) }.padding(vertical = 12.dp)) {
-                Text(guardada.nota.texto, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
+                Text(guardada.valor.texto, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
                 Text(
                     DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(guardada.alteradoEm)),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

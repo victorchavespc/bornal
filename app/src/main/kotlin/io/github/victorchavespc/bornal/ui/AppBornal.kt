@@ -31,11 +31,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.acesso.AcessoRapido
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.novidades
 import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.dados.Nota
+import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.Triagem
@@ -47,7 +50,7 @@ import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
 
-private object Rota {
+object Rota {
     const val PREPARAR = "preparar"
     const val INICIO = "inicio"
     const val FERRAMENTAS = "ferramentas"
@@ -56,8 +59,11 @@ private object Rota {
     const val TEMA = "tema"
     const val GUIA = "guia"
     const val NOTA = "nota"
+    const val FICHA = "uma-ficha"
+    const val MANTIMENTO = "um-mantimento"
     const val AJUSTES = "ajustes"
     const val COPIAR = "copiar"
+    const val CREDITOS = "creditos"
     const val VELOCIDADE = "velocidade"
 }
 
@@ -90,22 +96,7 @@ fun AppBornal() {
         composable(Rota.INICIO) { Inicio(guias, abrir) { abas(Rota.INICIO) } }
         composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
 
-        composable(Rota.SOCORRO) {
-            val triagem = guias?.triagem.orEmpty()
-            TelaSocorro(triagem, voltar, contexto::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }) { i ->
-                val unica = triagem[i].opcoes.singleOrNull()
-                abrir(if (unica == null) "${Rota.SOCORRO}/$i" else "${Rota.PASSOS}/${unica.guia}")
-            }
-        }
-        composable("${Rota.SOCORRO}/{situacao}") { entrada ->
-            val situacao = guias?.triagem?.getOrNull(entrada.arguments?.getString("situacao")?.toIntOrNull() ?: -1) ?: return@composable
-            TelaOpcoes(situacao, voltar) { abrir(if (it.guia == Triagem.RCP) Ferramenta.RCP.rota else "${Rota.PASSOS}/${it.guia}") }
-        }
-        composable("${Rota.PASSOS}/{guia}") { entrada ->
-            val guia = guias?.guia(entrada.arguments?.getString("guia")) ?: return@composable
-            Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) })
-        }
-        composable(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
+        telasDeSocorro({ guias }, voltar, abrir)
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
         composable(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }
@@ -125,17 +116,19 @@ fun AppBornal() {
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
             TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") }
         }
-        composable("${Rota.GUIA}/{guia}") { entrada ->
-            val guia = guias?.guia(entrada.arguments?.getString("guia")) ?: return@composable
-            LerGuia(guia, voltar) { abrir("${Rota.PASSOS}/${guia.id}") }
-        }
-
+        composable(Ferramenta.FRASES.rota) { UsarFrases(voltar) }
+        composable(Ferramenta.FICHA.rota) { UsarFichas(voltar) { id -> abrir("${Rota.FICHA}?id=${id.orEmpty()}") } }
+        composable("${Rota.FICHA}?id={id}") { entrada -> UsarFicha(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
+        composable(Ferramenta.PLANO.rota) { UsarPlano(voltar, { abrir("${Rota.GUIA}/plano-de-familia") }, contexto::enviarTexto) }
+        composable(Ferramenta.MANTIMENTOS.rota) { UsarMantimentos(voltar) { id -> abrir("${Rota.MANTIMENTO}?id=${id.orEmpty()}") } }
+        composable("${Rota.MANTIMENTO}?id={id}") { entrada -> UsarMantimento(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
         composable(Ferramenta.NOTAS.rota) {
-            val notas by remember { servicos.pessoais.notas }.collectAsStateWithLifecycle(null)
+            val notas by remember { servicos.pessoais.observar(Tipo.NOTA) }.collectAsStateWithLifecycle(null)
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
-        composable("${Rota.NOTA}?id={id}") { entrada -> Nota(entrada.arguments?.getString("id"), voltar) }
-        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }) }
+        composable("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
+        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }) }
+        composable(Rota.CREDITOS) { UsarCreditos(voltar) }
         composable(Rota.COPIAR) { Copiar(voltar) }
         composable(Rota.VELOCIDADE) { Velocidade(voltar) }
     }
@@ -260,21 +253,21 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
 }
 
 @Composable
-private fun Nota(id: String?, voltar: () -> Unit) {
+private fun EditarNota(id: String?, voltar: () -> Unit) {
     val servicos = LocalContext.current.servicos
-    val notas by remember { servicos.pessoais.notas }.collectAsStateWithLifecycle(null)
-    val inicial = if (id == null) "" else notas?.firstOrNull { it.id == id }?.nota?.texto ?: return
+    val notas by remember { servicos.pessoais.observar(Tipo.NOTA) }.collectAsStateWithLifecycle(null)
+    val inicial = if (id == null) "" else notas?.firstOrNull { it.id == id }?.valor?.texto ?: return
     TelaNota(
         inicial = inicial,
         nova = id == null,
         aoVoltar = voltar,
-        aoSalvar = { texto -> servicos.escopo.launch { servicos.pessoais.gravarNota(id, texto) }; voltar() },
+        aoSalvar = { texto -> servicos.escopo.launch { servicos.pessoais.gravar(Tipo.NOTA, Nota(texto), id) }; voltar() },
         aoApagar = { servicos.escopo.launch { servicos.pessoais.apagar(id!!) }; voltar() },
     )
 }
 
 @Composable
-private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit) {
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
@@ -331,8 +324,11 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
                 }
             },
             mudarAparencia = servicos.ajustes::mudarAparencia,
+            porBloco = if (AcessoRapido.podePedirBloco()) { bloco -> AcessoRapido.pedirBloco(contexto, bloco) } else null,
+            porWidget = if (AcessoRapido.podePedirWidget(contexto)) { { AcessoRapido.pedirWidget(contexto) } } else null,
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,
+            creditos = abrirCreditos,
         ),
     )
 }
@@ -372,10 +368,13 @@ private fun Velocidade(voltar: () -> Unit) {
             }
         },
         aoEnviar = { texto ->
-            contexto.abrir(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), null))
+            contexto.enviarTexto(texto)
         },
     )
 }
+
+/** Abre a lista de apps do Android para a pessoa escolher por onde mandar. */
+fun Context.enviarTexto(texto: String) = abrir(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), null))
 
 private fun Context.podeInstalar() = packageManager.canRequestPackageInstalls()
 

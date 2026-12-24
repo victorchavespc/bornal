@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class BornalApp : Application() {
+open class BornalApp : Application() {
     lateinit var servicos: Servicos
         private set
 

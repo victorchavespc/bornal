@@ -60,7 +60,7 @@ class SocorroTelasTest {
 
     @Test fun triagem() {
         var escolhida = -1
-        mostrar(Aparencia.AUTOMATICA) { TelaSocorro(guias.triagem, {}, {}, {}) { escolhida = it } }
+        mostrar(Aparencia.AUTOMATICA) { TelaSocorro(guias.triagem, {}, {}, {}, {}) { escolhida = it } }
         fotografar("socorro")
         regra.onNodeWithText("Engasgou").performScrollTo().performClick()
         assertEquals("Engasgou", guias.triagem[escolhida].titulo)

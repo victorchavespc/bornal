@@ -16,17 +16,19 @@ import com.google.crypto.tink.signature.Ed25519Parameters
 import com.google.crypto.tink.signature.Ed25519PrivateKey
 import com.google.crypto.tink.signature.Ed25519PublicKey
 import com.google.crypto.tink.signature.SignatureConfig
+import com.google.crypto.tink.streamingaead.StreamingAeadConfig
 import com.google.crypto.tink.util.Bytes
 import com.google.crypto.tink.util.SecretBytes
 import java.security.GeneralSecurityException
 import java.security.MessageDigest
 import java.util.Base64
 
-/** Tudo de cifra e assinatura das conversas vem da Tink, do Google: HPKE (X25519, HKDF-SHA256, AES-256-GCM) e Ed25519. */
-private object Tink {
+/** Tudo de cifra e assinatura das conversas e do cofre vem da Tink, do Google: HPKE (X25519, HKDF-SHA256, AES-256-GCM), Ed25519 e AES-256-GCM em pedaços. */
+internal object Tink {
     init {
         SignatureConfig.register()
         HybridConfig.register()
+        StreamingAeadConfig.register()
     }
 
     val HPKE: HpkeParameters = HpkeParameters.builder().setKemId(HpkeParameters.KemId.DHKEM_X25519_HKDF_SHA256).setKdfId(HpkeParameters.KdfId.HKDF_SHA256)

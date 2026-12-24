@@ -1,0 +1,43 @@
+# Passos do Modo Pane. Cada linha repete, palavra por palavra, um passo ou item do guia citado, que traz a fonte.
+# hora | título da etapa
+# - guia | texto
+
+0 | Agora
+- desastres/primeiras-72-horas | Saia do perigo: fogo, água, fio, gás, parede rachada.
+- desastres/primeiras-72-horas | Mande mensagem curta para a família: onde está e como está.
+- agua/quanto-guardar | 4 litros por pessoa por dia, para beber, cozinhar e higiene básica.
+- desastres/falta-de-energia | Encha garrafas e baldes: a bomba do prédio e da rua pode parar.
+- desastres/falta-de-energia | Não abra a geladeira: ela segura 4 horas. Congelador cheio, 48.
+- energia-e-comunicacao/bateria-por-dias | Ligue o modo avião. Desligue Wi-Fi, Bluetooth, dados e GPS.
+- energia-e-comunicacao/bateria-por-dias | Baixe o brilho ao mínimo e deixe a tela apagar em 15 segundos.
+- energia-e-comunicacao/bateria-por-dias | Combine horários: ligue o sinal 5 minutos por hora e mande mensagem de texto.
+
+4 | Depois de 4 horas
+- comida/sem-geladeira | Passou de 4 horas: ponha carne, leite e sobras em caixa térmica com gelo.
+- comida/sem-geladeira | Coma primeiro o que está na geladeira, depois o do congelador, por fim o seco e enlatado.
+- energia-e-comunicacao/radio | Ouça 10 minutos por hora e desligue.
+- pessoas/vizinhos | Bata em cada porta e marque quem respondeu.
+
+12 | Primeira noite
+- desastres/primeiras-72-horas | Escolha o cômodo mais seguro para todos dormirem.
+- desastres/falta-de-energia | Use lanterna, não vela.
+- desastres/primeiras-72-horas | Não use gerador, carvão ou fogareiro dentro de casa.
+- desastres/primeiras-72-horas | Façam turnos para dormir.
+
+24 | Segundo dia
+- desastres/primeiras-72-horas | Conte água, comida, remédio e bateria. Divida pelos dias.
+- desastres/falta-de-energia | Jogue fora o que ficou sem frio. Remédio de geladeira: pergunte antes de usar.
+- agua/tornar-potavel | Conte 5 minutos depois que levantar fervura.
+- desastres/primeiras-72-horas | Cuide do banheiro e do lixo: doença vem daí.
+- energia-e-comunicacao/carregar-sem-rede | Carregador portátil. Um de 10.000 mAh enche um celular comum perto de 2 vezes.
+
+48 | Terceiro dia
+- comida/racionar | Conte tudo e divida pelos dias que podem faltar.
+- agua/quanto-guardar | Não corte a água de beber. Beba o que precisa hoje e procure mais para amanhã.
+- comida/sem-geladeira | Congelado que ainda tem cristais de gelo pode voltar ao congelador ou ser cozido.
+- pessoas/vizinhos | Dividam: feridos, água, comida, crianças, vigia e notícia.
+
+72 | Depois de 72 horas
+- desastres/primeiras-72-horas | Decidam: ficar ou sair. Saia de dia e avise para onde vai.
+- pessoas/evacuacao | Casa de parente fora da área, primeiro. Depois, abrigo da prefeitura: ligue 199.
+- pessoas/evacuacao | Deixe bilhete na porta com data e destino.

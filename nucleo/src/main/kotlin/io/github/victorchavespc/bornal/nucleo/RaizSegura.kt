@@ -1,0 +1,164 @@
+package io.github.victorchavespc.bornal.nucleo
+
+import java.io.File
+import java.io.FileOutputStream
+import java.io.InputStream
+import java.io.OutputStream
+import java.nio.file.Files
+import java.security.DigestOutputStream
+import java.security.MessageDigest
+
+/** Lançada quando um caminho sairia da pasta permitida. */
+class CaminhoRecusado(motivo: String) : SecurityException(motivo)
+
+/** Resultado de uma gravação: o que de fato foi para o disco. */
+data class Gravado(val tamanho: Long, val sha256: String)
+
+/**
+ * Único ponto de acesso a arquivos do Bornal.
+ *
+ * Toda leitura, gravação e exclusão recebe um caminho relativo e é recusada se sair de [raiz],
+ * seja por "..", caminho absoluto ou atalho (link simbólico). A pasta Bornal é uma instância;
+ * um arquivo ou disco que a pessoa escolheu é outra, com a própria raiz.
+ */
+class RaizSegura(raiz: File) {
+    val raiz: File = raiz.canonicalFile
+
+    /** Converte um caminho relativo em arquivo, ou lança [CaminhoRecusado]. */
+    fun resolver(relativo: String): File {
+        val partes = validar(relativo)
+        val arquivo = File(raiz, partes.joinToString("/"))
+        val real = arquivo.canonicalFile
+        // O caminho real segue atalhos: se algum levar para fora, a comparação falha aqui.
+        if (!real.path.startsWith(raiz.path.trimEnd('/') + "/")) {
+            throw CaminhoRecusado("O caminho sai da pasta permitida")
+        }
+        return arquivo
+    }
+
+    fun existe(relativo: String): Boolean = resolver(relativo).exists()
+
+    fun abrir(relativo: String): InputStream = resolver(relativo).inputStream()
+
+    fun criarPasta(relativo: String): File {
+        val pasta = resolver(relativo)
+        if (!pasta.isDirectory && !pasta.mkdirs() && !pasta.isDirectory) {
+            throw java.io.IOException("Não foi possível criar a pasta $relativo")
+        }
+        return pasta
+    }
+
+    /** Grava em arquivo temporário e só troca no fim: queda de energia nunca deixa arquivo pela metade. */
+    fun gravar(relativo: String, escrever: (OutputStream) -> Unit): Gravado {
+        val destino = resolver(relativo)
+        val temporario = resolver("$relativo$SUFIXO_PARCIAL")
+        destino.parentFile?.let { if (!it.isDirectory && !it.mkdirs() && !it.isDirectory) throw java.io.IOException("Pasta indisponível") }
+        val resumo = MessageDigest.getInstance("SHA-256")
+        try {
+            FileOutputStream(temporario).use { saida ->
+                DigestOutputStream(saida.buffered(TAMANHO_BLOCO), resumo).also {
+                    escrever(it)
+                    it.flush()
+                }
+                saida.fd.sync()
+            }
+            promover(temporario, destino)
+        } catch (erro: Throwable) {
+            temporario.delete()
+            throw erro
+        }
+        return Gravado(destino.length(), resumo.digest().paraHex())
+    }
+
+    fun gravarTexto(relativo: String, texto: String): Gravado =
+        gravar(relativo) { it.write(texto.toByteArray(Charsets.UTF_8)) }
+
+    /** Troca o arquivo definitivo pelo temporário já conferido. */
+    fun promover(deRelativo: String, paraRelativo: String) = promover(resolver(deRelativo), resolver(paraRelativo))
+
+    private fun promover(de: File, para: File) {
+        // rename substitui o destino de uma vez só no Android e no Linux.
+        if (!de.renameTo(para)) throw java.io.IOException("Não foi possível concluir a gravação de ${para.name}")
+    }
+
+    /** Apaga arquivo ou pasta. Um atalho é apagado, mas o que está do outro lado dele não. */
+    fun apagar(relativo: String): Boolean = apagarSemSeguirAtalho(resolverSemSeguir(relativo))
+
+    /** Apaga a raiz inteira. Usado só por "Remover tudo". */
+    fun apagarTudo(): Boolean = apagarSemSeguirAtalho(raiz)
+
+    fun tamanho(relativo: String): Long = medir(resolver(relativo))
+
+    fun tamanhoTotal(): Long = medir(raiz)
+
+    /** Caminhos relativos de todos os arquivos, sem seguir atalhos. */
+    fun listar(relativo: String? = null): List<String> {
+        val inicio = if (relativo == null) raiz else resolver(relativo)
+        val achados = mutableListOf<String>()
+        percorrer(inicio) { achados += it.path.removePrefix(raiz.path).trimStart('/') }
+        return achados.sorted()
+    }
+
+    fun sha256(relativo: String, aoLer: (Long) -> Unit = {}): String {
+        val resumo = MessageDigest.getInstance("SHA-256")
+        abrir(relativo).use { entrada ->
+            val bloco = ByteArray(TAMANHO_BLOCO)
+            var total = 0L
+            while (true) {
+                val lidos = entrada.read(bloco)
+                if (lidos < 0) break
+                resumo.update(bloco, 0, lidos)
+                total += lidos
+                aoLer(total)
+            }
+        }
+        return resumo.digest().paraHex()
+    }
+
+    private fun resolverSemSeguir(relativo: String): File {
+        val partes = validar(relativo)
+        // A pasta que contém o item precisa estar dentro; o próprio item pode ser um atalho a apagar.
+        if (partes.size > 1) resolver(partes.dropLast(1).joinToString("/"))
+        return File(raiz, partes.joinToString("/"))
+    }
+
+    private fun validar(relativo: String): List<String> {
+        if (relativo.isEmpty()) throw CaminhoRecusado("Caminho vazio")
+        if (relativo.length > 1024) throw CaminhoRecusado("Caminho longo demais")
+        if (relativo.any { it == '\\' || it.isISOControl() }) throw CaminhoRecusado("Caractere não permitido no caminho")
+        if (relativo.startsWith("/")) throw CaminhoRecusado("Caminho absoluto não é permitido")
+        val partes = relativo.split("/")
+        if (partes.any { it.isEmpty() || it == "." || it == ".." }) throw CaminhoRecusado("Trecho não permitido no caminho")
+        return partes
+    }
+
+    private fun medir(arquivo: File): Long {
+        var total = 0L
+        percorrer(arquivo) { total += it.length() }
+        return total
+    }
+
+    private fun percorrer(arquivo: File, visitar: (File) -> Unit) {
+        if (Files.isSymbolicLink(arquivo.toPath())) return
+        if (arquivo.isDirectory) arquivo.listFiles()?.forEach { percorrer(it, visitar) }
+        else if (arquivo.isFile) visitar(arquivo)
+    }
+
+    private fun apagarSemSeguirAtalho(arquivo: File): Boolean {
+        if (!Files.isSymbolicLink(arquivo.toPath()) && arquivo.isDirectory) {
+            arquivo.listFiles()?.forEach { apagarSemSeguirAtalho(it) }
+        }
+        return Files.deleteIfExists(arquivo.toPath())
+    }
+
+    companion object {
+        const val SUFIXO_PARCIAL = ".parcial"
+        private const val TAMANHO_BLOCO = 1 shl 17
+    }
+}
+
+fun ByteArray.paraHex(): String = joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+private val HEX_SHA256 = Regex("[0-9a-f]{64}")
+
+fun String.ehSha256(): Boolean = HEX_SHA256.matches(this)

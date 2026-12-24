@@ -1,0 +1,28 @@
+# Arquivo mínimo de propósito: tudo acontece em scripts/ci. Mude os scripts, não este arquivo.
+name: Mapas
+on:
+  schedule:
+    - cron: '17 6 3 * *'
+  workflow_dispatch:
+    inputs:
+      estado:
+        description: 'Sigla do estado (vazio: todos os ativos)'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: mapas
+  cancel-in-progress: false
+jobs:
+  mapas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/ci/mapas.sh
+        env:
+          ESTADO: ${{ inputs.estado }}
+          GH_TOKEN: ${{ github.token }}

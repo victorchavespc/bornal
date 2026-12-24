@@ -1,0 +1,28 @@
+# compilação
+.gradle/
+build/
+local.properties
+captures/
+.cxx/
+.kotlin/
+# editores
+.idea/
+*.iml
+.DS_Store
+# nunca publicar
+*.apk
+*.aab
+*.apks
+*.p12
+*.pfx
+*.jks
+*.keystore
+assinatura*
+*.zim
+*.pmtiles
+*.rd5
+*.mbtiles
+*.litertlm
+*.osm.pbf
+/dados-locais/
+saida/

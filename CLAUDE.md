@@ -1,0 +1,45 @@
+# Bornal: regras permanentes
+
+App Android nativo de sobrevivência, em português do Brasil, que funciona inteiro sem internet.
+Leia, nesta ordem: este arquivo, `ESTADO.md` (o que está feito e o próximo passo) e `ESPECIFICACAO.md` (o pedido completo).
+Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTADO.md`.
+
+## Conversa
+- Português do Brasil, curto, sem jargão. O usuário lê em tela de celular e só tem o celular.
+- Decisão técnica é sua: escolha, registre o motivo em uma linha em `ESTADO.md` (seção Decisões) e siga.
+- Só pare para o que apenas o usuário pode fazer (segredo, permissão, gasto). Enquanto espera, avance em outra parte.
+- Fim de fase: publique a versão, diga em até 8 itens o que testar no aparelho e siga para a próxima.
+
+## Honestidade
+- Só marque como pronto o que foi testado. Parcial: diga o que falta. Função inexistente não aparece na tela.
+- Atualize `ESTADO.md` a cada entrega.
+
+## Nunca
+- Nunca mude o pacote `io.github.victorchavespc.bornal` nem a chave de assinatura. O `versionCode` sempre cresce.
+- Nunca coloque no repositório (é público): APK, mapas, modelos, livros, chaves, senhas ou dados pessoais.
+- Nunca copie nome, ícone, textos, visual ou código do app Hardtack.
+- Nunca publique versão se o teste de atualização falhar.
+- Nunca grave fora da pasta `/storage/emulated/0/Bornal`, salvo o que o Android exige na área interna.
+- Nunca acesse arquivo sem passar pela classe única de acesso, que recusa caminho fora de Bornal.
+- Nunca entregue a pasta `pessoal` por Farol, Passar adiante ou cópia entre aparelhos.
+- Nunca ponha rastreamento, anúncio ou conta. Rede só em download, atualização e no que o usuário ligar.
+
+## Conteúdo de saúde e segurança
+- Só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR).
+- Cada guia traz fontes com link, data da consulta e situação da revisão. Fontes divergentes: use a brasileira e cite.
+- Sem fonte, não publique o passo. Confirme cada telefone de emergência em fonte oficial.
+- Enquanto um profissional não revisar: "Conteúdo ainda não revisado por profissional".
+
+## Técnica
+- Versões fixas em `gradle/libs.versions.toml`. minSdk 29, targetSdk 37, compileSdk 37.2.
+- `scripts/ambiente.sh` prepara qualquer sessão (SDK do Android e JDK 21).
+- O espelho `https://maven-central.storage-download.googleapis.com/maven2/` vem antes do Maven Central, que devolve 404 e 429 falsos na nuvem.
+- Os arquivos de `.github/workflows` são mínimos e só chamam `scripts/ci/*`. Mude os scripts, não os workflows.
+- Releases são criadas dentro do Actions. Pacotes de mapa usam `make_latest=false`: "latest" é sempre o app.
+- Textos de tela em `res/values/strings.xml` (português é o padrão), para permitir outros idiomas.
+- Commits pequenos, com a compilação passando. A publicação funciona a partir da `main` e da branch de trabalho da sessão.
+
+## Módulos
+- `app`: Android, telas e serviços.
+- `nucleo`: Kotlin puro, sem Android. Caminhos seguros, índice, manifesto de versão, cifra. Testável em qualquer máquina.
+- `roteador`: Java, cópia do BRouter (MIT, commit ddceb13). Não edite: ver `roteador/ORIGEM.md`.

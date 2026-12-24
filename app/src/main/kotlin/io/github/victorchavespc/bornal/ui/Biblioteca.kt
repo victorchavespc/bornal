@@ -266,7 +266,9 @@ private fun UsarArquivo(origem: Origem, lugar: Int, voltar: () -> Unit, abrir: (
             }
         }
     }
-    DisposableEffect(aberto) { onDispose { (aberto as? Aberto.Pdf)?.pdf?.close() } }
+    val deAgora = aberto
+    // O valor guardado aqui é o que fecha: ler [aberto] na saída fecharia o PDF que acabou de abrir.
+    DisposableEffect(deAgora) { onDispose { (deAgora as? Aberto.Pdf)?.pdf?.close() } }
     val guardar: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = { if (origem.dentro.isEmpty()) BotaoGuardar(origem.arquivo) }
     when (val atual = aberto) {
         null -> TelaLivre(nome, voltar) { Text(stringResource(R.string.arquivo_abrindo), Modifier.padding(16.dp)) }

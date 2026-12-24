@@ -64,6 +64,9 @@ class ArquivosDeProvaTest {
               try { new EventSource('https://$FORA/j').onerror = nada } catch (e) {}
               try { const s = document.createElement('script'); s.src = 'https://$FORA/k.js'; document.body.append(s) } catch (e) {}
               try { new Worker(URL.createObjectURL(new Blob(["fetch('https://$FORA/l').catch(() => {})"]))) } catch (e) {}
+              try { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = 'https://$FORA'; document.head.append(l) } catch (e) {}
+              try { const s = document.createElement('script'); s.type = 'speculationrules'; s.text = JSON.stringify({prefetch: [{urls: ['https://$FORA/m'], eagerness: 'immediate'}], prerender: [{urls: ['https://$FORA/n'], eagerness: 'immediate'}]}); document.head.append(s) } catch (e) {}
+              try { const c = new RTCPeerConnection({iceServers: [{urls: 'turn:$FORA?transport=tcp', username: 'a', credential: 'b'}]}); c.createDataChannel('x'); c.createOffer().then(o => c.setLocalDescription(o)) } catch (e) {}
               document.getElementById('fim').textContent = 'Tentativas feitas';
             </script>
         """.trimIndent()

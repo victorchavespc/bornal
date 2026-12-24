@@ -68,12 +68,16 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.EntradaDoZip
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.NoDoZip
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.Closeable
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Moldura das telas que cuidam da própria rolagem. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -92,6 +96,7 @@ fun TelaLivre(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.
 class PdfAberto(descritor: ParcelFileDescriptor) : Closeable {
     private val pdf = PdfRenderer(descritor)
     private val trava = Mutex()
+    private val fechado = AtomicBoolean(false)
     val paginas: Int = pdf.pageCount
 
     /** Altura dividida pela largura. */
@@ -112,7 +117,11 @@ class PdfAberto(descritor: ParcelFileDescriptor) : Closeable {
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     suspend fun contem(numero: Int, texto: String): Boolean = trava.withLock { withContext(Dispatchers.IO) { pdf.openPage(numero).use { it.searchText(texto).isNotEmpty() } } }
 
-    override fun close() = pdf.close()
+    /** Espera a folha que está sendo desenhada: fechar no meio derruba o app. */
+    @OptIn(DelicateCoroutinesApi::class)
+    override fun close() {
+        if (fechado.compareAndSet(false, true)) GlobalScope.launch(Dispatchers.IO) { trava.withLock { pdf.close() } }
+    }
 
     private companion object {
         const val MAIOR_LARGURA = 2400

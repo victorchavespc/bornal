@@ -56,6 +56,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Gravar trilha e navegar seguram a atualização do app, como SOCORRO e Farol.
 - O R8 precisa manter as classes do zstd-jni inteiras: o código nativo acha os campos pelo nome. Só o emulador mostrou.
 
+- O navegador embutido abre conexões que o filtro do app não vê (preconnect, páginas adiantadas, voz e vídeo). Todas vão para uma porta morta do próprio aparelho, e voz e vídeo são retirados da página antes de ela começar.
+- Livro .zim posto na pasta por fora do app entra no índice depois de conferido. Documento solto não entra: pode ser particular.
+- A resposta da IA passa por uma conferência sem IA: cada frase precisa existir na fonte citada, com os mesmos números, a mesma proibição e a mesma condição. O que não passa não aparece.
+- A IA escreve sempre a palavra mais provável, sem sorteio: a mesma pergunta dá a resposta que foi avaliada.
+
 ## Fase 0: base
 | Função | Situação |
 |---|---|
@@ -63,19 +68,19 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | em andamento: gerada e conferida; falta o usuário criar o segredo ASSINATURA |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
-| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | em andamento: escrito; confirmar no Actions |
-| Teste de atualização por cima da versão anterior | em andamento: escrito, inclusive com o app se trocando sozinho; confirmar no Actions |
+| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | em andamento: roda nos dois; a última rodada reprovou livro, mapa e Farol, já corrigidos; confirmar no próximo envio |
+| Teste de atualização por cima da versão anterior | pronto: passou no Android 10 e no 17, inclusive com o app se trocando sozinho |
 | Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; o usuário precisa registrar antes de instalar o primeiro APK |
-| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | em andamento: escrito; confirmar no emulador e no S26 |
+| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |
 | Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |
-| Área própria do app quando a permissão for negada | em andamento: testado sem aparelho; confirmar no emulador |
-| Cópia cifrada automática em Bornal/pessoal | em andamento: testado sem aparelho; confirmar no emulador |
-| Reconhecer pasta copiada de outro aparelho | em andamento: testado sem aparelho; confirmar no emulador |
+| Área própria do app quando a permissão for negada | pronto: passou nos dois emuladores |
+| Cópia cifrada automática em Bornal/pessoal | pronto: gravada e aberta com a senha nos dois emuladores |
+| Reconhecer pasta copiada de outro aparelho | pronto: desinstalar, instalar de novo e abrir com a senha passou nos dois emuladores |
 | Copiar tudo (com aviso de FAT32) | parcial: lógica testada; aviso de FAT32 testado no Actions com disco real; falta testar no S26 com disco USB-C |
 | Remover tudo | em andamento: escrito; confirmar no S26 |
 | Teste de velocidade em Ajustes | parcial: mede leitura do jeito que IA, busca e mapa leem; trocar pelos motores reais quando existirem |
-| Atualização automática do app | em andamento: escrito; confirmar no emulador e no S26 |
+| Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
 | Atualização separada de livros, mapas, rotas e IA | parcial: mapas e rotas mostram "Atualizar" quando sai versão nova; faltam livros e IA |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
 | Primeiro APK e segunda versão entrando sozinha | não iniciado |
@@ -147,14 +152,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 4: Perguntar
 | Função | Situação |
 |---|---|
-| Modelos Gemma 4 E4B e E2B, com troca e importação | não iniciado |
-| Resposta só com fontes e citação numerada | não iniciado |
+| Modelos Gemma 4 E4B e E2B, com troca e importação | em andamento: motor e escolha do modelo escritos; falta a tela |
+| Resposta só com fontes e citação numerada | em andamento: busca, pedido e conferência das respostas prontos e testados; falta a tela |
 | Guia fixo de SOCORRO antes da IA em emergência | não iniciado |
 | Histórico de perguntas | não iniciado |
 | Pergunta e resposta por voz | não iniciado |
 | Tradutor local | não iniciado |
 | Foto para ler rótulo, placa ou bula | não iniciado |
-| Avaliação com 60 perguntas ou mais | não iniciado |
+| Avaliação com 60 perguntas ou mais | em andamento: 69 perguntas; o E2B teve 61 de 68 certas e nenhuma perigosa; falta o E4B e rodar no Actions |
 
 ## Fase 5: pessoas
 | Função | Situação |

@@ -40,7 +40,13 @@ tasks.test {
     inputs.property("zim", providers.environmentVariable("BORNAL_ZIM").orElse(""))
     // Mapas de verdade, para conferir rota e nome de rua: BORNAL_MAPAS aponta uma pasta com ruas.pmtiles, lugares.db e os .rd5.
     inputs.property("mapas", providers.environmentVariable("BORNAL_MAPAS").orElse(""))
+    // A avaliação da IA lê e escreve fora da compilação: com ela ligada, os testes rodam sempre.
+    val avaliacao = providers.environmentVariable("BORNAL_AVALIACAO").orElse("")
+    inputs.property("avaliacao", avaliacao)
+    outputs.upToDateWhen { avaliacao.get().isEmpty() }
     val perfis = rootProject.layout.projectDirectory.dir("app/src/main/assets/rotas/perfis")
     inputs.dir(perfis).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("bornal.perfis", perfis.asFile.path)
 }
+
+kotlin.sourceSets.test { kotlin.srcDir("src/prova/kotlin") }

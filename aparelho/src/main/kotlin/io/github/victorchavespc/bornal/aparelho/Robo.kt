@@ -91,20 +91,29 @@ class Robo {
     }
 
     /** O mapa é uma figura só para o leitor de tela: confere pela foto se há desenho nele, e não um fundo liso. */
-    fun verMapaDesenhado() {
+    fun verMapaDesenhado() = verNaFoto("mapa", 25..50, 10..70) { it.size >= 12 }
+
+    /** O mapa-múndi só tem duas cores: mar e terra, cada uma com um bom pedaço da tela. */
+    fun verMundo() = verNaFoto("mundo", 12..55, 2..98) { cores -> cores.values.sorted().takeLast(2).let { it.size == 2 && it.first() >= cores.values.sum() / 10 } }
+
+    /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
+    fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
+
+    /** Tira fotos até a área pedida, em porcentagem da tela, ter as cores que se espera. */
+    private fun verNaFoto(nome: String, altura: IntRange, largura: IntRange, certo: (Map<Int, Int>) -> Boolean) {
         val fim = SystemClock.uptimeMillis() + 30_000
-        var cores = 0
+        var cores = emptyMap<Int, Int>()
         do {
             aparelho.waitForIdle()
             val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
-            if (foto != null) cores = buildSet {
-                for (y in foto.height * 25 / 100..foto.height * 50 / 100 step 4) for (x in foto.width / 10..foto.width * 7 / 10 step 4) add(foto.getPixel(x, y))
-            }.size
-            if (cores >= 12) return
+            if (foto != null) cores = buildMap {
+                for (y in foto.height * altura.first / 100..foto.height * altura.last / 100 step 4) for (x in foto.width * largura.first / 100..foto.width * largura.last / 100 step 4) merge(foto.getPixel(x, y), 1, Int::plus)
+            }
+            if (certo(cores)) return
             SystemClock.sleep(500)
         } while (SystemClock.uptimeMillis() < fim)
-        fotografar("falhou-mapa")
-        error("O mapa não apareceu: só $cores cores na tela")
+        fotografar("falhou-$nome")
+        error("Não apareceu na tela: $nome. Cores: ${cores.entries.sortedByDescending { it.value }.take(5).map { "%08x".format(it.key) to it.value }}, ${cores.size} no total")
     }
 
     fun fotografar(nome: String) {

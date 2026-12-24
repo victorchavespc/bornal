@@ -102,16 +102,23 @@ fun AppBornal() {
         }
     }
     val abas: @Composable (String) -> Unit = { atual -> Abas(atual, trocarAba) }
+    // Volta ao mapa que já está aberto por baixo. Trocar de aba traria de volta a própria lista de onde a pessoa saiu.
+    val abrirMapa: () -> Unit = {
+        if (!navegacao.popBackStack(Rota.MAPA, inclusive = false)) navegacao.navigate(Rota.MAPA) {
+            popUpTo(Rota.INICIO) { saveState = true }
+            launchSingleTop = true
+        }
+    }
     NavHost(navegacao, startDestination = inicio) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
-        composable(Rota.INICIO) { Inicio(guias, abrir, abrirMapa = { trocarAba(Rota.MAPA) }) { abas(Rota.INICIO) } }
+        composable(Rota.INICIO) { Inicio(guias, abrir, abrirMapa) { abas(Rota.INICIO) } }
         composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
 
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDoFarol(voltar, abrir)
-        telasDoMapa(voltar, abrir, abrirMapa = { trocarAba(Rota.MAPA) }) { abas(Rota.MAPA) }
+        telasDoMapa(voltar, abrir, abrirMapa) { abas(Rota.MAPA) }
         telasDeSocorro({ guias }, voltar, abrir) { abrir(rotaDoSoro(it)) }
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }

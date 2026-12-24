@@ -201,6 +201,9 @@ arquivos() {
   [ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"
   adb shell am force-stop $PACOTE
   adb shell am start -W -n $PACOTE/.MainActivity | tee "$SAIDA/abertura.txt" | grep TotalTime
+  # O passo seguinte desinstala: espera o app acabar de abrir e o fecha, senão ele some no meio da partida.
+  timeout 60 bash -c "until adb shell dumpsys window | grep mCurrentFocus | grep -q '$PACOTE/'; do sleep 1; done" || falha "O app não abriu"
+  sleep 3; adb shell am force-stop $PACOTE
 }
 
 passo "1. Primeira abertura e todas as telas" telas

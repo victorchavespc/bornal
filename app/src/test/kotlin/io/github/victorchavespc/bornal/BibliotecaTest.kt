@@ -12,6 +12,7 @@ import io.github.victorchavespc.bornal.biblioteca.Situacao
 import io.github.victorchavespc.bornal.nucleo.Baixador
 import io.github.victorchavespc.bornal.nucleo.Conexao
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
+import io.github.victorchavespc.bornal.nucleo.LivroDeProva
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.TipoDeArquivo
 import io.github.victorchavespc.bornal.nucleo.TipoItem
@@ -71,6 +72,23 @@ class BibliotecaTest {
         // A busca única acha o arquivo dentro do projeto.
         app.servicos.biblioteca.acervo.first { lista -> lista.orEmpty().any { it.versao == "2026-02" } }
         assertEquals(listOf("leia.md"), app.servicos.biblioteca.procurarCodigo("LEIA").single().resultados.map { it.titulo })
+    }
+
+    @Test fun livroPostoNaPastaEntraNoIndiceDepoisDeConferido() = runBlocking<Unit> {
+        val armazenamento = app.servicos.armazenamento
+        armazenamento.reavaliar()
+        app.servicos.biblioteca
+        val livro = LivroDeProva.montar(linkedMapOf("Abrigo" to "Folhas secas."), zstd = false)
+        val pasta = armazenamento.pasta()
+        pasta.arquivos.gravar("biblioteca/bom.zim") { it.write(livro) }
+        // Cópia que parou no meio, documento solto e lixo em outra pasta não entram.
+        pasta.arquivos.gravar("biblioteca/ruim.zim") { it.write(livro.copyOf().also { b -> b[b.size - 1] = (b[b.size - 1] + 1).toByte() }) }
+        pasta.arquivos.gravar("biblioteca/documentos/meu.txt") { it.write("x".toByteArray()) }
+        pasta.arquivos.gravar("mapas/solto.zim") { it.write(livro) }
+        armazenamento.medir()
+        val estado = kotlinx.coroutines.withTimeout(20_000) { armazenamento.estado.first { e -> e!!.indice.itens.any { it.caminho == "biblioteca/bom.zim" } }!! }
+        assertEquals(listOf("biblioteca/bom.zim"), estado.indice.itens.filter { it.tipo != TipoItem.APP }.map { it.caminho })
+        assertTrue(pasta.conferir(completo = true).isEmpty())
     }
 
     @Test fun falhaFicaNaTelaENadaEntraNoIndice() = runBlocking<Unit> {

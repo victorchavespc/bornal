@@ -50,6 +50,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.ContextCompat
+import androidx.webkit.ProxyConfig
+import androidx.webkit.ProxyController
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Paginas
@@ -115,8 +120,8 @@ fun TelaLeitor(
                 factory = { contexto ->
                     criarTela(contexto, abrirLivro, { escuro }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it })?.also { nova ->
                         nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
-                        if (memoria.isEmpty || nova.restoreState(memoria) == null) nova.loadUrl(endereco(primeira))
                         tela = nova
+                        SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(primeira)) }
                     } ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
                 },
                 update = { vista ->
@@ -175,7 +180,34 @@ private const val ESTILO_ESCURO = "<style>html{filter:invert(1) hue-rotate(180de
 /** Sem conexão com nada de fora, mesmo que a página tente por código. */
 private const val SO_O_LIVRO = "default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' data: blob:; form-action 'self'; webrtc 'block'"
 
-/** Nulo quando o aparelho está sem o componente que mostra páginas. */
+/**
+ * O filtro de pedidos não vê tudo: o navegador abre conexões por conta própria (preconnect, páginas adiantadas, conversa por voz e vídeo).
+ * Aqui elas são mandadas para uma porta do próprio aparelho que nenhum app pode abrir. O que o livro responde não passa por ela.
+ */
+private object SemSaida {
+    private const val LUGAR_NENHUM = "http://127.0.0.1:9"
+    /** Voz e vídeo entre navegadores não usam esse desvio: saem de cena antes de a página começar. */
+    private const val SEM_CONVERSA = "for (const nome of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'WebTransport']) delete window[nome];"
+    private var trancado = false
+
+    val possivel: Boolean get() = WebViewFeature.isFeatureSupported(WebViewFeature.PROXY_OVERRIDE)
+
+    /** Nenhuma página abre antes de a tranca valer. */
+    fun trancar(contexto: Context, depois: () -> Unit) {
+        if (trancado) return depois()
+        val regra = ProxyConfig.Builder().addProxyRule(LUGAR_NENHUM).removeImplicitRules().build()
+        ProxyController.getInstance().setProxyOverride(regra, ContextCompat.getMainExecutor(contexto)) { trancado = true; depois() }
+    }
+
+    /** Falso no navegador embutido antigo demais: aí o livro abre sem código nenhum. */
+    fun semConversa(tela: WebView): Boolean {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) return false
+        WebViewCompat.addDocumentStartJavaScript(tela, SEM_CONVERSA, setOf("*"))
+        return true
+    }
+}
+
+/** Nulo quando o aparelho está sem o componente que mostra páginas, ou com um que não dá para trancar. */
 @SuppressLint("SetJavaScriptEnabled")
 private fun criarTela(
     contexto: Context, abrirLivro: () -> Paginas, escuro: () -> Boolean, aoMudarPagina: (String, String) -> Unit,
@@ -186,7 +218,8 @@ private fun criarTela(
     } catch (_: RuntimeException) {
         return null
     }
-    val codigo = runCatching { abrirLivro().precisaDeCodigo }.getOrDefault(false)
+    if (!SemSaida.possivel) return null
+    val codigo = SemSaida.semConversa(tela) && runCatching { abrirLivro().precisaDeCodigo }.getOrDefault(false)
     tela.settings.apply {
         javaScriptEnabled = codigo
         domStorageEnabled = codigo

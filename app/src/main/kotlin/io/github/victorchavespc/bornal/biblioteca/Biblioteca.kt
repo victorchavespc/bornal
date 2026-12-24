@@ -1,8 +1,11 @@
 package io.github.victorchavespc.bornal.biblioteca
 
+import android.util.Log
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.LivroAberto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.nucleo.Zim
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.EstadoPasta
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
@@ -31,6 +35,29 @@ class Biblioteca(private val armazenamento: Armazenamento, private val arquivos:
 
     /** Nulo enquanto a pasta ainda não foi lida. */
     val acervo: StateFlow<List<Livro>?> = armazenamento.estado.filterNotNull().map(::listar).flowOn(Dispatchers.IO).stateIn(escopo, SharingStarted.Eagerly, null)
+
+    /** Livros que falharam na conferência, com o tamanho que tinham: talvez ainda estivessem sendo copiados. */
+    private val recusados = HashMap<String, Long>()
+
+    init { escopo.launch(Dispatchers.IO) { armazenamento.estado.filterNotNull().collect(::adotar) } }
+
+    /** Livro posto na pasta por fora do app entra no índice depois de conferido: só o que está no índice vai para o Farol e para outros aparelhos. */
+    private suspend fun adotar(estado: EstadoPasta) {
+        val pasta = estado.pasta.arquivos
+        val conhecidos = estado.indice.itens.map { it.caminho }.toSet()
+        for (caminho in pasta.listar(PASTA)) {
+            if (caminho in conhecidos || tipo(caminho) != TipoItem.BIBLIOTECA) continue
+            try {
+                val tamanho = pasta.tamanho(caminho)
+                if (recusados[caminho] == tamanho) continue
+                if (!Zim(arquivos.bytes(caminho)).use { it.integro() }) { recusados[caminho] = tamanho; continue }
+                val livro = abrir(caminho)
+                armazenamento.incluir(ItemIndice(caminho, TipoItem.BIBLIOTECA, livro.data, livro.titulo.ifEmpty { caminho.substringAfterLast('/') }, tamanho, pasta.sha256(caminho)))
+            } catch (erro: IOException) {
+                Log.w("BornalLivros", "Livro da pasta fora do índice", erro)
+            }
+        }
+    }
 
     private fun listar(estado: EstadoPasta): List<Livro> {
         val pasta = estado.pasta

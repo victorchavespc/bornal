@@ -151,6 +151,7 @@ class LeBiblioteca {
 
         tocar("manual.pdf")
         ver("Página 1 de 2")
+        verFolha()
         fotografar("65-pdf")
         voltar()
         tocar("projeto.zip")
@@ -197,7 +198,7 @@ class AbreMapa {
         abrir()
         tocar("Mapa")
         ver("Falta o mapa do seu estado")
-        verMapaDesenhado()
+        verMundo()
         fotografar("80-mundo")
         tocar("Baixar mapas")
         fotografar("81-baixar-sem-internet")

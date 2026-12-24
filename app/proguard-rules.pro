@@ -2,3 +2,6 @@
 
 # O código nativo do Zstandard acha os campos destas classes pelo nome. Sem isto, abrir um livro derruba o app.
 -keep class com.github.luben.zstd.** { *; }
+
+# O mesmo vale para a IA: o código nativo chama e monta estas classes pelo nome.
+-keep class com.google.ai.edge.litertlm.** { *; }

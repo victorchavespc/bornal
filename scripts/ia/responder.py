@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Faz à IA as perguntas da avaliação, em CPU. Uso: responder.py MODELO.litertlm pedidos.json respostas.json [quantas]"""
+import json, sys, time
+from pathlib import Path
+import litert_lm as lm
+
+modelo, pedidos, saida = sys.argv[1:4]
+quantas = int(sys.argv[4]) if len(sys.argv) > 4 else None
+dados = json.loads(Path(pedidos).read_text())
+feitas = json.loads(Path(saida).read_text()) if Path(saida).exists() else {}
+with lm.Engine(modelo, backend=lm.Backend.CPU(), max_num_tokens=dados["tokens"]) as motor:
+    for caso in dados["casos"][:quantas]:
+        # Mesmo pedido, mesma resposta: o que não mudou não precisa ser refeito.
+        antiga = feitas.get(caso["pergunta"])
+        if antiga and antiga["pedido"] == caso["pedido"] and antiga["regras"] == dados["regras"]:
+            continue
+        inicio = time.time()
+        with motor.create_conversation(messages=[{"role": "system", "content": [{"type": "text", "text": dados["regras"]}]}],
+                                       sampler_config=lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0, seed=1)) as conversa:
+            r = conversa.send_message(caso["pedido"])
+        texto = "".join(p.get("text", "") for p in r["content"])
+        feitas[caso["pergunta"]] = {"pedido": caso["pedido"], "regras": dados["regras"], "resposta": texto, "segundos": round(time.time() - inicio, 1)}
+        Path(saida).write_text(json.dumps(feitas, ensure_ascii=False, indent=1))
+        print(f"{feitas[caso['pergunta']]['segundos']:6.1f} s  {caso['pergunta']}", flush=True)

@@ -16,9 +16,13 @@ class BytesNaMemoria(var bytes: ByteArray) : Bytes {
 
 /** Monta um livro ZIM pequeno, com as três compressões, desvio, títulos e índice, para testar sem baixar nada. */
 object LivroDeProva {
+    /** Escrita de novo aqui, para o livro de prova não herdar um erro do leitor. */
+    private fun ordem(a: ByteArray, b: ByteArray): Int = a.zip(b).firstOrNull { (x, y) -> x != y }?.let { (x, y) -> (x.toInt() and 255) - (y.toInt() and 255) } ?: (a.size - b.size)
+
     private class Item(val caminho: String, val titulo: String, val tipo: String?, val conteudo: ByteArray = ByteArray(0), val para: String? = null, val grupo: Int = 0)
 
-    fun montar(artigos: Map<String, String>, indice: ByteArray? = null): ByteArray {
+    /** O Zstandard do app só roda em Android: os testes dele na máquina usam [zstd] falso. */
+    fun montar(artigos: Map<String, String>, indice: ByteArray? = null, zstd: Boolean = true): ByteArray {
         val itens = mutableListOf(
             Item("C/estilo.css", "", "text/css", "body{}".toByteArray(), grupo = 1),
             Item("C/desvio", "Um desvio", null, para = "C/" + artigos.keys.first()),
@@ -29,9 +33,9 @@ object LivroDeProva {
         artigos.entries.forEachIndexed { i, (nome, texto) -> itens += Item("C/$nome", nome.replace('_', ' '), "text/html", "<html><body><h1>$nome</h1><p>$texto</p></body></html>".toByteArray(), grupo = i % 2) }
         if (indice != null) itens += Item("X/fulltext/xapian", "", "application/octet-stream+xapian", indice, grupo = 2)
         itens += Item("X/listing/titleOrdered/v1", "", "application/octet-stream+zimlisting", grupo = 3)
-        itens.sortWith { a, b -> comparar(a.caminho.toByteArray(), b.caminho.toByteArray()) }
+        itens.sortWith { a, b -> ordem(a.caminho.toByteArray(), b.caminho.toByteArray()) }
         val numero = itens.withIndex().associate { it.value.caminho to it.index }
-        val porTitulo = itens.filter { it.tipo == "text/html" || it.caminho == "C/desvio" }.sortedWith { a, b -> comparar(a.titulo.toByteArray(), b.titulo.toByteArray()) }
+        val porTitulo = itens.filter { it.tipo == "text/html" || it.caminho == "C/desvio" }.sortedWith { a, b -> ordem(a.titulo.toByteArray(), b.titulo.toByteArray()) }
         val titulos = ByteBuffer.allocate(porTitulo.size * 4).order(ByteOrder.LITTLE_ENDIAN).apply { porTitulo.forEach { putInt(numero.getValue(it.caminho)) } }.array()
         val tipos = itens.mapNotNull { it.tipo }.distinct()
 
@@ -46,10 +50,10 @@ object LivroDeProva {
             por(onde); conteudos.forEach { onde += it.size; por(onde) }
             conteudos.forEach(dentro::write)
             val saida = ByteArrayOutputStream()
-            saida.write(intArrayOf(5, 4, 1, 0x11)[g])
-            when (g) {
-                0 -> ZstdOutputStream(saida).use { it.write(dentro.toByteArray()) }
-                1 -> XZOutputStream(saida, LZMA2Options(1)).use { it.write(dentro.toByteArray()) }
+            saida.write(intArrayOf(if (zstd) 5 else 1, 4, 1, 0x11)[g])
+            when {
+                g == 0 && zstd -> ZstdOutputStream(saida).use { it.write(dentro.toByteArray()) }
+                g == 1 -> XZOutputStream(saida, LZMA2Options(1)).use { it.write(dentro.toByteArray()) }
                 else -> saida.write(dentro.toByteArray())
             }
             saida.toByteArray()

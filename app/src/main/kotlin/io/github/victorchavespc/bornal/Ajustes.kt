@@ -41,6 +41,25 @@ class Ajustes(contexto: Context) {
         _farolDocumentos.value = ligado
     }
 
+    /** Caminho do modelo de IA escolhido; nulo deixa o app escolher. */
+    private val _modeloDaIa = MutableStateFlow(guardado.getString("modelo_da_ia", null))
+    val modeloDaIa: StateFlow<String?> = _modeloDaIa
+    fun mudarModeloDaIa(caminho: String?) {
+        guardado.edit { putString("modelo_da_ia", caminho) }
+        _modeloDaIa.value = caminho
+    }
+
+    /** O jeito de rodar a IA que está sendo tentado. Vai para o disco na hora: se o app cair, é assim que ele sabe o porquê. */
+    var iaTentando: String?
+        get() = guardado.getString("ia_tentando", null)
+        set(valor) { if (valor != iaTentando) guardado.edit(commit = true) { putString("ia_tentando", valor) } }
+
+    /** A placa de vídeo deste aparelho derrubou o app com a IA: usar só o processador. */
+    var iaSemPlaca by Logico("ia_sem_placa")
+
+    /** Idiomas do tradutor, como "de,para". */
+    var idiomasDoTradutor by Texto("idiomas_do_tradutor")
+
     /** Fila de downloads, para continuar depois de fechar o app ou reiniciar o celular. */
     var filaDeDownloads by Texto("fila_de_downloads")
 

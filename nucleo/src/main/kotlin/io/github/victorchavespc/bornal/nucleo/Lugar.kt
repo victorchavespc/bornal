@@ -23,6 +23,13 @@ data class Lugar(val latitude: Double, val longitude: Double) {
         if (latitude !in -80.0..84.0) return null
         val fuso = (floor((longitude + 180) / 6).toInt() + 1).coerceAtMost(60)
         val faixa = "CDEFGHJKLMNPQRSTUVWXX"[floor((latitude + 80) / 8).toInt()]
+        val (leste, norte) = metrosUtm(fuso) ?: return null
+        return "$fuso$faixa ${leste.toLong()} ${norte.toLong()}"
+    }
+
+    /** Leste e norte, em metros, no [fuso] pedido. */
+    internal fun metrosUtm(fuso: Int): Pair<Double, Double>? {
+        if (latitude !in -80.0..84.0) return null
         val a = 6378137.0; val f = 1 / 298.257223563; val k0 = 0.9996
         val e2 = f * (2 - f); val el2 = e2 / (1 - e2)
         val fi = Math.toRadians(latitude); val dl = Math.toRadians(longitude - (fuso * 6 - 183))
@@ -33,7 +40,7 @@ data class Lugar(val latitude: Double, val longitude: Double) {
         val leste = k0 * n * (aa + (1 - t + c) * a2 * aa / 6 + (5 - 18 * t + t * t + 72 * c - 58 * el2) * a2 * a2 * aa / 120) + 500_000
         val norte = k0 * (m + n * tan(fi) * (a2 / 2 + (5 - t + 9 * c + 4 * c * c) * a2 * a2 / 24 + (61 - 58 * t + t * t + 600 * c - 330 * el2) * a2 * a2 * a2 / 720)) +
             if (latitude < 0) 10_000_000 else 0
-        return "$fuso$faixa ${leste.toLong()} ${norte.toLong()}"
+        return leste to norte
     }
 
     private fun gms(valor: Double, positivo: String, negativo: String): String {

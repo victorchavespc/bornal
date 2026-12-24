@@ -87,6 +87,8 @@ class Servicos(app: Application) {
     val guias: StateFlow<GuiasDoApp?> = _guias
 
     fun iniciar() {
+        // Arquivo posto na pasta por outro app, por cabo ou pelo Quick Share aparece ao voltar para cá.
+        presenca.aoEntrarNaTela = { escopo.launch { armazenamento.medir() } }
         presenca.aoSairDaTela = {
             atualizador.tentarInstalarDepois()
             escopo.launch { copiaPessoal.gravarSeMudou() }
@@ -109,13 +111,14 @@ class Presenca : Application.ActivityLifecycleCallbacks {
     val ocupacoes: StateFlow<Set<Ocupacao>> = _ocupacoes
     val naTela: Boolean get() = visiveis > 0
     var aoSairDaTela: () -> Unit = {}
+    var aoEntrarNaTela: () -> Unit = {}
 
     fun ocupar(ocupacao: Ocupacao) = _ocupacoes.update { it + ocupacao }
 
     fun liberar(ocupacao: Ocupacao) = _ocupacoes.update { it - ocupacao }
 
     override fun onActivityStarted(activity: Activity) {
-        visiveis++
+        if (visiveis++ == 0) aoEntrarNaTela()
     }
 
     override fun onActivityStopped(activity: Activity) {

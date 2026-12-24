@@ -65,7 +65,7 @@ class Armazenamento(private val contexto: Context) {
     suspend fun livre(): Long = withContext(Dispatchers.IO) { pasta().arquivos.raiz.usableSpace }
 
     suspend fun medir() = withContext(Dispatchers.IO) {
-        _estado.value?.let { publicar(it.pasta, it.pastaUnica) }
+        trava.withLock { _estado.value?.let { publicar(it.pasta, it.pastaUnica) } }
     }
 
     private fun publicar(pasta: PastaBornal, unica: Boolean) {

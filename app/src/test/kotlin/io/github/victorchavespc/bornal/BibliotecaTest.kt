@@ -89,6 +89,16 @@ class BibliotecaTest {
         downloads.cancelar("teste"); assertTrue(downloads().fila.value.isEmpty())
     }
 
+    /** Posto por cabo, por outro app ou pelo Quick Share, com o Bornal já aberto. */
+    @Test fun arquivoPostoNaPastaApareceAoVoltarParaATela() = runBlocking<Unit> {
+        val servicos = app.servicos
+        servicos.armazenamento.reavaliar()
+        servicos.biblioteca.acervo.first { it != null }
+        java.io.File(servicos.armazenamento.pasta().arquivos.raiz, "biblioteca/mapa.txt").writeText("chegou agora")
+        org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).use { it.create().start() }
+        kotlinx.coroutines.withTimeout(10_000) { servicos.biblioteca.acervo.first { lista -> lista.orEmpty().any { it.caminho == "biblioteca/mapa.txt" } } }
+    }
+
     @Test fun guardaArquivoDeForaEAchaPeloTexto() = runBlocking<Unit> {
         val servicos = app.servicos
         servicos.armazenamento.reavaliar()

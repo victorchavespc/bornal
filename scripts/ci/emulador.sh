@@ -13,6 +13,9 @@ scripts/ambiente.sh
 SDK="$(sed -n 's/^sdk.dir=//p' local.properties)"
 export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
 PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+# O avdmanager segue XDG_CONFIG_HOME e o emulador não: sem isto, um cria onde o outro não procura.
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 # Todo comando no aparelho tem prazo: emulador travado vira erro com registro, não uma rodada parada.
 adb() { timeout "${PRAZO:-180}" "$SDK/platform-tools/adb" "$@"; }
 aviso() { printf '\n== %s (aos %s min)\n' "$*" "$((SECONDS / 60))"; }
@@ -52,13 +55,18 @@ emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics
 EMULADOR=$!
 encerrar() {
   local codigo=$?
+  if ! PRAZO=10 adb get-state >/dev/null 2>&1; then tail -20 "$SAIDA/emulador.txt"; kill "$EMULADOR" 2>/dev/null || true; exit "$codigo"; fi
   adb logcat -d >"$SAIDA/logcat.txt" 2>/dev/null || true
   adb pull /sdcard/Android/data/$PACOTE.aparelho/files "$SAIDA/telas" >/dev/null 2>&1 || true
   adb emu kill >/dev/null 2>&1 || kill "$EMULADOR" 2>/dev/null || true
   exit "$codigo"
 }
 trap encerrar EXIT
-PRAZO=420 adb wait-for-device || falha "O emulador não apareceu"
+until PRAZO=10 adb get-state >/dev/null 2>&1; do
+  kill -0 "$EMULADOR" 2>/dev/null || falha "O emulador fechou ao ligar"
+  [ $SECONDS -lt 1500 ] || falha "O emulador não apareceu"
+  sleep 2
+done
 timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
 adb root >/dev/null; adb wait-for-device
 timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'

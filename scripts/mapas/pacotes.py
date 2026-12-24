@@ -13,6 +13,8 @@ import re
 import sys
 
 LIMITE = 2_000_000_000
+# Aumente quando satelite.py mudar o resultado: a cena é a mesma, mas a foto precisa ser baixada de novo.
+RECEITA = 2
 ESTADOS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "estados.json"), encoding="utf-8"))
 
 
@@ -27,7 +29,7 @@ def esperados(sigla, versao):
     for cidade, dados in estado["satelite"].items():
         # A imagem só muda quando a cena muda: assim ninguém baixa de novo todo mês a mesma foto.
         data = re.search(r"_(\d{4})(\d{2})\d{2}_", dados["cenas"][-1]["id"])
-        cena = f"{data[1]}-{data[2]}"
+        cena = f"{data[1]}-{data[2]}.{RECEITA}"
         yield f"mapa/satelite-{cidade}", f"satelite-{cidade}-{cena}.pmtiles", f"mapas/satelite-{cidade}-{cena}.pmtiles", f"Satélite: {dados['nome']}", "MAPA", "satelite"
 
 
@@ -43,8 +45,8 @@ def listar(pasta, anterior, saida, sigla, versao, endereco):
     for identidade, arquivo, caminho, nome, tipo, parte in esperados(sigla, versao):
         url, local = f"{endereco}/{arquivo}", os.path.join(pasta, arquivo)
         if not os.path.exists(local):
-            # Só a imagem de satélite pode vir da lista anterior, com o mesmo nome e a mesma soma.
-            if parte != "satelite" or url not in conhecidos:
+            # O que não foi refeito agora segue como estava na lista anterior, com o mesmo nome e a mesma soma.
+            if url not in conhecidos:
                 sys.exit(f"Faltou gerar {arquivo}")
             pacotes.append(conhecidos[url])
             continue
@@ -56,7 +58,7 @@ def listar(pasta, anterior, saida, sigla, versao, endereco):
             sys.exit(f"{arquivo}: encolheu de {tamanhos[identidade]} para {tamanho}")
         with open(local, "rb") as aberto:
             soma = hashlib.file_digest(aberto, "sha256").hexdigest()
-        data = re.search(r"\d{4}-\d{2}", arquivo)[0]
+        data = re.search(r"\d{4}-\d{2}(\.\d+)?(?=\.)", arquivo)[0]
         pacotes.append({"id": identidade, "nome": nome, "tipo": tipo, "versao": data, "url": url, "tamanho": tamanho, "caminho": caminho, "sha256": soma, "parte": parte})
     estado = ESTADOS[sigla]
     novos = {p["id"] for p in pacotes}

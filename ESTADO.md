@@ -47,6 +47,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - App mais novo recebido de outro Bornal passa pela mesma conferência de assinatura da atualização pela internet.
 - MapLibre 13 com OpenGL, sem rede: mapa-múndi dentro do APK e pacotes PMTiles lidos direto da pasta.
 - O mapa-múndi é feito no Actions e o APK o busca na compilação, com SHA-256 fixo em `gradle/mundo.properties`: mapa não entra no repositório.
+- A foto de satélite é transparente fora da cidade, para as ruas continuarem aparecendo. Ao mudar `satelite.py`, aumente RECEITA em `pacotes.py`.
+- `ESTADO=BA:falta` na rodada Mapas gera só o que ainda não está na lista.
 - Lugares em SQLite com índice de texto, um banco por estado: busca rápida sem carregar o mapa.
 - Hospital com soro que não casou pelo CNES continua na lista, com a posição marcada como aproximada ou só da cidade.
 - O estado da Bahia vem de download.openstreetmap.fr, que já separa por estado.
@@ -134,11 +136,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Mapa-múndi dentro do APK | em andamento: gerado e embutido; confirmar no emulador |
-| Pacotes por estado gerados no Actions todo mês | em andamento: escrito, com índice e SHA-256; confirmar a primeira rodada da Bahia |
+| Pacotes por estado gerados no Actions todo mês | pronto para a Bahia: 13 arquivos na Release `mapas`, com índice e SHA-256; os outros estados ficam para a Fase 7 |
 | Ruas da Bahia | em andamento: desenho conferido fora do app com dados reais; confirmar no emulador |
 | Lugares e busca por nome, rua ou coordenada | em andamento: testado sem aparelho; confirmar no emulador |
 | Hospitais com soro antiveneno | em andamento: lista oficial cruzada com o CNES, ligada aos guias de picada; confirmar no emulador |
-| Satélite de Itaberaba e Salvador | em andamento: escrito; confirmar a rodada no Actions e a tela no S26 |
+| Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
 | Navegação a pé, de bicicleta e de carro | em andamento: rota, avisos, desvio e recálculo testados sem aparelho com mapas reais; confirmar no emulador e, com voz e em movimento, no S26 |
 | Marcadores, trilha, GPX e S Pen | em andamento: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 

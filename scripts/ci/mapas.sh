@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gera os pacotes de mapa por estado e publica na Release "mapas", sempre com make_latest=false.
-# ESTADO vazio: todos os de scripts/mapas/estados.json. ESTADO=mundo: o mapa-múndi que vai dentro do APK.
+# ESTADO vazio: todos os de scripts/mapas/estados.json. ESTADO=BA:falta gera só o que ainda não está na lista. ESTADO=mundo: o mapa-múndi que vai dentro do APK.
 source "$(dirname "$0")/comum.sh"
 REPO="${GITHUB_REPOSITORY:-victorchavespc/bornal}"
 ETIQUETA=mapas
@@ -73,31 +73,38 @@ PY
 gerar_estado() { # sigla
   local uf="${1,,}" pasta="$CASA/$1" anterior=- arquivo parte nome
   mkdir -p "$pasta/prontos"
+  ja_tem() { [ "$anterior" != - ] && grep -q "/$1\"" "$anterior"; }
+  pular() { [ "$SO_FALTA" = 1 ] && ja_tem "$1"; }
   if na_release | grep "^mapas.json" >/dev/null; then
     gh release download "$ETIQUETA" --repo "$REPO" --pattern mapas.json --output "$pasta/anterior.json"
     anterior="$pasta/anterior.json"
   fi
 
-  aviso "$1: ruas"
-  "$PMTILES" extract "$PLANETA" "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles" --bbox="$(dado "$1" caixa)" --maxzoom=14
-  "$PMTILES" verify "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles"
+  if ! pular "ruas-$uf-$VERSAO.pmtiles"; then
+    aviso "$1: ruas"
+    "$PMTILES" extract "$PLANETA" "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles" --bbox="$(dado "$1" caixa)" --maxzoom=14
+    "$PMTILES" verify "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles"
+  fi
 
-  aviso "$1: lugares e hospitais com soro"
-  baixar "$(dado "$1" osm)" "$pasta/estado.osm.pbf"
-  baixar "$(dado "$1" soro)" "$pasta/soro.pdf"
-  [ -s "$CASA/cnes.zip" ] || baixar https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_csv.zip "$CASA/cnes.zip"
-  py soro "$pasta/soro.pdf" "$CASA/cnes.zip" "$FERRAMENTAS/posicoes.json" "$pasta/soro.json" "$(dado "$1" soro)" "$(date -u +%Y-%m-%d)"
-  py lugares "$pasta/estado.osm.pbf" "$pasta/prontos/lugares-$uf-$VERSAO.db" "$VERSAO" "$pasta/soro.json"
+  if ! pular "lugares-$uf-$VERSAO.db"; then
+    aviso "$1: lugares e hospitais com soro"
+    baixar "$(dado "$1" osm)" "$pasta/estado.osm.pbf"
+    baixar "$(dado "$1" soro)" "$pasta/soro.pdf"
+    [ -s "$CASA/cnes.zip" ] || baixar https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_csv.zip "$CASA/cnes.zip"
+    py soro "$pasta/soro.pdf" "$CASA/cnes.zip" "$FERRAMENTAS/posicoes.json" "$pasta/soro.json" "$(dado "$1" soro)" "$(date -u +%Y-%m-%d)"
+    py lugares "$pasta/estado.osm.pbf" "$pasta/prontos/lugares-$uf-$VERSAO.db" "$VERSAO" "$pasta/soro.json"
+  fi
 
   py pacotes nomes "$1" "$VERSAO" >"$pasta/nomes.txt"
   while read -r arquivo parte; do
     case "$parte" in
       rotas)
+        if pular "$arquivo"; then continue; fi
         nome="${arquivo#rota-}"; nome="${nome%-"$VERSAO".rd5}"
         baixar "https://brouter.de/brouter/segments4/$nome.rd5" "$pasta/prontos/$arquivo" ;;
       satelite)
-        if [ "$anterior" != - ] && grep -q "/$arquivo\"" "$anterior"; then echo "Satélite sem mudança: $arquivo"; continue; fi
-        nome="${arquivo#satelite-}"; nome="${nome%-????-??.pmtiles}"
+        if ja_tem "$arquivo"; then echo "Satélite sem mudança: $arquivo"; continue; fi
+        nome="${arquivo#satelite-}"; nome="${nome%-????-??.*.pmtiles}"
         aviso "$1: satélite, $nome"
         dado "$1" satelite "$nome" >"$pasta/$nome.json"
         py satelite "$pasta/$nome.json" "$pasta/prontos/$arquivo" </dev/null
@@ -108,7 +115,7 @@ gerar_estado() { # sigla
   aviso "$1: publicando"
   mkdir "$pasta/lista"
   py pacotes lista "$pasta/prontos" "$anterior" "$pasta/lista/mapas.json" "$1" "$VERSAO" "https://github.com/$REPO/releases/download/$ETIQUETA"
-  enviar "$pasta"/prontos/*
+  if [ -n "$(ls "$pasta/prontos")" ]; then enviar "$pasta"/prontos/*; fi
   # A lista vai por último: ela só cita o que já está no ar.
   enviar "$pasta/lista/mapas.json"
   na_release | cut -f1 | py pacotes sobras "$pasta/lista/mapas.json" "$anterior" >"$pasta/sobras.txt"
@@ -119,5 +126,7 @@ gerar_estado() { # sigla
 }
 
 if [ "${ESTADO:-}" = mundo ]; then gerar_mundo; exit 0; fi
+SO_FALTA=0; ESTADO="${ESTADO:-}"
+if [ "$ESTADO" != "${ESTADO%:falta}" ]; then SO_FALTA=1; ESTADO="${ESTADO%:falta}"; fi
 if [ -n "${ESTADO:-}" ]; then SIGLAS="${ESTADO^^}"; else SIGLAS="$(python3 -c 'import json,sys; print(*json.load(open(sys.argv[1])))' "$FERRAMENTAS/estados.json")"; fi
 for sigla in $SIGLAS; do gerar_estado "$sigla"; done

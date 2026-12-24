@@ -1,0 +1,215 @@
+package io.github.victorchavespc.bornal
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.victorchavespc.bornal.biblioteca.Baixa
+import io.github.victorchavespc.bornal.biblioteca.Situacao
+import io.github.victorchavespc.bornal.dados.Guardado
+import io.github.victorchavespc.bornal.dados.Marcador
+import io.github.victorchavespc.bornal.dados.TrilhaGuardada
+import io.github.victorchavespc.bornal.mapa.DadosDosLugares
+import io.github.victorchavespc.bornal.mapa.EstadoDaLista
+import io.github.victorchavespc.bornal.mapa.LugarNoMapa
+import io.github.victorchavespc.bornal.mapa.Precisao
+import io.github.victorchavespc.bornal.mapa.Soro
+import io.github.victorchavespc.bornal.mapa.TipoDeLugar
+import io.github.victorchavespc.bornal.mapa.TipoDeSoro
+import io.github.victorchavespc.bornal.mapa.TrilhaEmCurso
+import io.github.victorchavespc.bornal.mapa.Viagem
+import io.github.victorchavespc.bornal.nucleo.Andamento
+import io.github.victorchavespc.bornal.nucleo.EstadoNoMapa
+import io.github.victorchavespc.bornal.nucleo.FalhaDeRota
+import io.github.victorchavespc.bornal.nucleo.Instrucao
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
+import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.nucleo.Manobra
+import io.github.victorchavespc.bornal.nucleo.Pacote
+import io.github.victorchavespc.bornal.nucleo.PontoDeTrilha
+import io.github.victorchavespc.bornal.nucleo.RotaImpossivel
+import io.github.victorchavespc.bornal.nucleo.RotaPronta
+import io.github.victorchavespc.bornal.nucleo.SituacaoNaRota
+import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.nucleo.Transporte
+import io.github.victorchavespc.bornal.nucleo.Trilha
+import io.github.victorchavespc.bornal.ui.AcoesBiblioteca
+import io.github.victorchavespc.bornal.ui.AcoesMapa
+import io.github.victorchavespc.bornal.ui.AcoesMeusLugares
+import io.github.victorchavespc.bornal.ui.AcoesPerto
+import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.DadosBaixarMapas
+import io.github.victorchavespc.bornal.ui.DadosMapa
+import io.github.victorchavespc.bornal.ui.DadosPerto
+import io.github.victorchavespc.bornal.ui.Desenho
+import io.github.victorchavespc.bornal.ui.Partida
+import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
+import io.github.victorchavespc.bornal.ui.TelaMapa
+import io.github.victorchavespc.bornal.ui.TelaMeusLugares
+import io.github.victorchavespc.bornal.ui.TelaPerto
+import io.github.victorchavespc.bornal.ui.TemaBornal
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+
+/** As telas do mapa. O mapa em si, que precisa de placa de vídeo, é conferido no emulador; aqui fica um fundo liso no lugar. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
+class MapaTelasTest {
+    @get:Rule val regra = createComposeRule()
+
+    private val aqui = Lugar(-12.5276, -40.3070)
+    private val hospital = LugarNoMapa(
+        "Hospital Regional de Exemplo", TipoDeLugar.HOSPITAL, Lugar(-12.5350, -40.2990), "Itaberaba", "Rua do Exemplo, 100, Centro", "(75) 0000-0000",
+        soro = Soro(setOf(TipoDeSoro.JARARACA, TipoDeSoro.CASCAVEL, TipoDeSoro.ESCORPIAO), Precisao.ENDERECO, "", ""),
+    )
+    private val farmacia = LugarNoMapa("Farmácia de Exemplo", TipoDeLugar.FARMACIA, Lugar(-12.5290, -40.3050), "Itaberaba", horario = "Seg a sáb, 7h às 20h")
+    private val pontos = listOf(aqui, Lugar(-12.5300, -40.3030), hospital.lugar)
+    private val rota = RotaPronta(Transporte.CARRO, pontos, listOf(Instrucao(1, Manobra.DIREITA, rua = "Avenida do Exemplo"), Instrucao(2, Manobra.CHEGADA)), floatArrayOf(0f, 90f, 260f), 42)
+    private val viagem = Viagem(hospital.lugar, hospital.nome, Transporte.CARRO, rota)
+
+    private fun mostrar(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f, tela: @Composable () -> Unit) {
+        regra.setContent {
+            val densidade = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
+        }
+        regra.onRoot().captureRoboImage("build/telas/m-$nome.png")
+    }
+
+    private fun mapa(nome: String, dados: DadosMapa, acoes: AcoesMapa = AcoesMapa(), aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f) =
+        mostrar(nome, aparencia, fonte) { TelaMapa(dados, acoes) { Box(it.background(if (aparencia == Aparencia.AUTOMATICA) Color(0xFFE3EAD2) else Color(0xFF1B211B))) } }
+
+    @Test fun semMapa() {
+        var pediu = false
+        mapa("vazio", DadosMapa(semMapa = true), AcoesMapa(baixar = { pediu = true }))
+        regra.onNodeWithText("Baixar mapas").performClick()
+        assertEquals(true, pediu)
+        regra.onNodeWithText("© OpenStreetMap").assertIsDisplayed()
+    }
+
+    @Test fun comFiltros() {
+        var aberta = false
+        mapa("filtros", DadosMapa(filtros = setOf(TipoDeLugar.FARMACIA), satelite = false, posicao = aqui, seguindo = true, aproximar = true, rumoDoMapa = 40.0), AcoesMapa(verLista = { aberta = true }))
+        regra.onNodeWithText("Lista dos mais perto").performClick()
+        assertEquals(true, aberta)
+        regra.onNodeWithContentDescription("Voltar o norte para cima").assertIsDisplayed()
+    }
+
+    @Test fun lugarEscolhido() {
+        val feito = mutableListOf<String>()
+        mapa("lugar", DadosMapa(escolhido = hospital, posicao = aqui, soro = true), AcoesMapa(ir = { feito += "ir" }, ligar = { feito += it }))
+        regra.onNodeWithText("Ligue antes: o estoque muda.").assertIsDisplayed()
+        regra.onNodeWithText("Ir até lá").performClick()
+        regra.onNodeWithText("Ligar").performClick()
+        assertEquals(listOf("ir", "(75) 0000-0000"), feito)
+    }
+
+    @Test fun lugarComLetraGrande() = mapa("lugar-grande", DadosMapa(escolhido = hospital, posicao = aqui), aparencia = Aparencia.VERMELHA, fonte = 1.6f)
+
+    @Test fun busca() {
+        var escolhido: LugarNoMapa? = null
+        mapa("busca", DadosMapa(consulta = "exemplo", achados = listOf(hospital, farmacia), posicao = aqui), AcoesMapa(escolher = { escolhido = it }), Aparencia.ESCURA)
+        regra.onNodeWithText("Farmácia de Exemplo").performClick()
+        assertEquals(farmacia, escolhido)
+    }
+
+    @Test fun caminho() {
+        val trocas = mutableListOf<Transporte>()
+        mapa("caminho", DadosMapa(viagem = viagem, posicao = aqui), AcoesMapa(transporte = { trocas += it }))
+        regra.onNodeWithContentDescription("A pé").performClick()
+        assertEquals(listOf(Transporte.PE), trocas)
+        regra.onNodeWithText("Começar").assertIsDisplayed()
+    }
+
+    @Test fun caminhoSemMapa() {
+        mapa("caminho-sem-mapa", DadosMapa(viagem = viagem.copy(rota = null, falha = RotaImpossivel(FalhaDeRota.FALTA_MAPA, listOf("W40_S15")))))
+        regra.onNodeWithText("Faltam os mapas de caminhos desta região.").assertIsDisplayed()
+    }
+
+    @Test fun navegando() {
+        val andamento = Andamento(SituacaoNaRota.NO_CAMINHO, aqui, 120.0, rota.instrucoes[0], 240.0, 1_150.0, 230f, null)
+        mapa("navegando", DadosMapa(viagem = viagem.copy(andando = true, andamento = andamento), posicao = aqui, seguindo = true, satelite = true))
+        regra.onNodeWithText("Vire à direita, Avenida do Exemplo").assertIsDisplayed()
+        regra.onNodeWithContentDescription("Calar a voz").assertIsDisplayed()
+        regra.onNodeWithText("© OpenStreetMap, INPE").assertIsDisplayed()
+    }
+
+    @Test fun chegou() = mapa("chegou", DadosMapa(viagem = viagem.copy(chegou = true)), aparencia = Aparencia.ESCURA)
+
+    @Test fun esperandoOGps() = mapa("esperando", DadosMapa(esperandoGps = true))
+
+    @Test fun gravandoTrilha() = mapa("gravando", DadosMapa(gravando = TrilhaEmCurso("a", "Trilha", 0, Trilha(listOf(pontos.mapIndexed { i, p -> PontoDeTrilha(p, 300.0, 1_000L + i * 600_000L) })), false), posicao = aqui))
+
+    @Test fun desenhando() {
+        var cor = ""
+        mapa("desenhando", DadosMapa(desenho = Desenho("#d81b8c", false, true)), AcoesMapa(mudarCor = { cor = it }))
+        regra.onNodeWithText("Azul").performClick()
+        assertEquals("#1769c9", cor)
+    }
+
+    @Test fun hospitaisComSoro() {
+        var tipo: TipoDeSoro? = null
+        val dados = DadosPerto(true, null, lugares = listOf(hospital, hospital.copy(nome = "Hospital da Serra", telefone = "", soro = hospital.soro!!.copy(precisao = Precisao.CIDADE, suprido = "Recebe de Seabra"))), partida = Partida(aqui, null), dados = DadosDosLugares("2026-12", "2026-08-31", "https://www.gov.br/saude/lista"))
+        mostrar("soro") { TelaPerto(dados, AcoesPerto(escolherSoro = { tipo = it })) }
+        regra.onNodeWithText("Coral").performScrollTo().performClick()
+        assertEquals(TipoDeSoro.CORAL, tipo)
+        regra.onNodeWithText("Lista do Ministério da Saúde com data de 31/08/2026. Posições pelo CNES, pelo OpenStreetMap ou pelo endereço.").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun maisPertoSemPosicao() {
+        val cidade = LugarNoMapa("Itaberaba", TipoDeLugar.CIDADE, aqui)
+        var escolhida: LugarNoMapa? = null
+        mostrar("perto-cidade", Aparencia.ESCURA) { TelaPerto(DadosPerto(false, tipos = setOf(TipoDeLugar.FARMACIA), cidades = listOf(cidade)), AcoesPerto(escolherCidade = { escolhida = it })) }
+        assertNull(escolhida)
+        regra.onNode(hasSetTextAction()).performTextInput("itab")
+        regra.onNodeWithText("Itaberaba").performClick()
+        assertEquals(cidade, escolhida)
+    }
+
+    private fun pacote(id: String, nome: String, parte: String, tamanho: Long) = Pacote(id, nome, if (parte == "rotas") TipoItem.ROTA else TipoItem.MAPA, "2026-12", "https://exemplo.invalid/$id", tamanho, "mapas/$id", parte = parte)
+
+    @Test fun baixarMapas() {
+        val ruas = pacote("ruas-ba", "Ruas da Bahia", "base", 242_000_000); val lugares = pacote("lugares-ba", "Lugares da Bahia", "base", 31_000_000)
+        val caminhos = pacote("W40_S15", "Caminhos", "rotas", 14_000_000); val foto = pacote("satelite-itaberaba", "Satélite de Itaberaba", "satelite", 60_000_000)
+        val lista = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.4, -37.3, -8.5), listOf(ruas, lugares, caminhos, foto).map { it.id })), listOf(ruas, lugares, caminhos, foto))
+        val pedidos = mutableListOf<List<String>>()
+        mostrar("baixar") { TelaBaixarMapas(DadosBaixarMapas(EstadoDaLista.Pronta(lista), emptyList(), emptyList(), true), {}, {}, { p -> pedidos += p.map { it.id } }, AcoesBiblioteca()) }
+        regra.onNodeWithText("Baixar ruas, lugares e caminhos", substring = true).performClick()
+        assertEquals(listOf("ruas-ba", "lugares-ba", "W40_S15"), pedidos.single())
+    }
+
+    @Test fun baixandoMapas() {
+        val ruas = pacote("ruas-ba", "Ruas da Bahia", "base", 242_000_000); val caminhos = pacote("W40_S15", "Caminhos", "rotas", 14_000_000)
+        val lista = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.4, -37.3, -8.5), listOf(ruas.id, caminhos.id))), listOf(ruas, caminhos))
+        val tem = ItemIndice(caminhos.caminho, TipoItem.ROTA, "2026-11", caminhos.nome, 10, "0".repeat(64), caminhos.id)
+        mostrar("baixando", Aparencia.ESCURA) { TelaBaixarMapas(DadosBaixarMapas(EstadoDaLista.Pronta(lista), listOf(tem), listOf(Baixa(ruas, Situacao.BAIXANDO, 90_000_000)), false), {}, {}, {}, AcoesBiblioteca()) }
+        regra.onNodeWithText("Atualizar", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun meusLugares() {
+        val trilha = Guardado("t", TrilhaGuardada("Trilha de exemplo", 1_000, 5_400.0, 5_400_000, 180.0, ""), 1)
+        var volta = false
+        mostrar("meus") { TelaMeusLugares(listOf(Guardado("m", Marcador("Nascente", -12.5, -40.3, "Água boa"), 1)), listOf(trilha), 3, false, null, AcoesMeusLugares(voltarPelaTrilha = { volta = true })) }
+        regra.onNodeWithText("Voltar por este caminho").performScrollTo().performClick()
+        assertEquals(true, volta)
+        regra.onNodeWithText("Exportar em GPX").performScrollTo().assertIsDisplayed()
+    }
+}

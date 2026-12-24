@@ -83,7 +83,7 @@ class Sensores(private val contexto: Context) {
 class Localizacao(private val contexto: Context) {
     private val gerente = contexto.getSystemService(LocationManager::class.java)
 
-    data class Posicao(val lugar: Lugar, val altitude: Double?, val erro: Float, val instante: Long)
+    data class Posicao(val lugar: Lugar, val altitude: Double?, val erro: Float, val instante: Long, /** m/s e graus, só quando em movimento. */ val velocidade: Float = 0f, val rumo: Float? = null)
 
     fun permitida() = PERMISSOES.any { contexto.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
@@ -113,7 +113,7 @@ class Localizacao(private val contexto: Context) {
         awaitClose { gerente.removeUpdates(ouvinte) }
     }.conflate()
 
-    private fun Location.posicao() = Posicao(Lugar(latitude, longitude), altitude.takeIf { hasAltitude() }, accuracy, time)
+    private fun Location.posicao() = Posicao(Lugar(latitude, longitude), altitude.takeIf { hasAltitude() }, accuracy, time, if (hasSpeed()) speed else 0f, bearing.takeIf { hasBearing() })
 
     companion object {
         val PERMISSOES = arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)

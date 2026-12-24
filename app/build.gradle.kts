@@ -1,3 +1,7 @@
+import java.net.URI
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
 import java.util.Properties
 
 plugins {
@@ -65,6 +69,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // O mapa-múndi é lido aos pedaços, direto do APK: comprimido, cada pedaço obrigaria a abrir o arquivo inteiro.
+    androidResources { noCompress += "pmtiles" }
+
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
@@ -94,6 +101,33 @@ androidComponents.onVariants { variante ->
     variante.sources.assets?.addGeneratedSourceDirectory(tasks.register<CopiarNovidades>("novidades${variante.name.replaceFirstChar(Char::uppercase)}") {
         origem.set(rootProject.layout.projectDirectory.file("novidades.txt"))
     }, CopiarNovidades::destino)
+    variante.sources.assets?.addGeneratedSourceDirectory(tasks.register<TrazerMundo>("mundo${variante.name.replaceFirstChar(Char::uppercase)}") {
+        val mundo = Properties().apply { rootProject.file("gradle/mundo.properties").inputStream().use(::load) }
+        nome.set(mundo.getProperty("nome")); sha256.set(mundo.getProperty("sha256"))
+        guardados.set(gradle.gradleUserHomeDir.resolve("bornal").path)
+    }, TrazerMundo::destino)
+}
+
+/** O mapa-múndi não fica no repositório: vem da Release "mapas", com SHA-256 conferido, e é guardado para as próximas compilações. */
+abstract class TrazerMundo : DefaultTask() {
+    @get:Input abstract val nome: Property<String>
+    @get:Input abstract val sha256: Property<String>
+    @get:Internal abstract val guardados: Property<String>
+    @get:OutputDirectory abstract val destino: DirectoryProperty
+
+    @TaskAction fun trazer() {
+        val guardado = File(guardados.get(), nome.get())
+        if (!guardado.exists() || resumo(guardado) != sha256.get()) {
+            guardado.parentFile.mkdirs()
+            val parcial = File.createTempFile("mundo", ".parcial", guardado.parentFile)
+            URI("https://github.com/victorchavespc/bornal/releases/download/mapas/${nome.get()}").toURL().openStream().use { entrada -> parcial.outputStream().use { entrada.copyTo(it) } }
+            if (resumo(parcial) != sha256.get()) throw GradleException("O mapa-múndi baixado não confere com gradle/mundo.properties")
+            Files.move(parcial.toPath(), guardado.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+        }
+        guardado.copyTo(destino.file("mundo.pmtiles").get().asFile, overwrite = true)
+    }
+
+    private fun resumo(arquivo: File) = MessageDigest.getInstance("SHA-256").digest(arquivo.readBytes()).joinToString("") { "%02x".format(it) }
 }
 
 abstract class CopiarNovidades : DefaultTask() {
@@ -122,6 +156,7 @@ dependencies {
     // No aparelho vale o pacote para Android; nos testes, o de Linux que o nucleo já usa.
     implementation(variantOf(libs.zstd) { artifactType("aar") })
     implementation(libs.zxing)
+    implementation(libs.maplibre)
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.zstd)

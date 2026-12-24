@@ -61,7 +61,7 @@ fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia
 @Composable
 fun TelaGuia(
     guia: Guia, lendo: Boolean?, aoVoltar: () -> Unit, aoLer: () -> Unit, aoLigar: (String) -> Unit,
-    aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit,
+    aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null,
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar,
     acoes = {
@@ -74,6 +74,7 @@ fun TelaGuia(
     if (guia.revisor == null) Text(stringResource(R.string.guia_nao_revisado), color = MaterialTheme.colorScheme.onSurfaceVariant)
     guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { aoLigar(numero) } }
     if (guia.emergencia) BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos)
+    aoVerSoro?.let { BotaoCheio(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
     guia.secoes.forEach { secao ->
         Parte(secao.titulo)
         secao.texto.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }

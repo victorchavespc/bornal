@@ -35,6 +35,7 @@ import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.nucleo.Vitima
+import io.github.victorchavespc.bornal.mapa.TipoDeSoro
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Escuta
 import io.github.victorchavespc.bornal.som.Fala
@@ -53,7 +54,7 @@ fun Context.discar(numero: String) {
 private val EMERGENCIA = setOf("190", "192", "193", "199", "112", "911")
 
 /** Triagem, passos, RCP e guias: as telas que funcionam também sem desbloquear o celular. */
-fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit) {
+fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, verSoro: ((TipoDeSoro) -> Unit)? = null) {
     composable(Rota.SOCORRO) {
         val triagem = guias()?.triagem.orEmpty()
         TelaSocorro(triagem, voltar, LocalContext.current::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }, aoOutroPais = { abrir(Ferramenta.TELEFONES.rota) }) { i ->
@@ -67,14 +68,20 @@ fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit,
     }
     composable("${Rota.PASSOS}/{guia}") { entrada ->
         val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
-        Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) })
+        Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) }, verSoro = guia.soro(verSoro))
     }
     composable(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
     composable(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
     composable("${Rota.GUIA}/{guia}") { entrada ->
         val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
-        LerGuia(guia, voltar) { abrir("${Rota.PASSOS}/${guia.id}") }
+        LerGuia(guia, voltar, guia.soro(verSoro)) { abrir("${Rota.PASSOS}/${guia.id}") }
     }
+}
+
+/** O botão dos hospitais com soro, só nos guias de picada que têm soro. */
+private fun Guia.soro(abrir: ((TipoDeSoro) -> Unit)?): (() -> Unit)? {
+    val tipo = TipoDeSoro.de(if (id == "lonomia") "lagarta" else id) ?: return null
+    return abrir?.let { { it(tipo) } }
 }
 
 /** A tela não apaga enquanto isto estiver em uso. */
@@ -88,7 +95,7 @@ fun TelaAcesa() {
 }
 
 @Composable
-fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -> Unit) {
+fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -> Unit, verSoro: (() -> Unit)? = null) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val fala = servicos.fala
@@ -151,7 +158,7 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
         ),
         AcoesPassos(
             voltar = voltar, irPara = ::irPara, ligar = contexto::discar, guia = abrirGuia,
-            rcp = abrirRcp.takeIf { guia.id == Triagem.RCP },
+            rcp = abrirRcp.takeIf { guia.id == Triagem.RCP }, soro = verSoro,
             mudarVoz = { voz = !voz; servicos.ajustes.semVoz = !voz },
             mudarEscuta = {
                 avisoEscuta = false
@@ -204,7 +211,7 @@ fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {
 }
 
 @Composable
-fun LerGuia(guia: Guia, voltar: () -> Unit, seguirPassos: () -> Unit) {
+fun LerGuia(guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, seguirPassos: () -> Unit) {
     val contexto = LocalContext.current
     val fala = contexto.servicos.fala
     val estado by fala.estado.collectAsStateWithLifecycle()
@@ -216,7 +223,7 @@ fun LerGuia(guia: Guia, voltar: () -> Unit, seguirPassos: () -> Unit) {
     TelaGuia(
         guia, lendo = falando.takeIf { estado != Fala.Estado.SEM_VOZ }, aoVoltar = voltar,
         aoLer = { if (falando) fala.calar() else fala.falar(guia.textoCorrido()) },
-        aoLigar = contexto::discar, aoSeguirPassos = seguirPassos,
+        aoLigar = contexto::discar, aoSeguirPassos = seguirPassos, aoVerSoro = verSoro,
         aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) },
     )
 }

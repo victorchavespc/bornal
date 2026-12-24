@@ -84,7 +84,7 @@ data class EstadoPassos(
 
 data class AcoesPassos(
     val voltar: () -> Unit = {}, val irPara: (Int) -> Unit = {}, val ligar: (String) -> Unit = {}, val guia: () -> Unit = {},
-    val rcp: (() -> Unit)? = null, val mudarVoz: () -> Unit = {}, val mudarEscuta: () -> Unit = {},
+    val rcp: (() -> Unit)? = null, val soro: (() -> Unit)? = null, val mudarVoz: () -> Unit = {}, val mudarEscuta: () -> Unit = {},
 )
 
 /** Um passo por vez, com letra grande. Avança por toque, botão de volume ou voz. */
@@ -125,6 +125,7 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Tela(
         modifier = Modifier.padding(vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
     )
     acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
+    acoes.soro?.let { BotaoCheio(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
     Text(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (guia.revisor == null) Text(stringResource(R.string.guia_nao_revisado), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)

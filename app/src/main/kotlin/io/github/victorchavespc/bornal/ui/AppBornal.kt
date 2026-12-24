@@ -37,9 +37,9 @@ import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.novidades
 import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Tipo
-import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
@@ -75,6 +75,10 @@ object Rota {
     const val COPIAR = "copiar"
     const val CREDITOS = "creditos"
     const val VELOCIDADE = "velocidade"
+    const val MAPA = "mapa"
+    const val PERTO = "mais-perto"
+    const val BAIXAR_MAPAS = "baixar-mapas"
+    const val MEUS_LUGARES = "meus-lugares"
 }
 
 @Composable
@@ -90,25 +94,25 @@ fun AppBornal() {
     val guias by servicos.guias.collectAsStateWithLifecycle()
     val voltar: () -> Unit = { navegacao.popBackStack() }
     val abrir: (String) -> Unit = { navegacao.navigate(it) { launchSingleTop = true } }
-    val abas: @Composable (String) -> Unit = { atual ->
-        Abas(atual) { rota ->
-            navegacao.navigate(rota) {
-                popUpTo(Rota.INICIO) { saveState = true }
-                launchSingleTop = true
-                restoreState = true
-            }
+    val trocarAba: (String) -> Unit = { rota ->
+        navegacao.navigate(rota) {
+            popUpTo(Rota.INICIO) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
         }
     }
+    val abas: @Composable (String) -> Unit = { atual -> Abas(atual, trocarAba) }
     NavHost(navegacao, startDestination = inicio) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
-        composable(Rota.INICIO) { Inicio(guias, abrir) { abas(Rota.INICIO) } }
+        composable(Rota.INICIO) { Inicio(guias, abrir, abrirMapa = { trocarAba(Rota.MAPA) }) { abas(Rota.INICIO) } }
         composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
 
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDoFarol(voltar, abrir)
-        telasDeSocorro({ guias }, voltar, abrir)
+        telasDoMapa(voltar, abrir, abrirMapa = { trocarAba(Rota.MAPA) }) { abas(Rota.MAPA) }
+        telasDeSocorro({ guias }, voltar, abrir) { abrir(rotaDoSoro(it)) }
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
         composable(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }
@@ -151,6 +155,7 @@ private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
     listOf(
         Triple(Rota.INICIO, R.string.aba_kit, R.drawable.ic_kit),
         Triple(Rota.BIBLIOTECA, R.string.aba_biblioteca, R.drawable.ic_biblioteca),
+        Triple(Rota.MAPA, R.string.aba_mapa, R.drawable.ic_mapa),
         Triple(Rota.FERRAMENTAS, R.string.aba_ferramentas, R.drawable.ic_ferramentas),
     ).forEach { (rota, nome, icone) ->
         NavigationBarItem(
@@ -158,6 +163,16 @@ private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
             icon = { Icon(painterResource(icone), null) }, label = { Text(stringResource(nome)) },
         )
     }
+}
+
+private const val LUGARES_NO_INICIO = 5
+
+/** Sem o aviso, a tarefa em andamento só aparece com o app aberto: a permissão é pedida na hora do uso, e negar não impede nada. */
+@Composable
+fun lembrarPedidoDeAvisos(): () -> Unit {
+    val contexto = LocalContext.current
+    val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    return { if (!Avisos.permitidos(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) }
 }
 
 /** Abre a tela do sistema que libera a pasta e reavalia tudo na volta. */
@@ -209,11 +224,11 @@ private fun Preparar(aoContinuar: () -> Unit) {
 }
 
 @Composable
-private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composable () -> Unit) {
+private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () -> Unit, barra: @Composable () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
-    val escopo = rememberCoroutineScope()
     val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
+    val abertura by servicos.copiaPessoal.abertura.collectAsStateWithLifecycle()
     val atualizacao by servicos.atualizador.estado.collectAsStateWithLifecycle()
     var novidades by remember {
         val vista = servicos.ajustes.versaoVista
@@ -221,8 +236,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
         mutableStateOf(if (vista in 1 until BuildConfig.VERSION_CODE) contexto.novidades() else emptyList())
     }
     var haCopia by remember { mutableStateOf(false) }
-    var senhaErrada by remember { mutableStateOf(false) }
-    LaunchedEffect(pasta?.pasta) { if (pasta != null) haCopia = servicos.copiaPessoal.haCopiaParaAbrir() }
+    LaunchedEffect(pasta?.pasta, abertura) { if (pasta != null) haCopia = servicos.copiaPessoal.haCopiaParaAbrir() }
     val pedirPasta = lembrarPedidoDaPasta()
     TelaInicio(
         DadosInicio(
@@ -232,7 +246,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
             guias = guias,
             novidades = novidades,
             haCopia = haCopia,
-            senhaErrada = senhaErrada,
+            senhaErrada = abertura == CopiaPessoal.Abertura.SENHA_ERRADA,
+            abrindoCopia = abertura == CopiaPessoal.Abertura.ABRINDO,
         ),
         AcoesInicio(
             socorro = { abrir(Rota.SOCORRO) },
@@ -245,16 +260,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
                 servicos.ajustes.versaoVista = BuildConfig.VERSION_CODE.toLong()
                 novidades = emptyList()
             },
-            restaurar = { senha ->
-                escopo.launch {
-                    try {
-                        servicos.copiaPessoal.restaurar(senha)
-                        haCopia = false
-                    } catch (_: SenhaOuArquivoInvalido) {
-                        senhaErrada = true
-                    }
-                }
-            },
+            restaurar = { servicos.copiaPessoal.abrirCopia(it, servicos.escopo) },
             dispensarCopia = {
                 haCopia = false
                 servicos.escopo.launch { servicos.copiaPessoal.dispensar() }
@@ -268,6 +274,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
             abrirCodigo = { projeto, arquivo -> abrir(rotaDoArquivo(projeto.caminho, arquivo)) },
             abrirArtigo = { livro, pagina -> abrir(rotaDaPagina(livro.caminho, pagina)) },
             abrirLivro = { abrir(rotaDoLivro(it.caminho)) },
+            procurarLugares = { servicos.lugares.procurar(it, null, LUGARES_NO_INICIO) },
+            abrirLugar = { servicos.mesaDoMapa.mostrar(it); abrirMapa() },
         ),
         barra,
     )
@@ -331,7 +339,8 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             atualizar = { contexto.atualizarAgora() },
             ligarAvisos = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
             definirSenha = { senha ->
-                escopo.launch {
+                // No escopo do app: sair da tela no meio não pode deixar a pessoa sem a cópia que ela pediu.
+                servicos.escopo.launch {
                     servicos.copiaPessoal.definirSenha(senha)
                     copiaFeitaEm = servicos.ajustes.copiaFeitaEm
                 }

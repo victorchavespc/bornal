@@ -16,9 +16,10 @@ import androidx.core.content.ContextCompat
 import io.github.victorchavespc.bornal.MainActivity
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.servicos
 
 /** Algo que a pessoa ligou e que precisa continuar com a tela apagada ou com o telefone na frente. */
-class TarefaAtiva(@param:StringRes val titulo: Int, val comSom: Boolean, val parar: () -> Unit)
+class TarefaAtiva(@param:StringRes val titulo: Int, val comSom: Boolean, val comPosicao: Boolean = false, val parar: () -> Unit)
 
 /** Mantém o app acordado enquanto houver tarefa ligada, com aviso fixo e botão Parar. */
 class ServicoAtivo : Service() {
@@ -57,10 +58,16 @@ class ServicoAtivo : Service() {
             .build()
     }
 
-    private fun tipo(ativas: List<TarefaAtiva>) = when {
-        ativas.any { it.comSom } -> ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-        else -> ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
+    private fun tipo(ativas: List<TarefaAtiva>): Int {
+        var tipo = 0
+        if (ativas.any { it.comSom }) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+        // Sem este tipo, o GPS para quando a tela apaga. O Android recusa se a pessoa tirou a permissão no meio do caminho.
+        if (ativas.any { it.comPosicao } && servicos.localizacao.permitida()) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        return when {
+            tipo != 0 -> tipo
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            else -> ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
+        }
     }
 
     companion object {

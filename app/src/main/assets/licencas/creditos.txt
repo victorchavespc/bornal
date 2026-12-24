@@ -17,9 +17,34 @@ licença: catalogo-de-estrelas
 d3-celestial, de Olaf Frohn.
 licença: d3-celestial
 
-# Perfis de rota
-BRouter, de Arndt Brenschede e colaboradores.
+# Ruas e lugares
+© colaboradores do OpenStreetMap. Os dados estão sob a Open Database License (ODbL).
+https://www.openstreetmap.org/copyright
+licença: odbl
+
+# Desenho das ruas em quadros
+Protomaps, a partir do OpenStreetMap e do Natural Earth.
+https://protomaps.com
+
+# Programa que desenha o mapa
+MapLibre Native, dos colaboradores do MapLibre, com partes da Mapbox e da MapTiler.
+licença: maplibre
+
+# Caminhos a pé, de bicicleta e de carro
+BRouter, de Arndt Brenschede e colaboradores: o cálculo, os perfis e os arquivos de rotas, feitos com dados do OpenStreetMap.
 licença: brouter
+
+# Hospitais com soro antiveneno
+Lista de referência do Ministério da Saúde, cruzada com o Cadastro Nacional de Estabelecimentos de Saúde (CNES). A data da lista aparece na tela.
+https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos
+
+# Fotos de satélite
+Câmera WPM do CBERS-4A. Imagens do Instituto Nacional de Pesquisas Espaciais (INPE), licença Creative Commons Atribuição 4.0, com cores ajustadas e recorte por cidade.
+https://creativecommons.org/licenses/by/4.0/deed.pt-br
+
+# Letras do mapa
+Noto Sans, dos autores do projeto Noto.
+licença: noto
 
 # Leitura dos livros
 Zstandard, da Meta.

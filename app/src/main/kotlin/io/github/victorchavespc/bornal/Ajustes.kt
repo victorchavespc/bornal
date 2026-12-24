@@ -50,6 +50,14 @@ class Ajustes(contexto: Context) {
     /** SOCORRO lê os passos em voz alta; a pessoa pode calar, e a escolha fica. */
     var semVoz by Logico("sem_voz")
 
+    /** A pessoa calou a voz da navegação. */
+    var rotaSemVoz by Logico("rota_sem_voz")
+
+    /** Último jeito de ir escolhido no mapa e última posição da câmera ("latitude,longitude,zoom"). */
+    var transporte by Texto("transporte")
+    var ultimaVista by Texto("ultima_vista")
+    var vistaDeSatelite by Logico("vista_de_satelite")
+
     /** Hora da explosão no relógio de precipitação nuclear; zero se nunca marcada. */
     var explosaoEm by Numero("explosao_em")
 

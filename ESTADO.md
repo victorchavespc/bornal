@@ -4,9 +4,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
-2. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
-3. Fechar a Fase 2: atualização separada dos pacotes e o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
-4. Começar a Fase 3: mapas e rotas.
+2. Ver a rodada "Mapas" no Actions: a Release `mapas` precisa ter `mapas.json`. Sem ela, o emulador só testa o mapa-múndi.
+3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
+4. Fechar a Fase 2 com o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
+5. Fechar a Fase 3 no aparelho e começar a Fase 4: Perguntar.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -44,6 +45,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Cópia entre aparelhos por conexão própria, só para endereço numérico da rede local: o app segue proibido de usar HTTP comum na internet.
 - Documentos ficam fora do Farol até a pessoa ligar a chave: podem ser particulares. O mural fica cifrado na área interna.
 - App mais novo recebido de outro Bornal passa pela mesma conferência de assinatura da atualização pela internet.
+- MapLibre 13 com OpenGL, sem rede: mapa-múndi dentro do APK e pacotes PMTiles lidos direto da pasta.
+- O mapa-múndi é feito no Actions e o APK o busca na compilação, com SHA-256 fixo em `gradle/mundo.properties`: mapa não entra no repositório.
+- Lugares em SQLite com índice de texto, um banco por estado: busca rápida sem carregar o mapa.
+- Hospital com soro que não casou pelo CNES continua na lista, com a posição marcada como aproximada ou só da cidade.
+- O estado da Bahia vem de download.openstreetmap.fr, que já separa por estado.
+- Trilha, marcador e desenho são dado pessoal: cifrados, fora do Farol. O GPX exportado sai aberto, e a tela avisa.
+- Gravar trilha e navegar seguram a atualização do app, como SOCORRO e Farol.
+- O R8 precisa manter as classes do zstd-jni inteiras: o código nativo acha os campos pelo nome. Só o emulador mostrou.
 
 ## Fase 0: base
 | Função | Situação |
@@ -65,7 +74,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Remover tudo | em andamento: escrito; confirmar no S26 |
 | Teste de velocidade em Ajustes | parcial: mede leitura do jeito que IA, busca e mapa leem; trocar pelos motores reais quando existirem |
 | Atualização automática do app | em andamento: escrito; confirmar no emulador e no S26 |
-| Atualização separada de livros, mapas, rotas e IA | não iniciado |
+| Atualização separada de livros, mapas, rotas e IA | parcial: mapas e rotas mostram "Atualizar" quando sai versão nova; faltam livros e IA |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
 | Primeiro APK e segunda versão entrando sozinha | não iniciado |
 
@@ -109,12 +118,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |
 |---|---|
-| Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade; região depende dos pacotes de mapa da Fase 3 |
+| Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade; os mapas da região se baixam na aba Mapa, ainda fora da montagem do kit |
 | Download com pausa, retomada e SHA-256 | parcial: testado sem aparelho com servidor de verdade; falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | em andamento: testado com livros reais, sem aparelho; confirmar no emulador |
 | Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
-| Busca única em guias, livros, documentos, lugares e código | parcial: faltam os lugares, que chegam com os mapas |
+| Busca única em guias, livros, documentos, lugares e código | em andamento: testado sem aparelho; confirmar no emulador |
 | Tela de espaço: ver, apagar e mover | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
 | Código-fonte de projetos públicos | em andamento: testado sem aparelho; confirmar no emulador |
 | Farol com QR Code e mural | em andamento: servidor, páginas, mural e códigos testados sem aparelho; confirmar no emulador, e a rede própria no S26 com outro celular |
@@ -124,14 +133,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 3: mapas e rotas
 | Função | Situação |
 |---|---|
-| Mapa-múndi dentro do APK | não iniciado |
-| Pacotes por estado gerados no Actions todo mês | não iniciado |
-| Ruas da Bahia | não iniciado |
-| Lugares e busca por nome, rua ou coordenada | não iniciado |
-| Hospitais com soro antiveneno | não iniciado |
-| Satélite de Itaberaba e Salvador | não iniciado |
-| Navegação a pé, de bicicleta e de carro | não iniciado (o BRouter já compila no módulo `roteador`, com 43 testes) |
-| Marcadores, trilha, GPX e S Pen | não iniciado |
+| Mapa-múndi dentro do APK | em andamento: gerado e embutido; confirmar no emulador |
+| Pacotes por estado gerados no Actions todo mês | em andamento: escrito, com índice e SHA-256; confirmar a primeira rodada da Bahia |
+| Ruas da Bahia | em andamento: desenho conferido fora do app com dados reais; confirmar no emulador |
+| Lugares e busca por nome, rua ou coordenada | em andamento: testado sem aparelho; confirmar no emulador |
+| Hospitais com soro antiveneno | em andamento: lista oficial cruzada com o CNES, ligada aos guias de picada; confirmar no emulador |
+| Satélite de Itaberaba e Salvador | em andamento: escrito; confirmar a rodada no Actions e a tela no S26 |
+| Navegação a pé, de bicicleta e de carro | em andamento: rota, avisos, desvio e recálculo testados sem aparelho com mapas reais; confirmar no emulador e, com voz e em movimento, no S26 |
+| Marcadores, trilha, GPX e S Pen | em andamento: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
 | Função | Situação |
@@ -168,7 +177,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Desempenho e bateria no S26 Ultra | não iniciado |
 | Acessibilidade | não iniciado |
-| Licenças e créditos | parcial: em dia com o que já existe; crescer com mapas e IA |
+| Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas; crescer com a IA |
 | Política de privacidade | não iniciado |
 | PDF dos guias para revisão profissional | não iniciado |
 | Demais estados do Brasil | não iniciado |

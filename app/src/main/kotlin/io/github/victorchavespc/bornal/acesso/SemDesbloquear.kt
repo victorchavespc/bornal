@@ -53,7 +53,7 @@ class SemDesbloquear : Janela() {
             val navegacao = rememberNavController()
             val voltar: () -> Unit = { if (!navegacao.popBackStack()) finish() }
             NavHost(navegacao, startDestination = if (destino == Destino.FICHA) FICHA else Rota.SOCORRO) {
-                telasDeSocorro({ guias }, voltar) { navegacao.navigate(it) { launchSingleTop = true } }
+                telasDeSocorro({ guias }, voltar, abrir = { navegacao.navigate(it) { launchSingleTop = true } })
                 composable(FICHA) { FichasLiberadas(voltar) }
             }
         }

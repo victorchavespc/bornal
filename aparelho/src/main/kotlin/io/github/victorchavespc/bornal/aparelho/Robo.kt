@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.aparelho
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -60,7 +61,7 @@ class Robo {
 
     /** Aceita o pedido de permissão do Android, se ele aparecer. */
     fun permitir() {
-        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow_button"))), ESPERA)?.click()
+        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))), ESPERA)?.click()
         aparelho.waitForIdle()
     }
 
@@ -87,6 +88,23 @@ class Robo {
     fun voltar() {
         aparelho.pressBack()
         aparelho.waitForIdle()
+    }
+
+    /** O mapa é uma figura só para o leitor de tela: confere pela foto se há desenho nele, e não um fundo liso. */
+    fun verMapaDesenhado() {
+        val fim = SystemClock.uptimeMillis() + 30_000
+        var cores = 0
+        do {
+            aparelho.waitForIdle()
+            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
+            if (foto != null) cores = buildSet {
+                for (y in foto.height * 25 / 100..foto.height * 50 / 100 step 4) for (x in foto.width / 10..foto.width * 7 / 10 step 4) add(foto.getPixel(x, y))
+            }.size
+            if (cores >= 12) return
+            SystemClock.sleep(500)
+        } while (SystemClock.uptimeMillis() < fim)
+        fotografar("falhou-mapa")
+        error("O mapa não apareceu: só $cores cores na tela")
     }
 
     fun fotografar(nome: String) {

@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -42,6 +43,7 @@ import io.github.victorchavespc.bornal.biblioteca.AchadosNoLivro
 import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Guia
+import io.github.victorchavespc.bornal.mapa.LugarNoMapa
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import kotlinx.coroutines.async
@@ -59,6 +61,7 @@ data class DadosInicio(
     val novidades: List<String> = emptyList(),
     val haCopia: Boolean = false,
     val senhaErrada: Boolean = false,
+    val abrindoCopia: Boolean = false,
 )
 
 data class AcoesInicio(
@@ -80,6 +83,8 @@ data class AcoesInicio(
     val abrirDocumento: (AchadoNoDocumento) -> Unit = {},
     val abrirCodigo: (Livro, String) -> Unit = { _, _ -> },
     val abrirLivro: (Livro) -> Unit = {},
+    val procurarLugares: suspend (String) -> List<LugarNoMapa> = { emptyList() },
+    val abrirLugar: (LugarNoMapa) -> Unit = {},
 )
 
 @Composable
@@ -140,9 +145,13 @@ private fun Resultados(consulta: String, guias: GuiasDoApp?, acoes: AcoesInicio)
             val livros = async { acoes.procurarLivros(consulta) }
             val documentos = async { acoes.procurarDocumentos(consulta) }
             val codigo = async { acoes.procurarCodigo(consulta) }
-            AchadosNaBiblioteca(livros.await(), documentos.await(), codigo.await())
+            val lugares = async { acoes.procurarLugares(consulta) }
+            AchadosNaBiblioteca(livros.await(), documentos.await(), codigo.await(), lugares.await())
         }
     }
+    val lugares = naBiblioteca?.lugares.orEmpty()
+    if (lugares.isNotEmpty()) Parte(stringResource(R.string.busca_no_mapa))
+    lugares.forEach { lugar -> LinhaDeLugar(lugar, null) { acoes.abrirLugar(lugar) } }
     val documentos = naBiblioteca?.documentos.orEmpty()
     if (documentos.isNotEmpty()) Parte(stringResource(R.string.biblioteca_documentos))
     documentos.forEach { achado -> Linha(achado.nome, achado.trecho.ifEmpty { null }, R.drawable.ic_documento) { acoes.abrirDocumento(achado) } }
@@ -158,8 +167,8 @@ private fun Resultados(consulta: String, guias: GuiasDoApp?, acoes: AcoesInicio)
     if (guias != null && achados.isEmpty() && ferramentas.isEmpty() && naBiblioteca?.vazia == true) Text(stringResource(R.string.busca_nada))
 }
 
-private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val documentos: List<AchadoNoDocumento>, val codigo: List<AchadosNoLivro>) {
-    val vazia get() = livros.isEmpty() && documentos.isEmpty() && codigo.isEmpty()
+private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val documentos: List<AchadoNoDocumento>, val codigo: List<AchadosNoLivro>, val lugares: List<LugarNoMapa>) {
+    val vazia get() = livros.isEmpty() && lugares.isEmpty() && documentos.isEmpty() && codigo.isEmpty()
 }
 
 @Composable
@@ -168,7 +177,7 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
         dados.novidades.forEach { Text("• $it") }
         TextButton(onClick = acoes.fecharNovidades) { Text(stringResource(R.string.fechar)) }
     }
-    if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, acoes)
+    if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, dados.abrindoCopia, acoes)
     if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes)
     // Em dia ou sem internet não é notícia: só aparece aqui o que pede atenção.
     when (dados.atualizacao) {
@@ -187,16 +196,22 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
     if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)
 }
 
+/** Uma linha só; com letra grande, três por linha, para não quebrar palavra. */
 @Composable
-private fun Atalhos(aoAbrir: (Ferramenta) -> Unit) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    Ferramenta.ATALHOS.forEach { ferramenta ->
-        Surface(
-            onClick = { aoAbrir(ferramenta) }, shape = MaterialTheme.shapes.medium, modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        ) {
-            Column(Modifier.heightIn(min = 84.dp).padding(horizontal = 4.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(painterResource(ferramenta.icone), null, Modifier.size(28.dp))
-                Text(stringResource(ferramenta.curto ?: ferramenta.titulo), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+private fun Atalhos(aoAbrir: (Ferramenta) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    val porLinha = if (LocalDensity.current.fontScale > 1.15f) 3 else Ferramenta.ATALHOS.size
+    Ferramenta.ATALHOS.chunked(porLinha).forEach { linha ->
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            linha.forEach { ferramenta ->
+                Surface(
+                    onClick = { aoAbrir(ferramenta) }, shape = MaterialTheme.shapes.medium, modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                ) {
+                    Column(Modifier.heightIn(min = 84.dp).padding(horizontal = 4.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Icon(painterResource(ferramenta.icone), null, Modifier.size(28.dp))
+                        Text(stringResource(ferramenta.curto ?: ferramenta.titulo), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                    }
+                }
             }
         }
     }
@@ -224,13 +239,13 @@ private fun CartaoPasta(pasta: ResumoPasta, acoes: AcoesInicio) {
 }
 
 @Composable
-private fun CartaoRestaurar(senhaErrada: Boolean, acoes: AcoesInicio) {
+private fun CartaoRestaurar(senhaErrada: Boolean, abrindo: Boolean, acoes: AcoesInicio) {
     var senha by remember { mutableStateOf("") }
     Cartao(stringResource(R.string.restaurar_titulo), Tom.AVISO) {
         Text(stringResource(R.string.restaurar_texto))
         CampoSenha(senha, stringResource(R.string.senha), if (senhaErrada) stringResource(R.string.restaurar_errada) else null) { senha = it }
-        BotaoCheio(stringResource(R.string.restaurar_botao), habilitado = senha.isNotEmpty()) { acoes.restaurar(senha) }
-        TextButton(onClick = acoes.dispensarCopia) { Text(stringResource(R.string.agora_nao)) }
+        BotaoCheio(stringResource(if (abrindo) R.string.restaurar_abrindo else R.string.restaurar_botao), habilitado = senha.isNotEmpty() && !abrindo) { acoes.restaurar(senha) }
+        if (!abrindo) TextButton(onClick = acoes.dispensarCopia) { Text(stringResource(R.string.agora_nao)) }
     }
 }
 

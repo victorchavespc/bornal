@@ -30,7 +30,7 @@ import java.io.File
 import kotlin.experimental.xor
 
 /** Cifra de mentira, uma por aparelho: a chave real do Keystore só existe em celular ou emulador. */
-private class CofreDeTeste(private val chave: Byte) : Cofre {
+internal class CofreDeTeste(private val chave: Byte) : Cofre {
     override fun cifrar(aberto: ByteArray) = ByteArray(aberto.size + 1) { if (it == 0) chave else aberto[it - 1] xor chave }
     override fun decifrar(cifrado: ByteArray): ByteArray {
         check(cifrado[0] == chave) { "Cifrado em outro aparelho" }
@@ -83,7 +83,12 @@ class DadosTest {
             fail("aceitou senha errada")
         } catch (_: SenhaOuArquivoInvalido) {
         }
-        assertEquals(1, copia.restaurar("senha da família"))
+        // Como na tela: quem espera é o escopo do app, e não o da tela, que some quando a pessoa sai dela.
+        copia.abrirCopia("senha errada", this)
+        assertEquals(CopiaPessoal.Abertura.SENHA_ERRADA, copia.abertura.first { it != CopiaPessoal.Abertura.ABRINDO })
+        copia.abrirCopia("senha da família", this)
+        assertEquals(CopiaPessoal.Abertura.ABRINDO, copia.abertura.value)
+        assertEquals(CopiaPessoal.Abertura.ABERTA, copia.abertura.first { it != CopiaPessoal.Abertura.ABRINDO })
         assertEquals("plano de família", novo.observar(Tipo.NOTA).first().single().valor.texto)
         assertFalse(copia.haCopiaParaAbrir())
     }

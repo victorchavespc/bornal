@@ -20,6 +20,7 @@ kotlin {
 dependencies {
     api(libs.kotlinx.serialization.json)
     implementation(libs.xz)
+    implementation(project(":roteador"))
     // Cada plataforma traz a própria parte nativa: o app usa o pacote para Android, os testes o de Linux.
     compileOnly(libs.zstd)
     testImplementation(libs.zstd)
@@ -37,4 +38,9 @@ tasks.test {
     systemProperty("bornal.guias", guias.asFile.path)
     // Livros de verdade para conferir o leitor. Sem eles, esses testes são pulados.
     inputs.property("zim", providers.environmentVariable("BORNAL_ZIM").orElse(""))
+    // Mapas de verdade, para conferir rota e nome de rua: BORNAL_MAPAS aponta uma pasta com ruas.pmtiles, lugares.db e os .rd5.
+    inputs.property("mapas", providers.environmentVariable("BORNAL_MAPAS").orElse(""))
+    val perfis = rootProject.layout.projectDirectory.dir("app/src/main/assets/rotas/perfis")
+    inputs.dir(perfis).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("bornal.perfis", perfis.asFile.path)
 }

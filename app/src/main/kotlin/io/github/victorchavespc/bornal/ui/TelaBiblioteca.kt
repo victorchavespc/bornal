@@ -119,7 +119,7 @@ fun TelaBiblioteca(dados: DadosBiblioteca, acoes: AcoesBiblioteca, barra: @Compo
 }
 
 @Composable
-private fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesBiblioteca) {
+fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesBiblioteca) {
     val contexto = LocalContext.current
     val id = baixa.pacote.id
     val feito = contexto.tamanhoLegivel(baixa.feito)

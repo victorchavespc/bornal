@@ -51,6 +51,18 @@ data class Casa(val pessoas: Int = 1)
 @Serializable
 data class MarcaDePagina(val livro: String, val pagina: String, val titulo: String)
 
+/** Lugar que a pessoa marcou no mapa. */
+@Serializable
+data class Marcador(val nome: String, val latitude: Double, val longitude: Double, val nota: String = "")
+
+/** [pontos] no texto curto de [io.github.victorchavespc.bornal.nucleo.Trilha.compactar]. */
+@Serializable
+data class TrilhaGuardada(val nome: String, val comecou: Long, val metros: Double, val milissegundos: Long, val subida: Double, val pontos: String)
+
+/** Traço feito à mão sobre o mapa. [pontos] no mesmo texto curto das trilhas. */
+@Serializable
+data class Risco(val cor: String, val pontos: String)
+
 /** Cada tipo de dado pessoal. O nome fica gravado no banco e na cópia: nunca mude. */
 class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>) {
     companion object {
@@ -60,6 +72,9 @@ class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>)
         val MANTIMENTO = Tipo("mantimento", Mantimento.serializer())
         val CASA = Tipo("casa", Casa.serializer())
         val MARCA = Tipo("marca", MarcaDePagina.serializer())
+        val MARCADOR = Tipo("marcador", Marcador.serializer())
+        val TRILHA = Tipo("trilha", TrilhaGuardada.serializer())
+        val RISCO = Tipo("risco", Risco.serializer())
     }
 }
 

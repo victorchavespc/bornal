@@ -106,7 +106,8 @@ testar() { # classe
   texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
 Passou do prazo de 10 minutos."
   if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
-  if adb logcat -d -b crash | grep -q "Process: $PACOTE\b[^.]"; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
+  # "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.
+  if adb logcat -d -b crash | grep "Process: $PACOTE\b[^.]\|>>> $PACOTE <<<" >/dev/null; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
 }
 conferir_pasta() { # apk que deve estar guardado nela
   local item
@@ -135,6 +136,34 @@ biblioteca() {
   adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
   adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
   testar LeBiblioteca
+}
+
+mapas() {
+  local lista endereco caminho
+  adb shell am force-stop $PACOTE
+  testar AbreMapa
+  lista="$(mktemp)"
+  if ! curl -fsSL --retry 3 -o "$lista" https://github.com/victorchavespc/bornal/releases/download/mapas/mapas.json; then
+    echo "::warning::Ainda não há pacotes de mapa publicados: busca, soro e caminho não foram testados no aparelho"; return
+  fi
+  # Os mesmos arquivos que o app baixaria, nos mesmos lugares da pasta.
+  python3 - "$lista" <<'PY' >"$lista.txt"
+import json, sys
+tudo = json.load(open(sys.argv[1], encoding="utf-8"))
+bahia = next(e for e in tudo["estados"] if e["sigla"] == "BA")
+for p in tudo["pacotes"]:
+    if p["id"] in bahia["pacotes"] and p["parte"] in ("base", "rotas"):
+        print(p["url"], p["caminho"])
+PY
+  [ -s "$lista.txt" ] || falha "A lista de mapas veio sem os pacotes da Bahia"
+  while read -r endereco caminho; do
+    curl -fsSL --retry 5 -o "$lista.pacote" "$endereco" || falha "Não baixou $endereco"
+    adb push "$lista.pacote" "$PASTA/$caminho" </dev/null >/dev/null
+  done <"$lista.txt"
+  adb shell settings put secure location_mode 3
+  adb emu geo fix -40.3070 -12.5276 >/dev/null
+  adb shell am force-stop $PACOTE
+  testar UsaMapa
 }
 
 farol() {
@@ -176,6 +205,7 @@ arquivos() {
 
 passo "1. Primeira abertura e todas as telas" telas
 passo "Biblioteca" biblioteca
+passo "Mapa e caminhos" mapas
 passo "Farol, visitado de fora com a tela apagada" farol
 adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 passo "Nada fora da pasta" arquivos

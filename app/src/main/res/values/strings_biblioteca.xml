@@ -99,7 +99,6 @@
     <string name="biblioteca_documentos">Documentos</string>
     <string name="biblioteca_codigo">Código-fonte</string>
     <string name="biblioteca_abrir">Abrir arquivo do celular ou USB-C</string>
-    <string name="biblioteca_abrir_texto">PDF, ZIP, livro ZIM, texto ou imagem.</string>
     <string name="biblioteca_baixar_codigo">Baixar código-fonte</string>
 
     <string name="codigo_titulo">Código-fonte</string>

@@ -6,6 +6,7 @@ import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.nucleo.ChaveDaCopia
 import io.github.victorchavespc.bornal.nucleo.CopiaCifrada
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
+import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.IOException
 import javax.crypto.spec.SecretKeySpec
 
 /** Mantém em Bornal/pessoal uma cópia que só abre com a senha escolhida pela pessoa. */
@@ -32,6 +34,11 @@ class CopiaPessoal(
     private val _ligada = MutableStateFlow(ajustes.chaveCopia != null)
     val ligada: StateFlow<Boolean> = _ligada
     private var marcaGravada: String? = null
+    private val _abertura = MutableStateFlow(Abertura.PARADA)
+    /** Como vai a abertura da cópia com a senha. */
+    val abertura: StateFlow<Abertura> = _abertura
+
+    enum class Abertura { PARADA, ABRINDO, SENHA_ERRADA, ABERTA }
 
     suspend fun definirSenha(senha: String) = withContext(Dispatchers.Default) {
         val chave = CopiaCifrada.derivar(senha.toCharArray())
@@ -82,6 +89,23 @@ class CopiaPessoal(
         }
         definirSenha(senha)
         return quantos
+    }
+
+    /** Abrir leva alguns segundos e não para se a pessoa trocar de tela: por isso roda em [escopo], o do app inteiro. */
+    fun abrirCopia(senha: String, escopo: CoroutineScope) {
+        if (_abertura.value == Abertura.ABRINDO) return
+        _abertura.value = Abertura.ABRINDO
+        escopo.launch {
+            _abertura.value = try {
+                restaurar(senha)
+                Abertura.ABERTA
+            } catch (_: SenhaOuArquivoInvalido) {
+                Abertura.SENHA_ERRADA
+            } catch (erro: IOException) {
+                Log.w("BornalCopia", "Cópia pessoal ilegível", erro)
+                Abertura.PARADA
+            }
+        }
     }
 
     private fun chaveGuardada(): ChaveDaCopia? {

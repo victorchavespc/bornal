@@ -190,6 +190,59 @@ class LeBiblioteca {
     }
 }
 
+/** Só com o que vem no APK: o mapa-múndi aparece e a tela diz o que falta. */
+@RunWith(AndroidJUnit4::class)
+class AbreMapa {
+    @Test fun mundo() = Robo().run {
+        abrir()
+        tocar("Mapa")
+        ver("Falta o mapa do seu estado")
+        verMapaDesenhado()
+        fotografar("80-mundo")
+        tocar("Baixar mapas")
+        fotografar("81-baixar-sem-internet")
+        ver("Tentar de novo")
+        Unit
+    }
+}
+
+/** Com os pacotes da Bahia na pasta e o GPS do emulador em Itaberaba: busca, soro, hospital mais perto e caminho até ele. */
+@RunWith(AndroidJUnit4::class)
+class UsaMapa {
+    @Test fun ateOHospital() = Robo().run {
+        abrir()
+        ver("Arquivos conferidos")
+        tocar("Mapa")
+        escrever(0, "Itaberaba")
+        ver("Cidade")
+        fotografar("82-busca-de-lugar")
+        escrever(0, "")
+        tocar("Soro antiveneno")
+        tocar("Lista dos mais perto")
+        tocar("Usar minha posição")
+        permitir()
+        ver("A partir de onde você está")
+        ver("Atende:")
+        fotografar("83-soro")
+        voltar()
+        tocar("Soro antiveneno")
+        tocar("Hospital")
+        tocar("Lista dos mais perto")
+        ver("A partir de onde você está")
+        tocar("Ir até lá")
+        ver("Começar")
+        verMapaDesenhado()
+        fotografar("84-caminho")
+        tocar("Começar")
+        permitir()
+        ver("Chegada às")
+        verMapaDesenhado()
+        fotografar("85-navegando")
+        tocar("Parar")
+        Unit
+    }
+}
+
 /** Na rede Wi-Fi do emulador. Depois disto, emulador.sh visita a página de fora, com a tela apagada. */
 @RunWith(AndroidJUnit4::class)
 class LigaFarol {

@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import io.github.victorchavespc.bornal.nucleo.CoresDoMapa
 
 /** Verde de mandacaru e couro. No escuro, fundo preto puro: poupa bateria na tela do S26. */
 private val Claro = lightColorScheme(
@@ -72,6 +73,9 @@ class CorDeSocorro(val fundo: Color, val frente: Color)
 
 val LocalCorDeSocorro = staticCompositionLocalOf { CorDeSocorro(Color(0xFFC4211A), Color.White) }
 
+/** As cores do mapa acompanham a aparência do app. */
+val LocalCoresDoMapa = staticCompositionLocalOf { CoresDoMapa.CLARO }
+
 /** Verdadeiro na aparência vermelha: desenho com cor própria deve virar vermelho também. */
 val LocalLuzVermelha = staticCompositionLocalOf { false }
 
@@ -85,6 +89,12 @@ fun TemaBornal(aparencia: Aparencia = Aparencia.AUTOMATICA, conteudo: @Composabl
         Aparencia.SOL_FORTE -> SolForte
         Aparencia.VERMELHA -> Vermelha
     }
+    val mapa = when (aparencia) {
+        Aparencia.AUTOMATICA -> if (isSystemInDarkTheme()) CoresDoMapa.ESCURO else CoresDoMapa.CLARO
+        Aparencia.ESCURA -> CoresDoMapa.ESCURO
+        Aparencia.SOL_FORTE -> CoresDoMapa.SOL
+        Aparencia.VERMELHA -> CoresDoMapa.VERMELHO
+    }
     val socorro = if (aparencia == Aparencia.VERMELHA) CorDeSocorro(Color(0xFFB01010), Color.Black) else LocalCorDeSocorro.current
-    CompositionLocalProvider(LocalCorDeSocorro provides socorro, LocalLuzVermelha provides (aparencia == Aparencia.VERMELHA)) { MaterialTheme(colorScheme = cores, content = conteudo) }
+    CompositionLocalProvider(LocalCorDeSocorro provides socorro, LocalLuzVermelha provides (aparencia == Aparencia.VERMELHA), LocalCoresDoMapa provides mapa) { MaterialTheme(colorScheme = cores, content = conteudo) }
 }

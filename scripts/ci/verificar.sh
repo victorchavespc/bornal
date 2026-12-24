@@ -2,7 +2,8 @@
 # Testes de unidade e de tela. As imagens das telas ficam em saida/telas.
 source "$(dirname "$0")/comum.sh"
 aviso "Nenhum arquivo proibido no repositório"
-proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf)$' || true)
+# Os .pbf de assets/fontes são só as letras do mapa (Noto, licença livre).
+proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf)$' | grep -v '^app/src/main/assets/fontes/' || true)
 [ -z "$proibidos" ] || falha "Arquivo proibido no repositório: $proibidos"
 
 scripts/ambiente.sh

@@ -27,6 +27,8 @@ data class Pacote(
     val sha256: String? = null,
     /** Endereço de um arquivo só com o SHA-256, quando ele não veio na lista. */
     val urlDoSha256: String? = null,
+    /** Só nos mapas: "base", "rotas" ou "satelite". */
+    val parte: String = "",
 )
 
 /** Lê o catálogo público do Kiwix (formato OPDS). */

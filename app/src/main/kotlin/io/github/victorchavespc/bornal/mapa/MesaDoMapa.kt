@@ -1,0 +1,46 @@
+package io.github.victorchavespc.bornal.mapa
+
+import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.nucleo.Trilha
+import kotlinx.coroutines.flow.MutableStateFlow
+
+/** Onde a câmera está. [caixa]: oeste, sul, leste e norte do que aparece. */
+data class Vista(val centro: Lugar, val zoom: Double, val rumo: Double = 0.0, val caixa: List<Double> = emptyList()) {
+    fun paraTexto() = "${centro.latitude},${centro.longitude},$zoom"
+
+    companion object {
+        /** O Brasil inteiro. */
+        val BRASIL = Vista(Lugar(-14.5, -52.0), 3.2)
+        fun ler(texto: String?): Vista? = runCatching { texto!!.split(',').map { it.toDouble() }.let { (a, o, z) -> Vista(Lugar(a, o), z.coerceIn(0.0, 20.0)) } }.getOrNull()
+    }
+}
+
+/** O que está aberto no mapa. Fica fora da tela para continuar lá quando a pessoa vai a outra aba e volta. */
+class MesaDoMapa(@Volatile var vista: Vista) {
+    val filtros = MutableStateFlow<Set<TipoDeLugar>>(emptySet())
+    val soro = MutableStateFlow(false)
+    val escolhido = MutableStateFlow<LugarNoMapa?>(null)
+
+    /** Destino à espera da posição da pessoa. */
+    val destino = MutableStateFlow<LugarNoMapa?>(null)
+    val trilha = MutableStateFlow<Trilha?>(null)
+
+    /** Pontos que a câmera deve mostrar assim que o mapa abrir. */
+    val olhar = MutableStateFlow<List<Lugar>>(emptyList())
+
+    fun mostrar(lugar: LugarNoMapa) {
+        destino.value = null
+        escolhido.value = lugar
+        olhar.value = listOf(lugar.lugar)
+    }
+
+    fun irAte(lugar: LugarNoMapa) {
+        escolhido.value = null
+        destino.value = lugar
+    }
+
+    fun mostrar(nova: Trilha) {
+        trilha.value = nova
+        olhar.value = nova.partes.flatten().map { it.lugar }
+    }
+}

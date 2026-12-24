@@ -26,6 +26,12 @@ import io.github.victorchavespc.bornal.ferramentas.Sensores
 import io.github.victorchavespc.bornal.ferramentas.Sirene
 import io.github.victorchavespc.bornal.ferramentas.VigiaDoTempo
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.mapa.Gravador
+import io.github.victorchavespc.bornal.mapa.Lugares
+import io.github.victorchavespc.bornal.mapa.Mapas
+import io.github.victorchavespc.bornal.mapa.MesaDoMapa
+import io.github.victorchavespc.bornal.mapa.Navegador
+import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.socorro.SessaoRcp
@@ -79,6 +85,11 @@ class Servicos(app: Application) {
     val localizacao by lazy { Localizacao(app) }
     val lanterna by lazy { Lanterna(app, escopo) }
     val sirene by lazy { Sirene(app) }
+    val mapas by lazy { Mapas(app, armazenamento, escopo) }
+    val lugares by lazy { Lugares(mapas) }
+    val mesaDoMapa by lazy { MesaDoMapa(Vista.ler(ajustes.ultimaVista) ?: Vista.BRASIL) }
+    val navegador by lazy { Navegador(app, escopo, mapas, localizacao, fala, presenca, ajustes) }
+    val gravador by lazy { Gravador(app, escopo, localizacao, presenca) { pessoais } }
     val cronometros by lazy { Cronometros(app) }
     val vigia by lazy { VigiaDoTempo(app) }
 

@@ -19,6 +19,8 @@ enum class Ferramenta(
 ) {
     RCP("rcp", R.string.rcp_titulo, R.string.rcp_palavras, R.drawable.ic_rcp, Grupo.SOCORRO),
     TELEFONES("telefones", R.string.telefones_titulo, R.string.telefones_palavras, R.drawable.ic_mundo, Grupo.SOCORRO),
+    HOSPITAL("${Rota.PERTO}?soro=&tipos=1-2", R.string.hospital_titulo, R.string.hospital_palavras, R.drawable.ic_hospital, Grupo.SOCORRO, R.string.hospital_curto),
+    SORO("${Rota.PERTO}?soro=todos&tipos=", R.string.soro_titulo, R.string.soro_palavras, R.drawable.ic_soro, Grupo.SOCORRO),
     FRASES("frases", R.string.frases_titulo, R.string.frases_palavras, R.drawable.ic_frases, Grupo.SOCORRO, R.string.frases_curto),
     RESPIRACAO("respiracao", R.string.respiracao_titulo, R.string.respiracao_palavras, R.drawable.ic_respiracao, Grupo.SOCORRO),
     LANTERNA("lanterna", R.string.lanterna_titulo, R.string.lanterna_palavras, R.drawable.ic_lanterna, Grupo.SINAL),
@@ -47,7 +49,7 @@ enum class Ferramenta(
     }
 
     companion object {
-        val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, FRASES)
+        val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, HOSPITAL, FRASES)
 
         fun procurar(consulta: String, nomes: Map<Ferramenta, String>): List<Ferramenta> {
             val termos = consulta.semAcento().split(Regex("[^a-z0-9]+")).filter { it.length > 2 }

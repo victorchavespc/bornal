@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="https://specs.opds.io/opds-1.2"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>8ef764a6-1cb9-b5fe-2b12-a4c903b00e9f</id>
+
+  <link rel="self"
+        href="/catalog/v2/entries?lang=por&amp;count=500"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="up"
+        href="/catalog/v2/root.xml"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+
+  <title>Filtered Entries (lang=por&amp;count=500)</title>
+  <updated>2026-12-24T19:03:13Z</updated>
+  <totalResults>397</totalResults>
+  <startIndex>0</startIndex>
+  <itemsPerPage>397</itemsPerPage>
+  <entry>
+    <id>urn:uuid:64865dfc-ef57-aa71-79c0-d19ce5a35d2d</id>
+    <title>Wikipédia</title>
+    <updated>2026-05-08T00:00:00Z</updated>
+    <summary>Versão offline da Wikipedia em Português</summary>
+    <language>por</language>
+    <name>wikipedia_pt_all</name>
+    <flavour>maxi</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>1989011</articleCount>
+    <mediaCount>1553453</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/64865dfc-ef57-aa71-79c0-d19ce5a35d2d/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_pt_all_maxi_2026-05" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_pt_all_maxi_2026-05.zim" length="20641394954" />
+  </entry>
+<entry>
+    <id>urn:uuid:792013d8-4831-c48d-3ca3-79dccac01ad6</id>
+    <title>Wikipédia</title>
+    <updated>2026-05-08T00:00:00Z</updated>
+    <summary>Versão offline da Wikipedia em Português</summary>
+    <language>por</language>
+    <name>wikipedia_pt_all</name>
+    <flavour>mini</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:no;_ftindex:yes</tags>
+    <articleCount>1989024</articleCount>
+    <mediaCount>10319</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/792013d8-4831-c48d-3ca3-79dccac01ad6/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_pt_all_mini_2026-05" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_pt_all_mini_2026-05.zim" length="1703536110" />
+  </entry>
+<entry>
+    <id>urn:uuid:2796476a-02db-7f64-5f93-a7bea2c74d23</id>
+    <title>Wikipédia</title>
+    <updated>2026-05-08T00:00:00Z</updated>
+    <summary>Versão offline da Wikipedia em Português</summary>
+    <language>por</language>
+    <name>wikipedia_pt_all</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>1989025</articleCount>
+    <mediaCount>111633</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/2796476a-02db-7f64-5f93-a7bea2c74d23/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_pt_all_nopic_2026-05" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-05-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_pt_all_nopic_2026-05.zim" length="7072450434" />
+  </entry>
+<entry>
+    <id>urn:uuid:b4cae1d6-3894-e9d7-c273-340f4eab2a74</id>
+    <title>Wikcionário</title>
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>The biggest Wiki Dictionary in Portuguese language</summary>
+    <language>por</language>
+    <name>wiktionary_pt_all</name>
+    <flavour>nopic</flavour>
+    <category>wiktionary</category>
+    <tags>wiktionary;_category:wiktionary;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>559213</articleCount>
+    <mediaCount>120</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/b4cae1d6-3894-e9d7-c273-340f4eab2a74/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wiktionary_pt_all_nopic_2026-12" />
+    <author>
+      <name>Wiktionary</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-12-22T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wiktionary/wiktionary_pt_all_nopic_2026-12.zim" length="445426584" />
+  </entry>
+<entry>
+    <id>urn:uuid:886fe84c-e87c-f09f-4db5-e2f65c7428e8</id>
+    <title>Wikivoyage</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>An Offline Version of Wikivoyage in Portuguese Language</summary>
+    <language>por</language>
+    <name>wikivoyage_pt_all</name>
+    <flavour>maxi</flavour>
+    <category>wikivoyage</category>
+    <tags>wikivoyage;_category:wikivoyage;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>4625</articleCount>
+    <mediaCount>4596</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/886fe84c-e87c-f09f-4db5-e2f65c7428e8/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikivoyage_pt_all_maxi_2026-12" />
+    <author>
+      <name>Wikivoyage</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-12-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_pt_all_maxi_2026-12.zim" length="56639173" />
+  </entry>
+<entry>
+    <id>urn:uuid:dad5ae85-091a-2128-c071-7d466c4df79e</id>
+    <title>Wikivoyage</title>
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>An Offline Version of Wikivoyage in Portuguese Language</summary>
+    <language>por</language>
+    <name>wikivoyage_pt_all</name>
+    <flavour>nopic</flavour>
+    <category>wikivoyage</category>
+    <tags>wikivoyage;_category:wikivoyage;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>4625</articleCount>
+    <mediaCount>120</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/dad5ae85-091a-2128-c071-7d466c4df79e/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikivoyage_pt_all_nopic_2026-12" />
+    <author>
+      <name>Wikivoyage</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-12-16T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikivoyage/wikivoyage_pt_all_nopic_2026-12.zim" length="18407379" />
+  </entry>
+<entry>
+    <id>urn:uuid:0838e58d-5748-4a8e-5847-6403a513a167</id>
+    <title>Wikilivros</title>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>An Offline Version of Wikibook in Portuguese Language</summary>
+    <language>por</language>
+    <name>wikibooks_pt_all</name>
+    <flavour>maxi</flavour>
+    <category>wikibooks</category>
+    <tags>wikibooks;_category:wikibooks;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>16667</articleCount>
+    <mediaCount>15818</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/0838e58d-5748-4a8e-5847-6403a513a167/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikibooks_pt_all_maxi_2026-10" />
+    <author>
+      <name>Wikibooks</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikibooks/wikibooks_pt_all_maxi_2026-10.zim" length="169410254" />
+  </entry>
+<entry>
+    <id>urn:uuid:7367593d-e531-646c-a9f3-ae9056d005f2</id>
+    <title>Wikilivros</title>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>An Offline Version of Wikibook in Portuguese Language</summary>
+    <language>por</language>
+    <name>wikibooks_pt_all</name>
+    <flavour>nopic</flavour>
+    <category>wikibooks</category>
+    <tags>wikibooks;_category:wikibooks;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>16667</articleCount>
+    <mediaCount>122</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/7367593d-e531-646c-a9f3-ae9056d005f2/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikibooks_pt_all_nopic_2026-10" />
+    <author>
+      <name>Wikibooks</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikibooks/wikibooks_pt_all_nopic_2026-10.zim" length="57646978" />
+  </entry>
+<entry>
+    <id>urn:uuid:6dec8f99-7df8-ea91-7a25-88640a72f1dc</id>
+    <title>Medical Wikipedia</title>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>Artigos de assistência médica, em todo lugar, de graça!</summary>
+    <language>por</language>
+    <name>wikipedia_pt_medicine</name>
+    <flavour>maxi</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:yes;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>32706</articleCount>
+    <mediaCount>20703</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/6dec8f99-7df8-ea91-7a25-88640a72f1dc/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_pt_medicine_maxi_2026-10" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_maxi_2026-10.zim" length="294411815" />
+  </entry>
+<entry>
+    <id>urn:uuid:f4f27f43-15c0-dd89-2169-2584e57c0d1d</id>
+    <title>Medical Wikipedia</title>
+    <updated>2026-10-15T00:00:00Z</updated>
+    <summary>Artigos de assistência médica, em todo lugar, de graça!</summary>
+    <language>por</language>
+    <name>wikipedia_pt_medicine</name>
+    <flavour>nopic</flavour>
+    <category>wikipedia</category>
+    <tags>wikipedia;_category:wikipedia;_pictures:no;_videos:no;_details:yes;_ftindex:yes</tags>
+    <articleCount>32706</articleCount>
+    <mediaCount>1162</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/f4f27f43-15c0-dd89-2169-2584e57c0d1d/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/wikipedia_pt_medicine_nopic_2026-10" />
+    <author>
+      <name>Wikipedia</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-10-15T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/wikipedia/wikipedia_pt_medicine_nopic_2026-10.zim" length="122104382" />
+  </entry>
+<entry>
+    <id>urn:uuid:c293980a-7edd-326b-83db-8cbaaec2e08c</id>
+    <title>Biblioteca Projeto Gutenberg</title>
+    <updated>2026-11-13T00:00:00Z</updated>
+    <summary>Todos os livros em português do primeiro produtor de eBooks gratuitos</summary>
+    <language>por</language>
+    <name>gutenberg_pt_all</name>
+    <flavour></flavour>
+    <category>gutenberg</category>
+    <tags>_category:gutenberg;gutenberg;_ftindex:yes;_pictures:yes;_videos:yes;_details:yes</tags>
+    <articleCount>1003</articleCount>
+    <mediaCount>3397</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/c293980a-7edd-326b-83db-8cbaaec2e08c/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/gutenberg_pt_all_2026-11" />
+    <author>
+      <name>gutenberg.org</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-11-13T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/books/gutenberg_pt_all_2026-11.zim" length="532426419" />
+  </entry>
+<entry>
+    <id>urn:uuid:1e8bd42b-76a2-6cef-027e-0129fb92ee20</id>
+    <title>iFixit in Portuguese</title>
+    <updated>2026-03-08T00:00:00Z</updated>
+    <summary>iFixit é uma comunidade global de pessoas que se ajudam mutuamente a consertar …</summary>
+    <language>por</language>
+    <name>ifixit_pt_all</name>
+    <flavour></flavour>
+    <category>iFixit</category>
+    <tags>_videos:yes;iFixit;_pictures:yes;_category:iFixit;_ftindex:no;_details:yes</tags>
+    <articleCount>105376</articleCount>
+    <mediaCount>583568</mediaCount>
+    <link rel="http://opds-spec.org/image/thumbnail"
+          href="/catalog/v2/illustration/1e8bd42b-76a2-6cef-027e-0129fb92ee20/?size=48"
+          type="image/png;width=48;height=48;scale=1"/>
+    <link type="text/html" href="https://browse.library.kiwix.org/content/ifixit_pt_all_2026-03" />
+    <author>
+      <name>iFixit</name>
+    </author>
+    <publisher>
+      <name>openZIM</name>
+    </publisher>
+    <dc:issued>2026-03-08T00:00:00Z</dc:issued>
+    <link rel="http://opds-spec.org/acquisition/open-access" type="application/x-zim" href="https://lb.download.kiwix.org/zim/ifixit/ifixit_pt_all_2026-03.zim" length="3632911745" />
+  </entry>
+</feed>

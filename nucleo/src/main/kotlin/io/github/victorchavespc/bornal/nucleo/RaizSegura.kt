@@ -70,6 +70,27 @@ class RaizSegura(raiz: File) {
         return Gravado(destino.length(), resumo.digest().paraHex())
     }
 
+    // Download em partes: o que chegou fica em arquivo temporário, que só vira o definitivo depois de conferido.
+
+    fun tamanhoParcial(relativo: String): Long = resolver("$relativo$SUFIXO_PARCIAL").length()
+
+    fun acrescentar(relativo: String, desdeOComeco: Boolean): OutputStream {
+        resolver(relativo)
+        val temporario = resolver("$relativo$SUFIXO_PARCIAL")
+        temporario.parentFile?.let { if (!it.isDirectory && !it.mkdirs() && !it.isDirectory) throw java.io.IOException("Pasta indisponível") }
+        return FileOutputStream(temporario, !desdeOComeco)
+    }
+
+    fun sha256Parcial(relativo: String, aoLer: (Long) -> Unit = {}): String = sha256("$relativo$SUFIXO_PARCIAL", aoLer)
+
+    fun apagarParcial(relativo: String): Boolean = apagar("$relativo$SUFIXO_PARCIAL")
+
+    fun concluirParcial(relativo: String) {
+        // Garante que tudo foi para o disco antes da troca.
+        java.io.RandomAccessFile(resolver("$relativo$SUFIXO_PARCIAL"), "rw").use { it.fd.sync() }
+        promover("$relativo$SUFIXO_PARCIAL", relativo)
+    }
+
     fun gravarTexto(relativo: String, texto: String): Gravado =
         gravar(relativo) { it.write(texto.toByteArray(Charsets.UTF_8)) }
 

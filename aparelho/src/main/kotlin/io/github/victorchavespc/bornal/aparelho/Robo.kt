@@ -91,10 +91,18 @@ class Robo {
     private fun esperar(prazo: Long, seletores: Array<out BySelector>): UiObject2? {
         val fim = SystemClock.uptimeMillis() + prazo
         do {
-            seletores.firstNotNullOfOrNull { aparelho.findObject(it) }?.let { return it }
+            // Um título e um botão podem ter o mesmo texto: o que responde ao toque vem primeiro.
+            val achados = seletores.flatMap { aparelho.findObjects(it) }
+            (achados.firstOrNull { it.aceitaToque() } ?: achados.firstOrNull())?.let { return it }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < fim)
         return null
+    }
+
+    private fun UiObject2.aceitaToque(): Boolean = try {
+        generateSequence(this) { it.parent }.any { it.isClickable }
+    } catch (_: StaleObjectException) {
+        false
     }
 
     private companion object {

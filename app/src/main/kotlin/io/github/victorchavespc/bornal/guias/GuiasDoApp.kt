@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.guias
 
 import android.content.res.AssetManager
 import io.github.victorchavespc.bornal.nucleo.BuscaDeGuias
+import io.github.victorchavespc.bornal.nucleo.BuscaDeTrechos
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Situacao
 import io.github.victorchavespc.bornal.nucleo.Tema
@@ -11,6 +12,8 @@ import io.github.victorchavespc.bornal.nucleo.Triagem
 class GuiasDoApp(val todos: List<Guia>, val triagem: List<Situacao>) {
     private val porId = todos.associateBy { it.id }
     private val busca by lazy { BuscaDeGuias(todos) }
+    /** Para perguntas com palavras do dia a dia, na aba Perguntar. */
+    val trechos by lazy { BuscaDeTrechos(todos) }
 
     fun guia(id: String?): Guia? = porId[id]
     fun doTema(tema: Tema): List<Guia> = todos.filter { it.tema == tema }

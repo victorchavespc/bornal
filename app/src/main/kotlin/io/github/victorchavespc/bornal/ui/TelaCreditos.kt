@@ -4,6 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -39,5 +40,12 @@ fun UsarCreditos(aoVoltar: () -> Unit) {
     val aberta = licenca ?: return TelaCreditos(creditos, aoVoltar) { licenca = it }
     BackHandler { licenca = null }
     val paragrafos = lerDosAssets("licencas/$aberta.txt") { texto -> texto.trim().split(Regex("\\n\\s*\\n")).map { it.trim().replace(Regex("\\s+"), " ") } }.orEmpty()
-    Tela(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) { paragrafos.forEach { Text(it) } }
+    Tela(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) {
+        // A licença da biblioteca da IA tem milhares de parágrafos: desenhar todos de uma vez travaria a tela.
+        var ate by rememberSaveable(aberta) { mutableIntStateOf(PARAGRAFOS) }
+        paragrafos.take(ate).forEach { Text(it) }
+        if (ate < paragrafos.size) BotaoContorno(stringResource(R.string.creditos_mais)) { ate += PARAGRAFOS }
+    }
 }
+
+private const val PARAGRAFOS = 150

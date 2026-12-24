@@ -4,6 +4,9 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
+import io.github.victorchavespc.bornal.ia.Ia
+import io.github.victorchavespc.bornal.ia.Modelos
+import io.github.victorchavespc.bornal.ia.Perguntador
 import io.github.victorchavespc.bornal.atualizacao.Atualizador
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.biblioteca.Arquivos
@@ -74,6 +77,9 @@ class Servicos(app: Application) {
     val biblioteca: Biblioteca by lazy { Biblioteca(armazenamento, arquivos, escopo) }
     val guardador by lazy { Guardador(app, escopo, arquivos, armazenamento, presenca) }
     val documentos by lazy { Documentos(app, biblioteca, arquivos) }
+    val modelos by lazy { Modelos(app, armazenamento, ajustes, escopo) }
+    val ia by lazy { Ia(app, escopo, armazenamento, modelos, ajustes) }
+    val perguntador by lazy { Perguntador(escopo, guias, biblioteca, documentos, ia) { pessoais } }
     val catalogo by lazy { Catalogo(app) }
     val downloads by lazy { Downloads(app, ajustes, armazenamento) }
     val atualizador by lazy { Atualizador(app, ajustes, presenca) }

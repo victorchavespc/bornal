@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_perguntar">Perguntar</string>
+    <string name="perguntar_campo">O que você quer saber?</string>
+    <string name="perguntar_botao">Perguntar</string>
+    <string name="perguntar_falar">Perguntar por voz</string>
+    <string name="perguntar_ouvindo">Ouvindo. Fale a pergunta.</string>
+    <string name="perguntar_parar_de_ouvir">Parar de ouvir</string>
+    <string name="perguntar_nao_ouvi">Não ouvi nada. Tente de novo, mais perto do celular.</string>
+    <string name="perguntar_voz_falhou">O reconhecimento de voz do aparelho falhou. Escreva a pergunta.</string>
+    <string name="perguntar_sem_idioma">Falta a voz deste idioma no aparelho. Baixe em Configurações do Android, em Reconhecimento de voz no dispositivo.</string>
+    <string name="perguntar_explica">A IA do celular lê os guias, os livros e os seus documentos e responde só com o que está neles. Funciona sem internet.</string>
+    <string name="perguntar_exemplos">Exemplos</string>
+    <string-array name="perguntas_de_exemplo">
+        <item>Quanta água guardar para 4 pessoas?</item>
+        <item>Como achar o sul de noite?</item>
+        <item>A luz acabou. O que faço com a comida da geladeira?</item>
+    </string-array>
+    <string name="perguntar_mais">Mais da IA</string>
+    <string name="perguntar_nova">Nova pergunta</string>
+    <string name="perguntar_parar">Parar</string>
+    <string name="perguntar_de_novo">Perguntar de novo</string>
+    <string name="perguntar_historico">Histórico de perguntas</string>
+
+    <string name="ia_sem_modelo_titulo">Falta baixar a IA</string>
+    <string name="ia_sem_modelo">Sem ela, o Bornal mostra os trechos que achar nos guias e livros. Baixe uma vez, no Wi-Fi, e depois funciona sem internet.</string>
+    <string name="ia_baixar">Baixar %1$s (%2$s)</string>
+    <string name="ia_ver_modelos">Modelos de IA</string>
+    <string name="ia_ver_modelos_texto">Baixar, escolher, trocar ou trazer um modelo.</string>
+    <string name="ia_ligando">Preparando a IA. Leva alguns segundos.</string>
+    <string name="ia_bateria">Bateria em 15% ou menos: a IA descansa até você ligar o celular na tomada. Os trechos dos guias continuam aparecendo.</string>
+    <string name="ia_quente">O celular está quente demais: a IA volta quando ele esfriar. Os trechos dos guias continuam aparecendo.</string>
+    <string name="ia_falhou">A IA não abriu neste celular. Tente o modelo menor.</string>
+    <string name="ia_tentar">Tentar de novo</string>
+
+    <string name="resposta_buscando">Procurando nos guias e livros.</string>
+    <plurals name="resposta_lendo">
+        <item quantity="one">Lendo %1$d trecho e conferindo cada frase.</item>
+        <item quantity="many">Lendo %1$d trechos e conferindo cada frase.</item>
+        <item quantity="other">Lendo %1$d trechos e conferindo cada frase.</item>
+    </plurals>
+    <string name="resposta_primeiro">Primeiro, siga o guia</string>
+    <string name="resposta_seguir">Abrir: %1$s</string>
+    <string name="resposta_da_ia">Resposta da IA</string>
+    <string name="resposta_aviso">Escrita pela IA do celular só com as fontes abaixo. Toque no número para conferir.</string>
+    <string name="resposta_nada">Não encontrei isso na biblioteca.</string>
+    <string name="resposta_nada_dica">Tente com outras palavras. Mais livros na aba Biblioteca também ajudam.</string>
+    <string name="resposta_parou">A resposta foi interrompida. O que aparece aqui já estava conferido.</string>
+    <string name="resposta_parou_vazia">A resposta foi interrompida antes da primeira frase.</string>
+    <plurals name="resposta_cortadas">
+        <item quantity="one">%1$d frase da IA ficou de fora porque não estava nas fontes.</item>
+        <item quantity="many">%1$d frases da IA ficaram de fora porque não estavam nas fontes.</item>
+        <item quantity="other">%1$d frases da IA ficaram de fora porque não estavam nas fontes.</item>
+    </plurals>
+    <string name="resposta_na_fonte">Na fonte: “%1$s”</string>
+    <string name="resposta_fontes">Fontes</string>
+    <string name="resposta_abrir_fonte">Abrir a fonte %1$d</string>
+    <string name="resposta_trechos">O que achei na biblioteca</string>
+    <string name="resposta_parecidos">Trechos mais parecidos</string>
+    <string name="fonte_guia">Guia do Bornal</string>
+    <string name="fonte_livro">Livro</string>
+    <string name="fonte_documento">Documento seu, página %1$d</string>
+    <string name="fonte_abrir">Abrir</string>
+
+    <string name="historico_vazio">Nenhuma pergunta ainda.</string>
+    <string name="historico_aviso">Só neste celular, cifrado. Fica fora do Farol e do Passar adiante.</string>
+    <string name="historico_apagar">Apagar</string>
+    <string name="historico_apagar_tudo">Apagar todo o histórico</string>
+    <string name="historico_confirma">Apagar todas as perguntas guardadas? Não dá para desfazer.</string>
+
+    <string name="modelos_titulo">Modelos de IA</string>
+    <string name="modelos_memoria">Este celular tem %1$s de memória. Recomendado: %2$s.</string>
+    <string name="modelos_apertado">Este celular tem pouca memória para a IA. Pode ficar muito lenta ou não abrir.</string>
+    <string name="modelo_e4b">O maior. Pede celular de 12 GB de memória.</string>
+    <string name="modelo_e2b">Menor e mais rápido. Nos testes do Bornal, acertou tanto quanto o maior.</string>
+    <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal: a conferência das frases continua valendo.</string>
+    <string name="modelo_recomendado">Recomendado para este celular</string>
+    <string name="modelo_em_uso">Em uso</string>
+    <string name="modelo_usar">Usar este</string>
+    <string name="modelo_apagar">Apagar</string>
+    <string name="modelo_apagar_confirma">Apagar %1$s do celular? Para usar de novo, será preciso baixar outra vez.</string>
+    <string name="modelo_baixar">Baixar (%1$s)</string>
+    <string name="modelo_sem_espaco">Falta espaço: precisa de %1$s livres.</string>
+    <string name="modelos_trazer">Trazer um arquivo .litertlm</string>
+    <string name="modelos_trazendo">Copiando para a pasta Bornal: %1$d%%</string>
+    <string name="modelos_nao_serve">Esse arquivo não é um modelo .litertlm.</string>
+    <string name="modelos_origem">Gemma 4, do Google, licença Apache 2.0. O Bornal confere o SHA-256 de cada download.</string>
+    <string name="modelos_velocidade">Velocidade</string>
+    <string name="modelos_medir">Medir a velocidade</string>
+    <string name="modelos_medindo">Medindo. Leva até um minuto.</string>
+    <string name="modelos_medida">Primeira palavra em %1$s segundos. Depois, %2$s palavras por segundo.</string>
+    <string name="modelos_medir_falhou">A medição foi interrompida.</string>
+    <string name="velocidade_da_ia">Velocidade da IA</string>
+    <string name="velocidade_da_ia_texto">Medir em Modelos de IA.</string>
+    <string name="modo_rascunho">Rodando na placa de vídeo, com rascunho rápido.</string>
+    <string name="modo_placa">Rodando na placa de vídeo.</string>
+    <string name="modo_processador">Rodando no processador: mais lento.</string>
+    <string name="modo_tentar_placa">Tentar a placa de vídeo de novo</string>
+
+    <string name="tradutor_titulo">Traduzir</string>
+    <string name="tradutor_texto_curto">Dez idiomas, sem internet, pela IA do celular.</string>
+    <string name="tradutor_de">De</string>
+    <string name="tradutor_para">Para</string>
+    <string name="tradutor_trocar">Trocar os idiomas</string>
+    <string name="tradutor_campo">Texto para traduzir</string>
+    <string name="tradutor_falar">Falar em vez de escrever</string>
+    <string name="tradutor_botao">Traduzir</string>
+    <string name="tradutor_ouvir">Ouvir a tradução</string>
+    <string name="tradutor_sem_voz">O aparelho não tem voz sem internet neste idioma. Mostre a tela à pessoa.</string>
+    <string name="tradutor_numeros">Confira os números: os da tradução não são iguais aos do texto.</string>
+    <string name="tradutor_aviso">Tradução feita pela IA: pode errar. Em emergência, use as frases prontas.</string>
+    <string name="tradutor_frases">Frases de emergência</string>
+    <string name="tradutor_falhou">A tradução foi interrompida. Tente de novo.</string>
+    <string name="tradutor_sem_ia">O tradutor precisa da IA. Baixe um modelo primeiro.</string>
+
+    <string name="foto_titulo">Ler texto de uma foto</string>
+    <string name="foto_texto_curto">Rótulo, placa ou bula. A IA copia o que está escrito.</string>
+    <string name="foto_explica">Fotografe de perto, com luz e sem tremer. A foto é lida no celular e a cópia é apagada em seguida. Não serve para reconhecer planta, cogumelo, bicho nem comprimido.</string>
+    <string name="foto_tirar">Tirar uma foto</string>
+    <string name="foto_escolher">Escolher uma foto</string>
+    <string name="foto_lendo">Lendo o texto da foto.</string>
+    <string name="foto_escrito">O que está escrito</string>
+    <string name="foto_confira">Confira no papel. A IA pode ler uma letra ou um número errado, e dose errada faz mal.</string>
+    <string name="foto_nada">Não achei texto nesta foto. Tente mais de perto e com mais luz. Planta, cogumelo, bicho e comprimido o Bornal não reconhece por foto.</string>
+    <string name="foto_recusa_titulo">Não reconheço isto por foto</string>
+    <string name="foto_recusa">O Bornal não diz qual é a planta, o cogumelo, o bicho ou o comprimido de uma foto. Um engano aqui pode matar. Se alguém comeu, bebeu ou foi picado, ligue para o Disque-Intoxicação ou para o 192.</string>
+    <string name="foto_disque_intoxicacao">Disque-Intoxicação: 0800 722 6001</string>
+    <string name="foto_falhou">Não consegui ler esta foto. Tente de novo.</string>
+    <string name="foto_sem_camera">Nenhum app de câmera respondeu. Escolha uma foto já tirada.</string>
+    <string name="foto_traduzir">Traduzir este texto</string>
+    <string name="foto_sem_ia">Para ler fotos é preciso a IA. Baixe um modelo primeiro.</string>
+    <string name="foto_descricao">A foto escolhida</string>
+</resources>

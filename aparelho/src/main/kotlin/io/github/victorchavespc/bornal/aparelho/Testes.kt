@@ -360,3 +360,44 @@ class ConfirmaAtualizacao {
         Unit
     }
 }
+
+/** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
+@RunWith(AndroidJUnit4::class)
+class UsaIa {
+    @Test fun perguntaTraduzEMede() = Robo().run {
+        abrir()
+        ver("Arquivos conferidos")
+        tocar("Perguntar")
+        tocar("Modelos de IA")
+        fotografar("95-modelos")
+        verEm("Rodando n", 120_000)
+        tocar("Medir a velocidade")
+        verEm("Primeira palavra em", 180_000)
+        fotografar("96-velocidade-da-ia")
+        voltar()
+
+        escrever(0, "Fui picado por jararaca, o que faço?")
+        tocarNoBotao("Perguntar")
+        ver("Primeiro, siga o guia")
+        verEm("Nova pergunta", 180_000)
+        fotografar("97-resposta")
+        assertFalse("frase sem fonte passou pela conferência", haNaTela("Resposta da IA"))
+        tocar("Abrir: Picada de jararaca")
+        ver("Passo 1 de")
+        voltar()
+        // A conversa continua lá, e o histórico guarda a pergunta.
+        ver("Nova pergunta")
+        tocar("Histórico de perguntas")
+        ver("Só neste celular, cifrado")
+        ver("Fui picado por jararaca")
+        voltar()
+        tocar("Nova pergunta")
+
+        tocar("Traduzir")
+        escrever(0, "Onde fica o hospital?")
+        tocarNoBotao("Traduzir")
+        verEm("Ouvir a tradução", 180_000)
+        fotografar("98-traducao")
+        Unit
+    }
+}

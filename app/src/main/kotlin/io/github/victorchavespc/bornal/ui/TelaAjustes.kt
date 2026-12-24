@@ -219,7 +219,7 @@ sealed interface EstadoVelocidade {
 }
 
 @Composable
-fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: () -> Unit, aoEnviar: (String) -> Unit) {
+fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: () -> Unit, aoEnviar: (String) -> Unit, aoVerIa: (() -> Unit)? = null) {
     Tela(titulo = stringResource(R.string.velocidade_titulo), aoVoltar = aoVoltar) {
         Text(stringResource(R.string.velocidade_texto))
         when (estado) {
@@ -232,5 +232,6 @@ fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: ()
             EstadoVelocidade.Parado -> Unit
         }
         if (estado !is EstadoVelocidade.Medindo) BotaoContorno(stringResource(R.string.velocidade_botao), aoTocar = aoComecar)
+        aoVerIa?.let { Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, it) }
     }
 }

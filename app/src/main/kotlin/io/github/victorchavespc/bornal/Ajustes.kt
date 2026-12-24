@@ -54,8 +54,8 @@ class Ajustes(contexto: Context) {
         get() = guardado.getString("ia_tentando", null)
         set(valor) { if (valor != iaTentando) guardado.edit(commit = true) { putString("ia_tentando", valor) } }
 
-    /** A placa de vídeo deste aparelho derrubou o app com a IA: usar só o processador. */
-    var iaSemPlaca by Logico("ia_sem_placa")
+    /** Os jeitos anteriores a este derrubaram o app neste aparelho. Zero: nenhum. */
+    var iaPrimeiroModo by Numero("ia_primeiro_modo")
 
     /** Idiomas do tradutor, como "de,para". */
     var idiomasDoTradutor by Texto("idiomas_do_tradutor")

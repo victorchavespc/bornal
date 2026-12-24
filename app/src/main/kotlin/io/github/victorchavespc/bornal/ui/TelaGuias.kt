@@ -2,17 +2,28 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -61,7 +72,7 @@ fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia
 @Composable
 fun TelaGuia(
     guia: Guia, lendo: Boolean?, aoVoltar: () -> Unit, aoLer: () -> Unit, aoLigar: (String) -> Unit,
-    aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null,
+    aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null, parte: Int? = null,
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar,
     acoes = {
@@ -75,8 +86,8 @@ fun TelaGuia(
     guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { aoLigar(numero) } }
     if (guia.emergencia) BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos)
     aoVerSoro?.let { BotaoCheio(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-    guia.secoes.forEach { secao ->
-        Parte(secao.titulo)
+    guia.secoes.forEachIndexed { i, secao ->
+        if (i == parte) Citada { Parte(secao.titulo) } else Parte(secao.titulo)
         secao.texto.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
         secao.passos.forEachIndexed { i, passo -> Item("${i + 1}.", passo) }
         secao.itens.forEach { Item("•", it) }
@@ -91,6 +102,19 @@ fun TelaGuia(
         }
     }
 }
+
+/** Rola até aqui uma vez, ao abrir: é a parte que uma resposta citou. */
+@Composable
+private fun Citada(conteudo: @Composable () -> Unit) {
+    val ponto = remember { BringIntoViewRequester() }
+    var visto by rememberSaveable { mutableStateOf(false) }
+    val altura = with(LocalDensity.current) { ALTURA_DA_PARTE.toPx() }
+    LaunchedEffect(Unit) { if (!visto) { visto = true; ponto.bringIntoView(Rect(0f, 0f, 1f, altura)) } }
+    Box(Modifier.bringIntoViewRequester(ponto)) { conteudo() }
+}
+
+/** Mostra o título e o começo do texto, não só a linha do título no pé da tela. */
+private val ALTURA_DA_PARTE = 480.dp
 
 @Composable
 private fun Item(marca: String, texto: String) = Row(Modifier.fillMaxWidth()) {

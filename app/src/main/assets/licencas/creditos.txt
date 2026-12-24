@@ -66,6 +66,14 @@ licença: snowball
 ZXing, do projeto de mesmo nome. Licença Apache 2.0.
 licença: apache
 
+# IA que roda no celular
+LiteRT-LM, do Google. Licença Apache 2.0. A lista traz também as bibliotecas que vêm dentro dela.
+licença: litert-lm
+
+# Modelos de IA
+Gemma 4 E4B e E2B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. O modelo não vem no app: é baixado só se você pedir.
+licença: apache
+
 # Ícones
 Material Symbols, do Google. Licença Apache 2.0.
 licença: apache

@@ -39,6 +39,9 @@ class Guardador(
 
     fun guardar(arquivo: String) = executar(arquivo, R.string.arquivo_guardando) { _, andar -> arquivos.guardar(arquivo, andar) }
 
+    /** Arquivo .litertlm que a pessoa já tem, para a pasta ia/. */
+    fun trazerModelo(arquivo: String) = executar(arquivo, R.string.arquivo_guardando) { _, andar -> arquivos.trazerModelo(arquivo, andar) }
+
     /** Copia para o disco e, só depois de conferir, apaga do celular. */
     fun levar(caminho: String, disco: Disco) = executar(caminho, R.string.espaco_levando) { cancelar, andar ->
         Mudanca(armazenamento.pasta(), pastaDoDisco(disco)).copiar(caminho, cancelar, andar)
@@ -80,6 +83,7 @@ class Guardador(
                     erro = when (erro) {
                         is Arquivos.SemEspaco, is FaltaEspaco -> R.string.arquivo_sem_espaco
                         is DiscoNaoAceita -> R.string.espaco_fat32
+                        is Arquivos.NaoEhModelo -> R.string.modelos_nao_serve
                         else -> R.string.arquivo_nao_guardou
                     },
                 )

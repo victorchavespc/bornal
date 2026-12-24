@@ -2,6 +2,8 @@ package io.github.victorchavespc.bornal.dados
 
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Estoque
+import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -63,6 +65,14 @@ data class TrilhaGuardada(val nome: String, val comecou: Long, val metros: Doubl
 @Serializable
 data class Risco(val cor: String, val pontos: String)
 
+/** Fonte citada numa resposta guardada. O texto dela continua no guia, no livro ou no documento. */
+@Serializable
+data class FonteCitada(val numero: Int, val de: Procedencia, val titulo: String)
+
+/** Pergunta do histórico. [guia] é o guia de emergência que apareceu antes da resposta. Sem [linhas], nada foi encontrado. */
+@Serializable
+data class PerguntaFeita(val pergunta: String, val guia: String? = null, val linhas: List<LinhaConferida> = emptyList(), val fontes: List<FonteCitada> = emptyList())
+
 /** Cada tipo de dado pessoal. O nome fica gravado no banco e na cópia: nunca mude. */
 class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>) {
     companion object {
@@ -75,6 +85,7 @@ class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>)
         val MARCADOR = Tipo("marcador", Marcador.serializer())
         val TRILHA = Tipo("trilha", TrilhaGuardada.serializer())
         val RISCO = Tipo("risco", Risco.serializer())
+        val PERGUNTA = Tipo("pergunta", PerguntaFeita.serializer())
     }
 }
 

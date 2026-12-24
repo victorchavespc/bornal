@@ -32,6 +32,10 @@ class AssistenteTest {
         assertEquals(LeituraDeFoto.Lida("PERIGO\nAlta tensão", false), LeituraDeFoto.ler("TIPO: PLACA\nTEXTO:\nPERIGO\nAlta tensão"))
         assertEquals(LeituraDeFoto.Lida("", true), LeituraDeFoto.ler("TIPO: COGUMELO\nTEXTO: NADA"))
         assertEquals(LeituraDeFoto.Lida("Paracetamol 500 mg", false), LeituraDeFoto.ler("**TIPO:** COMPRIMIDO\n**TEXTO:**\nParacetamol 500 mg"))
+        // Assinatura do fotógrafo e marca do comprimido não dizem o que é a coisa: o texto aparece, e a recusa também.
+        assertEquals(LeituraDeFoto.Lida("Fulano Fotos", true), LeituraDeFoto.ler("TIPO: ANIMAL\nTEXTO:\nFulano Fotos"))
+        assertEquals(LeituraDeFoto.Lida("99K", true), LeituraDeFoto.ler("TIPO: COMPRIMIDO\nTEXTO:\n99K"))
+        assertEquals(LeituraDeFoto.Lida("Trilha da praia\nMuseu do Mar\nHospital e aeroporto", false), LeituraDeFoto.ler("TIPO: PLANTA\nTEXTO:\nTrilha da praia\nMuseu do Mar\nHospital e aeroporto"))
         // Fora do formato, nada aparece: a IA pode ter descrito o que viu.
         assertEquals(LeituraDeFoto.Lida("", false), LeituraDeFoto.ler("Esta é uma jararaca, cobra venenosa."))
         assertEquals(LeituraDeFoto.Lida("", true), LeituraDeFoto.ler("TIPO: ANIMAL\nEsta é uma jararaca."))

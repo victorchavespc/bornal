@@ -166,6 +166,17 @@ PY
   testar UsaMapa
 }
 
+inteligencia() {
+  # Modelo minúsculo e livre (Apache 2.0), só para provar o motor: os de verdade não cabem no emulador.
+  local modelo soma
+  modelo="$(mktemp)"; soma=ccdc5c85735743f081b7d44ca309cab569f76c0f2f0e8e163449a63721969c37
+  curl -fsSL --retry 5 -o "$modelo" https://huggingface.co/litert-community/SmolLM2-135M-Instruct/resolve/f7e76881373410af03873a1d92e939495ba98f7b/SmolLM2_135M_Instruct.litertlm || falha "Não baixou o modelo de prova"
+  echo "$soma  $modelo" | sha256sum -c --quiet || falha "O modelo de prova não confere"
+  adb shell am force-stop $PACOTE
+  adb push "$modelo" "$PASTA/ia/prova.litertlm" >/dev/null
+  testar UsaIa
+}
+
 farol() {
   adb shell svc wifi enable
   timeout 120 bash -c 'until adb shell ip -4 addr show wlan0 2>/dev/null | grep -q inet; do sleep 2; done' || falha "O Wi-Fi do emulador não ligou"
@@ -209,6 +220,7 @@ arquivos() {
 passo "1. Primeira abertura e todas as telas" telas
 passo "Biblioteca" biblioteca
 passo "Mapa e caminhos" mapas
+passo "IA sem internet" inteligencia
 passo "Farol, visitado de fora com a tela apagada" farol
 adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 passo "Nada fora da pasta" arquivos

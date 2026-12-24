@@ -53,6 +53,7 @@
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
         <intent><action android:name="android.speech.RecognitionService" /></intent>
         <intent><action android:name="android.intent.action.DIAL" /></intent>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
     </queries>
 
     <application
@@ -147,6 +148,15 @@
             android:authorities="io.github.victorchavespc.bornal.entregador"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- Onde o app de câmera grava a foto que a IA vai ler. Some logo depois da leitura. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="io.github.victorchavespc.bornal.fotos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/fotos" />
+        </provider>
 
         <receiver android:name=".atualizacao.RecebeResultado" android:exported="false" />
         <receiver android:name=".atualizacao.RecebeAtualizado" android:exported="false">

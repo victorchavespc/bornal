@@ -1,14 +1,15 @@
 package io.github.victorchavespc.bornal.nucleo
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlin.math.ln
 
 /** Onde está o trecho, para a pessoa abrir a página de onde ele saiu. */
 @Serializable
 sealed interface Procedencia {
-    @Serializable data class DeGuia(val guia: String, val secao: Int) : Procedencia
-    @Serializable data class DeLivro(val livro: String, val caminho: String) : Procedencia
-    @Serializable data class DeDocumento(val caminho: String, val pagina: Int) : Procedencia
+    @Serializable @SerialName("guia") data class DeGuia(val guia: String, val secao: Int) : Procedencia
+    @Serializable @SerialName("livro") data class DeLivro(val livro: String, val caminho: String) : Procedencia
+    @Serializable @SerialName("documento") data class DeDocumento(val caminho: String, val pagina: Int) : Procedencia
 }
 
 /** Um pedaço de fonte. A IA só pode responder com o que está escrito nele. */
@@ -77,10 +78,10 @@ class BuscaDeTrechos(guias: List<Guia>) {
     private val medio = fichas.sumOf { it.tamanho } / fichas.size.coerceAtLeast(1)
     private val emQuantos = HashMap<String, Int>().apply { fichas.forEach { f -> f.vezes.keys.forEach { merge(it, 1, Int::plus) } } }
 
-    // Palavra que não está em guia nenhum pesa como uma comum: "vovó" não pode esconder "infarto".
     /** Só as palavras que interessam, para a busca dos livros. */
     fun consulta(pergunta: String): String = Termos.uteis(pergunta).joinToString(" ")
 
+    // Palavra que não está em guia nenhum pesa como uma comum: "vovó" não pode esconder "infarto".
     private fun peso(termo: String): Double = ln(1 + fichas.size / (emQuantos[termo] ?: (fichas.size / 8)).coerceAtLeast(1).toDouble())
 
     fun guias(pergunta: String, maximo: Int = 5): List<Achado> {

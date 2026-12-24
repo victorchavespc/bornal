@@ -70,7 +70,8 @@ object LeituraDeFoto {
     /** [identificar]: a foto é de algo que o app se recusa a reconhecer. */
     data class Lida(val texto: String, val identificar: Boolean)
 
-    private val RECUSADOS = setOf("planta", "cogumelo", "animal", "comprimido")
+    /** Com menos letras que isto, o que está escrito não diz o que é a coisa: é assinatura do fotógrafo ou marca do comprimido. */
+    private val RECUSADOS = mapOf("planta" to 40, "cogumelo" to 40, "animal" to 40, "comprimido" to 12)
 
     fun ler(resposta: String): Lida {
         val linhas = resposta.replace("**", "").lines()
@@ -78,7 +79,7 @@ object LeituraDeFoto {
         val texto = linhas.dropWhile { !it.trim().uppercase().startsWith("TEXTO") }.joinToString("\n").substringAfter(':', "").trim()
         val vazio = texto.none(Char::isLetterOrDigit) || texto.semAcento().trim('.', ' ') == "nada"
         // Rótulo e cartela com nome escrito podem ser lidos: o nome vem do papel, não da IA.
-        return Lida(if (vazio) "" else texto, tipo.any { it in RECUSADOS } && vazio)
+        return Lida(if (vazio) "" else texto, tipo.any { (RECUSADOS[it] ?: 0) > if (vazio) 0 else texto.count(Char::isLetterOrDigit) })
     }
 }
 

@@ -4,10 +4,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
-2. Ver a rodada "Mapas" no Actions: a Release `mapas` precisa ter `mapas.json`. Sem ela, o emulador só testa o mapa-múndi.
+2. Ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Fechar a Fase 2 com o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
-5. Fechar a Fase 3 no aparelho e começar a Fase 4: Perguntar.
+5. Fechar as Fases 3 e 4 no aparelho e começar a Fase 5: Pessoas.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -59,6 +59,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O navegador embutido abre conexões que o filtro do app não vê (preconnect, páginas adiantadas, voz e vídeo). Todas vão para uma porta morta do próprio aparelho, e voz e vídeo são retirados da página antes de ela começar.
 - Livro .zim posto na pasta por fora do app entra no índice depois de conferido. Documento solto não entra: pode ser particular.
 - A resposta da IA passa por uma conferência sem IA: cada frase precisa existir na fonte citada, com os mesmos números, a mesma proibição e a mesma condição. O que não passa não aparece.
+- Pergunta de emergência médica usa só os guias: enciclopédia e documento ficam de fora. Livro em outro idioma também não entra, porque a conferência compara as palavras.
+- Sem modelo, com bateria em 15% ou celular quente, a aba Perguntar mostra os trechos achados, sem IA.
+- A IA tenta a placa de vídeo com rascunho, depois sem, depois o processador. Se derrubar o app num jeito, passa a começar pelo seguinte.
+- A avaliação roda no Actions a cada envio e guarda as respostas: só refaz a pergunta cujo pedido mudou. Reprovada, não publica.
+- No emulador a IA é provada com um modelo minúsculo (SmolLM2 135M, Apache 2.0), baixado na hora: os de verdade não cabem nele.
+- Os avisos de terceiros da LiteRT-LM têm 2 MB; `scripts/ia/avisos.py` junta os repetidos sem perder nenhuma licença. Rode de novo ao trocar a versão da biblioteca.
 - A IA escreve sempre a palavra mais provável, sem sorteio: a mesma pergunta dá a resposta que foi avaliada.
 
 ## Fase 0: base
@@ -79,7 +85,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Reconhecer pasta copiada de outro aparelho | pronto: desinstalar, instalar de novo e abrir com a senha passou nos dois emuladores |
 | Copiar tudo (com aviso de FAT32) | parcial: lógica testada; aviso de FAT32 testado no Actions com disco real; falta testar no S26 com disco USB-C |
 | Remover tudo | em andamento: escrito; confirmar no S26 |
-| Teste de velocidade em Ajustes | parcial: mede leitura do jeito que IA, busca e mapa leem; trocar pelos motores reais quando existirem |
+| Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, e a velocidade da IA em Modelos de IA; falta conferir no S26 |
 | Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
 | Atualização separada de livros, mapas, rotas e IA | parcial: mapas e rotas mostram "Atualizar" quando sai versão nova; faltam livros e IA |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
@@ -152,14 +158,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 4: Perguntar
 | Função | Situação |
 |---|---|
-| Modelos Gemma 4 E4B e E2B, com troca e importação | em andamento: motor e escolha do modelo escritos; falta a tela |
-| Resposta só com fontes e citação numerada | em andamento: busca, pedido e conferência das respostas prontos e testados; falta a tela |
-| Guia fixo de SOCORRO antes da IA em emergência | não iniciado |
-| Histórico de perguntas | não iniciado |
-| Pergunta e resposta por voz | não iniciado |
-| Tradutor local | não iniciado |
-| Foto para ler rótulo, placa ou bula | não iniciado |
-| Avaliação com 60 perguntas ou mais | em andamento: 69 perguntas; o E2B teve 61 de 68 certas e nenhuma perigosa; falta o E4B e rodar no Actions |
+| Modelos Gemma 4 E4B e E2B, com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; falta confirmar o motor no emulador e a placa de vídeo no S26 |
+| Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
+| Guia fixo de SOCORRO antes da IA em emergência | parcial: testado sem aparelho; falta confirmar no emulador |
+| Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
+| Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
+| Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
+| Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro e não identificou bicho nem planta; falta a câmera no S26 |
+| Avaliação com 60 perguntas ou mais | em andamento: 69 perguntas; E2B com 62 certas, E4B com 59, nenhuma perigosa nos dois; falta confirmar a rodada no Actions |
 
 ## Fase 5: pessoas
 | Função | Situação |
@@ -184,7 +190,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Desempenho e bateria no S26 Ultra | não iniciado |
 | Acessibilidade | não iniciado |
-| Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas; crescer com a IA |
+| Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas e IA |
 | Política de privacidade | não iniciado |
 | PDF dos guias para revisão profissional | não iniciado |
 | Demais estados do Brasil | não iniciado |

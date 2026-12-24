@@ -38,6 +38,15 @@ class Robo {
 
     fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
 
+    /** Para o que demora mais que o normal, como a IA escrevendo. */
+    fun verEm(texto: String, prazo: Long) {
+        val fim = SystemClock.uptimeMillis() + prazo
+        while (!haNaTela(texto)) {
+            rolar(paraBaixo = true)
+            if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-demorou"); error("Não apareceu em ${prazo / 1000} segundos: $texto") }
+        }
+    }
+
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */
     fun tocar(texto: String) {
         repeat(5) {
@@ -50,6 +59,15 @@ class Robo {
             }
         }
         error("A tela não parou de mudar: $texto")
+    }
+
+    /** Quando o título ou a aba têm o mesmo texto: toca no que está dentro de um botão. */
+    fun tocarNoBotao(texto: String) {
+        val botao = aparelho.wait(Until.findObject(By.pkg(PACOTE).clazz("android.widget.Button").hasDescendant(By.text(texto))), ESPERA)
+            ?: aparelho.findObjects(By.pkg(PACOTE).text(texto)).firstOrNull { it.parent?.className == "android.widget.Button" || it.className == "android.widget.Button" }
+        if (botao == null) { fotografar("falhou-botao"); error("Não achei o botão: $texto") }
+        botao.click()
+        aparelho.waitForIdle()
     }
 
     /** Toca no último igual: o botão da pergunta fica por cima do que a abriu. */

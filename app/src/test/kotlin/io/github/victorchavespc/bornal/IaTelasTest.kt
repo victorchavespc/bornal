@@ -1,0 +1,221 @@
+package io.github.victorchavespc.bornal
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.victorchavespc.bornal.biblioteca.Baixa
+import io.github.victorchavespc.bornal.biblioteca.Situacao
+import io.github.victorchavespc.bornal.dados.FonteCitada
+import io.github.victorchavespc.bornal.dados.Guardado
+import io.github.victorchavespc.bornal.dados.PerguntaFeita
+import io.github.victorchavespc.bornal.ia.Conversa
+import io.github.victorchavespc.bornal.ia.EstadoDaIa
+import io.github.victorchavespc.bornal.ia.Medida
+import io.github.victorchavespc.bornal.ia.Modelo
+import io.github.victorchavespc.bornal.ia.Modo
+import io.github.victorchavespc.bornal.ia.Passo
+import io.github.victorchavespc.bornal.nucleo.Guia
+import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
+import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
+import io.github.victorchavespc.bornal.nucleo.Passagem
+import io.github.victorchavespc.bornal.nucleo.Procedencia
+import io.github.victorchavespc.bornal.nucleo.RespostaConferida
+import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.nucleo.Tradutor
+import io.github.victorchavespc.bornal.ui.AcoesFoto
+import io.github.victorchavespc.bornal.ui.AcoesModelos
+import io.github.victorchavespc.bornal.ui.AcoesPerguntar
+import io.github.victorchavespc.bornal.ui.AcoesTradutor
+import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.DadosFoto
+import io.github.victorchavespc.bornal.ui.DadosModelos
+import io.github.victorchavespc.bornal.ui.DadosPerguntar
+import io.github.victorchavespc.bornal.ui.DadosTradutor
+import io.github.victorchavespc.bornal.ui.TelaFoto
+import io.github.victorchavespc.bornal.ui.TelaHistorico
+import io.github.victorchavespc.bornal.ui.TelaModelos
+import io.github.victorchavespc.bornal.ui.TelaPerguntar
+import io.github.victorchavespc.bornal.ui.TelaTradutor
+import io.github.victorchavespc.bornal.ui.TemaBornal
+import io.github.victorchavespc.bornal.ui.rota
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.io.File
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h1300dp-420dpi")
+class IaTelasTest {
+    @get:Rule val regra = createComposeRule()
+
+    private fun mostrar(aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f, tela: @Composable () -> Unit) = regra.setContent {
+        val densidade = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
+    }
+
+    private fun fotografar(nome: String) = regra.onRoot().captureRoboImage("build/telas/ia-$nome.png")
+    private fun aparece(texto: String) = regra.onAllNodesWithText(texto, substring = true).onFirst().performScrollTo().assertIsDisplayed()
+    private fun naoAparece(texto: String) = assertTrue(texto, regra.onAllNodesWithText(texto, substring = true).fetchSemanticsNodes().isEmpty())
+
+    private val e4b = Modelo("ia/gemma-4-e4b.litertlm", "Gemma 4 E4B", ModelosDeIa.E4B.tamanho, ModelosDeIa.E4B.id)
+    private val pronta = EstadoDaIa.Pronta(e4b, Modo.PLACA_COM_RASCUNHO)
+    private val jararaca = File("src/main/assets/guias/brasil/jararaca.txt").let { Guia.ler("jararaca", Tema.BRASIL, it.readText()) }
+    private val trechos = listOf(
+        Passagem(Procedencia.DeGuia("jararaca", 1), "Picada de jararaca: O que fazer", "Lave o local com água e sabão. Mantenha a pessoa deitada."),
+        Passagem(Procedencia.DeLivro("biblioteca/m.zim", "Jararaca"), "Medicina, da Wikipédia: Jararaca", "Um texto."),
+        Passagem(Procedencia.DeDocumento("biblioteca/documentos/manual.pdf", 11), "manual.pdf", "Outro texto."),
+    )
+    private val respondida = Conversa(
+        3, "Meu irmão foi picado por jararaca, e agora?", passo = Passo.PRONTA, emergencia = jararaca, trechos = trechos,
+        resposta = RespostaConferida(listOf(LinhaConferida("Lave o local com água e sabão.", listOf(1)), LinhaConferida("Mantenha a pessoa deitada.", listOf(1, 3)), LinhaConferida("Tome 1 comprimido de 500 mg.", listOf(2), "Tome 1 comprimido de 500 mg a cada 6 horas.")), cortadas = 2),
+    )
+
+    @Test fun inicioSemModeloOfereceBaixar() {
+        var baixou = ""; var pergunta = ""
+        mostrar { TelaPerguntar(DadosPerguntar(EstadoDaIa.SemModelo, ouvindo = false), AcoesPerguntar(baixar = { baixou = it.id }, perguntar = { pergunta = it })) }
+        fotografar("sem-modelo")
+        regra.onNodeWithText("Baixar Gemma 4 E4B", substring = true).performClick(); assertEquals(ModelosDeIa.E4B.id, baixou)
+        regra.onNodeWithText("Como achar o sul de noite?").performScrollTo().performClick(); assertEquals("Como achar o sul de noite?", pergunta)
+        regra.onNodeWithContentDescription("Perguntar por voz").assertIsDisplayed()
+    }
+
+    @Test fun baixandoOModelo() {
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(EstadoDaIa.SemModelo, baixa = Baixa(ModelosDeIa.E4B, Situacao.BAIXANDO, 1_200_000_000)), AcoesPerguntar()) }
+        fotografar("baixando")
+        naoAparece("Falta baixar a IA")
+        // Sem reconhecimento de fala no aparelho, o microfone não aparece.
+        assertTrue(regra.onAllNodesWithContentDescription("Perguntar por voz").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test fun guiaVemAntesEONumeroAbreAFonte() {
+        val abertas = mutableListOf<String>(); var guia = ""; var numero = ""
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, respondida, lendo = false), AcoesPerguntar(abrirFonte = { abertas += it.rota() }, seguirGuia = { guia = it.id }, ligar = { numero = it })) }
+        fotografar("resposta")
+        val guiaEm = regra.onNodeWithText("Primeiro, siga o guia").fetchSemanticsNode().positionInRoot.y
+        assertTrue(guiaEm < regra.onNodeWithText("Resposta da IA").fetchSemanticsNode().positionInRoot.y)
+        regra.onNodeWithText("Abrir: ${jararaca.titulo}").performClick(); assertEquals("jararaca", guia)
+        regra.onNodeWithText("192", substring = true).performClick(); assertEquals("192", numero)
+        regra.onNodeWithContentDescription("Abrir a fonte 2").performScrollTo().performClick()
+        regra.onNodeWithContentDescription("Abrir a fonte 3").performScrollTo().performClick()
+        regra.onAllNodesWithContentDescription("Abrir a fonte 1").onFirst().performScrollTo().performClick()
+        assertEquals(listOf("leitor?livro=biblioteca%2Fm.zim&pagina=Jararaca", "arquivo?arquivo=biblioteca%2Fdocumentos%2Fmanual.pdf&dentro=&lugar=12", "guia/jararaca?parte=1"), abertas)
+        aparece("a cada 6 horas"); aparece("2 frases da IA ficaram de fora"); aparece("ainda não revisado por profissional"); aparece("Documento seu, página 12")
+    }
+
+    @Test fun pensandoMostraOGuiaNaHora() {
+        mostrar(Aparencia.SOL_FORTE, fonte = 1.6f) { TelaPerguntar(DadosPerguntar(pronta, respondida.copy(passo = Passo.PENSANDO, resposta = RespostaConferida(listOf(LinhaConferida("Lave o local com água e sabão.", listOf(1)))))), AcoesPerguntar()) }
+        // O círculo que gira não deixa a tela parar.
+        regra.mainClock.autoAdvance = false
+        fotografar("pensando")
+        aparece("Lendo 3 trechos"); aparece("Parar"); naoAparece("Nova pergunta")
+    }
+
+    @Test fun semRespostaDizIssoEMostraParecidos() {
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(1, "Como tirar mancha de vinho?", passo = Passo.PRONTA)), AcoesPerguntar()) }
+        aparece("Não encontrei isso na biblioteca."); naoAparece("Fontes"); naoAparece("Trechos mais parecidos"); naoAparece("Resposta da IA")
+        fotografar("nada")
+    }
+
+    @Test fun semIaMostraOsTrechos() {
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(EstadoDaIa.Descansando(EstadoDaIa.Motivo.BATERIA), respondida.copy(passo = Passo.SEM_IA, resposta = RespostaConferida(emptyList()))), AcoesPerguntar()) }
+        fotografar("sem-ia")
+        aparece("Bateria em 15% ou menos"); aparece("O que achei na biblioteca"); aparece("Mantenha a pessoa deitada"); aparece("Primeiro, siga o guia"); aparece("ainda não revisado")
+    }
+
+    @Test fun historico() {
+        val apagadas = mutableListOf<String>(); var aberta = ""
+        val feitas = listOf(
+            Guardado("a", PerguntaFeita(respondida.pergunta, "jararaca", respondida.resposta.linhas, listOf(FonteCitada(1, trechos[0].de, trechos[0].titulo))), 1_766_600_000_000),
+            Guardado("b", PerguntaFeita("Como tirar mancha de vinho?"), 1_766_500_000_000),
+        )
+        mostrar { TelaHistorico(feitas, {}, { aberta = it.rota() }, {}, { apagadas += it }) }
+        regra.onNodeWithText(respondida.pergunta).performClick()
+        fotografar("historico")
+        regra.onAllNodesWithContentDescription("Abrir a fonte 1").onFirst().performClick(); assertEquals("guia/jararaca?parte=1", aberta)
+        regra.onNodeWithText("Apagar todo o histórico").performScrollTo().performClick(); assertTrue(apagadas.isEmpty())
+        regra.onAllNodesWithText("Apagar").onFirst().assertExists()
+        regra.onNodeWithText("Apagar todas as perguntas", substring = true).assertIsDisplayed()
+    }
+
+    @Test fun modelos() {
+        val deFora = Modelo("ia/outro.litertlm", "outro.litertlm", 900_000_000, "")
+        var usado = ""; var baixado = ""
+        mostrar {
+            TelaModelos(
+                DadosModelos(listOf(e4b, deFora), e4b, 11_900_000_000, ModelosDeIa.E4B, 90_000_000_000, pronta, medida = Medida(1.84, 14.2), semPlaca = true),
+                AcoesModelos(usar = { usado = it.caminho }, baixar = { baixado = it.id }),
+            )
+        }
+        fotografar("modelos")
+        aparece("Recomendado para este celular"); aparece("Primeira palavra em 1,8 segundos. Depois, 14,2 palavras por segundo."); aparece("Não passou pelos testes do Bornal"); aparece("Tentar a placa de vídeo de novo")
+        regra.onNodeWithText("Usar este", substring = true).performScrollTo().performClick(); assertEquals("ia/outro.litertlm", usado)
+        regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertEquals(ModelosDeIa.E2B.id, baixado)
+        regra.onAllNodesWithText("Apagar").onFirst().performScrollTo().performClick()
+        regra.onNodeWithText("Apagar Gemma 4 E4B do celular?", substring = true).assertIsDisplayed()
+    }
+
+    @Test fun poucoEspacoEPoucaMemoria() {
+        mostrar(Aparencia.ESCURA) { TelaModelos(DadosModelos(emptyList(), null, 3_800_000_000, ModelosDeIa.E2B, 1_000_000_000, EstadoDaIa.SemModelo, erro = R.string.modelos_nao_serve), AcoesModelos()) }
+        fotografar("modelos-apertado")
+        aparece("pouca memória para a IA"); aparece("Falta espaço"); aparece("não é um modelo .litertlm"); naoAparece("Baixar ("); naoAparece("Medir a velocidade")
+    }
+
+    @Test fun tradutor() {
+        var trocou = false
+        val dados = DadosTradutor(pronta, Tradutor.Idioma.PORTUGUES, Tradutor.Idioma.ESPANHOL, "Tome 2 comprimidos às 8 horas.", "Tome 3 comprimidos a las 8.", ouvindo = false, numerosDiferentes = true, semVoz = true)
+        mostrar { TelaTradutor(dados, AcoesTradutor(trocar = { trocou = true })) }
+        fotografar("tradutor")
+        aparece("Confira os números"); aparece("não tem voz sem internet neste idioma"); aparece("pode errar")
+        regra.onNodeWithContentDescription("Trocar os idiomas").performScrollTo().performClick(); assertTrue(trocou)
+    }
+
+    @Test fun tradutorSemModeloLevaAsFrasesProntas() {
+        var frases = false
+        mostrar { TelaTradutor(DadosTradutor(EstadoDaIa.SemModelo, Tradutor.Idioma.PORTUGUES, Tradutor.Idioma.INGLES), AcoesTradutor(frases = { frases = true })) }
+        naoAparece("Texto para traduzir")
+        regra.onNodeWithText("Frases de emergência").performClick(); assertTrue(frases)
+    }
+
+    private val rotulo = Bitmap.createBitmap(900, 500, Bitmap.Config.ARGB_8888).also { imagem ->
+        Canvas(imagem).apply { drawColor(android.graphics.Color.WHITE); drawText("DIPIRONA 500 mg", 60f, 260f, Paint().apply { textSize = 90f }) }
+    }.asImageBitmap()
+
+    @Test fun fotoDeRotulo() {
+        var texto = ""
+        mostrar { TelaFoto(DadosFoto(pronta, rotulo, lida = LeituraDeFoto.Lida("DIPIRONA\n500 mg", false), voz = false), AcoesFoto(traduzir = { texto = it })) }
+        fotografar("foto")
+        aparece("Confira no papel")
+        regra.onNodeWithText("Traduzir este texto").performScrollTo().performClick(); assertEquals("DIPIRONA\n500 mg", texto)
+    }
+
+    @Test fun fotoDePlantaRecusaELevaAoTelefone() {
+        val numeros = mutableListOf<String>()
+        mostrar(Aparencia.ESCURA) { TelaFoto(DadosFoto(pronta, rotulo, lida = LeituraDeFoto.Lida("", true)), AcoesFoto(ligar = { numeros += it })) }
+        fotografar("foto-recusa")
+        aparece("Não reconheço isto por foto"); naoAparece("O que está escrito"); naoAparece("Traduzir este texto")
+        regra.onAllNodesWithText("192 SAMU", substring = true).onFirst().performScrollTo().performClick()
+        regra.onNodeWithText("Disque-Intoxicação: 0800 722 6001").performScrollTo().performClick()
+        assertEquals(listOf("192", "0800 722 6001"), numeros)
+    }
+}

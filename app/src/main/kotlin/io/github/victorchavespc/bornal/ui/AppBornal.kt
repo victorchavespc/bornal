@@ -41,6 +41,7 @@ import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.ia.Modelos
 import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
@@ -79,6 +80,11 @@ object Rota {
     const val PERTO = "mais-perto"
     const val BAIXAR_MAPAS = "baixar-mapas"
     const val MEUS_LUGARES = "meus-lugares"
+    const val PERGUNTAR = "perguntar"
+    const val PERGUNTAS = "perguntas-feitas"
+    const val MODELOS = "modelos-de-ia"
+    const val TRADUTOR = "tradutor"
+    const val FOTO = "ler-foto"
 }
 
 @Composable
@@ -119,6 +125,7 @@ fun AppBornal() {
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDoFarol(voltar, abrir)
         telasDoMapa(voltar, abrir, abrirMapa) { abas(Rota.MAPA) }
+        telasDaIa(voltar, abrir) { abas(Rota.PERGUNTAR) }
         telasDeSocorro({ guias }, voltar, abrir) { abrir(rotaDoSoro(it)) }
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
@@ -153,16 +160,17 @@ fun AppBornal() {
         composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }) }
         composable(Rota.CREDITOS) { UsarCreditos(voltar) }
         composable(Rota.COPIAR) { Copiar(voltar) }
-        composable(Rota.VELOCIDADE) { Velocidade(voltar) }
+        composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }.takeIf { Modelos.possivel }) }
     }
 }
 
 @Composable
 private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
-    listOf(
+    listOfNotNull(
         Triple(Rota.INICIO, R.string.aba_kit, R.drawable.ic_kit),
         Triple(Rota.BIBLIOTECA, R.string.aba_biblioteca, R.drawable.ic_biblioteca),
         Triple(Rota.MAPA, R.string.aba_mapa, R.drawable.ic_mapa),
+        Triple(Rota.PERGUNTAR, R.string.aba_perguntar, R.drawable.ic_perguntar).takeIf { Modelos.possivel },
         Triple(Rota.FERRAMENTAS, R.string.aba_ferramentas, R.drawable.ic_ferramentas),
     ).forEach { (rota, nome, icone) ->
         NavigationBarItem(
@@ -388,7 +396,7 @@ private fun Copiar(voltar: () -> Unit) {
 }
 
 @Composable
-private fun Velocidade(voltar: () -> Unit) {
+private fun Velocidade(voltar: () -> Unit, abrirIa: (() -> Unit)?) {
     val contexto = LocalContext.current
     val escopo = rememberCoroutineScope()
     var estado by remember { mutableStateOf<EstadoVelocidade>(EstadoVelocidade.Parado) }
@@ -407,6 +415,7 @@ private fun Velocidade(voltar: () -> Unit) {
         aoEnviar = { texto ->
             contexto.enviarTexto(texto)
         },
+        aoVerIa = abrirIa,
     )
 }
 

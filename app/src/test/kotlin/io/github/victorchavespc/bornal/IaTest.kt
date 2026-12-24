@@ -1,0 +1,217 @@
+package io.github.victorchavespc.bornal
+
+import android.content.Intent
+import android.net.Uri
+import android.os.BatteryManager
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.victorchavespc.bornal.biblioteca.Arquivos
+import io.github.victorchavespc.bornal.dados.Banco
+import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.dados.Tipo
+import io.github.victorchavespc.bornal.ia.Cerebro
+import io.github.victorchavespc.bornal.ia.Conversa
+import io.github.victorchavespc.bornal.ia.EstadoDaIa
+import io.github.victorchavespc.bornal.ia.FalhaDaIa
+import io.github.victorchavespc.bornal.ia.Ia
+import io.github.victorchavespc.bornal.ia.LigaCerebro
+import io.github.victorchavespc.bornal.ia.Modelos
+import io.github.victorchavespc.bornal.ia.Modo
+import io.github.victorchavespc.bornal.ia.Passo
+import io.github.victorchavespc.bornal.ia.Perguntador
+import io.github.victorchavespc.bornal.ia.Tarefa
+import io.github.victorchavespc.bornal.ia.medir
+import io.github.victorchavespc.bornal.nucleo.LivroDeProva
+import io.github.victorchavespc.bornal.nucleo.Procedencia
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
+
+/** O caminho inteiro da pergunta, com os guias e a pasta de verdade. Só o modelo é de mentira: ele diz o que o teste mandar. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = AppDeTeste::class)
+class IaTest {
+    private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
+    private val servicos get() = app.servicos
+    private val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val ligados = CopyOnWriteArrayList<Modo>()
+    private val pedidos = CopyOnWriteArrayList<Tarefa>()
+    @Volatile private var abertos = 0
+    private var naoLiga = emptySet<Modo>()
+    private var resposta: (Tarefa) -> Flow<String> = { flow { emit("Não encontrei isso na biblioteca.") } }
+    private lateinit var modelos: Modelos
+    private lateinit var ia: Ia
+    private lateinit var perguntador: Perguntador
+    private lateinit var banco: Banco
+
+    private val ligador = LigaCerebro { arquivo, modo, _ ->
+        assertTrue(arquivo.isFile)
+        ligados += modo
+        if (modo in naoLiga) throw FalhaDaIa(IllegalStateException("sem placa"))
+        abertos++
+        object : Cerebro {
+            override fun responder(tarefa: Tarefa): Flow<String> { pedidos += tarefa; return resposta(tarefa) }
+            override fun close() { abertos-- }
+        }
+    }
+
+    @Before fun preparar() = runBlocking<Unit> {
+        app.getSharedPreferences("ajustes", 0).edit().clear().commit()
+        servicos.armazenamento.reavaliar()
+        bateria(80)
+        banco = androidx.room.Room.inMemoryDatabaseBuilder(app, Banco::class.java).build()
+        val pessoais = DadosPessoais(banco.pessoal(), CofreDeTeste(5))
+        dados = pessoais
+        modelos = Modelos(app, servicos.armazenamento, servicos.ajustes, escopo)
+        ia = Ia(app, escopo, servicos.armazenamento, modelos, servicos.ajustes, ligador)
+        perguntador = Perguntador(escopo, servicos.guias, servicos.biblioteca, servicos.documentos, ia) { pessoais }
+    }
+
+    private lateinit var dados: DadosPessoais
+
+    @After fun fechar() { escopo.cancel(); banco.close() }
+
+    private fun bateria(nivel: Int) = app.sendStickyBroadcast(Intent(Intent.ACTION_BATTERY_CHANGED).putExtra(BatteryManager.EXTRA_LEVEL, nivel).putExtra(BatteryManager.EXTRA_SCALE, 100).putExtra(BatteryManager.EXTRA_PLUGGED, 0))
+
+    private suspend fun porModelo(nome: String = "teste") {
+        servicos.armazenamento.pasta().arquivos.gravar("ia/$nome.litertlm") { it.write("LITERTLM de mentira".toByteArray()) }
+        servicos.armazenamento.medir()
+        withTimeout(PRAZO) { modelos.naPasta.first { m -> m?.todos.orEmpty().any { nome in it.caminho } } }
+    }
+
+    private suspend fun estado(qual: (EstadoDaIa) -> Boolean) = withTimeout(PRAZO) { ia.estado.first(qual) }
+    private suspend fun perguntar(texto: String): Conversa { perguntador.perguntar(texto); return withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.pergunta == texto && it.terminou } } }
+
+    @Test fun soPassaOQueEstaNosGuiasEVaiParaOHistorico() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { tarefa ->
+            val certo = Regex("\\[(\\d+)] Picada de jararaca: (?=[^\\[]*água e sabão)").find(tarefa.pedido)?.groupValues?.get(1) ?: error(tarefa.pedido)
+            flow { emit("Tire anéis e pulseiras "); emit("antes de inchar. [$certo]\nPonha gelo no local. [$certo]\nTome 1 dipi"); emit("rona. [$certo]") }
+        }
+        val conversa = perguntar("Fui picado por jararaca, o que faço?")
+        assertEquals("jararaca", conversa.emergencia?.id)
+        assertEquals(Passo.PRONTA, conversa.passo)
+        assertEquals(listOf("Tire anéis e pulseiras antes de inchar."), conversa.resposta.linhas.map { it.texto }); assertEquals(2, conversa.resposta.cortadas)
+        val fonte = conversa.fontes.single()
+        assertEquals("jararaca", (fonte.de as Procedencia.DeGuia).guia)
+        // Em emergência, só guia: nenhum livro entra no pedido.
+        assertTrue(conversa.trechos.all { it.de is Procedencia.DeGuia })
+        val guardada = withTimeout(PRAZO) { dados.observar(Tipo.PERGUNTA).first { it.isNotEmpty() } }.single().valor
+        assertEquals(conversa.pergunta, guardada.pergunta); assertEquals(conversa.resposta.linhas, guardada.linhas); assertEquals(listOf(fonte), guardada.fontes); assertEquals("jararaca", guardada.guia)
+        assertFalse(banco.pessoal().todos().single().conteudo.toString(Charsets.UTF_8).contains("jararaca"))
+    }
+
+    @Test fun livroEDocumentoEntramComoFonte() = runBlocking<Unit> {
+        val pasta = servicos.armazenamento.pasta().arquivos
+        pasta.gravar("biblioteca/p.zim") { it.write(LivroDeProva.montar(linkedMapOf("Tarrafa" to "A tarrafa é uma rede de pesca redonda com chumbo na borda."), zstd = false)) }
+        pasta.gravar("biblioteca/documentos/sitio.txt") { it.write("Notas do sítio.\nA tarrafa fica guardada no paiol, atrás da porta.".toByteArray()) }
+        servicos.armazenamento.medir()
+        val acervo = withTimeout(PRAZO) { servicos.biblioteca.acervo.first { l -> l.orEmpty().map { it.caminho }.containsAll(listOf("biblioteca/p.zim", "biblioteca/documentos/sitio.txt")) }!! }
+        servicos.documentos.atualizar(acervo.filter { it.caminho.endsWith(".txt") })
+        porModelo(); ia.entrar()
+        resposta = { tarefa -> flow { emit(Regex("\\[(\\d+)] sitio").find(tarefa.pedido)?.let { "A tarrafa fica guardada no paiol. [${it.groupValues[1]}]" } ?: "sem documento") } }
+        val conversa = perguntar("Onde fica a tarrafa?")
+        assertNull(conversa.emergencia)
+        assertTrue(conversa.trechos.toString(), conversa.trechos.any { it.de == Procedencia.DeDocumento("biblioteca/documentos/sitio.txt", 0) })
+        assertTrue(conversa.trechos.toString(), conversa.trechos.any { it.de == Procedencia.DeLivro("biblioteca/p.zim", "Tarrafa") && "rede de pesca" in it.texto })
+        assertEquals(listOf("A tarrafa fica guardada no paiol."), conversa.resposta.linhas.map { it.texto })
+    }
+
+    @Test fun semTrechoNemChamaAIa() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        val conversa = perguntar("xilofone zabumba")
+        assertEquals(Passo.PRONTA, conversa.passo); assertFalse(conversa.resposta.achou); assertEquals(emptyList<Any>(), conversa.trechos); assertTrue(pedidos.isEmpty())
+    }
+
+    @Test fun semModeloMostraOsTrechosELigaQuandoChega() = runBlocking<Unit> {
+        ia.entrar(); estado { it == EstadoDaIa.SemModelo }
+        val conversa = perguntar("Fui picado por jararaca, o que faço?")
+        assertEquals(Passo.SEM_IA, conversa.passo); assertEquals("jararaca", conversa.emergencia?.id); assertTrue(conversa.trechos.isNotEmpty()); assertTrue(ligados.isEmpty())
+        // Acabou de baixar com a tela aberta: liga sozinha.
+        porModelo(); estado { it is EstadoDaIa.Pronta }
+    }
+
+    @Test fun placaQueNaoLigaCaiParaOProcessador() = runBlocking<Unit> {
+        naoLiga = setOf(Modo.PLACA_COM_RASCUNHO, Modo.PLACA)
+        porModelo(); ia.entrar()
+        assertEquals(Modo.PROCESSADOR, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
+        assertEquals(Modo.entries, ligados.toList())
+    }
+
+    @Test fun nadaLigaDizQueFalhouEDeixaTentar() = runBlocking<Unit> {
+        naoLiga = Modo.entries.toSet()
+        porModelo(); ia.entrar(); estado { it == EstadoDaIa.Falhou }
+        assertEquals(Passo.SEM_IA, perguntar("Fui picado por jararaca, o que faço?").passo)
+        naoLiga = emptySet(); ia.recomecar(); estado { it is EstadoDaIa.Pronta }
+    }
+
+    @Test fun bateriaBaixaParaAIaNoMeioEElaVoltaNaTomada() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { flow { emit("Lave o local"); awaitCancellation() } }
+        perguntador.perguntar("Fui picado por jararaca, o que faço?")
+        withTimeout(PRAZO) { while (pedidos.isEmpty()) kotlinx.coroutines.delay(20) }
+        bateria(12); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals(EstadoDaIa.Motivo.BATERIA, (estado { it is EstadoDaIa.Descansando } as EstadoDaIa.Descansando).motivo)
+        assertEquals(Passo.PAROU, withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.terminou } }.passo)
+        assertEquals(0, abertos)
+        bateria(60); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        estado { it is EstadoDaIa.Pronta }; assertEquals(1, abertos)
+    }
+
+    @Test fun perguntaNovaInterrompeAAnterior() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { tarefa -> flow { if ("jararaca, o que" in tarefa.pedido.substringAfter("PERGUNTA")) awaitCancellation() else emit("nada") } }
+        perguntador.perguntar("Fui picado por jararaca, o que faço?")
+        withTimeout(PRAZO) { while (pedidos.isEmpty()) kotlinx.coroutines.delay(20) }
+        assertEquals(Passo.PRONTA, perguntar("Como guardar água em casa?").passo)
+        perguntador.limpar(); assertNull(perguntador.conversa.value)
+    }
+
+    @Test fun trocaApagaEConfereOModeloTrazido() = runBlocking<Unit> {
+        porModelo("a"); ia.entrar()
+        val primeiro = (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modelo
+        ProvedorDeTeste.arquivo = File(app.cacheDir, "fora").apply { writeText("isto não é modelo") }
+        org.robolectric.Robolectric.setupContentProvider(ProvedorDeTeste::class.java, "fora")
+        val uri = Uri.parse("content://fora/doc/modelo.litertlm").toString()
+        try { servicos.arquivos.trazerModelo(uri) {}; fail("aceitou") } catch (_: Arquivos.NaoEhModelo) { }
+        ProvedorDeTeste.arquivo.writeText("LITERTLM outro modelo")
+        // O nome vem do outro app e pode tentar sair da pasta.
+        assertEquals("ia/_.._manual.txt.litertlm", servicos.arquivos.trazerModelo(uri) {})
+        val novo = withTimeout(PRAZO) { modelos.naPasta.first { m -> m?.todos.orEmpty().size == 2 }!! }.todos.first { it != primeiro }
+        modelos.escolher(novo)
+        estado { it is EstadoDaIa.Pronta && it.modelo.caminho == novo.caminho }; assertEquals(1, abertos)
+        servicos.armazenamento.apagar(novo.caminho)
+        estado { it is EstadoDaIa.Pronta && it.modelo.caminho == primeiro.caminho }; assertEquals(1, abertos)
+        assertTrue(servicos.armazenamento.pasta().conferir(completo = true).isEmpty())
+    }
+
+    @Test fun mede() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { flow { emit("um "); emit("dois três quatro cinco") } }
+        val tempos = ArrayDeque(listOf(0L, 2_000_000_000L, 4_000_000_000L))
+        val medida = ia.medir { tempos.removeFirst() }
+        assertEquals(2.0, medida.primeira, 0.001); assertEquals(2.0, medida.porSegundo, 0.001)
+    }
+
+    private companion object { const val PRAZO = 20_000L }
+}

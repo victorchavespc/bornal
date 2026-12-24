@@ -8,6 +8,7 @@ import android.provider.OpenableColumns
 import io.github.victorchavespc.bornal.nucleo.Bytes
 import io.github.victorchavespc.bornal.nucleo.BytesDeArquivo
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.Resposta
 import io.github.victorchavespc.bornal.nucleo.TipoDeArquivo
@@ -124,11 +125,16 @@ class Arquivos(private val contexto: Context, private val armazenamento: Armazen
     suspend fun guardar(arquivo: String, aoAndar: (Float) -> Unit): String = withContext(Dispatchers.IO) {
         val nome = nome(arquivo)
         val total = bytes(arquivo).use { it.tamanho }
+        if (bytes(arquivo).use(ModelosDeIa::ehModelo)) return@withContext trazer(arquivo, ModelosDeIa.PASTA, nome.removeSuffix(ModelosDeIa.EXTENSAO) + ModelosDeIa.EXTENSAO, total, TipoItem.IA, aoAndar)
         val tipo = bytes(arquivo).use { TipoDeArquivo.de(it, nome) }
+        val livro = tipo == TipoDeArquivo.ZIM
+        trazer(arquivo, if (livro) Biblioteca.PASTA else Biblioteca.DOCUMENTOS, if (livro && !nome.endsWith(".zim", true)) "$nome.zim" else nome, total, if (livro) TipoItem.BIBLIOTECA else TipoItem.DOCUMENTO, aoAndar)
+    }
+
+    private suspend fun trazer(arquivo: String, pasta: String, nome: String, total: Long, tipo: TipoItem, aoAndar: (Float) -> Unit): String {
         val raiz = raiz()
         if (raiz.raiz.usableSpace < total + FOLGA) throw SemEspaco()
-        val limpo = nome.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim('.', ' ').ifEmpty { "arquivo" }.takeLast(120).let { if (tipo == TipoDeArquivo.ZIM && !it.endsWith(".zim", true)) "$it.zim" else it }
-        val pasta = if (tipo == TipoDeArquivo.ZIM) Biblioteca.PASTA else Biblioteca.DOCUMENTOS
+        val limpo = nome.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim('.', ' ').ifEmpty { "arquivo" }.takeLast(120)
         val destino = (0..999).map { n -> if (n == 0) "$pasta/$limpo" else "$pasta/$n-$limpo" }.first { !raiz.existe(it) }
         val gravado = abrir(Origem(arquivo)).use { entrada ->
             raiz.gravar(destino) { saida ->
@@ -144,10 +150,16 @@ class Arquivos(private val contexto: Context, private val armazenamento: Armazen
             }
         }
         val hoje = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date())
-        armazenamento.incluir(ItemIndice(destino, if (tipo == TipoDeArquivo.ZIM) TipoItem.BIBLIOTECA else TipoItem.DOCUMENTO, hoje, limpo, gravado.tamanho, gravado.sha256))
-        destino
+        armazenamento.incluir(ItemIndice(destino, tipo, hoje, limpo, gravado.tamanho, gravado.sha256))
+        return destino
     }
 
+    suspend fun trazerModelo(arquivo: String, aoAndar: (Float) -> Unit): String = withContext(Dispatchers.IO) {
+        if (!bytes(arquivo).use(ModelosDeIa::ehModelo)) throw NaoEhModelo()
+        guardar(arquivo, aoAndar)
+    }
+
+    class NaoEhModelo : IOException("Não é um modelo .litertlm")
     class SemEspaco : IOException("Falta espaço")
 
     companion object {

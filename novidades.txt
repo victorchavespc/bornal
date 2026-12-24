@@ -4,4 +4,5 @@ SOCORRO com passos em voz alta, ritmo de RCP e ligação para 192, 193, 190 e 19
 20 ferramentas: lanterna, apito, bússola, céu, água, frases, ficha médica, mantimentos e outras.
 Biblioteca com livros da Wikipédia e outros, PDF e projetos, e o Farol para passar tudo a quem está perto.
 Mapa com ruas, hospitais com soro antiveneno, trilhas e caminho falado, a pé, de bicicleta ou de carro.
+Perguntar: a IA do celular responde só com os guias, livros e documentos seus, traduz e lê texto de foto.
 Pasta única, cópia cifrada e atualização automática.

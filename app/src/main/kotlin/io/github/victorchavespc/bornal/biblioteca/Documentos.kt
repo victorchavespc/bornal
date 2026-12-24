@@ -101,7 +101,25 @@ class Documentos(contexto: Context, private val biblioteca: Biblioteca, private 
         }
     }
 
+    /** Páginas inteiras que tenham ao menos uma das palavras, primeiro as que têm todas: quem pergunta não usa as palavras do documento. */
+    suspend fun paginasSobre(consulta: String, maximo: Int): List<AchadoNoDocumento> = withContext(Dispatchers.IO) {
+        val termos = consulta.semAcento().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.length > 2 }.distinct()
+        if (termos.isEmpty()) return@withContext emptyList()
+        try {
+            listOf(" ", " OR ").flatMap { juncao ->
+                readableDatabase.rawQuery(
+                    "SELECT p.caminho, a.nome, p.numero, CASE WHEN length(p.texto) > $PAGINA_GRANDE THEN snippet(pagina, '', '', '\n', 2, 64) ELSE p.texto END " +
+                        "FROM pagina p JOIN arquivo a ON a.caminho = p.caminho WHERE pagina MATCH ? LIMIT ?", arrayOf(termos.joinToString(juncao) { "\"$it*\"" }, maximo.toString()),
+                ).use { cursor -> buildList { while (cursor.moveToNext()) add(AchadoNoDocumento(cursor.getString(0), cursor.getString(1), cursor.getInt(2), cursor.getString(3))) } }
+            }.distinctBy { it.caminho to it.pagina }.take(maximo)
+        } catch (erro: SQLiteException) {
+            Log.w(MARCA, "Busca nos documentos falhou", erro)
+            emptyList()
+        }
+    }
+
     private companion object {
+        const val PAGINA_GRANDE = 60_000
         const val MARCA = "BornalDocs"
         const val MAIOR_TEXTO = 16 shl 20
     }

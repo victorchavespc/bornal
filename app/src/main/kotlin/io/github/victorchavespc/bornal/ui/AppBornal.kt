@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
@@ -99,7 +100,11 @@ fun AppBornal() {
     }
     val guias by servicos.guias.collectAsStateWithLifecycle()
     val voltar: () -> Unit = { navegacao.popBackStack() }
-    val abrir: (String) -> Unit = { navegacao.navigate(it) { launchSingleTop = true } }
+    // Dois toques seguidos abrem uma tela só. Com a tela já parada, uma pasta dentro da outra ou um guia ligado a outro entra por cima, e voltar passa por todos.
+    val abrir: (String) -> Unit = { rota ->
+        val parada = navegacao.currentBackStackEntry?.lifecycle?.currentState == Lifecycle.State.RESUMED
+        navegacao.navigate(rota) { launchSingleTop = !parada }
+    }
     val trocarAba: (String) -> Unit = { rota ->
         navegacao.navigate(rota) {
             popUpTo(Rota.INICIO) { saveState = true }

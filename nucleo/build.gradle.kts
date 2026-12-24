@@ -24,6 +24,9 @@ dependencies {
     // Cada plataforma traz a própria parte nativa: o app usa o pacote para Android, os testes o de Linux.
     compileOnly(libs.zstd)
     testImplementation(libs.zstd)
+    // Cifra das conversas. O app usa a edição para Android.
+    compileOnly(libs.tink)
+    testImplementation(libs.tink)
     testImplementation(libs.junit)
 }
 

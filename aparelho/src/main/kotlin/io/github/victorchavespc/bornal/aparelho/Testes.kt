@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.os.Build
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
@@ -182,7 +183,8 @@ class LeBiblioteca {
             assertEquals(1, chegadas.get())
             escrever(0, "red")
             tocar("Rede")
-            ver("Tentativas feitas")
+            // O navegador embutido que vem no Android 10 não deixa tirar voz e vídeo da página: nele o app não roda código nenhum.
+            ver(if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) "Tentativas feitas" else "Código parado")
             SystemClock.sleep(8_000)
             fotografar("64-tentou-sair")
             assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())

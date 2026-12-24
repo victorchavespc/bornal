@@ -84,6 +84,11 @@ sleep 3
 if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then falha "O emulador ainda tem internet"; fi
 adb logcat -c
 
+# Um defeito não esconde os outros: anota, segue e reprova no fim.
+FALHAS="$SAIDA/falhas.txt"; : >"$FALHAS"
+anotar() { printf '::error::%s\n' "$*"; echo "$*" >>"$FALHAS"; }
+passo() { aviso "$1"; ( "$2" ) || anotar "Parou no meio: $1"; }
+
 instalar() { adb install -r -t "$1" >/dev/null || falha "Não instalou: $1"; }
 versao() { adb shell dumpsys package $PACOTE | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
 liberar() {
@@ -96,8 +101,8 @@ testar() { # classe
   local texto
   texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
 Passou do prazo de 10 minutos."
-  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; falha "Falhou no aparelho: $1"; fi
-  if adb logcat -d -b crash | grep -q "Process: $PACOTE\b[^.]"; then adb logcat -d -b crash | tail -40; falha "O app travou durante $1"; fi
+  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
+  if adb logcat -d -b crash | grep -q "Process: $PACOTE\b[^.]"; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
 }
 conferir_pasta() { # apk que deve estar guardado nela
   local item
@@ -108,56 +113,68 @@ conferir_pasta() { # apk que deve estar guardado nela
   echo "passou: pasta única completa"
 }
 
-aviso "1. Primeira abertura e todas as telas"
-instalar "$APKS/nova/testes.apk"
-instalar "$APKS/nova/app.apk"
-testar SemPermissao
-adb shell am force-stop $PACOTE
-adb shell touch /data/local/tmp/marca; sleep 1
-liberar
-testar PercorreTelas
-testar KitSemInternet
-conferir_pasta "$APKS/nova/app.apk"
-adb shell mkdir -p $PASTA/biblioteca/documentos $PASTA/biblioteca/codigo
-adb push nucleo/build/prova/prova.zim $PASTA/biblioteca/prova.zim >/dev/null
-adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
-adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
-testar LeBiblioteca
+telas() {
+  instalar "$APKS/nova/testes.apk"
+  instalar "$APKS/nova/app.apk"
+  testar SemPermissao
+  adb shell am force-stop $PACOTE
+  adb shell touch /data/local/tmp/marca; sleep 1
+  liberar
+  testar PercorreTelas
+  testar KitSemInternet
+  conferir_pasta "$APKS/nova/app.apk"
+}
 
-aviso "Farol, visitado de fora com a tela apagada"
-adb shell svc wifi enable
-timeout 120 bash -c 'until adb shell ip -4 addr show wlan0 2>/dev/null | grep -q inet; do sleep 2; done' || falha "O Wi-Fi do emulador não ligou"
-testar LigaFarol
-adb shell input keyevent KEYCODE_SLEEP; sleep 20
-adb forward tcp:18080 tcp:8080 >/dev/null
-adb shell "echo segredo > $PASTA/pessoal/segredo.txt"
-FAROL=http://127.0.0.1:18080
-visitar() { curl -sS --max-time 60 --path-as-is "$@"; }
-visitar -f "$FAROL/" >"$SAIDA/farol.html" || falha "O Farol não respondeu com a tela apagada"
-grep -q "Primeiros socorros" "$SAIDA/farol.html" || falha "A página do Farol veio sem os guias"
-livro="$(grep -o "/livro/[0-9a-f]*/" "$SAIDA/farol.html" | head -1)"
-[ -n "$livro" ] || falha "O livro não aparece no Farol"
-visitar -fL "$FAROL$livro" | grep -q "Ferva a água" || falha "O livro não abre pelo Farol"
-soma="$(sha256sum "$APKS/nova/app.apk" | cut -c1-64)"
-[ "$(visitar -f "$FAROL/Bornal.apk" | sha256sum | cut -c1-64)" = "$soma" ] || falha "O instalador do Farol não confere"
-[ "$( (visitar -f -r 0-999999 "$FAROL/Bornal.apk"; visitar -f -r 1000000- "$FAROL/Bornal.apk") | sha256sum | cut -c1-64)" = "$soma" ] || falha "A retomada do Farol não confere"
-for ruim in /pacote/pessoal/segredo.txt /pacote/../pessoal/segredo.txt /pacote/biblioteca/..%2F..%2Fpessoal%2Fsegredo.txt /pacote/indice.json /../../data/system/packages.xml; do
-  [ "$(visitar -o /dev/null -w '%{http_code}' "$FAROL$ruim")" -ge 400 ] || falha "O Farol entregou $ruim"
-done
-[ "$(visitar -o /dev/null -w '%{http_code}' -d 'quem=Ana&texto=Recado de prova' "$FAROL/mural")" = 303 ] || falha "O mural não aceitou o recado"
-adb shell rm "$PASTA/pessoal/segredo.txt"
-echo "passou: páginas, livro, instalador com retomada, caminhos maliciosos e mural"
-adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
-testar UsaFarol
-if visitar -f --max-time 5 "$FAROL/" >/dev/null 2>&1; then falha "O Farol continuou no ar depois de desligado"; fi
-adb forward --remove tcp:18080
-adb shell svc wifi disable
+biblioteca() {
+  adb shell mkdir -p $PASTA/biblioteca/documentos $PASTA/biblioteca/codigo
+  adb push nucleo/build/prova/prova.zim $PASTA/biblioteca/prova.zim >/dev/null
+  adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
+  adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
+  testar LeBiblioteca
+}
 
-soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
-[ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"
-[ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"
-adb shell am force-stop $PACOTE
-adb shell am start -W -n $PACOTE/.MainActivity | tee "$SAIDA/abertura.txt" | grep TotalTime
+farol() {
+  adb shell svc wifi enable
+  timeout 120 bash -c 'until adb shell ip -4 addr show wlan0 2>/dev/null | grep -q inet; do sleep 2; done' || falha "O Wi-Fi do emulador não ligou"
+  testar LigaFarol
+  adb shell input keyevent KEYCODE_SLEEP; sleep 20
+  adb forward tcp:18080 tcp:8080 >/dev/null
+  adb shell "echo segredo > $PASTA/pessoal/segredo.txt"
+  FAROL=http://127.0.0.1:18080
+  visitar() { curl -sS --max-time 60 --path-as-is "$@"; }
+  visitar -f "$FAROL/" >"$SAIDA/farol.html" || falha "O Farol não respondeu com a tela apagada"
+  grep -q "Primeiros socorros" "$SAIDA/farol.html" || falha "A página do Farol veio sem os guias"
+  livro="$(grep -o "/livro/[0-9a-f]*/" "$SAIDA/farol.html" | head -1)"
+  [ -n "$livro" ] || falha "O livro não aparece no Farol"
+  visitar -fL "$FAROL$livro" | grep "Ferva a água" >/dev/null || falha "O livro não abre pelo Farol"
+  soma="$(sha256sum "$APKS/nova/app.apk" | cut -c1-64)"
+  [ "$(visitar -f "$FAROL/Bornal.apk" | sha256sum | cut -c1-64)" = "$soma" ] || falha "O instalador do Farol não confere"
+  [ "$( (visitar -f -r 0-999999 "$FAROL/Bornal.apk"; visitar -f -r 1000000- "$FAROL/Bornal.apk") | sha256sum | cut -c1-64)" = "$soma" ] || falha "A retomada do Farol não confere"
+  for ruim in /pacote/pessoal/segredo.txt /pacote/../pessoal/segredo.txt /pacote/biblioteca/..%2F..%2Fpessoal%2Fsegredo.txt /pacote/indice.json /../../data/system/packages.xml; do
+    [ "$(visitar -o /dev/null -w '%{http_code}' "$FAROL$ruim")" -ge 400 ] || falha "O Farol entregou $ruim"
+  done
+  [ "$(visitar -o /dev/null -w '%{http_code}' -d 'quem=Ana&texto=Recado de prova' "$FAROL/mural")" = 303 ] || falha "O mural não aceitou o recado"
+  adb shell rm "$PASTA/pessoal/segredo.txt"
+  echo "passou: páginas, livro, instalador com retomada, caminhos maliciosos e mural"
+  adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+  testar UsaFarol
+  if visitar -f --max-time 5 "$FAROL/" >/dev/null 2>&1; then falha "O Farol continuou no ar depois de desligado"; fi
+}
+
+arquivos() {
+  local soltos
+  soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
+  [ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"
+  [ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"
+  adb shell am force-stop $PACOTE
+  adb shell am start -W -n $PACOTE/.MainActivity | tee "$SAIDA/abertura.txt" | grep TotalTime
+}
+
+passo "1. Primeira abertura e todas as telas" telas
+passo "Biblioteca" biblioteca
+passo "Farol, visitado de fora com a tela apagada" farol
+adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+passo "Nada fora da pasta" arquivos
 
 criar_dados_na_antiga() {
   sumir; adb shell rm -rf $PASTA
@@ -175,40 +192,48 @@ conferir_depois() {
   adb shell "[ -s $PASTA/mapas/arquivo-da-pessoa.txt ] && [ -s $PASTA/pessoal/copia-pessoal.bornal ]" || falha "A atualização mexeu nos arquivos da pasta"
 }
 
-aviso "2. Atualização por cima da versão anterior"
-criar_dados_na_antiga
-instalar "$APKS/nova/app.apk"
-[ "$(versao)" = 1001 ] || falha "A versão nova não entrou"
-conferir_depois
+atualizar() {
+  criar_dados_na_antiga
+  instalar "$APKS/nova/app.apk"
+  [ "$(versao)" = 1001 ] || falha "A versão nova não entrou"
+  conferir_depois
+}
 
-aviso "3. Desinstalar, instalar de novo e abrir os dados com a senha"
-sumir
-instalar "$APKS/nova/app.apk"
-liberar
-testar RestauraDados
+restaurar() {
+  sumir
+  instalar "$APKS/nova/app.apk"
+  liberar
+  testar RestauraDados
+}
 
-aviso "4. O app se atualiza sozinho"
-criar_dados_na_antiga
-# Coloca a versão nova onde o app guarda o que baixou: aqui não há internet.
-DADOS=/data/data/$PACOTE/cache
-DONO="$(adb shell stat -c %u /data/data/$PACOTE | tr -d '\r')"
-adb shell mkdir -p $DADOS/atualizacao
-adb push "$APKS/nova/app.apk" $DADOS/atualizacao/bornal-1001.apk >/dev/null
-adb shell "chown -R $DONO:$DONO $DADOS && restorecon -R $DADOS"
-if [ "$API" -ge 31 ]; then
-  adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
+sozinho() {
+  criar_dados_na_antiga
+  # Coloca a versão nova onde o app guarda o que baixou: aqui não há internet.
+  DADOS=/data/data/$PACOTE/cache
+  DONO="$(adb shell stat -c %u /data/data/$PACOTE | tr -d '\r')"
+  adb shell mkdir -p $DADOS/atualizacao
+  adb push "$APKS/nova/app.apk" $DADOS/atualizacao/bornal-1001.apk >/dev/null
+  adb shell "chown -R $DONO:$DONO $DADOS && restorecon -R $DADOS"
+  if [ "$API" -ge 31 ]; then
+    adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
+    sleep 5
+    [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
+    adb shell input keyevent KEYCODE_HOME
+  else
+    testar ConfirmaAtualizacao
+  fi
+  inicio=$SECONDS
+  until [ "$(versao)" = 1001 ]; do
+    [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }
+    sleep 3
+  done
+  echo "passou: atualizou sozinho em $((SECONDS - inicio)) segundos"
   sleep 5
-  [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
-  adb shell input keyevent KEYCODE_HOME
-else
-  testar ConfirmaAtualizacao
-fi
-inicio=$SECONDS
-until [ "$(versao)" = 1001 ]; do
-  [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }
-  sleep 3
-done
-echo "passou: atualizou sozinho em $((SECONDS - inicio)) segundos"
-sleep 5
-conferir_depois
+  conferir_depois
+}
+
+passo "2. Atualização por cima da versão anterior" atualizar
+passo "3. Desinstalar, instalar de novo e abrir os dados com a senha" restaurar
+passo "4. O app se atualiza sozinho" sozinho
+if [ -s "$FALHAS" ]; then aviso "Falhas no Android API $API"; cat "$FALHAS"; exit 1; fi
 aviso "Tudo passou no Android API $API"

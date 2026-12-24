@@ -66,10 +66,22 @@ class Robo {
 
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
 
+    /** [ordem] conta só os campos à vista. Se a tela foi rolada, volta ao começo dela. */
     fun escrever(ordem: Int, texto: String) {
-        check(aparelho.wait(Until.hasObject(By.clazz("android.widget.EditText")), ESPERA)) { "Não há campo para escrever" }
-        aparelho.findObjects(By.clazz("android.widget.EditText"))[ordem].text = texto
+        val campos = By.pkg(PACOTE).clazz("android.widget.EditText")
+        var voltas = 0
+        while (!aparelho.wait(Until.hasObject(campos), if (voltas == 0) ESPERA else 500)) {
+            if (voltas++ == 12) { fotografar("falhou-escrevendo"); error("Não há campo para escrever") }
+            rolar(paraBaixo = false)
+        }
+        aparelho.findObjects(campos)[ordem].text = texto
         aparelho.waitForIdle()
+    }
+
+    private fun rolar(paraBaixo: Boolean) {
+        val meio = aparelho.displayWidth / 2
+        val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
+        aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
     }
 
     fun voltar() {
@@ -87,12 +99,10 @@ class Robo {
         esperar(ESPERA, paraTocar, seletores)?.let { return it }
         // Fora da área visível: rola até o fim e depois volta ao começo.
         for (paraBaixo in listOf(true, false)) repeat(12) {
-            val meio = aparelho.displayWidth / 2
-            val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
-            aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
+            rolar(paraBaixo)
             esperar(500, paraTocar, seletores)?.let { return it }
         }
-        fotografar("falhou-procurando")
+        fotografar("falhou-" + texto.lowercase().replace(Regex("[^a-z0-9]+"), "-").take(40))
         error("Não achei na tela: $texto")
     }
 

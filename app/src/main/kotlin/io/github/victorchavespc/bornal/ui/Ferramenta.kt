@@ -1,0 +1,63 @@
+package io.github.victorchavespc.bornal.ui
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.nucleo.semAcento
+
+/** Tudo o que aparece na aba Ferramentas. Só entra aqui o que já funciona. */
+enum class Ferramenta(
+    val rota: String,
+    @param:StringRes val titulo: Int,
+    @param:StringRes val palavras: Int,
+    @param:DrawableRes val icone: Int,
+    val grupo: Grupo,
+    /** Nome mais curto, para o atalho. */
+    @param:StringRes val curto: Int? = null,
+) {
+    RCP("rcp", R.string.rcp_titulo, R.string.rcp_palavras, R.drawable.ic_rcp, Grupo.SOCORRO),
+    RESPIRACAO("respiracao", R.string.respiracao_titulo, R.string.respiracao_palavras, R.drawable.ic_respiracao, Grupo.SOCORRO),
+    LANTERNA("lanterna", R.string.lanterna_titulo, R.string.lanterna_palavras, R.drawable.ic_lanterna, Grupo.SINAL),
+    APITO("apito", R.string.apito_titulo, R.string.apito_palavras, R.drawable.ic_apito, Grupo.SINAL),
+    MORSE("morse", R.string.morse_titulo, R.string.morse_palavras, R.drawable.ic_morse, Grupo.SINAL),
+    BUSSOLA("bussola", R.string.bussola_titulo, R.string.bussola_palavras, R.drawable.ic_bussola, Grupo.ORIENTACAO),
+    SOL("sol", R.string.sol_titulo, R.string.sol_palavras, R.drawable.ic_sol, Grupo.ORIENTACAO),
+    CEU("ceu", R.string.ceu_titulo, R.string.ceu_palavras, R.drawable.ic_ceu, Grupo.ORIENTACAO),
+    AGUA("agua", R.string.agua_titulo, R.string.agua_palavras, R.drawable.ic_agua, Grupo.AGUA_E_TEMPO, R.string.agua_curto),
+    RAIO("raio", R.string.raio_titulo, R.string.raio_palavras, R.drawable.ic_raio, Grupo.AGUA_E_TEMPO),
+    BAROMETRO("barometro", R.string.barometro_titulo, R.string.barometro_palavras, R.drawable.ic_barometro, Grupo.AGUA_E_TEMPO),
+    NIVEL("nivel", R.string.nivel_titulo, R.string.nivel_palavras, R.drawable.ic_nivel, Grupo.AGUA_E_TEMPO),
+    RADIACAO("radiacao", R.string.radiacao_titulo, R.string.radiacao_palavras, R.drawable.ic_radiacao, Grupo.AGUA_E_TEMPO),
+    CONVERSOR("conversor", R.string.conversor_titulo, R.string.conversor_palavras, R.drawable.ic_conversor, Grupo.AGUA_E_TEMPO),
+    NOTAS("notas", R.string.notas_titulo, R.string.notas_palavras, R.drawable.ic_notas, Grupo.PESSOAL),
+    ;
+
+    enum class Grupo(@param:StringRes val titulo: Int) {
+        SOCORRO(R.string.grupo_socorro), SINAL(R.string.grupo_sinal), ORIENTACAO(R.string.grupo_orientacao),
+        AGUA_E_TEMPO(R.string.grupo_agua_e_tempo), PESSOAL(R.string.grupo_pessoal),
+    }
+
+    companion object {
+        val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, APITO)
+
+        fun procurar(consulta: String, nomes: Map<Ferramenta, String>): List<Ferramenta> {
+            val termos = consulta.semAcento().split(Regex("[^a-z0-9]+")).filter { it.length > 2 }
+            if (termos.isEmpty()) return emptyList()
+            return entries.filter { ferramenta ->
+                val palavras = nomes[ferramenta].orEmpty().semAcento().split(Regex("[^a-z0-9]+"))
+                termos.all { termo -> palavras.any { it.startsWith(termo) } }
+            }
+        }
+    }
+}
+
+@Composable
+fun TelaFerramentas(aoAbrir: (Ferramenta) -> Unit, barra: @Composable () -> Unit = {}) =
+    Tela(titulo = stringResource(R.string.aba_ferramentas), barra = barra) {
+        Ferramenta.entries.groupBy { it.grupo }.toSortedMap().forEach { (grupo, ferramentas) ->
+            Parte(stringResource(grupo.titulo))
+            ferramentas.forEach { Linha(stringResource(it.titulo), icone = it.icone) { aoAbrir(it) } }
+        }
+    }

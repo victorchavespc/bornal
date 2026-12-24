@@ -1,0 +1,68 @@
+# Não responde
+parada-cardiaca | Não respira, ou só dá suspiros soltos
+posicao-de-recuperacao | Respira normalmente
+convulsao | Está se debatendo
+overdose | Usou droga, remédio ou bebida
+hipoglicemia | Tem diabetes
+# Engasgou
+engasgo | Engasgou
+# Sangra muito
+hemorragia | Sangra muito
+# Dor no peito, boca torta ou fala enrolada
+infarto | Dor ou aperto no peito
+avc | Boca torta, braço fraco ou fala enrolada
+# Falta de ar ou rosto inchado
+alergia-grave | Inchaço ou manchas depois de comida, remédio ou picada
+asma | Chiado no peito
+engasgo | Engasgou com alguma coisa
+torax | Pancada ou furo no peito
+# Convulsão
+convulsao | Convulsão
+# Picada ou mordida
+jararaca | Cobra: jararaca, ou não sei qual
+cascavel | Cobra: cascavel, com chocalho
+surucucu | Cobra: surucucu
+coral | Cobra: coral, com anéis coloridos
+escorpiao | Escorpião
+aranha | Aranha
+abelhas | Abelha, vespa ou marimbondo
+lonomia | Lagarta
+agua-viva | Água-viva
+mordida-e-raiva | Cachorro, gato, morcego ou macaco
+# Queda, batida ou pancada
+cabeca-e-coluna | Bateu a cabeça, o pescoço ou as costas
+fratura | Osso quebrado ou fora do lugar
+torax | Pancada ou furo no peito
+choque | Pele fria e pálida, suor, fraqueza
+# Queimadura ou choque elétrico
+queimadura | Queimadura
+choque-eletrico | Choque elétrico
+# Veneno, remédio ou fumaça
+intoxicacao | Engoliu ou encostou em veneno, produto ou remédio
+overdose | Exagerou em droga, remédio ou bebida
+monoxido-de-carbono | Respirou fumaça de motor, carvão ou aquecedor
+# Afogamento
+afogamento | Afogamento
+# Calor ou frio demais
+insolacao | Passou mal no calor
+hipotermia | Ficou gelado e tremendo
+congelamento | Dedos, nariz ou orelha congelados
+# Parto
+parto | O bebê está nascendo
+# Desespero ou vontade de morrer
+panico | Desespero ou vontade de morrer
+# Ferida, olho, febre ou diarreia
+ferida | Corte ou ferida
+olhos | Algo no olho
+dor-e-febre | Dor ou febre
+diarreia-e-desidratacao | Diarreia ou vômito
+# Fogo, gás, água subindo ou outro perigo
+incendio-em-casa | Fogo em casa
+incendio-florestal | Fogo no mato
+gas | Cheiro de gás
+enchente | Água subindo
+deslizamento | Barranco ou casa cedendo
+barragem | Sirene de barragem
+tempestade-e-raio | Tempestade e raio
+acidente-quimico | Vazamento de produto químico
+perdido-na-mata | Perdido na mata

@@ -11,17 +11,20 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.Falha
 import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.NotaGuardada
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.EstadoCopia
 import io.github.victorchavespc.bornal.ui.AcoesAjustes
 import io.github.victorchavespc.bornal.ui.AcoesInicio
+import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.DadosAjustes
 import io.github.victorchavespc.bornal.ui.DadosInicio
 import io.github.victorchavespc.bornal.ui.EstadoVelocidade
@@ -45,16 +48,20 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
 class TelasTest {
+    private companion object {
+        val GUIAS by lazy { GuiasDoApp.ler(ApplicationProvider.getApplicationContext<android.content.Context>().assets) }
+    }
+
     @get:Rule val regra = createComposeRule()
 
     private val pasta = ResumoPasta(true, 5_400_000, mapOf(TipoItem.APP to 5_390_000L), 0)
-    private val inicio = DadosInicio("0.1.0", pasta, EstadoAtualizacao.EmDia)
+    private val inicio = DadosInicio("0.1.0", pasta, EstadoAtualizacao.EmDia, GUIAS)
     private val ajustes = DadosAjustes(true, EstadoAtualizacao.EmDia, false, true, "24/12/2026 14:30", "/storage/emulated/0/Bornal", 5_400_000, true)
 
-    private fun mostrar(nome: String, escuro: Boolean = true, fonte: Float = 1f, tela: @Composable () -> Unit) {
+    private fun mostrar(nome: String, escuro: Boolean = true, fonte: Float = 1f, aparencia: Aparencia? = null, tela: @Composable () -> Unit) {
         regra.setContent {
             val densidade = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(escuro, tela) }
+            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia ?: if (escuro) Aparencia.ESCURA else Aparencia.AUTOMATICA, tela) }
         }
         regra.onRoot().captureRoboImage("build/telas/$nome.png")
     }
@@ -82,7 +89,7 @@ class TelasTest {
     @Test fun ajustesInteiro() = mostrar("ajustes") { TelaAjustes(ajustes, AcoesAjustes()) }
 
     @Test fun ajustesFim() {
-        regra.setContent { TemaBornal(false) { TelaAjustes(ajustes, AcoesAjustes()) } }
+        regra.setContent { TemaBornal { TelaAjustes(ajustes, AcoesAjustes()) } }
         regra.onNodeWithText("Remover tudo").performScrollTo()
         regra.onRoot().captureRoboImage("build/telas/ajustes-fim.png")
     }

@@ -3,6 +3,8 @@ package io.github.victorchavespc.bornal
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
+import io.github.victorchavespc.bornal.nucleo.Capital
+import io.github.victorchavespc.bornal.ui.Aparencia
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -16,6 +18,23 @@ class Ajustes(contexto: Context) {
         guardado.edit { putBoolean("atualizar_sozinho", ligado) }
         _atualizarSozinho.value = ligado
     }
+
+    private val _aparencia = MutableStateFlow(Aparencia.entries.firstOrNull { it.name == guardado.getString("aparencia", null) } ?: Aparencia.AUTOMATICA)
+    val aparencia: StateFlow<Aparencia> = _aparencia
+    fun mudarAparencia(aparencia: Aparencia) {
+        guardado.edit { putString("aparencia", aparencia.name) }
+        _aparencia.value = aparencia
+    }
+
+    /** SOCORRO lê os passos em voz alta; a pessoa pode calar, e a escolha fica. */
+    var semVoz by Logico("sem_voz")
+
+    /** Hora da explosão no relógio de precipitação nuclear; zero se nunca marcada. */
+    var explosaoEm by Numero("explosao_em")
+
+    /** Capital usada para sol e céu quando não há GPS. */
+    var capitalEscolhida by Texto("capital")
+    fun capital(): Capital = Capital.entries.firstOrNull { it.name == capitalEscolhida } ?: Capital.SALVADOR
 
     /** A pessoa preferiu seguir sem dar a permissão; não insistir a cada abertura. */
     var dispensouPasta by Logico("dispensou_pasta")

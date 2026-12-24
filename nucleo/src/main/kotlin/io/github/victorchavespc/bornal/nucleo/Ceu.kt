@@ -65,6 +65,16 @@ object Ceu {
         return Posicao(volta(graus(azimute)), graus(altura))
     }
 
+    /** Posição de um ponto fixo do céu, com ascensão reta e declinação em graus (J2000). */
+    fun estrela(ascensao: Double, declinacao: Double, instante: Long, latitude: Double, longitude: Double): Posicao =
+        noHorizonte(Equatorial(ascensao, declinacao), diasJ2000(instante), latitude, longitude)
+
+    fun planeta(planeta: Planeta, instante: Long, latitude: Double, longitude: Double): Posicao {
+        val d = diasJ2000(instante)
+        val (lon, lat) = planeta.vistoDaTerra(d / 36525)
+        return noHorizonte(paraEquatorial(lon, lat, d), d, latitude, longitude)
+    }
+
     fun sol(instante: Long, latitude: Double, longitude: Double): Posicao {
         val d = diasJ2000(instante)
         return noHorizonte(paraEquatorial(longitudeDoSol(d), 0.0, d), d, latitude, longitude)
@@ -117,5 +127,64 @@ object Ceu {
             if (sol(meio, latitude, longitude).altura < altura) baixo = meio else alto = meio
         }
         return (baixo + alto) / 2
+    }
+}
+
+/** Planetas visíveis a olho nu, pelos elementos orbitais aproximados do JPL, válidos de 1800 a 2050. */
+enum class Planeta(private vararg val e: Double) {
+    MERCURIO(0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749, 252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081),
+    VENUS(0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890, 181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418),
+    MARTE(1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131, -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343),
+    JUPITER(5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714, 34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106),
+    SATURNO(9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609, 49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794);
+
+    /** Longitude e latitude eclípticas, em graus, vistas da Terra em [t] séculos desde o ano 2000. */
+    internal fun vistoDaTerra(t: Double): Pair<Double, Double> {
+        val (x, y, z) = lugar(e, t)
+        val (tx, ty, tz) = lugar(TERRA, t)
+        val dx = x - tx; val dy = y - ty; val dz = z - tz
+        return Math.toDegrees(atan2(dy, dx)) to Math.toDegrees(atan2(dz, Math.hypot(dx, dy)))
+    }
+
+    private companion object {
+        val TERRA = doubleArrayOf(1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668, 100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0)
+
+        fun lugar(e: DoubleArray, t: Double): Triple<Double, Double, Double> {
+            fun em(i: Int) = e[2 * i] + e[2 * i + 1] * t
+            val a = em(0); val ex = em(1)
+            val inclinacao = Math.toRadians(em(2)); val no = Math.toRadians(em(5)); val periastro = Math.toRadians(em(4)) - no
+            val media = Math.toRadians((em(3) - em(4)) % 360)
+            var excentrica = media + ex * sin(media)
+            repeat(8) { excentrica -= (excentrica - ex * sin(excentrica) - media) / (1 - ex * cos(excentrica)) }
+            val px = a * (cos(excentrica) - ex); val py = a * Math.sqrt(1 - ex * ex) * sin(excentrica)
+            val cw = cos(periastro); val sw = sin(periastro); val co = cos(no); val so = sin(no); val ci = cos(inclinacao); val si = sin(inclinacao)
+            return Triple(
+                (cw * co - sw * so * ci) * px + (-sw * co - cw * so * ci) * py,
+                (cw * so + sw * co * ci) * px + (-sw * so + cw * co * ci) * py,
+                sw * si * px + cw * si * py,
+            )
+        }
+    }
+}
+
+/** Estrelas e constelações que vão dentro do APK. */
+class CartaDoCeu(val estrelas: List<Estrela>, val constelacoes: List<Constelacao>) {
+    class Estrela(val ascensao: Double, val declinacao: Double, val grandeza: Double, val nome: String?)
+    /** Cada traço é uma sequência de pontos (ascensão, declinação). */
+    class Constelacao(val nome: String, val tracos: List<List<Pair<Double, Double>>>)
+
+    companion object {
+        fun ler(texto: String): CartaDoCeu {
+            val estrelas = mutableListOf<Estrela>()
+            val constelacoes = mutableListOf<Pair<String, MutableList<List<Pair<Double, Double>>>>>()
+            texto.lineSequence().forEach { linha ->
+                when (linha.take(2)) {
+                    "e " -> linha.split(" ", limit = 5).let { estrelas += Estrela(it[1].toDouble(), it[2].toDouble(), it[3].toDouble(), it.getOrNull(4)) }
+                    "c " -> constelacoes += linha.drop(2) to mutableListOf()
+                    "t " -> constelacoes.last().second += linha.drop(2).split(" ").map { ponto -> ponto.split(",").let { it[0].toDouble() to it[1].toDouble() } }
+                }
+            }
+            return CartaDoCeu(estrelas, constelacoes.map { (nome, tracos) -> Constelacao(nome, tracos) })
+        }
     }
 }

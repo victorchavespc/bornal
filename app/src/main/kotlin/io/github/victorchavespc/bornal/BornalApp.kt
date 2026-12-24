@@ -11,8 +11,17 @@ import io.github.victorchavespc.bornal.dados.Cofre
 import io.github.victorchavespc.bornal.dados.CofreDoAparelho
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.ferramentas.Cronometros
+import io.github.victorchavespc.bornal.ferramentas.Lanterna
+import io.github.victorchavespc.bornal.ferramentas.Localizacao
+import io.github.victorchavespc.bornal.ferramentas.Sensores
+import io.github.victorchavespc.bornal.ferramentas.Sirene
+import io.github.victorchavespc.bornal.ferramentas.VigiaDoTempo
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
+import io.github.victorchavespc.bornal.socorro.SessaoRcp
+import io.github.victorchavespc.bornal.som.Fala
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -38,6 +47,7 @@ val Context.servicos: Servicos get() = (applicationContext as BornalApp).servico
 
 /** Peças únicas do app. Criadas sob demanda para a abertura ser rápida. */
 class Servicos(app: Application) {
+    private val assets = app.assets
     val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val ajustes = Ajustes(app)
     val presenca = Presenca()
@@ -47,12 +57,25 @@ class Servicos(app: Application) {
     val pessoais by lazy { DadosPessoais(banco.pessoal(), cofre) }
     val copiaPessoal by lazy { CopiaPessoal(pessoais, cofre, ajustes, armazenamento) }
     val atualizador by lazy { Atualizador(app, ajustes, presenca) }
+    val fala by lazy { Fala(app) }
+    val rcp by lazy { SessaoRcp(app, escopo, presenca) }
+    val sensores by lazy { Sensores(app) }
+    val localizacao by lazy { Localizacao(app) }
+    val lanterna by lazy { Lanterna(app, escopo) }
+    val sirene by lazy { Sirene(app) }
+    val cronometros by lazy { Cronometros(app) }
+    val vigia by lazy { VigiaDoTempo(app) }
+
+    private val _guias = MutableStateFlow<GuiasDoApp?>(null)
+    /** Nulo só na primeira fração de segundo, enquanto os guias são lidos. */
+    val guias: StateFlow<GuiasDoApp?> = _guias
 
     fun iniciar() {
         presenca.aoSairDaTela = {
             atualizador.tentarInstalarDepois()
             escopo.launch { copiaPessoal.gravarSeMudou() }
         }
+        escopo.launch(Dispatchers.IO) { _guias.value = GuiasDoApp.ler(assets) }
         escopo.launch(Dispatchers.IO) {
             armazenamento.reavaliar()
             atualizador.aoAbrir()

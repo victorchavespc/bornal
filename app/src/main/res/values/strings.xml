@@ -21,10 +21,8 @@
     <string name="preparar_continuar">Continuar</string>
     <string name="preparar_sem_isto">Continuar sem liberar tudo</string>
 
-    <string name="inicio_versao">Versão %1$s</string>
     <string name="inicio_pasta">Pasta Bornal</string>
     <string name="inicio_pasta_ok">%1$s em uso. Arquivos conferidos.</string>
-    <string name="inicio_pasta_preparando">Preparando a pasta…</string>
     <plurals name="inicio_pasta_problemas">
         <item quantity="one">%1$d arquivo está faltando ou incompleto.</item>
         <item quantity="many">%1$d de arquivos estão faltando ou incompletos.</item>
@@ -33,8 +31,6 @@
     <string name="inicio_pasta_desativada">Pasta única desativada</string>
     <string name="inicio_pasta_desativada_texto">Os arquivos estão na área interna do app. Se você desinstalar, eles somem, e não dá para copiar a pasta.</string>
     <string name="inicio_ativar">Ativar a pasta</string>
-    <string name="inicio_notas">Notas</string>
-    <string name="inicio_ajustes">Ajustes</string>
     <string name="inicio_novidades">Novidades da versão %1$s</string>
 
     <string name="tipo_app">Instalador</string>

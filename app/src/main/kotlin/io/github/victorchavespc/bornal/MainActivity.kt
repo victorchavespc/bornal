@@ -1,16 +1,67 @@
 package io.github.victorchavespc.bornal
 
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.AppBornal
 import io.github.victorchavespc.bornal.ui.TemaBornal
 
+/** Empresta os botões de volume à tela que precisar deles. Recebe verdadeiro para o botão de aumentar. */
+class BotoesDeVolume {
+    var aoApertar: ((Boolean) -> Unit)? = null
+}
+
+val LocalBotoesDeVolume = staticCompositionLocalOf { BotoesDeVolume() }
+
 class MainActivity : ComponentActivity() {
+    private val volume = BotoesDeVolume()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { TemaBornal { AppBornal() } }
+        setContent {
+            val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
+            LaunchedEffect(aparencia) { aplicar(aparencia) }
+            CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { AppBornal() } }
+        }
     }
+
+    /** Ícones do sistema legíveis e brilho certo: tudo no sol, mínimo na luz vermelha. */
+    private fun aplicar(aparencia: Aparencia) {
+        val claro = android.graphics.Color.TRANSPARENT
+        val barra = when (aparencia) {
+            Aparencia.AUTOMATICA -> SystemBarStyle.auto(claro, claro)
+            Aparencia.SOL_FORTE -> SystemBarStyle.light(claro, claro)
+            else -> SystemBarStyle.dark(claro)
+        }
+        enableEdgeToEdge(barra, barra)
+        window.attributes = window.attributes.apply {
+            screenBrightness = when (aparencia) {
+                Aparencia.SOL_FORTE -> 1f
+                Aparencia.VERMELHA -> 0.05f
+                else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+        }
+    }
+
+    override fun onKeyDown(tecla: Int, evento: KeyEvent): Boolean {
+        val acao = volume.aoApertar?.takeIf { tecla.deVolume() } ?: return super.onKeyDown(tecla, evento)
+        if (evento.repeatCount == 0) acao(tecla == KeyEvent.KEYCODE_VOLUME_UP)
+        return true
+    }
+
+    override fun onKeyUp(tecla: Int, evento: KeyEvent): Boolean =
+        if (volume.aoApertar != null && tecla.deVolume()) true else super.onKeyUp(tecla, evento)
+
+    private fun Int.deVolume() = this == KeyEvent.KEYCODE_VOLUME_UP || this == KeyEvent.KEYCODE_VOLUME_DOWN
 }

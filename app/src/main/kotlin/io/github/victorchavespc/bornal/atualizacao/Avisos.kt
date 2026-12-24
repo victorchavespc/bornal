@@ -8,6 +8,8 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioAttributes
+import android.media.RingtoneManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import io.github.victorchavespc.bornal.MainActivity
@@ -21,11 +23,21 @@ object Avisos {
     private const val ID_CONFIRMAR = 2
     private const val ID_FALHA = 3
     const val ID_COPIA = 4
+    const val ID_TAREFA = 5
+    private const val ID_TEMPESTADE = 6
+    private const val ID_ALARME = 100
+    private const val CANAL_ALARME = "alarme"
+    private const val CANAL_TEMPESTADE = "tempestade"
 
     fun criarCanais(contexto: Context) = gerente(contexto).createNotificationChannels(
         listOf(
             NotificationChannel(CANAL_ATUALIZACAO, contexto.getString(R.string.canal_atualizacao), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_TAREFAS, contexto.getString(R.string.canal_tarefas), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CANAL_TEMPESTADE, contexto.getString(R.string.canal_tempestade), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CANAL_ALARME, contexto.getString(R.string.canal_alarme), NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
+                enableVibration(true)
+            },
         ),
     )
 
@@ -41,6 +53,20 @@ object Avisos {
         PendingIntent.getActivity(contexto, 1, tela, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE),
     )
 
+    fun tempestade(contexto: Context, titulo: String, texto: String) = mostrar(contexto, ID_TEMPESTADE, titulo, texto, abrirApp(contexto), CANAL_TEMPESTADE)
+
+    /** Toca o som de alarme até a pessoa mexer no aviso. */
+    fun alarme(contexto: Context, numero: Int, titulo: String) {
+        if (!permitidos(contexto)) return
+        val aviso = NotificationCompat.Builder(contexto, CANAL_ALARME)
+            .setSmallIcon(R.drawable.ic_aviso).setContentTitle(titulo).setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setContentIntent(abrirApp(contexto)).setAutoCancel(true).build()
+        aviso.flags = aviso.flags or Notification.FLAG_INSISTENT
+        gerente(contexto).notify(ID_ALARME + numero, aviso)
+    }
+
+    fun tirarAlarme(contexto: Context, numero: Int) = gerente(contexto).cancel(ID_ALARME + numero)
+
     fun falha(contexto: Context, falha: Falha) = mostrar(
         contexto, ID_FALHA, contexto.getString(falha.motivo), contexto.getString(falha.caminho), abrirApp(contexto),
     )
@@ -49,11 +75,11 @@ object Avisos {
         .setSmallIcon(R.drawable.ic_aviso).setContentTitle(titulo).setOngoing(true).setOnlyAlertOnce(true)
         .setProgress(100, (parte * 100).toInt(), false).setContentIntent(abrirApp(contexto)).build()
 
-    private fun mostrar(contexto: Context, id: Int, titulo: String, texto: String, aoTocar: PendingIntent) {
+    private fun mostrar(contexto: Context, id: Int, titulo: String, texto: String, aoTocar: PendingIntent, canal: String = CANAL_ATUALIZACAO) {
         if (!permitidos(contexto)) return
         gerente(contexto).notify(
             id,
-            NotificationCompat.Builder(contexto, CANAL_ATUALIZACAO)
+            NotificationCompat.Builder(contexto, canal)
                 .setSmallIcon(R.drawable.ic_aviso).setContentTitle(titulo).setContentText(texto.lineSequence().first())
                 .setStyle(NotificationCompat.BigTextStyle().bigText(texto)).setContentIntent(aoTocar).setAutoCancel(true).build(),
         )

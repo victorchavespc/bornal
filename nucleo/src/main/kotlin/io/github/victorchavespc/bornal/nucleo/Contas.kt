@@ -22,6 +22,19 @@ object Barometro {
 
     data class Leitura(val instante: Long, val pressao: Double)
 
+    /** Queda rápida em 3 horas, em hPa, na escala do serviço de meteorologia britânico (Met Office). */
+    const val QUEDA_RAPIDA = -3.6
+
+    fun alerta(leituras: List<Leitura>): Boolean = (tendencia(leituras) ?: 0.0) <= QUEDA_RAPIDA
+
+    /** Uma leitura por linha, "instante pressão", para guardar em texto. Linha estragada é pulada. */
+    fun escrever(leituras: List<Leitura>): String = leituras.joinToString("\n") { "${it.instante} ${it.pressao}" }
+
+    fun ler(texto: String): List<Leitura> = texto.lines().mapNotNull { linha ->
+        val (instante, pressao) = linha.split(" ").takeIf { it.size == 2 } ?: return@mapNotNull null
+        Leitura(instante.toLongOrNull() ?: return@mapNotNull null, pressao.toDoubleOrNull() ?: return@mapNotNull null)
+    }
+
     /** Variação em 3 horas, em hPa, ou nulo se ainda não há 2 horas de leituras. */
     fun tendencia(leituras: List<Leitura>): Double? {
         val ultima = leituras.maxByOrNull { it.instante } ?: return null
@@ -107,6 +120,8 @@ class RitmoRcp(val comRespiracoes: Boolean, val compressoesPorCiclo: Int = 30, v
         const val INTERVALO = 60_000.0 / POR_MINUTO
         /** Uma respiração de 1 segundo e o tempo de o peito baixar. */
         const val RESPIRACAO = 2_000.0
+        /** Segundos até trocar com outra pessoa: quem comprime cansa antes de perceber. */
+        const val TROCA = 120
     }
 }
 

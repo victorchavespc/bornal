@@ -4,10 +4,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +41,7 @@ data class DadosAjustes(
     val caminhoPasta: String,
     val tamanhoPasta: Long,
     val pastaUnica: Boolean,
+    val aparencia: Aparencia = Aparencia.AUTOMATICA,
 )
 
 data class AcoesAjustes(
@@ -49,6 +53,7 @@ data class AcoesAjustes(
     val definirSenha: (String) -> Unit = {},
     val copiarTudo: () -> Unit = {},
     val removerTudo: () -> Unit = {},
+    val mudarAparencia: (Aparencia) -> Unit = {},
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
 )
@@ -59,6 +64,11 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
     var escolhendoSenha by rememberSaveable { mutableStateOf(false) }
     var removendo by rememberSaveable { mutableStateOf(false) }
     Tela(titulo = stringResource(R.string.ajustes_titulo), aoVoltar = acoes.voltar) {
+        Cartao(stringResource(R.string.ajustes_aparencia)) {
+            Column(Modifier.selectableGroup()) {
+                Aparencia.entries.forEach { opcao -> Marcador(stringResource(opcao.nome()), stringResource(opcao.explica()), opcao == dados.aparencia) { acoes.mudarAparencia(opcao) } }
+            }
+        }
         Cartao(stringResource(R.string.ajustes_atualizacao)) {
             Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(R.string.ajustes_atualizar_sozinho_texto), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
             SituacaoAtualizacao(dados.atualizacao, acoes.atualizar)
@@ -117,6 +127,32 @@ private fun Chave(titulo: String, texto: String, ligada: Boolean, aoMudar: (Bool
         }
         Switch(checked = ligada, onCheckedChange = null)
     }
+}
+
+@Composable
+private fun Marcador(titulo: String, texto: String, marcado: Boolean, aoMarcar: () -> Unit) = Row(
+    Modifier.fillMaxWidth().selectable(selected = marcado, role = Role.RadioButton, onClick = aoMarcar).padding(vertical = 8.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    RadioButton(selected = marcado, onClick = null, modifier = Modifier.padding(end = 12.dp))
+    Column {
+        Text(titulo, style = MaterialTheme.typography.bodyLarge)
+        Text(texto, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+private fun Aparencia.nome() = when (this) {
+    Aparencia.AUTOMATICA -> R.string.aparencia_automatica
+    Aparencia.ESCURA -> R.string.aparencia_escura
+    Aparencia.SOL_FORTE -> R.string.aparencia_sol_forte
+    Aparencia.VERMELHA -> R.string.aparencia_vermelha
+}
+
+private fun Aparencia.explica() = when (this) {
+    Aparencia.AUTOMATICA -> R.string.aparencia_automatica_texto
+    Aparencia.ESCURA -> R.string.aparencia_escura_texto
+    Aparencia.SOL_FORTE -> R.string.aparencia_sol_forte_texto
+    Aparencia.VERMELHA -> R.string.aparencia_vermelha_texto
 }
 
 @Composable

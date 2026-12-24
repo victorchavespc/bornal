@@ -8,6 +8,10 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -17,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -24,11 +30,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.BuildConfig
+import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.novidades
 import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
+import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
 import io.github.victorchavespc.bornal.servicos
@@ -40,7 +50,11 @@ import java.util.Date
 private object Rota {
     const val PREPARAR = "preparar"
     const val INICIO = "inicio"
-    const val NOTAS = "notas"
+    const val FERRAMENTAS = "ferramentas"
+    const val SOCORRO = "socorro"
+    const val PASSOS = "passos"
+    const val TEMA = "tema"
+    const val GUIA = "guia"
     const val NOTA = "nota"
     const val AJUSTES = "ajustes"
     const val COPIAR = "copiar"
@@ -57,24 +71,86 @@ fun AppBornal() {
             (!contexto.podeInstalar() && !servicos.ajustes.dispensouInstalacao)
         if (falta) Rota.PREPARAR else Rota.INICIO
     }
+    val guias by servicos.guias.collectAsStateWithLifecycle()
     val voltar: () -> Unit = { navegacao.popBackStack() }
+    val abrir: (String) -> Unit = { navegacao.navigate(it) { launchSingleTop = true } }
+    val abas: @Composable (String) -> Unit = { atual ->
+        Abas(atual) { rota ->
+            navegacao.navigate(rota) {
+                popUpTo(Rota.INICIO) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+    }
     NavHost(navegacao, startDestination = inicio) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
-        composable(Rota.INICIO) {
-            Inicio(abrirNotas = { navegacao.navigate(Rota.NOTAS) }, abrirAjustes = { navegacao.navigate(Rota.AJUSTES) })
+        composable(Rota.INICIO) { Inicio(guias, abrir) { abas(Rota.INICIO) } }
+        composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
+
+        composable(Rota.SOCORRO) {
+            val triagem = guias?.triagem.orEmpty()
+            TelaSocorro(triagem, voltar, contexto::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }) { i ->
+                val unica = triagem[i].opcoes.singleOrNull()
+                abrir(if (unica == null) "${Rota.SOCORRO}/$i" else "${Rota.PASSOS}/${unica.guia}")
+            }
         }
-        composable(Rota.NOTAS) {
+        composable("${Rota.SOCORRO}/{situacao}") { entrada ->
+            val situacao = guias?.triagem?.getOrNull(entrada.arguments?.getString("situacao")?.toIntOrNull() ?: -1) ?: return@composable
+            TelaOpcoes(situacao, voltar) { abrir(if (it.guia == Triagem.RCP) Ferramenta.RCP.rota else "${Rota.PASSOS}/${it.guia}") }
+        }
+        composable("${Rota.PASSOS}/{guia}") { entrada ->
+            val guia = guias?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+            Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) })
+        }
+        composable(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
+
+        composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
+        composable(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }
+        composable(Ferramenta.APITO.rota) { UsarApito(voltar) }
+        composable(Ferramenta.MORSE.rota) { UsarMorse(voltar) }
+        composable(Ferramenta.BUSSOLA.rota) { UsarBussola(voltar) }
+        composable(Ferramenta.SOL.rota) { UsarSolELua(voltar) }
+        composable(Ferramenta.CEU.rota) { UsarCeu(voltar) }
+        composable(Ferramenta.AGUA.rota) { UsarAgua(voltar) { abrir("${Rota.GUIA}/tornar-potavel") } }
+        composable(Ferramenta.RAIO.rota) { UsarRaio(voltar) { abrir("${Rota.GUIA}/tempestade-e-raio") } }
+        composable(Ferramenta.BAROMETRO.rota) { UsarBarometro(voltar) }
+        composable(Ferramenta.NIVEL.rota) { UsarNivel(voltar) }
+        composable(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
+        composable(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }
+
+        composable("${Rota.TEMA}/{tema}") { entrada ->
+            val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
+            TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") }
+        }
+        composable("${Rota.GUIA}/{guia}") { entrada ->
+            val guia = guias?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+            LerGuia(guia, voltar) { abrir("${Rota.PASSOS}/${guia.id}") }
+        }
+
+        composable(Ferramenta.NOTAS.rota) {
             val notas by remember { servicos.pessoais.notas }.collectAsStateWithLifecycle(null)
-            TelaNotas(notas, voltar) { id -> navegacao.navigate(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
+            TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
         composable("${Rota.NOTA}?id={id}") { entrada -> Nota(entrada.arguments?.getString("id"), voltar) }
-        composable(Rota.AJUSTES) {
-            Ajustes(voltar, abrirCopia = { navegacao.navigate(Rota.COPIAR) }, abrirVelocidade = { navegacao.navigate(Rota.VELOCIDADE) })
-        }
+        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }) }
         composable(Rota.COPIAR) { Copiar(voltar) }
         composable(Rota.VELOCIDADE) { Velocidade(voltar) }
+    }
+}
+
+@Composable
+private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
+    listOf(
+        Triple(Rota.INICIO, R.string.aba_kit, R.drawable.ic_kit),
+        Triple(Rota.FERRAMENTAS, R.string.aba_ferramentas, R.drawable.ic_ferramentas),
+    ).forEach { (rota, nome, icone) ->
+        NavigationBarItem(
+            selected = rota == atual, onClick = { if (rota != atual) aoEscolher(rota) },
+            icon = { Icon(painterResource(icone), null) }, label = { Text(stringResource(nome)) },
+        )
     }
 }
 
@@ -127,7 +203,7 @@ private fun Preparar(aoContinuar: () -> Unit) {
 }
 
 @Composable
-private fun Inicio(abrirNotas: () -> Unit, abrirAjustes: () -> Unit) {
+private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composable () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val escopo = rememberCoroutineScope()
@@ -147,11 +223,16 @@ private fun Inicio(abrirNotas: () -> Unit, abrirAjustes: () -> Unit) {
             versao = BuildConfig.VERSION_NAME,
             pasta = pasta?.let { ResumoPasta(it.pastaUnica, it.tamanhoTotal, it.porTipo, it.problemas) },
             atualizacao = atualizacao,
+            guias = guias,
             novidades = novidades,
             haCopia = haCopia,
             senhaErrada = senhaErrada,
         ),
         AcoesInicio(
+            socorro = { abrir(Rota.SOCORRO) },
+            abrirGuia = { abrir("${Rota.GUIA}/${it.id}") },
+            abrirTema = { abrir("${Rota.TEMA}/${it.pasta}") },
+            abrirFerramenta = { abrir(it.rota) },
             ativarPasta = pedirPasta,
             atualizar = { contexto.atualizarAgora() },
             fecharNovidades = {
@@ -172,9 +253,9 @@ private fun Inicio(abrirNotas: () -> Unit, abrirAjustes: () -> Unit) {
                 haCopia = false
                 servicos.escopo.launch { servicos.copiaPessoal.dispensar() }
             },
-            abrirNotas = abrirNotas,
-            abrirAjustes = abrirAjustes,
+            abrirAjustes = { abrir(Rota.AJUSTES) },
         ),
+        barra,
     )
 }
 
@@ -199,6 +280,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
     val atualizacao by servicos.atualizador.estado.collectAsStateWithLifecycle()
     val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
+    val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
     val copiaLigada by servicos.copiaPessoal.ligada.collectAsStateWithLifecycle()
     var avisos by remember { mutableStateOf(Avisos.permitidos(contexto)) }
     var copiaFeitaEm by remember { mutableLongStateOf(servicos.ajustes.copiaFeitaEm) }
@@ -226,6 +308,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             caminhoPasta = pasta?.pasta?.arquivos?.raiz?.path.orEmpty(),
             tamanhoPasta = pasta?.tamanhoTotal ?: 0,
             pastaUnica = pasta?.pastaUnica == true,
+            aparencia = aparencia,
         ),
         AcoesAjustes(
             voltar = voltar,
@@ -247,6 +330,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
                     removido.launch(Intent(Intent.ACTION_UNINSTALL_PACKAGE, "package:${contexto.packageName}".toUri()).putExtra(Intent.EXTRA_RETURN_RESULT, true))
                 }
             },
+            mudarAparencia = servicos.ajustes::mudarAparencia,
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,
         ),
@@ -297,10 +381,10 @@ private fun Context.podeInstalar() = packageManager.canRequestPackageInstalls()
 
 private fun Context.telaDeInstalacao() = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:$packageName".toUri())
 
-private fun Context.telaDoApp() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
+fun Context.telaDoApp() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
 
 /** Tela do sistema que não existe neste aparelho não pode derrubar o app. */
-private fun Context.abrir(tela: Intent) {
+fun Context.abrir(tela: Intent) {
     try {
         startActivity(tela)
     } catch (_: ActivityNotFoundException) {

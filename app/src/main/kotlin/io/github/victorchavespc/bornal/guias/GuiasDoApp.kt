@@ -1,0 +1,29 @@
+package io.github.victorchavespc.bornal.guias
+
+import android.content.res.AssetManager
+import io.github.victorchavespc.bornal.nucleo.BuscaDeGuias
+import io.github.victorchavespc.bornal.nucleo.Guia
+import io.github.victorchavespc.bornal.nucleo.Situacao
+import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.nucleo.Triagem
+
+/** Guias e triagem que vão dentro do APK, lidos uma vez para a memória: SOCORRO não pode esperar o disco. */
+class GuiasDoApp(val todos: List<Guia>, val triagem: List<Situacao>) {
+    private val porId = todos.associateBy { it.id }
+    private val busca by lazy { BuscaDeGuias(todos) }
+
+    fun guia(id: String?): Guia? = porId[id]
+    fun doTema(tema: Tema): List<Guia> = todos.filter { it.tema == tema }
+    fun procurar(consulta: String): List<Guia> = busca.procurar(consulta)
+
+    companion object {
+        fun ler(arquivos: AssetManager): GuiasDoApp {
+            fun texto(caminho: String) = arquivos.open(caminho).use { it.readBytes().toString(Charsets.UTF_8) }
+            val guias = Tema.entries.flatMap { tema ->
+                val pasta = "guias/${tema.pasta}"
+                arquivos.list(pasta).orEmpty().map { nome -> Guia.ler(nome.removeSuffix(".txt"), tema, texto("$pasta/$nome")) }.sortedBy { it.titulo }
+            }
+            return GuiasDoApp(guias, Triagem.ler(texto("triagem.txt")))
+        }
+    }
+}

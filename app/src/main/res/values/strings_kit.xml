@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_kit">Kit</string>
+    <string name="aba_ferramentas">Ferramentas</string>
+    <string name="ferramenta">Ferramenta</string>
+    <string name="parar">Parar</string>
+
+    <string name="busca_dica">Buscar guia ou ferramenta</string>
+    <string name="busca_limpar">Limpar a busca</string>
+    <string name="busca_nada">Não encontrei isso. Tente uma palavra só, como “queimadura” ou “água”.</string>
+    <string name="inicio_guias">Guias</string>
+    <plurals name="guias_quantos">
+        <item quantity="one">%1$d guia</item>
+        <item quantity="many">%1$d de guias</item>
+        <item quantity="other">%1$d guias</item>
+    </plurals>
+
+    <string name="grupo_socorro">Socorro</string>
+    <string name="grupo_sinal">Luz e sinal</string>
+    <string name="grupo_orientacao">Orientação e céu</string>
+    <string name="grupo_agua_e_tempo">Água, tempo e medidas</string>
+    <string name="grupo_pessoal">Seus dados</string>
+    <string name="notas_palavras">anotação lembrete escrever</string>
+
+    <string name="tema_primeiros_socorros">Primeiros socorros</string>
+    <string name="tema_brasil">Brasil: bichos, doenças e enchentes</string>
+    <string name="tema_agua">Água</string>
+    <string name="tema_comida">Comida</string>
+    <string name="tema_abrigo_e_fogo">Abrigo e fogo</string>
+    <string name="tema_desastres">Desastres</string>
+    <string name="tema_orientacao">Orientação</string>
+    <string name="tema_energia_e_comunicacao">Energia e comunicação</string>
+    <string name="tema_pessoas">Pessoas</string>
+
+    <string name="ler_em_voz_alta">Ler em voz alta</string>
+    <string name="parar_leitura">Parar a leitura</string>
+    <string name="guia_seguir">Seguir passo a passo</string>
+    <string name="guia_fontes">Fontes</string>
+    <string name="guia_nao_revisado">Conteúdo ainda não revisado por profissional.</string>
+    <string name="guia_revisado">Revisado por %1$s.</string>
+    <string name="guia_consulta">Fontes consultadas em %1$s. Toque para abrir, com internet.</string>
+
+    <string name="socorro_titulo">SOCORRO</string>
+    <string name="socorro_explica">Passo a passo e telefones</string>
+    <string name="socorro_pergunta">O que está acontecendo?</string>
+    <string name="socorro_rcp">RCP: não respira</string>
+    <string name="ligar_servico">%1$s %2$s</string>
+    <string name="ligar_numero">Ligar %1$s</string>
+    <string name="servico_192">SAMU</string>
+    <string name="servico_193">Bombeiros</string>
+    <string name="servico_190">Polícia</string>
+    <string name="servico_199">Defesa Civil</string>
+    <string name="servico_188">CVV</string>
+
+    <string name="passos_conta">Passo %1$d de %2$d</string>
+    <string name="passos_anterior">Anterior</string>
+    <string name="passos_proximo">Próximo</string>
+    <string name="passos_guia">Guia completo</string>
+    <string name="passos_ritmo">Ritmo da RCP</string>
+    <string name="passos_calar">Parar de ler em voz alta</string>
+    <string name="passos_escuta_ligar">Avançar por voz</string>
+    <string name="passos_escuta_desligar">Parar de avançar por voz</string>
+    <string name="passos_dica">Volume mais avança. Volume menos volta.</string>
+    <string name="passos_dica_voz">Diga “próximo”, “voltar” ou “repetir”. Os botões de volume também servem.</string>
+    <string name="passos_escuta_falhou">Este celular não conseguiu ouvir sem internet. Use os botões de volume.</string>
+
+    <string name="rcp_titulo">RCP</string>
+    <string name="rcp_palavras">ritmo massagem cardíaca compressões metrônomo não respira</string>
+    <string name="rcp_adulto">Adulto</string>
+    <string name="rcp_crianca">Criança</string>
+    <string name="rcp_bebe">Bebê</string>
+    <string name="rcp_sopros">30 compressões e 2 sopros</string>
+    <string name="rcp_sopros_texto">Só para quem sabe soprar. Se não sabe, comprima sem parar.</string>
+    <string name="rcp_quando">Use quando a pessoa não responde e não respira, ou só dá suspiros soltos. Ligue 192 no viva-voz e peça um desfibrilador (DEA). O ritmo continua durante a ligação.</string>
+    <string name="rcp_como_adulto">Base de uma mão no centro do peito, a outra por cima, braços esticados. Afunde de 5 a 6 cm e deixe o peito voltar.</string>
+    <string name="rcp_como_crianca">De 1 ano até a puberdade: mãos no centro do peito. Afunde cerca de 5 cm e deixe o peito voltar.</string>
+    <string name="rcp_como_bebe">Menos de 1 ano: envolva o peito com as mãos e use os dois polegares, logo abaixo da linha dos mamilos. Afunde cerca de 4 cm.</string>
+    <string name="rcp_comecar">Começar o ritmo</string>
+    <string name="rcp_passos">Ver o passo a passo</string>
+    <string name="rcp_comprima">COMPRIMA</string>
+    <string name="rcp_sopre">SOPRE</string>
+    <string name="rcp_tempo">Tempo de RCP: %1$s</string>
+    <string name="rcp_troque">Troque com outra pessoa</string>
+
+    <string name="ajustes_aparencia">Aparência</string>
+    <string name="aparencia_automatica">Automática</string>
+    <string name="aparencia_automatica_texto">Clara ou escura, como o celular.</string>
+    <string name="aparencia_escura">Escura</string>
+    <string name="aparencia_escura_texto">Fundo preto, gasta menos bateria.</string>
+    <string name="aparencia_sol_forte">Sol forte</string>
+    <string name="aparencia_sol_forte_texto">Preto no branco, com brilho no máximo.</string>
+    <string name="aparencia_vermelha">Luz vermelha</string>
+    <string name="aparencia_vermelha_texto">Para ler à noite sem perder a visão no escuro.</string>
+</resources>

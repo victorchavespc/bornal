@@ -1,0 +1,397 @@
+package io.github.victorchavespc.bornal.ui
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Intent
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.ferramentas.Localizacao
+import io.github.victorchavespc.bornal.nucleo.Atitude
+import io.github.victorchavespc.bornal.nucleo.Capital
+import io.github.victorchavespc.bornal.nucleo.CartaDoCeu
+import io.github.victorchavespc.bornal.nucleo.Ceu
+import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.nucleo.Planeta
+import io.github.victorchavespc.bornal.nucleo.Posicao
+import io.github.victorchavespc.bornal.servicos
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.withContext
+import java.text.DateFormat
+import java.util.Date
+import java.util.TimeZone
+import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+/** Como está a localização: para a tela pedir só o que falta. */
+data class EstadoLocal(val permitida: Boolean, val ligada: Boolean, val posicao: Localizacao.Posicao?)
+
+/** Posição do GPS enquanto a tela está aberta, e o pedido de permissão para o botão. */
+@Composable
+fun lembrarLocal(): Pair<EstadoLocal, () -> Unit> {
+    val contexto = LocalContext.current
+    val local = contexto.servicos.localizacao
+    var permitida by remember { mutableStateOf(local.permitida()) }
+    var ligada by remember { mutableStateOf(local.ligada()) }
+    LifecycleResumeEffect(Unit) {
+        permitida = local.permitida(); ligada = local.ligada()
+        onPauseOrDispose { }
+    }
+    val posicao by remember(permitida, ligada) { if (permitida) local.acompanhar() else emptyFlow() }.collectAsStateWithLifecycle(null)
+    val pedido = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { respostas ->
+        permitida = respostas.values.any { it }
+        // Negada de vez: o Android não mostra mais a pergunta, só a tela do app resolve.
+        if (!permitida) contexto.abrir(contexto.telaDoApp())
+    }
+    return EstadoLocal(permitida, ligada, posicao) to {
+        if (permitida) contexto.abrir(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) else pedido.launch(Localizacao.PERMISSOES)
+    }
+}
+
+data class EstadoBussola(
+    /** Nulo quando o aparelho não tem bússola. */
+    val rumoMagnetico: Double?, val confiavel: Boolean = true, val campo: Float? = null, val declinacao: Float? = null, val local: EstadoLocal = EstadoLocal(false, true, null),
+    val temBussola: Boolean = true,
+)
+
+@Composable
+fun TelaBussola(estado: EstadoBussola, aoVoltar: () -> Unit, aoLiberar: () -> Unit, aoCopiar: (String) -> Unit, aoEnviar: (String) -> Unit) = Tela(titulo = stringResource(R.string.bussola_titulo), aoVoltar = aoVoltar) {
+    // Com a posição dá para corrigir para o norte verdadeiro, o dos mapas.
+    val rumo = estado.rumoMagnetico?.let { Atitude.volta(it + (estado.declinacao ?: 0f)) }
+    if (!estado.temBussola) Text(stringResource(R.string.bussola_sem))
+    else if (rumo != null) {
+        Text(
+            stringResource(R.string.bussola_rumo, rumo.roundToInt() % 360, Atitude.ponto(rumo)), Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+        )
+        Rosa(rumo)
+        Text(
+            stringResource(if (estado.declinacao == null) R.string.bussola_magnetico else R.string.bussola_verdadeiro), Modifier.fillMaxWidth(),
+            textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (estado.campo != null && estado.campo !in 20f..70f) Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.bussola_ima)) }
+        else if (!estado.confiavel) Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.bussola_calibrar)) }
+    }
+    CartaoDePosicao(estado.local, aoLiberar, aoCopiar, aoEnviar)
+}
+
+@Composable
+private fun CartaoDePosicao(local: EstadoLocal, aoLiberar: () -> Unit, aoCopiar: (String) -> Unit, aoEnviar: (String) -> Unit) = Cartao(stringResource(R.string.posicao_titulo)) {
+    val posicao = local.posicao
+    when {
+        !local.permitida -> { Text(stringResource(R.string.posicao_permitir)); BotaoCheio(stringResource(R.string.posicao_liberar), aoTocar = aoLiberar) }
+        !local.ligada -> { Text(stringResource(R.string.posicao_desligada)); BotaoCheio(stringResource(R.string.posicao_ligar), aoTocar = aoLiberar) }
+        posicao == null -> Text(stringResource(R.string.posicao_procurando))
+        else -> {
+            Text(posicao.lugar.decimal(), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold)
+            Text(posicao.lugar.grausMinutosSegundos())
+            posicao.lugar.utm()?.let { Text(stringResource(R.string.posicao_utm, it)) }
+            val hora = DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(posicao.instante))
+            Text(
+                stringResource(R.string.posicao_erro, posicao.erro.roundToInt(), hora) + (posicao.altitude?.let { " " + stringResource(R.string.posicao_altitude, it.roundToInt()) } ?: ""),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.copiar)) { aoCopiar(posicao.lugar.decimal()) } }
+                Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.enviar)) { aoEnviar("${posicao.lugar.decimal()}\nhttps://maps.google.com/?q=${posicao.lugar.decimal().replace(" ", "")}") } }
+            }
+        }
+    }
+}
+
+/** Rosa dos ventos que gira; o traço fixo no alto é para onde o aparelho aponta. */
+@Composable
+private fun Rosa(rumo: Double) {
+    val cores = MaterialTheme.colorScheme
+    val medidor = rememberTextMeasurer()
+    val letra = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
+    Canvas(Modifier.fillMaxWidth().padding(horizontal = 24.dp).aspectRatio(1f)) {
+        val raio = size.minDimension / 2
+        fun ponto(graus: Double, distancia: Float): Offset {
+            val a = Math.toRadians(graus - rumo)
+            return center + Offset((sin(a) * raio * distancia).toFloat(), (-cos(a) * raio * distancia).toFloat())
+        }
+        drawCircle(cores.surfaceContainer, raio)
+        for (graus in 0 until 360 step 10) {
+            val grande = graus % 30 == 0
+            drawLine(if (grande) cores.onSurface else cores.outline, ponto(graus.toDouble(), 0.97f), ponto(graus.toDouble(), if (grande) 0.88f else 0.92f), if (grande) 5f else 2f)
+        }
+        listOf("N" to 0, "L" to 90, "S" to 180, "O" to 270).forEach { (nome, graus) -> escrever(medidor, nome, letra.copy(color = if (graus == 0) cores.error else cores.onSurface), ponto(graus.toDouble(), 0.74f)) }
+        val agulha = Path().apply {
+            ponto(0.0, 0.6f).let { moveTo(it.x, it.y) }
+            listOf(ponto(90.0, 0.08f), ponto(180.0, 0.1f), ponto(270.0, 0.08f)).forEach { lineTo(it.x, it.y) }
+            close()
+        }
+        drawPath(agulha, cores.error)
+        drawLine(cores.primary, center + Offset(0f, -raio), center + Offset(0f, -raio * 0.84f), 12f, StrokeCap.Round)
+    }
+}
+
+private fun DrawScope.escrever(medidor: TextMeasurer, texto: String, estilo: TextStyle, centro: Offset) {
+    val medida = medidor.measure(texto, estilo)
+    drawText(medida, topLeft = centro - Offset(medida.size.width / 2f, medida.size.height / 2f))
+}
+
+@Composable
+fun UsarBussola(aoVoltar: () -> Unit) {
+    val contexto = LocalContext.current
+    val sensores = contexto.servicos.sensores
+    val leitura by remember { sensores.bussola() }.collectAsStateWithLifecycle(null)
+    val campo by remember { sensores.campo() }.collectAsStateWithLifecycle(null)
+    val (local, liberar) = lembrarLocal()
+    val declinacao = remember(local.posicao?.lugar) { local.posicao?.let(Localizacao::declinacao) }
+    TelaAcesa()
+    TelaBussola(
+        EstadoBussola(suavizar(leitura?.atitude?.rumo), leitura?.confiavel != false, campo, declinacao, local, sensores.temBussola), aoVoltar, liberar,
+        aoCopiar = { contexto.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, it)) },
+        aoEnviar = { contexto.abrir(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, it), null)) },
+    )
+}
+
+/** Tira o tremor da agulha sem atrasar giros grandes. */
+@Composable
+private fun suavizar(rumo: Double?): Double? {
+    val guardado = remember { doubleArrayOf(Double.NaN) }
+    if (rumo == null) return null
+    guardado[0] = if (guardado[0].isNaN()) rumo else Atitude.volta(guardado[0] + Atitude.giro(guardado[0], rumo) * 0.25)
+    return guardado[0]
+}
+
+/** De onde se olha o céu: o GPS ou, sem ele, a capital escolhida. */
+@Composable
+private fun EscolhaDeLugar(local: EstadoLocal, capital: Capital, aoLiberar: () -> Unit, aoEscolher: (Capital) -> Unit) {
+    if (local.posicao != null) { Text(stringResource(R.string.ceu_pelo_gps, local.posicao.lugar.decimal()), color = MaterialTheme.colorScheme.onSurfaceVariant); return }
+    var aberto by remember { mutableStateOf(false) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.weight(1f)) {
+            BotaoContorno(stringResource(R.string.ceu_lugar, capital.nome)) { aberto = true }
+            DropdownMenu(aberto, { aberto = false }) { Capital.entries.forEach { DropdownMenuItem({ Text(it.nome) }, { aoEscolher(it); aberto = false }) } }
+        }
+        if (!local.permitida || !local.ligada) Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.ceu_usar_gps), aoTocar = aoLiberar) }
+    }
+}
+
+data class EstadoSolELua(val agora: Long, val local: EstadoLocal, val capital: Capital) {
+    val lugar: Lugar get() = local.posicao?.lugar ?: capital.lugar
+}
+
+@Composable
+fun TelaSolELua(estado: EstadoSolELua, aoVoltar: () -> Unit, aoLiberar: () -> Unit, aoEscolher: (Capital) -> Unit) = Tela(titulo = stringResource(R.string.sol_titulo), aoVoltar = aoVoltar) {
+    val (lat, lon) = estado.lugar
+    val minuto = estado.agora / 60_000
+    val dia = remember(minuto, estado.lugar) { Ceu.dia(estado.agora, lat, lon, TimeZone.getDefault().getOffset(estado.agora).toLong()) }
+    val sol = Ceu.sol(estado.agora, lat, lon)
+    val lua = Ceu.lua(estado.agora, lat, lon)
+    val (iluminada, crescendo) = Ceu.fase(estado.agora)
+    fun hora(t: Long?) = t?.let { DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(it)) } ?: "—"
+    val resta = dia.por?.minus(estado.agora)?.takeIf { it > 0 && estado.agora > (dia.nascer ?: 0) }
+    Cartao(tom = Tom.AVISO) {
+        Text(stringResource(if (resta != null) R.string.sol_resta else R.string.sol_noite), style = MaterialTheme.typography.titleMedium)
+        if (resta != null) Text(stringResource(R.string.sol_duracao, resta / 3_600_000, resta / 60_000 % 60), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+        if (dia.crepusculoFim?.let { it > estado.agora } == true) Text(stringResource(R.string.sol_crepusculo, hora(dia.crepusculoFim)))
+    }
+    Cartao(stringResource(R.string.sol_sol)) {
+        Dado(stringResource(R.string.sol_nasce), hora(dia.nascer)); Dado(stringResource(R.string.sol_meio_dia), hora(dia.meioDia)); Dado(stringResource(R.string.sol_se_poe), hora(dia.por))
+        Dado(stringResource(R.string.sol_agora), onde(sol))
+    }
+    Cartao(stringResource(R.string.sol_lua)) {
+        val fase = when {
+            iluminada < 0.03 -> R.string.lua_nova
+            iluminada > 0.97 -> R.string.lua_cheia
+            crescendo -> R.string.lua_crescente
+            else -> R.string.lua_minguante
+        }
+        Dado(stringResource(fase), stringResource(R.string.lua_iluminada, (iluminada * 100).roundToInt())); Dado(stringResource(R.string.sol_agora), onde(lua))
+    }
+    Text(stringResource(R.string.sol_norte, Atitude.ponto(sol.azimute), sol.azimute.roundToInt()), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    EscolhaDeLugar(estado.local, estado.capital, aoLiberar, aoEscolher)
+}
+
+@Composable
+private fun onde(posicao: Posicao) = if (posicao.altura < 0) stringResource(R.string.sol_abaixo) else stringResource(R.string.sol_onde, posicao.altura.roundToInt(), Atitude.ponto(posicao.azimute))
+
+/** Nome à esquerda, valor à direita. */
+@Composable
+fun Dado(nome: String, valor: String) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Text(nome, Modifier.weight(1f)); Text(valor, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End)
+}
+
+@Composable
+private fun lembrarAgora(intervalo: Long): Long {
+    var agora by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(intervalo) { while (true) { agora = System.currentTimeMillis(); delay(intervalo) } }
+    return agora
+}
+
+@Composable
+fun UsarSolELua(aoVoltar: () -> Unit) {
+    val ajustes = LocalContext.current.servicos.ajustes
+    val (local, liberar) = lembrarLocal()
+    var capital by remember { mutableStateOf(ajustes.capital()) }
+    TelaSolELua(EstadoSolELua(lembrarAgora(15_000), local, capital), aoVoltar, liberar) { capital = it; ajustes.capitalEscolhida = it.name }
+}
+
+data class EstadoCeu(val agora: Long, val lugar: Lugar, val carta: CartaDoCeu?, val rumo: Double?, val local: EstadoLocal, val capital: Capital)
+
+@Composable
+fun TelaCeu(estado: EstadoCeu, aoVoltar: () -> Unit, aoLiberar: () -> Unit, aoEscolher: (Capital) -> Unit) = Tela(titulo = stringResource(R.string.ceu_titulo), aoVoltar = aoVoltar) {
+    var adiante by rememberSaveable { mutableFloatStateOf(0f) }
+    var virado by rememberSaveable { mutableFloatStateOf(180f) }
+    val instante = estado.agora + (adiante * 3_600_000).toLong()
+    val rumo = estado.rumo ?: virado.toDouble()
+    if (estado.carta != null) Abobada(estado.carta, instante, estado.lugar, rumo)
+    Text(stringResource(R.string.ceu_como, Atitude.ponto(rumo)), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Text(stringResource(R.string.ceu_hora, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(instante))), style = MaterialTheme.typography.titleMedium)
+    Slider(value = adiante, onValueChange = { adiante = it }, valueRange = 0f..12f, modifier = Modifier.nomeado(stringResource(R.string.ceu_adiantar)))
+    if (estado.rumo == null) {
+        Text(stringResource(R.string.ceu_virar))
+        Slider(value = virado, onValueChange = { virado = it }, valueRange = 0f..359f, modifier = Modifier.nomeado(stringResource(R.string.ceu_virar)))
+    }
+    EscolhaDeLugar(estado.local, estado.capital, aoLiberar, aoEscolher)
+}
+
+private fun Modifier.nomeado(nome: String) = semantics { contentDescription = nome }
+
+@Composable
+private fun Abobada(carta: CartaDoCeu, instante: Long, lugar: Lugar, rumo: Double) {
+    val medidor = rememberTextMeasurer(64)
+    val cores = MaterialTheme.colorScheme
+    val pequena = MaterialTheme.typography.labelMedium
+    val nomesDosPlanetas = Planeta.entries.associateWith { stringResource(it.nome()) }
+    val nomeSol = stringResource(R.string.sol_sol); val nomeLua = stringResource(R.string.sol_lua); val nomePolo = stringResource(R.string.ceu_polo_sul)
+    val descricao = stringResource(R.string.ceu_titulo)
+    // Na luz vermelha, qualquer outra cor estragaria a visão no escuro.
+    val vermelha = LocalLuzVermelha.current
+    fun cor(normal: Long) = if (vermelha) cores.onSurface else Color(normal)
+    val clara = cor(0xFFFFFFFF); val destaque = cor(0xFFFFB4A9); val ambar = cor(0xFFE8B25E); val solar = cor(0xFFFFD54F); val lunar = cor(0xFFE0E0E0)
+    Canvas(Modifier.fillMaxWidth().aspectRatio(1f).semantics { contentDescription = descricao }) {
+        val raio = size.minDimension / 2 * 0.93f
+        // Centro é o alto da cabeça e a borda é o horizonte; embaixo fica a direção para onde a pessoa olha.
+        fun ponto(p: Posicao): Offset? {
+            if (p.altura < 0) return null
+            val a = Math.toRadians(p.azimute - rumo); val r = raio * (90 - p.altura) / 90
+            return center + Offset((r * sin(a)).toFloat(), (r * cos(a)).toFloat())
+        }
+        fun fixa(a: Double, d: Double) = ponto(Ceu.estrela(a, d, instante, lugar.latitude, lugar.longitude))
+        val ocupado = mutableListOf<Rect>()
+        // Quem chama primeiro tem preferência: nome que cairia sobre outro não é escrito.
+        fun nomear(texto: String, cor: Color, centro: Offset) {
+            val medida = medidor.measure(texto, pequena.copy(color = cor))
+            val caixa = Rect(centro - Offset(medida.size.width / 2f, medida.size.height / 2f), Size(medida.size.width.toFloat(), medida.size.height.toFloat()))
+            if (ocupado.any { it.overlaps(caixa) }) return
+            ocupado += caixa
+            drawText(medida, topLeft = caixa.topLeft)
+        }
+        drawCircle(if (vermelha) Color.Black else Color(0xFF05070F), raio)
+        drawCircle(cores.outline, raio, style = Stroke(2f))
+        val meios = carta.constelacoes.mapNotNull { constelacao ->
+            val cruzeiro = constelacao.nome == CRUZEIRO
+            var soma = Offset.Zero; var quantos = 0
+            constelacao.tracos.forEach { traco ->
+                traco.map { (a, d) -> fixa(a, d) }.zipWithNext { p, q ->
+                    if (p != null && q != null) { drawLine(if (cruzeiro) destaque else clara.copy(alpha = 0.28f), p, q, if (cruzeiro) 5f else 2f); soma += p; quantos++ }
+                }
+            }
+            if (quantos > 0 && constelacao.nome in CONHECIDAS) constelacao.nome to soma / quantos.toFloat() else null
+        }
+        val brilhantes = carta.estrelas.mapNotNull { estrela ->
+            val p = fixa(estrela.ascensao, estrela.declinacao) ?: return@mapNotNull null
+            drawCircle(clara, (6.5f - estrela.grandeza.toFloat() * 1.15f).coerceAtLeast(1.2f), p)
+            if (estrela.nome != null && estrela.grandeza < 1.3) estrela to p else null
+        }
+        ponto(Ceu.sol(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(solar, 22f, it); nomear(nomeSol, solar, it + Offset(0f, 44f)) }
+        ponto(Ceu.lua(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(lunar, 18f, it); nomear(nomeLua, lunar, it + Offset(0f, 40f)) }
+        meios.firstOrNull { it.first == CRUZEIRO }?.let { (nome, p) -> nomear(nome, destaque, p + Offset(0f, 38f)) }
+        if (lugar.latitude < -3) ponto(Posicao(180.0, -lugar.latitude))?.let {
+            drawLine(destaque, it - Offset(14f, 0f), it + Offset(14f, 0f), 3f); drawLine(destaque, it - Offset(0f, 14f), it + Offset(0f, 14f), 3f)
+            nomear(nomePolo, destaque, it + Offset(0f, 34f))
+        }
+        Planeta.entries.forEach { planeta ->
+            val p = ponto(Ceu.planeta(planeta, instante, lugar.latitude, lugar.longitude)) ?: return@forEach
+            drawCircle(ambar, 9f, p)
+            nomear(nomesDosPlanetas.getValue(planeta), ambar, p + Offset(0f, 30f))
+        }
+        brilhantes.sortedBy { it.first.grandeza }.forEach { (estrela, p) -> nomear(estrela.nome!!, clara, p + Offset(0f, -26f)) }
+        meios.filter { it.first != CRUZEIRO }.forEach { (nome, p) -> nomear(nome, clara.copy(alpha = 0.6f), p + Offset(0f, 34f)) }
+        listOf("N" to 0.0, "L" to 90.0, "S" to 180.0, "O" to 270.0).forEach { (nome, graus) ->
+            val a = Math.toRadians(graus - rumo); val r = min(size.width, size.height) / 2 * 0.97
+            escrever(medidor, nome, pequena.copy(color = cores.primary, fontWeight = FontWeight.Black), center + Offset((sin(a) * r).toFloat(), (cos(a) * r).toFloat()))
+        }
+    }
+}
+
+private const val CRUZEIRO = "Cruzeiro do Sul"
+private val CONHECIDAS = setOf(CRUZEIRO, "Órion", "Escorpião", "Centauro", "Cão Maior", "Touro", "Leão", "Sagitário", "Gêmeos", "Virgem", "Ursa Maior", "Pégaso", "Águia", "Cisne")
+
+private fun Planeta.nome() = when (this) {
+    Planeta.MERCURIO -> R.string.planeta_mercurio
+    Planeta.VENUS -> R.string.planeta_venus
+    Planeta.MARTE -> R.string.planeta_marte
+    Planeta.JUPITER -> R.string.planeta_jupiter
+    Planeta.SATURNO -> R.string.planeta_saturno
+}
+
+@Composable
+fun UsarCeu(aoVoltar: () -> Unit) {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    val (local, liberar) = lembrarLocal()
+    var capital by remember { mutableStateOf(servicos.ajustes.capital()) }
+    val lugar = local.posicao?.lugar ?: capital.lugar
+    val leitura by remember { servicos.sensores.bussola() }.collectAsStateWithLifecycle(null)
+    val carta by produceState<CartaDoCeu?>(null) { value = withContext(Dispatchers.Default) { CartaDoCeu.ler(contexto.assets.open("ceu.txt").use { it.readBytes().toString(Charsets.UTF_8) }) } }
+    val declinacao = remember(local.posicao?.lugar) { local.posicao?.let(Localizacao::declinacao) ?: 0f }
+    // De grau em grau basta: redesenhar mil estrelas a cada tremor gastaria bateria à toa.
+    val rumo = suavizar(leitura?.atitude?.rumo)?.let { Atitude.volta((it + declinacao).roundToInt().toDouble()) }
+    TelaCeu(EstadoCeu(lembrarAgora(10_000), lugar, carta, rumo, local, capital), aoVoltar, liberar) { capital = it; servicos.ajustes.capitalEscolhida = it.name }
+}

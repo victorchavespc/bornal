@@ -66,6 +66,17 @@ class GuiasDoAppTest {
         assertTrue(falhas.joinToString("\n"), falhas.isEmpty())
     }
 
+    /** SOCORRO, situação e opção: três toques até o passo a passo. */
+    @Test fun triagemLevaAGuiaComPassos() {
+        val situacoes = Triagem.ler(File(pasta.parentFile, "triagem.txt").readText())
+        val porId = guias.associateBy { it.id }
+        val falhas = situacoes.flatMap { it.opcoes }.filter { porId[it.guia]?.let { guia -> guia.emergencia && guia.passos.isNotEmpty() } != true }
+        assertTrue("$falhas", falhas.isEmpty())
+        val fora = guias.filter { it.tema == Tema.PRIMEIROS_SOCORROS && it.emergencia }.map { it.id } - situacoes.flatMap { it.opcoes }.map { it.guia }.toSet()
+        assertTrue("primeiros socorros fora da triagem: $fora", fora.isEmpty())
+        assertEquals("RCP é a primeira opção da primeira situação", Triagem.RCP, situacoes.first().opcoes.first().guia)
+    }
+
     @Test fun buscaAchaOQueSePrecisa() {
         val busca = BuscaDeGuias(guias)
         mapOf(

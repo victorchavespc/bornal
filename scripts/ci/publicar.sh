@@ -1,10 +1,56 @@
 #!/usr/bin/env bash
-# Assina, testa a atualização por cima da versão anterior e publica.
+# Assina e publica a versão de versao.properties, se ela ainda não saiu.
+# Só roda depois de "verificar" e "emulador", que incluem o teste de atualização.
 source "$(dirname "$0")/comum.sh"
-if [ -z "${ASSINATURA:-}" ]; then
-  tem_app && falha "Falta o segredo ASSINATURA em Settings > Secrets and variables > Actions."
-  printf '::notice::O segredo ASSINATURA ainda não foi criado.\n'
-else
-  scripts/ci/assinatura.sh "$(mktemp -d)"
+NOME="$(sed -n 's/^nome=//p' versao.properties)"
+ETIQUETA="v$NOME"
+REPO="${GITHUB_REPOSITORY:-victorchavespc/bornal}"
+if gh release view "$ETIQUETA" --repo "$REPO" >/dev/null 2>&1; then
+  echo "::notice::A versão $NOME já foi publicada. Para publicar outra, mude versao.properties."
+  exit 0
 fi
-tem_app || sem_app "publicação"
+if [ -z "${ASSINATURA:-}" ]; then
+  echo "::warning::Versão $NOME pronta, mas não publicada: falta o segredo ASSINATURA."
+  exit 0
+fi
+
+temp="$(mktemp -d)"; chmod 700 "$temp"
+trap 'rm -rf "$temp"' EXIT
+scripts/ci/assinatura.sh "$temp"
+scripts/ambiente.sh
+SDK="$(sed -n 's/^sdk.dir=//p' local.properties)"
+
+# O número sempre cresce: o da última versão publicada mais um.
+CODIGO=1
+if gh release download --repo "$REPO" --pattern versao.json --dir "$temp/anterior" 2>/dev/null; then
+  CODIGO=$(($(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["versionCode"])' "$temp/anterior/versao.json") + 1))
+elif [ "$(gh api "repos/$REPO/releases?per_page=100" --jq '[.[]|select(.tag_name|test("^v[0-9]"))]|length')" != 0 ]; then
+  falha "Há versão publicada, mas não consegui ler o número dela. Publicar assim poderia quebrar a atualização."
+fi
+
+aviso "Versão $NOME, número $CODIGO"
+BORNAL_CHAVE="$temp/bornal.p12" BORNAL_SENHA="$(cat "$temp/senha")" ./gradlew --no-daemon --no-configuration-cache :app:assembleRelease -Pbornal.versionCode="$CODIGO"
+APK="$temp/bornal-$NOME.apk"
+cp app/build/outputs/apk/release/app-release.apk "$APK"
+
+aviso "Conferindo o APK"
+"$SDK/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | tee "$temp/certificado"
+grep -qi "SHA-256 digest: $(cat gradle/certificado-sha256.txt)" "$temp/certificado" || falha "O APK não foi assinado com a chave definitiva"
+"$SDK/build-tools/37.0.0/aapt2" dump badging "$APK" | grep "^package: name='io.github.victorchavespc.bornal' versionCode='$CODIGO' versionName='$NOME'" || falha "Pacote ou versão errados no APK"
+if unzip -l "$APK" | grep -q 'lib/x86'; then falha "O APK final não pode levar código só de emulador"; fi
+
+python3 - "$APK" "$CODIGO" "$NOME" "$REPO" >"$temp/versao.json" <<'PY'
+import hashlib, json, os, sys
+apk, codigo, nome, repo = sys.argv[1:]
+novidades = [l.strip() for l in open('novidades.txt', encoding='utf-8') if l.strip()]
+print(json.dumps({
+    'pacote': 'io.github.victorchavespc.bornal', 'versionCode': int(codigo), 'versionName': nome, 'minSdk': 29,
+    'url': f'https://github.com/{repo}/releases/download/v{nome}/{os.path.basename(apk)}',
+    'tamanho': os.path.getsize(apk), 'sha256': hashlib.file_digest(open(apk, 'rb'), 'sha256').hexdigest(),
+    'novidades': novidades,
+}, ensure_ascii=False, indent=2))
+PY
+cat "$temp/versao.json"
+{ sed 's/^/- /' novidades.txt; printf '\nSHA-256: `%s`\n' "$(sha256sum "$APK" | cut -c1-64)"; } >"$temp/notas.md"
+gh release create "$ETIQUETA" "$APK" "$temp/versao.json" --repo "$REPO" --target "${GITHUB_SHA:-main}" --title "Bornal $NOME" --notes-file "$temp/notas.md" --latest
+echo "::notice::Versão $NOME publicada."

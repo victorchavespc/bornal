@@ -1,10 +1,27 @@
 #!/usr/bin/env bash
-# Testes de unidade e de tela.
+# Testes de unidade e de tela. As imagens das telas ficam em saida/telas.
 source "$(dirname "$0")/comum.sh"
 aviso "Nenhum arquivo proibido no repositório"
 proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf)$' || true)
 [ -z "$proibidos" ] || falha "Arquivo proibido no repositório: $proibidos"
 
-aviso "Testes dos módulos sem Android"
-./gradlew --no-daemon :nucleo:test :roteador:test
-tem_app || sem_app "teste do app"
+scripts/ambiente.sh
+
+aviso "Disco FAT32 de prova"
+command -v mkfs.vfat >/dev/null || sudo -n apt-get install -y -qq dosfstools >/dev/null 2>&1 || true
+imagem="$(mktemp)"; ponto="$(mktemp -d)"
+truncate -s 64M "$imagem"
+if mkfs.vfat -F 32 "$imagem" >/dev/null 2>&1 && sudo -n mount -o "loop,uid=$(id -u),gid=$(id -g)" "$imagem" "$ponto"; then
+  export BORNAL_FAT32="$ponto"
+  trap 'sudo umount "$ponto"' EXIT
+else
+  echo "::warning::Sem disco FAT32 de prova nesta máquina: esse teste foi pulado."
+fi
+
+aviso "Testes de todos os módulos"
+resultado=0
+./gradlew --no-daemon --continue :nucleo:test :roteador:test :app:testDebugUnitTest :app:lintDebug || resultado=$?
+for origem in app/build/telas app/build/reports/tests nucleo/build/reports/tests app/build/reports/lint-results-debug.html; do
+  [ -e "$origem" ] && cp -r "$origem" "$SAIDA/$(echo "$origem" | tr / - | sed 's/-build//; s/-reports//')"
+done
+exit "$resultado"

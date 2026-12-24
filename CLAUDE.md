@@ -35,11 +35,13 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - `scripts/ambiente.sh` prepara qualquer sessão (SDK do Android e JDK 21).
 - O espelho `https://maven-central.storage-download.googleapis.com/maven2/` vem antes do Maven Central, que devolve 404 e 429 falsos na nuvem.
 - Os arquivos de `.github/workflows` são mínimos e só chamam `scripts/ci/*`. Mude os scripts, não os workflows.
+- Publicar: mude `nome` em `versao.properties` e as linhas de `novidades.txt`, e envie. O Actions testa, assina e publica.
 - Releases são criadas dentro do Actions. Pacotes de mapa usam `make_latest=false`: "latest" é sempre o app.
 - Textos de tela em `res/values/strings.xml` (português é o padrão), para permitir outros idiomas.
 - Commits pequenos, com a compilação passando. A publicação funciona a partir da `main` e da branch de trabalho da sessão.
 
 ## Módulos
 - `app`: Android, telas e serviços.
+- `aparelho`: testes que usam o app instalado, de fora, pela tela. Rodam em `scripts/ci/emulador.sh`.
 - `nucleo`: Kotlin puro, sem Android. Caminhos seguros, índice, manifesto de versão, cifra. Testável em qualquer máquina.
 - `roteador`: Java, cópia do BRouter (MIT, commit ddceb13). Não edite: ver `roteador/ORIGEM.md`.

@@ -18,4 +18,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Bornal"
-include(":nucleo", ":roteador")
+include(":nucleo", ":roteador", ":app", ":aparelho")

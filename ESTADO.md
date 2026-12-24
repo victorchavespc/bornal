@@ -3,9 +3,15 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-Fase 0: liberar a rede do ambiente, rodar `scripts/ambiente.sh` (nunca executado até agora) e criar o módulo `app` com a pasta única e a atualização automática.
+Fase 0: ver o resultado do Actions, corrigir o que falhar, publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA e depois a 0.1.1, para ele ver a atualização entrar sozinha.
 
 ## Decisões
+- Notas entrou já na Fase 0: sem um dado pessoal real não dá para testar cópia cifrada nem atualização.
+- Um registro cifrado por linha, com tipo e JSON: função nova com dado pessoal não exige migrar o banco.
+- Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.
+- Publica quando `versao.properties` traz um nome ainda não publicado; o versionCode é o da última versão mais um.
+- O SDK é baixado direto do Google em `scripts/ambiente.sh`: o sdkmanager levava 2 minutos e envia estatísticas.
+- FAT32 é detectado pedindo ao disco um arquivo de 4 GB vazio: o Android não informa o formato ao app.
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
 - Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android 10, sem biblioteca extra.
 - O segredo ASSINATURA leva um código de conferência: texto cortado ao copiar no celular é detectado antes de publicar.
@@ -16,25 +22,25 @@ Fase 0: liberar a rede do ambiente, rodar `scripts/ambiente.sh` (nunca executado
 ## Fase 0: base
 | Função | Situação |
 |---|---|
-| Acesso à rede do ambiente de trabalho | em andamento: faltam dl.google.com, huggingface.co, kiwix, brouter.de, protomaps, openstreetmap.fr, inpe e gov.br |
-| scripts/ambiente.sh (SDK 37.2, JDK 21) | em andamento: escrito, falta rodar (a rede bloqueia dl.google.com) |
+| Acesso à rede do ambiente de trabalho | parcial: liberados dl.google.com, huggingface.co, kiwix e brouter.de; faltam protomaps, openstreetmap.fr, inpe e gov.br |
+| scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | em andamento: gerada e conferida; falta o usuário criar o segredo ASSINATURA |
-| Actions: testes de unidade e de tela com capturas | parcial: roda `nucleo` e `roteador`; faltam o app e as capturas |
-| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | não iniciado (o trabalho existe no Actions, mas ainda não testa nada) |
-| Teste de atualização por cima da versão anterior | não iniciado |
-| Release com APK assinado, versao.json, SHA-256 e novidades | não iniciado |
+| Actions: testes de unidade e de tela com capturas | em andamento: escrito; confirmar a primeira rodada completa no Actions |
+| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | em andamento: escrito; confirmar no Actions |
+| Teste de atualização por cima da versão anterior | em andamento: escrito, inclusive com o app se trocando sozinho; confirmar no Actions |
+| Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
 | Cadastro no Android Developer Console | não iniciado |
-| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: regras em `PastaBornal`, testadas fora do Android; falta o app |
-| Classe única de acesso a arquivo, com testes de caminho malicioso | parcial: `RaizSegura` pronta e testada fora do Android; falta usar no app |
-| Área própria do app quando a permissão for negada | não iniciado |
-| Cópia cifrada automática em Bornal/pessoal | parcial: cifra pronta e testada; falta o app |
-| Reconhecer pasta copiada de outro aparelho | não iniciado |
-| Copiar tudo (com aviso de FAT32) | não iniciado |
-| Remover tudo | não iniciado |
-| Teste de velocidade em Ajustes | não iniciado |
-| Atualização automática do app | parcial: regras de aceitar versão testadas; falta baixar e instalar |
+| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | em andamento: escrito; confirmar no emulador e no S26 |
+| Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |
+| Área própria do app quando a permissão for negada | em andamento: testado sem aparelho; confirmar no emulador |
+| Cópia cifrada automática em Bornal/pessoal | em andamento: testado sem aparelho; confirmar no emulador |
+| Reconhecer pasta copiada de outro aparelho | em andamento: testado sem aparelho; confirmar no emulador |
+| Copiar tudo (com aviso de FAT32) | parcial: lógica testada; falta testar no S26 com disco USB-C e com FAT32 no Actions |
+| Remover tudo | em andamento: escrito; confirmar no S26 |
+| Teste de velocidade em Ajustes | parcial: mede leitura do jeito que IA, busca e mapa leem; trocar pelos motores reais quando existirem |
+| Atualização automática do app | em andamento: escrito; confirmar no emulador e no S26 |
 | Atualização separada de livros, mapas, rotas e IA | não iniciado |
-| Explicação da suspensão de bateria da One UI | não iniciado |
+| Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
 | Primeiro APK e segunda versão entrando sozinha | não iniciado |
 
 ## Fase 1: kit sem baixar nada
@@ -70,7 +76,7 @@ Fase 0: liberar a rede do ambiente, rodar `scripts/ambiente.sh` (nunca executado
 | Plano de família | não iniciado |
 | Mantimentos com validade | não iniciado |
 | Respiração guiada | não iniciado |
-| Notas | não iniciado |
+| Notas | em andamento: escrito e cifrado; confirmar no emulador |
 | Aparência automática, escura, sol forte e vermelha | não iniciado |
 | Bloco de Configurações Rápidas, widget e tela bloqueada | não iniciado |
 

@@ -1,0 +1,318 @@
+package io.github.victorchavespc.bornal.ui
+
+import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import io.github.victorchavespc.bornal.BuildConfig
+import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.atualizacao.novidades
+import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
+import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
+import io.github.victorchavespc.bornal.pasta.Armazenamento
+import io.github.victorchavespc.bornal.pasta.CopiarTudo
+import io.github.victorchavespc.bornal.servicos
+import kotlinx.coroutines.launch
+import java.io.IOException
+import java.text.DateFormat
+import java.util.Date
+
+private object Rota {
+    const val PREPARAR = "preparar"
+    const val INICIO = "inicio"
+    const val NOTAS = "notas"
+    const val NOTA = "nota"
+    const val AJUSTES = "ajustes"
+    const val COPIAR = "copiar"
+    const val VELOCIDADE = "velocidade"
+}
+
+@Composable
+fun AppBornal() {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    val navegacao = rememberNavController()
+    val inicio = remember {
+        val falta = (!servicos.armazenamento.permitido() && !servicos.ajustes.dispensouPasta) ||
+            (!contexto.podeInstalar() && !servicos.ajustes.dispensouInstalacao)
+        if (falta) Rota.PREPARAR else Rota.INICIO
+    }
+    val voltar: () -> Unit = { navegacao.popBackStack() }
+    NavHost(navegacao, startDestination = inicio) {
+        composable(Rota.PREPARAR) {
+            Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
+        }
+        composable(Rota.INICIO) {
+            Inicio(abrirNotas = { navegacao.navigate(Rota.NOTAS) }, abrirAjustes = { navegacao.navigate(Rota.AJUSTES) })
+        }
+        composable(Rota.NOTAS) {
+            val notas by remember { servicos.pessoais.notas }.collectAsStateWithLifecycle(null)
+            TelaNotas(notas, voltar) { id -> navegacao.navigate(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
+        }
+        composable("${Rota.NOTA}?id={id}") { entrada -> Nota(entrada.arguments?.getString("id"), voltar) }
+        composable(Rota.AJUSTES) {
+            Ajustes(voltar, abrirCopia = { navegacao.navigate(Rota.COPIAR) }, abrirVelocidade = { navegacao.navigate(Rota.VELOCIDADE) })
+        }
+        composable(Rota.COPIAR) { Copiar(voltar) }
+        composable(Rota.VELOCIDADE) { Velocidade(voltar) }
+    }
+}
+
+/** Abre a tela do sistema que libera a pasta e reavalia tudo na volta. */
+@Composable
+private fun lembrarPedidoDaPasta(): () -> Unit {
+    val contexto = LocalContext.current
+    val escopo = contexto.servicos.escopo
+    val reavaliar: () -> Unit = { escopo.launch { contexto.servicos.armazenamento.reavaliar() } }
+    val tela = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { reavaliar() }
+    val permissao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { liberada ->
+        // Negada de vez no Android 10: só a tela do app nas configurações resolve.
+        if (liberada) reavaliar() else tela.launch(contexto.telaDoApp())
+    }
+    return {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Alguns aparelhos não têm a tela direta; a segunda é a lista geral.
+            Armazenamento.telasDePermissao(contexto).any { runCatching { tela.launch(it) }.isSuccess }
+        } else {
+            permissao.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        }
+    }
+}
+
+@Composable
+private fun Preparar(aoContinuar: () -> Unit) {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    var pasta by remember { mutableStateOf(servicos.armazenamento.permitido()) }
+    var instalacao by remember { mutableStateOf(contexto.podeInstalar()) }
+    LifecycleResumeEffect(Unit) {
+        val liberouAgora = !pasta && servicos.armazenamento.permitido()
+        pasta = servicos.armazenamento.permitido()
+        instalacao = contexto.podeInstalar()
+        if (liberouAgora) servicos.escopo.launch { servicos.armazenamento.reavaliar() }
+        onPauseOrDispose { }
+    }
+    val pedirPasta = lembrarPedidoDaPasta()
+    TelaPreparar(
+        pastaLiberada = pasta,
+        instalacaoLiberada = instalacao,
+        aoLiberarPasta = pedirPasta,
+        aoLiberarInstalacao = { contexto.abrir(contexto.telaDeInstalacao()) },
+        aoContinuar = {
+            servicos.ajustes.dispensouPasta = !pasta
+            servicos.ajustes.dispensouInstalacao = !instalacao
+            aoContinuar()
+        },
+    )
+}
+
+@Composable
+private fun Inicio(abrirNotas: () -> Unit, abrirAjustes: () -> Unit) {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    val escopo = rememberCoroutineScope()
+    val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
+    val atualizacao by servicos.atualizador.estado.collectAsStateWithLifecycle()
+    var novidades by remember {
+        val vista = servicos.ajustes.versaoVista
+        if (vista == 0L) servicos.ajustes.versaoVista = BuildConfig.VERSION_CODE.toLong()
+        mutableStateOf(if (vista in 1 until BuildConfig.VERSION_CODE) contexto.novidades() else emptyList())
+    }
+    var haCopia by remember { mutableStateOf(false) }
+    var senhaErrada by remember { mutableStateOf(false) }
+    LaunchedEffect(pasta?.pasta) { if (pasta != null) haCopia = servicos.copiaPessoal.haCopiaParaAbrir() }
+    val pedirPasta = lembrarPedidoDaPasta()
+    TelaInicio(
+        DadosInicio(
+            versao = BuildConfig.VERSION_NAME,
+            pasta = pasta?.let { ResumoPasta(it.pastaUnica, it.tamanhoTotal, it.porTipo, it.problemas) },
+            atualizacao = atualizacao,
+            novidades = novidades,
+            haCopia = haCopia,
+            senhaErrada = senhaErrada,
+        ),
+        AcoesInicio(
+            ativarPasta = pedirPasta,
+            atualizar = { contexto.atualizarAgora() },
+            fecharNovidades = {
+                servicos.ajustes.versaoVista = BuildConfig.VERSION_CODE.toLong()
+                novidades = emptyList()
+            },
+            restaurar = { senha ->
+                escopo.launch {
+                    try {
+                        servicos.copiaPessoal.restaurar(senha)
+                        haCopia = false
+                    } catch (_: SenhaOuArquivoInvalido) {
+                        senhaErrada = true
+                    }
+                }
+            },
+            dispensarCopia = {
+                haCopia = false
+                servicos.escopo.launch { servicos.copiaPessoal.dispensar() }
+            },
+            abrirNotas = abrirNotas,
+            abrirAjustes = abrirAjustes,
+        ),
+    )
+}
+
+@Composable
+private fun Nota(id: String?, voltar: () -> Unit) {
+    val servicos = LocalContext.current.servicos
+    val notas by remember { servicos.pessoais.notas }.collectAsStateWithLifecycle(null)
+    val inicial = if (id == null) "" else notas?.firstOrNull { it.id == id }?.nota?.texto ?: return
+    TelaNota(
+        inicial = inicial,
+        nova = id == null,
+        aoVoltar = voltar,
+        aoSalvar = { texto -> servicos.escopo.launch { servicos.pessoais.gravarNota(id, texto) }; voltar() },
+        aoApagar = { servicos.escopo.launch { servicos.pessoais.apagar(id!!) }; voltar() },
+    )
+}
+
+@Composable
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit) {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
+    val atualizacao by servicos.atualizador.estado.collectAsStateWithLifecycle()
+    val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
+    val copiaLigada by servicos.copiaPessoal.ligada.collectAsStateWithLifecycle()
+    var avisos by remember { mutableStateOf(Avisos.permitidos(contexto)) }
+    var copiaFeitaEm by remember { mutableLongStateOf(servicos.ajustes.copiaFeitaEm) }
+    LifecycleResumeEffect(Unit) {
+        avisos = Avisos.permitidos(contexto)
+        servicos.escopo.launch { servicos.armazenamento.medir() }
+        onPauseOrDispose { }
+    }
+    val pedirAvisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permitido ->
+        avisos = permitido
+        if (!permitido) contexto.abrir(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName))
+    }
+    val removido = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        // Se a pessoa cancelar a desinstalação, o app volta a ter uma pasta vazia e segue funcionando.
+        servicos.escopo.launch { servicos.armazenamento.reavaliar() }
+    }
+    val escopo = rememberCoroutineScope()
+    TelaAjustes(
+        DadosAjustes(
+            atualizarSozinho = sozinho,
+            atualizacao = atualizacao,
+            avisosLigados = avisos,
+            copiaLigada = copiaLigada,
+            copiaFeitaEm = copiaFeitaEm.takeIf { it > 0 }?.let { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it)) },
+            caminhoPasta = pasta?.pasta?.arquivos?.raiz?.path.orEmpty(),
+            tamanhoPasta = pasta?.tamanhoTotal ?: 0,
+            pastaUnica = pasta?.pastaUnica == true,
+        ),
+        AcoesAjustes(
+            voltar = voltar,
+            mudarAtualizarSozinho = servicos.atualizador::mudarAutomatica,
+            procurar = { servicos.escopo.launch { servicos.atualizador.executar(pedida = false) } },
+            atualizar = { contexto.atualizarAgora() },
+            ligarAvisos = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
+            definirSenha = { senha ->
+                escopo.launch {
+                    servicos.copiaPessoal.definirSenha(senha)
+                    copiaFeitaEm = servicos.ajustes.copiaFeitaEm
+                }
+            },
+            copiarTudo = abrirCopia,
+            removerTudo = {
+                escopo.launch {
+                    servicos.armazenamento.removerTudo()
+                    @Suppress("DEPRECATION")
+                    removido.launch(Intent(Intent.ACTION_UNINSTALL_PACKAGE, "package:${contexto.packageName}".toUri()).putExtra(Intent.EXTRA_RETURN_RESULT, true))
+                }
+            },
+            abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
+            velocidade = abrirVelocidade,
+        ),
+    )
+}
+
+@Composable
+private fun Copiar(voltar: () -> Unit) {
+    val contexto = LocalContext.current
+    val estado by CopiarTudo.estado.collectAsStateWithLifecycle()
+    var discos by remember { mutableStateOf(CopiarTudo.discos(contexto)) }
+    LifecycleResumeEffect(Unit) {
+        discos = CopiarTudo.discos(contexto)
+        onPauseOrDispose { }
+    }
+    TelaCopiar(
+        discos, estado, voltar,
+        aoProcurar = { discos = CopiarTudo.discos(contexto) },
+        aoCopiar = { CopiarTudo.iniciar(contexto, it) },
+        aoCancelar = { CopiarTudo.cancelar(contexto) },
+    )
+}
+
+@Composable
+private fun Velocidade(voltar: () -> Unit) {
+    val contexto = LocalContext.current
+    val escopo = rememberCoroutineScope()
+    var estado by remember { mutableStateOf<EstadoVelocidade>(EstadoVelocidade.Parado) }
+    TelaVelocidade(
+        estado, voltar,
+        aoComecar = {
+            escopo.launch {
+                estado = try {
+                    val resultado = TesteVelocidade(contexto.applicationContext, contexto.servicos.armazenamento).executar { estado = EstadoVelocidade.Medindo(it) }
+                    EstadoVelocidade.Pronto(resultado.texto())
+                } catch (erro: IOException) {
+                    EstadoVelocidade.Falhou(erro.message.orEmpty())
+                }
+            }
+        },
+        aoEnviar = { texto ->
+            contexto.abrir(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, texto), null))
+        },
+    )
+}
+
+private fun Context.podeInstalar() = packageManager.canRequestPackageInstalls()
+
+private fun Context.telaDeInstalacao() = Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, "package:$packageName".toUri())
+
+private fun Context.telaDoApp() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
+
+/** Tela do sistema que não existe neste aparelho não pode derrubar o app. */
+private fun Context.abrir(tela: Intent) {
+    try {
+        startActivity(tela)
+    } catch (_: ActivityNotFoundException) {
+        runCatching { startActivity(telaDoApp()) }
+    }
+}
+
+private fun Context.atualizarAgora() {
+    if (!podeInstalar()) abrir(telaDeInstalacao())
+    else servicos.escopo.launch {
+        // Versão já baixada entra mesmo sem internet.
+        if (servicos.atualizador.estado.value is EstadoAtualizacao.Pronta) servicos.atualizador.instalarBaixada(pedida = true)
+        else servicos.atualizador.executar(pedida = true)
+    }
+}

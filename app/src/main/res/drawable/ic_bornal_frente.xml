@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desenho próprio: um bornal de couro com alça, aba e fivela. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#F3D9A4" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M36,50 C36,24 72,24 72,50" />
+    <path android:fillColor="#C98A3A" android:pathData="M32,46 H76 A4,4 0 0 1 80,50 V73 A9,9 0 0 1 71,82 H37 A9,9 0 0 1 28,73 V50 A4,4 0 0 1 32,46 Z" />
+    <path android:fillColor="#E8B25E" android:pathData="M32,46 H76 A4,4 0 0 1 80,50 V56 C80,64 66,68 54,68 C42,68 28,64 28,56 V50 A4,4 0 0 1 32,46 Z" />
+    <path android:fillColor="#17372A" android:pathData="M50,60 H58 A2,2 0 0 1 60,62 V73 A2,2 0 0 1 58,75 H50 A2,2 0 0 1 48,73 V62 A2,2 0 0 1 50,60 Z" />
+    <path android:fillColor="#F3D9A4" android:pathData="M52,64 H56 V71 H52 Z" />
+</vector>

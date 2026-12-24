@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_nome" translatable="false">Bornal</string>
+    <string name="leia_me">BORNAL\n\nEsta pasta guarda tudo o que o aplicativo Bornal usa: livros, mapas, rotas e inteligência artificial.\n\nLevar para outro celular Android:\n1. Copie esta pasta inteira para o armazenamento interno do outro celular, com o mesmo nome: Bornal.\n2. Lá, abra Instalar-Bornal.apk e autorize a instalação.\n3. Abra o Bornal e libere a pasta. Ele confere os arquivos e funciona sem baixar nada.\n\nSeus dados pessoais ficam em pessoal, protegidos por senha. Sem a senha, ninguém os abre, nem você.\n\nPendrive: use o formato exFAT. O formato FAT32 não aceita arquivo acima de 4 GB.\n\nPara apagar tudo, use Ajustes, Remover tudo, ou apague esta pasta.\n</string>
+
+    <string name="voltar">Voltar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="fechar">Fechar</string>
+    <string name="feito">Feito</string>
+    <string name="agora_nao">Agora não</string>
+    <string name="tentar_de_novo">Tentar de novo</string>
+
+    <string name="preparar_titulo">Dois passos e está pronto</string>
+    <string name="preparar_texto">Depois disso, o Bornal cuida do resto sozinho.</string>
+    <string name="preparar_pasta_titulo">1. Liberar a pasta Bornal</string>
+    <string name="preparar_pasta_texto">Tudo fica numa pasta só, que você copia ou apaga de uma vez. O Android chama isso de acesso a todos os arquivos, mas o Bornal só usa a pasta dele.</string>
+    <string name="preparar_pasta_botao">Liberar a pasta</string>
+    <string name="preparar_instalar_titulo">2. Permitir que ele se atualize</string>
+    <string name="preparar_instalar_texto">Assim cada versão nova entra sozinha, por cima da atual, sem apagar nada. Na tela que abrir, ligue a chave ao lado de Bornal.</string>
+    <string name="preparar_instalar_botao">Permitir atualizações</string>
+    <string name="preparar_continuar">Continuar</string>
+    <string name="preparar_sem_isto">Continuar sem liberar tudo</string>
+
+    <string name="inicio_versao">Versão %1$s</string>
+    <string name="inicio_pasta">Pasta Bornal</string>
+    <string name="inicio_pasta_ok">%1$s em uso. Arquivos conferidos.</string>
+    <string name="inicio_pasta_preparando">Preparando a pasta…</string>
+    <plurals name="inicio_pasta_problemas">
+        <item quantity="one">%1$d arquivo está faltando ou incompleto.</item>
+        <item quantity="many">%1$d de arquivos estão faltando ou incompletos.</item>
+        <item quantity="other">%1$d arquivos estão faltando ou incompletos.</item>
+    </plurals>
+    <string name="inicio_pasta_desativada">Pasta única desativada</string>
+    <string name="inicio_pasta_desativada_texto">Os arquivos estão na área interna do app. Se você desinstalar, eles somem, e não dá para copiar a pasta.</string>
+    <string name="inicio_ativar">Ativar a pasta</string>
+    <string name="inicio_notas">Notas</string>
+    <string name="inicio_ajustes">Ajustes</string>
+    <string name="inicio_novidades">Novidades da versão %1$s</string>
+
+    <string name="tipo_app">Instalador</string>
+    <string name="tipo_biblioteca">Biblioteca</string>
+    <string name="tipo_mapa">Mapas</string>
+    <string name="tipo_rota">Rotas</string>
+    <string name="tipo_ia">Inteligência artificial</string>
+    <string name="tipo_outro">Outros</string>
+
+    <string name="restaurar_titulo">Encontrei seus dados pessoais</string>
+    <string name="restaurar_texto">Há uma cópia protegida na pasta. Digite a senha para abrir aqui.</string>
+    <string name="restaurar_botao">Abrir</string>
+    <string name="restaurar_errada">A senha não abre esta cópia.</string>
+    <string name="senha">Senha</string>
+    <string name="senha_repetir">Repita a senha</string>
+
+    <string name="notas_titulo">Notas</string>
+    <string name="notas_vazio">Nenhuma nota ainda. O que você escrever fica cifrado neste aparelho.</string>
+    <string name="notas_nova">Nova nota</string>
+    <string name="notas_texto">Escreva aqui</string>
+    <string name="notas_salvar">Salvar</string>
+    <string name="notas_apagar">Apagar</string>
+    <string name="notas_apagar_pergunta">Apagar esta nota?</string>
+
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_atualizacao">Atualização</string>
+    <string name="ajustes_atualizar_sozinho">Atualizar sozinho</string>
+    <string name="ajustes_atualizar_sozinho_texto">Baixa em Wi-Fi e entra quando o app não estiver em uso.</string>
+    <string name="ajustes_procurar">Procurar agora</string>
+    <string name="ajustes_avisar">Avisar quando atualizar</string>
+    <string name="atualizacao_parada">Ainda não consultei hoje.</string>
+    <string name="atualizacao_consultando">Procurando versão nova…</string>
+    <string name="atualizacao_em_dia">Você está com a versão mais nova.</string>
+    <string name="atualizacao_baixando">Baixando a versão %1$s</string>
+    <string name="atualizacao_pronta">A versão %1$s está pronta. Ela entra quando você sair do app.</string>
+    <string name="atualizacao_instalar">Atualizar agora</string>
+    <string name="atualizacao_instalando">Instalando a versão %1$s. O app vai fechar por um instante.</string>
+    <string name="atualizacao_sem_internet">Sem internet agora. Tento de novo depois.</string>
+
+    <string name="ajustes_copia">Cópia dos seus dados</string>
+    <string name="ajustes_copia_texto">Suas notas vão protegidas por senha dentro da pasta Bornal. Sem a senha, não há como abrir em outro celular.</string>
+    <string name="ajustes_copia_criar">Escolher senha</string>
+    <string name="ajustes_copia_trocar">Trocar senha</string>
+    <string name="ajustes_copia_feita">Última cópia: %1$s</string>
+    <string name="senha_curta">Use pelo menos %1$d caracteres.</string>
+    <string name="senha_diferente">As duas senhas estão diferentes.</string>
+    <string name="senha_aviso">Anote em lugar seguro: ninguém consegue recuperar esta senha.</string>
+    <string name="senha_salvar">Guardar senha</string>
+
+    <string name="ajustes_pasta">Pasta Bornal</string>
+    <string name="ajustes_pasta_local">%1$s\n%2$s</string>
+    <string name="copiar_titulo">Copiar tudo</string>
+    <string name="copiar_texto">Leva a pasta inteira para um pendrive ou disco USB-C, com o instalador junto.</string>
+    <string name="copiar_sem_disco">Conecte o pendrive ou disco e toque em Procurar.</string>
+    <string name="copiar_procurar">Procurar</string>
+    <string name="copiar_para">Copiar para %1$s (%2$s livres)</string>
+    <string name="copiar_andamento">Copiando a pasta Bornal</string>
+    <string name="copiar_pronta">Cópia pronta e conferida. Pode retirar o disco.</string>
+    <string name="copiar_fat32">Este disco está em FAT32, que não aceita arquivo acima de 4 GB. Formate em exFAT e tente de novo. Formatar apaga o que há nele.</string>
+    <string name="copiar_sem_espaco">Faltam %1$s livres no disco.</string>
+    <string name="copiar_falhou">A cópia parou: %1$s</string>
+
+    <string name="remover_titulo">Remover tudo</string>
+    <string name="remover_texto">Apaga a pasta e desinstala o app.</string>
+    <string name="remover_pergunta">Apagar %1$s e desinstalar?</string>
+    <string name="remover_aviso">Livros, mapas, notas e a cópia protegida serão apagados. Não dá para desfazer.</string>
+    <string name="remover_botao">Apagar tudo</string>
+
+    <string name="bateria_titulo">Evitar que o celular suspenda o Bornal</string>
+    <string name="bateria_texto">Nos celulares Samsung, um app pouco aberto é suspenso e para de se atualizar.\n\n1. Abra Configurações, Bateria.\n2. Toque em Limites de uso em segundo plano.\n3. Toque em Aplicativos que nunca ficam suspensos.\n4. Toque em + e escolha Bornal.</string>
+    <string name="bateria_botao">Abrir configurações de bateria</string>
+
+    <string name="velocidade_titulo">Teste de velocidade</string>
+    <string name="velocidade_texto">Compara a leitura da pasta com a da área interna, do jeito que a IA, a busca e o mapa leem. Usa 256 MB por alguns segundos e apaga no fim.</string>
+    <string name="velocidade_botao">Começar</string>
+    <string name="velocidade_compartilhar">Enviar resultado</string>
+    <string name="velocidade_falhou">O teste não terminou: %1$s</string>
+
+    <string name="canal_atualizacao">Atualizações do Bornal</string>
+    <string name="canal_tarefas">Tarefas em andamento</string>
+    <string name="aviso_atualizado">Bornal atualizado para a versão %1$s</string>
+    <string name="aviso_confirmar">Toque para atualizar o Bornal</string>
+    <string name="aviso_confirmar_texto">A versão nova já foi baixada e conferida. Falta só a sua confirmação.</string>
+
+    <string name="falha_permissao">O Bornal não tem permissão para se atualizar</string>
+    <string name="falha_permissao_caminho">Abra Configurações, Aplicativos, Bornal, Instalar aplicativos desconhecidos, e ligue a chave.</string>
+    <string name="falha_bloqueada">O celular bloqueou a atualização</string>
+    <string name="falha_bloqueada_caminho">Em Samsung, abra Configurações, Segurança e privacidade, Bloqueador automático, e desligue. Depois tente de novo.</string>
+    <string name="falha_desenvolvedor">Este celular não está autorizado a instalar o Bornal</string>
+    <string name="falha_desenvolvedor_caminho">O Android exige que cada celular seja autorizado antes. Peça o link de autorização a quem lhe passou o Bornal.</string>
+    <string name="falha_desenvolvedor_rede">O Android precisa de internet para conferir o Bornal</string>
+    <string name="falha_desenvolvedor_rede_caminho">Conecte o celular à internet e tente de novo.</string>
+    <string name="falha_cancelada">A atualização foi cancelada</string>
+    <string name="falha_cancelada_caminho">Quando quiser, toque em Tentar de novo.</string>
+    <string name="falha_espaco">Falta espaço para atualizar</string>
+    <string name="falha_espaco_caminho">Libere cerca de 500 MB no celular e tente de novo.</string>
+    <string name="falha_arquivo">A versão baixada não passou na conferência</string>
+    <string name="falha_arquivo_caminho">O arquivo foi descartado e nada mudou no app. Tente de novo mais tarde.</string>
+    <string name="falha_incompativel">A versão nova não serve para este celular</string>
+    <string name="falha_incompativel_caminho">Continue usando a versão atual.</string>
+    <string name="falha_outra">A atualização não entrou</string>
+    <string name="falha_outra_caminho">Nada mudou no app. Tente de novo. Se repetir, reinicie o celular.</string>
+</resources>

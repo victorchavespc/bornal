@@ -1,4 +1,162 @@
 #!/usr/bin/env bash
-# Percorre as telas no emulador, em modo avião, com a versão otimizada. Uso: emulador.sh antigo|recente
+# Usa o app no emulador, em modo avião, na versão final do R8. Uso: emulador.sh antigo|recente
+# Percorre as telas, confere a pasta única e testa a atualização por cima da versão anterior.
 source "$(dirname "$0")/comum.sh"
-tem_app || sem_app "teste no emulador ($1)"
+case "$1" in
+  antigo)  API=29;   IMAGEM="system-images;android-29;google_apis;x86_64" ;;
+  recente) API=37;   IMAGEM="system-images;android-37.2;google_apis;x86_64" ;;
+  *) falha "Uso: emulador.sh antigo|recente" ;;
+esac
+PACOTE=io.github.victorchavespc.bornal
+PASTA=/storage/emulated/0/Bornal
+scripts/ambiente.sh
+SDK="$(sed -n 's/^sdk.dir=//p' local.properties)"
+export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
+PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+
+aviso "Emulador (em paralelo com a compilação)"
+( (yes || true) | sdkmanager "emulator" "$IMAGEM" >"$SAIDA/sdkmanager.txt" 2>&1 ) &
+instalacao=$!
+
+aviso "Versão nova e testes"
+compilar() { # pasta do código, versionCode, destino
+  ( cd "$1" && ./gradlew :app:assembleEmulador :aparelho:assembleEmulador -Pbornal.versionCode="$2" -q )
+  mkdir -p "$3"
+  cp "$1/app/build/outputs/apk/emulador/app-emulador.apk" "$3/app.apk"
+  cp "$1/aparelho/build/outputs/apk/emulador/aparelho-emulador.apk" "$3/testes.apk"
+}
+APKS="$(mktemp -d)"
+compilar "$RAIZ" 1001 "$APKS/nova"
+
+# A versão anterior é a última publicada. Antes da primeira publicação, a própria versão atual com número menor.
+ANTERIOR="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)"
+if [ -n "$ANTERIOR" ]; then
+  aviso "Versão anterior: $ANTERIOR"
+  git worktree add -q --detach "$APKS/codigo-antigo" "$ANTERIOR"
+  cp local.properties "$APKS/codigo-antigo/"
+  compilar "$APKS/codigo-antigo" 1000 "$APKS/antiga"
+else
+  aviso "Ainda não há versão publicada: a anterior é esta mesma, com número menor"
+  compilar "$RAIZ" 1000 "$APKS/antiga"
+fi
+./gradlew --stop >/dev/null
+wait "$instalacao" || { tail -20 "$SAIDA/sdkmanager.txt"; falha "O emulador não foi instalado"; }
+
+aviso "Ligando o Android API $API"
+[ -w /dev/kvm ] || sudo chmod 666 /dev/kvm
+echo no | avdmanager create avd -n bornal -k "$IMAGEM" -d pixel_7_pro --force >/dev/null
+emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 4096 -cores 4 >"$SAIDA/emulador.txt" 2>&1 &
+EMULADOR=$!
+encerrar() {
+  local codigo=$?
+  adb logcat -d >"$SAIDA/logcat.txt" 2>/dev/null || true
+  adb pull /sdcard/Android/data/$PACOTE.aparelho/files "$SAIDA/telas" >/dev/null 2>&1 || true
+  adb emu kill >/dev/null 2>&1 || kill "$EMULADOR" 2>/dev/null || true
+  exit "$codigo"
+}
+trap encerrar EXIT
+timeout 420 adb wait-for-device
+timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
+adb root >/dev/null; adb wait-for-device
+timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
+for escala in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $escala 0; done
+adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+
+aviso "Modo avião"
+adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null; }
+adb shell svc wifi disable; adb shell svc data disable
+sleep 3
+if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then falha "O emulador ainda tem internet"; fi
+adb logcat -c
+
+instalar() { adb install -r -t "$1" >/dev/null || falha "Não instalou: $1"; }
+versao() { adb shell dumpsys package $PACOTE | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
+liberar() {
+  if [ "$API" -ge 30 ]; then adb shell appops set --uid $PACOTE MANAGE_EXTERNAL_STORAGE allow
+  else adb shell pm grant $PACOTE android.permission.WRITE_EXTERNAL_STORAGE; fi
+  adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
+}
+sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
+testar() { # classe
+  local texto
+  texto="$(adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")"
+  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1"; else echo "$texto" | head -40; falha "Falhou no aparelho: $1"; fi
+  if adb logcat -d -b crash | grep -q "Process: $PACOTE\b[^.]"; then adb logcat -d -b crash | tail -40; falha "O app travou durante $1"; fi
+}
+conferir_pasta() { # apk que deve estar guardado nela
+  local item
+  for item in biblioteca mapas rotas ia exportados pessoal .nomedia LEIA-ME.txt indice.json Instalar-Bornal.apk; do
+    adb shell "[ -e $PASTA/$item ]" || falha "Falta $item na pasta Bornal"
+  done
+  [ "$(adb shell sha256sum $PASTA/Instalar-Bornal.apk | cut -c1-64)" = "$(sha256sum "$1" | cut -c1-64)" ] || falha "Instalar-Bornal.apk não é a versão atual"
+  echo "passou: pasta única completa"
+}
+
+aviso "1. Primeira abertura e todas as telas"
+instalar "$APKS/nova/testes.apk"
+instalar "$APKS/nova/app.apk"
+testar SemPermissao
+adb shell am force-stop $PACOTE
+adb shell touch /data/local/tmp/marca; sleep 1
+liberar
+testar PercorreTelas
+conferir_pasta "$APKS/nova/app.apk"
+soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
+[ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"
+[ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"
+adb shell am force-stop $PACOTE
+adb shell am start -W -n $PACOTE/.MainActivity | tee "$SAIDA/abertura.txt" | grep TotalTime
+
+criar_dados_na_antiga() {
+  sumir; adb shell rm -rf $PASTA
+  instalar "$APKS/antiga/testes.apk"
+  instalar "$APKS/antiga/app.apk"
+  liberar
+  testar CriaDados
+  adb shell "echo teste > $PASTA/mapas/arquivo-da-pessoa.txt"
+  adb shell am force-stop $PACOTE
+  instalar "$APKS/nova/testes.apk"
+}
+conferir_depois() {
+  testar ConfereDados
+  conferir_pasta "$APKS/nova/app.apk"
+  adb shell "[ -s $PASTA/mapas/arquivo-da-pessoa.txt ] && [ -s $PASTA/pessoal/copia-pessoal.bornal ]" || falha "A atualização mexeu nos arquivos da pasta"
+}
+
+aviso "2. Atualização por cima da versão anterior"
+criar_dados_na_antiga
+instalar "$APKS/nova/app.apk"
+[ "$(versao)" = 1001 ] || falha "A versão nova não entrou"
+conferir_depois
+
+aviso "3. Desinstalar, instalar de novo e abrir os dados com a senha"
+sumir
+instalar "$APKS/nova/app.apk"
+liberar
+testar RestauraDados
+
+aviso "4. O app se atualiza sozinho"
+criar_dados_na_antiga
+# Coloca a versão nova onde o app guarda o que baixou: aqui não há internet.
+DADOS=/data/data/$PACOTE/cache
+DONO="$(adb shell stat -c %u /data/data/$PACOTE | tr -d '\r')"
+adb shell mkdir -p $DADOS/atualizacao
+adb push "$APKS/nova/app.apk" $DADOS/atualizacao/bornal-1001.apk >/dev/null
+adb shell "chown -R $DONO:$DONO $DADOS && restorecon -R $DADOS"
+if [ "$API" -ge 31 ]; then
+  adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
+  sleep 5
+  [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
+  adb shell input keyevent KEYCODE_HOME
+else
+  testar ConfirmaAtualizacao
+fi
+inicio=$SECONDS
+until [ "$(versao)" = 1001 ]; do
+  [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }
+  sleep 3
+done
+echo "passou: atualizou sozinho em $((SECONDS - inicio)) segundos"
+sleep 5
+conferir_depois
+aviso "Tudo passou no Android API $API"

@@ -1,0 +1,110 @@
+package io.github.victorchavespc.bornal
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.atualizacao.Falha
+import io.github.victorchavespc.bornal.dados.Nota
+import io.github.victorchavespc.bornal.dados.NotaGuardada
+import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.pasta.Disco
+import io.github.victorchavespc.bornal.pasta.EstadoCopia
+import io.github.victorchavespc.bornal.ui.AcoesAjustes
+import io.github.victorchavespc.bornal.ui.AcoesInicio
+import io.github.victorchavespc.bornal.ui.DadosAjustes
+import io.github.victorchavespc.bornal.ui.DadosInicio
+import io.github.victorchavespc.bornal.ui.EstadoVelocidade
+import io.github.victorchavespc.bornal.ui.ResumoPasta
+import io.github.victorchavespc.bornal.ui.TelaAjustes
+import io.github.victorchavespc.bornal.ui.TelaCopiar
+import io.github.victorchavespc.bornal.ui.TelaInicio
+import io.github.victorchavespc.bornal.ui.TelaNota
+import io.github.victorchavespc.bornal.ui.TelaNotas
+import io.github.victorchavespc.bornal.ui.TelaPreparar
+import io.github.victorchavespc.bornal.ui.TelaVelocidade
+import io.github.victorchavespc.bornal.ui.TemaBornal
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+
+/** Desenha cada tela sem o app real por trás e guarda a imagem em build/telas. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
+class TelasTest {
+    @get:Rule val regra = createComposeRule()
+
+    private val pasta = ResumoPasta(true, 5_400_000, mapOf(TipoItem.APP to 5_390_000L), 0)
+    private val inicio = DadosInicio("0.1.0", pasta, EstadoAtualizacao.EmDia)
+    private val ajustes = DadosAjustes(true, EstadoAtualizacao.EmDia, false, true, "24/12/2026 14:30", "/storage/emulated/0/Bornal", 5_400_000, true)
+
+    private fun mostrar(nome: String, escuro: Boolean = true, fonte: Float = 1f, tela: @Composable () -> Unit) {
+        regra.setContent {
+            val densidade = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(escuro, tela) }
+        }
+        regra.onRoot().captureRoboImage("build/telas/$nome.png")
+    }
+
+    @Test fun prepararVazio() = mostrar("preparar", escuro = false) { TelaPreparar(false, false, {}, {}, {}) }
+
+    @Test fun prepararMeioFeito() = mostrar("preparar-meio") { TelaPreparar(true, false, {}, {}, {}) }
+
+    @Test fun inicioEmDia() = mostrar("inicio") { TelaInicio(inicio, AcoesInicio()) }
+
+    @Test fun inicioClaroComTudo() = mostrar("inicio-claro", escuro = false) {
+        TelaInicio(inicio.copy(novidades = listOf("Primeira novidade.", "Segunda novidade."), haCopia = true, senhaErrada = true, atualizacao = EstadoAtualizacao.Pronta("0.2.0")), AcoesInicio())
+    }
+
+    @Test fun inicioSemPastaEComFalha() = mostrar("inicio-falha") {
+        TelaInicio(inicio.copy(pasta = pasta.copy(unica = false), atualizacao = EstadoAtualizacao.Falhou(Falha.BLOQUEADA)), AcoesInicio())
+    }
+
+    @Test fun inicioLetraGrande() = mostrar("inicio-letra-grande", fonte = 1.8f) { TelaInicio(inicio.copy(atualizacao = EstadoAtualizacao.Pronta("0.2.0")), AcoesInicio()) }
+
+    @Test fun notas() = mostrar("notas") {
+        TelaNotas(listOf(NotaGuardada("1", Nota("Ponto de encontro: praça da matriz"), 1_798_000_000_000), NotaGuardada("2", Nota("Água: 3 galões na despensa"), 1_797_000_000_000)), {}, {})
+    }
+
+    @Test fun ajustesInteiro() = mostrar("ajustes") { TelaAjustes(ajustes, AcoesAjustes()) }
+
+    @Test fun ajustesFim() {
+        regra.setContent { TemaBornal(false) { TelaAjustes(ajustes, AcoesAjustes()) } }
+        regra.onNodeWithText("Remover tudo").performScrollTo()
+        regra.onRoot().captureRoboImage("build/telas/ajustes-fim.png")
+    }
+
+    @Test fun copiarComDisco() = mostrar("copiar") { TelaCopiar(listOf(Disco("Pendrive", "/x", 64_000_000_000)), EstadoCopia.DiscoFat32, {}, {}, {}, {}) }
+
+    @Test fun velocidade() = mostrar("velocidade") { TelaVelocidade(EstadoVelocidade.Pronto("IA (MB/s): pasta 1800, área interna 1900 (95%)"), {}, {}, {}) }
+
+    @Test fun salvarNotaEntregaOTexto() {
+        var salvo = ""
+        regra.setContent { TemaBornal { TelaNota("", true, {}, { salvo = it }, {}) } }
+        regra.onNode(hasSetTextAction()).performTextInput("teste")
+        regra.onNodeWithText("Salvar").performClick()
+        assertEquals("teste", salvo)
+    }
+
+    @Test fun removerTudoSoDepoisDeConfirmar() {
+        var removeu = false
+        regra.setContent { TemaBornal { TelaAjustes(ajustes, AcoesAjustes(removerTudo = { removeu = true })) } }
+        regra.onNodeWithText("Remover tudo").performScrollTo().performClick()
+        assertEquals(false, removeu)
+        regra.onNodeWithText("Apagar tudo").performClick()
+        assertTrue(removeu)
+    }
+}

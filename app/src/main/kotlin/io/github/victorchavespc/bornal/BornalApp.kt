@@ -1,0 +1,90 @@
+package io.github.victorchavespc.bornal
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.os.Bundle
+import io.github.victorchavespc.bornal.atualizacao.Atualizador
+import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.dados.Banco
+import io.github.victorchavespc.bornal.dados.Cofre
+import io.github.victorchavespc.bornal.dados.CofreDoAparelho
+import io.github.victorchavespc.bornal.dados.CopiaPessoal
+import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.nucleo.Ocupacao
+import io.github.victorchavespc.bornal.pasta.Armazenamento
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class BornalApp : Application() {
+    lateinit var servicos: Servicos
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        servicos = Servicos(this)
+        Avisos.criarCanais(this)
+        registerActivityLifecycleCallbacks(servicos.presenca)
+        servicos.iniciar()
+    }
+}
+
+val Context.servicos: Servicos get() = (applicationContext as BornalApp).servicos
+
+/** Peças únicas do app. Criadas sob demanda para a abertura ser rápida. */
+class Servicos(app: Application) {
+    val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    val ajustes = Ajustes(app)
+    val presenca = Presenca()
+    val armazenamento = Armazenamento(app)
+    private val cofre: Cofre by lazy { CofreDoAparelho() }
+    private val banco by lazy { Banco.abrir(app) }
+    val pessoais by lazy { DadosPessoais(banco.pessoal(), cofre) }
+    val copiaPessoal by lazy { CopiaPessoal(pessoais, cofre, ajustes, armazenamento) }
+    val atualizador by lazy { Atualizador(app, ajustes, presenca) }
+
+    fun iniciar() {
+        presenca.aoSairDaTela = {
+            atualizador.tentarInstalarDepois()
+            escopo.launch { copiaPessoal.gravarSeMudou() }
+        }
+        escopo.launch(Dispatchers.IO) {
+            armazenamento.reavaliar()
+            atualizador.aoAbrir()
+            copiaPessoal.acompanhar(escopo)
+        }
+    }
+}
+
+/** Sabe se o app está na tela e se há tarefa que não pode ser interrompida por uma atualização. */
+class Presenca : Application.ActivityLifecycleCallbacks {
+    private var visiveis = 0
+    private val _ocupacoes = MutableStateFlow<Set<Ocupacao>>(emptySet())
+    val ocupacoes: StateFlow<Set<Ocupacao>> = _ocupacoes
+    val naTela: Boolean get() = visiveis > 0
+    var aoSairDaTela: () -> Unit = {}
+
+    fun ocupar(ocupacao: Ocupacao) = _ocupacoes.update { it + ocupacao }
+
+    fun liberar(ocupacao: Ocupacao) = _ocupacoes.update { it - ocupacao }
+
+    override fun onActivityStarted(activity: Activity) {
+        visiveis++
+    }
+
+    override fun onActivityStopped(activity: Activity) {
+        visiveis--
+        if (visiveis == 0 && !activity.isChangingConfigurations) aoSairDaTela()
+    }
+
+    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
+    override fun onActivityResumed(activity: Activity) = Unit
+    override fun onActivityPaused(activity: Activity) = Unit
+    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+    override fun onActivityDestroyed(activity: Activity) = Unit
+}

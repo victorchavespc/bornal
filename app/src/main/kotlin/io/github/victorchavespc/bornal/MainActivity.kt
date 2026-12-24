@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -15,7 +16,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.AppBornal
+import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.TemaBornal
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Empresta os botões de volume à tela que precisar deles. Recebe verdadeiro para o botão de aumentar. */
 class BotoesDeVolume {
@@ -25,7 +28,24 @@ class BotoesDeVolume {
 val LocalBotoesDeVolume = staticCompositionLocalOf { BotoesDeVolume() }
 
 class MainActivity : Janela() {
-    @Composable override fun Conteudo() = AppBornal()
+    /** Tela pedida por um aviso, até o app abri-la. */
+    private val pedida = MutableStateFlow<String?>(null)
+
+    @Composable override fun Conteudo() = AppBornal(pedida)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) ler(intent)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onNewIntent(pedido: Intent) { super.onNewIntent(pedido); ler(pedido) }
+
+    /** Outros apps também podem abrir esta janela: só valem as telas para onde os avisos levam. */
+    private fun ler(pedido: Intent) { pedido.getStringExtra(TELA)?.takeIf(Rota::temAviso)?.let { pedida.value = it } }
+
+    companion object {
+        const val TELA = "tela"
+    }
 }
 
 /** O que toda janela do app tem em comum: aparência escolhida e botões de volume. */

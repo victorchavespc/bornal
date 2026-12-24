@@ -66,6 +66,9 @@ class Ajustes(contexto: Context) {
     /** Tamanho da letra nos livros, em porcentagem; zero enquanto a pessoa não muda. */
     var letraDosLivros by Numero("letra_dos_livros")
 
+    /** A pessoa ligou a conversa por perto. Fica ligada até ela desligar. */
+    var conversaLigada by Logico("conversa_ligada")
+
     /** SOCORRO lê os passos em voz alta; a pessoa pode calar, e a escolha fica. */
     var semVoz by Logico("sem_voz")
 

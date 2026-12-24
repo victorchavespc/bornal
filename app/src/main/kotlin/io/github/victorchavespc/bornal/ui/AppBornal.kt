@@ -47,6 +47,7 @@ import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
 import io.github.victorchavespc.bornal.servicos
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.text.DateFormat
@@ -86,10 +87,23 @@ object Rota {
     const val MODELOS = "modelos-de-ia"
     const val TRADUTOR = "tradutor"
     const val FOTO = "ler-foto"
+    const val SALA = "sala-aberta"
+    const val CONVERSA = "conversa"
+    const val PESSOA = "pessoa"
+    const val MEU_CODIGO = "meu-codigo"
+    const val LER_CODIGO = "ler-codigo"
+    const val ENCONTRAR = "encontrar"
+
+    fun conversaCom(pessoa: String) = "$CONVERSA?id=$pessoa"
+
+    private val CONVERSA_COM = Regex("conversa\\?id=[0-9a-f]{32}")
+
+    /** Verdadeiro para as telas que um aviso pode abrir. */
+    fun temAviso(rota: String) = rota == Ferramenta.SINAL_RADIO.rota || CONVERSA_COM.matches(rota)
 }
 
 @Composable
-fun AppBornal() {
+fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val navegacao = rememberNavController()
@@ -120,6 +134,8 @@ fun AppBornal() {
             launchSingleTop = true
         }
     }
+    val telaPedida by pedida.collectAsStateWithLifecycle()
+    LaunchedEffect(telaPedida) { telaPedida?.let { navegacao.navigate(it) { launchSingleTop = true }; pedida.value = null } }
     NavHost(navegacao, startDestination = inicio) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
@@ -129,9 +145,10 @@ fun AppBornal() {
 
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDoFarol(voltar, abrir)
+        telasDasPessoas(voltar, abrir, abrirMapa)
         telasDoMapa(voltar, abrir, abrirMapa) { abas(Rota.MAPA) }
         telasDaIa(voltar, abrir) { abas(Rota.PERGUNTAR) }
-        telasDeSocorro({ guias }, voltar, abrir) { abrir(rotaDoSoro(it)) }
+        telasDeSocorro({ guias }, voltar, abrir, sinal = true) { abrir(rotaDoSoro(it)) }
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
         composable(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }

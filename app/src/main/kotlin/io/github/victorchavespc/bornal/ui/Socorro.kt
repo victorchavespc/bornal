@@ -57,10 +57,10 @@ private val EMERGENCIA = setOf("190", "192", "193", "199", "112", "911")
 fun rotaDoGuia(id: String, parte: Int? = null) = "${Rota.GUIA}/$id" + parte?.let { "?parte=$it" }.orEmpty()
 
 /** Triagem, passos, RCP e guias: as telas que funcionam também sem desbloquear o celular. */
-fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, verSoro: ((TipoDeSoro) -> Unit)? = null) {
+fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, sinal: Boolean = false, verSoro: ((TipoDeSoro) -> Unit)? = null) {
     composable(Rota.SOCORRO) {
         val triagem = guias()?.triagem.orEmpty()
-        TelaSocorro(triagem, voltar, LocalContext.current::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }, aoOutroPais = { abrir(Ferramenta.TELEFONES.rota) }) { i ->
+        TelaSocorro(triagem, voltar, LocalContext.current::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }, aoOutroPais = { abrir(Ferramenta.TELEFONES.rota) }, aoSinal = { abrir(Ferramenta.SINAL_RADIO.rota) }.takeIf { sinal }) { i ->
             val unica = triagem[i].opcoes.singleOrNull()
             abrir(if (unica == null) "${Rota.SOCORRO}/$i" else "${Rota.PASSOS}/${unica.guia}")
         }

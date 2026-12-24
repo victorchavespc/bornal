@@ -14,7 +14,7 @@ import java.io.OutputStream
  *
  * [aceitar] recusa cartas de quem a pessoa bloqueou. [aoReceber] é chamado a cada carta nova, já guardada.
  */
-class Encontro(private val malote: Malote, private val numero: Int, private val aceitar: (Envelope) -> Boolean = { true }, private val aoReceber: (Envelope) -> Unit = {}) {
+class Encontro(private val malote: Malote, private val numero: Int, private val aceitar: (Envelope) -> Boolean = { true }, private val aoReceber: (Envelope, idade: Long) -> Unit = { _, _ -> }) {
     /** [outro]: número do aparelho com quem se falou. */
     data class Resultado(val outro: Int, val recebidas: Int, val enviadas: Int)
 
@@ -68,7 +68,7 @@ class Encontro(private val malote: Malote, private val numero: Int, private val 
         val quantos = ouvir.readUnsignedShort()
         if (quantos > MAIS_NA_LISTA) throw IOException("Lista grande demais")
         val um = ByteArray(Envelope.TAMANHO_ID)
-        return HashSet<String>(quantos * 2).apply { repeat(quantos) { ouvir.readFully(um); add(um.emHexa()) } }
+        return HashSet<String>(quantos * 2).apply { repeat(quantos) { ouvir.readFully(um); add(um.paraHex()) } }
     }
 
     private fun enviar(falar: DataOutputStream, vao: List<Malote.Item>) {
@@ -91,7 +91,7 @@ class Encontro(private val malote: Malote, private val numero: Int, private val 
             val envelope = Envelope.ler(ByteArray(tamanho).also(ouvir::readFully)) ?: continue
             if (envelope.id !in prometidos || malote.conhece(envelope.id) || idade < 0) continue
             if (!aceitar(envelope)) { malote.recusar(envelope, idade); continue }
-            if (malote.guardar(envelope, idade)) { novas++; aoReceber(envelope) }
+            if (malote.guardar(envelope, idade)) { novas++; aoReceber(envelope, idade) }
         }
     }
 

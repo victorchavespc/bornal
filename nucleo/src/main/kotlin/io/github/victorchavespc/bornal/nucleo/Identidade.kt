@@ -41,7 +41,7 @@ private object Tink {
 /** A parte pública de uma pessoa: com ela se confere o que ela assinou e se cifra o que só ela pode ler. */
 class Cartao private constructor(internal val chaves: ByteArray) {
     /** Resumo das chaves. Duas pessoas nunca têm o mesmo. */
-    val id: String by lazy { sha256(chaves).copyOf(16).emHexa() }
+    val id: String by lazy { sha256(chaves).copyOf(16).paraHex() }
 
     /** Para comparar em voz alta: 16 algarismos. */
     val codigo: String by lazy {
@@ -124,5 +124,3 @@ class Identidade private constructor(assinatura: Ed25519PrivateKey, chave: HpkeP
 }
 
 internal fun sha256(vararg partes: ByteArray): ByteArray = MessageDigest.getInstance("SHA-256").run { partes.forEach(::update); digest() }
-
-internal fun ByteArray.emHexa(): String = joinToString("") { "%02x".format(it) }

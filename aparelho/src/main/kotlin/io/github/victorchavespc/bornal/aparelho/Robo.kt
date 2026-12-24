@@ -63,8 +63,9 @@ class Robo {
 
     /** Quando o título ou a aba têm o mesmo texto: toca no que está dentro de um botão. */
     fun tocarNoBotao(texto: String) {
-        val botao = aparelho.wait(Until.findObject(By.pkg(PACOTE).clazz("android.widget.Button").hasDescendant(By.text(texto))), ESPERA)
-            ?: aparelho.findObjects(By.pkg(PACOTE).text(texto)).firstOrNull { it.parent?.className == "android.widget.Button" || it.className == "android.widget.Button" }
+        aparelho.wait(Until.hasObject(By.pkg(PACOTE).text(texto)), ESPERA)
+        // O título da tela pode ter o mesmo texto, mas não recebe toque; a aba de baixo recebe, e vem depois.
+        val botao = aparelho.findObjects(By.pkg(PACOTE).text(texto)).sortedBy { it.visibleBounds.top }.firstNotNullOfOrNull { letra -> generateSequence(letra) { it.parent }.take(3).firstOrNull { it.isClickable } }
         if (botao == null) { fotografar("falhou-botao"); error("Não achei o botão: $texto") }
         botao.click()
         aparelho.waitForIdle()
@@ -81,6 +82,15 @@ class Robo {
     fun permitir() {
         aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))), ESPERA)?.click()
         aparelho.waitForIdle()
+    }
+
+    /** Vários pedidos seguidos, um para cada grupo de permissões. */
+    fun permitirTudo() {
+        val sim = By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))
+        repeat(6) {
+            (aparelho.wait(Until.findObject(sim), if (it == 0) ESPERA else 2_000) ?: return).click()
+            aparelho.waitForIdle()
+        }
     }
 
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)

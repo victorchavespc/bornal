@@ -148,6 +148,9 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.compose)
+    implementation(libs.androidx.camera.lifecycle)
     implementation(libs.androidx.core)
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.navigation.compose)
@@ -162,6 +165,7 @@ dependencies {
     implementation(variantOf(libs.zstd) { artifactType("aar") })
     implementation(libs.zxing)
     implementation(libs.maplibre)
+    implementation(libs.tink.android)
     ksp(libs.androidx.room.compiler)
 
     testImplementation(libs.xz)

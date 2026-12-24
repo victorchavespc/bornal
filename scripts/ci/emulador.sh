@@ -205,6 +205,11 @@ farol() {
   if visitar -f --max-time 5 "$FAROL/" >/dev/null 2>&1; then falha "O Farol continuou no ar depois de desligado"; fi
 }
 
+conversa() {
+  adb shell am force-stop $PACOTE
+  testar UsaConversa
+}
+
 arquivos() {
   local soltos
   soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
@@ -222,6 +227,7 @@ passo "Biblioteca" biblioteca
 passo "Mapa e caminhos" mapas
 passo "IA sem internet" inteligencia
 passo "Farol, visitado de fora com a tela apagada" farol
+passo "Conversa com outra pessoa" conversa
 adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 passo "Nada fora da pasta" arquivos
 

@@ -65,7 +65,7 @@ import kotlin.math.roundToInt
 fun Double.escrito(casas: Int, idioma: Locale): String = java.text.NumberFormat.getNumberInstance(idioma).apply { maximumFractionDigits = casas }.format(this)
 
 @Composable
-private fun Double.escrito(casas: Int) = escrito(casas, LocalLocale.current.platformLocale)
+internal fun Double.escrito(casas: Int) = escrito(casas, LocalLocale.current.platformLocale)
 
 /** Aceita vírgula ou ponto, como a pessoa digitar. */
 fun String.numero(): Double? = trim().replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() }

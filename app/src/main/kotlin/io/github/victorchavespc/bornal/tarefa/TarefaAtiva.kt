@@ -19,7 +19,11 @@ import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.servicos
 
 /** Algo que a pessoa ligou e que precisa continuar com a tela apagada ou com o telefone na frente. */
-class TarefaAtiva(@param:StringRes val titulo: Int, val comSom: Boolean, val comPosicao: Boolean = false, val parar: () -> Unit)
+class TarefaAtiva(
+    @param:StringRes val titulo: Int, val comSom: Boolean, val comPosicao: Boolean = false,
+    /** Passa o dia ligada: não segura o processador, porque o rádio a acorda, e volta sozinha se o Android fechar o app. */
+    val diaTodo: Boolean = false, val parar: () -> Unit,
+)
 
 /** Mantém o app acordado enquanto houver tarefa ligada, com aviso fixo e botão Parar. */
 class ServicoAtivo : Service() {
@@ -29,15 +33,20 @@ class ServicoAtivo : Service() {
         if (intent?.action == PARAR) tarefas.values.toList().forEach { it.parar() }
         val ativas = tarefas.values.toList()
         // O Android exige o aviso mesmo que a tarefa já tenha acabado neste meio-tempo.
-        ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), tipo(ativas))
+        try {
+            ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), tipo(ativas))
+        } catch (_: SecurityException) {
+            // Voltando sozinho depois de reiniciar o celular, o Android não deixa usar a posição até a pessoa abrir o app.
+            ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), semPosicao())
+        }
         if (ativas.isEmpty()) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
         } else {
             val trava = acordado ?: getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "bornal:tarefa").apply { setReferenceCounted(false) }.also { acordado = it }
-            trava.acquire(LIMITE)
+            if (ativas.any { !it.diaTodo }) trava.acquire(LIMITE) else if (trava.isHeld) trava.release()
         }
-        return START_NOT_STICKY
+        return if (ativas.any { it.diaTodo }) START_STICKY else START_NOT_STICKY
     }
 
     override fun onDestroy() {
@@ -63,12 +72,10 @@ class ServicoAtivo : Service() {
         if (ativas.any { it.comSom }) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
         // Sem este tipo, o GPS para quando a tela apaga. O Android recusa se a pessoa tirou a permissão no meio do caminho.
         if (ativas.any { it.comPosicao } && servicos.localizacao.permitida()) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-        return when {
-            tipo != 0 -> tipo
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
-            else -> ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
-        }
+        return if (tipo != 0) tipo else semPosicao()
     }
+
+    private fun semPosicao() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
 
     companion object {
         private const val PARAR = "parar"

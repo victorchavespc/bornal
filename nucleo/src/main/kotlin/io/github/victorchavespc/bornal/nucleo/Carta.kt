@@ -76,7 +76,7 @@ data class Recebida(val de: Cartao, val carta: Carta)
  */
 class Envelope private constructor(val bytes: ByteArray, val autor: Cartao?) {
     /** Resumo do conteúdo: muda qualquer byte, muda o número. */
-    val id: String = sha256(bytes).copyOf(TAMANHO_ID).emHexa()
+    val id: String = sha256(bytes).copyOf(TAMANHO_ID).paraHex()
     val aberto get() = bytes[1] == ABERTO
     val vida: Long get() = bytes[2] * HORA
 

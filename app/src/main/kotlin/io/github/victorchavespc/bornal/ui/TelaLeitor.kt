@@ -6,7 +6,9 @@ import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
 import android.webkit.ServiceWorkerController
 import android.webkit.WebResourceRequest
@@ -37,6 +39,8 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,6 +73,8 @@ private const val SERVIDOR = "livro.bornal.invalid"
 
 private fun endereco(caminho: String) = "https://$SERVIDOR/${Endereco.codificar(caminho)}"
 
+private const val CAIU = "caiu"
+
 data class PaginaAberta(val caminho: String, val titulo: String)
 
 /** [abrirLivro] é chamado fora da tela, a cada pedido: o livro pode ter sido trocado por uma versão nova. */
@@ -87,6 +93,8 @@ fun TelaLeitor(
     var fora by remember { mutableStateOf<String?>(null) }
     var voltaNoLivro by remember { mutableStateOf(false) }
     val memoria = rememberSaveable { Bundle() }
+    // Página pesada demais derruba a peça que a desenha, não o app: tenta de novo e, se insistir em cair, sai do livro.
+    var quedas by remember { mutableIntStateOf(0) }
     fun fecharBusca() { procurando = false; consulta = ""; contagem = null; tela?.clearMatches() }
     BackHandler(enabled = voltaNoLivro) { tela?.goBack() }
     BackHandler(enabled = procurando) { fecharBusca() }
@@ -115,24 +123,26 @@ fun TelaLeitor(
                 Text("$letra%", Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                 TextButton(onClick = { aoMudarLetra((letra + PASSO_DA_LETRA).coerceAtMost(MAIOR_LETRA)) }, enabled = letra < MAIOR_LETRA) { Text(stringResource(R.string.leitor_maior)) }
             }
-            AndroidView(
-                modifier = Modifier.fillMaxSize(),
-                factory = { contexto ->
-                    criarTela(contexto, abrirLivro, { escuro }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it })?.also { nova ->
-                        nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
-                        tela = nova
-                        SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(primeira)) }
-                    } ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
-                },
-                update = { vista ->
-                    (vista as? WebView)?.settings?.textZoom = letra
-                    vista.setLayerType(if (vermelha) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, if (vermelha) SO_VERMELHO else null)
-                },
-                onRelease = { vista ->
-                    tela = null
-                    (vista as? WebView)?.run { saveState(memoria); destroy() }
-                },
-            )
+            key(quedas) {
+                AndroidView(
+                    modifier = Modifier.fillMaxSize(),
+                    factory = { contexto ->
+                        criarTela(contexto, abrirLivro, { escuro }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
+                            nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
+                            tela = nova
+                            SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(pagina.caminho)) }
+                        } ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
+                    },
+                    update = { vista ->
+                        (vista as? WebView)?.settings?.textZoom = letra
+                        vista.setLayerType(if (vermelha) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, if (vermelha) SO_VERMELHO else null)
+                    },
+                    onRelease = { vista ->
+                        if (tela === vista) tela = null
+                        (vista as? WebView)?.run { if (tag != CAIU) saveState(memoria); destroy() }
+                    },
+                )
+            }
         }
     }
     fora?.let { link ->
@@ -211,7 +221,7 @@ private object SemSaida {
 @SuppressLint("SetJavaScriptEnabled")
 private fun criarTela(
     contexto: Context, abrirLivro: () -> Paginas, escuro: () -> Boolean, aoMudarPagina: (String, String) -> Unit,
-    aoSairDoLivro: (String) -> Unit, aoAbrirArquivo: (String) -> Unit, aoAndar: (Boolean) -> Unit,
+    aoSairDoLivro: (String) -> Unit, aoAbrirArquivo: (String) -> Unit, aoAndar: (Boolean) -> Unit, aoCair: () -> Unit,
 ): WebView? {
     val tela = try {
         WebView(contexto)
@@ -266,6 +276,13 @@ private fun criarTela(
             val titulo = runCatching { abrirLivro().tituloDe(caminho) }.getOrNull() ?: vista.title.orEmpty().takeUnless { it.startsWith(SERVIDOR) }.orEmpty()
             aoMudarPagina(caminho, titulo)
             aoAndar(vista.canGoBack())
+        }
+
+        override fun onRenderProcessGone(vista: WebView, detalhe: RenderProcessGoneDetail): Boolean {
+            Log.w("BornalLeitor", "A página parou de ser desenhada; travou: ${detalhe.didCrash()}")
+            vista.tag = CAIU
+            aoCair()
+            return true
         }
     }
     return tela

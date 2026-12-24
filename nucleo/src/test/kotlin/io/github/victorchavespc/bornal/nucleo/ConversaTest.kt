@@ -70,7 +70,7 @@ class ConversaTest {
             assertNull("byte $onde", mexido?.para(bia))
         }
         assertFalse("o texto não passa à vista", String(envelope.bytes, Charsets.ISO_8859_1).contains("Chego"))
-        assertFalse("nem as chaves de quem mandou", envelope.bytes.emHexa().contains(ana.cartao.chaves.copyOf(16).emHexa()))
+        assertFalse("nem as chaves de quem mandou", envelope.bytes.paraHex().contains(ana.cartao.chaves.copyOf(16).paraHex()))
     }
 
     @Test fun tamanhoNaoContaOQueFoiDito() {
@@ -166,7 +166,7 @@ class ConversaTest {
         // Ana vai embora. Horas depois, Caio encontra Bia.
         tempo.andar(20.0)
         val lidas = mutableListOf<String>()
-        val (_, daBia) = encontrar(Encontro(deCaio, 2), Encontro(deBia, 3) { it.para(bia)?.let { carta -> lidas += carta.carta.texto } })
+        val (_, daBia) = encontrar(Encontro(deCaio, 2), Encontro(deBia, 3) { carta, _ -> carta.para(bia)?.let { lidas += it.carta.texto } })
         assertEquals(3, daBia.recebidas)
         assertEquals(listOf("Estou na escola"), lidas)
         assertEquals("a idade segue junto", 20 * Envelope.HORA, deBia.idade(deBia.todos().first { it.envelope.id == particular.id }))

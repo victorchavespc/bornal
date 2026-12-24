@@ -5,6 +5,15 @@ import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
+import io.github.victorchavespc.bornal.nucleo.Carta
+import io.github.victorchavespc.bornal.nucleo.Encontro
+import io.github.victorchavespc.bornal.nucleo.Envelope
+import io.github.victorchavespc.bornal.nucleo.Especie
+import io.github.victorchavespc.bornal.nucleo.Identidade
+import io.github.victorchavespc.bornal.nucleo.Malote
+import io.github.victorchavespc.bornal.nucleo.Ponto
+import io.github.victorchavespc.bornal.nucleo.PortaDeConversa
+import io.github.victorchavespc.bornal.nucleo.Recebida
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -13,6 +22,7 @@ import org.junit.runner.RunWith
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.util.Collections
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
@@ -286,6 +296,104 @@ class UsaFarol {
         tocar("Farol")
         tocar("Desligar o Farol")
         ver("Ligar na rede Wi-Fi atual")
+        Unit
+    }
+}
+
+/** Outra pessoa, com o mesmo núcleo do app, do outro lado: sala aberta, contato por código, mensagem cifrada e recibo. */
+@RunWith(AndroidJUnit4::class)
+class UsaConversa {
+    private val bia = Identidade.nova()
+    private val malote = Malote { SystemClock.elapsedRealtime() }
+    private val cartas = Collections.synchronizedList(mutableListOf<Recebida>())
+    private var ultimoErro: Throwable? = null
+
+    /** Um encontro, como dois celulares que se acham na mesma rede. */
+    private fun encontrar() = runCatching {
+        Socket("127.0.0.1", PortaDeConversa.PORTAS.first).use {
+            it.soTimeout = 5_000
+            Encontro(malote, 4242, aoReceber = { envelope, _ -> (envelope.para(bia) ?: envelope.naSala())?.let(cartas::add) }).conversar(it.getInputStream(), it.getOutputStream(), chamei = true)
+        }
+    }.onFailure { ultimoErro = it }
+
+    private fun esperar(oQue: String, qual: (Carta) -> Boolean): Recebida {
+        val fim = SystemClock.uptimeMillis() + 30_000
+        while (SystemClock.uptimeMillis() < fim) {
+            cartas.toList().firstOrNull { qual(it.carta) }?.let { return it }
+            encontrar(); SystemClock.sleep(500)
+        }
+        throw AssertionError("Não chegou à outra pessoa: $oQue", ultimoErro)
+    }
+
+    @Test fun comOutraPessoa() = Robo().run {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Conversa por perto")
+        ver("Desligada: nada é enviado nem recebido.")
+        assertTrue("a porta estava aberta com a conversa desligada", runCatching { Socket("127.0.0.1", PortaDeConversa.PORTAS.first).close() }.isFailure)
+        escrever(0, "Ana")
+        tocar("Ligar a conversa")
+        permitirTudo()
+        ver("Conversa por perto ligada")
+        fotografar("73-conversa")
+
+        malote.guardar(Envelope.paraTodos(bia, Carta(Especie.TEXTO, System.currentTimeMillis(), "Bia", "Água na praça")), minha = true)
+        encontrar()
+        tocar("Sala aberta")
+        ver("Água na praça")
+        escrever(0, "Obrigada pelo aviso")
+        tocar("Mandar")
+        assertEquals("Ana", esperar("a mensagem da sala") { it.texto == "Obrigada pelo aviso" }.carta.nome)
+        fotografar("74-sala")
+        voltar()
+
+        tocar("Ler código de alguém")
+        escrever(0, bia.cartao.paraQr("Bia"))
+        tocar("Usar este código")
+        ver("Nenhuma mensagem ainda.")
+        escrever(0, "Onde você está?")
+        tocar("Mandar")
+        val ana = esperar("a mensagem particular") { it.texto == "Onde você está?" }.de
+        malote.guardar(Envelope.particular(bia, ana, Carta(Especie.TEXTO, System.currentTimeMillis(), "Bia", "No abrigo da escola", Ponto(-12.97, -38.51, 9, System.currentTimeMillis()))), minha = true)
+        encontrar()
+        ver("No abrigo da escola")
+        ver("Ver no mapa")
+        esperar("o recibo") { it.especie == Especie.RECIBO }
+        fotografar("75-particular")
+        voltar()
+
+        // A câmera do emulador é falsa: aqui só se prova que abrir o leitor não derruba o app.
+        tocar("Ler código de alguém")
+        if (haNaTela("Usar a câmera")) { tocar("Usar a câmera"); permitirTudo() }
+        SystemClock.sleep(4_000)
+        ver("Ou cole aqui o código")
+        fotografar("76-ler-codigo")
+        voltar()
+
+        tocar("Meu código")
+        ver("Seus números, para conferir de longe:")
+        ver(ana.codigo)
+        voltar()
+        tocar("Desligar a conversa")
+        ver("Desligada: nada é enviado nem recebido.")
+        voltar()
+
+        tocar("Socorro por Bluetooth")
+        ver("Pedir socorro por Bluetooth")
+        fotografar("77-sinal")
+        voltar()
+        tocar("Etiqueta NFC da ficha")
+        ver("Quem encostar o celular na etiqueta")
+        fotografar("78-etiqueta")
+
+        // A posição que ela mandou, no mapa.
+        abrir()
+        tocar("Ferramentas")
+        tocar("Conversa por perto")
+        tocar("Bia")
+        tocar("Ver no mapa")
+        SystemClock.sleep(5_000)
+        fotografar("79-bia-no-mapa")
         Unit
     }
 }

@@ -12,6 +12,17 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
 
+    <!-- Pessoas por perto, pedidas só na hora do uso. O Bluetooth não é usado para descobrir a posição de ninguém. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.RANGING" />
+    <uses-permission android:name="android.permission.NFC" />
+    <!-- Ler o código QR de um contato. A imagem não é guardada. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
     <!-- Pasta única em /storage/emulated/0/Bornal. -->
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
@@ -43,6 +54,10 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <uses-feature android:name="android.hardware.uwb" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
@@ -177,7 +192,7 @@
             android:foregroundServiceType="mediaPlayback|specialUse|location">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Tarefa ligada pela pessoa que precisa continuar com a tela apagada: sinal luminoso de socorro, Farol na rede local e cópia de arquivos" />
+                android:value="Tarefa ligada pela pessoa que precisa continuar com a tela apagada: sinal luminoso ou por rádio de socorro, conversa com aparelhos próximos sem internet, Farol na rede local e cópia de arquivos" />
         </service>
 
         <service

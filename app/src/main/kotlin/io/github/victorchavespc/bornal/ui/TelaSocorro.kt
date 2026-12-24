@@ -41,7 +41,7 @@ fun ligarPara(numero: String): String {
 }
 
 @Composable
-fun TelaSocorro(situacoes: List<Situacao>, aoVoltar: () -> Unit, aoLigar: (String) -> Unit, aoRcp: () -> Unit, aoOutroPais: () -> Unit, aoEscolher: (Int) -> Unit) =
+fun TelaSocorro(situacoes: List<Situacao>, aoVoltar: () -> Unit, aoLigar: (String) -> Unit, aoRcp: () -> Unit, aoOutroPais: () -> Unit, aoSinal: (() -> Unit)? = null, aoEscolher: (Int) -> Unit) =
     Tela(titulo = stringResource(R.string.socorro_titulo), aoVoltar = aoVoltar) {
         listOf(listOf("192", "193"), listOf("190", "199")).forEach { par ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -51,6 +51,8 @@ fun TelaSocorro(situacoes: List<Situacao>, aoVoltar: () -> Unit, aoLigar: (Strin
         Text(stringResource(R.string.socorro_pergunta), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         Escolha(stringResource(R.string.socorro_rcp), destaque = true, aoTocar = aoRcp)
         situacoes.forEachIndexed { i, situacao -> Escolha(situacao.titulo) { aoEscolher(i) } }
+        // Só com o celular desbloqueado: o pedido leva a posição.
+        if (aoSinal != null) BotaoContorno(stringResource(R.string.socorro_sem_sinal), aoTocar = aoSinal)
         BotaoContorno(stringResource(R.string.socorro_outro_pais), aoTocar = aoOutroPais)
     }
 

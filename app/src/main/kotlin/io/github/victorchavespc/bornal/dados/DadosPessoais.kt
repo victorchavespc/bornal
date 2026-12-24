@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.dados
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Estoque
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.Ponto
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import kotlinx.coroutines.Dispatchers
@@ -73,6 +74,34 @@ data class FonteCitada(val numero: Int, val de: Procedencia, val titulo: String)
 @Serializable
 data class PerguntaFeita(val pergunta: String, val guia: String? = null, val linhas: List<LinhaConferida> = emptyList(), val fontes: List<FonteCitada> = emptyList())
 
+/** Quem a pessoa é nas conversas por perto. [segredo] é a chave que assina e abre as cartas. */
+@Serializable
+data class EuMesmo(val segredo: String, val nome: String)
+
+/** Alguém com quem se conversa. [cartao] são as chaves públicas dessa pessoa. */
+@Serializable
+data class Pessoa(
+    val cartao: String, val nome: String, val situacao: Situacao = Situacao.ACEITA,
+    /** O código foi lido da tela do outro celular, ou comparado em voz alta. */
+    val conferida: Boolean = false,
+    /** Recebe a minha posição e pode me achar sem perguntar. */
+    val daFamilia: Boolean = false,
+    val ponto: Ponto? = null, val naoLidas: Int = 0,
+) {
+    @Serializable
+    enum class Situacao { PEDIU, ACEITA, BLOQUEADA }
+}
+
+@Serializable
+data class Mensagem(val id: String, val minha: Boolean, val quando: Long, val texto: String, val ponto: Ponto? = null, val estado: Estado = Estado.GUARDADA) {
+    /** GUARDADA neste celular, LEVADA por alguém que passou perto, ENTREGUE a quem devia. */
+    @Serializable
+    enum class Estado { GUARDADA, LEVADA, ENTREGUE }
+}
+
+@Serializable
+data class Particular(val mensagens: List<Mensagem> = emptyList())
+
 /** Cada tipo de dado pessoal. O nome fica gravado no banco e na cópia: nunca mude. */
 class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>) {
     companion object {
@@ -86,6 +115,9 @@ class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>)
         val TRILHA = Tipo("trilha", TrilhaGuardada.serializer())
         val RISCO = Tipo("risco", Risco.serializer())
         val PERGUNTA = Tipo("pergunta", PerguntaFeita.serializer())
+        val EU = Tipo("eu", EuMesmo.serializer())
+        val PESSOA = Tipo("pessoa", Pessoa.serializer())
+        val PARTICULAR = Tipo("particular", Particular.serializer())
     }
 }
 
@@ -112,6 +144,10 @@ class DadosPessoais(private val dao: PessoalDao, private val cofre: Cofre) {
         val chave = id ?: UUID.randomUUID().toString()
         dao.gravar(listOf(fechar(RegistroAberto(chave, tipo.nome, FORMATO.encodeToString(tipo.formato, valor), agora()))))
         chave
+    }
+
+    suspend fun <T> ler(tipo: Tipo<T>, id: String): T? = withContext(Dispatchers.Default) {
+        dao.um(id)?.takeIf { it.tipo == tipo.nome }?.let(::abrir)?.let { texto -> runCatching { FORMATO.decodeFromString(tipo.formato, texto) }.getOrNull() }
     }
 
     suspend fun apagar(id: String) = dao.apagar(id)

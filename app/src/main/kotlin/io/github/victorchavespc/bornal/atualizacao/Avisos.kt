@@ -14,6 +14,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import io.github.victorchavespc.bornal.MainActivity
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.ui.Ferramenta
+import io.github.victorchavespc.bornal.ui.Rota
 
 /** Todas as notificações do app. Sem permissão, nada quebra: a mesma informação aparece na tela Início. */
 object Avisos {
@@ -28,6 +30,10 @@ object Avisos {
     private const val ID_VALIDADE = 7
     const val ID_DOWNLOAD = 8
     private const val ID_ALARME = 100
+    private const val ID_MENSAGEM = 9
+    private const val ID_SOCORRO = 10
+    private const val CANAL_CONVERSA = "conversa"
+    private const val CANAL_SOCORRO = "socorro_por_perto"
     private const val CANAL_ALARME = "alarme"
     private const val CANAL_TEMPESTADE = "tempestade"
     private const val CANAL_VALIDADE = "validade"
@@ -37,6 +43,8 @@ object Avisos {
             NotificationChannel(CANAL_ATUALIZACAO, contexto.getString(R.string.canal_atualizacao), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_TAREFAS, contexto.getString(R.string.canal_tarefas), NotificationManager.IMPORTANCE_LOW),
             NotificationChannel(CANAL_VALIDADE, contexto.getString(R.string.canal_validade), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CANAL_CONVERSA, contexto.getString(R.string.canal_conversa), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CANAL_SOCORRO, contexto.getString(R.string.canal_socorro), NotificationManager.IMPORTANCE_HIGH),
             NotificationChannel(CANAL_TEMPESTADE, contexto.getString(R.string.canal_tempestade), NotificationManager.IMPORTANCE_HIGH),
             NotificationChannel(CANAL_ALARME, contexto.getString(R.string.canal_alarme), NotificationManager.IMPORTANCE_HIGH).apply {
                 setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
@@ -61,6 +69,13 @@ object Avisos {
 
     fun validade(contexto: Context, titulo: String, texto: String) = mostrar(contexto, ID_VALIDADE, titulo, texto, abrirApp(contexto), CANAL_VALIDADE)
 
+    /** Uma notificação por pessoa: a nova substitui a anterior. */
+    fun mensagem(contexto: Context, pessoa: String, titulo: String, texto: String) = mostrar(contexto, ID_MENSAGEM, titulo, texto, abrirApp(contexto, Rota.conversaCom(pessoa)), CANAL_CONVERSA, pessoa)
+
+    fun tirarMensagem(contexto: Context, pessoa: String) = gerente(contexto).cancel(pessoa, ID_MENSAGEM)
+
+    fun socorroPorPerto(contexto: Context, texto: String) = mostrar(contexto, ID_SOCORRO, contexto.getString(R.string.sinal_ouvido), texto, abrirApp(contexto, Ferramenta.SINAL_RADIO.rota), CANAL_SOCORRO)
+
     /** Toca o som de alarme até a pessoa mexer no aviso. */
     fun alarme(contexto: Context, numero: Int, titulo: String) {
         if (!permitidos(contexto)) return
@@ -81,18 +96,18 @@ object Avisos {
         .setSmallIcon(R.drawable.ic_aviso).setContentTitle(titulo).setOngoing(true).setOnlyAlertOnce(true)
         .setProgress(100, (parte * 100).toInt(), false).setContentIntent(abrirApp(contexto)).build()
 
-    private fun mostrar(contexto: Context, id: Int, titulo: String, texto: String, aoTocar: PendingIntent, canal: String = CANAL_ATUALIZACAO) {
+    private fun mostrar(contexto: Context, id: Int, titulo: String, texto: String, aoTocar: PendingIntent, canal: String = CANAL_ATUALIZACAO, etiqueta: String? = null) {
         if (!permitidos(contexto)) return
         gerente(contexto).notify(
-            id,
+            etiqueta, id,
             NotificationCompat.Builder(contexto, canal)
                 .setSmallIcon(R.drawable.ic_aviso).setContentTitle(titulo).setContentText(texto.lineSequence().first())
                 .setStyle(NotificationCompat.BigTextStyle().bigText(texto)).setContentIntent(aoTocar).setAutoCancel(true).build(),
         )
     }
 
-    private fun abrirApp(contexto: Context) = PendingIntent.getActivity(
-        contexto, 0, Intent(contexto, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    private fun abrirApp(contexto: Context, tela: String? = null) = PendingIntent.getActivity(
+        contexto, tela.hashCode(), Intent(contexto, MainActivity::class.java).apply { tela?.let { putExtra(MainActivity.TELA, it) } }, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
     private fun gerente(contexto: Context) = contexto.getSystemService(NotificationManager::class.java)

@@ -35,6 +35,9 @@ androidComponents {
 }
 
 dependencies {
+    // Faz o papel da outra pessoa na conversa por perto.
+    implementation(project(":nucleo"))
+    implementation(libs.tink.android)
     implementation(libs.junit)
     implementation(libs.androidx.test.ext.junit)
     implementation(libs.androidx.test.runner)

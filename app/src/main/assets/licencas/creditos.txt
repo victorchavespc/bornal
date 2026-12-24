@@ -74,10 +74,14 @@ licença: litert-lm
 Gemma 4 E4B e E2B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. O modelo não vem no app: é baixado só se você pedir.
 licença: apache
 
+# Conversa cifrada
+Tink, do Google. Licença Apache 2.0. Traz dentro a Protocol Buffers, também do Google.
+licença: tink
+
 # Ícones
 Material Symbols, do Google. Licença Apache 2.0.
 licença: apache
 
 # Partes do Android e do Kotlin
-AndroidX, Jetpack Compose e WorkManager, do Android Open Source Project. Kotlin e bibliotecas kotlinx, da JetBrains. Licença Apache 2.0.
+AndroidX, Jetpack Compose, CameraX e WorkManager, do Android Open Source Project. Kotlin e bibliotecas kotlinx, da JetBrains. Licença Apache 2.0.
 licença: apache

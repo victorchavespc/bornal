@@ -28,7 +28,7 @@ sealed interface Avaliacao {
 }
 
 /** O que está acontecendo no app e impede uma atualização. */
-enum class Ocupacao { SOCORRO, RCP, NAVEGACAO, TRILHA, FAROL, CHAT, COPIA, MODO_PANE }
+enum class Ocupacao { SOCORRO, RCP, NAVEGACAO, TRILHA, FAROL, CHAT, BUSCA, SINAL, COPIA, MODO_PANE }
 
 object RegrasAtualizacao {
     const val PACOTE = "io.github.victorchavespc.bornal"

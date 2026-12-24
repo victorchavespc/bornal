@@ -37,6 +37,9 @@ import io.github.victorchavespc.bornal.mapa.Navegador
 import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
+import io.github.victorchavespc.bornal.pessoas.Conversas
+import io.github.victorchavespc.bornal.pessoas.PedidoPorRadio
+import io.github.victorchavespc.bornal.pessoas.RadioBluetooth
 import io.github.victorchavespc.bornal.socorro.SessaoRcp
 import io.github.victorchavespc.bornal.som.Fala
 import kotlinx.coroutines.CoroutineScope
@@ -98,6 +101,9 @@ class Servicos(app: Application) {
     val gravador by lazy { Gravador(app, escopo, localizacao, presenca) { pessoais } }
     val cronometros by lazy { Cronometros(app) }
     val vigia by lazy { VigiaDoTempo(app) }
+    val radio by lazy { RadioBluetooth(app) }
+    val conversas by lazy { Conversas(app, escopo, ajustes, presenca, localizacao, cofre, radio) { pessoais } }
+    val sinal by lazy { PedidoPorRadio(app, escopo, radio, localizacao, presenca) { conversas } }
 
     private val _guias = MutableStateFlow<GuiasDoApp?>(null)
     /** Nulo só na primeira fração de segundo, enquanto os guias são lidos. */
@@ -110,6 +116,7 @@ class Servicos(app: Application) {
             atualizador.tentarInstalarDepois()
             escopo.launch { copiaPessoal.gravarSeMudou() }
         }
+        if (ajustes.conversaLigada) conversas.ligar()
         escopo.launch(Dispatchers.IO) { _guias.value = GuiasDoApp.ler(assets) }
         escopo.launch(Dispatchers.IO) {
             armazenamento.reavaliar()

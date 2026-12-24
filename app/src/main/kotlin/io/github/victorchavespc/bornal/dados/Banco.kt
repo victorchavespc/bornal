@@ -28,6 +28,9 @@ interface PessoalDao {
     @Query("SELECT * FROM pessoal WHERE tipo = :tipo ORDER BY alteradoEm DESC")
     fun observar(tipo: String): Flow<List<RegistroPessoal>>
 
+    @Query("SELECT * FROM pessoal WHERE id = :id")
+    suspend fun um(id: String): RegistroPessoal?
+
     @Query("SELECT * FROM pessoal ORDER BY id")
     suspend fun todos(): List<RegistroPessoal>
 

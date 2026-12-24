@@ -4,10 +4,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
-2. Ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
+2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Fechar a Fase 2 com o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
-5. Fechar as Fases 3 e 4 no aparelho e começar a Fase 5: Pessoas.
+5. Fechar as Fases 3, 4 e 5 no aparelho (a 5 pede dois celulares e uma etiqueta NFC) e começar a Fase 6: autonomia.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -65,6 +65,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A avaliação roda no Actions a cada envio e guarda as respostas: só refaz a pergunta cujo pedido mudou. Reprovada, não publica.
 - No emulador a IA é provada com um modelo minúsculo (SmolLM2 135M, Apache 2.0), baixado na hora: os de verdade não cabem nele.
 - Os avisos de terceiros da LiteRT-LM têm 2 MB; `scripts/ia/avisos.py` junta os repetidos sem perder nenhuma licença. Rode de novo ao trocar a versão da biblioteca.
+- Conversa cifrada com a Tink, do Google: HPKE (X25519 e AES-256-GCM) para esconder e Ed25519 para assinar. Nada de algoritmo próprio.
+- A carta leva quanto tempo já andou, e não a hora em que foi escrita: celular com relógio errado não estraga o prazo de 3 dias. Quem carrega carta particular não sabe de quem é nem para quem.
+- Bluetooth por conexão direta entre aparelhos (L2CAP), sem parear; no Wi-Fi, os Bornais se acham pelo anúncio da rede local (NSD) e pelo dono do ponto de acesso.
+- O pedido de socorro cabe em 13 bytes do anúncio Bluetooth: chega a quem está por perto sem conexão nenhuma.
+- UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
+- Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
+- Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
+- Desconhecido que leu o seu código aparece como pedido (no máximo 20 à espera) e não recebe sinal de que chegou até você aceitar.
 - A IA escreve sempre a palavra mais provável, sem sorteio: a mesma pergunta dá a resposta que foi avaliada.
 
 ## Fase 0: base
@@ -164,18 +172,18 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
 | Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
-| Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro e não identificou bicho nem planta; falta a câmera no S26 |
-| Avaliação com 60 perguntas ou mais | em andamento: 69 perguntas; E2B com 62 certas, E4B com 59, nenhuma perigosa nos dois; falta confirmar a rodada no Actions |
+| Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
+| Avaliação com 60 perguntas ou mais | pronto: 69 perguntas; E2B com 62 certas, E4B com 59, nenhuma perigosa nos dois; as duas rodadas passaram no Actions |
 
 ## Fase 5: pessoas
 | Função | Situação |
 |---|---|
-| Chat por perto, aberto e privado cifrado | não iniciado |
-| Mensagem repassada por até 3 dias | não iniciado |
-| Posição da família | não iniciado |
-| Encontrar pessoa por UWB ou Bluetooth | não iniciado |
-| Sinal de socorro por Bluetooth | não iniciado |
-| Etiqueta NFC da ficha médica | não iniciado |
+| Chat por perto, aberto e privado cifrado | parcial: sala, particular, recibo, pedido de contato e bloqueio testados sem aparelho, por rede, com outra pessoa simulada; falta confirmar no emulador e, por Bluetooth, com dois celulares |
+| Mensagem repassada por até 3 dias | parcial: prazo, repasse e guarda cifrada testados sem aparelho; falta conferir com três celulares |
+| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; testado sem aparelho; falta conferir em movimento |
+| Encontrar pessoa por UWB ou Bluetooth | parcial: pedido, permissão e telas testados sem aparelho, com medida simulada; UWB e força do Bluetooth só dá para conferir com dois celulares |
+| Sinal de socorro por Bluetooth | parcial: formato e telas testados sem aparelho; o rádio só dá para conferir com dois celulares |
+| Etiqueta NFC da ficha médica | parcial: texto por ordem de importância e telas testados sem aparelho; gravar e ler só dá para conferir no S26 com uma etiqueta |
 
 ## Fase 6: autonomia
 | Função | Situação |

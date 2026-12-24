@@ -126,6 +126,7 @@
     <string name="foto_recusa">O Bornal não diz qual é a planta, o cogumelo, o bicho ou o comprimido de uma foto. Um engano aqui pode matar. Se alguém comeu, bebeu ou foi picado, ligue para o Disque-Intoxicação ou para o 192.</string>
     <string name="foto_disque_intoxicacao">Disque-Intoxicação: 0800 722 6001</string>
     <string name="foto_falhou">Não consegui ler esta foto. Tente de novo.</string>
+    <string name="foto_sem_permissao">Sem a permissão da câmera, escolha uma foto já tirada. Para liberar: Configurações do celular, Apps, Bornal, Permissões.</string>
     <string name="foto_sem_camera">Nenhum app de câmera respondeu. Escolha uma foto já tirada.</string>
     <string name="foto_traduzir">Traduzir este texto</string>
     <string name="foto_sem_ia">Para ler fotos é preciso a IA. Baixe um modelo primeiro.</string>

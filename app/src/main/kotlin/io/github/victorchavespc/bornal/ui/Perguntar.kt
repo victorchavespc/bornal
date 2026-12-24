@@ -335,12 +335,15 @@ private fun UsarFoto(voltar: () -> Unit, abrir: (String) -> Unit) {
         }
     }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { tirou -> if (tirou) ler(temporaria.endereco()) else temporaria.apagar() }
+    fun tirar() { erro = null; if (runCatching { camera.launch(temporaria.endereco()) }.isFailure) erro = R.string.foto_sem_camera }
+    // O Android exige a permissão até para abrir o app de câmera, porque o Bornal também lê códigos QR.
+    val pedirCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { sim -> if (sim) tirar() else erro = R.string.foto_sem_permissao }
     val galeria = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) ler(uri) }
     TelaFoto(
         DadosFoto(ia, foto?.asImageBitmap(), aLer != null, lida, erro, falando.takeIf { voz != Fala.Estado.SEM_VOZ }),
         AcoesFoto(
             voltar = voltar,
-            tirar = { erro = null; if (runCatching { camera.launch(temporaria.endereco()) }.isFailure) erro = R.string.foto_sem_camera },
+            tirar = { if (contexto.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) tirar() else pedirCamera.launch(Manifest.permission.CAMERA) },
             escolher = { erro = null; galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
             ouvir = { if (falando) fala.calar() else lida?.let { fala.falar(it.texto) } },
             traduzir = { abrir("${Rota.TRADUTOR}?texto=${Uri.encode(it.take(Tradutor.MAIOR_TEXTO))}") }, ligar = contexto::discar, modelos = { abrir(Rota.MODELOS) },

@@ -29,6 +29,7 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.Servicos
 import io.github.victorchavespc.bornal.dados.Guardado
 import io.github.victorchavespc.bornal.dados.Marcador
+import io.github.victorchavespc.bornal.dados.Pessoa
 import io.github.victorchavespc.bornal.dados.Risco
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ferramentas.Localizacao
@@ -97,6 +98,7 @@ private fun lembrarFiguras(): Map<String, Bitmap> {
             }
             put("soro", pino(R.drawable.ic_soro, socorro.fundo, socorro.frente, 38))
             put("marcador", pino(R.drawable.ic_marcador, c.primary, c.onPrimary))
+            put("gente", pino(R.drawable.ic_familia, c.tertiary, c.onTertiary, 38))
             put("escolhido", pino(R.drawable.ic_marcador, c.onBackground, c.background, 46))
             put("chegada", pino(R.drawable.ic_chegada, c.primary, c.onPrimary, 42))
             put("pessoa", Pinos.pessoa(contexto, c.primary.toArgb(), c.background.toArgb(), false))
@@ -125,6 +127,8 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
     val olhar by mesa.olhar.collectAsStateWithLifecycle()
     val trilha by mesa.trilha.collectAsStateWithLifecycle()
     val marcadores by remember { servicos.pessoais.observar(Tipo.MARCADOR) }.collectAsStateWithLifecycle(emptyList())
+    // Quem mandou a posição pela conversa por perto, com a hora: uma posição velha não pode passar por nova.
+    val gente by remember { servicos.conversas.pessoas.map { lista -> lista.filter { it.valor.situacao == Pessoa.Situacao.ACEITA && it.valor.ponto != null } } }.collectAsStateWithLifecycle(emptyList())
     val riscos by remember { servicos.pessoais.observar(Tipo.RISCO) }.collectAsStateWithLifecycle(emptyList())
 
     var vista by remember { mutableStateOf(mesa.vista) }
@@ -193,16 +197,17 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
     val soVermelho = LocalLuzVermelha.current
     val estilo = remember(mapas, satelite, cores) { mapas?.let { servicos.mapas.estilo(it, satelite, cores) } }
     val figuras = lembrarFiguras()
-    val porId = remember(lugares, hospitaisComSoro, marcadores) {
+    val porId = remember(lugares, hospitaisComSoro, marcadores, gente) {
         buildMap {
             lugares.first.forEachIndexed { i, lugar -> put("l$i", lugar) }
             hospitaisComSoro.forEachIndexed { i, lugar -> put("s$i", lugar) }
             marcadores.forEach { put("m${it.id}", it.valor.comoLugar()) }
+            gente.forEach { put("g${it.id}", it.valor.comoLugar(contexto)) }
         }
     }
     val fixos = remember(porId) {
-        fun pontos(letra: Char, icone: (LugarNoMapa) -> String) = GeoJson.colecao(porId.filterKeys { it[0] == letra }.map { (id, l) -> GeoJson.ponto(l.lugar, mapOf("id" to id, "nome" to l.nome, "icone" to icone(l), "ordem" to l.tipo.codigo)) })
-        mapOf(EstiloDoMapa.LUGARES to pontos('l') { "lugar-${it.tipo.codigo}" }, EstiloDoMapa.SORO to pontos('s') { "soro" }, EstiloDoMapa.MARCADORES to pontos('m') { "marcador" })
+        fun pontos(letras: String, icone: (String, LugarNoMapa) -> String) = GeoJson.colecao(porId.filterKeys { it[0] in letras }.map { (id, l) -> GeoJson.ponto(l.lugar, mapOf("id" to id, "nome" to l.nome, "icone" to icone(id, l), "ordem" to l.tipo.codigo)) })
+        mapOf(EstiloDoMapa.LUGARES to pontos("l") { _, l -> "lugar-${l.tipo.codigo}" }, EstiloDoMapa.SORO to pontos("s") { _, _ -> "soro" }, EstiloDoMapa.MARCADORES to pontos("mg") { id, _ -> if (id[0] == 'g') "gente" else "marcador" })
     }
     val desenhos = remember(riscos, emTraco, cor, soVermelho) {
         fun risco(pontos: List<Lugar>, tinta: String) = GeoJson.linha(pontos, mapOf("cor" to tinta.takeUnless { soVermelho }, "largura" to 4))
@@ -283,6 +288,8 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
 }
 
 private fun Marcador.lugar() = Lugar(latitude, longitude)
+
+private fun Pessoa.comoLugar(contexto: Context) = ponto!!.let { LugarNoMapa("$nome, ${it.hora(contexto)}", TipoDeLugar.OUTRO, it.lugar()) }
 
 private fun Marcador.comoLugar() = LugarNoMapa(nome, TipoDeLugar.OUTRO, lugar())
 

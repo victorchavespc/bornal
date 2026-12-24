@@ -60,6 +60,8 @@ class Ia(
 
     private val uso = Mutex()
     private var cerebro: Cerebro? = null
+    /** O modelo que está na memória ou a caminho dela, mesmo que não tenha ligado. */
+    private var carregado: String? = null
     @Volatile private var respondendo: Job? = null
     private var telas = 0
     private var comFoto = false
@@ -105,7 +107,16 @@ class Ia(
 
     init {
         // Trocar, apagar ou acabar de baixar um modelo vale na hora, para quem está com a tela aberta.
-        escopo.launch { modelos.naPasta.filterNotNull().map { it.emUso?.caminho }.distinctUntilChanged().drop(1).collect { recomecar() } }
+        escopo.launch { modelos.naPasta.filterNotNull().map { it.emUso?.caminho }.distinctUntilChanged().drop(1).collect { mudouDeModelo(it) } }
+    }
+
+    /** Quem abriu a tela no mesmo instante em que o modelo chegou já o está carregando: não carrega de novo. */
+    private suspend fun mudouDeModelo(caminho: String?) {
+        while (true) {
+            trabalho?.join()
+            val resolvido = synchronized(this) { (trabalho?.isActive != true).also { if (it && carregado != caminho) recomecar() } }
+            if (resolvido) return
+        }
     }
 
     private fun reavaliar() = synchronized(this) {
@@ -136,12 +147,14 @@ class Ia(
     private suspend fun soltar() = withContext(NonCancellable) {
         cerebro?.let { runCatching { it.close() }.onFailure { erro -> Log.w(MARCA, "O modelo não fechou direito", erro) } }
         cerebro = null
+        carregado = null
     }
 
     private suspend fun ligar() {
         if (cerebro != null) return
         val modelo = modelos.naPasta.filterNotNull().first().emUso
         if (modelo == null) { _estado.value = EstadoDaIa.SemModelo; return }
+        carregado = modelo.caminho
         _estado.value = EstadoDaIa.Ligando
         aprenderComQueda()
         val arquivo = armazenamento.pasta().arquivos.resolver(modelo.caminho)

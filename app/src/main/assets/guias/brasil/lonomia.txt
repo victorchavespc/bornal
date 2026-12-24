@@ -1,0 +1,25 @@
+titulo: Lagarta de fogo (Lonomia)
+resumo: Encostou em lagarta com espinhos em forma de pinheirinho? Vá ao hospital, mesmo que a dor passe.
+palavras: taturana, lagarta, queimadura de lagarta, marandová, bicho cabeludo, sangramento
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidentes por lagartas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-lagartas
+fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+---
+# Faça agora
+1. Afaste-se da árvore: essas lagartas vivem em grupo no tronco.
+2. Lave com água e sabão.
+3. Tire anéis e pulseiras.
+4. Se puder, fotografe a lagarta de longe.
+5. Lagarta com espinhos, ou se não souber qual era: procure o hospital com soro. O sangramento só aparece horas depois.
+# Sinais de gravidade
+- Dor de cabeça, enjoo e mal-estar horas depois do contato.
+- Sangramento na gengiva ou no nariz, manchas roxas pelo corpo.
+- Sangue na urina, no vômito ou na tosse.
+# Como é
+- Lonomia: espinhos verdes que parecem pequenos pinheiros, em grupo, no tronco de árvores.
+- Lagarta cabeluda, de pelos longos e sedosos: a dor é forte, mas costuma passar em 24 horas.
+# Para evitar
+- Olhe troncos e folhas antes de pôr a mão. Use luvas para colher frutas e cuidar do jardim.
+# Onde tem soro
+O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.

@@ -1,0 +1,25 @@
+titulo: Perdido na mata
+resumo: Pare. Ligue 193, fique no lugar, apite 3 vezes e espere. Andar sem rumo piora a busca.
+palavras: trilha, floresta, me perdi, resgate, sozinho, noite
+ligar: 193
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Faça agora
+1. Pare, sente, respire e beba água.
+2. Ligue 193 e passe a coordenada, que está na bússola do Bornal. Sem sinal, tente do ponto alto mais perto ou mande mensagem.
+3. Fique no lugar. Se puder, perto de água e em lugar aberto.
+4. Apite 3 vezes, espere e repita. O apito vai mais longe que a voz.
+5. Vista roupa seca e faça abrigo antes de escurecer.
+6. Estenda roupa ou lona colorida em lugar aberto.
+7. Poupe a bateria: modo avião entre uma tentativa e outra.
+# Se tiver mesmo de andar
+- Só de dia, e só se ninguém sabe que você está ali.
+- Deixe marcas do caminho: galhos quebrados, pedras e bilhete com data e direção.
+# Não faça
+- Não ande à noite.
+- Não coma planta nem cogumelo que não conhece.
+- Não faça fogueira perto de mato seco.
+# Antes de sair
+- Avise três pessoas do caminho e da hora de volta. Leve água, comida, lanterna, apito e bateria extra.

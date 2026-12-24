@@ -1,0 +1,29 @@
+titulo: Sair de casa às pressas
+resumo: Mandaram sair, saia. Gente, animais, remédio, documento e mochila. Nada mais.
+palavras: evacuação, abrigo, fugir, enchente, Defesa Civil, sirene, rota
+ligar: 199
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Evacuação | https://www.ready.gov/evacuation
+fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+---
+# Se tem 5 minutos
+1. Junte todos e os animais.
+2. Pegue a mochila, remédios, documentos, celular e carregador.
+3. Calce sapato fechado e vista calça e manga comprida.
+4. Desligue a luz geral, a água e o gás.
+5. Tranque a porta e saia.
+# Se tem 1 hora
+- Avise o contato de fora da cidade para onde vai e por qual caminho.
+- Suba para o alto o que puder perder. Ajude o vizinho que precisa.
+- Deixe bilhete na porta com data e destino.
+# No caminho
+- Siga a rota da Defesa Civil. Atalho pode estar fechado.
+- Não atravesse água correndo nem passe sobre fio.
+- A pé: grupo junto, o mais lento na frente.
+# Para onde
+- Casa de parente fora da área, primeiro. Depois, abrigo da prefeitura: ligue 199.
+# No abrigo
+- Registre o nome de todos. Mantenha criança sempre à vista.
+- Lave as mãos, use máscara se houver doentes e guarde documento no corpo.
+# Voltar
+- Só quando liberarem. Entre de dia e procure rachadura, gás, fio e bicho.

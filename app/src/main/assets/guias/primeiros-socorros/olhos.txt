@@ -1,0 +1,25 @@
+titulo: Ferimento nos olhos
+resumo: Produto químico: lave com água corrente por 15 minutos. Objeto cravado: não tire.
+palavras: cisco, olho, química no olho, soda, cal, pancada no olho, lente de contato
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências nos olhos | https://medlineplus.gov/ency/article/000054.htm
+---
+# Produto químico
+1. Lave já com água corrente fresca, por 15 minutos no mínimo, segurando as pálpebras abertas.
+2. Incline a cabeça com o olho atingido para baixo, para não escorrer no outro.
+3. Se usa lente e ela não saiu com a água, tire depois da lavagem.
+4. Vá ao hospital na hora.
+# Cisco
+- Lave as mãos. Pisque várias vezes. Se não sair, lave com água limpa.
+- Se ficar na pálpebra, tire com a ponta de um pano limpo.
+- Se incomodar por mais de um dia ou embaçar a vista, procure atendimento.
+# Objeto cravado
+- Não tire, não encoste e não aperte.
+- Cubra os dois olhos de leve, para eles não mexerem. Se o objeto for grande, proteja com um copo de papel limpo.
+- Vá ao hospital na hora.
+# Pancada ou corte
+- Ponha pano limpo e frio, sem apertar, e vá ao hospital.
+# Não faça
+- Não esfregue nem aperte.
+- Não use cotonete ou pinça na parte colorida do olho.

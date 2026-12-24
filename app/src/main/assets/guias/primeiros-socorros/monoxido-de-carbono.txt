@@ -1,0 +1,22 @@
+titulo: Monóxido de carbono
+resumo: Dor de cabeça e enjoo perto de gerador, carvão ou aquecedor: saia para o ar livre já.
+palavras: gás, gerador, carvão, churrasqueira, aquecedor, fumaça, CO, dor de cabeça
+ligar: 193
+consulta: 2026-12-24
+fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
+---
+# Faça agora
+1. Saia para o ar livre e leve todos, inclusive animais.
+2. Ligue 193 ou 192.
+3. Só entre para buscar alguém se for rápido e seguro. Avise antes.
+4. Sem respirar: RCP no ar livre.
+5. Mesmo quem melhorou precisa de atendimento.
+# Sinais
+- Dor de cabeça, tontura, fraqueza, enjoo, vômito, dor no peito e confusão.
+- Várias pessoas passando mal ao mesmo tempo no mesmo lugar.
+- O gás não tem cor nem cheiro. Quem está dormindo ou bêbado pode morrer sem sentir nada.
+# Para evitar
+- Gerador só do lado de fora, a mais de 6 metros de portas e janelas.
+- Nunca use carvão, churrasqueira ou fogareiro dentro de casa, barraca ou carro fechado.
+- Não deixe motor ligado em garagem, mesmo com a porta aberta.

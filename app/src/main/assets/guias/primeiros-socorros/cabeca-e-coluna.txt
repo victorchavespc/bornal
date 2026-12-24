@@ -1,0 +1,28 @@
+titulo: Pancada na cabeça e lesão na coluna
+resumo: Não mova a pessoa. Segure a cabeça parada na posição em que está e ligue 192.
+palavras: traumatismo, batida na cabeça, queda, pescoço, coluna, acidente de carro, moto, capacete, concussão
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Trauma na cabeça | https://medlineplus.gov/ency/article/000028.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Lesão na coluna | https://medlineplus.gov/ency/article/000029.htm
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça agora
+1. Ligue 192. Só mova a pessoa se houver perigo no lugar, como fogo.
+2. Segure a cabeça com as duas mãos, na posição em que está. Não tente endireitar o pescoço.
+3. Não deixe levantar nem andar.
+4. Ferimento sangrando: aperte com pano limpo. Se o osso parecer afundado ou quebrado, só cubra, sem apertar.
+5. Se vomitar, vire cabeça, pescoço e corpo juntos, em bloco, de preferência com ajuda.
+6. Se não responde e não respira, comece a RCP só com compressões, sem mexer no pescoço.
+# Sinais de perigo na cabeça, na hora ou até dias depois
+- Desmaio, mesmo rápido, muito sono ou confusão.
+- Mais de um vômito, convulsão ou dor de cabeça que piora.
+- Pupilas de tamanhos diferentes.
+- Braço ou perna sem força.
+# Sinais de lesão na coluna
+- Dor no pescoço ou nas costas, dormência, formigamento ou fraqueza.
+- Não segura urina ou fezes.
+# Não faça
+- Não tire o capacete se a pancada foi forte e a pessoa respira.
+- Não tire objeto cravado.
+- Não sacuda e não levante do chão criança que bateu a cabeça e está estranha.

@@ -1,0 +1,21 @@
+titulo: Racionar a comida
+resumo: Corte a comida, nunca a água. Uma refeição quente por dia já sustenta.
+palavras: pouca comida, fome, economizar, dividir, calorias
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
+fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Faça assim
+1. Conte tudo e divida pelos dias que podem faltar.
+2. Coma primeiro o que estraga.
+3. Quem não faz esforço come menos. Quem trabalha pesado come mais.
+4. Faça pelo menos uma refeição por dia para todos, no mesmo horário.
+5. Descanse: menos esforço gasta menos comida.
+# Não corte
+- Bebê, criança, grávida, quem amamenta, idoso e doente.
+- Quem tem diabetes: precisa comer nas horas certas.
+# Água
+- Beba o que precisa. Se a água for muito pouca, coma menos: a digestão gasta água.
+# Não faça
+- Não coma nada duvidoso por fome. Diarreia tira mais do que a comida dá.

@@ -1,0 +1,23 @@
+titulo: Lixo e pragas
+resumo: Lixo fechado e longe de casa. Sem comida e água paradas, não há rato, barata nem mosquito.
+palavras: rato, barata, mosquito, mosca, escorpião, entulho, coleta
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Leptospirose | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/l/leptospirose
+fonte: Ministério da Saúde, Acidentes por escorpiões | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes
+fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
+---
+# Faça assim
+1. Separe restos de comida do lixo seco.
+2. Feche em saco dentro de lata com tampa, fora de casa e fora do alcance de animais.
+3. Sem coleta: enterre os restos de comida longe do poço e guarde o lixo seco limpo.
+4. Lave a lata e o lugar.
+# Contra rato
+- Guarde comida em pote ou lata fechada. Tape frestas e buracos.
+- Veneno só com gente treinada: pode matar criança e animal.
+# Contra escorpião e barata
+- Tire entulho, folhas secas e lenha de perto da casa.
+- Tela no ralo, soleira na porta e cama longe da parede. Sacuda roupa e sapato.
+# Contra mosquito
+- Tampe toda água guardada. Vire garrafa, pneu e vaso. Limpe calha.
+# Não faça
+- Não queime lixo: solta fumaça tóxica e começa incêndio.

@@ -1,0 +1,21 @@
+titulo: Hipotermia
+resumo: Corpo frio demais: tire a roupa molhada, seque, cubra e aqueça o tronco aos poucos.
+palavras: frio, tremendo, congelando, corpo gelado, chuva, água fria
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Hipotermia | https://medlineplus.gov/ency/article/000038.htm
+fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
+---
+# Faça agora
+1. Confusão, fala enrolada ou muito sono: ligue 192.
+2. Leve para lugar abrigado do vento, com pouco esforço. Isole do chão frio.
+3. Tire a roupa molhada e apertada. Vista roupa seca, cubra o corpo, a cabeça e o pescoço.
+4. Aqueça o tronco: compressas mornas no pescoço, no peito e na virilha, ou o calor do seu corpo sob o cobertor.
+5. Acordada e engolindo bem: dê bebida morna e doce, sem álcool.
+6. Se não respira, faça RCP. Quem parece morto no frio ainda pode ser salvo.
+# Sinais
+- Tremor, cansaço, confusão, mãos sem jeito, fala enrolada, sono.
+- Em bebê: pele fria e vermelha, muito sem energia.
+# Não faça
+- Não use calor direto, como água quente, bolsa elétrica ou fogo perto da pele.
+- Não dê bebida alcoólica.

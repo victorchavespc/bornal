@@ -1,0 +1,21 @@
+titulo: Luz
+resumo: Lanterna de LED e pilhas. Garrafa com água em cima da lanterna ilumina a sala.
+palavras: lanterna, vela, lampião, pilha, escuro, apagão
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.gov/home-fires
+---
+# Faça assim
+1. Tenha uma lanterna de LED por pessoa. A de cabeça deixa as mãos livres.
+2. Deixe uma em cada cômodo, sempre no mesmo lugar.
+3. Para iluminar a sala, ponha uma garrafa de água sobre a lanterna virada para cima.
+4. Use a mais fraca que resolver.
+5. Guarde pilha fora do aparelho, em lugar seco.
+# Celular
+- A lanterna gasta muito. Use a tela com brilho baixo para tarefas perto.
+- Luz vermelha não estraga a vista acostumada ao escuro: está nas ferramentas do Bornal.
+# Vela só em último caso
+- Dentro de pote de vidro ou lata, longe de cortina, cama, criança e animal.
+- Apague antes de dormir e ao sair do cômodo.
+- Com cheiro de gás, nunca.

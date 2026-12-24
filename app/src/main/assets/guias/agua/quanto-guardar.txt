@@ -1,0 +1,19 @@
+titulo: Quanta água guardar
+resumo: No mínimo 4 litros por pessoa por dia. Comece com 3 dias e, se puder, chegue a 2 semanas.
+palavras: estoque de água, reserva, litros por pessoa, galão
+consulta: 2026-12-24
+fonte: CDC, Guardar água para emergências | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
+---
+# A conta
+- 4 litros por pessoa por dia, para beber, cozinhar e higiene básica.
+- 3 dias: 12 litros por pessoa. 2 semanas: 56 litros por pessoa.
+- Uma família de 4 pessoas precisa de 48 litros para 3 dias e de 224 litros para 2 semanas.
+# Guarde mais se houver
+- Calor forte: a necessidade pode dobrar.
+- Grávida, quem amamenta, criança, doente ou animal.
+# Na falta
+- Não corte a água de beber. Beba o que precisa hoje e procure mais para amanhã.
+- Gaste menos: descanse, fique na sombra e evite suar.
+- Beba primeiro a água que você sabe que é limpa.
+- Refrigerante, café e bebida alcoólica não substituem água.

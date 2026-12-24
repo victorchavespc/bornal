@@ -1,0 +1,22 @@
+titulo: Afogamento
+resumo: Jogue algo que boie, não entre na água. Fora dela, se não respira, comece com sopros e RCP.
+palavras: afogado, piscina, rio, mar, açude, praia, água
+ligar: 193
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Quase afogamento | https://medlineplus.gov/ency/article/000046.htm
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: OMS, Afogamento | https://www.who.int/news-room/fact-sheets/detail/drowning
+---
+# Faça agora
+1. Peça ajuda e ligue 193. Não entre na água se não for treinado em salvamento.
+2. Estenda uma vara ou galho, ou jogue algo que boie preso a uma corda, e puxe para a margem.
+3. Fora da água, deite a pessoa de costas em lugar firme e veja se responde e respira.
+4. Não respira: incline a cabeça para trás, levante o queixo e sopre 2 vezes. Depois, 30 compressões e 2 sopros, sem parar.
+5. Respira, mas não responde: vire de lado.
+6. Tire a roupa molhada, seque e aqueça.
+7. Leve ao hospital quem tossiu, teve espuma na boca ou ficou com falta de ar, mesmo que melhore.
+# Como reconhecer
+- Quem se afoga quase nunca grita. A cabeça fica baixa, a boca na linha da água e o nado não sai do lugar.
+# Não faça
+- Não aperte a barriga para tirar água: atrasa a respiração e pode fazer vomitar.
+- Se mergulhou em lugar raso ou bateu a cabeça, não dobre o pescoço.

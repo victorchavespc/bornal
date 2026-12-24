@@ -1,0 +1,27 @@
+titulo: Pânico
+resumo: Sente, sinta os pés no chão, respire devagar e olhe em volta. Não fique só.
+palavras: ansiedade, medo, crise, falta de ar, coração acelerado, nervoso, tristeza
+ligar: 188
+consulta: 2026-12-24
+fonte: Organização Mundial da Saúde, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf
+fonte: Ministério da Saúde, Primeiros cuidados psicológicos em desastres | https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/cartilhas/2026/respostas-emocionais-e-primeiros-cuidados-psicologicos-em-desastres-e-emergencias
+fonte: CVV, Apoio emocional pelo 188 | https://cvv.org.br/
+fonte: Fiocruz e Ministério da Saúde, Suicídio: saber agir e prevenir | https://www.icict.fiocruz.br/sites/www.icict.fiocruz.br/files/Campanha%20Suic%C3%ADdio%20-%20Saber%20agir%20e%20prevenir.pdf
+---
+# Se é com você
+1. Saia do perigo, sente e apoie os pés no chão.
+2. Preste atenção na respiração e respire devagar. A respiração guiada do Bornal ajuda.
+3. Repare em coisas em volta que você vê, ouve e pode tocar.
+4. Escolha uma tarefa pequena e faça.
+# Se é com outra pessoa
+1. Chegue com calma, diga seu nome e pergunte se pode ajudar.
+2. Fique junto, na altura dela, com voz baixa.
+3. Peça que sinta os pés no chão e respire devagar com você.
+4. Escute sem forçar. Ajude no que falta: água, casaco, notícia da família.
+5. Não deixe só quem está muito abalado.
+# Não diga
+- "Calma, não foi nada", "seja forte" ou promessa que não pode cumprir.
+# Ligue 192
+- Dor no peito, desmaio, lábio roxo ou falta de ar que não passa: pode não ser pânico.
+# Vontade de morrer
+- Ligue 188, o CVV, de graça e 24 horas. Risco agora: 192. Não fique só nem deixe a pessoa sozinha.

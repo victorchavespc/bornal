@@ -1,0 +1,20 @@
+titulo: Guardar água com segurança
+resumo: Vasilha própria para alimento, lavada e desinfetada, tampada, longe do sol. Troque a cada 6 meses.
+palavras: galão, garrafa, tambor, caixa d'água, bombona, validade
+consulta: 2026-12-24
+fonte: CDC, Guardar água para emergências | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
+fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+---
+# Faça assim
+1. Use vasilha própria para alimento, com tampa e boca estreita. Nunca uma que teve produto químico.
+2. Lave com água e sabão e enxágue bem.
+3. Desinfete: 2 colheres de chá de água sanitária em 1 litro de água. Tampe, agite, espere 30 segundos e jogue fora.
+4. Deixe secar ao ar.
+5. Encha com água limpa, tampe e escreva a data.
+6. Guarde em lugar fresco, sem sol e longe de combustível e veneno.
+7. Troque a cada 6 meses.
+# Na hora de usar
+- Despeje. Se precisar tirar com caneca, use uma limpa e não ponha a mão na água.
+- Água mineral lacrada é a mais segura. Respeite a validade.
+# Contra a dengue
+- Mantenha tudo bem tampado.

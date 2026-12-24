@@ -1,0 +1,22 @@
+titulo: Pane de internet
+resumo: Sem rede, valem dinheiro vivo, rádio, papel e o que já está no celular.
+palavras: sem sinal, sem rede, pix fora, cartão, ataque, telefone mudo
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
+fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
+fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
+---
+# Faça agora
+1. Teste outro caminho: Wi-Fi, dados, outra operadora, SMS e ligação comum.
+2. Para emergência, ligue 190, 192 ou 193: o celular usa qualquer rede que houver.
+3. Ligue o rádio e ouça as notícias.
+4. Vá ao ponto de encontro combinado, se a família não responder.
+# Dinheiro
+- Pix, cartão e caixa eletrônico podem parar. Tenha notas pequenas em casa.
+- Abasteça o carro antes de chegar à metade do tanque: bomba de posto precisa de luz.
+# Enquanto dura
+- Os guias do Bornal funcionam sem rede.
+- Desligue Wi-Fi e dados para poupar bateria e tente de hora em hora.
+- Desconfie de quem aparecer oferecendo conserto ou pedindo senha.
+# Antes que aconteça
+- Baixe o mapa da região. Anote em papel os telefones importantes.

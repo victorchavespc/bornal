@@ -1,0 +1,21 @@
+titulo: Rompimento de barragem
+resumo: Ao ouvir a sirene ou o aviso, siga a rota de fuga até o ponto de encontro. Não volte para buscar nada.
+palavras: represa, açude, rejeito, mineração, lama, sirene, rota de fuga
+ligar: 199
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Rompimento ou colapso de barragens | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/rompimento_colapso_barragens.pdf
+---
+# Ao receber o alerta
+1. Saia na hora pela rota de fuga indicada até o ponto de encontro.
+2. Ajude idosos e pessoas com dificuldade para andar que estejam perto de você.
+3. Se não houver rota definida, siga a orientação da Defesa Civil e do responsável pela barragem.
+4. Acompanhe só avisos oficiais: sirene, carro de som, rádio, mensagem da Defesa Civil.
+5. Não volte para casa até a liberação oficial.
+# Depois
+- Não toque na água nem na lama: podem estar contaminadas.
+- Não coma nem beba nada que a lama ou a água tocou, mesmo embalado.
+- Se teve contato e aparecer vômito, coceira, tontura ou diarreia, procure uma unidade de saúde e conte do contato.
+# Se você mora perto de uma barragem
+- Pergunte à Defesa Civil da cidade se existe plano de segurança, sirene, rota de fuga e ponto de encontro.
+- Participe dos exercícios simulados.
+- Deixe documentos juntos, prontos para levar.

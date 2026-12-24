@@ -1,0 +1,20 @@
+titulo: Açúcar baixo (hipoglicemia)
+resumo: Suor frio e tremor em quem tem diabetes: dê algo doce, se estiver acordado e engolindo.
+palavras: diabetes, insulina, glicose, tremor, suor frio, desmaio, açúcar
+ligar: 192
+consulta: 2026-12-24
+fonte: NHS (Reino Unido), Açúcar baixo no sangue | https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/
+---
+# Faça agora
+1. Acordado e engolindo bem: dê um copo pequeno de suco ou refrigerante comum, com açúcar.
+2. Meça a glicose, se puder. Abaixo de 70 é baixa.
+3. Espere 10 a 15 minutos. Se não melhorou, repita.
+4. Quando melhorar, dê um lanche, como pão ou biscoito.
+5. Desacordado: não dê nada pela boca, vire de lado e ligue 192.
+# Sinais
+- Fome, tremor, suor, tontura, coração acelerado.
+- Irritação, confusão, visão embaçada, fraqueza.
+- Nos casos graves, convulsão e desmaio.
+# Não faça
+- Não dê bebida diet ou zero: não tem açúcar.
+- Não aplique insulina.

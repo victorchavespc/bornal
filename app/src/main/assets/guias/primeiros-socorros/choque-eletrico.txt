@@ -1,0 +1,21 @@
+titulo: Choque elétrico
+resumo: Não toque na pessoa. Desligue a energia primeiro.
+palavras: eletrocutado, fio, tomada, alta tensão, rede elétrica, descarga
+ligar: 193
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Lesão elétrica | https://medlineplus.gov/ency/article/000053.htm
+---
+# Faça agora
+1. Não toque na pessoa enquanto ela estiver em contato com a energia.
+2. Desligue o disjuntor ou tire da tomada. Só apertar o botão do aparelho pode não bastar.
+3. Se não der para desligar e for tomada ou fio de casa, pise em algo seco e afaste a pessoa com cabo de vassoura, cadeira de madeira ou tapete, tudo seco.
+4. Fio de rua ou torre: fique a mais de 6 metros e ligue para a companhia de energia e para o 193. Não tente salvar.
+5. Sem contato com a energia, veja se responde e respira. Se não, ligue 192 e comece a RCP.
+6. Se caiu ou foi arremessada, não mexa na cabeça nem no pescoço.
+7. Trate a queimadura com água corrente, longe da energia, e leve ao hospital mesmo que pareça bem.
+# Fio caído sobre o carro
+- Fique dentro e peça ajuda. Se houver fogo, salte para longe sem tocar no carro e no chão ao mesmo tempo.
+# Não faça
+- Não use nada molhado nem de metal para afastar a pessoa.
+- Não dê nada para comer ou beber.

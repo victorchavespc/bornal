@@ -1,0 +1,20 @@
+titulo: Carregar sem tomada
+resumo: Carregador portátil, carro e painel solar. O calor é o inimigo: carregue na sombra.
+palavras: solar, carro, powerbank, USB, painel, manivela, notebook
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
+fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+---
+# Do mais fácil ao mais difícil
+1. Carregador portátil. Um de 10.000 mAh enche um celular comum perto de 2 vezes.
+2. Notebook: use a porta USB como carregador.
+3. Carro: tomada de 12 volts com adaptador. Ligue o motor de vez em quando, sempre ao ar livre.
+4. Painel solar dobrável com saída USB.
+5. Rádio ou lanterna de manivela com USB: serve para uma ligação curta.
+# Painel solar
+- Vire para o sol e mude a posição a cada hora.
+- Carregue primeiro o carregador portátil. Passe para o celular depois, na sombra.
+# Cuidado
+- Motor ligado em garagem mata por monóxido de carbono, mesmo com a porta aberta.
+- Bateria estufada, quente ou molhada: pare de usar e deixe longe de coisas que queimam.
+- Não ligue fio direto na bateria do carro sem adaptador próprio.

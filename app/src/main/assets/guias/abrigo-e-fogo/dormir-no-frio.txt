@@ -1,0 +1,19 @@
+titulo: Dormir no frio
+resumo: O chão rouba mais calor que o ar. Forre bem embaixo, vista roupa seca e cubra a cabeça.
+palavras: saco de dormir, cobertor, manta térmica, noite, acampar
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Hipotermia | https://medlineplus.gov/ency/article/000038.htm
+---
+# Faça assim
+1. Forre o chão com 30 cm de folhas secas, papelão, mochila vazia ou roupa.
+2. Troque a roupa suada por outra seca antes de deitar.
+3. Ponha gorro, meia seca e cubra o pescoço.
+4. Coma e beba algo morno antes de dormir. Nada de álcool: ele esfria o corpo.
+5. Durmam juntos, um encostado no outro.
+6. Fique em espaço pequeno, que esquenta com o corpo.
+# Nunca
+- Não durma com fogareiro, carvão ou motor ligado em barraca, carro ou quarto fechado.
+# Se alguém parar de tremer e ficar confuso
+- É hipotermia grave: ligue 192 e veja o guia.

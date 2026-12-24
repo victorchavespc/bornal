@@ -1,0 +1,24 @@
+titulo: Poço e cisterna
+resumo: Poço a mais de 15 metros da fossa, tampado e com bomba. Clore sempre.
+palavras: cacimba, cisterna, fossa, bomba, desinfetar poço, água de poço
+consulta: 2026-12-24
+fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
+fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html
+fonte: EPA (Agência Ambiental dos EUA), Poço depois de enchente | https://www.epa.gov/privatewells/what-do-your-private-well-after-flood
+---
+# Cuidados
+- Poço a pelo menos 15 metros de fossa seca, e na parte mais alta do terreno.
+- Boca mais alta que o chão, com tampa que fecha bem.
+- Prefira bomba a balde: abrir a tampa e descer balde suja a água.
+- Na cisterna, descarte a primeira água da chuva.
+# Antes de beber
+- Clore no reservatório: 100 ml de hipoclorito a 2,5% para 1.000 litros, e espere 30 minutos.
+- Ou ferva por 5 minutos.
+# Depois de enchente
+1. Não use a água do poço ou da cisterna que ficou debaixo d'água.
+2. Peça à vigilância sanitária a limpeza e o teste.
+3. Até lá, use água mineral ou de outra fonte tratada.
+4. Cheiro de combustível ou veneno: não use. Cloro e fervura não resolvem.
+# Perigo
+- Pode haver gás lá dentro. Antes de descer, baixe uma vela acesa por uma corda: se a chama diminuir ou apagar, ventile e teste de novo.
+- Nunca desça sozinho.

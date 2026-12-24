@@ -1,0 +1,24 @@
+titulo: Higiene sem água
+resumo: Mãos limpas evitam a maioria das doenças. Guarde a água para mãos, boca e partes íntimas.
+palavras: banheiro, privada, descarga, fossa, banho, sabão, álcool em gel
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Mãos
+- Lave com água limpa e sabão antes de comer ou cozinhar, depois do banheiro e depois de trocar fralda.
+- Torneira improvisada: garrafa pendurada com um furinho e tampa. Gasta pouco.
+- Sem água: álcool 70%, nas mãos sem sujeira visível.
+# Banho
+- Pano úmido com sabão: rosto, axilas, partes íntimas e pés. Seque bem, principalmente entre os dedos.
+# Banheiro com esgoto funcionando
+- Jogue um balde de água de reúso no vaso. Não use água de beber.
+# Sem esgoto, em casa
+1. Forre o vaso vazio ou um balde com dois sacos de lixo.
+2. Depois de usar, cubra com cinza, cal, serragem ou terra seca.
+3. Feche bem e guarde longe de gente, de comida e de animais, até poder enterrar.
+# No mato ou no quintal
+1. Escolha lugar que não alaga, mais baixo que o poço e a pelo menos 15 metros dele.
+2. Faça um buraco e cubra com terra depois de cada uso, misturada com cinza ou cal.
+3. Nunca perto de rio, açude ou horta.

@@ -1,0 +1,25 @@
+titulo: Pescar para comer
+resumo: Poços fundos, sombra e remansos. De noite, use luz. Cozinhe sempre.
+palavras: peixe, anzol, linha, rede, rio, mar, baiacu, isca
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Onde e quando
+- Poço fundo, sombra de galhada, atrás de pedra e no remanso.
+- Antes da chuva é bom. Depois, com água barrenta, é ruim.
+- De noite, luz atrai peixe.
+# Material improvisado
+- Linha: fio, cadarço desfiado ou fio de rede.
+- Anzol: alfinete, arame, espinho ou osso.
+- Isca: minhoca, inseto, tripa ou algo que brilha.
+- Rede: pano ou camisa. Garrafa PET cortada, com a boca virada para dentro, segura peixe miúdo.
+# Antes de comer
+1. Só coma peixe fresco: olho cheio, guelra vermelha, carne firme e cheiro limpo.
+2. Limpe logo e cozinhe bem. Peixe de rio cru tem vermes.
+# Nunca coma
+- Baiacu, o peixe que incha: é venenoso.
+- Peixe de olho fundo, guelra pálida ou cheiro forte.
+- Marisco do verão em lugar quente ou de perto de esgoto: pode ter veneno. Os outros, cozinhe na casca.
+# Cuidado
+- Ferrão de bagre, mandi e arraia. Ande arrastando os pés no raso.
+- Respeite a época de reprodução dos peixes. Em emergência, pegue só o que vai comer.

@@ -1,0 +1,29 @@
+titulo: Engasgo
+resumo: Se não consegue falar, tossir ou respirar: 5 tapas nas costas e 5 compressões na barriga, até sair.
+palavras: engasgado, sufocado, asfixia, comida presa, Heimlich, bebê engasgado, objeto na garganta
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Engasgo em adulto e criança | https://medlineplus.gov/ency/article/000049.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Engasgo em bebê | https://medlineplus.gov/ency/article/000048.htm
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Adulto ou criança acima de 1 ano
+1. Pergunte: "Está engasgado?" Se fala ou tosse com força, não mexa: incentive a tossir.
+2. Se não fala ou mal respira, peça para alguém ligar 192 e fique atrás da pessoa, com um braço apoiando o peito.
+3. Incline o tronco dela bem para a frente e dê 5 tapas fortes entre as escápulas, com a base da mão.
+4. Se não saiu, abrace a cintura por trás. Feche um punho logo acima do umbigo, abaixo do osso do peito, e segure com a outra mão.
+5. Puxe para dentro e para cima, 5 vezes, com força.
+6. Repita 5 tapas e 5 compressões até sair ou a pessoa desmaiar.
+7. Se desmaiar, deite-a no chão e comece a RCP. Antes de soprar, olhe a boca e tire o objeto só se estiver visível e solto.
+# Grávida ou pessoa muito obesa
+- No lugar da barriga, comprima o meio do peito: braços por baixo das axilas, punho no centro do osso do peito, 5 puxões para trás.
+# Bebê com menos de 1 ano
+- Se tosse forte ou chora forte, não mexa. Fique de olho.
+- De bruços sobre o seu antebraço, cabeça mais baixa que o corpo, mandíbula apoiada: 5 tapas firmes entre as escápulas.
+- Não saiu: vire de frente, apoie a cabeça e faça 5 compressões rápidas no meio do peito, logo abaixo dos mamilos.
+- Alterne 5 tapas e 5 compressões até sair ou o bebê ficar mole. Se ficar mole, comece a RCP de bebê.
+# Não faça
+- Não enfie o dedo às cegas na boca: empurra o objeto para dentro.
+- Não faça compressão na barriga de bebê.
+# Depois
+- Mesmo que tenha saído, procure atendimento: pode ter ficado lesão.

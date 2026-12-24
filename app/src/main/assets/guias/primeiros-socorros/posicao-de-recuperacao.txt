@@ -1,0 +1,23 @@
+titulo: Posição de recuperação
+resumo: Para quem não responde, mas respira normalmente. De lado, o vômito sai e o ar passa.
+palavras: posição lateral, de lado, desmaiado, inconsciente, desmaio, respirando
+ligar: 192
+consulta: 2026-12-24
+fonte: St John Ambulance (indicada pelo NHS), Posição de recuperação | https://www.sja.org.uk/first-aid-advice/recovery-position/
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Inconsciência | https://medlineplus.gov/ency/article/000022.htm
+---
+# Faça assim
+1. Veja se a pessoa respira normalmente. Se não respira, faça RCP.
+2. Ajoelhe ao lado, estique as pernas dela e tire óculos e objetos grandes dos bolsos.
+3. Ponha o braço mais perto de você em ângulo reto com o corpo, palma para cima.
+4. Cruze o outro braço sobre o peito e encoste as costas da mão no rosto dela. Segure ali.
+5. Com a outra mão, dobre o joelho mais distante, com o pé no chão.
+6. Puxe esse joelho para você até a pessoa virar de lado. Deixe a perna de cima dobrada em ângulo reto.
+7. Incline a cabeça para trás com cuidado e levante o queixo, para abrir a passagem do ar.
+8. Ligue 192 e fique olhando a respiração.
+# Se demorar
+- Depois de 30 minutos, vire para o outro lado.
+# Suspeita de lesão no pescoço ou na coluna
+- Se respira bem, deixe como está. Vire só se vomitar ou se o ar não passar, mantendo cabeça e costas alinhadas, de preferência com ajuda.
+# Não faça
+- Não dê água nem comida, não jogue água no rosto, não dê tapas e não ponha travesseiro.

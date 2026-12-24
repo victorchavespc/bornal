@@ -1,0 +1,23 @@
+titulo: Insolação e exaustão pelo calor
+resumo: Pele muito quente e confusão: ligue 192 e esfrie o corpo agora, com água e vento.
+palavras: calor, sol, desidratação, golpe de calor, desmaio no calor, cãibra, febre pelo sol
+ligar: 192
+consulta: 2026-12-24
+fonte: CDC, Doenças do calor | https://www.cdc.gov/niosh/heat-stress/about/illnesses.html
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências do calor | https://medlineplus.gov/ency/article/000056.htm
+fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
+---
+# Faça agora
+1. Confusão, fala enrolada, desmaio ou convulsão: ligue 192. É insolação e pode matar.
+2. Leve para a sombra ou lugar fresco e tire o excesso de roupa.
+3. Esfrie rápido: molhe a pele e a roupa com água fria e abane. Se puder, banho frio.
+4. Ponha panos frios na cabeça, no pescoço, nas axilas e na virilha.
+5. Acordada, sem vomitar e engolindo bem: dê água fresca em goles.
+6. Fique junto até o socorro chegar.
+# Exaustão, o aviso antes
+- Muito suor, dor de cabeça, enjoo, tontura, fraqueza, sede, irritação e pouca urina.
+- Pare, vá para a sombra, tire sapatos e meias, refresque e beba água. Procure atendimento.
+# Não faça
+- Não dê remédio para febre: não ajuda e pode fazer mal.
+- Não passe álcool na pele. Não dê bebida alcoólica nem café.
+- Não dê nada pela boca a quem vomita ou está desacordado.

@@ -1,0 +1,23 @@
+titulo: Alergia grave
+resumo: Falta de ar ou rosto inchando depois de picada, comida ou remédio: use a adrenalina e ligue 192.
+palavras: anafilaxia, choque anafilático, alergia, inchaço, garganta fechando, urticária, epinefrina, caneta de adrenalina
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Anafilaxia | https://medlineplus.gov/ency/article/000844.htm
+fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas
+---
+# Faça agora
+1. Ligue 192.
+2. Se a pessoa tem caneta de adrenalina, ajude a aplicar na hora, conforme a instrução do aparelho.
+3. Se foi abelha, raspe o ferrão com um cartão ou a unha. Não use pinça.
+4. Deite a pessoa, eleve os pés uns 30 cm e cubra. Se ela respira mal ou se sente pior deitada, deixe sentar.
+5. Se parar de responder e de respirar normalmente, comece a RCP.
+# Sinais, em segundos ou minutos
+- Falta de ar, chiado, tosse, voz rouca ou sussurrada.
+- Inchaço no rosto, nos olhos ou na língua. Dificuldade para engolir.
+- Manchas e coceira pelo corpo.
+- Tontura, enjoo, vômito, dor de barriga, desmaio.
+# Não faça
+- Não dê nada pela boca, nem remédio, a quem respira mal.
+- Não ponha travesseiro sob a cabeça: pode fechar a passagem do ar.
+- Não espere para ver se passa: pode piorar em minutos.

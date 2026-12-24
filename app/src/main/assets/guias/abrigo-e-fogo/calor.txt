@@ -1,0 +1,21 @@
+titulo: Enfrentar o calor
+resumo: Água a cada 2 horas, sombra e ar passando. Cubra as janelas onde bate sol.
+palavras: onda de calor, sem ar-condicionado, ventilador, refrescar, verão
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Calor extremo | https://www.ready.gov/heat
+---
+# Faça assim
+1. Beba água a cada 2 horas, mesmo sem sede.
+2. Cubra as janelas de dia. Abra quando esfriar lá fora.
+3. Tome banho frio ou molhe rosto, pescoço e braços.
+4. Fique no cômodo mais fresco, em geral o de baixo e longe do telhado.
+5. Evite forno, exercício e trabalho pesado nas horas quentes.
+6. Coma leve: fruta e verdura.
+7. Visite idosos e doentes que moram sós.
+# Na rua
+- Sombra, chapéu de aba larga e roupa clara e folgada.
+- Nunca deixe gente nem animal em carro fechado.
+# Atenção
+- Em calor extremo o ventilador sozinho não impede a insolação: molhe a pele.
+- Confusão, desmaio ou pele muito quente: ligue 192 e veja o guia de insolação.

@@ -1,0 +1,24 @@
+titulo: Infarto
+resumo: Dor ou aperto no peito com suor frio, falta de ar ou palidez: ligue 192 agora.
+palavras: ataque cardíaco, dor no peito, aperto no peito, coração, dor no braço esquerdo, angina
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Infarto agudo do miocárdio | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Primeiros socorros no infarto | https://medlineplus.gov/ency/article/000063.htm
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça agora
+1. Ligue 192 ou vá para a emergência mais próxima. Não espere passar.
+2. Sente ou recoste a pessoa na posição mais confortável e não a deixe fazer esforço.
+3. Afrouxe a roupa e acalme.
+4. Pergunte sobre alergias, remédios em uso e problema de coração, e conte ao SAMU. Só dê AAS se o SAMU ou um médico orientar.
+5. Se ela parar de responder e de respirar normalmente, comece a RCP.
+# Sinais
+- Dor, peso ou aperto no peito, forte e que não passa. Pode ir para as costas, o rosto ou o braço, mais o esquerdo.
+- Suor frio, palidez, falta de ar, sensação de desmaio.
+- Em idosos, o principal sinal pode ser só a falta de ar.
+- Idosos e diabéticos podem ter infarto sem dor típica: desconfie de qualquer mal-estar súbito.
+- Às vezes parece dor de estômago.
+# Não faça
+- Não deixe a pessoa sozinha nem fazendo esforço.
+- Não espere para ver se passa, mesmo que ela diga que não é nada.

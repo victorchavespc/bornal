@@ -1,0 +1,18 @@
+titulo: Aproveitar a água da chuva
+resumo: Jogue fora a primeira água do telhado, guarde o resto tampado e trate antes de beber.
+palavras: calha, telhado, cisterna, captação, balde, lona
+consulta: 2026-12-24
+fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Pelo telhado
+1. Limpe telhado e calhas antes da chuva.
+2. Descarte a primeira água: 1 litro para cada metro quadrado de telhado. Ela lava poeira, folhas e fezes de bicho.
+3. Leve o resto para vasilha ou cisterna limpa e tampada.
+4. Ferva ou clore antes de beber.
+# A conta
+- 1 milímetro de chuva em 1 metro quadrado dá 1 litro.
+- Telhado de 40 metros quadrados com chuva de 10 milímetros: até 400 litros.
+# No mato
+- Estique lona ou plástico limpo com um lado mais baixo e ponha a vasilha embaixo.
+- Lona com sal ou sujeira: lave com a primeira chuva.

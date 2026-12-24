@@ -1,0 +1,36 @@
+titulo: Enchente, alagamento e enxurrada
+resumo: Saia cedo, não atravesse água e trate tudo o que ela tocou como contaminado.
+palavras: inundação, cheia, alagamento, enxurrada, chuva forte, água subindo, rio, lama
+ligar: 193
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Inundações | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/ComoagirInundaesMDR.pdf
+fonte: Defesa Civil Nacional, Enxurrada | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/enxurrada.pdf
+fonte: Ministério da Saúde, Orientações em situação de enchentes | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/e/enchentes/publicacoes/orientacoes-a-populacao-em-situacao-de-enchentes.pdf
+---
+# Com a água subindo
+1. Salve pessoas primeiro. Ajude crianças, idosos e quem tem dificuldade para andar. Leve os animais.
+2. Vá para um lugar alto ou para o abrigo indicado pela Prefeitura ou pela Defesa Civil.
+3. Se der tempo e for seguro, desligue o quadro de energia e feche o registro de água.
+4. Não atravesse rua, ponte ou avenida com água, nem a pé, nem de carro, moto ou bicicleta: a força da água arrasta.
+5. Se estiver de carro, procure um ponto alto e espere a água baixar.
+6. Se não houver outro jeito e for preciso andar na água, vá por onde ela se move menos e teste o chão à frente com uma vara ou cabo de vassoura.
+7. Avise os bombeiros (193) ou a Defesa Civil (199) se alguém estiver ilhado.
+# Antes da chuva
+- Guarde documentos em saco plástico bem fechado, fácil de pegar.
+- Separe água potável, roupa, remédios, lanterna e pilhas para sair rápido.
+- Combine com a família para onde ir: parente, amigo ou abrigo da Prefeitura.
+- Coloque móveis e objetos em lugares altos.
+- Não use vela nem lamparina, pelo risco de incêndio.
+# Depois que a água baixar
+- Volte de dia e só quando o caminho estiver seguro.
+- Antes de entrar, procure rachaduras e paredes estufadas. Na dúvida, não entre.
+- Use botas e luvas. Sem elas, use sacos plásticos duplos nas mãos e nos pés.
+- Não ligue aparelho que molhou nem mexa em tomada de área alagada.
+- Jogue fora todo alimento e bebida que a água tocou, mesmo embalado ou enlatado. Não prove para saber se está bom.
+- Não use água de poço ou fonte atingida pela enchente.
+- Raspe a lama, lave e desinfete chão, paredes e objetos.
+- Cuidado com cobras, aranhas e escorpiões ao mexer em móveis e entulho.
+# Procure atendimento
+- Febre depois de contato com água ou lama, com dor no corpo, principalmente nas costas ou na panturrilha: pode ser leptospirose. Conte do contato com a água.
+- Três ou mais episódios de diarreia em 24 horas, vômitos ou sangue nas fezes.
+- Corte ou furo em entulho: pergunte sobre a vacina e o soro contra o tétano.

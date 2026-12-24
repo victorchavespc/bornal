@@ -1,0 +1,21 @@
+titulo: Cozinhar sem energia
+resumo: Fogareiro e churrasqueira só do lado de fora. Use pouca água e pouco fogo.
+palavras: fogareiro, churrasqueira, fogão a lenha, álcool, gás, sem luz
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+---
+# Faça assim
+1. Fogão a gás: acenda com fósforo, com a janela aberta.
+2. Fogareiro, churrasqueira e lenha: só ao ar livre, longe de porta e janela.
+3. Escolha comida que cozinha rápido ou já vem pronta.
+4. Tampe a panela.
+# Gastar menos
+- Deixe feijão e grãos de molho na véspera e jogue essa água fora.
+- Ferveu? Enrole a panela tampada em toalhas ou ponha em caixa com panos: continua cozinhando fora do fogo.
+# Comida em lata
+- Pode comer fria. Para aquecer: tire o rótulo, lave, abra a lata e só então ponha no fogo.
+# Nunca
+- Não use carvão, álcool ou fogareiro dentro de casa: risco de incêndio e de monóxido de carbono.
+- Não ponha álcool em fogo que ainda está aceso.
+- Não aqueça a casa com o forno.

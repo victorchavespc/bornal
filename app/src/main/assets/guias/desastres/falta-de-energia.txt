@@ -1,0 +1,23 @@
+titulo: Falta de energia
+resumo: Tire tudo da tomada, não abra a geladeira e nunca ligue gerador dentro de casa.
+palavras: apagão, blecaute, sem luz, queda de luz, geladeira, vela
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
+---
+# Faça agora
+1. Tire aparelhos da tomada: a luz pode voltar com pico. Deixe uma lâmpada ligada para avisar.
+2. Não abra a geladeira: ela segura 4 horas. Congelador cheio, 48.
+3. Encha garrafas e baldes: a bomba do prédio e da rua pode parar.
+4. Poupe o celular: modo avião e tela escura.
+5. Use lanterna, não vela.
+# Quem depende de aparelho
+- Oxigênio, respirador, diálise: ligue para a equipe e para o 192 antes que a bateria acabe.
+- Insulina: tire da geladeira só na hora. Pergunte ao farmacêutico sobre a sua.
+# Se passar de um dia
+- Jogue fora o que ficou sem frio. Remédio de geladeira: pergunte antes de usar.
+- Elevador: não use, mesmo que a luz volte por instantes.
+# Fio caído
+- Fique longe, avise os outros e ligue 193 e a companhia de luz.
+# Nunca
+- Gerador, churrasqueira e fogareiro dentro de casa matam pela fumaça sem cheiro.

@@ -1,0 +1,27 @@
+titulo: Tempestade e raio
+resumo: Ouviu trovão, entre em casa ou no carro fechado. Longe de água, tomada e metal.
+palavras: relâmpago, trovão, chuva forte, praia, campo aberto, árvore
+ligar: 193
+consulta: 2026-12-24
+fonte: Defesa Civil do Rio Grande do Sul, Descargas elétricas | https://defesacivil.rs.gov.br/upload/arquivos/202602/25125014-folder-descargas-eletricas.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Tempestade e raios | https://www.ready.gov/thunderstorms-lightning
+fonte: Serviço Nacional de Meteorologia dos EUA, Raios | https://www.weather.gov/safety/lightning-safety
+fonte: Serviço Nacional de Meteorologia dos EUA, Raios ao ar livre | https://www.weather.gov/safety/lightning-outdoors
+fonte: Serviço Nacional de Meteorologia dos EUA, Mitos sobre raios | https://www.weather.gov/safety/lightning-myths
+---
+# Faça agora
+1. Entre em casa, prédio ou carro fechado, com vidro fechado. Não encoste na lataria.
+2. Saia da água, da areia, do campo de futebol e do alto do morro.
+3. Espere 30 minutos depois do último trovão.
+# Dentro de casa
+- Não tome banho em chuveiro elétrico nem mexa em torneira.
+- Não use telefone com fio nem celular ligado no carregador.
+- Fique longe de tomada, janela e porta de metal.
+# Se não houver abrigo
+- Afaste-se de árvore isolada, poste, cerca de arame, varal, trator, moto e bicicleta.
+- Saia do alto do morro e do campo aberto. Não deite no chão: continue indo para um abrigo.
+- Em grupo, espalhem-se.
+# Pessoa atingida
+- Ela não dá choque: pode tocar. Ligue 192. Se não respira, comece a massagem no peito.
+# Na rua com água
+- Não atravesse, nem de carro. Pouca água correndo já derruba.

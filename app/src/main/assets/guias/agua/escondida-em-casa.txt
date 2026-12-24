@@ -1,0 +1,17 @@
+titulo: Água escondida em casa
+resumo: Aquecedor, canos, gelo e caixa d'água guardam litros. Feche o registro antes que suje.
+palavras: faltou água, boiler, aquecedor, cano, gelo, caixa acoplada, piscina
+consulta: 2026-12-24
+fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html
+fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
+fonte: EPA (Agência Ambiental dos EUA), Água em emergências | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+---
+# Faça assim
+1. Se a rede pode estar contaminada, feche o registro da rua para proteger a água que já está na casa.
+2. Caixa d'água: use com economia e trate antes de beber.
+3. Canos: abra a torneira mais alta para entrar ar e colha na mais baixa.
+4. Aquecedor com reservatório: desligue a energia ou o gás, espere esfriar e tire pela torneira de baixo.
+5. Gelo do congelador: derreta em vasilha limpa.
+6. Trate antes de beber, em caso de dúvida.
+# Nunca beba
+- Água do vaso, de radiador de carro ou de sistema de aquecimento.

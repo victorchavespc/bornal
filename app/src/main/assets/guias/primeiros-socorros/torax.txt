@@ -1,0 +1,19 @@
+titulo: Ferimento no peito
+resumo: Furo no peito que suga ar: cubra com plástico preso em 3 lados e corra para o hospital.
+palavras: tórax, facada, tiro, perfuração, pulmão, costela quebrada, pneumotórax
+ligar: 192
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Ministério da Justiça, Atendimento pré-hospitalar tático (2025) | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/aph-tatico/manual_aluno_aph_tatico_mjsp_13-04-2025_compressed.pdf
+---
+# Faça agora
+1. Ligue 192. É caso de hospital com urgência.
+2. Cubra o furo com plástico limpo e prenda só 3 lados com fita: o ar sai, mas não entra.
+3. Procure outro furo, também nas costas, e cubra.
+4. Deixe na posição em que respire melhor.
+5. Se a falta de ar piorar, avise o 192 na hora.
+6. Se parar de respirar, comece a RCP.
+# Objeto cravado
+- Não tire. Firme com panos em volta para não mexer.
+# Pancada ou costela quebrada
+- Dor ao respirar, falta de ar ou parte do peito que se mexe ao contrário do resto: ligue 192.

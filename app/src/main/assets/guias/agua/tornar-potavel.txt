@@ -1,0 +1,27 @@
+titulo: Tornar a água potável
+resumo: Coe, depois ferva 5 minutos ou ponha 2 gotas de hipoclorito por litro e espere 30 minutos.
+palavras: tratar água, ferver, cloro, hipoclorito, água sanitária, filtro, sodis, pastilha, beber
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
+fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html
+---
+# Primeiro
+1. Escolha a água mais limpa que houver.
+2. Deixe assentar a sujeira e passe a água de cima por filtro ou pano limpo.
+3. Trate por um dos modos abaixo.
+4. Guarde em vasilha limpa, tampada e de boca estreita.
+# Ferver, o modo mais seguro
+- Conte 5 minutos depois que levantar fervura.
+- Para melhorar o gosto, passe a água de uma vasilha limpa para outra.
+# Hipoclorito a 2,5% ou água sanitária
+- 1 litro: 2 gotas. 20 litros: 1 colher de chá (2 ml). 200 litros: 1 colher de sopa (15 ml). 1.000 litros: 100 ml.
+- Misture e espere 30 minutos antes de beber.
+- Água sanitária: só com 2,0 a 2,5% de cloro ativo, sem perfume, corante nem alvejante. Confira o rótulo.
+# Pastilha
+- Siga a embalagem: a quantidade de água muda de marca para marca.
+# Sol, quando não há outro jeito
+- Água transparente em garrafa PET lisa e sem cor, de até 2 litros, deitada no sol forte.
+- Deixe pelo menos 5 horas. Com nuvens não é confiável. Não serve para água turva ou muito suja.
+# Não resolve
+- Ferver ou pôr cloro não tira combustível, veneno, metal nem radiação. Procure outra água.

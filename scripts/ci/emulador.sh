@@ -13,6 +13,9 @@ scripts/ambiente.sh
 SDK="$(sed -n 's/^sdk.dir=//p' local.properties)"
 export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
 PATH="$SDK/platform-tools:$SDK/emulator:$SDK/cmdline-tools/latest/bin:$PATH"
+# Todo comando no aparelho tem prazo: emulador travado vira erro com registro, não uma rodada parada.
+adb() { timeout "${PRAZO:-180}" "$SDK/platform-tools/adb" "$@"; }
+aviso() { printf '\n== %s (aos %s min)\n' "$*" "$((SECONDS / 60))"; }
 
 aviso "Emulador (em paralelo com a compilação)"
 ( (yes || true) | sdkmanager "emulator" "$IMAGEM" >"$SAIDA/sdkmanager.txt" 2>&1 ) &
@@ -55,7 +58,7 @@ encerrar() {
   exit "$codigo"
 }
 trap encerrar EXIT
-timeout 420 adb wait-for-device
+PRAZO=420 adb wait-for-device || falha "O emulador não apareceu"
 timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
 adb root >/dev/null; adb wait-for-device
 timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
@@ -79,8 +82,9 @@ liberar() {
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
 testar() { # classe
   local texto
-  texto="$(adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")"
-  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1"; else echo "$texto" | head -40; falha "Falhou no aparelho: $1"; fi
+  texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
+Passou do prazo de 10 minutos."
+  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; falha "Falhou no aparelho: $1"; fi
   if adb logcat -d -b crash | grep -q "Process: $PACOTE\b[^.]"; then adb logcat -d -b crash | tail -40; falha "O app travou durante $1"; fi
 }
 conferir_pasta() { # apk que deve estar guardado nela

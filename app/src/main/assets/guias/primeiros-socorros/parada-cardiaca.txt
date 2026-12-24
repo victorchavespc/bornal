@@ -1,0 +1,34 @@
+titulo: Parada cardíaca (RCP)
+resumo: Não responde e não respira normalmente: ligue 192 e comprima o centro do peito, rápido e forte.
+palavras: RCP, massagem cardíaca, coração parou, não respira, inconsciente, desmaiou, DEA, desfibrilador, morte súbita, reanimação
+ligar: 192
+consulta: 2026-12-24
+fonte: Hospitais Universitários Federais, Suporte básico de vida no adulto (2024) | https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/hu-ufs/ensino-e-pesquisa-1/unidade-de-telessaude/SUPORTEBASICODEVIDA2024.pdf
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em adulto | https://medlineplus.gov/ency/article/000013.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em criança | https://medlineplus.gov/ency/article/000012.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em bebê | https://medlineplus.gov/ency/article/000011.htm
+---
+# Adulto
+1. Veja se o lugar é seguro. Toque os ombros e pergunte alto: "Você está bem?"
+2. Não responde e não respira, ou só dá suspiros soltos: ligue 192 no viva-voz e peça um desfibrilador (DEA).
+3. Deite a pessoa de costas em lugar firme e ajoelhe ao lado do peito.
+4. Ponha a base de uma mão no centro do peito, entre os mamilos, e a outra mão por cima, com os dedos cruzados.
+5. Com os braços esticados, comprima de 5 a 6 cm de fundo, de 100 a 120 vezes por minuto. Deixe o peito voltar todo a cada vez.
+6. Sem treino ou sem segurança para soprar, faça só compressões, sem parar.
+7. Com treino: a cada 30 compressões, incline a cabeça para trás, levante o queixo, feche o nariz e sopre 2 vezes, 1 segundo cada, até o peito subir.
+8. Troque com outra pessoa a cada 2 minutos, parando o mínimo possível.
+9. Quando o DEA chegar, ligue, siga a voz dele e se afaste na hora do choque. Recomece as compressões logo depois.
+10. Só pare quando o socorro assumir ou a pessoa voltar a respirar normalmente. Aí, coloque-a de lado.
+# Criança de 1 ano até a puberdade
+- Sozinho: faça 2 minutos de RCP antes de sair para pedir ajuda. Com telefone, ligue no viva-voz enquanto começa.
+- Mãos no centro do peito, cerca de 5 cm de fundo, de 100 a 120 por minuto.
+- 30 compressões e 2 sopros. Na criança os sopros importam muito: faça, se souber.
+# Bebê com menos de 1 ano
+- Para ver se responde, chame e toque a sola do pé. Nunca sacuda.
+- Envolva o peito com as mãos e comprima com os dois polegares, no centro, logo abaixo da linha dos mamilos, cerca de 4 cm de fundo.
+- 30 compressões e 2 sopros leves, cobrindo a boca e o nariz do bebê com a sua boca.
+- Sozinho: faça 2 minutos antes de sair para pedir ajuda.
+# Não faça
+- Não perca tempo procurando pulso: isso é só para profissional.
+- Não comprima o peito de quem respira normalmente, tosse ou se mexe.

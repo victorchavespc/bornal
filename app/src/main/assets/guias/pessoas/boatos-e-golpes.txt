@@ -1,0 +1,27 @@
+titulo: Boatos e golpes
+resumo: Pressa, segredo e dinheiro: é golpe até provar o contrário. Pare e confira.
+palavras: pix, fake news, WhatsApp, falso, doação, mentira, corrente, clonado
+consulta: 2026-12-24
+fonte: CERT.br, Golpes | https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf
+fonte: CERT.br, Boatos | https://cartilha.cert.br/fasciculos/boatos/fasciculo-boatos.pdf
+---
+# Desconfie quando
+- Pedem dinheiro, senha, código ou foto de documento.
+- Há pressa, ameaça, segredo ou vantagem boa demais.
+- Um parente pede Pix de número novo. A voz e o vídeo podem ser falsos.
+# Faça assim
+1. Pare. Não clique e não responda.
+2. Ligue você para o número que já conhece.
+3. Combine com a família uma palavra secreta para confirmar quem é.
+4. Procure a notícia no site oficial ou em dois jornais conhecidos.
+5. Veja a data: muita foto de desastre é antiga.
+# Tem cara de boato
+- Título que assusta, "compartilhe com todos", sem autor, sem data e sem fonte.
+# Em desastres
+- Doe só por canal oficial. Confira o nome que aparece antes de confirmar o Pix.
+- Não repasse pedido de socorro sem checar: atrapalha o resgate.
+- Falso agente cobra taxa para liberar ajuda. Ajuda oficial é de graça.
+# Caiu no golpe
+1. Ligue já para o banco e peça a devolução do Pix.
+2. Troque as senhas.
+3. Guarde as mensagens e registre o boletim de ocorrência.

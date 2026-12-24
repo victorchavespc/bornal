@@ -117,16 +117,20 @@ class BuscaDeGuias(private val guias: List<Guia>) {
     fun procurar(consulta: String, limite: Int = 20): List<Guia> {
         val termos = consulta.semAcento().split(Regex("[^a-z0-9]+")).filter { it.length > 1 && it !in VAZIAS }
         if (termos.isEmpty()) return emptyList()
+        val frase = consulta.semAcento().trim()
         return fichas.mapNotNull { ficha ->
             val notas = termos.map { nota(ficha, it) }
-            if (notas.any { it == 0 }) null else ficha.guia to notas.sum() + pesoDoTema(ficha.guia)
+            if (notas.any { it == 0 }) return@mapNotNull null
+            // "sem luz" escrito igual nas palavras do guia vale mais que "luz" solta no texto.
+            val inteira = if (frase.length > 3 && (frase in ficha.titulo || frase in ficha.palavras)) 60 else 0
+            ficha.guia to notas.sum() + inteira + (if (notas.any { it > DO_CORPO }) pesoDoTema(ficha.guia) else 0)
         }.sortedWith(compareByDescending<Pair<Guia, Int>> { it.second }.thenBy { it.first.titulo }).take(limite).map { it.first }
     }
 
     private fun nota(ficha: Ficha, termo: String): Int = when {
         temPalavra(ficha.titulo, termo) -> 40
         temPalavra(ficha.palavras, termo) -> 30
-        temPalavra(ficha.corpo, termo) -> 5
+        temPalavra(ficha.corpo, termo) -> DO_CORPO
         else -> 0
     }
 
@@ -140,10 +144,12 @@ class BuscaDeGuias(private val guias: List<Guia>) {
         return false
     }
 
-    /** Primeiros socorros sempre no topo, como manda a especificação. */
+    /** Primeiros socorros no topo, desde que o assunto seja mesmo o do guia e não uma palavra solta no texto. */
     private fun pesoDoTema(guia: Guia) = (if (guia.tema == Tema.PRIMEIROS_SOCORROS) 1000 else 0) + (if (guia.emergencia) 100 else 0)
 
     private companion object {
-        val VAZIAS = setOf("de", "da", "do", "das", "dos", "em", "no", "na", "um", "uma", "com", "sem", "para", "por", "que", "como", "os", "as", "ao", "se")
+        const val DO_CORPO = 5
+        val VAZIAS = setOf("de", "da", "do", "das", "dos", "em", "no", "na", "um", "uma", "com", "sem", "para", "por", "que", "como", "os", "as", "ao", "se",
+            "estou", "esta", "estao", "tenho", "fui", "foi", "meu", "minha", "muito", "fazer", "quando")
     }
 }

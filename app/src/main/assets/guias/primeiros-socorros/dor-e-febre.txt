@@ -1,0 +1,26 @@
+titulo: Dor e febre
+resumo: Descanso, líquidos e remédio na dose da bula. Suspeita de dengue: nada de AAS ou ibuprofeno.
+palavras: febre alta, dor de cabeça, dipirona, paracetamol, ibuprofeno, termômetro, dor no corpo
+ligar: 192
+consulta: 2026-12-24
+fonte: NHS (Reino Unido), Febre em adultos | https://www.nhs.uk/symptoms/fever-in-adults/
+fonte: NHS (Reino Unido), Febre em crianças | https://www.nhs.uk/symptoms/fever-in-children/
+fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
+fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.html
+---
+# Faça assim
+1. Meça a temperatura, se tiver termômetro. A partir de 38 graus é febre.
+2. Descanse e beba bastante líquido.
+3. Se incomodar, tome o remédio que você já conhece, na dose da bula.
+4. Observe se aparece algum sinal de perigo.
+# Procure atendimento se
+- Bebê com menos de 3 meses tem 38 graus ou mais.
+- A febre não passa em alguns dias ou volta depois de melhorar.
+- Há febre alta com dor no corpo ou atrás dos olhos: pode ser dengue.
+# Ligue 192 se houver
+- Pescoço duro, luz que incomoda muito, confusão ou convulsão.
+- Manchas na pele que não somem quando você aperta com um copo.
+- Falta de ar, lábios azulados ou pessoa difícil de acordar.
+# Não faça
+- Não dê AAS a menores de 16 anos.
+- Não tome AAS nem anti-inflamatório, como ibuprofeno, com suspeita de dengue: aumenta o risco de sangramento.

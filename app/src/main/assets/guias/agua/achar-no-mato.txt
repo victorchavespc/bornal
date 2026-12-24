@@ -1,0 +1,23 @@
+titulo: Achar água no mato
+resumo: Desça para vales, siga o verde e colha orvalho e chuva. Trate sempre antes de beber.
+palavras: riacho, orvalho, bambu, bananeira, cipó, nascente, sede, sobrevivência
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+---
+# Onde procurar
+- Fundo de vale, pé de morro e curva de leito seco: cave na parte de fora da curva, onde houver areia úmida.
+- Mato mais verde que o resto e fila de árvores no meio do campo.
+- Abelhas ou formigas entrando em buraco de árvore podem indicar água dentro.
+- Fendas de pedra e forquilhas de árvore juntam chuva.
+# Orvalho
+- Antes do sol nascer, amarre panos nas canelas, ande no capim molhado e torça em uma vasilha.
+# Plantas
+- Bambu verde: dobre, amarre e corte a ponta. A água pinga durante a noite.
+- Bananeira: corte a 30 cm do chão e escave o miolo em forma de tigela. Enche sozinha. Jogue fora as 3 primeiras.
+- Cipó: corte bem no alto e depois embaixo. Não beba se for leitoso, grudento ou amargo.
+- Coco verde mata a sede.
+# Nunca beba
+- Água do mar, urina, sangue nem bebida alcoólica: tiram água do corpo.
+# Sempre
+- Coe e trate. Água limpa aos olhos também adoece.

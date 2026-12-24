@@ -1,0 +1,22 @@
+titulo: Plano de família
+resumo: Dois pontos de encontro, um contato de longe e quem busca cada criança. No papel.
+palavras: combinar, encontro, telefones, treino, emergência, casa
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
+fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+---
+# Combine em uma conversa
+1. Quais perigos existem aqui: enchente, morro, fogo, falta de água.
+2. Ponto de encontro perto: em frente de casa ou na esquina.
+3. Ponto de encontro longe: casa de parente em outro bairro.
+4. Contato de fora da cidade, para quem todos mandam notícia.
+5. Quem busca as crianças, os idosos e os animais.
+6. Dois caminhos para sair, a pé e de carro.
+# Escreva em papel
+- Telefones, endereços dos pontos, remédios, alergias e tipo de sangue.
+- Um cartão na carteira de cada um e na mochila das crianças.
+# Em casa
+- Todos sabem desligar luz, água e gás.
+- A chave da grade e as lanternas têm lugar certo.
+# Treine
+- Duas vezes por ano: uma de dia, uma à noite. Acerte o que falhou.

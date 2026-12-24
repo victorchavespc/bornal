@@ -1,0 +1,29 @@
+titulo: Cuidar de doente em casa
+resumo: Um quarto, um cuidador, água aos poucos e anotação de hora em hora.
+palavras: acamado, febre, vômito, contágio, isolamento, enfermagem, escara
+consulta: 2026-12-24
+fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html
+fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+fonte: Defesa Civil Nacional, Doenças infecciosas virais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/doenas_infecciosas_virais.pdf
+fonte: Ministério da Saúde, Meningite | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/meningite
+---
+# Prepare o quarto
+1. Quarto com janela aberta e, se der, banheiro só dele.
+2. Um só cuidador, de preferência vacinado e saudável.
+3. Máscara nos dois quando a doença pega pelo ar.
+4. Copo, prato e toalha separados.
+# Todo dia
+1. Anote hora, temperatura, quanto bebeu, xixi e remédio.
+2. Ofereça água, soro ou caldo em goles pequenos.
+3. Limpe com pano úmido e troque a roupa de cama suja.
+4. Dê comida leve, com a pessoa sentada.
+5. Quem não se mexe precisa mudar de posição várias vezes ao dia, também à noite.
+# Depois de cada cuidado
+- Lave as mãos com sabão. Use luva ou saco plástico para vômito, fezes e sangue.
+- Limpe com água e sabão e depois com água sanitária diluída. Nunca misture com outro produto.
+# Ligue 192
+- Falta de ar, dor no peito, sono que não passa, confusão, convulsão.
+- Muito pouco xixi, vômito que não para, sangue nas fezes.
+- Pescoço duro com febre ou manchas vermelhas ou roxas na pele.
+# Remédio
+- Só o receitado. Confira nome, dose e hora. Não use sobra de antibiótico.

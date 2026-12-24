@@ -1,0 +1,26 @@
+titulo: Dengue
+resumo: Febre alta de repente e dor no corpo: beba muito líquido e procure o posto. Nada de AAS.
+palavras: aedes, mosquito, zika, chikungunya, dor atrás dos olhos, manchas, febre
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
+fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.html
+---
+# Faça assim
+1. Febre de 39 a 40 graus de repente, com dor no corpo, na cabeça ou atrás dos olhos: procure o serviço de saúde.
+2. Descanse e beba bastante líquido.
+3. Para dor e febre, paracetamol na dose da bula. Nunca AAS nem ibuprofeno.
+4. Fique atento quando a febre baixar, entre o 3º e o 7º dia: é quando pode piorar.
+5. Apareceu sinal de alarme: vá à urgência na hora.
+# Sinais de alarme
+- Dor forte na barriga.
+- Vômitos frequentes.
+- Tontura ou sensação de desmaio.
+- Dificuldade para respirar.
+- Sangramento no nariz, na gengiva ou nas fezes.
+- Cansaço extremo ou irritação.
+# Quem corre mais risco
+- Grávidas, crianças até 2 anos, pessoas com mais de 65 anos e doentes crônicos.
+# Para evitar
+- Tampe caixa d'água e reservatórios. Esvazie tudo que junta água. Limpe calhas e ralos.
+- Use tela nas janelas e repelente. Veja no posto se você pode tomar a vacina.

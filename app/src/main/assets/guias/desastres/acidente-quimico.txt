@@ -1,0 +1,24 @@
+titulo: Acidente químico
+resumo: Afaste-se contra o vento e para o alto. Sem saída, entre e feche tudo.
+palavras: caminhão tombado, vazamento, produto químico, amônia, cloro, nuvem, cheiro forte
+ligar: 193
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Emergência química | https://www.ready.gov/chemical
+fonte: CDC, Emergência química | https://www.cdc.gov/chemical-emergencies/response/index.html
+---
+# Na rua
+1. Afaste-se logo, indo contra o vento ou de lado, e para lugar alto.
+2. Não chegue perto do caminhão, da poça nem da nuvem, nem para filmar ou ajudar.
+3. Ligue 193. De longe, passe o número da placa laranja.
+4. De carro: vidros fechados e ventilação desligada.
+# Se mandarem ficar em casa
+1. Entre com todos e os animais. Feche portas e janelas.
+2. Desligue ar-condicionado, ventilador e exaustor.
+3. Vá para um cômodo de dentro e vede as frestas: veja o guia Vedar um cômodo.
+4. Espere a liberação e depois ventile a casa.
+# Se o produto tocou em você
+1. Tire a roupa, sem passar pelo rosto. Corte, se for camiseta.
+2. Lave com muita água e sabão, sem esfregar com força.
+3. Olho ardendo: água corrente por 15 minutos.
+4. Ponha a roupa em saco fechado, dentro de outro saco.
+5. Ligue 192 ou 0800 722 6001.

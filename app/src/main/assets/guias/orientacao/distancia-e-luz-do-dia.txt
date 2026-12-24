@@ -1,0 +1,20 @@
+titulo: Estimar distância e luz do dia
+resumo: Conte passos para medir. Cada dedo entre o sol e o horizonte vale cerca de 15 minutos de luz.
+palavras: passo, polegar, pôr do sol, quanto falta para escurecer, trovão, raio
+consulta: 2026-12-24
+fonte: Serviço Nacional de Meteorologia dos EUA, Raios | https://www.weather.gov/safety/lightning-safety
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Serviço Nacional de Parques dos EUA, Medir com as mãos | https://www.nps.gov/articles/000/lewis-and-clark-used-a-sextant-you-can-use-your-hands.htm
+---
+# Luz que resta
+1. Estique o braço com a mão deitada, na altura do horizonte.
+2. Empilhe os dedos até a parte de baixo do sol.
+3. Cada dedo são uns 15 minutos. Uma mão de 4 dedos, perto de 1 hora.
+- Comece o abrigo pelo menos 2 horas antes de escurecer. Em mata fechada e vale, escurece antes.
+- Não olhe direto para o sol.
+# Distância por passos
+- Conte seus passos em 100 metros medidos. Depois é só multiplicar.
+- Subida, areia e mato encurtam o passo: some mais.
+# Distância do raio
+- Conte os segundos entre o clarão e o trovão e divida por 3: é a distância em km.
+- Ouviu trovão, já há perigo: vá para lugar fechado.

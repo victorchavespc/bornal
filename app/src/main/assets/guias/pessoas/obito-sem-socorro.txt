@@ -1,0 +1,29 @@
+titulo: Morte sem socorro por perto
+resumo: Confirme que não respira, ligue 192, não mexa se for violenta e guarde a identidade.
+palavras: óbito, corpo, falecimento, velório, enterro, declaração, luto
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Cartilha da declaração de óbito | https://portal.cfm.org.br/wp-content/uploads/2023/01/cartilha_declaracao_obito.pdf
+fonte: Organização Pan-Americana da Saúde, Manejo de corpos | https://www.paho.org/en/health-emergencies/frequently-asked-questions-management-cadavers
+---
+# Primeiro
+1. Ligue 192 e siga o que mandarem. Na dúvida, faça massagem no peito.
+2. Anote a hora e quem estava junto.
+# Morte violenta, acidente ou suspeita
+- Não mexa no corpo nem no lugar. Afaste as pessoas e ligue 190.
+- O corpo vai para o Instituto Médico-Legal.
+# Morte por doença, em casa
+- Médico que tratava a pessoa pode dar a declaração de óbito.
+- Sem médico: o Serviço de Verificação de Óbito, ou o posto ou hospital mais perto onde ele não existe.
+- Com a declaração, registre no cartório. É ela que permite o enterro.
+# Se ninguém puder chegar
+1. Use luvas ou sacos nas mãos. Lave com sabão depois.
+2. Enrole em lençol e depois em plástico ou lona.
+3. Prenda um papel protegido, com nome, data, hora e lugar. Fotografe o rosto e objetos.
+4. Deixe no lugar mais fresco e fechado, longe de água, comida e animais.
+5. Continue tentando avisar as autoridades. Não enterre por conta própria se houver outra saída.
+# Saiba
+- Corpo de vítima de desastre não causa epidemia. O risco é sujar a água de beber: trate a água.
+- Cal e desinfetante no corpo não ajudam.
+# Quem ficou
+- Deixe a família se despedir. Para conversar: 188, o CVV, 24 horas.

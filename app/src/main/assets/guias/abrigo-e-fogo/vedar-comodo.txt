@@ -1,0 +1,24 @@
+titulo: Vedar um cômodo
+resumo: Só quando o ar lá fora está contaminado. Plástico e fita nas frestas, por poucas horas.
+palavras: gás, produto químico, fumaça, radiação, fita, plástico, lona
+ligar: 193
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Abrigo | https://www.ready.gov/shelter
+fonte: Ready.gov (Defesa Civil dos EUA), Emergência química | https://www.ready.gov/chemical
+---
+# Quando
+- Se as autoridades mandarem, ou se você vir muita sujeira ou fumaça tóxica no ar e não der para sair a tempo.
+- Contra vazamento de gás de cozinha, não vede: saia.
+# Faça assim
+1. Entre com a família e os animais. Tranque portas e janelas.
+2. Desligue ventilador, ar-condicionado e exaustor.
+3. Vá para um cômodo interno, com poucas janelas. Leve água, comida, remédios, lanterna e rádio.
+4. Cubra janelas, portas e saídas de ar com plástico grosso maior que o vão.
+5. Cole primeiro os cantos e depois as bordas com fita larga.
+6. Pano molhado embaixo da porta.
+7. Acompanhe as notícias.
+# Por pouco tempo
+- O ar acaba. Saia ou abra assim que liberarem, ou se alguém tiver dor de cabeça, tontura ou sono.
+- Não acenda vela nem fogão lá dentro.
+# Deixe pronto
+- Corte e marque os plásticos de cada janela antes de precisar.

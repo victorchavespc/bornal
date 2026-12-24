@@ -1,0 +1,31 @@
+titulo: Sangramento forte
+resumo: Aperte com força, direto no ferimento, sem parar. Braço ou perna jorrando: torniquete.
+palavras: hemorragia, sangue, corte fundo, facada, tiro, torniquete, amputação, ferida sangrando
+ligar: 192
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Ministério da Justiça, Manual de APH Tático (2025) | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/aph-tatico/manual_aluno_aph_tatico_mjsp_13-04-2025_compressed.pdf
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Sangramento | https://medlineplus.gov/ency/article/000045.htm
+---
+# Faça agora
+1. Se puder, proteja as mãos com luva ou plástico. Peça para alguém ligar 192.
+2. Aperte o ferimento com pano limpo, com força e sem parar.
+3. Se o pano encharcar, não tire: ponha outro por cima e continue apertando.
+4. Parou de sangrar? Amarre uma faixa firme sobre o pano, sem cortar a circulação.
+5. Braço ou perna jorrando, ou sangramento que não para com a pressão: use torniquete.
+6. Deite a pessoa, cubra para manter aquecida e não dê nada para comer ou beber.
+# Torniquete
+- Serve só em braço ou perna, com sangramento que ameaça a vida.
+- Coloque de 5 a 7 cm acima do ferimento, entre ele e o corpo. Nunca sobre o ferimento, cotovelo ou joelho.
+- Tire o que estiver no bolso, embaixo dele. Aperte até o sangue parar.
+- Não parou? Ponha um segundo torniquete encostado no primeiro.
+- Anote a hora em que apertou, no torniquete ou na pele da pessoa.
+- Não afrouxe. Só a equipe de saúde deve soltar.
+# Objeto cravado
+- Não tire. Ponha panos em volta para ele não se mexer e leve a pessoa ao hospital.
+# Parte amputada
+- Primeiro controle o sangramento.
+- Ponha a parte em saco plástico limpo e fechado. Coloque esse saco dentro de outro recipiente com gelo. Ela nunca deve encostar no gelo.
+- Leve junto e informe a hora do acidente.
+# Barriga aberta
+- Não empurre os órgãos para dentro. Cubra com pano limpo úmido ou plástico limpo, sem apertar.

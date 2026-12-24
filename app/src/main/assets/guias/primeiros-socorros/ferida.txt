@@ -1,0 +1,27 @@
+titulo: Ferida e infecção
+resumo: Pare o sangue, lave com água limpa, cubra. Ferida suja ou funda precisa de serviço de saúde.
+palavras: corte, machucado, arranhão, pus, tétano, curativo, prego, infeccionou
+ligar: 192
+consulta: 2026-12-24
+fonte: NHS (Reino Unido), Cortes e arranhões | https://www.nhs.uk/conditions/cuts-and-grazes/
+fonte: Ministério da Saúde, Tétano acidental | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tetano-acidental
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça assim
+1. Lave as mãos. Use luvas, se tiver.
+2. Aperte com pano limpo até parar de sangrar. Se encharcar, ponha outro por cima, sem tirar o primeiro.
+3. Corte pequeno: lave com água limpa e sabão até sair a sujeira.
+4. Seque em volta e cubra com gaze ou pano limpo.
+5. Troque o curativo sempre que molhar ou sujar.
+6. Vá ao serviço de saúde para avaliar vacina ou soro contra tétano.
+# Vá ao hospital se
+- O sangue não para ou sai em jato: veja o guia de hemorragia.
+- É funda, grande, no rosto ou na palma da mão, ou há perda de sensibilidade ou movimento.
+- Tem algo cravado: não tire. Firme com panos em volta.
+- Foi mordida de gente ou de animal.
+# Sinais de infecção
+- Inchaço, vermelhidão, dor que aumenta, pus, febre.
+# Sinais de tétano
+- Rigidez no rosto, no pescoço ou no corpo e espasmos, dias depois do ferimento: vá à emergência.
+# Parte do corpo cortada fora
+- Primeiro pare o sangue. Ponha a parte em saco plástico limpo, o saco dentro de outro com gelo, sem encostar no gelo. Anote a hora e leve junto.

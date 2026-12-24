@@ -1,0 +1,21 @@
+titulo: Enfrentar o frio
+resumo: Fique seco, use camadas, cubra a cabeça e coma. Molhado, há perigo mesmo sem frio forte.
+palavras: agasalho, camadas, geada, frente fria, cobertor, sem aquecedor
+consulta: 2026-12-24
+fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
+fonte: Ready.gov (Defesa Civil dos EUA), Frio intenso | https://www.ready.gov/winter-weather
+fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+---
+# Faça assim
+1. Troque logo a roupa molhada, de chuva ou de suor.
+2. Vista camadas folgadas em vez de uma peça grossa só.
+3. Cubra cabeça, pescoço, mãos e pés: ponha meia seca, gorro e cachecol.
+4. Junte todos em um só cômodo, o menor. Feche as frestas com pano.
+5. Forre o chão: papelão, colchão ou tapete.
+6. Beba algo morno e doce, sem álcool.
+# Quem olhar mais vezes
+- Bebês, idosos, doentes e quem dorme na rua.
+# Sinais de hipotermia
+- Tremor, confusão, fala enrolada, mãos sem jeito e sono: veja o guia de hipotermia e ligue 192.
+# Nunca
+- Não use churrasqueira, carvão, forno a gás ou fogareiro para aquecer a casa: o monóxido de carbono mata sem cheiro.

@@ -1,0 +1,20 @@
+titulo: Intoxicação
+resumo: Não provoque vômito. Ligue 192 em caso grave e 0800 722 6001 para orientação, 24 horas.
+palavras: veneno, envenenamento, produto de limpeza, soda, remédio, agrotóxico, chumbinho, planta, gás
+ligar: 192
+consulta: 2026-12-24
+fonte: Anvisa, Disque-Intoxicação | https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
+---
+# Faça agora
+1. Desmaio, falta de ar ou convulsão: ligue 192.
+2. Nos outros casos, ligue para o Disque-Intoxicação, 0800 722 6001, grátis e 24 horas.
+3. Tenha em mãos a embalagem. Diga o que foi, quanto, quando, a idade e o peso.
+4. Caiu na roupa ou na pele: tire a roupa e lave com muita água.
+5. Gás ou fumaça: abra portas e janelas e leve para o ar livre, sem se arriscar. Não acenda fogo.
+6. Desacordado, mas respirando: vire de lado. Sem respirar: RCP.
+# Não faça
+- Não provoque vômito, a não ser que o Disque-Intoxicação ou um médico mande.
+- Não dê leite, limão, vinagre nem outra coisa para cortar o veneno.
+- Não dê nada pela boca a quem está desacordado.
+- Não espere aparecer sintoma para pedir ajuda.

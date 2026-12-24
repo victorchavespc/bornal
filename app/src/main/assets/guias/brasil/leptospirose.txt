@@ -1,0 +1,22 @@
+titulo: Leptospirose
+resumo: Teve contato com água de enchente e ficou com febre e dor na panturrilha? Vá ao médico e conte.
+palavras: rato, urina de rato, enchente, lama, dor na batata da perna, febre, pele amarela
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Leptospirose | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/l/leptospirose
+---
+# Faça assim
+1. Febre depois de contato com enchente, lama ou esgoto: procure o serviço de saúde.
+2. Conte que teve esse contato. O tratamento começa já na suspeita.
+3. Pele amarelada, tosse, falta de ar, pouca urina ou sangramento: vá ao hospital na hora.
+4. Não tome remédio por conta própria.
+# Sinais do começo
+- Febre, dor de cabeça, falta de apetite, enjoo.
+- Dor muscular, principalmente na panturrilha.
+# Limpar depois da enchente
+- Use botas e luvas de borracha, ou sacos plásticos duplos amarrados nas mãos e nos pés.
+- Tire a lama e lave. Depois, passe a mistura de 2 xícaras de chá (400 ml) de água sanitária em 20 litros de água.
+- Jogue fora comida que encostou na água da enchente.
+# Para evitar
+- Não deixe criança brincar na água de enchente.
+- Guarde comida e lixo bem fechados e tape frestas, para não atrair ratos.

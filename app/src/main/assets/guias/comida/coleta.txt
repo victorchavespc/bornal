@@ -1,0 +1,27 @@
+titulo: Coletar comida no mato
+resumo: Só coma planta que você conhece com certeza. Cogumelo, nunca.
+palavras: planta comestível, fruta, cogumelo, insetos, taioba, mandioca brava, PANC
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Anvisa, Disque-Intoxicação | https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao
+fonte: Embrapa, Mandioca-brava | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/409608/1/Doc290.pdf
+---
+# Regra
+- Não conhece com certeza? Não coma. Animal comer não prova nada.
+- Cogumelo, nunca: o veneno pode aparecer dias depois, sem volta.
+# Fuja de planta com
+- Leite ou seiva leitosa.
+- Cheiro de amêndoa amarga.
+- Gosto amargo ou que arde.
+- Sementes em vagem que você não conhece, frutinha branca ou amarela desconhecida.
+# Plantas que confundem
+- Mandioca-brava parece a mansa e tem veneno. Só coma a que alguém da região garante, nunca crua.
+# Colher
+- Longe de beira de estrada, lavoura com veneno e água suja.
+- Lave bem e cozinhe.
+- Nada mofado nem começando a estragar.
+# Bichos
+- Gafanhoto, cupim, formiga e larva de tronco podre: tire asas e pernas e cozinhe.
+- Fuja dos coloridos, peludos, de cheiro forte e dos que picam. Sapo também não.
+# Passou mal
+- Ligue 0800 722 6001, leve um pedaço da planta e não provoque vômito.

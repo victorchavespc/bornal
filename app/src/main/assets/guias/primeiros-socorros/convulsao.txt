@@ -1,0 +1,24 @@
+titulo: Convulsão
+resumo: Proteja a cabeça, vire de lado e marque o tempo. Nada na boca e não segure a pessoa.
+palavras: ataque epilético, epilepsia, crise, tremores, se debatendo, espuma na boca
+ligar: 192
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: CDC, Primeiros socorros em convulsões | https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html
+---
+# Faça agora
+1. Marque a hora. A maioria das crises passa em poucos minutos.
+2. Afaste móveis e objetos duros. Ponha algo macio sob a cabeça.
+3. Afrouxe o que aperta o pescoço e tire os óculos.
+4. Vire a pessoa de lado com cuidado, para a saliva sair.
+5. Fique ao lado até ela acordar por completo. Fale com calma e não deixe levantar antes disso.
+# Ligue 192 se
+- Durar mais de 5 minutos ou vier outra crise em seguida.
+- For a primeira crise da vida.
+- A pessoa não acordar, respirar mal ou tiver se machucado.
+- Acontecer na água, em grávida ou em pessoa com diabetes.
+# Não faça
+- Não ponha nada na boca, nem dedo, nem pano, nem colher.
+- Não segure os braços e as pernas.
+- Não dê água, comida nem remédio, e não dê nada para cheirar.
+- Não faça RCP enquanto ela se debate.

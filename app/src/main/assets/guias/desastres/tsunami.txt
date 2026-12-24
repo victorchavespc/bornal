@@ -1,0 +1,25 @@
+titulo: Tsunami
+resumo: Mar recuou de repente ou a terra tremeu na praia? Suba já, sem esperar aviso.
+palavras: maremoto, onda gigante, praia, litoral, mar recuou
+ligar: 193
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Tsunami | https://www.ready.gov/tsunamis
+fonte: Serviço Nacional de Meteorologia dos EUA, Tsunami | https://www.weather.gov/safety/tsunami-during
+---
+# Sinais
+- Tremor forte ou longo perto do mar.
+- Mar que recua e mostra o fundo, ou que sobe de repente.
+- Barulho forte vindo do mar.
+# Faça agora
+1. Saia da praia na hora, a pé se houver trânsito.
+2. Suba: 30 metros de altura ou o mais longe do mar que der.
+3. Siga as placas de fuga, se houver.
+4. Leve só gente. Não volte para buscar nada.
+5. Fique no alto até as autoridades liberarem: vêm várias ondas, por horas, e a primeira pode não ser a maior.
+# Na água
+- Agarre algo que flutua.
+- De barco, em alto-mar: vá para mais longe da costa.
+# Depois
+- Longe de água parada, fio caído e prédio danificado.
+# No Brasil
+- É muito raro. Vale para o litoral e para viagem.

@@ -1,0 +1,23 @@
+titulo: Estoque para 2 semanas
+resumo: Compre um pouco a mais do que a família já come. Rode: o mais velho sai primeiro.
+palavras: despensa, mantimentos, lata, arroz, feijão, validade, emergência
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+---
+# Faça assim
+1. Anote o que a família come em 3 dias.
+2. Multiplique por 5: dá para 2 semanas, com folga.
+3. Compre aos poucos, um item a mais por feira.
+4. Escreva a validade bem grande. O novo vai para trás.
+5. Registre em Mantimentos, no Bornal: ele avisa o vencimento e os dias que restam.
+# O que não precisa cozinhar
+- Sardinha, atum, carne, milho, feijão e legumes em lata. Abridor manual.
+- Leite em pó ou de caixa, biscoito, farinha, rapadura, castanha, pasta de amendoim, fruta seca e aveia.
+# O que precisa de fogo e água
+- Arroz, feijão, macarrão, cuscuz e café. Some a água do cozimento na sua reserva.
+# Não esqueça
+- Fórmula e papinha do bebê, dieta de doente, ração do animal.
+- Sal, açúcar, óleo e algo gostoso, que ajuda o ânimo.
+# Guardar
+- Lugar seco, fresco e escuro, em pote ou lata que feche bem, fora do chão.

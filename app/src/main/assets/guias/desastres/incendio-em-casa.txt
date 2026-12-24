@@ -1,0 +1,28 @@
+titulo: Incêndio em casa
+resumo: Saia abaixado, feche a porta e ligue 193 de fora. Não volte por nada.
+palavras: fogo, fumaça, panela, óleo, extintor, roupa pegando fogo, prédio
+ligar: 193
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.gov/home-fires
+fonte: Corpo de Bombeiros da Bahia, Segurança em casa | https://www.ba.gov.br/bombeiros/ambientes-domesticos
+fonte: Corpo de Bombeiros de Massachusetts (EUA), Segurança ao cozinhar | https://www.mass.gov/doc/cooking-safety-portuguese/download
+fonte: Corpo de Bombeiros do Paraná, Uso de extintores | https://www.parana.pr.gov.br/aen/Noticia/Bombeiros-orientam-populacao-sobre-uso-correto-de-extintores-de-incendio
+---
+# Faça agora
+1. Grite para todos saírem.
+2. Ande abaixado, com a boca coberta: a fumaça sobe e mata antes do fogo.
+3. Encoste as costas da mão na porta. Quente? Use outra saída.
+4. Saia, feche a porta atrás de você e use a escada, nunca o elevador.
+5. De fora, ligue 193. Diga se falta alguém e onde está.
+# Se não puder sair
+1. Feche a porta e tape as frestas com pano, molhado se der.
+2. Vá para a janela, acene com pano claro ou lanterna e ligue 193.
+# Roupa pegando fogo
+- Pare, deite, cubra o rosto e role. Nos outros, abafe com cobertor.
+# Panela com óleo
+1. Desligue o fogo e tampe a panela. Não mexa nela até esfriar.
+2. Nunca jogue água: o fogo explode para cima.
+# Fogo pequeno
+- Só use extintor se a saída estiver às suas costas. Em fio ou aparelho, desligue a chave geral; não use água.
+# Antes que aconteça
+- Combine duas saídas por cômodo e um ponto de encontro. Deixe a chave da grade à mão.

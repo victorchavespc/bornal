@@ -1,0 +1,21 @@
+titulo: Fratura, luxação e torção
+resumo: Não tente pôr no lugar. Imobilize do jeito que está, incluindo a articulação de cima e a de baixo.
+palavras: osso quebrado, quebrou o braço, perna quebrada, entorse, torção, tala, tipoia, deslocou
+ligar: 192
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Fraturas | https://medlineplus.gov/ency/article/000001.htm
+---
+# Faça agora
+1. Deixe a pessoa parada. Ligue 192 se for perna, quadril, coluna, ou se o osso apareceu.
+2. Osso à mostra: cubra com pano limpo, sem empurrar nem lavar por dentro. Se sangrar, aperte em volta.
+3. Ponha uma tala firme, como papelão, revista enrolada ou madeira, com pano por dentro. Ela deve passar da articulação de cima e da de baixo.
+4. Amarre sem apertar. Braço: apoie em tipoia feita com pano ou camisa.
+5. Confira a ponta do membro: aperte a unha, ela deve voltar a ficar rosada em cerca de 2 segundos. Se ficar pálida, fria ou dormente, afrouxe.
+6. Gelo enrolado em pano ajuda na dor e no inchaço.
+7. Leve ao hospital.
+# Longe de socorro
+- Se a ponta do membro está fria, pálida ou sem sensibilidade e o socorro vai demorar, alinhar com cuidado para a posição natural pode salvar o membro. Só faça nesse caso.
+# Não faça
+- Não puxe nem teste se o osso mexe.
+- Não mova quem machucou quadril, coxa ou coluna, a não ser por perigo.

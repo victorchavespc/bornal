@@ -1,0 +1,27 @@
+titulo: Rádio
+resumo: O rádio a pilha funciona quando tudo cai. AM vai longe à noite; FM serve para a cidade.
+palavras: AM, FM, PX, radioamador, walkie-talkie, pilha, notícias
+consulta: 2026-12-24
+fonte: Anatel, Rádio do Cidadão | https://www.gov.br/pt-br/servicos/obter-servico-radio-do-cidadao
+fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+---
+# Para ouvir
+- Tenha rádio AM e FM a pilha ou manivela, com pilhas de reserva.
+- O fone de ouvido com fio serve de antena para o rádio FM de alguns celulares.
+- De noite, procure AM: chega de outros estados.
+- Ouça 10 minutos por hora e desligue.
+# Para falar
+- Rádio portátil de brinquedo ou de passeio: de algumas centenas de metros a poucos quilômetros. Prefira o alto do morro.
+- Rádio do Cidadão, o PX: não paga taxa, mas exige um cadastro simples na Anatel.
+- Radioamador: exige prova e licença. Alcança o mundo e ajuda em desastres.
+# Combine antes
+1. Um canal e um canal reserva.
+2. Horários fixos, como de hora em hora.
+3. Um nome curto para cada pessoa.
+# Como falar
+1. Aperte, espere 1 segundo e fale devagar.
+2. Diga: quem chama, onde está, o que precisa.
+3. Diga "câmbio" e solte o botão.
+# Emergência
+- Qualquer pessoa em perigo pode pedir socorro pelo rádio que tiver.

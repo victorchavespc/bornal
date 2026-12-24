@@ -1,0 +1,23 @@
+titulo: Kit de primeiros socorros
+resumo: O que ter em casa, no carro e na mochila. Confira a validade a cada 6 meses.
+palavras: caixa de primeiros socorros, farmácia, curativo, gaze, luvas, torniquete
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Kit de primeiros socorros | https://medlineplus.gov/ency/article/001958.htm
+fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+---
+# Curativos
+- Gaze esterilizada, ataduras, esparadrapo e curativos prontos de vários tamanhos.
+- Bandagem triangular, que serve de tipoia.
+- Soro fisiológico e sabão.
+- Torniquete comercial, se você treinou como usar.
+# Instrumentos
+- Luvas descartáveis, máscara, tesoura e pinça.
+- Termômetro, lanterna, manta térmica e saco plástico limpo.
+# Remédios
+- Os de uso contínuo da família, com receita, e para vários dias.
+- Sais de reidratação, remédio para dor e febre e antialérgico que a família já usa.
+# Junto do kit
+- Telefones de emergência, alergias, doenças e tipo de sangue de cada um. A ficha médica do Bornal guarda isso.
+# Cuidados
+- Guarde em lugar seco, fora do alcance de crianças, e diga a todos onde está.
+- Confira a validade a cada 6 meses e reponha o que usar.

@@ -1,0 +1,27 @@
+titulo: Mochila de emergência
+resumo: Uma por pessoa, pronta na porta, com o que segura 3 dias. Que você consiga carregar.
+palavras: kit, bolsa, 72 horas, sair de casa, evacuação, lista
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+---
+# Dentro
+- Água: o que conseguir levar, e pastilha ou hipoclorito para tratar mais.
+- Comida pronta para 3 dias e abridor de lata.
+- Remédios de uso contínuo, receita e kit de primeiros socorros.
+- Documentos em saco plástico e dinheiro em notas pequenas.
+- Lanterna, pilhas, rádio, apito, carregador portátil e cabo.
+- Uma troca de roupa, agasalho, capa de chuva, meia e sapato fechado.
+- Manta, saco de lixo grosso, corda e fita larga.
+- Sabão, papel, absorvente, escova de dentes e máscara.
+- Canivete, isqueiro, papel, caneta e mapa da região.
+# Para quem precisa
+- Bebê: fórmula, mamadeira, fralda, pomada e manta.
+- Idoso: fralda, óculos reserva, bengala e pilha do aparelho de ouvido.
+- Animal: ração, coleira, guia e carteira de vacina.
+# Peso
+- Teste andando meia hora. Pesou, tire.
+# A cada 6 meses
+1. Troque água, comida e remédio perto de vencer.
+2. Teste lanterna e bateria.
+3. Troque a roupa das crianças que cresceram.

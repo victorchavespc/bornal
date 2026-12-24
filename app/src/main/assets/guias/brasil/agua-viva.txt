@@ -1,0 +1,18 @@
+titulo: Água-viva e caravela
+resumo: Saia da água, use vinagre e compressa fria. Nada de água doce, urina ou esfregar.
+palavras: caravela, queimadura no mar, praia, tentáculo, medusa
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Água-viva | https://medlineplus.gov/ency/article/002845.htm
+---
+# Faça agora
+1. Saia da água.
+2. Aplique bastante vinagre por pelo menos 30 segundos. Sem vinagre, lave com água do mar.
+3. Tire com cuidado os tentáculos que sobraram, sem esfregar nem raspar.
+4. Não encoste neles com a mão nua.
+5. Ponha compressa fria, sem encostar gelo na pele.
+6. Falta de ar, vômito, desmaio, dor no peito ou área grande queimada: ligue 192.
+# Não faça
+- Não use água doce, urina, álcool nem gelo direto na pele.
+- Não esfregue areia nem toalha.

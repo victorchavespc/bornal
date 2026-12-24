@@ -1,0 +1,21 @@
+titulo: Crise de asma
+resumo: Sente a pessoa, use a bombinha de alívio: 1 jato por vez, até 10. Sem melhora, ligue 192.
+palavras: asma, bombinha, falta de ar, chiado, bronquite, salbutamol, espaçador
+ligar: 192
+consulta: 2026-12-24
+fonte: NHS (Reino Unido), Crise de asma | https://www.nhs.uk/conditions/asthma/asthma-attack
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Asma | https://medlineplus.gov/ency/article/000141.htm
+---
+# Faça agora
+1. Sente a pessoa com as costas retas e mantenha a calma.
+2. Use a bombinha de alívio dela: 1 jato a cada 30 a 60 segundos até melhorar, no máximo 10 jatos. Agite entre os jatos e use espaçador, se tiver.
+3. Ligue 192 se não melhorar depois da dose máxima, se piorar a qualquer momento ou se não houver bombinha.
+4. Sem melhora em 10 minutos e sem socorro: repita a mesma dose.
+5. Se parar de responder e de respirar normalmente, comece a RCP.
+# Atenção
+- Se a pessoa tem um plano feito pelo médico, siga o plano dela.
+- Algumas bombinhas servem para prevenir e para aliviar. Nelas o limite é outro: até 6 jatos, 1 a cada 1 a 3 minutos.
+# Sinais de que é grave
+- Lábios ou rosto azulados.
+- Não consegue falar por falta de ar.
+- Sonolência ou confusão.

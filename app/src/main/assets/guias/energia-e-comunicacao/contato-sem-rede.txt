@@ -1,0 +1,21 @@
+titulo: Contato com a rede fora
+resumo: SMS passa quando ligação não passa. Combine antes um parente de longe e um lugar.
+palavras: sem sinal, SMS, ligação, família, bilhete, ponto de encontro, alerta
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
+fonte: Ready.gov (Defesa Civil dos EUA), Terremoto | https://www.ready.gov/earthquakes
+fonte: Governo Federal, Alertas de desastres por SMS, WhatsApp e Telegram | https://www.gov.br/pt-br/servicos/solicitar-cadastro-para-recebimento-de-avisos-e-alertas-de-desastres
+---
+# Faça agora
+1. Mande SMS curto: "Estou bem, na casa da Ana, saio às 14h".
+2. Não ligue várias vezes: isso ocupa a rede e gasta bateria.
+3. Fale com o contato de fora da cidade. Ele repassa a todos.
+4. Suba para lugar alto ou aberto e tente outra vez.
+5. Emergência: ligue 190, 192 ou 193 mesmo que apareça "sem serviço": o aparelho tenta outra operadora.
+# Sem rede nenhuma
+- Vá ao ponto de encontro combinado.
+- Deixe bilhete dentro de casa, em lugar combinado: quem, para onde, quando.
+- Wi-Fi do vizinho, da igreja ou do posto de saúde pode ter outra operadora.
+# Antes que aconteça
+- Receba os alertas da Defesa Civil: mande SMS com seu CEP para 40199. É de graça.
+- Os alertas mais graves chegam sozinhos em celulares recentes, com som alto.

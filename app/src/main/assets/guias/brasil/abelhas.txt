@@ -1,0 +1,26 @@
+titulo: Ataque de abelhas
+resumo: Vá para um lugar fechado e feche tudo. Raspe os ferrões, não use pinça.
+palavras: enxame, ferroada, marimbondo, vespa, picada de abelha, alergia
+ligar: 193
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas
+fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Corpo de Bombeiros do Paraná, Ataques de abelhas | https://www.parana.pr.gov.br/aen/Noticia/Com-primavera-Bombeiros-alertam-sobre-cuidados-para-evitar-ataques-de-abelhas
+---
+# Faça agora
+1. Afaste-se rápido e entre em lugar fechado, como casa ou carro. Feche portas e janelas.
+2. Tire os ferrões raspando com uma lâmina ou cartão, logo nos primeiros minutos. Eles continuam soltando veneno.
+3. Lave com água e sabão. Tire anéis.
+4. Ponha compressa fria.
+5. Muitas picadas, picada na boca ou garganta, ou qualquer sinal de alergia: ligue 192.
+# Sinais de alergia grave
+- Falta de ar, chiado, inchaço no rosto, na língua ou na garganta.
+- Manchas e coceira pelo corpo todo, tontura, desmaio.
+- Veja o guia de alergia grave.
+# Muitas picadas
+- São graves mesmo em quem não é alérgico. Podem afetar os rins e os músculos. Vá ao hospital.
+# Não faça
+- Não use pinça: ela aperta a bolsa e injeta mais veneno.
+- Não mexa na colmeia. Chame os bombeiros (193) ou um apicultor.
+# Para evitar
+- Cuidado ao cortar grama ou podar árvore: barulho de motor, perfume forte e roupa preta ou azul-marinho irritam as abelhas.

@@ -1,0 +1,26 @@
+titulo: Parto de emergência
+resumo: Ligue 192. Lave as mãos, apoie a cabeça do bebê sem puxar, seque, aqueça no peito da mãe.
+palavras: nascimento, grávida, contração, bolsa estourou, bebê nascendo, cordão umbilical, placenta
+ligar: 192
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Se não der tempo de chegar
+1. Ligue 192 e deixe no viva-voz. Sinais de que vai nascer: 2 ou 3 contrações fortes em 10 minutos, vontade de fazer força ou de evacuar ou a cabeça aparecendo.
+2. Lave bem as mãos e use luvas, se houver. Separe panos limpos e secos.
+3. Deite a mãe com as costas um pouco elevadas, joelhos dobrados e afastados. Cuide da privacidade.
+4. Na contração, ela faz força sem prender o ar. No intervalo, respira devagar e fundo.
+5. Apoie a cabeça do bebê com a mão, para não sair de uma vez. Nunca puxe.
+6. Cordão no pescoço: passe com cuidado por cima da cabeça.
+7. Segure firme: o bebê sai escorregadio. Limpe o rosto, seque e ponha sobre a mãe, coberto, com a cabeça protegida.
+8. Se não chorar, esfregue as costas e a sola dos pés. Se não respirar, comece a RCP de bebê.
+9. Não corte o cordão se o socorro estiver chegando.
+10. A placenta sai sozinha, em geral em até 30 minutos. Não puxe o cordão. Guarde-a em saco plástico e leve junto.
+11. Massageie devagar a barriga da mãe, abaixo do umbigo, e incentive a amamentação. Sangramento forte: ligue 192 de novo.
+# Se for preciso cortar o cordão
+- Só se o hospital estiver a mais de 30 minutos e o cordão já não pulsar.
+- Amarre com fio limpo a uns 8 cm da barriga do bebê e de novo 4 cm adiante. Corte entre os dois nós com lâmina esterilizada.
+- Não solte o nó do lado do bebê.
+# Não faça
+- Não faça toque nem ponha a mão dentro da mãe.
+- Não tire a camada branca que cobre a pele do bebê.

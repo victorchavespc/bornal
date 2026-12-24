@@ -1,0 +1,26 @@
+titulo: Vendaval, tornado e granizo
+resumo: Fique dentro de construção firme, longe de janelas. Ao ar livre, deite numa vala e proteja a cabeça.
+palavras: vento forte, ventania, tornado, ciclone, telhado, destelhamento, pedra de gelo, granizo, árvore caída
+ligar: 193
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Vendaval | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/vendaval.pdf
+fonte: Defesa Civil Nacional, Tornado | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/tornado.pdf
+fonte: Defesa Civil Nacional, Granizo | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/granizo.pdf
+---
+# Durante
+1. Entre em uma construção resistente e feche bem portas e janelas.
+2. Desligue os aparelhos elétricos e feche o gás e a água.
+3. Fique onde está até o vento diminuir. Ajude quem precisa.
+4. Ao ar livre e sem abrigo firme, deite em uma vala ou depressão do terreno e proteja a cabeça.
+5. Não se abrigue debaixo de árvore, cobertura metálica ou telhado frágil.
+6. Não pare o carro perto de árvore, torre de transmissão ou placa.
+# Depois
+- Não toque em fio caído nem em nada encostado nele. Avise a Defesa Civil (199) ou os bombeiros (193).
+- Se sentir cheiro de gás, saia de casa.
+- Se o telhado parecer que vai ceder, saia e avise as autoridades.
+- Não suba em telhado molhado. O granizo deixa o chão escorregadio.
+# Antes da temporada de vento
+- Revise o madeiramento do telhado.
+- Pode as árvores do terreno e mantenha-as longe da rede elétrica.
+- Não deixe objetos soltos no quintal nem coisas pesadas em prateleiras altas.
+- Guarde documentos em saco plástico fechado.

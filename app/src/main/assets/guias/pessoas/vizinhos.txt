@@ -1,0 +1,23 @@
+titulo: Vizinhos
+resumo: Quem chega primeiro é o vizinho. Conheça 5 casas e saiba quem precisa de ajuda.
+palavras: rua, prédio, condomínio, comunidade, ajuda, grupo, mutirão
+consulta: 2026-12-24
+fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Pessoas com deficiência | https://www.ready.gov/people-disabilities
+fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.pr.gov.br/sites/conseg/arquivos_restritos/files/migrados/File/CARTILHA_SEGURANCA_RESIDENCIAL.pdf
+---
+# Prepare
+1. Conheça as 5 casas mais perto: nome e telefone.
+2. Anote quem mora só, tem bebê, usa cadeira de rodas ou depende de aparelho.
+3. Descubra quem é enfermeiro, eletricista, pedreiro ou tem barco, gerador e rádio.
+4. Combine um sinal: apito, sino ou pano na janela.
+5. Marque um ponto de encontro da rua.
+# Na hora
+1. Bata em cada porta e marque quem respondeu.
+2. Dividam: feridos, água, comida, crianças, vigia e notícia.
+3. Uma pessoa só liga para o socorro e conta tudo de uma vez.
+4. Juntem comida que vai estragar e cozinhem juntos.
+# Notícia
+- Um quadro na entrada, com data e hora, vale mais que boato.
+# Cuidado
+- Não entre em casa rachada, água correndo ou fogo para salvar coisas.

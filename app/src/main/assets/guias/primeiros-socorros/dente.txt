@@ -1,0 +1,19 @@
+titulo: Dente quebrado ou arrancado
+resumo: Segure pela coroa, não esfregue, recoloque ou guarde no leite, e corra para o dentista.
+palavras: dentista, dente caiu, boca, dor de dente, gengiva
+consulta: 2026-12-24
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Dente quebrado ou arrancado | https://medlineplus.gov/ency/article/000058.htm
+---
+# Dente permanente que saiu inteiro
+1. Ache o dente e segure pela parte branca, nunca pela raiz.
+2. Se estiver sujo, enxágue de leve com soro fisiológico ou água limpa, sem esfregar.
+3. Com a pessoa acordada e calma, recoloque no lugar e peça para morder uma gaze de leve.
+4. Não deu para recolocar? Guarde em leite ou soro fisiológico.
+5. Vá ao dentista imediatamente: quanto mais rápido, maior a chance de salvar.
+# Dente quebrado
+- Guarde o pedaço em soro ou água limpa e leve ao dentista: às vezes dá para colar.
+- Aperte uma gaze se sangrar e use compressa fria por fora da bochecha.
+# Atenção
+- Dente de leite não se recoloca.
+- Pancada forte no rosto com desmaio, vômito ou mandíbula torta: trate como pancada na cabeça e ligue 192.

@@ -1,0 +1,25 @@
+titulo: Pandemia
+resumo: Doente fica em casa e separado. Máscara, mão lavada, janela aberta e vacina.
+palavras: vírus, covid, gripe, epidemia, quarentena, isolamento, máscara
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Doenças infecciosas virais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/doenas_infecciosas_virais.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Pandemia | https://www.ready.gov/pandemic
+fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html
+---
+# Faça assim
+1. Lave as mãos com água e sabão por 20 segundos.
+2. Use máscara bem ajustada em lugar público, fechado ou com doentes.
+3. Abra janelas. Evite aglomeração.
+4. Não divida copo, talher nem toalha.
+5. Tome as vacinas do calendário.
+# Se ficar doente
+1. Fique em casa, longe dos outros, em quarto separado se der.
+2. Volte à rotina só depois de 24 horas sem febre, sem remédio para febre, e melhorando.
+3. Nos 5 dias seguintes, use máscara perto dos outros.
+# Procure ajuda: 192
+- Falta de ar, dor no peito, lábio roxo, confusão ou sonolência forte.
+# Em casa
+- Tenha 2 semanas de comida, água, remédio de uso contínuo e sabão. Compre aos poucos.
+- Combine quem cuida das crianças e dos idosos se você adoecer.
+# Boato mata
+- Remédio milagroso não existe. Confira no Ministério da Saúde: 136.

@@ -1,0 +1,26 @@
+titulo: Estado de choque
+resumo: Pele pálida, fria e suada, pulso rápido e fraco, confusão: ligue 192, deite e aqueça.
+palavras: choque circulatório, pressão baixa, pálido, suor frio, queda de pressão, fraqueza
+ligar: 192
+consulta: 2026-12-24
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Choque | https://medlineplus.gov/ency/article/000039.htm
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça agora
+1. Ligue 192.
+2. Se houver sangramento, aperte com força para parar.
+3. Deite a pessoa de costas. Sem lesão na cabeça, pescoço, coluna ou perna, eleve as pernas cerca de 30 cm.
+4. Se levantar as pernas doer, deixe-a deitada e reta.
+5. Afrouxe roupa apertada e cubra com cobertor ou casaco.
+6. Se vomitar ou babar, vire de lado. Com suspeita de lesão na coluna, vire cabeça, pescoço e corpo juntos, em bloco.
+7. Olhe a respiração a cada 5 minutos. Se parar, comece a RCP.
+# Sinais
+- Pele pálida, fria e úmida, lábios ou unhas arroxeados.
+- Pulso rápido e fraco, respiração curta.
+- Agitação, confusão, tontura ou desmaio.
+- Pouca ou nenhuma urina.
+# Não faça
+- Não dê comida nem bebida.
+- Não espere piorar para pedir ajuda.
+# O que costuma causar
+Sangramento por fora ou por dentro, desidratação, infecção grave, alergia grave e problema no coração.

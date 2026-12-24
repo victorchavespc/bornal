@@ -1,0 +1,24 @@
+titulo: Overdose
+resumo: Não acorda e respira pouco: ligue 192, vire de lado e fique junto. Sem respirar, RCP.
+palavras: droga, opioide, morfina, fentanil, calmante, álcool, bebida demais, naloxona
+ligar: 192
+consulta: 2026-12-24
+fonte: CDC, Como reverter overdose | https://www.cdc.gov/overdose-prevention/reversing-overdose/about-naloxone.html
+fonte: CDC, Naloxona | https://www.cdc.gov/stop-overdose/caring/naloxone.html
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
+---
+# Faça agora
+1. Ligue 192 e diga o que a pessoa usou, se souber.
+2. Tente mantê-la acordada e respirando.
+3. Vire de lado, para não engasgar.
+4. Se houver naloxona, use. Espere 2 a 3 minutos e dê outra dose se a respiração não voltar ao normal.
+5. Se não respira, faça RCP.
+6. Fique junto até o socorro chegar.
+# Sinais
+- Não acorda.
+- Respiração lenta ou fraca, com ronco ou engasgo.
+- Pupilas muito pequenas, que não reagem à luz.
+- Pele fria, pálida ou azulada.
+# Não faça
+- Não provoque vômito nem dê comida, café ou bebida.
+- Não deixe dormindo sozinho para ver se passa.

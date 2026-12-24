@@ -1,0 +1,22 @@
+titulo: Comida sem geladeira
+resumo: Porta fechada: 4 horas na geladeira, 48 no congelador cheio, 24 no meio cheio.
+palavras: faltou luz, freezer, estragou, carne, leite, validade, queda de energia
+consulta: 2026-12-24
+fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
+fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+---
+# Quanto dura com a porta fechada
+- Geladeira: 4 horas.
+- Congelador cheio: 48 horas. Pela metade: 24 horas.
+# Faça assim
+1. Não abra a porta. Anote a hora em que a luz caiu.
+2. Coma primeiro o que está na geladeira, depois o do congelador, por fim o seco e enlatado.
+3. Passou de 4 horas: ponha carne, leite e sobras em caixa térmica com gelo.
+4. Congelado que ainda tem cristais de gelo pode voltar ao congelador ou ser cozido.
+# Jogue fora
+- Carne, peixe, ovo, leite, sobras e fruta cortada que ficaram mais de 4 horas sem frio, ou 2 horas fora da geladeira.
+- O que tem cheiro, cor ou textura estranha.
+- Lata estufada, amassada na emenda, enferrujada ou que espirra ao abrir.
+- O que encostou em água de enchente, mesmo com tampa de rosca.
+# Nunca
+- Não prove para saber se está bom. Na dúvida, jogue fora: comida estragada pode parecer normal.

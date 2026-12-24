@@ -1,0 +1,22 @@
+titulo: Tempestade solar
+resumo: Não machuca você no chão, mas pode derrubar luz, GPS e rádio. Aja como em apagão.
+palavras: sol, erupção solar, GPS falhou, satélite, apagão, aurora
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
+fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+---
+# O que pode falhar
+- Energia elétrica, GPS, satélite, internet, rádio e celular, por horas ou dias.
+- Sem luz, param também água, posto, banco e geladeira.
+# Se houver aviso
+1. Carregue celular, bateria e lanternas.
+2. Encha água e o tanque do carro.
+3. Tenha dinheiro em nota e remédios.
+4. Desligue da tomada o que for delicado.
+# Durante
+1. Gaste pouca luz, para não derrubar a rede.
+2. Ligue só em emergência.
+3. Não confie no GPS: compare com o mapa, a bússola e o que você vê.
+4. Ouça o rádio.
+# Não precisa
+- Não é preciso se esconder: o ar e o campo da Terra protegem quem está no chão.

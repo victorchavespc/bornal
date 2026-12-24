@@ -1,0 +1,23 @@
+titulo: Sinalizar para o resgate
+resumo: Três de qualquer coisa é socorro: 3 apitos, 3 fogos. De dia, espelho. À noite, luz em SOS.
+palavras: SOS, espelho, fumaça, apito, helicóptero, avião, sinal, socorro
+ligar: 193
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
+---
+# Sinais que todos conhecem
+- Apito: 3 sopros, pausa, repete.
+- SOS em luz: 3 curtos, 3 longos, 3 curtos. O Bornal faz isso com a lanterna, a tela e o som.
+- Três fogueiras em triângulo, em lugar limpo e sem risco de incêndio.
+# De dia
+1. Vá para lugar aberto e alto.
+2. Use espelho, CD ou tela apagada para jogar o reflexo do sol na direção do avião ou barco.
+3. Estenda roupa ou lona de cor forte.
+4. Fumaça clara aparece no mato verde: ponha folha verde na brasa. Fumaça escura, no chão claro: use borracha ou óleo.
+# Letras no chão
+- Cada traço com 1 metro de largura e 6 metros ou mais de comprimento, de cor diferente do chão.
+- V: preciso de ajuda. X: preciso de médico. Seta: fui nesta direção.
+# Quando o helicóptero vier
+- Braços abertos para cima, em Y: sim, preciso de ajuda. Um braço para cima e outro para baixo, em N: não preciso.
+- Prenda tudo que possa voar. Só chegue perto pela frente e quando a tripulação chamar.

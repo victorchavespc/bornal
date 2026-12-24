@@ -1,0 +1,17 @@
+titulo: Achar o sul pelo Cruzeiro do Sul
+resumo: Estique o braço maior da cruz 4 vezes e meia na direção do pé e desça reto até o horizonte.
+palavras: estrelas, noite, constelação, céu, crux, sem bússola
+consulta: 2026-12-24
+fonte: Universidade Federal do Pampa, Produto educacional de Astronomia | https://repositorio.unipampa.edu.br/bitstream/riu/8364/2/produtoeducacionalamj__1___2_.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Faça assim
+1. Ache a cruz: quatro estrelas fortes e uma quinta mais fraca. Perto dela, duas estrelas muito brilhantes apontam para o topo da cruz.
+2. Imagine a linha do braço maior, da cabeça para o pé.
+3. Prolongue essa linha, a partir do pé, 4 vezes e meia o tamanho do braço.
+4. Desse ponto, desça reto até o horizonte. Ali é o sul.
+5. Marque um ponto no chão ou na paisagem, para usar de dia.
+# Cuidado com a falsa cruz
+- É maior, mais fraca, não tem a quinta estrela nem as duas guias ao lado.
+# Se não achar
+- De setembro a dezembro o Cruzeiro fica baixo ou escondido no começo da noite. O mapa do céu do Bornal mostra onde ele está agora.

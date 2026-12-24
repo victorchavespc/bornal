@@ -1,0 +1,23 @@
+titulo: AVC (derrame)
+resumo: Boca torta, braço fraco ou fala enrolada de repente: ligue 192 e anote a hora em que começou.
+palavras: derrame, boca torta, fala enrolada, fraqueza de um lado, paralisia, formigamento, dor de cabeça súbita
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidente Vascular Cerebral | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça agora
+1. Peça para sorrir, levantar os dois braços e repetir uma frase. Boca torta, braço que cai ou fala enrolada: suspeite de AVC.
+2. Ligue 192 ou 193, ou leve imediatamente a um hospital. Cada minuto conta.
+3. Anote a hora em que os sinais começaram: o tratamento depende disso.
+4. Deite com a cabeça e os ombros um pouco elevados. Se vomitar ou desmaiar respirando, vire de lado.
+5. Se parar de respirar, comece a RCP.
+# Sinais, sempre de repente
+- Fraqueza ou formigamento em um lado do corpo: rosto, braço ou perna.
+- Confusão, dificuldade para falar ou entender.
+- Perda de visão em um olho ou nos dois.
+- Tontura, perda de equilíbrio, dificuldade para andar.
+- Dor de cabeça muito forte, sem causa aparente.
+# Não faça
+- Não dê comida, bebida nem remédio: a pessoa pode engasgar.
+- Não espere os sinais passarem, mesmo que melhorem.

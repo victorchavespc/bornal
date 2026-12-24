@@ -1,0 +1,20 @@
+titulo: SOS por satélite
+resumo: Não conte com o celular. Quem vai longe do sinal precisa de um aparelho próprio.
+palavras: satélite, rastreador, PLB, mensageiro, mar, trilha, Galaxy, iPhone
+consulta: 2026-12-24
+fonte: Android Authority, Satélite no Galaxy S26 (março de 2026) | https://www.androidauthority.com/samsung-galaxy-s26-satellite-connectivity-3644898/
+---
+# No celular
+- Em março de 2026, a Samsung anunciou satélite na linha Galaxy S26 para América do Norte, Europa e Japão. O Brasil não estava na lista.
+- Depende da operadora e do país. Pergunte à sua e teste antes de viajar.
+# Se o seu aparelho tiver
+1. Vá para céu aberto, longe de árvore, prédio e paredão.
+2. Abra a função e siga a seta na tela para apontar.
+3. Escreva pouco: quem, onde, o que houve, quantos feridos.
+4. Fique parado até confirmar o envio. Pode levar minutos.
+# Aparelho próprio
+- Mensageiro por satélite: manda texto e posição, e recebe resposta. Precisa de plano pago.
+- Sinalizador pessoal, o PLB: só pede socorro, sem mensalidade, mas precisa de registro.
+- Treine em casa e leve carregado.
+# Sem nada disso
+- Avise o caminho e a hora de volta a três pessoas. Se você não voltar, elas ligam 193.

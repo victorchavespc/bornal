@@ -1,0 +1,21 @@
+titulo: Usar gerador
+resumo: Só ao ar livre, a 6 metros de porta e janela. Dentro de casa, mata sem cheiro.
+palavras: gerador, gasolina, monóxido de carbono, extensão, luz
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+---
+# Faça assim
+1. Ponha do lado de fora, a pelo menos 6 metros de portas e janelas, com o escapamento virado para longe.
+2. Deixe seco, sobre base firme, com cobertura aberta dos lados.
+3. Ligue os aparelhos direto nele, com extensão grossa e inteira.
+4. Some os watts dos aparelhos e não passe do limite.
+5. Desligue e espere esfriar antes de pôr combustível.
+# Nunca
+- Dentro de casa, garagem, varanda fechada ou perto da janela do vizinho.
+- Na tomada da parede: ligue os aparelhos direto no gerador.
+- Com a mão molhada.
+# Combustível
+- Guarde em galão próprio, fora de casa, longe de chama e de crianças.
+# Dor de cabeça, tontura, enjoo ou sono
+- Saiam todos para o ar livre e liguem 192 ou 193. Veja o guia de monóxido de carbono.

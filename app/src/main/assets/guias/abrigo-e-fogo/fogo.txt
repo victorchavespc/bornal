@@ -1,0 +1,27 @@
+titulo: Fazer fogo
+resumo: Junte três tamanhos: mecha, gravetos e lenha. Acenda do lado de onde vem o vento.
+palavras: fogueira, isqueiro, fósforo, gravetos, lenha, pederneira, mecha
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
+---
+# Antes
+1. Fogueira só em necessidade real: mato seco vira incêndio.
+2. Limpe o chão até a terra em volta, longe de galhos, raízes e barraca. Tenha água ou terra à mão.
+3. Junte tudo antes de acender: mecha, gravetos finos e lenha grossa.
+# Montar
+1. Mecha no centro: capim seco, casca fina, algodão, papel ou raspas de madeira.
+2. Gravetos em volta, em forma de cone, com espaço para o ar.
+3. Acenda por baixo, do lado de onde vem o vento.
+4. Pegou: ponha lenha aos poucos, da mais fina para a mais grossa.
+# Sem fósforo
+- Lupa ou lente de binóculo: junte o sol em um ponto da mecha até soltar fumaça e sopre de leve.
+- Pederneira: raspe com as costas de uma faca, com a faísca caindo na mecha.
+- Pilha ou bateria: encoste dois fios nos polos e junte as pontas perto da mecha. Cuidado: esquenta e pode queimar.
+- Esfregar madeira cansa muito e exige treino. Não conte com isso.
+# Guardar a brasa
+- Cubra com cinza para passar a noite.
+# Para apagar
+- Jogue água, mexa e jogue de novo, até poder encostar a mão.
+# Nunca
+- Não acenda fogo dentro de barraca ou casa fechada.

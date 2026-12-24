@@ -1,0 +1,28 @@
+titulo: Explosão nuclear e usina
+resumo: Entre no prédio de concreto mais perto, fique no meio dele por 24 horas e ouça o rádio.
+palavras: radiação, bomba, Angra, usina, poeira radioativa, iodo, césio
+ligar: 199
+consulta: 2026-12-24
+fonte: Ready.gov (Defesa Civil dos EUA), Emergência nuclear | https://www.ready.gov/nuclear-power-plants
+fonte: CDC, Emergência com radiação | https://www.cdc.gov/radiation-emergencies/response/index.html
+fonte: CDC, Iodeto de potássio | https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html
+fonte: Ready.gov (Defesa Civil dos EUA), Explosão nuclear | https://www.ready.gov/nuclear-explosion
+---
+# Se houver clarão ou aviso
+1. Não olhe para o clarão. Jogue-se atrás de algo firme, de bruços, e cubra a cabeça.
+2. Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair.
+3. Entre no prédio de tijolo ou concreto mais perto. Garagem de subsolo e metrô servem.
+4. Vá para o subsolo ou para o meio do prédio, longe de telhado, porta e janela.
+5. Desligue ventilação e fique pelo menos 24 horas, salvo ordem ou perigo maior.
+# Se você estava fora
+1. Tire a roupa de cima e o sapato na entrada: sai até 90% da sujeira radioativa.
+2. Ponha em saco fechado, longe das pessoas.
+3. Lave corpo e cabelo com água e sabão, sem esfregar forte.
+4. Sem banho, passe pano úmido na pele descoberta.
+# Comer e beber
+- Só o que estava dentro de casa ou em pacote fechado. Limpe a embalagem por fora.
+# Acidente em usina
+- Entre, feche tudo e siga a Defesa Civil: ela diz se é para ficar ou sair.
+- Iodo só com ordem das autoridades. Não protege contra toda radiação e pode fazer mal.
+# Achou peça de metal estranha, pesada ou com o símbolo de radiação
+- Não toque nem abra. Afaste todos e ligue 193.

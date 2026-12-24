@@ -49,11 +49,12 @@ class GuiaTest {
 
     @Test fun buscaSemAcentoComSocorroNoTopo() {
         val agua = ler(modelo.replace("Título de prova", "Convulsão na água").replace("ligar: 192\n", ""), "agua", Tema.AGUA)
-        val socorro = ler(modelo.replace("Item.", "Durante a convulsão, afaste objetos."), "convulsao")
+        val socorro = ler(modelo.replace("corte, sangue", "corte, sangue, convulsão"), "convulsao")
+        val citaDePassagem = ler(modelo.replace("Item.", "Pode dar convulsão."), "febre")
         val outro = ler(modelo, "outro")
-        val busca = BuscaDeGuias(listOf(agua, socorro, outro))
-        assertEquals(listOf("convulsao", "agua"), busca.procurar("CONVULSAO").map { it.id })
-        assertEquals(3, busca.procurar("sangue de corte").size)
+        val busca = BuscaDeGuias(listOf(citaDePassagem, agua, socorro, outro))
+        assertEquals("socorro no topo, mas não por uma palavra solta", listOf("convulsao", "agua", "febre"), busca.procurar("CONVULSAO").map { it.id })
+        assertEquals(4, busca.procurar("sangue de corte").size)
         assertTrue(busca.procurar("de").isEmpty())
         assertTrue("só do começo da palavra", busca.procurar("onvulsao").isEmpty())
     }

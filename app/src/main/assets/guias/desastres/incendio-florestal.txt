@@ -1,0 +1,26 @@
+titulo: Incêndio na mata
+resumo: Não combata sozinho. Ligue 193, saia cedo e proteja a respiração da fumaça.
+palavras: queimada, fogo no mato, fumaça, incêndio florestal, pasto, caatinga, cerrado
+ligar: 193
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Incêndios florestais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/IncndiosFlorestais.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Incêndio florestal | https://www.ready.gov/wildfires
+fonte: CDC, Segurança em incêndios florestais | https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html
+---
+# Faça agora
+1. Ligue 193. Não tente apagar sozinho.
+2. Se mandarem sair ou se o fogo vier na sua direção, saia já.
+3. Leve água, remédios, documentos e animais.
+4. Proteja nariz e boca com máscara bem justa, PFF2 se tiver.
+5. Cercado: ligue 193, diga onde está e deixe as luzes acesas para ser visto.
+# Fumaça perto de casa
+- Feche portas e janelas e fique no cômodo mais protegido.
+- Não queime nada nem fume dentro de casa.
+- Beba mais água e evite esforço ao ar livre.
+- Falta de ar ou chiado: procure atendimento.
+# Antes
+- Mantenha o quintal sem lixo, folha seca e mato alto.
+- Faça aceiro em volta da propriedade.
+- Não solte balão, não queime lixo e não jogue cigarro no mato.
+# Na volta
+- Só volte com autorização. O chão pode ter brasa escondida sob a cinza.

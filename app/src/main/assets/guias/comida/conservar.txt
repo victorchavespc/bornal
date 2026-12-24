@@ -1,0 +1,24 @@
+titulo: Conservar comida
+resumo: Sal, sol e fumaça. Corte fino, seque até ficar quebradiço e guarde bem fechado.
+palavras: carne seca, charque, sal, defumar, secar, desidratar, fruta seca
+consulta: 2026-12-24
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
+fonte: Ministério da Saúde, Botulismo | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/b/botulismo
+---
+# Secar carne ao sol
+1. Corte tiras de meio centímetro, no sentido da fibra, sem gordura.
+2. Passe sal por todos os lados.
+3. Pendure no sol e no vento, sem uma encostar na outra, coberta com tela contra mosca.
+4. Está pronta quando fica seca, quebradiça e não parece fria ao toque.
+# Defumar
+1. Arme um cercado de lona ou madeira em volta de um fogo pequeno: precisa de fumaça, não de calor.
+2. Use madeira dura, meio verde. Nada de madeira com resina, pintada ou tratada.
+3. Uma noite de fumaça: dura cerca de 1 semana. Dois dias seguidos: de 2 a 4 semanas.
+# Salgar
+- Cubra toda a carne com sal grosso ou mergulhe em água bem salgada. Lave antes de cozinhar.
+# Depois
+- Guarde seco e fechado. Cozinhe antes de comer.
+- Mofo, limo ou cheiro ruim: jogue fora.
+# Não faça em casa
+- Conserva de legume ou carne em vidro sem técnica certa pode causar botulismo, que paralisa e mata.

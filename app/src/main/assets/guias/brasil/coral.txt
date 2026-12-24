@@ -1,0 +1,32 @@
+titulo: Picada de coral
+resumo: Quase não marca a pele, mas pode parar a respiração. Vá correndo para o hospital com soro.
+palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, coral verdadeira, falsa coral, anéis vermelhos
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
+fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento
+fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Ministério da Saúde, Acidentes ofídicos, perguntas frequentes | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq
+fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-bites/
+---
+# Faça agora
+1. Afaste-se da cobra. Não tente matar nem capturar.
+2. Ligue 192 ou 193 e vá para o hospital que tem soro. O soro, dado no hospital, é o único tratamento.
+3. Fique em repouso, com o braço ou a perna picada elevada. Beba água, se estiver bem acordado.
+4. Tire anéis, pulseiras, meias e sapato apertado antes de inchar.
+5. Lave com água e sabão, se não atrasar a saída.
+6. Anote a hora da picada. Se tiver foto da cobra tirada de longe, mostre à equipe. Senão, descreva cor e tamanho.
+# Não faça
+- Não amarre nem use torniquete.
+- Não corte, não fure, não esprema, não queime e não chupe o veneno.
+- Não ponha pó de café, álcool, terra, folha nem outra coisa no local, e não faça curativo.
+- Não espere aparecer sintoma para procurar o hospital.
+# Sinais
+- O local quase não muda. A dor varia.
+- Pálpebras caídas, cara de sono, visão borrada ou dupla.
+- Fraqueza, dificuldade para engolir, ficar em pé ou respirar.
+- Se parar de respirar, faça RCP com sopros até o socorro chegar.
+# Verdadeira ou falsa?
+Não tente descobrir pela ordem dos anéis: trate toda coral como verdadeira.
+# Onde tem soro
+O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.

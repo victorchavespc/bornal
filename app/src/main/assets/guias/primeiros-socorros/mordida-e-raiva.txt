@@ -1,0 +1,21 @@
+titulo: Mordida e raiva
+resumo: Lave na hora com muita água e sabão e procure o posto. A raiva mata, mas a vacina evita.
+palavras: cachorro, gato, morcego, macaco, arranhão, lambida, vacina antirrábica, hidrofobia
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Raiva | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva
+fonte: NHS (Reino Unido), Mordidas | https://www.nhs.uk/conditions/animal-and-human-bites/
+---
+# Faça agora
+1. Lave a ferida imediatamente com muita água e sabão. Depois, passe um antisséptico.
+2. Se sangra muito, aperte com pano limpo.
+3. Cubra com curativo limpo.
+4. Vá ao serviço de saúde o mais rápido possível, mesmo em ferida pequena. Lá decidem sobre vacina e soro.
+5. Cão ou gato conhecido: observe por 10 dias. Se adoecer, morrer ou sumir, avise o serviço de saúde.
+# Atenção
+- Lambida em ferida e arranhão também contam.
+- Contato com morcego ou outro animal silvestre: procure atendimento sempre, mesmo sem ver a mordida.
+- Depois que os sintomas aparecem, quase ninguém sobrevive. Não espere.
+# Não faça
+- Não toque em morcego, vivo ou morto.
+- Não mexa em animal ferido, com filhote ou comendo.

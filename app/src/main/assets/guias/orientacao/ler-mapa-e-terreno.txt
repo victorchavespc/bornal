@@ -1,0 +1,22 @@
+titulo: Ler mapa e terreno
+resumo: Vire o mapa para o norte, ache dois pontos que você enxerga e confira a escala.
+palavras: curva de nível, escala, legenda, bússola, azimute, carta topográfica
+consulta: 2026-12-24
+fonte: IBGE, Noções básicas de cartografia | https://biblioteca.ibge.gov.br/visualizacao/livros/liv8595_v1.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Comece assim
+1. Leia o título, a data, a escala e a legenda.
+2. Ponha o norte do mapa na direção do norte de verdade, com a bússola do Bornal.
+3. Ache no mapa duas coisas que você vê: torre, igreja, serra, curva de rio.
+4. Sua posição é onde as direções se cruzam.
+# Escala
+- 1:50.000 quer dizer que 1 cm no mapa são 500 metros no chão.
+- 1:100.000: 1 cm é 1 km. 1:250.000: 1 cm são 2,5 km.
+# Curvas de nível
+- Cada linha liga pontos da mesma altitude.
+- Linhas juntas: subida forte. Linhas afastadas: terreno quase plano.
+- Linhas em V que apontam para o alto: vale, com possível água. Que apontam para baixo: crista.
+# No terreno
+- Rio, estrada, cerca e linha de energia são bons corrimões: siga por eles.
+- Confira o mapa a cada ponto que reconhecer, não só quando estiver perdido.

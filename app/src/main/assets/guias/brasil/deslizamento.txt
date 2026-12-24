@@ -1,0 +1,26 @@
+titulo: Deslizamento de terra
+resumo: Rachadura no chão, árvore ou poste inclinando, barulho vindo do solo: saia na hora.
+palavras: desmoronamento, encosta, morro, barranco, queda de barreira, terra, rachadura, trinca
+ligar: 199
+consulta: 2026-12-24
+fonte: Defesa Civil Nacional, Deslizamento | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/deslizamento.pdf
+fonte: Defesa Civil Nacional, Movimentos de massa | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/informacoes-uteis/centro-nacional-de-gerenciamento-de-riscos-e-desastres-cenad/MovimentosdeMassa.pdf
+---
+# Se notar sinais
+1. Saia de casa imediatamente, com todos.
+2. Avise os vizinhos no caminho.
+3. Ajude crianças, idosos e quem tem dificuldade para andar.
+4. Ligue para a Defesa Civil (199) ou para os bombeiros (193).
+5. Fique longe da encosta e não volte até a Defesa Civil liberar.
+# Sinais de perigo
+- Rachaduras no chão ou nas paredes, degraus ou fendas no terreno.
+- Árvores, postes, muros ou cercas inclinados ou estufados.
+- Piso da casa levantando.
+- Barulhos vindos do chão, como pequenos tremores.
+# Para prevenir
+- Não corte o barranco na vertical nem escave o pé dele.
+- Não jogue água, esgoto, lixo ou entulho na encosta.
+- Mantenha a vegetação natural. Não plante bananeira: ela deixa o solo mais instável.
+- Se aparecer rachadura no terreno, cubra com lona para a água não entrar e peça vistoria da Defesa Civil.
+# Depois
+- Não entre na área do deslizamento sem autorização, nem para buscar objetos.

@@ -1,0 +1,32 @@
+titulo: Picada de aranha
+resumo: Armadeira dói na hora; marrom só aparece horas depois. Compressa morna e atendimento.
+palavras: aranha marrom, armadeira, viúva negra, caranguejeira, picada, ferida que escurece
+ligar: 192
+consulta: 2026-12-24
+fonte: Ministério da Saúde, Acidentes por aranhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aranhas
+fonte: Ministério da Saúde, Acidentes por aranhas, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aranhas/sintomas
+fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+---
+# Faça agora
+1. Lave com água e sabão.
+2. Tire anéis e pulseiras.
+3. Ponha compressa morna para aliviar a dor.
+4. Procure atendimento e, se puder, leve foto da aranha.
+5. Criança, ou qualquer pessoa com vômito, muito suor, falta de ar, urina escura ou pele amarelada: vá ao hospital agora.
+# Aranha-marrom
+- Pequena, cerca de 1 cm de corpo. Fica atrás de móveis, em telhas, caixas e roupas guardadas.
+- A picada quase não é sentida. Horas depois surge dor em queimação, mancha pálida misturada com roxo e às vezes bolha.
+- Febre, mal-estar, pele amarelada e urina escura são sinais graves.
+# Armadeira
+- Grande, até 15 cm com as pernas, e pula. Fica em bananeira, entulho e sapatos.
+- Dor forte na hora, que pode subir pelo braço ou perna, com inchaço e suor no local.
+# Viúva-negra
+- Pequena. Faz teia em arbustos, cascas de coco e móveis de jardim.
+- Dor, suor pelo corpo, tremores, ansiedade e rosto contraído.
+# Caranguejeira
+- Assusta pelo tamanho, mas não causa acidente grave.
+# Não faça
+- Não amarre, não corte, não esprema, não fure bolha.
+- Não ponha álcool, pó de café nem outra coisa no local.
+# Onde tem soro
+O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.

@@ -1,0 +1,30 @@
+titulo: Queimadura
+resumo: Água corrente fresca por 20 minutos. Nada de gelo, manteiga, pasta de dente ou pomada.
+palavras: queimado, fogo, água quente, óleo quente, vapor, escaldadura, bolha, produto químico, ácido
+ligar: 192
+consulta: 2026-12-24
+fonte: OMS, Queimaduras | https://www.who.int/news-room/fact-sheets/detail/burns
+fonte: Serviço de saúde britânico (NHS), Queimaduras | https://www.nhs.uk/conditions/burns-and-scalds/treatment/
+fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+---
+# Faça agora
+1. Afaste a pessoa do fogo, do líquido quente ou do produto. Roupa em chamas: deitar, rolar ou abafar com cobertor.
+2. Deixe água corrente fresca, não gelada, sobre a queimadura por 20 minutos. Vale começar até 3 horas depois.
+3. Enquanto isso, tire anéis, pulseiras, cinto e roupa próximos. O que estiver grudado na pele, não puxe.
+4. Mantenha o resto do corpo aquecido.
+5. Cubra com filme plástico limpo, sem enrolar apertado, ou com pano limpo.
+6. Procure atendimento conforme a lista abaixo.
+# Vá ao hospital ou ligue 192
+- Queimadura grande ou funda.
+- No rosto, nas mãos, nos pés, nos genitais ou em toda a volta de braço, perna ou peito.
+- Por eletricidade ou produto químico.
+- Quem respirou fumaça, tem rouquidão, tosse ou queimadura perto da boca e do nariz.
+- Bebê, criança pequena ou idoso.
+# Produto químico
+- Pó: escove para fora antes de molhar.
+- Lave com muita água corrente. Corte a roupa em vez de tirar pela cabeça.
+- Nos olhos: água corrente sem parar até o atendimento.
+# Não faça
+- Não use gelo, manteiga, óleo, pasta de dente, pó de café nem receita caseira.
+- Não estoure as bolhas.
+- Não use algodão nem curativo que grude.

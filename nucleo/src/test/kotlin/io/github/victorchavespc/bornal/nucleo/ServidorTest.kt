@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.nucleo
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -123,7 +124,13 @@ class ServidorTest {
         pessoas.shutdown()
         assertTrue(lidos.all { it == conteudo.size })
         servidor.desligar()
-        assertTrue(runCatching { Socket("127.0.0.1", porta).close() }.isFailure)
         porta = servidor.ligar(listOf(0)); assertTrue(pegar("/ola").endsWith("olá GET "))
+        // Desligou, ninguém mais entra: nem no instante seguinte. Ligação da porta com ela mesma, que o Linux às vezes faz, não conta.
+        repeat(300) {
+            servidor.desligar()
+            val entrou = runCatching { Socket("127.0.0.1", porta).use { it.localPort != porta } }.getOrDefault(false)
+            assertFalse("volta $it", entrou)
+            porta = servidor.ligar(listOf(0))
+        }
     }
 }

@@ -39,6 +39,7 @@ class Servidor(private val aceita: (nosso: InetAddress) -> Boolean, private val 
     private var porta: ServerSocket? = null
     private val abertas = Collections.synchronizedSet(HashSet<Socket>())
     private var fila: ThreadPoolExecutor? = null
+    private var escuta: Thread? = null
 
     /** Abre a primeira porta livre da lista e devolve qual foi. */
     fun ligar(portas: Iterable<Int>): Int {
@@ -56,7 +57,7 @@ class Servidor(private val aceita: (nosso: InetAddress) -> Boolean, private val 
             val conta = AtomicInteger()
             val trabalhadores = ThreadPoolExecutor(0, MAIS_CONEXOES, 20, TimeUnit.SECONDS, SynchronousQueue()) { Thread(it, "farol-${conta.incrementAndGet()}").apply { isDaemon = true } }
             porta = nova; fila = trabalhadores
-            Thread({ receber(nova, trabalhadores) }, "farol-porta").apply { isDaemon = true }.start()
+            escuta = Thread({ receber(nova, trabalhadores) }, "farol-porta").apply { isDaemon = true; start() }
             return nova.localPort
         }
         throw ultima ?: IOException("Sem porta livre")
@@ -64,6 +65,8 @@ class Servidor(private val aceita: (nosso: InetAddress) -> Boolean, private val 
 
     fun desligar() {
         porta?.close(); porta = null
+        // O sistema só solta a porta quando quem estava à espera nela sai: até lá ainda entraria gente.
+        escuta?.join(2_000); escuta = null
         fila?.shutdownNow(); fila = null
         synchronized(abertas) { abertas.toList() }.forEach { runCatching { it.close() } }
     }

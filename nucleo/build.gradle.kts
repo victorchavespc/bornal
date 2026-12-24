@@ -19,6 +19,10 @@ kotlin {
 
 dependencies {
     api(libs.kotlinx.serialization.json)
+    implementation(libs.xz)
+    // Cada plataforma traz a própria parte nativa: o app usa o pacote para Android, os testes o de Linux.
+    compileOnly(libs.zstd)
+    testImplementation(libs.zstd)
     testImplementation(libs.junit)
 }
 
@@ -29,4 +33,6 @@ tasks.test {
     val guias = rootProject.layout.projectDirectory.dir("app/src/main/assets/guias")
     inputs.dir(guias).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("bornal.guias", guias.asFile.path)
+    // Livros de verdade para conferir o leitor. Sem eles, esses testes são pulados.
+    inputs.property("zim", providers.environmentVariable("BORNAL_ZIM").orElse(""))
 }

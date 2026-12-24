@@ -1,0 +1,60 @@
+package io.github.victorchavespc.bornal.nucleo
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GuiaTest {
+    private val modelo = """
+        titulo: Título de prova
+        resumo: Resumo.
+        palavras: corte, sangue
+        ligar: 192
+        consulta: 2026-12-24
+        fonte: Ministério da Saúde | https://www.gov.br/saude
+        ---
+        # Faça agora
+        1. Primeiro.
+        2. Segundo.
+        # Não faça
+        - Item.
+        # Saiba mais
+        Texto.
+    """.trimIndent()
+
+    private fun ler(texto: String, id: String = "prova", tema: Tema = Tema.PRIMEIROS_SOCORROS) = Guia.ler(id, tema, texto)
+
+    @Test fun leTudo() {
+        val guia = ler(modelo)
+        assertEquals(listOf("Primeiro.", "Segundo."), guia.passos)
+        assertEquals(listOf("Item."), guia.secoes[1].itens)
+        assertEquals("192", guia.ligar)
+        assertNull(guia.revisor)
+        assertTrue(guia.textoCorrido().contains("2. Segundo."))
+    }
+
+    @Test fun recusaGuiaMalformado() {
+        listOf(
+            modelo.lines().filterNot { it.startsWith("fonte") }.joinToString("\n"),
+            modelo.replace("https://", "http://"),
+            modelo.replace("2026-12-24", "ontem"),
+            modelo.replace("2. Segundo", "3. Segundo"),
+            modelo.replace("---", ""),
+            modelo.replace("- Item.", ""),
+            modelo.replace("resumo", "sumario"),
+        ).forEachIndexed { i, ruim -> assertThrows("caso $i", IllegalArgumentException::class.java) { ler(ruim) } }
+    }
+
+    @Test fun buscaSemAcentoComSocorroNoTopo() {
+        val agua = ler(modelo.replace("Título de prova", "Convulsão na água").replace("ligar: 192\n", ""), "agua", Tema.AGUA)
+        val socorro = ler(modelo.replace("Item.", "Durante a convulsão, afaste objetos."), "convulsao")
+        val outro = ler(modelo, "outro")
+        val busca = BuscaDeGuias(listOf(agua, socorro, outro))
+        assertEquals(listOf("convulsao", "agua"), busca.procurar("CONVULSAO").map { it.id })
+        assertEquals(3, busca.procurar("sangue de corte").size)
+        assertTrue(busca.procurar("de").isEmpty())
+        assertTrue("só do começo da palavra", busca.procurar("onvulsao").isEmpty())
+    }
+}

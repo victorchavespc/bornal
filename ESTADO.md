@@ -6,6 +6,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 Fase 0: ver o resultado do Actions, corrigir o que falhar, publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA e depois a 0.1.1, para ele ver a atualização entrar sozinha.
 
 ## Decisões
+- O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
 - Notas entrou já na Fase 0: sem um dado pessoal real não dá para testar cópia cifrada nem atualização.
 - Um registro cifrado por linha, com tipo e JSON: função nova com dado pessoal não exige migrar o banco.
 - Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.
@@ -22,14 +23,14 @@ Fase 0: ver o resultado do Actions, corrigir o que falhar, publicar a 0.1.0 assi
 ## Fase 0: base
 | Função | Situação |
 |---|---|
-| Acesso à rede do ambiente de trabalho | parcial: liberados dl.google.com, huggingface.co, kiwix e brouter.de; faltam protomaps, openstreetmap.fr, inpe e gov.br |
+| Acesso à rede do ambiente de trabalho | pronto: rede em Full, todos os endereços da lista respondem |
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | em andamento: gerada e conferida; falta o usuário criar o segredo ASSINATURA |
 | Actions: testes de unidade e de tela com capturas | em andamento: escrito; confirmar a primeira rodada completa no Actions |
 | Actions: emulador em modo avião, Android 10 e mais recente, com R8 | em andamento: escrito; confirmar no Actions |
 | Teste de atualização por cima da versão anterior | em andamento: escrito, inclusive com o app se trocando sozinho; confirmar no Actions |
 | Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
-| Cadastro no Android Developer Console | não iniciado |
+| Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; o usuário precisa registrar antes de instalar o primeiro APK |
 | Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | em andamento: escrito; confirmar no emulador e no S26 |
 | Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |
 | Área própria do app quando a permissão for negada | em andamento: testado sem aparelho; confirmar no emulador |

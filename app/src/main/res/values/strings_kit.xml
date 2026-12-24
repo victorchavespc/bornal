@@ -5,7 +5,7 @@
     <string name="ferramenta">Ferramenta</string>
     <string name="parar">Parar</string>
 
-    <string name="busca_dica">Buscar guia ou ferramenta</string>
+    <string name="busca_dica">Buscar em guias, livros e ferramentas</string>
     <string name="busca_limpar">Limpar a busca</string>
     <string name="busca_nada">Não encontrei isso. Tente uma palavra só, como “queimadura” ou “água”.</string>
     <string name="inicio_guias">Guias</string>

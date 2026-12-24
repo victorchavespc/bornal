@@ -35,6 +35,8 @@
 
     <string name="tipo_app">Instalador</string>
     <string name="tipo_biblioteca">Biblioteca</string>
+    <string name="tipo_documento">Documentos</string>
+    <string name="tipo_codigo">Código-fonte</string>
     <string name="tipo_mapa">Mapas</string>
     <string name="tipo_rota">Rotas</string>
     <string name="tipo_ia">Inteligência artificial</string>

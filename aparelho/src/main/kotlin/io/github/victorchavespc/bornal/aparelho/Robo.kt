@@ -34,13 +34,13 @@ class Robo {
         error("O Bornal não abriu")
     }
 
-    fun ver(texto: String): UiObject2 = achar(texto, By.pkg(PACOTE).textContains(texto))
+    fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
 
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */
     fun tocar(texto: String) {
         repeat(5) {
             try {
-                achar(texto, By.pkg(PACOTE).text(texto), By.pkg(PACOTE).desc(texto)).click()
+                achar(texto, true, By.pkg(PACOTE).text(texto), By.pkg(PACOTE).desc(texto)).click()
                 aparelho.waitForIdle()
                 return
             } catch (_: StaleObjectException) {
@@ -75,25 +75,24 @@ class Robo {
         aparelho.takeScreenshot(File(contexto.getExternalFilesDir(null), "$nome.png"))
     }
 
-    private fun achar(texto: String, vararg seletores: BySelector): UiObject2 {
-        esperar(ESPERA, seletores)?.let { return it }
+    /** Com [paraTocar], um título de mesmo texto não serve: continua rolando até achar o que responde ao toque. */
+    private fun achar(texto: String, paraTocar: Boolean, vararg seletores: BySelector): UiObject2 {
+        esperar(ESPERA, paraTocar, seletores)?.let { return it }
         // Fora da área visível: rola até o fim e depois volta ao começo.
         for (paraBaixo in listOf(true, false)) repeat(12) {
             val meio = aparelho.displayWidth / 2
             val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
             aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
-            esperar(500, seletores)?.let { return it }
+            esperar(500, paraTocar, seletores)?.let { return it }
         }
         fotografar("falhou-procurando")
         error("Não achei na tela: $texto")
     }
 
-    private fun esperar(prazo: Long, seletores: Array<out BySelector>): UiObject2? {
+    private fun esperar(prazo: Long, paraTocar: Boolean, seletores: Array<out BySelector>): UiObject2? {
         val fim = SystemClock.uptimeMillis() + prazo
         do {
-            // Um título e um botão podem ter o mesmo texto: o que responde ao toque vem primeiro.
-            val achados = seletores.flatMap { aparelho.findObjects(it) }
-            (achados.firstOrNull { it.aceitaToque() } ?: achados.firstOrNull())?.let { return it }
+            seletores.flatMap { aparelho.findObjects(it) }.firstOrNull { !paraTocar || it.aceitaToque() }?.let { return it }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < fim)
         return null

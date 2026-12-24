@@ -129,7 +129,7 @@ object Projeto {
     fun pacote(projeto: String, hoje: String): Pacote {
         val arquivo = projeto.replace('/', '-').lowercase(Locale.ROOT)
         // HEAD é o ramo principal, tenha ele o nome que tiver.
-        return Pacote("codigo/$arquivo", projeto, TipoItem.OUTRO, hoje, "https://codeload.github.com/$projeto/zip/HEAD", 0, "biblioteca/codigo/$arquivo.zip")
+        return Pacote("codigo/$arquivo", projeto, TipoItem.CODIGO, hoje, "https://codeload.github.com/$projeto/zip/HEAD", 0, "biblioteca/codigo/$arquivo.zip")
     }
 
     private val DONO = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")

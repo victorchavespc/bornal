@@ -147,9 +147,9 @@ class BuscaDeGuias(private val guias: List<Guia>) {
     /** Primeiros socorros no topo, desde que o assunto seja mesmo o do guia e não uma palavra solta no texto. */
     private fun pesoDoTema(guia: Guia) = (if (guia.tema == Tema.PRIMEIROS_SOCORROS) 1000 else 0) + (if (guia.emergencia) 100 else 0)
 
-    private companion object {
-        const val DO_CORPO = 5
-        val VAZIAS = setOf("de", "da", "do", "das", "dos", "em", "no", "na", "um", "uma", "com", "sem", "para", "por", "que", "como", "os", "as", "ao", "se",
+    companion object {
+        private const val DO_CORPO = 5
+        internal val VAZIAS = setOf("de", "da", "do", "das", "dos", "em", "no", "na", "um", "uma", "com", "sem", "para", "por", "que", "como", "os", "as", "ao", "se",
             "estou", "esta", "estao", "tenho", "fui", "foi", "meu", "minha", "muito", "fazer", "quando")
     }
 }

@@ -40,6 +40,9 @@ class RaizSegura(raiz: File) {
 
     fun abrir(relativo: String): InputStream = resolver(relativo).inputStream()
 
+    /** Para ler um arquivo grande aos pedaços, sem percorrer do começo. */
+    fun abrirBytes(relativo: String): Bytes = resolver(relativo).inputStream().let { BytesDeArquivo(it.channel, it) }
+
     fun criarPasta(relativo: String): File {
         val pasta = resolver(relativo)
         if (!pasta.isDirectory && !pasta.mkdirs() && !pasta.isDirectory) {

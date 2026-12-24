@@ -61,6 +61,14 @@ object Rota {
     const val NOTA = "nota"
     const val FICHA = "uma-ficha"
     const val MANTIMENTO = "um-mantimento"
+    const val BIBLIOTECA = "biblioteca"
+    const val KIT = "montar-kit"
+    const val CATALOGO = "catalogo"
+    const val CODIGO = "baixar-codigo"
+    const val ESPACO = "espaco"
+    const val ARQUIVO = "arquivo"
+    const val LIVRO = "livro"
+    const val LEITOR = "leitor"
     const val AJUSTES = "ajustes"
     const val COPIAR = "copiar"
     const val CREDITOS = "creditos"
@@ -96,6 +104,7 @@ fun AppBornal() {
         composable(Rota.INICIO) { Inicio(guias, abrir) { abas(Rota.INICIO) } }
         composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
 
+        telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDeSocorro({ guias }, voltar, abrir)
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
@@ -138,6 +147,7 @@ fun AppBornal() {
 private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
     listOf(
         Triple(Rota.INICIO, R.string.aba_kit, R.drawable.ic_kit),
+        Triple(Rota.BIBLIOTECA, R.string.aba_biblioteca, R.drawable.ic_biblioteca),
         Triple(Rota.FERRAMENTAS, R.string.aba_ferramentas, R.drawable.ic_ferramentas),
     ).forEach { (rota, nome, icone) ->
         NavigationBarItem(
@@ -247,6 +257,14 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, barra: @Composab
                 servicos.escopo.launch { servicos.copiaPessoal.dispensar() }
             },
             abrirAjustes = { abrir(Rota.AJUSTES) },
+            verEspaco = { abrir(Rota.ESPACO) },
+            procurarLivros = { servicos.biblioteca.procurar(it) },
+            procurarDocumentos = { servicos.documentos.procurar(it) },
+            procurarCodigo = { servicos.biblioteca.procurarCodigo(it) },
+            abrirDocumento = { abrir(rotaDoArquivo(it.caminho, lugar = it.pagina + 1)) },
+            abrirCodigo = { projeto, arquivo -> abrir(rotaDoArquivo(projeto.caminho, arquivo)) },
+            abrirArtigo = { livro, pagina -> abrir(rotaDaPagina(livro.caminho, pagina)) },
+            abrirLivro = { abrir(rotaDoLivro(it.caminho)) },
         ),
         barra,
     )

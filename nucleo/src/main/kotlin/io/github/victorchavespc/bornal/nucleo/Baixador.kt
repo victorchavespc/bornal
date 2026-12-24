@@ -1,9 +1,6 @@
 package io.github.victorchavespc.bornal.nucleo
 
 import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.InetAddress
-import java.net.URI
 
 enum class FalhaDeDownload { SEM_ESPACO, NAO_CONFERE, NAO_EXISTE, INSEGURO }
 
@@ -15,11 +12,16 @@ class DownloadParado : Exception()
 
 /**
  * Baixa um pacote para a pasta: guarda o que chegou, continua de onde parou e só entrega o arquivo depois de conferir o SHA-256.
- * [deAparelhoVizinho] libera HTTP simples, e só para endereço de rede local.
  */
-class Baixador(private val destino: RaizSegura, private val deAparelhoVizinho: Boolean = false, private val livre: () -> Long = { destino.raiz.usableSpace }) {
+class Baixador(private val destino: RaizSegura, private val conexao: Conexao = Conexao(), private val livre: () -> Long = { destino.raiz.usableSpace }) {
 
-    fun baixar(pacote: Pacote, parar: () -> Boolean, aoAndar: (feito: Long, total: Long) -> Unit): Gravado {
+    fun baixar(pacote: Pacote, parar: () -> Boolean, aoAndar: (feito: Long, total: Long) -> Unit): Gravado = try {
+        baixarEConferir(pacote, parar, aoAndar)
+    } catch (_: EnderecoInseguro) {
+        throw DownloadRecusado(FalhaDeDownload.INSEGURO)
+    }
+
+    private fun baixarEConferir(pacote: Pacote, parar: () -> Boolean, aoAndar: (Long, Long) -> Unit): Gravado {
         val sha256 = pacote.sha256 ?: pacote.urlDoSha256?.let(::buscarSha256)
         if (destino.existe(pacote.caminho) && sha256 != null && destino.sha256(pacote.caminho) == sha256) return Gravado(destino.tamanho(pacote.caminho), sha256)
         var total = pacote.tamanho
@@ -42,25 +44,25 @@ class Baixador(private val destino: RaizSegura, private val deAparelhoVizinho: B
     }
 
     /** Devolve o tamanho total, ou nulo se for preciso recomeçar do zero. */
-    private fun receber(pacote: Pacote, tenho: Long, esperado: Long, parar: () -> Boolean, aoAndar: (Long, Long) -> Unit): Long? = conectar(pacote.url, tenho) { conexao ->
+    private fun receber(pacote: Pacote, tenho: Long, esperado: Long, parar: () -> Boolean, aoAndar: (Long, Long) -> Unit): Long? = conexao.pedir(pacote.url, tenho) { resposta ->
         val inicio: Long
         val total: Long
-        when (conexao.responseCode) {
+        when (resposta.responseCode) {
             206 -> {
-                val faixa = FAIXA.find(conexao.getHeaderField("Content-Range").orEmpty()) ?: throw IOException("Resposta sem faixa")
+                val faixa = FAIXA.find(resposta.getHeaderField("Content-Range").orEmpty()) ?: throw IOException("Resposta sem faixa")
                 inicio = faixa.groupValues[1].toLong(); total = faixa.groupValues[2].toLong()
-                if (inicio != tenho || esperado in 1..<total || esperado > total) { destino.apagarParcial(pacote.caminho); return@conectar null }
+                if (inicio != tenho || esperado in 1..<total || esperado > total) { destino.apagarParcial(pacote.caminho); return@pedir null }
             }
-            200 -> { inicio = 0; total = conexao.contentLengthLong.takeIf { it > 0 } ?: esperado }
-            416 -> { destino.apagarParcial(pacote.caminho); return@conectar null }
+            200 -> { inicio = 0; total = resposta.contentLengthLong.takeIf { it > 0 } ?: esperado }
+            416 -> { destino.apagarParcial(pacote.caminho); return@pedir null }
             404, 410 -> throw DownloadRecusado(FalhaDeDownload.NAO_EXISTE)
-            else -> throw IOException("Resposta ${conexao.responseCode}")
+            else -> throw IOException("Resposta ${resposta.responseCode}")
         }
         if (esperado > 0 && total != esperado) throw DownloadRecusado(FalhaDeDownload.NAO_CONFERE)
         if (total > 0 && livre() < total - inicio + FOLGA) throw DownloadRecusado(FalhaDeDownload.SEM_ESPACO)
         var feito = inicio
         destino.acrescentar(pacote.caminho, desdeOComeco = inicio == 0L).use { saida ->
-            conexao.inputStream.use { entrada ->
+            resposta.inputStream.use { entrada ->
                 val bloco = ByteArray(1 shl 16)
                 while (true) {
                     if (parar()) throw DownloadParado()
@@ -79,48 +81,12 @@ class Baixador(private val destino: RaizSegura, private val deAparelhoVizinho: B
         if (total > 0) total else feito
     }
 
-    private fun buscarSha256(url: String): String = conectar(url, 0) { conexao ->
-        if (conexao.responseCode != 200) throw IOException("Resposta ${conexao.responseCode}")
-        val texto = conexao.inputStream.use { it.lerAte(4096) }.toString(Charsets.UTF_8)
-        texto.trim().substringBefore(' ').lowercase().takeIf { it.ehSha256() } ?: throw DownloadRecusado(FalhaDeDownload.NAO_CONFERE)
-    }
-
-    private fun <T> conectar(endereco: String, desde: Long, usar: (HttpURLConnection) -> T): T {
-        var atual = endereco
-        repeat(MAXIMO_DE_DESVIOS) {
-            conferirEndereco(atual)
-            val conexao = URI(atual).toURL().openConnection() as HttpURLConnection
-            try {
-                conexao.connectTimeout = 20_000
-                conexao.readTimeout = 40_000
-                conexao.instanceFollowRedirects = false
-                conexao.setRequestProperty("User-Agent", "Bornal")
-                // Sem isto o sistema pede compactado, e aí não dá para continuar de onde parou.
-                conexao.setRequestProperty("Accept-Encoding", "identity")
-                if (desde > 0) conexao.setRequestProperty("Range", "bytes=$desde-")
-                if (conexao.responseCode !in DESVIOS) return usar(conexao)
-                atual = URI(atual).resolve(conexao.getHeaderField("Location") ?: throw IOException("Desvio sem destino")).toString()
-            } finally {
-                conexao.disconnect()
-            }
-        }
-        throw IOException("Desvios demais")
-    }
-
-    private fun conferirEndereco(endereco: String) {
-        val uri = runCatching { URI(endereco) }.getOrNull() ?: throw DownloadRecusado(FalhaDeDownload.INSEGURO)
-        if (uri.scheme == "https") return
-        val vizinho = deAparelhoVizinho && uri.scheme == "http" && NUMERICO.matches(uri.host.orEmpty()) &&
-            InetAddress.getByName(uri.host).let { it.isSiteLocalAddress || it.isLinkLocalAddress || it.isLoopbackAddress }
-        if (!vizinho) throw DownloadRecusado(FalhaDeDownload.INSEGURO)
-    }
+    private fun buscarSha256(url: String): String =
+        conexao.baixar(url, 4096).toString(Charsets.UTF_8).trim().substringBefore(' ').lowercase().takeIf { it.ehSha256() } ?: throw DownloadRecusado(FalhaDeDownload.NAO_CONFERE)
 
     companion object {
         /** Espaço que sempre sobra no aparelho depois de um download. */
         const val FOLGA = 200L shl 20
-        private const val MAXIMO_DE_DESVIOS = 8
-        private val DESVIOS = setOf(301, 302, 303, 307, 308)
         private val FAIXA = Regex("bytes (\\d+)-\\d+/(\\d+)")
-        private val NUMERICO = Regex("\\d{1,3}(?:\\.\\d{1,3}){3}")
     }
 }

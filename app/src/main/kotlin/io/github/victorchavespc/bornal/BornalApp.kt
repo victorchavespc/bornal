@@ -6,6 +6,12 @@ import android.content.Context
 import android.os.Bundle
 import io.github.victorchavespc.bornal.atualizacao.Atualizador
 import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.biblioteca.Arquivos
+import io.github.victorchavespc.bornal.biblioteca.Biblioteca
+import io.github.victorchavespc.bornal.biblioteca.Catalogo
+import io.github.victorchavespc.bornal.biblioteca.Documentos
+import io.github.victorchavespc.bornal.biblioteca.Downloads
+import io.github.victorchavespc.bornal.biblioteca.Guardador
 import io.github.victorchavespc.bornal.dados.Banco
 import io.github.victorchavespc.bornal.dados.Cofre
 import io.github.victorchavespc.bornal.dados.CofreDoAparelho
@@ -56,6 +62,12 @@ class Servicos(app: Application) {
     private val banco by lazy { Banco.abrir(app) }
     val pessoais by lazy { DadosPessoais(banco.pessoal(), cofre) }
     val copiaPessoal by lazy { CopiaPessoal(pessoais, cofre, ajustes, armazenamento) }
+    val arquivos: Arquivos by lazy { Arquivos(app, armazenamento) { biblioteca } }
+    val biblioteca: Biblioteca by lazy { Biblioteca(armazenamento, arquivos, escopo) }
+    val guardador by lazy { Guardador(app, escopo, arquivos, armazenamento, presenca) }
+    val documentos by lazy { Documentos(app, biblioteca, arquivos) }
+    val catalogo by lazy { Catalogo(app) }
+    val downloads by lazy { Downloads(app, ajustes, armazenamento) }
     val atualizador by lazy { Atualizador(app, ajustes, presenca) }
     val fala by lazy { Fala(app) }
     val rcp by lazy { SessaoRcp(app, escopo, presenca) }
@@ -79,6 +91,8 @@ class Servicos(app: Application) {
         escopo.launch(Dispatchers.IO) {
             armazenamento.reavaliar()
             atualizador.aoAbrir()
+            downloads.aoAbrir()
+            documentos.acompanhar(escopo)
             copiaPessoal.acompanhar(escopo)
         }
     }

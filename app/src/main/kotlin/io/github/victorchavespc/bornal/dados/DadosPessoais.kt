@@ -47,6 +47,10 @@ data class Mantimento(
 @Serializable
 data class Casa(val pessoas: Int = 1)
 
+/** Página de livro que a pessoa marcou para achar depois. */
+@Serializable
+data class MarcaDePagina(val livro: String, val pagina: String, val titulo: String)
+
 /** Cada tipo de dado pessoal. O nome fica gravado no banco e na cópia: nunca mude. */
 class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>) {
     companion object {
@@ -55,6 +59,7 @@ class Tipo<T> private constructor(val nome: String, val formato: KSerializer<T>)
         val PLANO = Tipo("plano", Plano.serializer())
         val MANTIMENTO = Tipo("mantimento", Mantimento.serializer())
         val CASA = Tipo("casa", Casa.serializer())
+        val MARCA = Tipo("marca", MarcaDePagina.serializer())
     }
 }
 

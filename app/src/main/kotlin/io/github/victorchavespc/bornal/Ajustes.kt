@@ -26,6 +26,19 @@ class Ajustes(contexto: Context) {
         _aparencia.value = aparencia
     }
 
+    private val _soWifi = MutableStateFlow(guardado.getBoolean("so_wifi", true))
+    val soWifi: StateFlow<Boolean> = _soWifi
+    fun mudarSoWifi(ligado: Boolean) {
+        guardado.edit { putBoolean("so_wifi", ligado) }
+        _soWifi.value = ligado
+    }
+
+    /** Fila de downloads, para continuar depois de fechar o app ou reiniciar o celular. */
+    var filaDeDownloads by Texto("fila_de_downloads")
+
+    /** Tamanho da letra nos livros, em porcentagem; zero enquanto a pessoa não muda. */
+    var letraDosLivros by Numero("letra_dos_livros")
+
     /** SOCORRO lê os passos em voz alta; a pessoa pode calar, e a escolha fica. */
     var semVoz by Logico("sem_voz")
 

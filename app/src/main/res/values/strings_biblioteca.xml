@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aba_biblioteca">Biblioteca</string>
+
+    <string name="livro_wikipedia">Wikipédia</string>
+    <string name="livro_medicina">Medicina, da Wikipédia</string>
+    <string name="livro_dicionario">Dicionário, do Wikcionário</string>
+    <string name="livro_viagens">Guia de viagem, do Wikivoyage</string>
+    <string name="livro_wikilivros">Wikilivros</string>
+    <string name="livro_consertos">Consertos, do iFixit</string>
+    <string name="livro_classicos">Livros clássicos, do Gutenberg</string>
+    <string name="livro_agua">Água (em inglês)</string>
+    <string name="livro_campo">Medicina de campo (em inglês)</string>
+    <string name="livro_nos">Nós e amarrações (em inglês)</string>
+    <string name="livro_desastre">Depois do desastre (em inglês)</string>
+
+    <string name="variante_completa">Com imagens</string>
+    <string name="variante_texto">Só texto</string>
+    <string name="variante_resumo">Só o começo de cada artigo</string>
+
+    <string name="biblioteca_vazia_titulo">Livros para ler sem internet</string>
+    <string name="biblioteca_vazia">Escolha quanto espaço usar e o Bornal monta o kit: medicina primeiro, depois Wikipédia, viagem e dicionário. Baixe em casa, no Wi-Fi.</string>
+    <string name="biblioteca_montar">Montar meu kit</string>
+    <string name="biblioteca_catalogo">Ver todos os livros</string>
+    <string name="biblioteca_livros">Na pasta</string>
+    <string name="biblioteca_baixando">Baixando</string>
+    <string name="biblioteca_mais">Mais livros</string>
+    <string name="biblioteca_avulso">Arquivo posto na pasta</string>
+    <string name="biblioteca_novas">Há versão nova</string>
+    <string name="biblioteca_atualizar">Atualizar por %1$s</string>
+    <string name="so_wifi">Baixar só em Wi-Fi</string>
+    <string name="so_wifi_texto">Desligado, usa também a internet do celular.</string>
+
+    <string name="baixando">Baixando livros</string>
+    <string name="baixando_nome">Baixando: %1$s</string>
+    <string name="baixa_andamento">%1$s de %2$s</string>
+    <string name="baixa_conferindo">Conferindo o arquivo</string>
+    <string name="baixa_fila_wifi">Na fila. Começa sozinho quando houver Wi-Fi.</string>
+    <string name="baixa_fila">Na fila. Começa sozinho quando houver internet.</string>
+    <string name="baixa_vez">Na fila, depois do atual.</string>
+    <string name="baixa_pausada">Pausado em %1$s</string>
+    <string name="baixa_pausar">Pausar</string>
+    <string name="baixa_continuar">Continuar</string>
+    <string name="baixa_desistir">Desistir</string>
+    <string name="falha_baixa_espaco">Falta espaço no celular. Apague algo e toque em Continuar.</string>
+    <string name="falha_baixa_confere">O arquivo não passou na conferência e foi descartado. Toque em Continuar para baixar de novo.</string>
+    <string name="falha_baixa_sumiu">O servidor não tem mais este arquivo. Veja a versão nova na lista de livros.</string>
+    <string name="falha_baixa_insegura">O endereço não é seguro. O download foi recusado.</string>
+
+    <string name="kit_titulo">Montar meu kit</string>
+    <string name="kit_quanto">Quanto espaço usar?</string>
+    <string name="kit_livre">Livre no celular: %1$s</string>
+    <string name="kit_leva">O que cabe</string>
+    <string name="kit_nada">Nada cabe nesse espaço. Escolha mais.</string>
+    <string name="kit_tudo_aqui">Tudo o que cabe nesse espaço já está na pasta ou na fila.</string>
+    <string name="kit_baixar">Baixar %1$s</string>
+
+    <string name="catalogo_titulo">Livros para baixar</string>
+    <string name="catalogo_lendo">Lendo a lista de livros…</string>
+    <string name="catalogo_sem_internet">Sem internet para ler a lista de livros.</string>
+    <string name="catalogo_tentar">Tentar de novo</string>
+    <string name="catalogo_procurar">Nome ou assunto</string>
+    <string name="catalogo_ingles">Em inglês</string>
+    <string name="catalogo_ingles_aviso">Não há versão em português destes.</string>
+    <string name="catalogo_portugues">Em português</string>
+    <string name="catalogo_mostrar_mais">Mostrar mais</string>
+    <string name="catalogo_nada">Nenhum livro com esse nome.</string>
+    <string name="catalogo_data">Lista do Kiwix, consultada em %1$s.</string>
+    <string name="catalogo_na_pasta">Na pasta</string>
+    <string name="catalogo_na_fila">Na fila</string>
+
+    <string name="livro_procurar">Procurar neste livro</string>
+    <string name="livro_inicio">Abrir a página inicial</string>
+    <string name="livro_acaso">Abrir um artigo ao acaso</string>
+    <string name="livro_marcadas">Páginas marcadas</string>
+    <string name="livro_apagar">Apagar o livro</string>
+    <string name="livro_apagar_pergunta">Apagar “%1$s”?</string>
+    <string name="livro_apagar_texto">Libera %1$s. Para ter de novo, é preciso baixar.</string>
+    <string name="livro_estragado">Não consegui abrir este livro. O arquivo pode estar incompleto. Apague e baixe de novo.</string>
+    <string name="livro_sem_indice">Este livro só permite procurar pelo começo do título.</string>
+    <string name="livro_quantos">%1$s artigos, versão de %2$s</string>
+    <string name="livro_ver_mais">Procurar só em: %1$s</string>
+
+    <string name="leitor_marcar">Marcar a página</string>
+    <string name="leitor_desmarcar">Tirar a marca</string>
+    <string name="leitor_letra">Tamanho da letra</string>
+    <string name="leitor_menor">Letra menor</string>
+    <string name="leitor_maior">Letra maior</string>
+    <string name="leitor_procurar">Procurar na página</string>
+    <string name="leitor_anterior">Anterior</string>
+    <string name="leitor_proximo">Próximo</string>
+    <string name="leitor_contagem">%1$d de %2$d</string>
+    <string name="leitor_nenhum">Nenhum</string>
+    <string name="leitor_sem_pagina">Esta página não veio no livro.</string>
+    <string name="leitor_fora_titulo">Este link está na internet</string>
+    <string name="leitor_fora_abrir">Abrir no navegador</string>
+    <string name="leitor_sem_webview">Falta neste celular a peça do Android que mostra páginas (Android System WebView). Atualize-a pela loja e tente de novo.</string>
+
+    <string name="biblioteca_documentos">Documentos</string>
+    <string name="biblioteca_codigo">Código-fonte</string>
+    <string name="biblioteca_abrir">Abrir arquivo do celular ou USB-C</string>
+    <string name="biblioteca_abrir_texto">PDF, ZIP, livro ZIM, texto ou imagem.</string>
+    <string name="biblioteca_baixar_codigo">Baixar código-fonte</string>
+
+    <string name="codigo_titulo">Código-fonte</string>
+    <string name="codigo_texto">Baixe um projeto público do GitHub para ler e procurar sem internet.</string>
+    <string name="codigo_sugeridos">Sugestões</string>
+    <string name="codigo_endereco">Outro projeto</string>
+    <string name="codigo_exemplo">dono/projeto ou o endereço da página</string>
+    <string name="codigo_invalido">Escreva como dono/projeto, por exemplo git/git.</string>
+    <string name="codigo_baixar">Baixar</string>
+    <string name="codigo_linux">O núcleo do Android e da maioria dos servidores. Cerca de 300 MB.</string>
+    <string name="codigo_git">Controle de versões. Cerca de 15 MB.</string>
+    <string name="codigo_python">A linguagem Python. Cerca de 40 MB.</string>
+    <string name="codigo_bornal">Este aplicativo.</string>
+
+    <string name="arquivo_abrindo">Abrindo…</string>
+    <string name="arquivo_falhou">Não consegui abrir este arquivo. Ele pode ter sido movido, apagado ou estar incompleto.</string>
+    <string name="arquivo_desconhecido">O Bornal não sabe mostrar este tipo de arquivo.</string>
+    <string name="arquivo_guardar">Guardar na biblioteca</string>
+    <string name="arquivo_guardando">Guardando na biblioteca</string>
+    <string name="arquivo_guardado">Guardado na biblioteca</string>
+    <string name="arquivo_sem_espaco">Falta espaço no celular para guardar este arquivo.</string>
+    <string name="arquivo_nao_guardou">Não consegui guardar o arquivo. Tente de novo.</string>
+    <string name="zip_procurar_dica">Nome de arquivo ou texto</string>
+    <string name="busca_nada_simples">Não encontrei isso.</string>
+    <string name="zip_procurando">Procurando dentro dos arquivos…</string>
+    <string name="zip_vazia">Pasta vazia.</string>
+    <string name="zip_linha">%1$s, linha %2$d</string>
+    <string name="zip_muitas">Há mais resultados. Escreva um texto mais específico.</string>
+    <string name="pdf_pagina">Página %1$d de %2$d</string>
+    <string name="pdf_procurar">Procurar no PDF</string>
+    <string name="pdf_achou">%1$d páginas com este texto</string>
+    <string name="pdf_sem_texto">Nenhuma página com este texto. PDF digitalizado é só imagem e não dá para procurar.</string>
+    <string name="imagem_de">Imagem %1$s</string>
+    <string name="texto_grande">Arquivo de %1$s: mostrando só o começo.</string>
+
+    <string name="espaco_titulo">Espaço e discos</string>
+    <string name="espaco_resumo">%1$s usados, %2$s livres</string>
+    <string name="espaco_vazio">Ainda não há livros, mapas nem outros pacotes na pasta.</string>
+    <string name="espaco_apagar">Apagar</string>
+    <string name="espaco_mover">Mover para o disco</string>
+    <string name="espaco_trazer">Trazer para o celular</string>
+    <string name="espaco_no_disco">No disco: %1$s</string>
+    <string name="espaco_disco_livre">%1$s livres no disco</string>
+    <string name="espaco_sem_disco">Para mover pacotes, conecte um pendrive ou disco na porta USB-C.</string>
+    <string name="espaco_levando">Movendo para o disco</string>
+    <string name="espaco_trazendo">Trazendo para o celular</string>
+    <string name="espaco_fat32">Este disco não aceita arquivo de 4 GB ou mais. Formate-o em exFAT no computador ou use outro.</string>
+    <string name="espaco_cancelar">Parar</string>
+    <string name="espaco_apagar_pergunta">Apagar “%1$s” do celular?</string>
+</resources>

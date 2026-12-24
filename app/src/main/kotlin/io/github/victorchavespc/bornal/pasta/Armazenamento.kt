@@ -12,6 +12,8 @@ import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.nucleo.Indice
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +34,8 @@ data class EstadoPasta(
     val tamanhoTotal: Long,
     val porTipo: Map<TipoItem, Long>,
     val problemas: Int,
+    /** Faz parte do estado: trocar um pacote por outro do mesmo tamanho também é mudança. */
+    val indice: Indice = Indice(),
 )
 
 /** Decide onde fica a pasta Bornal e a mantém pronta. Todo acesso a arquivo parte de [EstadoPasta.pasta]. */
@@ -58,17 +62,21 @@ class Armazenamento(private val contexto: Context) {
         }
     }
 
+    suspend fun livre(): Long = withContext(Dispatchers.IO) { pasta().arquivos.raiz.usableSpace }
+
     suspend fun medir() = withContext(Dispatchers.IO) {
         _estado.value?.let { publicar(it.pasta, it.pastaUnica) }
     }
 
     private fun publicar(pasta: PastaBornal, unica: Boolean) {
+        val indice = pasta.lerIndice()
         _estado.value = EstadoPasta(
             pasta = pasta,
             pastaUnica = unica,
             tamanhoTotal = pasta.arquivos.tamanhoTotal(),
-            porTipo = pasta.lerIndice().tamanhoPorTipo(),
+            porTipo = indice.tamanhoPorTipo(),
             problemas = pasta.conferir(completo = false).size,
+            indice = indice,
         )
     }
 
@@ -125,6 +133,28 @@ class Armazenamento(private val contexto: Context) {
         }
         apk.inputStream().use { entrada -> pasta.arquivos.gravar(PastaBornal.INSTALADOR) { entrada.copyTo(it) } }
         pasta.registrar(PastaBornal.INSTALADOR, TipoItem.APP, versao, contexto.getString(R.string.app_nome))
+    }
+
+    /** Põe no índice um arquivo já conferido. A versão antiga, se houver, só sai depois disso. */
+    suspend fun incluir(item: ItemIndice) = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = estado.value ?: return@withLock
+            val pasta = atual.pasta
+            val antigos = pasta.lerIndice().itens.filter { item.pacote.isNotEmpty() && it.pacote == item.pacote && it.caminho != item.caminho }
+            pasta.gravarIndice(antigos.fold(pasta.lerIndice().com(item)) { indice, antigo -> indice.sem(antigo.caminho) })
+            antigos.forEach { pasta.arquivos.apagar(it.caminho) }
+            publicar(pasta, atual.pastaUnica)
+        }
+    }
+
+    /** Apaga um arquivo da pasta e do índice. */
+    suspend fun apagar(caminho: String) = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = estado.value ?: return@withLock
+            atual.pasta.gravarIndice(atual.pasta.lerIndice().sem(caminho))
+            atual.pasta.arquivos.apagar(caminho)
+            publicar(atual.pasta, atual.pastaUnica)
+        }
     }
 
     suspend fun removerTudo(): Boolean = withContext(Dispatchers.IO) {

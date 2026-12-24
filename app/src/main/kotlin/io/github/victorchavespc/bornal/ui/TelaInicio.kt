@@ -20,6 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -36,10 +37,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.biblioteca.AchadoNoDocumento
+import io.github.victorchavespc.bornal.biblioteca.AchadosNoLivro
+import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 
 data class ResumoPasta(val unica: Boolean, val tamanho: Long, val porTipo: Map<TipoItem, Long>, val problemas: Int)
 
@@ -65,6 +72,14 @@ data class AcoesInicio(
     val restaurar: (String) -> Unit = {},
     val dispensarCopia: () -> Unit = {},
     val abrirAjustes: () -> Unit = {},
+    val verEspaco: () -> Unit = {},
+    val procurarLivros: suspend (String) -> List<AchadosNoLivro> = { emptyList() },
+    val procurarDocumentos: suspend (String) -> List<AchadoNoDocumento> = { emptyList() },
+    val procurarCodigo: suspend (String) -> List<AchadosNoLivro> = { emptyList() },
+    val abrirArtigo: (Livro, String) -> Unit = { _, _ -> },
+    val abrirDocumento: (AchadoNoDocumento) -> Unit = {},
+    val abrirCodigo: (Livro, String) -> Unit = { _, _ -> },
+    val abrirLivro: (Livro) -> Unit = {},
 )
 
 @Composable
@@ -117,7 +132,34 @@ private fun Resultados(consulta: String, guias: GuiasDoApp?, acoes: AcoesInicio)
     urgentes.forEach { LinhaDeGuia(it) { acoes.abrirGuia(it) } }
     ferramentas.forEach { Linha(stringResource(it.titulo), stringResource(R.string.ferramenta), it.icone) { acoes.abrirFerramenta(it) } }
     outros.forEach { LinhaDeGuia(it) { acoes.abrirGuia(it) } }
-    if (guias != null && achados.isEmpty() && ferramentas.isEmpty()) Text(stringResource(R.string.busca_nada))
+    // Os livros demoram um pouco mais: entram embaixo quando ficam prontos, sem mexer no que já está na tela.
+    val naBiblioteca by produceState<AchadosNaBiblioteca?>(null, consulta) {
+        value = null
+        delay(ESPERA_DA_DIGITACAO)
+        value = coroutineScope {
+            val livros = async { acoes.procurarLivros(consulta) }
+            val documentos = async { acoes.procurarDocumentos(consulta) }
+            val codigo = async { acoes.procurarCodigo(consulta) }
+            AchadosNaBiblioteca(livros.await(), documentos.await(), codigo.await())
+        }
+    }
+    val documentos = naBiblioteca?.documentos.orEmpty()
+    if (documentos.isNotEmpty()) Parte(stringResource(R.string.biblioteca_documentos))
+    documentos.forEach { achado -> Linha(achado.nome, achado.trecho.ifEmpty { null }, R.drawable.ic_documento) { acoes.abrirDocumento(achado) } }
+    naBiblioteca?.livros?.forEach { (livro, resultados) ->
+        Parte(livro.nome)
+        resultados.forEach { achado -> Linha(achado.titulo, icone = R.drawable.ic_biblioteca) { acoes.abrirArtigo(livro, achado.caminho) } }
+        TextButton(onClick = { acoes.abrirLivro(livro) }) { Text(stringResource(R.string.livro_ver_mais, livro.nome)) }
+    }
+    naBiblioteca?.codigo?.forEach { (projeto, resultados) ->
+        Parte(projeto.nome)
+        resultados.forEach { achado -> Linha(achado.titulo, icone = R.drawable.ic_codigo) { acoes.abrirCodigo(projeto, achado.caminho) } }
+    }
+    if (guias != null && achados.isEmpty() && ferramentas.isEmpty() && naBiblioteca?.vazia == true) Text(stringResource(R.string.busca_nada))
+}
+
+private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val documentos: List<AchadoNoDocumento>, val codigo: List<AchadosNoLivro>) {
+    val vazia get() = livros.isEmpty() && documentos.isEmpty() && codigo.isEmpty()
 }
 
 @Composable
@@ -127,7 +169,7 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
         TextButton(onClick = acoes.fecharNovidades) { Text(stringResource(R.string.fechar)) }
     }
     if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, acoes)
-    if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes.ativarPasta)
+    if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes)
     // Em dia ou sem internet não é notícia: só aparece aqui o que pede atenção.
     when (dados.atualizacao) {
         is EstadoAtualizacao.Baixando, is EstadoAtualizacao.Pronta, is EstadoAtualizacao.Instalando, is EstadoAtualizacao.Falhou ->
@@ -142,7 +184,7 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
         val quantos = dados.guias?.doTema(tema)?.size
         Linha(stringResource(tema.nome()), quantos?.let { pluralStringResource(R.plurals.guias_quantos, it, it) }, tema.icone()) { acoes.abrirTema(tema) }
     }
-    if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes.ativarPasta)
+    if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)
 }
 
 @Composable
@@ -161,11 +203,11 @@ private fun Atalhos(aoAbrir: (Ferramenta) -> Unit) = Row(Modifier.fillMaxWidth()
 }
 
 @Composable
-private fun CartaoPasta(pasta: ResumoPasta, aoAtivar: () -> Unit) {
+private fun CartaoPasta(pasta: ResumoPasta, acoes: AcoesInicio) {
     val contexto = LocalContext.current
     if (!pasta.unica) Cartao(stringResource(R.string.inicio_pasta_desativada), Tom.ERRO) {
         Text(stringResource(R.string.inicio_pasta_desativada_texto))
-        BotaoCheio(stringResource(R.string.inicio_ativar), aoTocar = aoAtivar)
+        BotaoCheio(stringResource(R.string.inicio_ativar), aoTocar = acoes.ativarPasta)
     } else Cartao(stringResource(R.string.inicio_pasta), if (pasta.problemas > 0) Tom.ERRO else Tom.NEUTRO) {
         Text(
             if (pasta.problemas > 0) pluralStringResource(R.plurals.inicio_pasta_problemas, pasta.problemas, pasta.problemas)
@@ -177,6 +219,7 @@ private fun CartaoPasta(pasta: ResumoPasta, aoAtivar: () -> Unit) {
                 Text(contexto.tamanhoLegivel(tamanho))
             }
         }
+        TextButton(onClick = acoes.verEspaco) { Text(stringResource(R.string.espaco_titulo)) }
     }
 }
 
@@ -216,9 +259,11 @@ fun SituacaoAtualizacao(estado: EstadoAtualizacao, aoAtualizar: () -> Unit) {
     }
 }
 
-private fun TipoItem.nome() = when (this) {
+fun TipoItem.nome() = when (this) {
     TipoItem.APP -> R.string.tipo_app
     TipoItem.BIBLIOTECA -> R.string.tipo_biblioteca
+    TipoItem.DOCUMENTO -> R.string.tipo_documento
+    TipoItem.CODIGO -> R.string.tipo_codigo
     TipoItem.MAPA -> R.string.tipo_mapa
     TipoItem.ROTA -> R.string.tipo_rota
     TipoItem.IA -> R.string.tipo_ia

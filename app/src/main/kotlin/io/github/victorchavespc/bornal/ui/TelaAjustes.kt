@@ -127,7 +127,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
 }
 
 @Composable
-private fun Chave(titulo: String, texto: String, ligada: Boolean, aoMudar: (Boolean) -> Unit) {
+fun Chave(titulo: String, texto: String, ligada: Boolean, aoMudar: (Boolean) -> Unit) {
     Row(
         Modifier.fillMaxWidth().toggleable(value = ligada, role = Role.Switch, onValueChange = aoMudar).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

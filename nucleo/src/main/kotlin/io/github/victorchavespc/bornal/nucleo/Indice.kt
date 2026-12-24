@@ -4,16 +4,19 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-enum class TipoItem { APP, BIBLIOTECA, MAPA, ROTA, IA, OUTRO }
+enum class TipoItem { APP, BIBLIOTECA, DOCUMENTO, CODIGO, MAPA, ROTA, IA, OUTRO }
 
 @Serializable
 data class ItemIndice(
     val caminho: String,
-    val tipo: TipoItem,
+    /** Tipo que esta versão ainda não conhece é lido como OUTRO. */
+    val tipo: TipoItem = TipoItem.OUTRO,
     val versao: String,
     val nome: String,
     val tamanho: Long,
     val sha256: String,
+    /** Nome do pacote no catálogo, para saber quando há versão nova. */
+    val pacote: String = "",
 )
 
 enum class Defeito { AUSENTE, TAMANHO, CONTEUDO }
@@ -32,7 +35,7 @@ data class Indice(val formato: Int = 1, val itens: List<ItemIndice> = emptyList(
     fun paraTexto(): String = FORMATO.encodeToString(serializer(), this)
 
     companion object {
-        private val FORMATO = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
+        private val FORMATO = Json { ignoreUnknownKeys = true; coerceInputValues = true; prettyPrint = true; encodeDefaults = true }
 
         /** A pasta pode ter vindo de outro aparelho: item com caminho pessoal ou número inválido é descartado. */
         fun ler(texto: String): Indice {

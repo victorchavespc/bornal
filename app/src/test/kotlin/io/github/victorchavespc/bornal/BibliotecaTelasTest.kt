@@ -1,0 +1,153 @@
+package io.github.victorchavespc.bornal
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import io.github.victorchavespc.bornal.biblioteca.Baixa
+import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
+import io.github.victorchavespc.bornal.biblioteca.Guardando
+import io.github.victorchavespc.bornal.biblioteca.Livro
+import io.github.victorchavespc.bornal.biblioteca.Situacao
+import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.LinhaAchada
+import io.github.victorchavespc.bornal.nucleo.NoDoZip
+import io.github.victorchavespc.bornal.nucleo.Pacote
+import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
+import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.pasta.Disco
+import io.github.victorchavespc.bornal.ui.AcoesBiblioteca
+import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.DadosBiblioteca
+import io.github.victorchavespc.bornal.ui.DadosEspaco
+import io.github.victorchavespc.bornal.ui.DadosLivro
+import io.github.victorchavespc.bornal.ui.DadosZip
+import io.github.victorchavespc.bornal.ui.NoDisco
+import io.github.victorchavespc.bornal.ui.TelaBaixarCodigo
+import io.github.victorchavespc.bornal.ui.TelaBiblioteca
+import io.github.victorchavespc.bornal.ui.TelaCatalogo
+import io.github.victorchavespc.bornal.ui.TelaEspaco
+import io.github.victorchavespc.bornal.ui.TelaKit
+import io.github.victorchavespc.bornal.ui.TelaLivro
+import io.github.victorchavespc.bornal.ui.TelaTexto
+import io.github.victorchavespc.bornal.ui.TelaZip
+import io.github.victorchavespc.bornal.ui.TemaBornal
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
+class BibliotecaTelasTest {
+    @get:Rule val regra = createComposeRule()
+
+    private fun mostrar(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA, tela: @Composable () -> Unit) {
+        regra.setContent { TemaBornal(aparencia, tela) }
+        regra.onRoot().captureRoboImage("build/telas/b-$nome.png")
+    }
+
+    private fun pacote(id: String, nome: String, tamanho: Long, idioma: String = "por", versao: String = "2026-05") =
+        Pacote(id, nome, TipoItem.BIBLIOTECA, versao, "https://a.org/$id.zim", tamanho, "biblioteca/${id.replace('/', '_')}.zim", "Um resumo curto do que há no livro.", idioma)
+
+    private val medicina = pacote("wikipedia_pt_medicine/maxi", "Medicina, da Wikipédia", 294_411_815)
+    private val medicinaLeve = pacote("wikipedia_pt_medicine/nopic", "Medicina, da Wikipédia", 122_000_000)
+    private val wikipedia = pacote("wikipedia_pt_all/nopic", "Wikipédia", 7_072_000_000)
+    private val viagens = pacote("wikivoyage_pt_all/maxi", "Guia de viagem, do Wikivoyage", 56_000_000)
+    private val nos = pacote("zimgit-knots_en", "Nós e amarrações (em inglês)", 28_000_000, "eng")
+    private val catalogo = EstadoCatalogo.Pronto(listOf(medicina, medicinaLeve, wikipedia, viagens, nos), 1_766_600_000_000)
+    private val livro = Livro("biblioteca/m.zim", "Medicina, da Wikipédia", "2026-05", 294_411_815, "wikipedia_pt_medicine/maxi")
+
+    @Test fun bibliotecaVazia() = mostrar("vazia") { TelaBiblioteca(DadosBiblioteca(emptyList(), emptyList(), true), AcoesBiblioteca()) }
+
+    @Test fun bibliotecaCheia() {
+        val pedidos = mutableListOf<String>()
+        mostrar("cheia", Aparencia.ESCURA) {
+            TelaBiblioteca(
+                DadosBiblioteca(
+                    listOf(livro, Livro("biblioteca/documentos/a.pdf", "Manual do rádio.pdf", "", 3_000_000, tipo = TipoItem.DOCUMENTO), Livro("biblioteca/codigo/git-git.zip", "git/git", "2026-12-24", 15_000_000, "codigo/git-git", TipoItem.CODIGO)),
+                    listOf(Baixa(wikipedia, Situacao.BAIXANDO, 2_100_000_000), Baixa(viagens), Baixa(nos, Situacao.FALHOU, 0, falha = FalhaDeDownload.SEM_ESPACO)), true,
+                ),
+                AcoesBiblioteca(abrirLivro = { pedidos += it.nome }, pausar = { pedidos += "pausar $it" }, continuar = { pedidos += "continuar $it" }),
+            )
+        }
+        regra.onNodeWithText("Continuar").performScrollTo().performClick()
+        regra.onNodeWithText("git/git").performScrollTo().performClick()
+        assertEquals(listOf("continuar zimgit-knots_en", "git/git"), pedidos)
+    }
+
+    @Test fun kitMudaComOEspaco() {
+        var pedido = emptyList<Pacote>()
+        mostrar("kit") { TelaKit(catalogo, 300_000_000_000, setOf(viagens.id), {}, {}) { pedido = it } }
+        regra.onNodeWithText("Baixar 7,4 GB").assertExists()
+        regra.onNodeWithText("1,0 GB").performClick()
+        regra.onNodeWithText("Baixar 294 MB").performScrollTo().performClick()
+        assertEquals(listOf(medicina), pedido)
+    }
+
+    @Test fun kitSemInternet() {
+        var tentou = false
+        mostrar("kit-sem-internet") { TelaKit(EstadoCatalogo.SemInternet, 5_000_000_000, emptySet(), {}, { tentou = true }) {} }
+        regra.onNodeWithText("Tentar de novo").performClick()
+        assertEquals(true, tentou)
+    }
+
+    @Test fun catalogoProcura() {
+        val pedidos = mutableListOf<String>()
+        mostrar("catalogo") { TelaCatalogo(catalogo, setOf(medicina.id), setOf(viagens.id), {}, {}) { pedidos += it.id } }
+        regra.onNode(hasSetTextAction()).performTextInput("nos amarracoes")
+        regra.onNodeWithContentDescription("Baixar Nós e amarrações (em inglês)").performClick()
+        assertEquals(listOf("zimgit-knots_en"), pedidos)
+    }
+
+    @Test fun frenteDoLivro() {
+        val abertos = mutableListOf<String?>()
+        mostrar("livro") { TelaLivro(DadosLivro(livro, 32_706, marcadas = listOf(ResultadoDeLivro("Dengue", "Dengue"))), "", {}, {}, { abertos += it }, {}, {}) }
+        regra.onNodeWithText("Dengue").performClick(); regra.onNodeWithText("Abrir a página inicial").performClick()
+        assertEquals(listOf("Dengue", null), abertos)
+    }
+
+    @Test fun codigoRecusaEnderecoErrado() {
+        val pedidos = mutableListOf<String>()
+        mostrar("codigo") { TelaBaixarCodigo({}) { pedidos += it } }
+        regra.onNode(hasSetTextAction()).performScrollTo().performTextInput("só um nome")
+        regra.onNodeWithText("Baixar").performScrollTo().performClick()
+        regra.onNodeWithText("Escreva como dono/projeto, por exemplo git/git.").assertExists()
+        regra.onNodeWithText("git/git").performScrollTo().performClick()
+        assertEquals(listOf("git/git"), pedidos)
+    }
+
+    @Test fun zipETexto() {
+        val abertos = mutableListOf<Pair<String, Int>>()
+        mostrar("zip", Aparencia.ESCURA) {
+            TelaZip(DadosZip("git/git", listOf(NoDoZip("src", "g/src/", null)), "bornal", noTexto = listOf(LinhaAchada("g/src/main.c", 12, "int bornal(void);")), raiz = "g/"), {}, {}, { c, l -> abertos += c to l })
+        }
+        regra.onNodeWithText("int bornal(void);").performClick()
+        assertEquals(listOf("g/src/main.c" to 12), abertos)
+    }
+
+    @Test fun textoComLinhaMarcada() = mostrar("texto", Aparencia.VERMELHA) { TelaTexto("main.c", "int main() {\n  return 0;\n}\n", null, 2, true, 100, {}) }
+
+    @Test fun espacoComDisco() {
+        val disco = Disco("Pendrive", "/storage/A", 60_000_000_000)
+        val pedidos = mutableListOf<String>()
+        fun item(nome: String, tipo: TipoItem, tamanho: Long) = ItemIndice("biblioteca/$nome", tipo, "2026-05", nome, tamanho, "")
+        mostrar("espaco") {
+            TelaEspaco(
+                DadosEspaco(7_400_000_000, 200_000_000_000, listOf(item("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000), item("Manual.pdf", TipoItem.DOCUMENTO, 3_000_000)), listOf(NoDisco(disco, listOf(item("Clássicos", TipoItem.BIBLIOTECA, 532_000_000)))), Guardando("biblioteca/Wikipédia", erro = R.string.espaco_fat32)),
+                {}, { pedidos += "apagar ${it.nome}" }, { i, d -> pedidos += "levar ${i.nome} ${d.nome}" }, { i, d -> pedidos += "trazer ${i.nome} ${d.nome}" }, {},
+            )
+        }
+        regra.onNodeWithText("Trazer para o celular").performScrollTo().performClick()
+        assertEquals(listOf("trazer Clássicos Pendrive"), pedidos)
+    }
+}

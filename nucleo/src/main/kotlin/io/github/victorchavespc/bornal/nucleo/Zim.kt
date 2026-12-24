@@ -322,14 +322,14 @@ internal fun comparar(a: ByteArray, b: ByteArray): Int {
     return a.size - b.size
 }
 
-/** Lê tudo, mas para antes de estourar a memória se o arquivo mentir sobre o tamanho. */
-internal fun InputStream.lerAte(limite: Int): ByteArray {
-    val saida = java.io.ByteArrayOutputStream(1 shl 20)
+/** Lê tudo, mas para antes de estourar a memória se quem envia mentir sobre o tamanho. */
+fun InputStream.lerAte(limite: Int): ByteArray {
+    val saida = java.io.ByteArrayOutputStream(1 shl 16)
     val bloco = ByteArray(1 shl 16)
     while (true) {
         val n = read(bloco)
         if (n < 0) return saida.toByteArray()
-        if (saida.size() + n > limite) throw LivroInvalido("Item grande demais para a memória")
+        if (saida.size() + n > limite) throw LivroInvalido("Conteúdo grande demais para a memória")
         saida.write(bloco, 0, n)
     }
 }

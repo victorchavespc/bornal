@@ -118,7 +118,11 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.work)
     implementation(libs.kotlinx.coroutines.android)
+    // No aparelho vale o pacote para Android; nos testes, o de Linux que o nucleo já usa.
+    implementation(variantOf(libs.zstd) { artifactType("aar") })
     ksp(libs.androidx.room.compiler)
+
+    testImplementation(libs.zstd)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit)

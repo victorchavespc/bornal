@@ -26,6 +26,7 @@ object Avisos {
     const val ID_TAREFA = 5
     private const val ID_TEMPESTADE = 6
     private const val ID_VALIDADE = 7
+    const val ID_DOWNLOAD = 8
     private const val ID_ALARME = 100
     private const val CANAL_ALARME = "alarme"
     private const val CANAL_TEMPESTADE = "tempestade"

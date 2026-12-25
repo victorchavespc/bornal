@@ -26,6 +26,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
@@ -91,16 +93,22 @@ class Mapas(contexto: Context, armazenamento: Armazenamento, escopo: CoroutineSc
     }
 
     /** Vai à rede só quando a pessoa abre a tela de baixar mapas. */
-    suspend fun consultar(obrigar: Boolean = false) = withContext(Dispatchers.IO) {
+    suspend fun consultar(obrigar: Boolean = false) = withContext(Dispatchers.IO) { consultando.withLock { irBuscar(obrigar) } }
+
+    /** Tela e ronda do Guardião podem pedir juntas: a segunda espera e já acha a lista guardada. */
+    private val consultando = Mutex()
+
+    private fun irBuscar(obrigar: Boolean) {
         val guardada = guardada()
         if (guardada != null) _lista.value = EstadoDaLista.Pronta(guardada) else _lista.value = EstadoDaLista.Lendo
-        if (!obrigar && guardada != null && System.currentTimeMillis() - memoria.resolver(ARQUIVO).lastModified() < VALE) return@withContext
+        if (!obrigar && guardada != null && System.currentTimeMillis() - memoria.resolver(ARQUIVO).lastModified() < VALE) return
         try {
             val nova = ListaDeMapas.ler(Conexao().baixar(ListaDeMapas.ENDERECO, 1 shl 20).toString(Charsets.UTF_8))
             if (nova.estados.isEmpty()) throw IOException("Lista vazia")
-            memoria.raiz.mkdirs()
-            memoria.gravarTexto(ARQUIVO, nova.paraTexto())
             _lista.value = EstadoDaLista.Pronta(nova)
+            // Não conseguir guardar não apaga o que já está na tela: só faz perguntar de novo na próxima vez.
+            memoria.raiz.mkdirs()
+            runCatching { memoria.gravarTexto(ARQUIVO, nova.paraTexto()) }.onFailure { Log.w(MARCA, "Lista não guardada", it) }
         } catch (erro: IOException) {
             semLista(guardada, erro)
         } catch (erro: kotlinx.serialization.SerializationException) {

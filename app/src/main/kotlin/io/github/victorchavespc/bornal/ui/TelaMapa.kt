@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowColumn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -194,7 +195,7 @@ private fun Achados(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = Su
             dados.achados == null -> CircularProgressIndicator(Modifier.padding(24.dp).size(28.dp))
             dados.achados.isEmpty() -> {
                 Text(stringResource(if (dados.semMapa) R.string.mapa_busca_sem_mapa else R.string.mapa_busca_nada), Modifier.padding(8.dp))
-                if (dados.semMapa) BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
+                BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
             }
             else -> dados.achados.forEach { LinhaDeLugar(it, dados.posicao) { acoes.escolher(it) } }
         }
@@ -209,12 +210,15 @@ fun LinhaDeLugar(lugar: LugarNoMapa, de: Lugar?, aoTocar: () -> Unit) = Linha(
 )
 
 @Composable
-private fun Botoes(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = Column(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalAlignment = Alignment.End) {
+private fun Botoes(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = FlowColumn(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // Com o celular deitado falta altura: os botões passam para mais uma coluna em vez de sumir.
     val andando = dados.viagem?.andando == true
     if (kotlin.math.abs(dados.rumoDoMapa) > 1 && !andando) BotaoRedondo(R.drawable.ic_norte, R.string.mapa_norte, girar = -dados.rumoDoMapa.toFloat(), aoTocar = acoes.norte)
     dados.satelite?.let { ligado -> BotaoRedondo(R.drawable.ic_satelite, if (ligado) R.string.mapa_sem_satelite else R.string.mapa_satelite, ligado, aoTocar = acoes.mudarSatelite) }
     if (andando) BotaoRedondo(if (dados.comVoz) R.drawable.ic_voz else R.drawable.ic_voz_desligada, if (dados.comVoz) R.string.rota_calar else R.string.rota_falar, dados.comVoz, aoTocar = acoes.mudarVoz)
     else if (dados.viagem == null) {
+        // Quem já tem um estado precisa achar os outros. Sem mapa nenhum, o cartão de baixo já oferece; com um lugar aberto, falta altura.
+        if (!dados.semMapa && dados.escolhido == null) BotaoRedondo(R.drawable.ic_baixar, R.string.mapa_baixar, aoTocar = acoes.baixar)
         BotaoRedondo(R.drawable.ic_desenhar, R.string.desenho_titulo, aoTocar = acoes.desenhar)
         BotaoRedondo(R.drawable.ic_trilha, R.string.meus_titulo, aoTocar = acoes.meusLugares)
     }

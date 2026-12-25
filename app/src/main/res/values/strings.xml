@@ -147,7 +147,7 @@
 
     <string name="mapa_falado">Mapa. A busca e a lista dos mais perto dizem os lugares, a distância e a direção.</string>
     <string name="mapa_busca">Lugar, rua ou coordenada</string>
-    <string name="mapa_busca_nada">Nada encontrado. Confira o nome ou tente com a cidade junto.</string>
+    <string name="mapa_busca_nada">Nada encontrado. Confira o nome, tente com a cidade junto ou baixe o mapa de outro estado.</string>
     <string name="mapa_busca_sem_mapa">Para achar ruas e lugares, baixe o mapa do estado. Coordenadas funcionam sem ele.</string>
     <string name="mapa_vazio_titulo">Falta o mapa do seu estado</string>
     <string name="mapa_vazio">Por enquanto só há o mapa-múndi simples. Baixe uma vez, no Wi-Fi, e depois tudo funciona sem internet: ruas, hospitais com soro, farmácias e caminhos.</string>

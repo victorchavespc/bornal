@@ -11,6 +11,8 @@ import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -33,10 +35,15 @@ class Catalogo(private val contexto: Context) {
     private val _estado = MutableStateFlow<EstadoCatalogo>(EstadoCatalogo.Lendo)
     val estado: StateFlow<EstadoCatalogo> = _estado
 
-    suspend fun consultar(obrigar: Boolean = false) = withContext(Dispatchers.IO) {
+    suspend fun consultar(obrigar: Boolean = false) = withContext(Dispatchers.IO) { consultando.withLock { irBuscar(obrigar) } }
+
+    /** Tela e ronda do Guardião podem pedir juntas: a segunda espera e já acha a lista guardada. */
+    private val consultando = Mutex()
+
+    private fun irBuscar(obrigar: Boolean) {
         val guardado = guardado()
         if (guardado != null) _estado.value = EstadoCatalogo.Pronto(guardado.pacotes, guardado.consultadoEm)
-        if (!obrigar && guardado != null && System.currentTimeMillis() - guardado.consultadoEm < VALE) return@withContext
+        if (!obrigar && guardado != null && System.currentTimeMillis() - guardado.consultadoEm < VALE) return
         if (guardado == null) _estado.value = EstadoCatalogo.Lendo
         try {
             val conexao = Conexao()
@@ -44,9 +51,10 @@ class Catalogo(private val contexto: Context) {
             val pacotes = (ler(CatalogoKiwix.emPortugues()) + Kit.EM_INGLES.flatMap { ler(CatalogoKiwix.porNome(it)) }).distinctBy { it.id }.map(::emPortugues)
             if (pacotes.isEmpty()) throw IOException("Lista vazia")
             val novo = Guardado(System.currentTimeMillis(), pacotes)
-            memoria.raiz.mkdirs()
-            memoria.gravarTexto(ARQUIVO, Json.encodeToString(Guardado.serializer(), novo))
             _estado.value = EstadoCatalogo.Pronto(pacotes, novo.consultadoEm)
+            // Não conseguir guardar não apaga o que já está na tela: só faz perguntar de novo na próxima vez.
+            memoria.raiz.mkdirs()
+            runCatching { memoria.gravarTexto(ARQUIVO, Json.encodeToString(Guardado.serializer(), novo)) }.onFailure { Log.w("BornalCatalogo", "Lista não guardada", it) }
         } catch (erro: IOException) {
             Log.i("BornalCatalogo", "Sem acesso ao catálogo", erro)
             if (guardado == null) _estado.value = EstadoCatalogo.SemInternet

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
@@ -19,6 +20,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.biblioteca.Baixa
@@ -124,6 +126,28 @@ class MapaTelasTest {
         // Tela do tamanho da do S26 Ultra, com os cartões que cobriam o caminho.
         assertArrayEquals(intArrayOf(182, 500 + 126, 266, 1000 + 182), folgas(2800, Coberto(500, 1000), 3.5f))
         assertArrayEquals(intArrayOf(182, 126, 266, 182), folgas(2800, Coberto(900, 1500), 3.5f))
+    }
+
+    @Test fun quemTemUmEstadoAchaComoBaixarOutro() {
+        var pediu = 0
+        mapa("com-um-estado", DadosMapa(), AcoesMapa(baixar = { pediu++ }))
+        regra.onNodeWithContentDescription("Baixar mapas").performClick()
+        assertEquals(1, pediu)
+    }
+
+    /** Celular deitado: pouca altura, e todos os botões continuam inteiros. */
+    @Test @Config(qualifiers = "pt-rBR-w832dp-h384dp-land-450dpi") fun osBotoesCabemComOCelularDeitado() {
+        mapa("deitado", DadosMapa(satelite = false))
+        listOf("Baixar mapas", "Desenhar no mapa", "Marcadores e trilhas", "Minha posição").forEach {
+            regra.onNodeWithContentDescription(it).assertIsDisplayed().assertHeightIsAtLeast(24.dp)
+        }
+    }
+
+    @Test fun buscaSemResultadoOfereceOutrosMapas() {
+        var pediu = 0
+        mapa("busca-sem-resultado", DadosMapa(consulta = "Ouro Preto", achados = emptyList()), AcoesMapa(baixar = { pediu++ }))
+        regra.onNodeWithText("Baixar mapas").performClick()
+        assertEquals(1, pediu)
     }
 
     @Test fun semMapa() {

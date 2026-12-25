@@ -74,6 +74,21 @@ class RaizSeguraTest {
         assertEquals("novo", raiz.abrir("a.txt").use { it.readBytes().toString(Charsets.UTF_8) })
     }
 
+    /** Duas telas pedindo a mesma lista: as duas gravam, e o arquivo é inteiro de uma delas. Cada uma pode ter a própria raiz para a mesma pasta. */
+    @Test fun duasGravacoesDoMesmoArquivoNaoSeAtrapalham() {
+        val textos = List(8) { "$it".repeat(200_000) }
+        val fila = java.util.concurrent.Executors.newFixedThreadPool(textos.size)
+        try {
+            repeat(5) {
+                textos.map { texto -> fila.submit { RaizSegura(raiz.raiz).gravarTexto("lista.json", texto) } }.forEach { it.get() }
+                assertTrue(raiz.abrir("lista.json").use { it.readBytes() }.toString(Charsets.UTF_8) in textos)
+                assertEquals(listOf("lista.json"), raiz.listar())
+            }
+        } finally {
+            fila.shutdown()
+        }
+    }
+
     @Test fun falhaNoMeioPreservaOArquivoAntigo() {
         raiz.gravarTexto("a.txt", "antigo")
         assertThrows(IllegalStateException::class.java) {

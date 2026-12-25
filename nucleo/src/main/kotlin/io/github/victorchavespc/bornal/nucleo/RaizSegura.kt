@@ -64,6 +64,11 @@ class RaizSegura(raiz: File) {
     fun gravar(relativo: String, escrever: (OutputStream) -> Unit): Gravado {
         val destino = resolver(relativo)
         val temporario = resolver("$relativo$SUFIXO_PARCIAL")
+        // Um de cada vez no mesmo arquivo: os dois usam o mesmo temporário, e quem terminasse primeiro o tiraria do outro.
+        return synchronized(gravando.computeIfAbsent(destino.path) { Any() }) { gravar(temporario, destino, escrever) }
+    }
+
+    private fun gravar(temporario: File, destino: File, escrever: (OutputStream) -> Unit): Gravado {
         destino.parentFile?.let { if (!it.isDirectory && !it.mkdirs() && !it.isDirectory) throw java.io.IOException("Pasta indisponível") }
         val resumo = MessageDigest.getInstance("SHA-256")
         try {
@@ -185,6 +190,9 @@ class RaizSegura(raiz: File) {
     }
 
     companion object {
+        /** Vale para o app inteiro: a mesma pasta pode ter mais de uma [RaizSegura]. */
+        private val gravando = java.util.concurrent.ConcurrentHashMap<String, Any>()
+
         const val SUFIXO_PARCIAL = ".parcial"
         private const val TAMANHO_BLOCO = 1 shl 17
     }

@@ -109,6 +109,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O Ensaio fecha a internet na única classe que dá acesso a ela (`Conexao`) e confere pelo contador do Android que nada passou.
 - Cofre: cada documento é um arquivo cifrado com a Tink, e a chave é sorteada e protegida pela senha própria do cofre. A digital solta uma cópia da chave guardada no Keystore; cadastrar outra digital a inutiliza.
 - O cofre se fecha 1 minuto depois de a pessoa sair do app (5, se foi escolher um arquivo). Documento aberto fica só na memória; no Android 10, o leitor de PDF exige um arquivo temporário, apagado assim que é aberto.
+- Gravar o mesmo arquivo por dois lados ao mesmo tempo vira fila, na classe única de acesso: os dois usavam o mesmo temporário, um tirava o do outro, e a lista de mapas acusava falta de internet.
+- Baixar outros estados é um botão redondo na tela Mapa: com um estado na pasta, o cartão que oferecia mapas some.
 
 ## Fase 0: base
 | Função | Situação |

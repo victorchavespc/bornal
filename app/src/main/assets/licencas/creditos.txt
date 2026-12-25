@@ -1,3 +1,8 @@
+# Bornal
+Software livre, sob a GNU General Public License, versão 3. Pode copiar, estudar, mudar e passar adiante, mantendo a mesma licença. Sem garantia.
+https://github.com/victorchavespc/bornal
+licença: gplv3
+
 # Guias
 Cada guia mostra as próprias fontes, com link e data da consulta.
 

@@ -38,7 +38,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Barômetro avisa de tempestade com queda de 3,6 hPa ou mais em 3 horas (Met Office), conferida a cada 15 minutos, o mínimo do Android.
 - Créditos e textos das licenças ficam em `app/src/main/assets/licencas`; a tela lê de lá.
 - No Actions, todo comando no emulador tem prazo: travamento vira erro com registro.
-- Leitor de ZIM próprio, em Kotlin, no lugar da libkiwix citada no pedido: ela é GPL e obrigaria o Bornal inteiro a ser GPL. Compressão com zstd-jni e XZ for Java.
+- Leitor de ZIM próprio, em Kotlin, no lugar da libkiwix citada no pedido: sem biblioteca nativa a mais, passa pela classe única de acesso a arquivo e é testado sem aparelho. O Bornal segue GPLv3. Compressão com zstd-jni e XZ for Java.
 - A busca nos livros usa o índice de títulos e o índice de texto que já vêm no arquivo: nada a gerar no celular.
 - Página de livro abre num endereço inventado e tudo é respondido pelo app: sem rede e sem JavaScript em livro que não precisa dele.
 - Servidor HTTP próprio no Farol: só responde em rede local, nunca pela rede do celular, e só conhece guias, mural e itens do índice.
@@ -110,7 +110,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Remover tudo | em andamento: escrito; confirmar no S26 |
 | Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, e a velocidade da IA em Modelos de IA; falta conferir no S26 |
 | Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
-| Atualização separada de livros, mapas, rotas e IA | parcial: mapas e rotas mostram "Atualizar" quando sai versão nova; faltam livros e IA |
+| Atualização separada de livros, mapas, rotas e IA | parcial: o Guardião troca livros, mapas, rotas, IA e código sozinho, em Wi-Fi e na tomada, e as telas mostram "Atualizar"; o antigo só sai depois de conferido o novo; testado sem aparelho; falta ver no S26 |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
 | Primeiro APK e segunda versão entrando sozinha | não iniciado |
 
@@ -154,7 +154,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |
 |---|---|
-| Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade; os mapas da região se baixam na aba Mapa, ainda fora da montagem do kit |
+| Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
 | Download com pausa, retomada e SHA-256 | parcial: testado sem aparelho com servidor de verdade; falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
@@ -213,7 +213,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, R8, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa e gasto de bateria; faltam as medidas no S26 |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
-| Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas e IA |
+| Licenças e créditos | pronto: 24 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |
 | PDF dos guias para revisão profissional | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada; entregue ao usuário, falta a revisão |
 | Demais estados do Brasil | em andamento: scripts prontos para os 27, com a lista de soro conferida no CNES; a primeira geração roda no workflow Mapas |

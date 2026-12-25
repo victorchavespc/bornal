@@ -12,10 +12,10 @@
 
     <string name="preparar_titulo">Dois passos e está pronto</string>
     <string name="preparar_texto">Depois disso, o Bornal cuida do resto sozinho.</string>
-    <string name="preparar_pasta_titulo">1. Liberar a pasta Bornal</string>
+    <string name="preparar_pasta_titulo">Liberar a pasta Bornal</string>
     <string name="preparar_pasta_texto">Tudo fica numa pasta só, que você copia ou apaga de uma vez. O Android chama isso de acesso a todos os arquivos, mas o Bornal só usa a pasta dele.</string>
     <string name="preparar_pasta_botao">Liberar a pasta</string>
-    <string name="preparar_instalar_titulo">2. Permitir que ele se atualize</string>
+    <string name="preparar_instalar_titulo">Permitir que ele se atualize</string>
     <string name="preparar_instalar_texto">Assim cada versão nova entra sozinha, por cima da atual, sem apagar nada. Na tela que abrir, ligue a chave ao lado de Bornal.</string>
     <string name="preparar_instalar_botao">Permitir atualizações</string>
     <string name="preparar_continuar">Continuar</string>

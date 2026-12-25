@@ -6,7 +6,10 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -15,19 +18,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -86,16 +85,6 @@ private fun Numeros(codigo: String) = Text(
     fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
 )
 
-@Composable
-private fun Fraco(texto: String) = Text(texto, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-
-@Composable
-private fun Perguntar(pergunta: String, @StringRes acao: Int, aoFechar: () -> Unit, aoConfirmar: () -> Unit) = AlertDialog(
-    onDismissRequest = aoFechar, text = { Text(pergunta) },
-    confirmButton = { TextButton(onClick = { aoFechar(); aoConfirmar() }) { Text(stringResource(acao)) } },
-    dismissButton = { TextButton(onClick = aoFechar) { Text(stringResource(R.string.cancelar)) } },
-)
-
 // Lista
 
 data class DadosConversas(
@@ -112,36 +101,33 @@ class AcoesConversas(
 
 @Composable
 fun TelaConversas(dados: DadosConversas, acoes: AcoesConversas) = Tela(titulo = stringResource(R.string.conversas_titulo), aoVoltar = acoes.voltar) {
-    if (!dados.estado.ligada) {
-        Text(stringResource(R.string.conversas_explica), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.conversas_como))
-    }
-    OutlinedTextField(
-        dados.nome, { acoes.mudarNome(it.take(Mural.MAIOR_NOME)) }, Modifier.fillMaxWidth(), singleLine = true,
-        label = { Text(stringResource(R.string.conversas_nome)) }, supportingText = { Text(stringResource(R.string.conversas_nome_texto)) },
-    )
-    if (dados.estado.ligada) Alcance(dados, acoes) else {
-        BotaoCheio(stringResource(R.string.conversas_ligar), aoTocar = acoes.ligar)
-        Fraco(stringResource(R.string.conversas_desligada))
+    if (dados.estado.ligada) Alcance(dados, acoes)
+    else Capa(stringResource(R.string.conversas_curto), stringResource(R.string.conversas_explica), R.drawable.gravura_pombo, Papel.RIO) {
+        BotaoCheio(stringResource(R.string.conversas_ligar), icone = R.drawable.ic_conversa, aoTocar = acoes.ligar)
+        Text(stringResource(R.string.conversas_desligada), style = MaterialTheme.typography.bodyMedium)
     }
     PedidosDeBusca(dados.querAchar, dados.sendoAchadoPor, acoes.permitirBusca, acoes.recusarBusca, acoes.pararBusca)
     val porSituacao = dados.pessoas.groupBy { it.valor.situacao }
     porSituacao[Pessoa.Situacao.PEDIU].orEmpty().forEach { (id, pessoa) -> PedidoDeContato(pessoa, { acoes.aceitar(id) }) { acoes.recusar(id) } }
-    Linha(stringResource(R.string.sala_titulo), dados.ultimaDaSala ?: stringResource(R.string.sala_texto), R.drawable.ic_conversa, acoes.sala)
+    Campo(dados.nome, { acoes.mudarNome(it.take(Mural.MAIOR_NOME)) }, Modifier.padding(top = 4.dp), stringResource(R.string.conversas_nome), apoio = stringResource(R.string.conversas_nome_texto), teclas = NOMES)
+    Grupo { Linha(stringResource(R.string.sala_titulo), dados.ultimaDaSala ?: stringResource(R.string.sala_texto), R.drawable.ic_conversa, Papel.RIO, aoTocar = acoes.sala) }
     Parte(stringResource(R.string.pessoas_titulo))
     val aceitas = porSituacao[Pessoa.Situacao.ACEITA].orEmpty()
     if (aceitas.isEmpty()) Text(stringResource(R.string.pessoas_vazio), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    aceitas.sortedWith(compareByDescending<Guardado<Pessoa>> { it.valor.naoLidas > 0 }.thenBy { it.valor.nome.lowercase() }).forEach { (id, pessoa) ->
-        val novas = pessoa.naoLidas.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.conversa_novas, it, it) }
-        Linha(pessoa.nome, novas ?: stringResource(R.string.pessoa_familia).takeIf { pessoa.daFamilia }, if (pessoa.daFamilia) R.drawable.ic_familia else R.drawable.ic_pessoas) { acoes.abrir(id) }
+    Grupo {
+        aceitas.sortedWith(compareByDescending<Guardado<Pessoa>> { it.valor.naoLidas > 0 }.thenBy { it.valor.nome.lowercase() }).forEach { (id, pessoa) ->
+            val novas = pessoa.naoLidas.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.conversa_novas, it, it) }
+            Linha(pessoa.nome, novas ?: stringResource(R.string.pessoa_familia).takeIf { pessoa.daFamilia }, if (pessoa.daFamilia) R.drawable.ic_familia else R.drawable.ic_pessoas, Papel.FLOR) { acoes.abrir(id) }
+        }
+        Linha(stringResource(R.string.codigo_meu), icone = R.drawable.ic_qr, aoTocar = acoes.meuCodigo)
+        Linha(stringResource(R.string.codigo_ler), icone = R.drawable.ic_ler_qr, aoTocar = acoes.lerCodigo)
     }
-    Linha(stringResource(R.string.codigo_meu), icone = R.drawable.ic_qr, aoTocar = acoes.meuCodigo)
-    Linha(stringResource(R.string.codigo_ler), icone = R.drawable.ic_ler_qr, aoTocar = acoes.lerCodigo)
     val bloqueadas = porSituacao[Pessoa.Situacao.BLOQUEADA].orEmpty()
     if (bloqueadas.isNotEmpty()) {
         Parte(stringResource(R.string.pessoas_bloqueadas))
-        bloqueadas.forEach { (id, pessoa) -> Linha(pessoa.nome, icone = R.drawable.ic_bloquear) { acoes.abrir(id) } }
+        Grupo { bloqueadas.forEach { (id, pessoa) -> Linha(pessoa.nome, icone = R.drawable.ic_bloquear) { acoes.abrir(id) } } }
     }
+    if (!dados.estado.ligada) Miudo(stringResource(R.string.conversas_como), R.drawable.ic_tranca)
 }
 
 @Composable
@@ -163,27 +149,21 @@ private fun Alcance(dados: DadosConversas, acoes: AcoesConversas) {
                 BotaoCheio(stringResource(R.string.ligar_bluetooth), aoTocar = acoes.ligarBluetooth)
             }
         }
-        if (semBluetooth && !dados.estado.temWifi) Text(stringResource(R.string.conversas_sem_rede), fontWeight = FontWeight.SemiBold)
-        BotaoContorno(stringResource(R.string.conversas_desligar), aoTocar = acoes.desligar)
+        if (semBluetooth && !dados.estado.temWifi) Text(stringResource(R.string.conversas_sem_rede), style = MaterialTheme.typography.titleSmall)
+        PeDoCartao { BotaoLeve(stringResource(R.string.conversas_desligar), icone = R.drawable.ic_parar, aoTocar = acoes.desligar) }
     }
 }
 
 @Composable
 private fun PedidoDeContato(pessoa: Pessoa, aoAceitar: () -> Unit, aoRecusar: () -> Unit) = Cartao(stringResource(R.string.pessoa_quer, pessoa.nome), Tom.AVISO) {
     CartaoDePessoa.ler(pessoa.cartao)?.let { Text(stringResource(R.string.pessoa_quer_texto, it.codigo)) }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.recusar), aoTocar = aoRecusar) }
-        Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.aceitar), aoTocar = aoAceitar) }
-    }
+    LadoALado({ BotaoContorno(stringResource(R.string.recusar), aoTocar = aoRecusar) }, { BotaoCheio(stringResource(R.string.aceitar), aoTocar = aoAceitar) })
 }
 
 @Composable
 private fun PedidosDeBusca(querAchar: String?, sendoAchadoPor: String?, aoPermitir: () -> Unit, aoRecusar: () -> Unit, aoParar: () -> Unit) {
     if (querAchar != null) Cartao(stringResource(R.string.achar_pedido, querAchar), Tom.AVISO) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.recusar), aoTocar = aoRecusar) }
-            Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.achar_permitir), aoTocar = aoPermitir) }
-        }
+        LadoALado({ BotaoContorno(stringResource(R.string.recusar), aoTocar = aoRecusar) }, { BotaoCheio(stringResource(R.string.achar_permitir), aoTocar = aoPermitir) })
     }
     if (sendoAchadoPor != null) Cartao(tom = Tom.AVISO) {
         Text(stringResource(R.string.achar_sendo, sendoAchadoPor))
@@ -208,35 +188,34 @@ class AcoesConversa(
 )
 
 @Composable
-fun TelaConversa(dados: DadosConversa, acoes: AcoesConversa) = TelaLivre(
-    dados.titulo, acoes.voltar,
-    acoes = { acoes.verPessoa?.let { IconButton(onClick = it) { Icon(painterResource(R.drawable.ic_pessoas), stringResource(R.string.pessoa_abrir)) } } },
-) {
+fun TelaConversa(dados: DadosConversa, acoes: AcoesConversa) {
     var texto by rememberSaveable { mutableStateOf("") }
-    Column(Modifier.fillMaxWidth()) {
-        val lista = rememberLazyListState()
-        // Quem está lendo o fim da conversa vê a mensagem nova; quem subiu para ler as antigas não é puxado.
-        LaunchedEffect(dados.baloes.lastOrNull()?.id) { if (lista.firstVisibleItemIndex <= 1) lista.animateScrollToItem(0) }
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), lista, reverseLayout = true, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom), contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
-            items(dados.baloes.asReversed(), { it.id }) { BalaoDaConversa(it, dados.sala, acoes) }
-            if (dados.baloes.isEmpty()) item { Fraco(stringResource(R.string.conversa_vazia)) }
-            if (dados.sala) item { Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.sala_aviso)) } }
-        }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    TelaLivre(
+        dados.titulo, acoes.voltar,
+        acoes = { acoes.verPessoa?.let { BotaoRedondo(R.drawable.ic_pessoas, stringResource(R.string.pessoa_abrir), aoTocar = it) } },
+        rodape = {
             PedidosDeBusca(dados.querAchar, dados.sendoAchadoPor, acoes.permitirBusca, acoes.recusarBusca, acoes.pararBusca)
             when {
                 dados.pedido != null -> PedidoDeContato(dados.pedido, acoes.aceitar, acoes.recusar)
                 dados.bloqueada -> Fraco(stringResource(R.string.conversa_bloqueada))
                 else -> {
-                    if (!dados.ligada) { Fraco(stringResource(R.string.conversa_desligada)); BotaoCheio(stringResource(R.string.conversas_ligar), aoTocar = acoes.ligar) }
-                    if (dados.procurandoPosicao) Fraco(stringResource(R.string.conversa_procurando)) else if (dados.semPosicao) Text(stringResource(R.string.conversa_sem_posicao), color = MaterialTheme.colorScheme.error)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = acoes.mandarPosicao, enabled = !dados.procurandoPosicao) { Icon(painterResource(R.drawable.ic_posicao), stringResource(R.string.conversa_posicao)) }
-                        OutlinedTextField(texto, { texto = it.take(Carta.MAIOR_TEXTO) }, Modifier.weight(1f), placeholder = { Text(stringResource(R.string.conversa_escrever)) }, maxLines = 4)
-                        IconButton(onClick = { acoes.mandar(texto.trim()); texto = "" }, enabled = texto.isNotBlank()) { Icon(painterResource(R.drawable.ic_mandar), stringResource(R.string.conversa_mandar)) }
+                    if (!dados.ligada) { Fraco(stringResource(R.string.conversa_desligada)); BotaoCheio(stringResource(R.string.conversas_ligar), icone = R.drawable.ic_conversa, aoTocar = acoes.ligar) }
+                    if (dados.procurandoPosicao) Trabalhando(stringResource(R.string.conversa_procurando)) else if (dados.semPosicao) Text(stringResource(R.string.conversa_sem_posicao), color = MaterialTheme.colorScheme.error)
+                    CampoDeConversa(texto, stringResource(R.string.conversa_escrever), aoMudar = { texto = it.take(Carta.MAIOR_TEXTO) }) {
+                        BotaoRedondo(R.drawable.ic_posicao, stringResource(R.string.conversa_posicao), habilitado = !dados.procurandoPosicao, aoTocar = acoes.mandarPosicao)
+                        BotaoRedondo(R.drawable.ic_mandar, stringResource(R.string.conversa_mandar), habilitado = texto.isNotBlank(), cheio = true) { acoes.mandar(texto.trim()); texto = "" }
                     }
                 }
             }
+        },
+    ) {
+        val lista = rememberLazyListState()
+        // Quem está lendo o fim da conversa vê a mensagem nova; quem subiu para ler as antigas não é puxado.
+        LaunchedEffect(dados.baloes.lastOrNull()?.id) { if (lista.firstVisibleItemIndex <= 1) lista.animateScrollToItem(0) }
+        LazyColumn(Modifier.fillMaxSize(), lista, reverseLayout = true, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom), contentPadding = PaddingValues(vertical = 12.dp)) {
+            items(dados.baloes.asReversed(), { it.id }, { "balao" }) { NaLargura(Modifier.animateItem()) { BalaoDaConversa(it, dados.sala, acoes) } }
+            if (dados.baloes.isEmpty()) item { NaLargura { Vazio(R.drawable.gravura_pombo, stringResource(R.string.conversa_vazia)) } }
+            if (dados.sala) item { NaLargura { Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.sala_aviso)) } } }
         }
     }
 }
@@ -244,20 +223,22 @@ fun TelaConversa(dados: DadosConversa, acoes: AcoesConversa) = TelaLivre(
 @Composable
 private fun BalaoDaConversa(balao: Balao, sala: Boolean, acoes: AcoesConversa) {
     val cores = MaterialTheme.colorScheme
+    // O canto que aponta para quem falou é o menor.
+    val forma = RoundedCornerShape(22.dp, 22.dp, if (balao.minha) 6.dp else 22.dp, if (balao.minha) 22.dp else 6.dp)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = if (balao.minha) Arrangement.End else Arrangement.Start) {
         Surface(
-            Modifier.padding(start = if (balao.minha) 40.dp else 0.dp, end = if (balao.minha) 0.dp else 40.dp).widthIn(max = 480.dp), shape = MaterialTheme.shapes.large,
-            color = if (balao.minha) cores.primaryContainer else cores.surfaceContainerHigh, contentColor = if (balao.minha) cores.onPrimaryContainer else cores.onSurface,
+            Modifier.padding(start = if (balao.minha) 44.dp else 0.dp, end = if (balao.minha) 0.dp else 44.dp).widthIn(max = 480.dp), shape = forma,
+            color = if (balao.minha) cores.primaryContainer else cores.surfaceContainer, contentColor = if (balao.minha) cores.onPrimaryContainer else cores.onSurface,
         ) {
-            Column(Modifier.padding(start = 14.dp, top = if (sala) 2.dp else 10.dp, end = 14.dp, bottom = 10.dp)) {
+            Column(Modifier.padding(start = 16.dp, top = if (sala) 2.dp else 11.dp, end = 16.dp, bottom = 11.dp)) {
                 if (sala) Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(balao.autor, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                    Text(balao.autor, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleSmall)
                     OpcoesDaMensagem(balao, acoes)
                 }
                 if (balao.texto.isNotEmpty()) SelectionContainer { Text(balao.texto, style = MaterialTheme.typography.bodyLarge) }
                 balao.ponto?.let { ponto ->
                     Text(ponto.erro?.let { stringResource(R.string.conversa_posicao_com_erro, ponto.lugar().decimal(), it) } ?: stringResource(R.string.conversa_posicao_de, ponto.lugar().decimal()))
-                    TextButton(onClick = { acoes.verNoMapa(balao) }) { Text(stringResource(R.string.ver_no_mapa)) }
+                    PeDoCartao { BotaoLeve(stringResource(R.string.ver_no_mapa), icone = R.drawable.ic_mapa) { acoes.verNoMapa(balao) } }
                 }
                 val estado = when (balao.estado) {
                     null -> null
@@ -275,9 +256,9 @@ private fun BalaoDaConversa(balao: Balao, sala: Boolean, acoes: AcoesConversa) {
 private fun OpcoesDaMensagem(balao: Balao, acoes: AcoesConversa) = Box {
     var aberto by remember { mutableStateOf(false) }
     IconButton(onClick = { aberto = true }) {
-        Icon(painterResource(R.drawable.ic_lista), if (balao.minha) stringResource(R.string.mensagem_minha_opcoes) else stringResource(R.string.mensagem_opcoes, balao.autor), Modifier.size(20.dp))
+        Icon(painterResource(R.drawable.ic_opcoes), if (balao.minha) stringResource(R.string.mensagem_minha_opcoes) else stringResource(R.string.mensagem_opcoes, balao.autor), Modifier.size(20.dp))
     }
-    DropdownMenu(aberto, { aberto = false }) {
+    DropdownMenu(aberto, { aberto = false }, shape = MaterialTheme.shapes.medium) {
         if (!balao.minha) {
             DropdownMenuItem({ Text(stringResource(R.string.mensagem_chamar)) }, { aberto = false; acoes.chamar(balao) })
             DropdownMenuItem({ Text(stringResource(R.string.pessoa_bloquear)) }, { aberto = false; acoes.bloquear(balao) })
@@ -298,7 +279,7 @@ fun TelaPessoa(pessoa: Pessoa, acoes: AcoesPessoa) = Tela(titulo = pessoa.nome, 
     var nome by rememberSaveable { mutableStateOf(pessoa.nome) }
     var perguntando by rememberSaveable { mutableStateOf<Int?>(null) }
     val bloqueada = pessoa.situacao == Pessoa.Situacao.BLOQUEADA
-    OutlinedTextField(nome, { nome = it.take(Mural.MAIOR_NOME); if (nome.isNotBlank()) acoes.mudarNome(nome.trim()) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.pessoa_nome)) })
+    Campo(nome, { nome = it.take(Mural.MAIOR_NOME); if (nome.isNotBlank()) acoes.mudarNome(nome.trim()) }, rotulo = stringResource(R.string.pessoa_nome), teclas = NOMES)
     if (!bloqueada) {
         BotaoCheio(stringResource(R.string.pessoa_encontrar), icone = R.drawable.ic_encontrar, aoTocar = acoes.encontrar)
         Cartao {
@@ -306,7 +287,7 @@ fun TelaPessoa(pessoa: Pessoa, acoes: AcoesPessoa) = Tela(titulo = pessoa.nome, 
             if (ponto == null) Text(stringResource(R.string.pessoa_sem_posicao)) else {
                 Text(stringResource(R.string.pessoa_ultima, quando(ponto.quando)))
                 Text(ponto.erro?.let { stringResource(R.string.conversa_posicao_com_erro, ponto.lugar().decimal(), it) } ?: stringResource(R.string.conversa_posicao_de, ponto.lugar().decimal()))
-                BotaoContorno(stringResource(R.string.ver_no_mapa), aoTocar = acoes.verNoMapa)
+                BotaoContorno(stringResource(R.string.ver_no_mapa), icone = R.drawable.ic_mapa, aoTocar = acoes.verNoMapa)
             }
             Chave(stringResource(R.string.pessoa_dar_posicao), stringResource(R.string.pessoa_dar_posicao_texto), pessoa.daFamilia, acoes.darPosicao)
         }
@@ -314,18 +295,18 @@ fun TelaPessoa(pessoa: Pessoa, acoes: AcoesPessoa) = Tela(titulo = pessoa.nome, 
     CartaoDePessoa.ler(pessoa.cartao)?.let { cartao ->
         Cartao(stringResource(R.string.pessoa_codigo)) {
             Numeros(cartao.codigo)
-            if (pessoa.conferida) Text(stringResource(R.string.pessoa_conferida)) else {
+            if (pessoa.conferida) Miudo(stringResource(R.string.pessoa_conferida), R.drawable.ic_pronto) else {
                 Text(stringResource(R.string.pessoa_codigo_texto))
                 BotaoContorno(stringResource(R.string.pessoa_conferir), aoTocar = acoes.conferir)
             }
         }
     }
     if (bloqueada) BotaoCheio(stringResource(R.string.pessoa_desbloquear), aoTocar = acoes.desbloquear)
-    else BotaoContorno(stringResource(R.string.pessoa_bloquear), perigo = true) { perguntando = R.string.pessoa_bloquear }
-    BotaoContorno(stringResource(R.string.pessoa_apagar), perigo = true) { perguntando = R.string.apagar }
+    else BotaoContorno(stringResource(R.string.pessoa_bloquear), perigo = true, icone = R.drawable.ic_bloquear) { perguntando = R.string.pessoa_bloquear }
+    BotaoContorno(stringResource(R.string.pessoa_apagar), perigo = true, icone = R.drawable.ic_apagar) { perguntando = R.string.apagar }
     perguntando?.let { acao ->
         val bloquear = acao == R.string.pessoa_bloquear
-        Perguntar(stringResource(if (bloquear) R.string.pessoa_bloquear_pergunta else R.string.pessoa_apagar_pergunta, pessoa.nome), acao, { perguntando = null }, if (bloquear) acoes.bloquear else acoes.apagar)
+        Confirmar(stringResource(if (bloquear) R.string.pessoa_bloquear_pergunta else R.string.pessoa_apagar_pergunta, pessoa.nome), stringResource(acao), { perguntando = null }) { perguntando = null; if (bloquear) acoes.bloquear() else acoes.apagar() }
     }
 }
 
@@ -337,7 +318,7 @@ fun TelaMeuCodigo(cartao: CartaoDePessoa?, nome: String, aoVoltar: () -> Unit, a
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { CodigoQr(texto, stringResource(R.string.codigo_meu_qr)) }
     Text(stringResource(R.string.codigo_numeros))
     Numeros(cartao.codigo)
-    BotaoContorno(stringResource(R.string.enviar)) { aoEnviar(texto) }
+    BotaoContorno(stringResource(R.string.enviar), icone = R.drawable.ic_enviar) { aoEnviar(texto) }
 }
 
 /** [camera]: nulo enquanto a permissão não foi dada. */
@@ -352,7 +333,7 @@ fun TelaLerCodigo(@StringRes erro: Int?, aoVoltar: () -> Unit, aoUsar: (String) 
         Fraco(stringResource(R.string.codigo_sem_camera))
     }
     if (erro != null) Text(stringResource(erro), Modifier.semantics { liveRegion = LiveRegionMode.Assertive }, color = MaterialTheme.colorScheme.error)
-    OutlinedTextField(colado, { colado = it.take(MAIOR_CODIGO) }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.codigo_colar)) }, maxLines = 4)
+    Campo(colado, { colado = it.take(MAIOR_CODIGO) }, rotulo = stringResource(R.string.codigo_colar), linhas = 1..4)
     BotaoCheio(stringResource(R.string.codigo_usar), habilitado = colado.isNotBlank()) { aoUsar(colado) }
 }
 
@@ -369,13 +350,15 @@ fun TelaEncontrar(dados: DadosEncontrar, aoVoltar: () -> Unit, aoComecar: () -> 
     when {
         !dados.ligada -> { Text(stringResource(R.string.achar_desligada)); BotaoCheio(stringResource(R.string.conversas_ligar), aoTocar = aoLigar) }
         estado is EstadoDaBusca.Pedindo -> {
-            LinearProgressIndicator(Modifier.fillMaxWidth())
-            Text(stringResource(R.string.achar_pedindo, dados.nome), style = MaterialTheme.typography.titleLarge)
-            Text(stringResource(R.string.achar_pedindo_texto))
+            Column(Modifier.fillMaxWidth().padding(vertical = 28.dp), Arrangement.spacedBy(16.dp), Alignment.CenterHorizontally) {
+                Costurando(tamanho = 88.dp)
+                Text(stringResource(R.string.achar_pedindo, dados.nome), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.achar_pedindo_texto), textAlign = TextAlign.Center)
+            }
             BotaoContorno(stringResource(R.string.cancelar), aoTocar = aoParar)
         }
-        estado is EstadoDaBusca.Achando -> { Achando(estado, dados.agora); BotaoContorno(stringResource(R.string.achar_parar), aoTocar = aoParar) }
-        else -> { Text(stringResource(R.string.achar_como)); GrandeBotao(stringResource(R.string.achar_comecar), aoTocar = aoComecar); Fraco(stringResource(R.string.achar_dica)) }
+        estado is EstadoDaBusca.Achando -> { Achando(estado, dados.agora); BotaoContorno(stringResource(R.string.achar_parar), icone = R.drawable.ic_parar, aoTocar = aoParar) }
+        else -> { Text(stringResource(R.string.achar_como)); GrandeBotao(stringResource(R.string.achar_comecar), icone = R.drawable.ic_encontrar, aoTocar = aoComecar); Fraco(stringResource(R.string.achar_dica)) }
     }
 }
 
@@ -390,11 +373,12 @@ private fun Achando(estado: EstadoDaBusca.Achando, agora: Long) {
                 Icon(painterResource(R.drawable.ic_norte), null, Modifier.size(160.dp).rotate(angulo.toFloat()), tint = MaterialTheme.colorScheme.primary)
                 Text(stringResource(if (abs(angulo) < EM_FRENTE) R.string.achar_frente else if (angulo < 0) R.string.achar_esquerda else R.string.achar_direita), style = MaterialTheme.typography.headlineSmall)
             }
-            Text(stringResource(R.string.achar_metros, exata.metros.escrito(if (exata.metros < 10) 1 else 0)), style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.achar_metros, exata.metros.escrito(if (exata.metros < 10) 1 else 0)), style = MaterialTheme.typography.displayLarge)
         } else if (leitura == null || sumiu) Text(stringResource(if (leitura == null) R.string.achar_ouvindo else R.string.achar_sumiu), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         else {
-            Text(stringResource(leitura.distancia.texto()), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-            LinearProgressIndicator(progress = { ((leitura.forca + 100) / 60).toFloat().coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().heightIn(min = 16.dp))
+            AroDeCostura(((leitura.forca + 100) / 60).toFloat().coerceIn(0f, 1f), 232.dp) {
+                Text(stringResource(leitura.distancia.texto()), Modifier.padding(horizontal = 34.dp), style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center)
+            }
             Text(
                 stringResource(when (leitura.rumo) { Aproximacao.Rumo.CHEGANDO -> R.string.achar_chegando; Aproximacao.Rumo.AFASTANDO -> R.string.achar_afastando; Aproximacao.Rumo.IGUAL -> R.string.achar_igual }),
                 style = MaterialTheme.typography.titleLarge,
@@ -432,10 +416,10 @@ fun TelaSinal(dados: DadosSinal, acoes: AcoesSinal) = Tela(titulo = stringResour
     if (sinal != null) Cartao(stringResource(R.string.sinal_ligado), Tom.ERRO) {
         Text(if (sinal.latitude != null) sinal.posicao() else stringResource(if (dados.posicaoLiberada) R.string.sinal_esperando else R.string.sinal_sem_permissao))
         sinal.bateria?.let { Text(stringResource(R.string.sinal_bateria, it)) }
-        BotaoContorno(stringResource(R.string.sinal_parar), aoTocar = acoes.parar)
+        BotaoContorno(stringResource(R.string.sinal_parar), icone = R.drawable.ic_parar, aoTocar = acoes.parar)
     } else {
         Text(stringResource(R.string.sinal_explica))
-        Text(stringResource(R.string.sinal_antes), fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.sinal_antes), style = MaterialTheme.typography.titleMedium)
     }
     when (dados.radio) {
         RadioBluetooth.Situacao.SEM_RADIO -> Text(stringResource(R.string.sinal_sem_radio), color = MaterialTheme.colorScheme.error)
@@ -448,7 +432,7 @@ fun TelaSinal(dados: DadosSinal, acoes: AcoesSinal) = Tela(titulo = stringResour
         if (dados.ouvidos.isEmpty()) Text(stringResource(R.string.sinal_nenhum))
         dados.ouvidos.forEach { (ouvido, leitura) ->
             Cartao(stringResource(R.string.sinal_alguem), Tom.ERRO) {
-                Text(stringResource(leitura.distancia.texto()), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(leitura.distancia.texto()), style = MaterialTheme.typography.headlineSmall)
                 val s = ouvido.sinal
                 if (s.latitude != null) {
                     Text(s.posicao())
@@ -460,7 +444,7 @@ fun TelaSinal(dados: DadosSinal, acoes: AcoesSinal) = Tela(titulo = stringResour
                 if (s.latitude != null) BotaoCheio(stringResource(R.string.sinal_ir), icone = R.drawable.ic_rota) { acoes.ir(s) }
             }
         }
-        if (!dados.conversaLigada) Linha(stringResource(R.string.conversas_titulo), stringResource(R.string.sinal_vigiar), R.drawable.ic_conversa, acoes.conversas)
+        if (!dados.conversaLigada) Grupo { Linha(stringResource(R.string.conversas_titulo), stringResource(R.string.sinal_vigiar), R.drawable.ic_conversa, Papel.RIO, aoTocar = acoes.conversas) }
     }
 }
 
@@ -500,10 +484,10 @@ fun TelaEtiqueta(dados: DadosEtiqueta, acoes: AcoesEtiqueta) = Tela(titulo = str
         }
     }
     dados.resultado?.let { ResultadoDaEtiqueta(it) }
-    if (dados.fichas != null && dados.fichas.isEmpty()) Linha(stringResource(R.string.etiqueta_abrir_ficha), stringResource(R.string.etiqueta_sem_ficha), R.drawable.ic_ficha, acoes.fichas)
+    if (dados.fichas != null && dados.fichas.isEmpty()) Grupo { Linha(stringResource(R.string.etiqueta_abrir_ficha), stringResource(R.string.etiqueta_sem_ficha), R.drawable.ic_ficha, Papel.BARRO, aoTocar = acoes.fichas) }
     if (dados.fichas.orEmpty().size > 1) {
         Parte(stringResource(R.string.etiqueta_de_quem))
-        dados.fichas.orEmpty().forEach { FilterChip(it.id == dados.escolhida, { acoes.escolher(it.id) }, { Text(it.valor.nome.ifBlank { stringResource(R.string.ficha_sem_nome) }) }) }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { dados.fichas.orEmpty().forEach { Ficha(it.valor.nome.ifBlank { stringResource(R.string.ficha_sem_nome) }, it.id == dados.escolhida) { acoes.escolher(it.id) } } }
     }
     if (dados.partes.isNotEmpty()) {
         Parte(stringResource(R.string.etiqueta_vai))
@@ -512,8 +496,8 @@ fun TelaEtiqueta(dados: DadosEtiqueta, acoes: AcoesEtiqueta) = Tela(titulo = str
     }
     if (dados.nfc == SituacaoDoNfc.PRONTO && dados.acao == null) {
         BotaoCheio(stringResource(R.string.etiqueta_gravar), habilitado = dados.partes.isNotEmpty(), icone = R.drawable.ic_etiqueta) { acoes.agir(EtiquetaNfc.Acao.GRAVAR) }
-        BotaoContorno(stringResource(R.string.etiqueta_ler)) { acoes.agir(EtiquetaNfc.Acao.LER) }
-        BotaoContorno(stringResource(R.string.etiqueta_limpar), perigo = true) { acoes.agir(EtiquetaNfc.Acao.LIMPAR) }
+        BotaoContorno(stringResource(R.string.etiqueta_ler), icone = R.drawable.ic_buscar) { acoes.agir(EtiquetaNfc.Acao.LER) }
+        BotaoContorno(stringResource(R.string.etiqueta_limpar), perigo = true, icone = R.drawable.ic_apagar) { acoes.agir(EtiquetaNfc.Acao.LIMPAR) }
     }
 }
 
@@ -531,7 +515,7 @@ private fun ResultadoDaEtiqueta(resultado: EtiquetaNfc.Resultado) {
     }
     val deuCerto = resultado is EtiquetaNfc.Resultado.Gravada || resultado is EtiquetaNfc.Resultado.Lida || resultado == EtiquetaNfc.Resultado.Limpa || resultado == EtiquetaNfc.Resultado.Vazia
     Cartao(tom = if (deuCerto) Tom.NEUTRO else Tom.ERRO) {
-        Text(stringResource(frase), Modifier.semantics { liveRegion = LiveRegionMode.Assertive }, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(frase), Modifier.semantics { liveRegion = LiveRegionMode.Assertive }, style = MaterialTheme.typography.titleMedium)
         if (texto != null) SelectionContainer { Text(texto) }
     }
 }

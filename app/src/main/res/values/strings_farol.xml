@@ -3,6 +3,7 @@
     <string name="grupo_compartilhar">Compartilhar sem internet</string>
 
     <string name="farol_titulo">Farol</string>
+    <string name="farol_capa">Um site sem internet</string>
     <string name="farol_palavras">farol servidor compartilhar rede wifi hotspot ponto de acesso qr code mural recados navegador iphone</string>
     <string name="farol_explica">Este celular vira um pequeno site na rede Wi-Fi. Quem está perto abre no navegador, até de iPhone, sem internet e sem instalar nada.</string>
     <string name="farol_mostra">Mostra guias, livros, código e o mural de recados. Notas, fichas e outros dados pessoais nunca aparecem.</string>
@@ -62,6 +63,7 @@
     <string name="pagina_nao_existe">Esta página não existe.</string>
 
     <string name="passar_titulo">Passar adiante</string>
+    <string name="passar_capa">De um celular a outro</string>
     <string name="passar_palavras">passar adiante enviar compartilhar instalar outro celular apk quick share bluetooth copiar livros mapas receber</string>
     <string name="passar_texto">Leve o Bornal a outro Android, sem internet. Só vão o app e os pacotes; dados pessoais nunca vão junto.</string>
     <string name="passar_app">1. Enviar o app</string>
@@ -85,6 +87,7 @@
     <string name="passar_enviando">Enviar o Bornal</string>
 
     <string name="receber_titulo">Receber</string>
+    <string name="receber_capa">Copie do vizinho</string>
     <string name="receber_texto">No outro celular, ligue o Farol. Neste, entre na mesma rede Wi-Fi.</string>
     <string name="receber_procurando">Procurando um Bornal na rede…</string>
     <string name="receber_achou">Bornal %1$s em %2$s</string>

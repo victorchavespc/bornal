@@ -20,6 +20,7 @@ import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.EstadoCopia
+import io.github.victorchavespc.bornal.ui.Aba
 import io.github.victorchavespc.bornal.ui.Abas
 import io.github.victorchavespc.bornal.ui.AcoesAjustes
 import io.github.victorchavespc.bornal.ui.AcoesInicio
@@ -28,7 +29,6 @@ import io.github.victorchavespc.bornal.ui.DadosAjustes
 import io.github.victorchavespc.bornal.ui.DadosInicio
 import io.github.victorchavespc.bornal.ui.EstadoVelocidade
 import io.github.victorchavespc.bornal.ui.ResumoPasta
-import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.TelaAjustes
 import io.github.victorchavespc.bornal.ui.TelaCopiar
 import io.github.victorchavespc.bornal.ui.TelaInicio
@@ -63,10 +63,10 @@ class TelasTest {
         regra.onRoot().captureRoboImage("build/telas/$nome.png")
     }
 
-    @Test fun abas() = mostrar("abas", escuro = false) { Column { Abas(Rota.INICIO) {}; Abas(Rota.FERRAMENTAS) {} } }
+    @Test fun abas() = mostrar("abas", escuro = false) { Column { Abas(Aba.KIT) {}; Abas(Aba.FERRAMENTAS) {} } }
 
     /** Com o "zoom da tela" do Android no máximo, sobra ainda menos largura. */
-    @Test @Config(qualifiers = "w320dp-h693dp-540dpi") fun abasComZoom() = mostrar("abas-zoom", escuro = false) { Abas(Rota.MAPA) {} }
+    @Test @Config(qualifiers = "w320dp-h693dp-540dpi") fun abasComZoom() = mostrar("abas-zoom", escuro = false) { Abas(Aba.MAPA) {} }
 
     @Test fun prepararVazio() = mostrar("preparar", escuro = false) { TelaPreparar(false, false, {}, {}, {}) }
 

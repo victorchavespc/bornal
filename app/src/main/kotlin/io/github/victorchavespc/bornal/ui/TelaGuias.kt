@@ -2,18 +2,19 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,16 +22,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
+import io.github.victorchavespc.bornal.nucleo.Secao
 import io.github.victorchavespc.bornal.nucleo.Tema
 
 @StringRes
@@ -60,13 +62,16 @@ fun Tema.icone() = when (this) {
 }
 
 @Composable
-fun LinhaDeGuia(guia: Guia, aoTocar: () -> Unit) = Linha(guia.titulo, guia.resumo, guia.tema.icone(), aoTocar)
+fun LinhaDeGuia(guia: Guia, aoTocar: () -> Unit) = Linha(guia.titulo, guia.resumo, guia.tema.icone(), guia.tema.papel, aoTocar = aoTocar)
 
+/** O folheto aberto: a capa no alto e os guias embaixo. */
 @Composable
-fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia) -> Unit) =
-    Tela(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar) {
-        guias.forEach { guia -> Linha(guia.titulo, guia.resumo) { aoAbrir(guia) } }
+fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
+    item(contentType = "capa") { NaLargura(Modifier.padding(bottom = 11.dp)) { Capa(stringResource(tema.nome()), pluralStringResource(R.plurals.guias_quantos, guias.size, guias.size), tema.gravura(), tema.papel) } }
+    itemsIndexed(guias, key = { _, guia -> guia.id }, contentType = { _, _ -> "guia" }) { i, guia ->
+        NaLargura { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size)) { aoAbrir(guia) } }
     }
+}
 
 /** [lendo] é nulo quando o aparelho não tem voz em português sem internet. */
 @Composable
@@ -75,32 +80,44 @@ fun TelaGuia(
     aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null, parte: Int? = null,
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar,
-    acoes = {
-        if (lendo != null) IconButton(onClick = aoLer) {
-            Icon(painterResource(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz), stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta))
+    acoes = { if (lendo != null) BotaoRedondo(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz, stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta), aoTocar = aoLer) },
+    // Em emergência, ligar e seguir os passos ficam no polegar, por mais que a pessoa role.
+    rodape = guia.ligar?.let { numero ->
+        {
+            if (LocalDensity.current.fontScale > 1.3f) { BotaoSocorro(ligarPara(numero)) { aoLigar(numero) }; BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos) }
+            else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                BotaoSocorro(ligarPara(numero), Modifier.weight(1f)) { aoLigar(numero) }
+                Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.guia_seguir), altura = 60.dp, aoTocar = aoSeguirPassos) }
+            }
         }
     },
 ) {
-    Text(guia.resumo, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-    if (guia.revisor == null) Text(stringResource(R.string.guia_nao_revisado), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { aoLigar(numero) } }
-    if (guia.emergencia) BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos)
-    aoVerSoro?.let { BotaoCheio(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-    guia.secoes.forEachIndexed { i, secao ->
-        if (i == parte) Citada { Parte(secao.titulo) } else Parte(secao.titulo)
-        secao.texto.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
-        secao.passos.forEachIndexed { i, passo -> Item("${i + 1}.", passo) }
-        secao.itens.forEach { Item("•", it) }
-    }
+    Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+    if (guia.revisor == null) Miudo(stringResource(R.string.guia_nao_revisado))
+    aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
+    guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao) } else UmaSecao(secao) }
     Cartao(stringResource(R.string.guia_fontes)) {
-        guia.revisor?.let { Text(stringResource(R.string.guia_revisado, it), fontWeight = FontWeight.SemiBold) }
-        Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        guia.fontes.forEach { fonte ->
-            TextButton(onClick = { aoAbrirFonte(fonte.endereco) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(fonte.nome, Modifier.fillMaxWidth(), textAlign = TextAlign.Start)
-            }
-        }
+        guia.revisor?.let { Text(stringResource(R.string.guia_revisado, it), style = MaterialTheme.typography.titleSmall) }
+        Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }
+}
+
+/** O que não fazer vem num cartão de alerta: quem lê correndo não pode confundir com um passo. */
+@Composable
+private fun UmaSecao(secao: Secao) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val corpo: @Composable () -> Unit = {
+        secao.texto.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo) }
+    }
+    if (secao.titulo.startsWith("Não ") || secao.titulo.startsWith("Nunca")) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
+    else { Parte(secao.titulo); corpo(); secao.itens.forEach { Marcado(it) } }
+}
+
+@Composable
+private fun Vetado(texto: String) = Row(Modifier.fillMaxWidth()) {
+    Icon(painterResource(R.drawable.ic_fechar), null, Modifier.padding(top = 2.dp).size(20.dp), tint = MaterialTheme.colorScheme.error)
+    Text(texto, Modifier.padding(start = 10.dp), style = MaterialTheme.typography.bodyLarge)
 }
 
 /** Rola até aqui uma vez, ao abrir: é a parte que uma resposta citou. */
@@ -115,9 +132,3 @@ private fun Citada(conteudo: @Composable () -> Unit) {
 
 /** Mostra o título e o começo do texto, não só a linha do título no pé da tela. */
 private val ALTURA_DA_PARTE = 480.dp
-
-@Composable
-private fun Item(marca: String, texto: String) = Row(Modifier.fillMaxWidth()) {
-    Text(marca, Modifier.widthIn(min = 28.dp), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-    Text(texto, style = MaterialTheme.typography.bodyLarge)
-}

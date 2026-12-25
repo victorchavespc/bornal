@@ -1,10 +1,11 @@
 package io.github.victorchavespc.bornal.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -24,11 +25,13 @@ data class Credito(val titulo: String, val texto: String, val licenca: String?) 
 }
 
 @Composable
-fun TelaCreditos(creditos: List<Credito>, aoVoltar: () -> Unit, aoLicenca: (String) -> Unit) = Tela(titulo = stringResource(R.string.creditos_titulo), aoVoltar = aoVoltar) {
-    creditos.forEach { credito ->
-        Cartao(credito.titulo) {
-            Text(credito.texto)
-            credito.licenca?.let { BotaoContorno(stringResource(R.string.creditos_licenca)) { aoLicenca(it) } }
+fun TelaCreditos(creditos: List<Credito>, aoVoltar: () -> Unit, aoLicenca: (String) -> Unit) = TelaLista(titulo = stringResource(R.string.creditos_titulo), aoVoltar = aoVoltar) {
+    items(creditos, key = { it.titulo }, contentType = { "credito" }) { credito ->
+        NaLargura {
+            Cartao(credito.titulo) {
+                Text(credito.texto, style = MaterialTheme.typography.bodyMedium)
+                credito.licenca?.let { PeDoCartao { BotaoLeve(stringResource(R.string.creditos_licenca), icone = R.drawable.ic_documento) { aoLicenca(it) } } }
+            }
         }
     }
 }
@@ -40,22 +43,18 @@ fun UsarCreditos(aoVoltar: () -> Unit) {
     val aberta = licenca ?: return TelaCreditos(creditos, aoVoltar) { licenca = it }
     BackHandler { licenca = null }
     val paragrafos = lerDosAssets("licencas/$aberta.txt") { texto -> texto.trim().split(Regex("\\n\\s*\\n")).map { it.trim().replace(Regex("\\s+"), " ") } }.orEmpty()
-    Tela(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) {
-        // A licença da biblioteca da IA tem milhares de parágrafos: desenhar todos de uma vez travaria a tela.
-        var ate by rememberSaveable(aberta) { mutableIntStateOf(PARAGRAFOS) }
-        paragrafos.take(ate).forEach { Text(it) }
-        if (ate < paragrafos.size) BotaoContorno(stringResource(R.string.creditos_mais)) { ate += PARAGRAFOS }
-    }
+    // A licença da biblioteca da IA tem milhares de parágrafos: só existe o que está à vista.
+    TelaLista(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) { items(paragrafos) { NaLargura { Text(it) } } }
 }
 
-private const val PARAGRAFOS = 150
+private const val PONTO = "• "
 
 /** Uma parte da política de privacidade. O mesmo arquivo é lido na página do projeto, por isso está em Markdown. */
 data class ParteDaPolitica(val titulo: String, val linhas: List<String>) {
     companion object {
         /** O que vem antes do primeiro "## " fica com título vazio: a data em que as regras passam a valer. */
         fun ler(texto: String): List<ParteDaPolitica> = texto.split(Regex("(?m)^## ")).mapIndexed { i, parte ->
-            val linhas = parte.lines().map(String::trim).filter { it.isNotEmpty() && !it.startsWith("# ") }.map { if (it.startsWith("- ")) "• ${it.drop(2)}" else it }
+            val linhas = parte.lines().map(String::trim).filter { it.isNotEmpty() && !it.startsWith("# ") }.map { if (it.startsWith("- ")) PONTO + it.drop(2) else it }
             if (i == 0) ParteDaPolitica("", linhas) else ParteDaPolitica(linhas.first(), linhas.drop(1))
         }
     }
@@ -63,7 +62,10 @@ data class ParteDaPolitica(val titulo: String, val linhas: List<String>) {
 
 @Composable
 fun TelaPrivacidade(partes: List<ParteDaPolitica>, aoVoltar: () -> Unit) = Tela(titulo = stringResource(R.string.privacidade_titulo), aoVoltar = aoVoltar) {
-    partes.forEach { parte -> if (parte.titulo.isEmpty()) parte.linhas.forEach { Text(it) } else Cartao(parte.titulo) { parte.linhas.forEach { Text(it) } } }
+    partes.forEach { parte ->
+        if (parte.titulo.isEmpty()) parte.linhas.forEach { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        else Cartao(parte.titulo) { parte.linhas.forEach { if (it.startsWith(PONTO)) Marcado(it.removePrefix(PONTO)) else Text(it) } }
+    }
 }
 
 @Composable

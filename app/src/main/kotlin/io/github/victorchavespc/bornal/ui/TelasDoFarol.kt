@@ -3,22 +3,18 @@ package io.github.victorchavespc.bornal.ui
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,7 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -54,10 +50,10 @@ import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.Mural
 import io.github.victorchavespc.bornal.nucleo.Recado
 import io.github.victorchavespc.bornal.servicos
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 fun NavGraphBuilder.telasDoFarol(voltar: () -> Unit, abrir: (String) -> Unit) {
     composable(Ferramenta.FAROL.rota) { UsarFarol(voltar) { abrir(Rota.MURAL) } }
@@ -76,23 +72,25 @@ fun TelaFarol(estado: EstadoFarol, comDocumentos: Boolean, acoes: AcoesFarol) = 
     estado.falha?.let { falha ->
         Cartao(tom = Tom.ERRO) {
             Text(stringResource(falha))
-            if (falha == R.string.farol_sem_permissao || falha == R.string.farol_sem_permissao_local) TextButton(onClick = acoes.abrirPermissoes) { Text(stringResource(R.string.farol_abrir_permissoes)) }
+            if (falha == R.string.farol_sem_permissao || falha == R.string.farol_sem_permissao_local) PeDoCartao { BotaoLeve(stringResource(R.string.farol_abrir_permissoes), aoTocar = acoes.abrirPermissoes) }
         }
     }
     if (estado.ligado) {
         CodigosDoFarol(estado, stringResource(if (estado.rede != null) R.string.farol_abrir else R.string.farol_abrir_so)) { it }
         if (estado.visitas > 0) Text(pluralStringResource(R.plurals.farol_visitas, estado.visitas, estado.visitas), style = MaterialTheme.typography.titleMedium)
-        BotaoContorno(stringResource(R.string.farol_desligar), perigo = true, aoTocar = acoes.desligar)
-        Text(stringResource(R.string.farol_tela), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        BotaoContorno(stringResource(R.string.farol_desligar), perigo = true, icone = R.drawable.ic_parar, aoTocar = acoes.desligar)
+        Fraco(stringResource(R.string.farol_tela))
     } else {
-        Text(stringResource(R.string.farol_explica))
+        Capa(stringResource(R.string.farol_capa), stringResource(R.string.farol_explica), R.drawable.gravura_farol, Papel.RUMO) {}
         BotaoCheio(stringResource(R.string.farol_ligar_na_rede), habilitado = !estado.criandoRede && estado.enderecos.isNotEmpty(), icone = R.drawable.ic_farol, aoTocar = acoes.ligar)
-        BotaoContorno(stringResource(if (estado.criandoRede) R.string.farol_criando else R.string.farol_criar_rede)) { if (!estado.criandoRede) acoes.criarRede() }
-        if (estado.enderecos.isEmpty()) Text(stringResource(R.string.farol_sem_rede), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        BotaoContorno(stringResource(if (estado.criandoRede) R.string.farol_criando else R.string.farol_criar_rede), icone = R.drawable.ic_rede) { if (!estado.criandoRede) acoes.criarRede() }
+        if (estado.enderecos.isEmpty()) Miudo(stringResource(R.string.farol_sem_rede), R.drawable.ic_sem_rede)
     }
-    Linha(stringResource(R.string.mural_titulo), stringResource(R.string.mural_texto), R.drawable.ic_mural, acoes.verMural)
-    Cartao { Chave(stringResource(R.string.farol_documentos), stringResource(R.string.farol_documentos_texto), comDocumentos, acoes.mudarDocumentos) }
-    Text(stringResource(R.string.farol_mostra), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Grupo(Modifier.padding(top = 4.dp)) {
+        Linha(stringResource(R.string.mural_titulo), stringResource(R.string.mural_texto), R.drawable.ic_mural, Papel.MILHO, aoTocar = acoes.verMural)
+        Chave(stringResource(R.string.farol_documentos), stringResource(R.string.farol_documentos_texto), comDocumentos, acoes.mudarDocumentos)
+    }
+    Fraco(stringResource(R.string.farol_mostra))
 }
 
 /** Primeiro a rede, depois a página: um código para cada, na ordem de uso. */
@@ -109,10 +107,10 @@ private fun CodigosDoFarol(estado: EstadoFarol, titulo: String, pagina: (String)
     else Cartao(titulo, Tom.AVISO) {
         Text(stringResource(R.string.farol_abrir_texto))
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) { CodigoQr(pagina(endereco), stringResource(R.string.farol_qr_pagina, endereco)) }
-        SelectionContainer { Text(endereco.removePrefix("http://"), style = MaterialTheme.typography.headlineSmall) }
+        SelectionContainer(Modifier.align(Alignment.CenterHorizontally)) { Text(endereco.removePrefix("http://"), style = MaterialTheme.typography.headlineSmall) }
         if (estado.rede == null) Text(stringResource(R.string.farol_mesma_rede))
     }
-    Text(stringResource(R.string.farol_dica), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Fraco(stringResource(R.string.farol_dica))
 }
 
 /** Pede o que falta e segue; negada, [aoNegar] explica e o resto do app continua igual. */
@@ -157,18 +155,22 @@ fun TelaMural(recados: List<Recado>, aoVoltar: () -> Unit, aoEscrever: (String, 
     var texto by rememberSaveable { mutableStateOf("") }
     var cheio by remember { mutableStateOf(false) }
     Text(stringResource(R.string.mural_texto))
-    OutlinedTextField(nome, { nome = it.take(Mural.MAIOR_NOME) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.mural_nome)) })
-    OutlinedTextField(texto, { texto = it.take(Mural.MAIOR_TEXTO); cheio = false }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.mural_recado)) }, isError = cheio, supportingText = if (cheio) ({ Text(stringResource(R.string.mural_cheio)) }) else null)
-    BotaoCheio(stringResource(R.string.mural_enviar), habilitado = texto.isNotBlank()) { if (aoEscrever(nome, texto)) texto = "" else cheio = true }
-    if (recados.isEmpty()) Text(stringResource(R.string.mural_vazio), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Campo(nome, { nome = it.take(Mural.MAIOR_NOME) }, rotulo = stringResource(R.string.mural_nome), teclas = NOMES)
+    Campo(texto, { texto = it.take(Mural.MAIOR_TEXTO); cheio = false }, rotulo = stringResource(R.string.mural_recado), apoio = if (cheio) stringResource(R.string.mural_cheio) else null, erro = cheio, linhas = 2..8, teclas = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
+    BotaoCheio(stringResource(R.string.mural_enviar), habilitado = texto.isNotBlank(), icone = R.drawable.ic_mural) { if (aoEscrever(nome, texto)) texto = "" else cheio = true }
+    if (recados.isEmpty()) Vazio(R.drawable.gravura_pombo, stringResource(R.string.mural_vazio))
     val datas = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
     recados.forEach { recado ->
-        Cartao {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(recado.quem.ifEmpty { stringResource(R.string.mural_sem_nome) } + ", " + datas.format(Date(recado.quando)), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                IconButton(onClick = { aoApagar(recado) }) { Icon(painterResource(R.drawable.ic_apagar), stringResource(R.string.mural_apagar)) }
+        // Bilhete preso no mural: papel de cordel, com quem escreveu e quando.
+        val papel = Papel.MILHO.cores
+        Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, papel.papel, papel.texto) {
+            Row(Modifier.padding(start = 18.dp, top = 12.dp, end = 8.dp, bottom = 14.dp)) {
+                Column(Modifier.weight(1f).padding(top = 4.dp, end = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(recado.quem.ifEmpty { stringResource(R.string.mural_sem_nome) } + ", " + datas.format(Date(recado.quando)), style = MaterialTheme.typography.labelLarge, color = papel.tinta)
+                    SelectionContainer { Text(recado.texto) }
+                }
+                IconButton(onClick = { aoApagar(recado) }) { Icon(painterResource(R.drawable.ic_apagar), stringResource(R.string.mural_apagar), tint = papel.tinta) }
             }
-            SelectionContainer { Text(recado.texto) }
         }
     }
 }
@@ -188,22 +190,24 @@ fun TelaPassar(estado: EstadoFarol, acoes: AcoesPassar) = Tela(titulo = stringRe
     if (estado.rede != null) {
         // O código leva direto ao app: quem recebe não precisa achar o caminho na página.
         CodigosDoFarol(estado, stringResource(R.string.passar_baixar_app)) { "$it/instalar" }
-        BotaoContorno(stringResource(R.string.farol_desligar), perigo = true, aoTocar = acoes.desligar)
+        BotaoContorno(stringResource(R.string.farol_desligar), perigo = true, icone = R.drawable.ic_parar, aoTocar = acoes.desligar)
     } else {
-        Text(stringResource(R.string.passar_texto))
+        Capa(stringResource(R.string.passar_capa), stringResource(R.string.passar_texto), R.drawable.gravura_pessoas, Papel.MANDACARU) {}
         estado.falha?.let { falha ->
             Cartao(tom = Tom.ERRO) {
                 Text(stringResource(falha))
-                TextButton(onClick = acoes.abrirPermissoes) { Text(stringResource(R.string.farol_abrir_permissoes)) }
+                PeDoCartao { BotaoLeve(stringResource(R.string.farol_abrir_permissoes), aoTocar = acoes.abrirPermissoes) }
             }
         }
         Parte(stringResource(R.string.passar_app))
-        Linha(stringResource(R.string.passar_por_apps), stringResource(R.string.passar_por_apps_texto), R.drawable.ic_passar, acoes.porApps)
-        Linha(stringResource(R.string.passar_por_rede), stringResource(if (estado.criandoRede) R.string.farol_criando else R.string.passar_por_rede_texto), R.drawable.ic_mundo) { if (!estado.criandoRede) acoes.porRede() }
-        Linha(stringResource(R.string.passar_por_farol), stringResource(R.string.passar_por_farol_texto), R.drawable.ic_farol, acoes.porFarol)
+        Grupo {
+            Linha(stringResource(R.string.passar_por_apps), stringResource(R.string.passar_por_apps_texto), R.drawable.ic_passar, Papel.MANDACARU, aoTocar = acoes.porApps)
+            Linha(stringResource(R.string.passar_por_rede), stringResource(if (estado.criandoRede) R.string.farol_criando else R.string.passar_por_rede_texto), R.drawable.ic_qr, Papel.RIO) { if (!estado.criandoRede) acoes.porRede() }
+            Linha(stringResource(R.string.passar_por_farol), stringResource(R.string.passar_por_farol_texto), R.drawable.ic_farol, Papel.RUMO, aoTocar = acoes.porFarol)
+        }
     }
     Cartao(stringResource(R.string.passar_permitir)) {
-        listOf(R.string.passar_permitir_1, R.string.passar_permitir_2, R.string.passar_permitir_3).forEachIndexed { i, passo -> Text("${i + 1}. ${stringResource(passo)}") }
+        listOf(R.string.passar_permitir_1, R.string.passar_permitir_2, R.string.passar_permitir_3).forEachIndexed { i, passo -> Numerado(i + 1, stringResource(passo)) }
     }
     Cartao(stringResource(R.string.passar_limite)) { Text(stringResource(R.string.passar_limite_texto)) }
     Parte(stringResource(R.string.passar_pacotes))
@@ -240,12 +244,12 @@ fun TelaReceber(dados: DadosReceber, acoes: AcoesReceber) = Tela(titulo = string
     when {
         dados.semPermissao -> Cartao(tom = Tom.ERRO) {
             Text(stringResource(R.string.farol_sem_permissao))
-            TextButton(onClick = acoes.abrirPermissoes) { Text(stringResource(R.string.farol_abrir_permissoes)) }
+            PeDoCartao { BotaoLeve(stringResource(R.string.farol_abrir_permissoes), aoTocar = acoes.abrirPermissoes) }
         }
         aberto == null -> EscolherVizinho(dados, acoes)
         else -> {
             if (aberto.vitrine.codigo > dados.versaoDaqui && aberto.vitrine.instalador != null) Cartao(stringResource(R.string.receber_atualizar, aberto.vitrine.versao), Tom.AVISO) {
-                BotaoCheio(stringResource(R.string.receber_atualizar_botao), habilitado = !dados.atualizando, aoTocar = acoes.atualizar)
+                BotaoCheio(stringResource(R.string.receber_atualizar_botao), habilitado = !dados.atualizando, icone = R.drawable.ic_atualizar, aoTocar = acoes.atualizar)
             }
             EscolherPacotes(aberto, dados, acoes.copiar)
         }
@@ -255,17 +259,14 @@ fun TelaReceber(dados: DadosReceber, acoes: AcoesReceber) = Tela(titulo = string
 @Composable
 private fun EscolherVizinho(dados: DadosReceber, acoes: AcoesReceber) {
     var digitado by rememberSaveable { mutableStateOf("") }
-    Text(stringResource(R.string.receber_texto))
-    dados.achados.forEach { Linha(stringResource(R.string.receber_achou, it.vitrine.versao, it.endereco.removePrefix("http://")), icone = R.drawable.ic_farol) { acoes.abrir(it) } }
-    if (dados.achados.isEmpty()) {
-        LinearProgressIndicator(Modifier.fillMaxWidth())
-        Text(stringResource(R.string.receber_procurando))
-    }
-    OutlinedTextField(
-        digitado, { digitado = it }, Modifier.fillMaxWidth(), singleLine = true, isError = dados.naoAbriu, label = { Text(stringResource(R.string.receber_endereco)) }, placeholder = { Text("192.168.0.5:8080") },
-        supportingText = if (dados.naoAbriu) ({ Text(stringResource(R.string.receber_nao_abriu)) }) else null, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+    Capa(stringResource(R.string.receber_capa), stringResource(R.string.receber_texto), R.drawable.gravura_farol, Papel.RUMO) {}
+    if (dados.achados.isEmpty()) Trabalhando(stringResource(R.string.receber_procurando))
+    else Grupo { dados.achados.forEach { Linha(stringResource(R.string.receber_achou, it.vitrine.versao, it.endereco.removePrefix("http://")), icone = R.drawable.ic_farol, papel = Papel.RUMO) { acoes.abrir(it) } } }
+    Campo(
+        digitado, { digitado = it }, rotulo = stringResource(R.string.receber_endereco), dica = "192.168.0.5:8080", apoio = if (dados.naoAbriu) stringResource(R.string.receber_nao_abriu) else null, erro = dados.naoAbriu,
+        teclas = KeyboardOptions(keyboardType = KeyboardType.Uri),
     )
-    BotaoCheio(stringResource(R.string.receber_abrir), habilitado = digitado.isNotBlank() && !dados.abrindo) { acoes.digitar(digitado) }
+    BotaoCheio(stringResource(R.string.receber_abrir), habilitado = digitado.isNotBlank() && !dados.abrindo, icone = R.drawable.ic_abrir) { acoes.digitar(digitado) }
 }
 
 @Composable
@@ -277,24 +278,17 @@ private fun EscolherPacotes(vizinho: Vizinho, dados: DadosReceber, aoCopiar: (Li
     val ocupado = dados.copia != null && !dados.copia.terminou
     vizinho.vitrine.itens.groupBy { it.tipo }.toSortedMap().forEach { (tipo, itens) ->
         Parte(stringResource(tipo.nome()))
-        itens.forEach { item ->
+        Grupo { itens.forEach { item ->
             val tenho = item.sha256 in dados.jaTenho
             val marcado = item.caminho in escolhidos && !tenho
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(value = marcado, enabled = !tenho && !ocupado, role = Role.Checkbox) { escolhidos = if (it) escolhidos + item.caminho else escolhidos - item.caminho },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Checkbox(checked = marcado || tenho, onCheckedChange = null, enabled = !tenho && !ocupado, modifier = Modifier.padding(end = 12.dp))
-                Column {
-                    Text(item.nome, style = MaterialTheme.typography.titleMedium)
-                    Text(if (tenho) stringResource(R.string.receber_ja_tem) else contexto.tamanhoLegivel(item.tamanho), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            Marcavel(item.nome, if (tenho) stringResource(R.string.receber_ja_tem) else contexto.tamanhoLegivel(item.tamanho), marcado || tenho, habilitado = !tenho && !ocupado) {
+                escolhidos = if (it) escolhidos + item.caminho else escolhidos - item.caminho
             }
-        }
+        } }
     }
     val lista = vizinho.vitrine.itens.filter { it.caminho in escolhidos && it.sha256 !in dados.jaTenho }
     val soma = lista.sumOf { it.tamanho }
-    if (soma > dados.livre) Text(stringResource(R.string.receber_nao_cabe), color = MaterialTheme.colorScheme.error)
+    if (soma > dados.livre) Text(stringResource(R.string.receber_nao_cabe), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.titleMedium)
     BotaoCheio(if (lista.isEmpty()) stringResource(R.string.receber_escolha) else stringResource(R.string.receber_copiar, contexto.tamanhoLegivel(soma)), habilitado = lista.isNotEmpty() && soma <= dados.livre && !ocupado, icone = R.drawable.ic_baixar) { aoCopiar(lista) }
 }
 
@@ -303,13 +297,13 @@ private fun AndamentoDaCopia(copia: Copia, aoParar: () -> Unit) {
     val contexto = LocalContext.current
     Cartao(stringResource(R.string.receber_copiando), if (copia.falhas.isEmpty()) Tom.AVISO else Tom.ERRO) {
         if (!copia.terminou) {
-            copia.itens.firstOrNull { it.caminho == copia.atual }?.let { Text(it.nome) }
-            LinearProgressIndicator(progress = { if (copia.total > 0) (copia.jaVeio.toFloat() / copia.total).coerceIn(0f, 1f) else 0f }, modifier = Modifier.fillMaxWidth())
+            copia.itens.firstOrNull { it.caminho == copia.atual }?.let { Text(it.nome, style = MaterialTheme.typography.titleMedium) }
+            Andamento(if (copia.total > 0) copia.jaVeio.toFloat() / copia.total else 0f)
             Text(stringResource(R.string.receber_andamento, contexto.tamanhoLegivel(copia.jaVeio), contexto.tamanhoLegivel(copia.total)))
             if (copia.esperando) Text(stringResource(R.string.receber_espera))
         } else if (copia.prontos.isNotEmpty()) Text(stringResource(R.string.receber_pronto))
         copia.falhas.forEach { (caminho, falha) -> Text(stringResource(R.string.receber_falhou, copia.itens.firstOrNull { it.caminho == caminho }?.nome.orEmpty()) + ". " + stringResource(falha.texto())) }
-        TextButton(onClick = aoParar) { Text(stringResource(if (copia.terminou) R.string.fechar else R.string.receber_parar)) }
+        PeDoCartao { BotaoLeve(stringResource(if (copia.terminou) R.string.fechar else R.string.receber_parar), icone = if (copia.terminou) R.drawable.ic_fechar else R.drawable.ic_parar, aoTocar = aoParar) }
     }
 }
 

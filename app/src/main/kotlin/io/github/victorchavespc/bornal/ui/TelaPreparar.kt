@@ -1,12 +1,24 @@
 package io.github.victorchavespc.bornal.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 
 /** Primeira abertura: pede só a pasta e a instalação das próprias atualizações. */
@@ -23,20 +35,29 @@ fun TelaPreparar(
         titulo = stringResource(R.string.preparar_titulo),
         rodape = {
             if (pronto) BotaoCheio(stringResource(R.string.preparar_continuar), aoTocar = aoContinuar)
-            else TextButton(onClick = aoContinuar, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.preparar_sem_isto)) }
+            else BotaoLeve(stringResource(R.string.preparar_sem_isto), Modifier.fillMaxWidth(), aoTocar = aoContinuar)
         },
     ) {
-        Text(stringResource(R.string.preparar_texto), style = MaterialTheme.typography.bodyLarge)
-        Passo(R.string.preparar_pasta_titulo, R.string.preparar_pasta_texto, R.string.preparar_pasta_botao, pastaLiberada, aoLiberarPasta)
-        Passo(R.string.preparar_instalar_titulo, R.string.preparar_instalar_texto, R.string.preparar_instalar_botao, instalacaoLiberada, aoLiberarInstalacao)
+        Gravura(R.drawable.gravura_bornal, MaterialTheme.colorScheme.secondary, 108.dp, Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp))
+        Text(stringResource(R.string.preparar_texto), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
+        Passo(1, R.string.preparar_pasta_titulo, R.string.preparar_pasta_texto, R.string.preparar_pasta_botao, pastaLiberada, aoLiberarPasta)
+        Passo(2, R.string.preparar_instalar_titulo, R.string.preparar_instalar_texto, R.string.preparar_instalar_botao, instalacaoLiberada, aoLiberarInstalacao)
     }
 }
 
 @Composable
-private fun Passo(titulo: Int, texto: Int, botao: Int, feito: Boolean, aoTocar: () -> Unit) {
-    Cartao(stringResource(titulo), tom = if (feito) Tom.AVISO else Tom.NEUTRO) {
-        Text(stringResource(texto))
-        if (feito) Text(stringResource(R.string.feito), style = MaterialTheme.typography.titleMedium)
-        else BotaoCheio(stringResource(botao), aoTocar = aoTocar)
+private fun Passo(numero: Int, titulo: Int, texto: Int, botao: Int, feito: Boolean, aoTocar: () -> Unit) {
+    Cartao(tom = if (feito) Tom.AVISO else Tom.NEUTRO) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(36.dp).background(if (feito) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+                if (feito) Icon(painterResource(R.drawable.ic_certo), stringResource(R.string.feito), Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                else Text("$numero", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSecondaryContainer)
+            }
+            Text(stringResource(titulo), Modifier.padding(start = 12.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        }
+        if (!feito) {
+            Text(stringResource(texto))
+            BotaoCheio(stringResource(botao), aoTocar = aoTocar)
+        }
     }
 }

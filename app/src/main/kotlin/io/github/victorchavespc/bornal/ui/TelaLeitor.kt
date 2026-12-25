@@ -7,6 +7,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.os.Bundle
 import android.util.Log
+import android.view.ContextThemeWrapper
 import android.view.View
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
@@ -17,25 +18,18 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,10 +42,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -68,6 +63,7 @@ import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.SequenceInputStream
+import kotlin.math.roundToInt
 
 /** Endereço inventado, que não existe na internet: tudo o que a página pede é respondido pelo próprio livro. */
 private const val SERVIDOR = "livro.bornal.invalid"
@@ -79,7 +75,6 @@ private const val CAIU = "caiu"
 data class PaginaAberta(val caminho: String, val titulo: String)
 
 /** [abrirLivro] é chamado fora da tela, a cada pedido: o livro pode ter sido trocado por uma versão nova. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TelaLeitor(
     nomeDoLivro: String, primeira: String, letra: Int, marcadas: Set<String>, abrirLivro: () -> Paginas,
@@ -102,28 +97,28 @@ fun TelaLeitor(
     val escuro = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val vermelha = LocalLuzVermelha.current
 
-    Scaffold(
-        topBar = {
-            if (procurando) BarraDeBusca(consulta, contagem, { consulta = it; if (it.isEmpty()) { contagem = null; tela?.clearMatches() } else tela?.findAllAsync(it) }, { tela?.findNext(it) }, ::fecharBusca)
-            else TopAppBar(
-                title = { Text(pagina.titulo.ifEmpty { nomeDoLivro }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = { IconButton(onClick = aoVoltar) { Icon(painterResource(R.drawable.ic_voltar), stringResource(R.string.voltar)) } },
-                actions = {
-                    val marcada = pagina.caminho in marcadas
-                    if (aoMarcar != null) IconButton(onClick = { aoMarcar(pagina) }) { Icon(painterResource(if (marcada) R.drawable.ic_marcado else R.drawable.ic_marcador), stringResource(if (marcada) R.string.leitor_desmarcar else R.string.leitor_marcar)) }
-                    IconButton(onClick = { mudandoLetra = !mudandoLetra }) { Icon(painterResource(R.drawable.ic_letra), stringResource(R.string.leitor_letra)) }
-                    IconButton(onClick = { procurando = true }) { Icon(painterResource(R.drawable.ic_buscar), stringResource(R.string.leitor_procurar)) }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-            )
+    val fundo = MaterialTheme.colorScheme.background.toArgb()
+
+    Moldura(
+        pagina.titulo.ifEmpty { nomeDoLivro }, aoVoltar,
+        acoes = {
+            val marcada = pagina.caminho in marcadas
+            if (aoMarcar != null) BotaoRedondo(if (marcada) R.drawable.ic_marcado else R.drawable.ic_marcador, stringResource(if (marcada) R.string.leitor_desmarcar else R.string.leitor_marcar), ligado = marcada) { aoMarcar(pagina) }
+            BotaoRedondo(R.drawable.ic_letra, stringResource(R.string.leitor_letra), ligado = mudandoLetra) { fecharBusca(); mudandoLetra = !mudandoLetra }
+            if (!procurando) BotaoRedondo(R.drawable.ic_buscar, stringResource(R.string.leitor_procurar)) { mudandoLetra = false; procurando = true }
         },
-    ) { margens ->
-        Column(Modifier.fillMaxSize().padding(margens).imePadding()) {
-            if (mudandoLetra) Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { aoMudarLetra((letra - PASSO_DA_LETRA).coerceAtLeast(MENOR_LETRA)) }, enabled = letra > MENOR_LETRA) { Text(stringResource(R.string.leitor_menor)) }
-                Text("$letra%", Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                TextButton(onClick = { aoMudarLetra((letra + PASSO_DA_LETRA).coerceAtMost(MAIOR_LETRA)) }, enabled = letra < MAIOR_LETRA) { Text(stringResource(R.string.leitor_maior)) }
-            }
+        rodape = when {
+            procurando -> ({
+                BarraDeProcura(
+                    consulta, stringResource(R.string.leitor_procurar), contagem?.let { (atual, total) -> if (total == 0) stringResource(R.string.leitor_nenhum) else stringResource(R.string.leitor_contagem, atual + 1, total) },
+                    { consulta = it; if (it.isEmpty()) { contagem = null; tela?.clearMatches() } else tela?.findAllAsync(it) }, { tela?.findNext(it) }, ::fecharBusca,
+                )
+            })
+            mudandoLetra -> ({ ReguaDaLetra(letra, aoMudarLetra) })
+            else -> null
+        },
+    ) {
+        Box(if (procurando || mudandoLetra) Modifier.fillMaxSize() else Modifier.fillMaxSize().navigationBarsPadding()) {
             key(quedas) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -136,6 +131,8 @@ fun TelaLeitor(
                     },
                     update = { vista ->
                         (vista as? WebView)?.settings?.textZoom = letra
+                        // Sem isto a tela pisca em branco antes de a página chegar.
+                        vista.setBackgroundColor(if (escuro) fundo else android.graphics.Color.WHITE)
                         vista.setLayerType(if (vermelha) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, if (vermelha) SO_VERMELHO else null)
                     },
                     onRelease = { vista ->
@@ -147,34 +144,25 @@ fun TelaLeitor(
         }
     }
     fora?.let { link ->
-        AlertDialog(
-            onDismissRequest = { fora = null }, title = { Text(stringResource(R.string.leitor_fora_titulo)) }, text = { Text(link) },
-            confirmButton = { TextButton(onClick = { fora = null; aoAbrirFora(link) }) { Text(stringResource(R.string.leitor_fora_abrir)) } },
-            dismissButton = { TextButton(onClick = { fora = null }) { Text(stringResource(R.string.cancelar)) } },
-        )
+        Confirmar(stringResource(R.string.leitor_fora_titulo), stringResource(R.string.leitor_fora_abrir), { fora = null }, link, perigo = false) { fora = null; aoAbrirFora(link) }
     }
     // A aparência faz parte da página entregue: ao mudar, é preciso pedir de novo.
     var aparenciaDaPagina by remember { mutableStateOf(escuro) }
     LaunchedEffect(escuro) { if (aparenciaDaPagina != escuro) { aparenciaDaPagina = escuro; tela?.reload() } }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** O tamanho da letra, numa régua ao alcance do polegar. A página muda junto com o dedo. */
 @Composable
-private fun BarraDeBusca(consulta: String, contagem: Pair<Int, Int>?, aoMudar: (String) -> Unit, aoAndar: (Boolean) -> Unit, aoFechar: () -> Unit) = TopAppBar(
-    title = {
-        OutlinedTextField(
-            value = consulta, onValueChange = aoMudar, singleLine = true, modifier = Modifier.fillMaxWidth(), placeholder = { Text(stringResource(R.string.leitor_procurar)) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next), keyboardActions = KeyboardActions(onNext = { aoAndar(true) }),
-        )
-    },
-    navigationIcon = { IconButton(onClick = aoFechar) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.fechar)) } },
-    actions = {
-        contagem?.let { (atual, total) -> Text(if (total == 0) stringResource(R.string.leitor_nenhum) else stringResource(R.string.leitor_contagem, atual + 1, total), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.bodySmall) }
-        IconButton(onClick = { aoAndar(false) }) { Icon(painterResource(R.drawable.ic_acima), stringResource(R.string.leitor_anterior)) }
-        IconButton(onClick = { aoAndar(true) }) { Icon(painterResource(R.drawable.ic_abaixo), stringResource(R.string.leitor_proximo)) }
-    },
-    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-)
+private fun ReguaDaLetra(letra: Int, aoMudar: (Int) -> Unit) = Surface(Modifier.fillMaxWidth(), CircleShape, MaterialTheme.colorScheme.surfaceContainerHigh) {
+    Row(Modifier.heightIn(min = 64.dp).padding(horizontal = 20.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        val nome = stringResource(R.string.leitor_letra)
+        Text("A", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.titleSmall)
+        Regua(letra.toFloat(), nome, Modifier.weight(1f).semantics { stateDescription = "$letra%" }, MENOR_LETRA.toFloat()..MAIOR_LETRA.toFloat(), (MAIOR_LETRA - MENOR_LETRA) / PASSO_DA_LETRA - 1) {
+            aoMudar(MENOR_LETRA + ((it - MENOR_LETRA) / PASSO_DA_LETRA).roundToInt() * PASSO_DA_LETRA)
+        }
+        Text("A", Modifier.clearAndSetSemantics { }, style = MaterialTheme.typography.headlineMedium)
+    }
+}
 
 private const val MENOR_LETRA = 70
 private const val MAIOR_LETRA = 250
@@ -225,7 +213,8 @@ private fun criarTela(
     aoSairDoLivro: (String) -> Unit, aoAbrirArquivo: (String) -> Unit, aoAndar: (Boolean) -> Unit, aoCair: () -> Unit,
 ): WebView? {
     val tela = try {
-        WebView(contexto)
+        // Tema claro sempre: livro que tem modo escuro próprio o ligaria sozinho, e ESTILO_ESCURO o deixaria claro de novo.
+        WebView(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
     } catch (_: RuntimeException) {
         return null
     }

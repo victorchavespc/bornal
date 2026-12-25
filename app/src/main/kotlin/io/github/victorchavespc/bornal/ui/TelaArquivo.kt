@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -13,13 +14,13 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -28,16 +29,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -49,7 +47,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.asImageBitmap
@@ -59,36 +60,42 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.EntradaDoZip
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.NoDoZip
+import java.io.Closeable
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.io.Closeable
-import java.util.concurrent.atomic.AtomicBoolean
 
 /** Moldura das telas que cuidam da própria rolagem. */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TelaLivre(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}, conteudo: @Composable () -> Unit) = Scaffold(
-    topBar = {
-        TopAppBar(
-            title = { Text(titulo, maxLines = 1, overflow = TextOverflow.Ellipsis) }, actions = acoes,
-            navigationIcon = { IconButton(onClick = aoVoltar) { Icon(painterResource(R.drawable.ic_voltar), stringResource(R.string.voltar)) } },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-        )
-    },
-) { margens -> Box(Modifier.fillMaxSize().padding(margens).imePadding()) { conteudo() } }
+fun TelaLivre(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}, rodape: (@Composable ColumnScope.() -> Unit)? = null, conteudo: @Composable () -> Unit) =
+    Moldura(titulo, aoVoltar, acoes, rodape = rodape) { Box(if (rodape == null) Modifier.fillMaxSize().navigationBarsPadding() else Modifier.fillMaxSize()) { conteudo() } }
+
+/** Procurar dentro do que está aberto: embaixo, logo acima do teclado. [achados] já escrito; nulo enquanto não há busca. */
+@Composable
+fun BarraDeProcura(consulta: String, dica: String, achados: String?, aoMudar: (String) -> Unit, aoAndar: (paraFrente: Boolean) -> Unit, aoFechar: () -> Unit) {
+    val foco = remember { FocusRequester() }
+    LaunchedEffect(Unit) { foco.requestFocus() }
+    if (achados != null) Text(achados, Modifier.padding(horizontal = 10.dp).semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    CampoDeConversa(consulta, dica, Modifier.focusRequester(foco), linhas = 1, aoEnviar = { aoAndar(true) }, aoMudar = aoMudar) {
+        IconButton({ aoAndar(false) }, enabled = achados != null) { Icon(painterResource(R.drawable.ic_acima), stringResource(R.string.leitor_anterior)) }
+        IconButton({ aoAndar(true) }, enabled = achados != null) { Icon(painterResource(R.drawable.ic_abaixo), stringResource(R.string.leitor_proximo)) }
+        IconButton(aoFechar) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.fechar)) }
+    }
+}
 
 /** Um PDF aberto. O Android só deixa uma página aberta por vez, daí a trava. */
 class PdfAberto(descritor: ParcelFileDescriptor) : Closeable {
@@ -172,26 +179,27 @@ fun TelaPdf(titulo: String, pdf: PdfAberto, primeira: Int, aoVoltar: () -> Unit,
     TelaLivre(
         titulo, aoVoltar,
         acoes = {
-            IconButton(onClick = { procurando = !procurando; if (!procurando) consulta = "" }) { Icon(painterResource(if (procurando) R.drawable.ic_fechar else R.drawable.ic_buscar), stringResource(R.string.pdf_procurar)) }
+            if (!procurando) BotaoRedondo(R.drawable.ic_buscar, stringResource(R.string.pdf_procurar)) { procurando = true }
             acoes()
         },
+        rodape = if (!procurando) null else ({
+            BarraDeProcura(
+                consulta, stringResource(R.string.pdf_procurar), achadas?.let { if (it.isEmpty()) stringResource(R.string.pdf_sem_texto) else stringResource(R.string.pdf_achou, it.size) },
+                { consulta = it }, ::irPara,
+            ) { procurando = false; consulta = "" }
+        }),
     ) {
-        Column(Modifier.fillMaxSize()) {
-            if (procurando) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-                    OutlinedTextField(consulta, { consulta = it }, Modifier.weight(1f), singleLine = true, placeholder = { Text(stringResource(R.string.pdf_procurar)) })
-                    IconButton(onClick = { irPara(false) }) { Icon(painterResource(R.drawable.ic_acima), stringResource(R.string.leitor_anterior)) }
-                    IconButton(onClick = { irPara(true) }) { Icon(painterResource(R.drawable.ic_abaixo), stringResource(R.string.leitor_proximo)) }
-                }
-                achadas?.let { Text(if (it.isEmpty()) stringResource(R.string.pdf_sem_texto) else stringResource(R.string.pdf_achou, it.size), Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
-            }
-            Text(stringResource(R.string.pdf_pagina, atual, pdf.paginas), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        BackHandler(enabled = procurando) { procurando = false; consulta = "" }
+        Box(Modifier.fillMaxSize()) {
             BoxWithConstraints(Modifier.fillMaxSize().beliscar { zoom = (zoom * it).coerceIn(1f, 4f) }.horizontalScroll(rememberScrollState(), enabled = zoom > 1f)) {
                 // Dentro da rolagem lateral a largura não tem limite: a da tela vem daqui.
                 val largura = (if (constraints.hasBoundedWidth) maxWidth else LARGURA_PADRAO) * zoom
                 LazyColumn(Modifier.width(largura), lista, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(pdf.paginas) { numero -> PaginaDoPdf(pdf, numero, largura) }
                 }
+            }
+            Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp), CircleShape, MaterialTheme.colorScheme.inverseSurface, MaterialTheme.colorScheme.inverseOnSurface) {
+                Text(stringResource(R.string.pdf_pagina, atual, pdf.paginas), Modifier.padding(horizontal = 16.dp, vertical = 9.dp), style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -218,10 +226,10 @@ fun TelaTexto(titulo: String, texto: String, aviso: String?, linha: Int, deCodig
     TelaLivre(titulo, aoVoltar, acoes) {
         SelectionContainer {
             LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), lista) {
-                if (aviso != null) item { Text(aviso, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (aviso != null) item { Miudo(aviso, modifier = Modifier.padding(bottom = 8.dp)) }
                 itemsIndexed(linhas) { i, uma ->
                     val achada = i + 1 == linha
-                    Row(Modifier.fillMaxWidth().then(if (achada) Modifier.background(MaterialTheme.colorScheme.primaryContainer) else Modifier)) {
+                    Row(Modifier.fillMaxWidth().then(if (achada) Modifier.background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.small).padding(horizontal = 4.dp) else Modifier)) {
                         if (deCodigo) Text("${i + 1}", Modifier.widthIn(min = 44.dp).padding(end = 8.dp), style = estilo, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(uma, style = estilo, color = if (achada) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onBackground)
                     }
@@ -236,7 +244,7 @@ fun TelaImagem(titulo: String, conteudo: ByteArray, aoVoltar: () -> Unit, acoes:
     val imagem = remember(conteudo) { abrirImagem(conteudo) }
     var zoom by rememberSaveable { mutableFloatStateOf(1f) }
     TelaLivre(titulo, aoVoltar, acoes) {
-        if (imagem == null) { Text(stringResource(R.string.arquivo_falhou), Modifier.padding(16.dp)); return@TelaLivre }
+        if (imagem == null) { SemConteudo(stringResource(R.string.arquivo_falhou)); return@TelaLivre }
         BoxWithConstraints(Modifier.fillMaxSize().beliscar { zoom = (zoom * it).coerceIn(1f, 6f) }) {
             val largura = maxWidth * zoom
             LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState())) {
@@ -245,6 +253,10 @@ fun TelaImagem(titulo: String, conteudo: ByteArray, aoVoltar: () -> Unit, acoes:
         }
     }
 }
+
+/** No lugar do arquivo, quando ele não abre. */
+@Composable
+fun SemConteudo(motivo: String) = Box(Modifier.fillMaxSize(), Alignment.Center) { Vazio(R.drawable.gravura_livros, motivo) }
 
 /** Foto de 200 megapixels não cabe na memória: reduz na leitura. */
 private fun abrirImagem(conteudo: ByteArray): Bitmap? {
@@ -263,30 +275,29 @@ data class DadosZip(
 
 /** Pasta de um ZIP ou projeto de código, com busca por nome e por texto. */
 @Composable
-fun TelaZip(dados: DadosZip, aoVoltar: () -> Unit, aoProcurar: (String) -> Unit, aoAbrir: (caminho: String, linha: Int) -> Unit, acoes: @Composable RowScope.() -> Unit = {}) = TelaLivre(dados.titulo, aoVoltar, acoes) {
+fun TelaZip(dados: DadosZip, aoVoltar: () -> Unit, aoProcurar: (String) -> Unit, aoAbrir: (caminho: String, linha: Int) -> Unit, acoes: @Composable RowScope.() -> Unit = {}) {
     val contexto = androidx.compose.ui.platform.LocalContext.current
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item {
-            OutlinedTextField(
-                dados.consulta, aoProcurar, Modifier.fillMaxWidth(), singleLine = true, placeholder = { Text(stringResource(R.string.zip_procurar_dica)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
-                trailingIcon = { if (dados.consulta.isNotEmpty()) IconButton(onClick = { aoProcurar("") }) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.busca_limpar)) } },
-            )
-        }
+    TelaLista(dados.titulo, aoVoltar, acoes, entre = 3.dp) {
+        item { NaLargura(Modifier.padding(bottom = 12.dp)) { CampoDeBusca(dados.consulta, stringResource(R.string.zip_procurar_dica), aoMudar = aoProcurar) } }
         if (dados.consulta.isBlank()) {
-            if (dados.nos.isEmpty()) item { Text(stringResource(R.string.zip_vazia)) }
-            items(dados.nos, key = { it.caminho }) { no -> Linha(no.nome, no.entrada?.let { contexto.tamanhoLegivel(it.tamanho) }, if (no.entrada == null) R.drawable.ic_pasta else R.drawable.ic_documento) { aoAbrir(no.caminho, 0) } }
+            if (dados.nos.isEmpty()) item { NaLargura { Vazio(R.drawable.gravura_livros, stringResource(R.string.zip_vazia)) } }
+            itemsIndexed(dados.nos, { _, no -> no.caminho }) { i, no ->
+                NaLargura { Linha(no.nome, no.entrada?.let { contexto.tamanhoLegivel(it.tamanho) }, if (no.entrada == null) R.drawable.ic_pasta else R.drawable.ic_documento, if (no.entrada == null) Papel.MILHO else Papel.RIO, formaNaLista(i, dados.nos.size)) { aoAbrir(no.caminho, 0) } }
+            }
         } else {
-            items(dados.porNome) { Linha(it.nome.substringAfterLast('/'), it.nome.removePrefix(dados.raiz).substringBeforeLast('/', ""), R.drawable.ic_documento) { aoAbrir(it.nome, 0) } }
-            items(dados.noTexto) { achada -> Linha(achada.texto, stringResource(R.string.zip_linha, achada.arquivo.removePrefix(dados.raiz), achada.linha), R.drawable.ic_codigo) { aoAbrir(achada.arquivo, achada.linha) } }
+            val total = dados.porNome.size + dados.noTexto.size
+            itemsIndexed(dados.porNome) { i, achado -> NaLargura { Linha(achado.nome.substringAfterLast('/'), achado.nome.removePrefix(dados.raiz).substringBeforeLast('/', ""), R.drawable.ic_documento, Papel.RIO, formaNaLista(i, total)) { aoAbrir(achado.nome, 0) } } }
+            itemsIndexed(dados.noTexto) { i, achada ->
+                NaLargura { Linha(achada.texto, stringResource(R.string.zip_linha, achada.arquivo.removePrefix(dados.raiz), achada.linha), R.drawable.ic_codigo, Papel.TEMPORAL, formaNaLista(dados.porNome.size + i, total)) { aoAbrir(achada.arquivo, achada.linha) } }
+            }
             item {
-                Text(
+                NaLargura(Modifier.padding(top = 8.dp)) {
                     when {
-                        dados.procurando -> stringResource(R.string.zip_procurando)
-                        dados.haMais -> stringResource(R.string.zip_muitas)
-                        dados.porNome.isEmpty() && dados.noTexto.isEmpty() -> stringResource(R.string.busca_nada_simples)
-                        else -> ""
-                    },
-                )
+                        dados.procurando -> Trabalhando(stringResource(R.string.zip_procurando))
+                        dados.haMais -> Miudo(stringResource(R.string.zip_muitas))
+                        total == 0 -> Vazio(R.drawable.gravura_livros, stringResource(R.string.busca_nada_simples))
+                    }
+                }
             }
         }
     }

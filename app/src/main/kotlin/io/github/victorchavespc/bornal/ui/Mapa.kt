@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -75,8 +76,8 @@ fun rotaDoSoro(tipo: TipoDeSoro? = null) = "${Rota.PERTO}?soro=${tipo?.nome ?: "
 
 private fun rotaDosMaisPerto(tipos: Set<TipoDeLugar>) = "${Rota.PERTO}?soro=&tipos=${tipos.joinToString("-") { "${it.codigo}" }}"
 
-fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit, barra: @Composable () -> Unit) {
-    composable(Rota.MAPA) { UsarMapa(abrir, barra) }
+fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
+    aba(Aba.MAPA) { UsarMapa(abrir) }
     composable("${Rota.PERTO}?soro={soro}&tipos={tipos}") { entrada ->
         val soro = entrada.arguments?.getString("soro").orEmpty()
         val tipos = entrada.arguments?.getString("tipos").orEmpty().split('-').mapNotNull { it.toIntOrNull()?.let(TipoDeLugar::de) }.toSet()
@@ -112,7 +113,7 @@ private fun lembrarFiguras(): Map<String, Bitmap> {
 }
 
 @Composable
-private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
+private fun UsarMapa(abrir: (String) -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val mesa = servicos.mesaDoMapa
@@ -186,6 +187,8 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
         }
     }
     if (guiado != null) TelaAcesa()
+    val barra = LocalControleDaBarra.current
+    DisposableEffect(guiado != null) { barra.recolhida = guiado != null; onDispose { barra.recolhida = false } }
 
     val lugares by produceState(emptyList<LugarNoMapa>() to false, filtros, vista, mapas) {
         value = when {
@@ -272,7 +275,6 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
             desfazer = { riscos.maxByOrNull { it.alteradoEm }?.let { ultimo -> servicos.escopo.launch { servicos.pessoais.apagar(ultimo.id) } } },
             terminarDesenho = { desenhando = false },
         ),
-        barra,
     ) { modifier ->
         if (estilo == null) Box(modifier) else MapaDesenhado(
             estilo, figuras,

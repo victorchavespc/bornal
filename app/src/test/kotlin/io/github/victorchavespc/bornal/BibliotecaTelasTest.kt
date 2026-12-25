@@ -1,13 +1,16 @@
 package io.github.victorchavespc.bornal
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -84,7 +87,7 @@ class BibliotecaTelasTest {
             )
         }
         regra.onNodeWithText("Continuar").performScrollTo().performClick()
-        regra.onNodeWithText("git/git").performScrollTo().performClick()
+        regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("git/git")); regra.onNodeWithText("git/git").performClick()
         assertEquals(listOf("continuar zimgit-knots_en", "git/git"), pedidos)
     }
 
@@ -93,7 +96,7 @@ class BibliotecaTelasTest {
         mostrar("kit") { TelaKit(catalogo, 300_000_000_000, setOf(viagens.id), {}, {}) { pedido = it } }
         regra.onNodeWithText("Baixar 7,4 GB").assertExists()
         regra.onNodeWithText("1,0 GB").performClick()
-        regra.onNodeWithText("Baixar 294 MB").performScrollTo().performClick()
+        regra.onNodeWithText("Baixar 294 MB").performClick()
         assertEquals(listOf(medicina), pedido)
     }
 
@@ -106,7 +109,7 @@ class BibliotecaTelasTest {
         regra.onNodeWithText("Mapas: Bahia").assertExists()
         regra.onNodeWithContentDescription("Sergipe").performScrollTo().performClick()
         regra.onNodeWithText("Mapas: Bahia, Sergipe").assertExists()
-        regra.onNodeWithText("Baixar", substring = true).performScrollTo().performClick()
+        regra.onNodeWithText("Baixar", substring = true).performClick()
         assertEquals(listOf(medicina.id, "ruas-ba", "quadro", "ruas-se"), pedido.map { it.id }.take(4))
     }
 

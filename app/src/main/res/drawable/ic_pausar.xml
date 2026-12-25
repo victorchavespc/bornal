@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols, do Google, licença Apache 2.0. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M647.1,774.5Q609.6,774.5 582.9,747.8Q556.1,721.1 556.1,683.5L556.1,276.4Q556.1,238.8 582.9,212.1Q609.6,185.4 647.1,185.4L647.1,185.4Q684.7,185.4 711.4,212.1Q738.1,238.8 738.1,276.4L738.1,683.5Q738.1,721.1 711.4,747.8Q684.7,774.5 647.1,774.5L647.1,774.5ZM312.8,774.5Q275.2,774.5 248.5,747.8Q221.8,721.1 221.8,683.5L221.8,276.4Q221.8,238.8 248.5,212.1Q275.2,185.4 312.8,185.4L312.8,185.4Q350.3,185.4 377.1,212.1Q403.8,238.8 403.8,276.4L403.8,683.5Q403.8,721.1 377.0,747.8Q350.3,774.5 312.8,774.5L312.8,774.5Z"/>
+</vector>

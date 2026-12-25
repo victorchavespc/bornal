@@ -128,6 +128,26 @@ class KitSemInternet {
     }
 }
 
+/** O mesmo passeio em qualquer versão. Quem lê a conta dos quadros é emulador.sh, para comparar a nova com a anterior na mesma máquina. */
+@RunWith(AndroidJUnit4::class)
+class Passeia {
+    @Test fun pelasAbas() = Robo().run {
+        abrir()
+        ver("SOCORRO")
+        SystemClock.sleep(3_000)
+        aparelho.executeShellCommand("dumpsys gfxinfo $PACOTE reset")
+        repeat(2) {
+            for (aba in listOf("Ferramentas", "Biblioteca", "Kit")) {
+                tocar(aba)
+                for (paraBaixo in listOf(true, true, false, false)) rolar(paraBaixo)
+            }
+            tocar("SOCORRO")
+            ver("Engasgou")
+            voltar()
+        }
+    }
+}
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {
@@ -157,6 +177,8 @@ class LeBiblioteca {
         tocar("Fechar")
         tocar("Ir ao abrigo")
         ver("Folhas secas.")
+        verFolha()
+        fotografar("63-pagina-com-modo-escuro")
         tocar("Link de fora")
         ver("https://example.com/fora")
         tocar("Cancelar")
@@ -623,7 +645,7 @@ class UsaIa {
         voltar()
 
         escrever(0, "Fui picado por jararaca, o que faço?")
-        tocarNoBotao("Perguntar")
+        tocarNoIcone("Perguntar")
         ver("Primeiro, siga o guia")
         verEm("Nova pergunta", 180_000)
         fotografar("97-resposta")

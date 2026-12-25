@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fundo_abertura">#000000</color>
+    <!-- A cor da janela antes de o app desenhar a primeira tela: a mesma do fundo do tema. -->
+    <color name="fundo_abertura">#F6F0E3</color>
     <color name="icone_fundo">#17372A</color>
 </resources>

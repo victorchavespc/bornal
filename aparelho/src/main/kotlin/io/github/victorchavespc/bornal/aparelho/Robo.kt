@@ -84,6 +84,12 @@ class Robo {
         error("A tela não parou de mudar: $texto")
     }
 
+    /** Botão só com o desenho, quando o nome dele também está escrito em outro lugar da tela, como na barra de abas. */
+    fun tocarNoIcone(nome: String) {
+        achar(nome, true, By.pkg(PACOTE).desc(nome)).click()
+        aparelho.waitForIdle()
+    }
+
     fun desligar(chave: String) {
         tocar(chave)
         val ligada = generateSequence(ver(chave)) { it.parent }.firstOrNull { it.isCheckable }?.isChecked
@@ -167,16 +173,29 @@ class Robo {
             // Com a máquina ocupada, passam segundos entre o Android abrir o pedido e deixar que ele seja lido.
             val botao = aparelho.wait(sim, espera) ?: if (pedidoAberto()) aparelho.wait(sim, 30_000) else return false
             if (botao == null) { fotografar("falhou-permissao"); error("O pedido de permissão abriu, mas sem o botão de aceitar") }
+            // Enquanto a janela entra, ela já pode ser lida mas ainda não recebe toque: ele cairia na tela do app, embaixo.
+            val limite = SystemClock.uptimeMillis() + 10_000
+            while (!pedidoRecebeToque() && SystemClock.uptimeMillis() < limite) SystemClock.sleep(200)
+            val pergunta = perguntaDoPedido()
             try {
                 botao.click()
                 aparelho.waitForIdle()
-                return true
             } catch (_: StaleObjectException) {
                 // O pedido entra deslizando: o botão achado no meio do caminho já não vale na hora do toque.
+                return@repeat
             }
+            // Só vale se a janela fechou ou passou para o pedido seguinte.
+            val fim = SystemClock.uptimeMillis() + 5_000
+            while (SystemClock.uptimeMillis() < fim) { if (perguntaDoPedido().let { it == null || it != pergunta }) return true; SystemClock.sleep(200) }
         }
-        error("O pedido de permissão não parou de mudar")
+        fotografar("falhou-permissao")
+        error("O pedido de permissão não aceitou o toque")
     }
+
+    /** O texto do pedido que está na tela; nulo se não há nenhum. */
+    private fun perguntaDoPedido() = try { aparelho.findObject(By.res(Pattern.compile(".*:id/permission_message")))?.text } catch (_: StaleObjectException) { "" }
+
+    private fun pedidoRecebeToque() = aparelho.executeShellCommand("dumpsys window").lineSequence().any { "mCurrentFocus" in it && "GrantPermissionsActivity" in it }
 
     private fun pedidoAberto() = aparelho.executeShellCommand("dumpsys activity activities").lineSequence().any { "ResumedActivity" in it && "GrantPermissionsActivity" in it }
 
@@ -200,7 +219,7 @@ class Robo {
         aparelho.waitForIdle()
     }
 
-    private fun rolar(paraBaixo: Boolean) {
+    fun rolar(paraBaixo: Boolean) {
         val meio = aparelho.displayWidth / 2
         val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
         aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
@@ -379,10 +398,30 @@ class Robo {
     private fun esperar(prazo: Long, paraTocar: Boolean, seletores: Array<out BySelector>): UiObject2? {
         val fim = SystemClock.uptimeMillis() + prazo
         do {
-            seletores.flatMap { aparelho.findObjects(it) }.firstOrNull { !paraTocar || it.aceitaToque() }?.let { return it }
+            val achados = seletores.flatMap { aparelho.findObjects(it) }
+            if (!paraTocar) achados.firstOrNull()?.let { return it } else {
+                val servem = achados.filter { it.aceitaToque() }
+                val barra = altoDaBarra()
+                servem.firstOrNull { !it.atrasDe(barra) }?.let { return it }
+                // Está ali, mas o toque cairia na barra: esperar não adianta, só rolar.
+                if (servem.isNotEmpty()) return null
+            }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < fim)
         return null
+    }
+
+    /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o pé da tela. */
+    private fun altoDaBarra(): Int = try {
+        aparelho.findObjects(By.pkg(PACOTE).text(ABAS.last())).map { it.visibleBounds.top }.filter { it > aparelho.displayHeight * 3 / 4 }.maxOrNull()
+    } catch (_: StaleObjectException) {
+        null
+    } ?: aparelho.displayHeight
+
+    private fun UiObject2.atrasDe(barra: Int): Boolean = try {
+        visibleCenter.y >= barra && text !in ABAS
+    } catch (_: StaleObjectException) {
+        true
     }
 
     private fun UiObject2.aceitaToque(): Boolean = try {
@@ -393,6 +432,7 @@ class Robo {
 
     private companion object {
         const val ESPERA = 5_000L
+        val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */
         val DO_APP = Regex(Regex.escape(PACOTE) + "(?![.\\w])")
         val FOCO = Regex("FocusedWindows:\\s+displayId=0, name='([^']+)'")

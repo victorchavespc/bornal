@@ -1,23 +1,24 @@
 package io.github.victorchavespc.bornal.ui
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
@@ -28,22 +29,27 @@ import java.util.Date
 
 @Composable
 fun TelaNotas(notas: List<Guardado<Nota>>?, aoVoltar: () -> Unit, aoAbrir: (String?) -> Unit) {
-    Tela(
-        titulo = stringResource(R.string.notas_titulo),
-        aoVoltar = aoVoltar,
-        rodape = { BotaoCheio(stringResource(R.string.notas_nova)) { aoAbrir(null) } },
+    val data = remember { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT) }
+    TelaLista(
+        titulo = stringResource(R.string.notas_titulo), aoVoltar = aoVoltar, entre = 3.dp,
+        rodape = { BotaoCheio(stringResource(R.string.notas_nova), icone = R.drawable.ic_editar) { aoAbrir(null) } },
     ) {
-        if (notas != null && notas.isEmpty()) Text(stringResource(R.string.notas_vazio))
-        notas.orEmpty().forEach { guardada ->
-            Column(Modifier.fillMaxWidth().clickable { aoAbrir(guardada.id) }.padding(vertical = 12.dp)) {
-                Text(guardada.valor.texto, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(guardada.alteradoEm)),
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            HorizontalDivider()
+        if (notas == null) return@TelaLista
+        if (notas.isEmpty()) item { NaLargura { Vazio(R.drawable.gravura_bornal, stringResource(R.string.notas_vazio)) } }
+        itemsIndexed(notas, key = { _, guardada -> guardada.id }, contentType = { _, _ -> "nota" }) { i, guardada ->
+            NaLargura(Modifier.animateItem()) { LinhaDeNota(guardada.valor.texto, data.format(Date(guardada.alteradoEm)), formaNaLista(i, notas.size)) { aoAbrir(guardada.id) } }
         }
+    }
+}
+
+/** A primeira linha da nota faz as vezes de título. */
+@Composable
+private fun LinhaDeNota(texto: String, quando: String, forma: Shape, aoTocar: () -> Unit) = Surface(onClick = aoTocar, modifier = Modifier.fillMaxWidth(), shape = forma, color = MaterialTheme.colorScheme.surfaceContainer) {
+    val linhas = texto.lines().filter(String::isNotBlank)
+    Column(Modifier.padding(horizontal = 18.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(linhas.firstOrNull().orEmpty(), maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+        if (linhas.size > 1) Text(linhas.drop(1).joinToString(" "), maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodyMedium)
+        Text(quando, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -52,22 +58,11 @@ fun TelaNota(inicial: String, nova: Boolean, aoVoltar: () -> Unit, aoSalvar: (St
     var texto by rememberSaveable(inicial) { mutableStateOf(inicial) }
     var perguntando by rememberSaveable { mutableStateOf(false) }
     Tela(
-        titulo = stringResource(if (nova) R.string.notas_nova else R.string.notas_titulo),
-        aoVoltar = aoVoltar,
-        rodape = {
-            BotaoCheio(stringResource(R.string.notas_salvar), habilitado = texto.isNotBlank()) { aoSalvar(texto) }
-            if (!nova) BotaoContorno(stringResource(R.string.notas_apagar), perigo = true) { perguntando = true }
-        },
+        titulo = stringResource(if (nova) R.string.notas_nova else R.string.notas_titulo), aoVoltar = aoVoltar,
+        acoes = { if (!nova) BotaoRedondo(R.drawable.ic_apagar, stringResource(R.string.notas_apagar)) { perguntando = true } },
+        rodape = { BotaoCheio(stringResource(R.string.notas_salvar), habilitado = texto.isNotBlank(), icone = R.drawable.ic_certo) { aoSalvar(texto) } },
     ) {
-        OutlinedTextField(
-            value = texto, onValueChange = { texto = it }, label = { Text(stringResource(R.string.notas_texto)) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp),
-        )
+        Campo(texto, { texto = it }, rotulo = stringResource(R.string.notas_texto), linhas = 10..Int.MAX_VALUE, teclas = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
     }
-    if (perguntando) AlertDialog(
-        onDismissRequest = { perguntando = false },
-        text = { Text(stringResource(R.string.notas_apagar_pergunta)) },
-        confirmButton = { TextButton(onClick = aoApagar) { Text(stringResource(R.string.notas_apagar)) } },
-        dismissButton = { TextButton(onClick = { perguntando = false }) { Text(stringResource(R.string.cancelar)) } },
-    )
+    if (perguntando) Confirmar(stringResource(R.string.notas_apagar_pergunta), stringResource(R.string.notas_apagar), { perguntando = false }, aoConfirmar = aoApagar)
 }

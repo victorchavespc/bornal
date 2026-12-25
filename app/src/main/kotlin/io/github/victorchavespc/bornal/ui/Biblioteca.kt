@@ -4,9 +4,10 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -18,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -28,7 +30,6 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Arquivos
-import io.github.victorchavespc.bornal.biblioteca.Biblioteca
 import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
 import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Origem
@@ -36,8 +37,8 @@ import io.github.victorchavespc.bornal.dados.MarcaDePagina
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.mapa.EstadoDaLista
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
-import io.github.victorchavespc.bornal.nucleo.Paginas
 import io.github.victorchavespc.bornal.nucleo.PaginaSozinha
+import io.github.victorchavespc.bornal.nucleo.Paginas
 import io.github.victorchavespc.bornal.nucleo.PaginasDoZip
 import io.github.victorchavespc.bornal.nucleo.Projeto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
@@ -45,17 +46,17 @@ import io.github.victorchavespc.bornal.nucleo.TipoDeArquivo
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Zip
 import io.github.victorchavespc.bornal.servicos
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Collections
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.Collections
-import java.util.Date
-import java.util.Locale
 
 fun rotaDoLivro(caminho: String) = "${Rota.LIVRO}?livro=${Uri.encode(caminho)}"
 fun rotaDaPagina(livro: String, pagina: String) = "${Rota.LEITOR}?livro=${Uri.encode(livro)}&pagina=${Uri.encode(pagina)}"
@@ -66,8 +67,8 @@ fun rotaDoArquivo(arquivo: String, dentro: String = "", lugar: Int = 0) = "${Rot
 /** Cada coisa da biblioteca na tela certa. */
 fun Livro.rota() = if (tipo == TipoItem.BIBLIOTECA) rotaDoLivro(caminho) else rotaDoArquivo(caminho)
 
-fun NavGraphBuilder.telasDaBiblioteca(voltar: () -> Unit, abrir: (String) -> Unit, barra: @Composable () -> Unit) {
-    composable(Rota.BIBLIOTECA) { UsarBiblioteca(abrir, barra) }
+fun NavGraphBuilder.telasDaBiblioteca(voltar: () -> Unit, abrir: (String) -> Unit) {
+    aba(Aba.BIBLIOTECA) { UsarBiblioteca(abrir) }
     composable(Rota.KIT) { UsarKit(voltar) }
     composable(Rota.CATALOGO) { UsarCatalogo(voltar) }
     composable(Rota.ESPACO) { UsarEspaco(voltar) }
@@ -81,7 +82,7 @@ fun NavGraphBuilder.telasDaBiblioteca(voltar: () -> Unit, abrir: (String) -> Uni
 }
 
 @Composable
-private fun UsarBiblioteca(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
+private fun UsarBiblioteca(abrir: (String) -> Unit) {
     val servicos = LocalContext.current.servicos
     val acervo by servicos.biblioteca.acervo.collectAsStateWithLifecycle()
     val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
@@ -103,7 +104,6 @@ private fun UsarBiblioteca(abrir: (String) -> Unit, barra: @Composable () -> Uni
             pausar = servicos.downloads::pausar, continuar = servicos.downloads::continuar, desistir = { escopo.launch { servicos.downloads.cancelar(it) } },
             baixar = { servicos.downloads.pedir(it); avisos() }, mudarSoWifi = servicos.downloads::mudarSoWifi,
         ),
-        barra,
     )
 }
 
@@ -282,9 +282,9 @@ private fun UsarArquivo(origem: Origem, lugar: Int, voltar: () -> Unit, abrir: (
     DisposableEffect(deAgora) { onDispose { (deAgora as? Aberto.Pdf)?.pdf?.close() } }
     val guardar: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = { if (origem.dentro.isEmpty()) BotaoGuardar(origem.arquivo) }
     when (val atual = aberto) {
-        null -> TelaLivre(nome, voltar) { Text(stringResource(R.string.arquivo_abrindo), Modifier.padding(16.dp)) }
-        Aberto.Falhou -> TelaLivre(nome, voltar) { Text(stringResource(R.string.arquivo_falhou), Modifier.padding(16.dp)) }
-        Aberto.Desconhecido -> TelaLivre(nome, voltar, guardar) { Text(stringResource(R.string.arquivo_desconhecido), Modifier.padding(16.dp)) }
+        null -> TelaLivre(nome, voltar) { Box(Modifier.fillMaxSize(), Alignment.Center) { Costurando(tamanho = 56.dp, modifier = Modifier.nomeado(stringResource(R.string.arquivo_abrindo))) } }
+        Aberto.Falhou -> TelaLivre(nome, voltar) { SemConteudo(stringResource(R.string.arquivo_falhou)) }
+        Aberto.Desconhecido -> TelaLivre(nome, voltar, guardar) { SemConteudo(stringResource(R.string.arquivo_desconhecido)) }
         Aberto.Livro -> UsarLivro(origem.arquivo, voltar, abrir)
         is Aberto.Pdf -> TelaPdf(nome, atual.pdf, (lugar - 1).coerceAtLeast(0), voltar, guardar)
         is Aberto.Imagem -> TelaImagem(nome, atual.conteudo, voltar, guardar)
@@ -330,7 +330,7 @@ private fun BotaoGuardar(arquivo: String) {
     when {
         desta?.parte != null -> Text("${(desta.parte * 100).toInt()}%", Modifier.padding(horizontal = 12.dp))
         desta?.pronto == true -> Icon(painterResource(R.drawable.ic_pronto), stringResource(R.string.arquivo_guardado), Modifier.padding(horizontal = 12.dp))
-        else -> IconButton(onClick = { servicos.guardador.guardar(arquivo) }) { Icon(painterResource(R.drawable.ic_baixar), stringResource(R.string.arquivo_guardar)) }
+        else -> BotaoRedondo(R.drawable.ic_baixar, stringResource(R.string.arquivo_guardar)) { servicos.guardador.guardar(arquivo) }
     }
     LaunchedEffect(desta?.erro) { desta?.erro?.let { android.widget.Toast.makeText(contexto, it, android.widget.Toast.LENGTH_LONG).show() } }
 }

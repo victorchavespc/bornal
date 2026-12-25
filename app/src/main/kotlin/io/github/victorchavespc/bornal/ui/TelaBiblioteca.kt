@@ -2,37 +2,39 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Baixa
@@ -88,39 +90,54 @@ private fun Pacote.detalhe(): String = listOfNotNull(variante(id)?.let { stringR
 /** "2026-05" vira "05/2026". */
 fun String.mesEAno(): String = split("-").take(2).reversed().joinToString("/")
 
+private val ESTANTES = listOf(
+    Triple(TipoItem.BIBLIOTECA, R.string.biblioteca_livros, R.drawable.ic_biblioteca), Triple(TipoItem.DOCUMENTO, R.string.biblioteca_documentos, R.drawable.ic_documento), Triple(TipoItem.CODIGO, R.string.biblioteca_codigo, R.drawable.ic_codigo),
+)
+
 @Composable
-fun TelaBiblioteca(dados: DadosBiblioteca, acoes: AcoesBiblioteca, barra: @Composable () -> Unit = {}) = Tela(
-    titulo = stringResource(R.string.aba_biblioteca), barra = barra,
-    acoes = { IconButton(onClick = acoes.verEspaco) { Icon(painterResource(R.drawable.ic_espaco), stringResource(R.string.espaco_titulo)) } },
-) {
-    if (dados.fila.isNotEmpty()) {
-        Parte(stringResource(R.string.biblioteca_baixando))
-        val baixando = dados.fila.any { it.situacao == Situacao.BAIXANDO }
-        dados.fila.forEach { CartaoDeBaixa(it, baixando, dados.soWifi, acoes) }
+fun TelaBiblioteca(dados: DadosBiblioteca, acoes: AcoesBiblioteca) {
+    val acervo = dados.acervo.orEmpty()
+    val semLivros = dados.acervo != null && acervo.none { it.tipo == TipoItem.BIBLIOTECA } && dados.fila.isEmpty()
+    val baixando = dados.fila.any { it.situacao == Situacao.BAIXANDO }
+    TelaLista(titulo = stringResource(R.string.aba_biblioteca), acoes = { BotaoRedondo(R.drawable.ic_espaco, stringResource(R.string.espaco_titulo), aoTocar = acoes.verEspaco) }, entre = 3.dp) {
+        if (semLivros) item(contentType = "capa") {
+            NaLargura(Modifier.padding(top = 5.dp)) {
+                Capa(stringResource(R.string.biblioteca_vazia_titulo), stringResource(R.string.biblioteca_vazia), R.drawable.gravura_livros, Papel.MILHO) {
+                    BotaoCheio(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_baixar, aoTocar = acoes.montarKit)
+                }
+            }
+        }
+        if (dados.fila.isNotEmpty()) parte(R.string.biblioteca_baixando)
+        items(dados.fila, key = { "baixa ${it.pacote.id}" }, contentType = { "baixa" }) { NaLargura(Modifier.padding(bottom = 7.dp).animateItem()) { CartaoDeBaixa(it, baixando, dados.soWifi, acoes) } }
+        if (dados.novas.isNotEmpty()) item(contentType = "novas") {
+            NaLargura(Modifier.padding(top = 9.dp)) {
+                Cartao(stringResource(R.string.biblioteca_novas), Tom.AVISO) {
+                    dados.novas.forEach { Text("${it.nome}: ${it.versao.mesEAno()}") }
+                    BotaoCheio(stringResource(R.string.biblioteca_atualizar, LocalContext.current.tamanhoLegivel(dados.novas.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { acoes.baixar(dados.novas) }
+                }
+            }
+        }
+        for ((tipo, titulo, icone) in ESTANTES) {
+            val itens = acervo.filter { it.tipo == tipo }
+            if (itens.isEmpty()) continue
+            parte(titulo)
+            itemsIndexed(itens, key = { _, livro -> livro.caminho }, contentType = { _, _ -> "livro" }) { i, livro ->
+                NaLargura(Modifier.animateItem()) { Linha(livro.nome, livro.detalhe(), icone, tipo.papel, formaNaLista(i, itens.size)) { acoes.abrirLivro(livro) } }
+            }
+        }
+        parte(R.string.biblioteca_mais)
+        item(contentType = "mais") {
+            NaLargura {
+                Grupo {
+                    if (!semLivros) Linha(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_kit, aoTocar = acoes.montarKit)
+                    Linha(stringResource(R.string.biblioteca_catalogo), icone = R.drawable.ic_buscar, aoTocar = acoes.verCatalogo)
+                    Linha(stringResource(R.string.biblioteca_abrir), icone = R.drawable.ic_pasta, aoTocar = acoes.abrirArquivo)
+                    Linha(stringResource(R.string.biblioteca_baixar_codigo), icone = R.drawable.ic_codigo, aoTocar = acoes.baixarCodigo)
+                }
+            }
+        }
+        item(contentType = "wifi") { NaLargura(Modifier.padding(top = 9.dp)) { Grupo { Chave(stringResource(R.string.so_wifi), stringResource(R.string.so_wifi_texto), dados.soWifi, acoes.mudarSoWifi) } } }
     }
-    val semLivros = dados.acervo != null && dados.acervo.none { it.tipo == TipoItem.BIBLIOTECA } && dados.fila.isEmpty()
-    if (semLivros) Cartao(stringResource(R.string.biblioteca_vazia_titulo), Tom.AVISO) {
-        Text(stringResource(R.string.biblioteca_vazia))
-        BotaoCheio(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_baixar, aoTocar = acoes.montarKit)
-    }
-    @Composable fun parte(tipo: TipoItem, @StringRes titulo: Int, @DrawableRes icone: Int) {
-        val itens = dados.acervo.orEmpty().filter { it.tipo == tipo }
-        if (itens.isNotEmpty()) Parte(stringResource(titulo))
-        itens.forEach { Linha(it.nome, it.detalhe(), icone) { acoes.abrirLivro(it) } }
-    }
-    parte(TipoItem.BIBLIOTECA, R.string.biblioteca_livros, R.drawable.ic_biblioteca)
-    parte(TipoItem.DOCUMENTO, R.string.biblioteca_documentos, R.drawable.ic_documento)
-    parte(TipoItem.CODIGO, R.string.biblioteca_codigo, R.drawable.ic_codigo)
-    if (dados.novas.isNotEmpty()) Cartao(stringResource(R.string.biblioteca_novas), Tom.AVISO) {
-        dados.novas.forEach { Text("${it.nome}: ${it.versao.mesEAno()}") }
-        BotaoCheio(stringResource(R.string.biblioteca_atualizar, LocalContext.current.tamanhoLegivel(dados.novas.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { acoes.baixar(dados.novas) }
-    }
-    Parte(stringResource(R.string.biblioteca_mais))
-    if (!semLivros) BotaoContorno(stringResource(R.string.biblioteca_montar), aoTocar = acoes.montarKit)
-    BotaoContorno(stringResource(R.string.biblioteca_catalogo), aoTocar = acoes.verCatalogo)
-    BotaoContorno(stringResource(R.string.biblioteca_abrir), aoTocar = acoes.abrirArquivo)
-    BotaoContorno(stringResource(R.string.biblioteca_baixar_codigo), aoTocar = acoes.baixarCodigo)
-    Cartao { Chave(stringResource(R.string.so_wifi), stringResource(R.string.so_wifi_texto), dados.soWifi, acoes.mudarSoWifi) }
 }
 
 @Composable
@@ -128,135 +145,142 @@ fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesB
     val contexto = LocalContext.current
     val id = baixa.pacote.id
     val feito = contexto.tamanhoLegivel(baixa.feito)
-    Cartao(baixa.pacote.nome, if (baixa.situacao == Situacao.FALHOU) Tom.ERRO else Tom.NEUTRO) {
-        Text(
-            when (baixa.situacao) {
-                Situacao.BAIXANDO -> if (baixa.total > 0 && baixa.feito >= baixa.total) stringResource(R.string.baixa_conferindo)
-                else if (baixa.total > 0) stringResource(R.string.baixa_andamento, feito, contexto.tamanhoLegivel(baixa.total)) else feito
-                Situacao.NA_FILA -> stringResource(if (haOutra) R.string.baixa_vez else if (soWifi) R.string.baixa_fila_wifi else R.string.baixa_fila)
-                Situacao.PAUSADO -> stringResource(R.string.baixa_pausada, feito)
-                Situacao.FALHOU -> stringResource(
-                    baixa.falha.texto(),
+    val falhou = baixa.situacao == Situacao.FALHOU
+    Cartao(tom = if (falhou) Tom.ERRO else Tom.NEUTRO) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (falhou) Icon(painterResource(R.drawable.ic_erro), null, Modifier.size(32.dp)) else Selo(R.drawable.ic_baixar, baixa.pacote.tipo.papel)
+            Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                Text(baixa.pacote.nome, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    when (baixa.situacao) {
+                        Situacao.BAIXANDO -> if (baixa.total > 0 && baixa.feito >= baixa.total) stringResource(R.string.baixa_conferindo)
+                        else if (baixa.total > 0) stringResource(R.string.baixa_andamento, feito, contexto.tamanhoLegivel(baixa.total)) else feito
+                        Situacao.NA_FILA -> stringResource(if (haOutra) R.string.baixa_vez else if (soWifi) R.string.baixa_fila_wifi else R.string.baixa_fila)
+                        Situacao.PAUSADO -> stringResource(R.string.baixa_pausada, feito)
+                        Situacao.FALHOU -> stringResource(baixa.falha.texto())
+                    },
+                    style = MaterialTheme.typography.bodyMedium, color = if (falhou) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            },
-        )
-        if (baixa.total > 0 && baixa.feito > 0) LinearProgressIndicator(progress = { (baixa.feito.toFloat() / baixa.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
-        if (baixa.situacao == Situacao.BAIXANDO) Text(stringResource(R.string.baixando_pode_sair), style = MaterialTheme.typography.bodyMedium)
-        Row(Modifier.fillMaxWidth()) {
-            if (baixa.situacao == Situacao.BAIXANDO || baixa.situacao == Situacao.NA_FILA) TextButton(onClick = { acoes.pausar(id) }) { Text(stringResource(R.string.baixa_pausar)) }
-            else TextButton(onClick = { acoes.continuar(id) }) { Text(stringResource(R.string.baixa_continuar)) }
-            TextButton(onClick = { acoes.desistir(id) }) { Text(stringResource(R.string.baixa_desistir)) }
+            }
+        }
+        if (baixa.total > 0 && baixa.feito > 0) Andamento(baixa.feito.toFloat() / baixa.total)
+        if (baixa.situacao == Situacao.BAIXANDO) Text(stringResource(R.string.baixando_pode_sair), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        PeDoCartao {
+            if (baixa.situacao == Situacao.BAIXANDO || baixa.situacao == Situacao.NA_FILA) BotaoLeve(stringResource(R.string.baixa_pausar), icone = R.drawable.ic_pausar) { acoes.pausar(id) }
+            else BotaoLeve(stringResource(R.string.baixa_continuar), icone = R.drawable.ic_comecar) { acoes.continuar(id) }
+            BotaoLeve(stringResource(R.string.baixa_desistir), icone = R.drawable.ic_fechar) { acoes.desistir(id) }
         }
     }
 }
 
-/** Fica com o catálogo na mão, ou explica por que ainda não tem. */
+/** O que mostrar enquanto a lista de livros não chega. */
 @Composable
-private fun ComCatalogo(estado: EstadoCatalogo, aoTentar: () -> Unit, conteudo: @Composable (EstadoCatalogo.Pronto) -> Unit) = when (estado) {
-    EstadoCatalogo.Lendo -> Row(Modifier.fillMaxWidth().padding(vertical = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-        CircularProgressIndicator(Modifier.size(28.dp))
-        Text(stringResource(R.string.catalogo_lendo), Modifier.padding(start = 16.dp))
-    }
-    EstadoCatalogo.SemInternet -> Cartao {
-        Text(stringResource(R.string.catalogo_sem_internet))
-        BotaoContorno(stringResource(R.string.catalogo_tentar), aoTocar = aoTentar)
-    }
-    is EstadoCatalogo.Pronto -> conteudo(estado)
+private fun SemCatalogo(estado: EstadoCatalogo, aoTentar: () -> Unit) {
+    if (estado == EstadoCatalogo.Lendo) Trabalhando(stringResource(R.string.catalogo_lendo))
+    if (estado == EstadoCatalogo.SemInternet) Vazio(R.drawable.gravura_livros, stringResource(R.string.catalogo_sem_internet)) { BotaoContorno(stringResource(R.string.catalogo_tentar), aoTocar = aoTentar) }
 }
 
 private const val GIGA = 1_000_000_000L
 
 @Composable
-fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, aoBaixar: (List<Pacote>) -> Unit) = Tela(titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar) {
+fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, aoBaixar: (List<Pacote>) -> Unit) {
     val contexto = LocalContext.current
-    ComCatalogo(estado, aoTentar) { pronto ->
-        val opcoes = remember(livre) { listOf(1L, 3L, 10L, 20L).map { it * GIGA }.filter { it < livre }.ifEmpty { listOf(GIGA) } }
-        // Começa pelo kit padrão: 10 GB levam a Wikipédia inteira em texto.
-        var espaco by rememberSaveable(opcoes) { mutableStateOf(opcoes.lastOrNull { it <= 10 * GIGA } ?: opcoes.first()) }
-        Text(stringResource(R.string.kit_quanto), style = MaterialTheme.typography.titleMedium)
-        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-            opcoes.forEach { opcao -> FilterChip(selected = opcao == espaco, onClick = { espaco = opcao }, label = { Text(contexto.tamanhoLegivel(opcao)) }) }
+    val opcoes = remember(livre) { listOf(1L, 3L, 10L, 20L).map { it * GIGA }.filter { it < livre }.ifEmpty { listOf(GIGA) } }
+    // Começa pelo kit padrão: 10 GB levam a Wikipédia inteira em texto.
+    var espaco by rememberSaveable(opcoes) { mutableStateOf(opcoes.lastOrNull { it <= 10 * GIGA } ?: opcoes.first()) }
+    // Com a posição já liberada, começa pelo estado da pessoa.
+    var escolhidos by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    val sugerido = remember(mapas, onde) { onde?.let { mapas?.perto(it) }?.firstOrNull()?.sigla }
+    val siglas = escolhidos ?: listOfNotNull(sugerido)
+    val doMapa = mapas?.estados.orEmpty().filter { it.sigla in siglas }.flatMap { mapas!!.essencial(it) }.distinctBy { it.id }
+    val pronto = estado as? EstadoCatalogo.Pronto
+    val cabe = remember(pronto, espaco, doMapa) { pronto?.let { Kit.montar(it.pacotes, espaco, doMapa) }.orEmpty() }
+    val faltam = cabe.filter { it.id !in jaTem }
+    Tela(
+        titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar,
+        rodape = if (faltam.isEmpty()) null else ({ BotaoCheio(stringResource(R.string.kit_baixar, contexto.tamanhoLegivel(faltam.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { aoBaixar(faltam) } }),
+    ) {
+        if (pronto == null) { SemCatalogo(estado, aoTentar); return@Tela }
+        Parte(stringResource(R.string.kit_quanto))
+        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            opcoes.forEach { opcao -> Ficha(contexto.tamanhoLegivel(opcao), opcao == espaco) { espaco = opcao } }
         }
-        Text(stringResource(R.string.kit_livre, contexto.tamanhoLegivel(livre)), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val siglas = if (mapas == null) emptyList() else EscolherEstados(mapas, onde)
-        val doMapa = mapas?.estados.orEmpty().filter { it.sigla in siglas }.flatMap { mapas!!.essencial(it) }.distinctBy { it.id }
-        val cabe = remember(pronto, espaco, doMapa) { Kit.montar(pronto.pacotes, espaco, doMapa) }
-        val faltam = cabe.filter { it.id !in jaTem }
+        Text(stringResource(R.string.kit_livre, contexto.tamanhoLegivel(livre)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (mapas != null) {
+            Parte(stringResource(R.string.kit_mapas))
+            Text(stringResource(R.string.kit_mapas_texto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                mapas.estados.sortedBy { it.sigla }.forEach { e ->
+                    Ficha(e.sigla, e.sigla in siglas, Modifier.semantics { contentDescription = e.nome }) { escolhidos = if (e.sigla in siglas) siglas - e.sigla else siglas + e.sigla }
+                }
+            }
+        }
         if (cabe.isEmpty()) Text(stringResource(R.string.kit_nada)) else Cartao(stringResource(R.string.kit_leva)) {
             val (mapasQueCabem, livros) = cabe.partition { it in doMapa }
-            if (mapasQueCabem.isNotEmpty()) ItemDoKit(stringResource(R.string.kit_mapas_nome, mapas!!.estados.filter { it.sigla in siglas }.joinToString(", ") { it.nome }), contexto.tamanhoLegivel(mapasQueCabem.sumOf { it.tamanho }), if (mapasQueCabem.all { it.id in jaTem }) R.drawable.ic_pronto else R.drawable.ic_mapa)
-            livros.forEach { ItemDoKit(it.nome, it.detalhe(), if (it.id in jaTem) R.drawable.ic_pronto else R.drawable.ic_biblioteca) }
+            if (mapasQueCabem.isNotEmpty()) ItemDoKit(stringResource(R.string.kit_mapas_nome, mapas!!.estados.filter { it.sigla in siglas }.joinToString(", ") { it.nome }), contexto.tamanhoLegivel(mapasQueCabem.sumOf { it.tamanho }), R.drawable.ic_mapa, TipoItem.MAPA.papel, mapasQueCabem.all { it.id in jaTem })
+            livros.forEach { ItemDoKit(it.nome, it.detalhe(), R.drawable.ic_biblioteca, TipoItem.BIBLIOTECA.papel, it.id in jaTem) }
         }
         if (doMapa.isNotEmpty() && cabe.none { it in doMapa }) Text(stringResource(R.string.kit_mapas_nao_cabem, contexto.tamanhoLegivel(doMapa.sumOf { it.tamanho })), color = MaterialTheme.colorScheme.error)
-        if (faltam.isNotEmpty()) BotaoCheio(stringResource(R.string.kit_baixar, contexto.tamanhoLegivel(faltam.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { aoBaixar(faltam) }
-        else if (cabe.isNotEmpty()) Text(stringResource(R.string.kit_tudo_aqui))
+        if (faltam.isEmpty() && cabe.isNotEmpty()) Miudo(stringResource(R.string.kit_tudo_aqui), R.drawable.ic_pronto)
     }
 }
 
 @Composable
-private fun ItemDoKit(nome: String, detalhe: String, @DrawableRes icone: Int) = Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-    Icon(painterResource(icone), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-    androidx.compose.foundation.layout.Column(Modifier.padding(start = 12.dp)) {
+private fun ItemDoKit(nome: String, detalhe: String, @DrawableRes icone: Int, papel: Papel, jaTem: Boolean) = Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+    Selo(icone, papel, 40.dp)
+    Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
         Text(nome, style = MaterialTheme.typography.titleSmall)
         Text(detalhe, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-}
-
-/** Os estados que vão no kit. Com a posição já liberada, começa pelo da pessoa. */
-@Composable
-private fun EscolherEstados(mapas: ListaDeMapas, onde: Lugar?): List<String> {
-    var escolhidos by rememberSaveable { mutableStateOf<List<String>?>(null) }
-    val sugerido = remember(mapas, onde) { onde?.let(mapas::perto)?.firstOrNull()?.sigla }
-    val siglas = escolhidos ?: listOfNotNull(sugerido)
-    Text(stringResource(R.string.kit_mapas), style = MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.kit_mapas_texto), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
-        mapas.estados.sortedBy { it.sigla }.forEach { e ->
-            FilterChip(selected = e.sigla in siglas, onClick = { escolhidos = if (e.sigla in siglas) siglas - e.sigla else siglas + e.sigla }, label = { Text(e.sigla, Modifier.semantics { contentDescription = e.nome }) })
-        }
-    }
-    return siglas
+    if (jaTem) Icon(painterResource(R.drawable.ic_pronto), stringResource(R.string.catalogo_na_pasta), Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
-fun TelaCatalogo(estado: EstadoCatalogo, naPasta: Set<String>, naFila: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, aoBaixar: (Pacote) -> Unit) = Tela(titulo = stringResource(R.string.catalogo_titulo), aoVoltar = aoVoltar) {
+fun TelaCatalogo(estado: EstadoCatalogo, naPasta: Set<String>, naFila: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, aoBaixar: (Pacote) -> Unit) {
     var consulta by rememberSaveable { mutableStateOf("") }
-    var quantos by rememberSaveable { mutableIntStateOf(POR_VEZ) }
-    ComCatalogo(estado, aoTentar) { pronto ->
-        OutlinedTextField(
-            value = consulta, onValueChange = { consulta = it; quantos = POR_VEZ }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.catalogo_procurar)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
-        )
-        val achados = remember(pronto, consulta) {
-            val termos = consulta.semAcento().split(' ').filter { it.isNotBlank() }
-            // Os do kit vêm primeiro; o resto, em ordem de nome.
-            val preferidos = Kit.montar(pronto.pacotes, Long.MAX_VALUE).map { it.id }
-            pronto.pacotes.filter { p -> val texto = "${p.nome} ${p.resumo} ${p.id}".semAcento(); termos.all { it in texto } }
-                .sortedWith(compareBy({ p -> preferidos.indexOf(p.id).let { if (it < 0) Int.MAX_VALUE else it } }, { it.nome.semAcento() }, { it.tamanho }))
+    var emIngles by rememberSaveable { mutableStateOf(false) }
+    val pronto = estado as? EstadoCatalogo.Pronto
+    val (portugues, ingles) = remember(pronto, consulta) {
+        val termos = consulta.semAcento().split(' ').filter { it.isNotBlank() }
+        // Os do kit vêm primeiro; o resto, em ordem de nome.
+        val preferidos = pronto?.let { Kit.montar(it.pacotes, Long.MAX_VALUE) }.orEmpty().withIndex().associate { it.value.id to it.index }
+        pronto?.pacotes.orEmpty().filter { p -> val texto = "${p.nome} ${p.resumo} ${p.id}".semAcento(); termos.all { it in texto } }
+            .sortedWith(compareBy({ preferidos[it.id] ?: Int.MAX_VALUE }, { it.nome.semAcento() }, { it.tamanho }))
+            .partition { "por" in it.idioma }
+    }
+    TelaLista(titulo = stringResource(R.string.catalogo_titulo), aoVoltar = aoVoltar, entre = 3.dp) {
+        if (pronto == null) { item { NaLargura { SemCatalogo(estado, aoTentar) } }; return@TelaLista }
+        item(key = "busca") { NaLargura(Modifier.padding(bottom = 9.dp)) { CampoDeBusca(consulta, stringResource(R.string.catalogo_procurar)) { consulta = it } } }
+        fun livros(quais: List<Pacote>) = itemsIndexed(quais, key = { _, p -> p.id }, contentType = { _, _ -> "livro" }) { i, p ->
+            NaLargura { LinhaDeCatalogo(p, if (p.id in naPasta) R.string.catalogo_na_pasta else if (p.id in naFila) R.string.catalogo_na_fila else null, formaNaLista(i, quais.size)) { aoBaixar(p) } }
         }
-        if (achados.isEmpty()) Text(stringResource(R.string.catalogo_nada))
-        val (portugues, ingles) = achados.partition { "por" in it.idioma }
-        @Composable fun linha(p: Pacote) = LinhaDeCatalogo(p, if (p.id in naPasta) R.string.catalogo_na_pasta else if (p.id in naFila) R.string.catalogo_na_fila else null) { aoBaixar(p) }
-        if (ingles.isNotEmpty() && consulta.isNotBlank()) { Parte(stringResource(R.string.catalogo_ingles)); ingles.forEach { linha(it) } }
-        if (portugues.isNotEmpty()) {
-            Parte(stringResource(R.string.catalogo_portugues))
-            portugues.take(quantos).forEach { linha(it) }
-            if (portugues.size > quantos) BotaoContorno(stringResource(R.string.catalogo_mostrar_mais)) { quantos += POR_VEZ }
+        if (consulta.isNotBlank()) {
+            if (portugues.isEmpty() && ingles.isEmpty()) item { NaLargura { Text(stringResource(R.string.catalogo_nada), Modifier.padding(8.dp)) } }
+            if (ingles.isNotEmpty()) { parte(R.string.catalogo_ingles); livros(ingles) }
+            if (portugues.isNotEmpty()) { parte(R.string.catalogo_portugues); livros(portugues) }
+        } else {
+            if (ingles.isNotEmpty()) item(key = "idioma") {
+                NaLargura(Modifier.padding(bottom = 9.dp)) {
+                    Seletor(listOf(stringResource(R.string.catalogo_portugues), stringResource(R.string.catalogo_ingles)), if (emIngles) 1 else 0) { emIngles = it == 1 }
+                    if (emIngles) Text(stringResource(R.string.catalogo_ingles_aviso), Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            livros(if (emIngles && ingles.isNotEmpty()) ingles else portugues)
         }
-        if (ingles.isNotEmpty() && consulta.isBlank()) { Parte(stringResource(R.string.catalogo_ingles)); Text(stringResource(R.string.catalogo_ingles_aviso)); ingles.forEach { linha(it) } }
-        Text(stringResource(R.string.catalogo_data, DateFormat.getDateInstance(DateFormat.SHORT).format(Date(pronto.consultadoEm))), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        item(key = "data") { NaLargura(Modifier.padding(top = 14.dp)) { Miudo(stringResource(R.string.catalogo_data, DateFormat.getDateInstance(DateFormat.SHORT).format(Date(pronto.consultadoEm)))) } }
     }
 }
 
-private const val POR_VEZ = 15
-
 @Composable
-private fun LinhaDeCatalogo(pacote: Pacote, @StringRes situacao: Int?, aoBaixar: () -> Unit) = Cartao(pacote.nome) {
-    if (pacote.resumo.isNotBlank()) Text(pacote.resumo, style = MaterialTheme.typography.bodyMedium, maxLines = 3)
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(pacote.detalhe(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (situacao != null) Text(stringResource(situacao), color = MaterialTheme.colorScheme.primary)
-        else IconButton(onClick = aoBaixar) { Icon(painterResource(R.drawable.ic_baixar), stringResource(R.string.kit_baixar, pacote.nome), tint = MaterialTheme.colorScheme.primary) }
+private fun LinhaDeCatalogo(pacote: Pacote, @StringRes situacao: Int?, forma: Shape, aoBaixar: () -> Unit) = Surface(Modifier.fillMaxWidth(), forma, MaterialTheme.colorScheme.surfaceContainer) {
+    Row(Modifier.padding(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(pacote.nome, style = MaterialTheme.typography.titleMedium)
+            if (pacote.resumo.isNotBlank()) Text(pacote.resumo, style = MaterialTheme.typography.bodyMedium)
+            Text(pacote.detalhe(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (situacao != null) Text(stringResource(situacao), Modifier.padding(horizontal = 6.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+        else BotaoRedondo(R.drawable.ic_baixar, stringResource(R.string.kit_baixar, pacote.nome), ligado = true, aoTocar = aoBaixar)
     }
 }
 
@@ -270,46 +294,45 @@ data class DadosLivro(
 fun TelaLivro(dados: DadosLivro, consulta: String, aoVoltar: () -> Unit, aoProcurar: (String) -> Unit, aoAbrir: (String?) -> Unit, aoAcaso: () -> Unit, aoApagar: (() -> Unit)?, acoes: @Composable RowScope.() -> Unit = {}) {
     var apagando by rememberSaveable { mutableStateOf(false) }
     val livro = dados.livro
-    Tela(
-        titulo = livro.nome, aoVoltar = aoVoltar,
+    TelaLista(
+        titulo = livro.nome, aoVoltar = aoVoltar, entre = 3.dp,
         acoes = {
             acoes()
-            if (aoApagar != null) IconButton(onClick = { apagando = true }) { Icon(painterResource(R.drawable.ic_apagar), stringResource(R.string.livro_apagar)) }
+            if (aoApagar != null) BotaoRedondo(R.drawable.ic_apagar, stringResource(R.string.livro_apagar), Modifier.padding(start = 8.dp)) { apagando = true }
         },
     ) {
         if (dados.estragado) {
-            Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.livro_estragado)) }
-            return@Tela
+            item { NaLargura { Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.livro_estragado)) } } }
+            return@TelaLista
         }
-        OutlinedTextField(
-            value = consulta, onValueChange = aoProcurar, singleLine = true, modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.livro_procurar)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
-            trailingIcon = { if (consulta.isNotEmpty()) IconButton(onClick = { aoProcurar("") }) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.busca_limpar)) } },
-        )
+        item(key = "busca") { NaLargura(Modifier.padding(bottom = 9.dp)) { CampoDeBusca(consulta, stringResource(R.string.livro_procurar), aoMudar = aoProcurar) } }
         if (consulta.isNotBlank()) {
-            dados.achados?.forEach { achado -> Linha(achado.titulo) { aoAbrir(achado.caminho) } }
-            if (dados.achados?.isEmpty() == true) Text(stringResource(R.string.busca_nada))
-            return@Tela
+            val achados = dados.achados
+            if (achados != null && achados.isEmpty()) item { NaLargura { Text(stringResource(R.string.busca_nada), Modifier.padding(8.dp)) } }
+            itemsIndexed(achados.orEmpty(), contentType = { _, _ -> "achado" }) { i, achado -> NaLargura { Linha(achado.titulo, forma = formaNaLista(i, achados!!.size)) { aoAbrir(achado.caminho) } } }
+            return@TelaLista
         }
-        if (!dados.buscaNoTexto) Text(stringResource(R.string.livro_sem_indice), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Linha(stringResource(R.string.livro_inicio), icone = R.drawable.ic_casa) { aoAbrir(null) }
-        if (dados.artigos > 1) Linha(stringResource(R.string.livro_acaso), icone = R.drawable.ic_acaso, aoTocar = aoAcaso)
-        if (dados.marcadas.isNotEmpty()) {
-            Parte(stringResource(R.string.livro_marcadas))
-            dados.marcadas.forEach { marca -> Linha(marca.titulo, icone = R.drawable.ic_marcador) { aoAbrir(marca.caminho) } }
+        if (!dados.buscaNoTexto) item { NaLargura(Modifier.padding(bottom = 9.dp)) { Miudo(stringResource(R.string.livro_sem_indice)) } }
+        item {
+            NaLargura {
+                Grupo {
+                    Linha(stringResource(R.string.livro_inicio), icone = R.drawable.ic_casa, papel = livro.tipo.papel) { aoAbrir(null) }
+                    if (dados.artigos > 1) Linha(stringResource(R.string.livro_acaso), icone = R.drawable.ic_acaso, papel = livro.tipo.papel, aoTocar = aoAcaso)
+                }
+            }
         }
-        Text(
-            listOfNotNull(if (dados.artigos > 0 && livro.versao.isNotEmpty()) stringResource(R.string.livro_quantos, java.text.NumberFormat.getIntegerInstance().format(dados.artigos), livro.versao.mesEAno()) else null, livro.detalhe()).joinToString("\n"),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (dados.marcadas.isNotEmpty()) parte(R.string.livro_marcadas)
+        itemsIndexed(dados.marcadas, contentType = { _, _ -> "marca" }) { i, marca -> NaLargura { Linha(marca.titulo, icone = R.drawable.ic_marcador, forma = formaNaLista(i, dados.marcadas.size)) { aoAbrir(marca.caminho) } } }
+        item {
+            NaLargura(Modifier.padding(top = 14.dp)) {
+                Miudo(listOfNotNull(if (dados.artigos > 0 && livro.versao.isNotEmpty()) stringResource(R.string.livro_quantos, java.text.NumberFormat.getIntegerInstance().format(dados.artigos), livro.versao.mesEAno()) else null, livro.detalhe()).joinToString("\n"))
+            }
+        }
     }
-    if (apagando && aoApagar != null) AlertDialog(
-        onDismissRequest = { apagando = false },
-        title = { Text(stringResource(R.string.livro_apagar_pergunta, livro.nome)) },
-        text = { Text(stringResource(R.string.livro_apagar_texto, LocalContext.current.tamanhoLegivel(livro.tamanho))) },
-        confirmButton = { TextButton(onClick = { apagando = false; aoApagar() }) { Text(stringResource(R.string.notas_apagar), color = MaterialTheme.colorScheme.error) } },
-        dismissButton = { TextButton(onClick = { apagando = false }) { Text(stringResource(R.string.cancelar)) } },
-    )
+    if (apagando && aoApagar != null) Confirmar(
+        stringResource(R.string.livro_apagar_pergunta, livro.nome), stringResource(R.string.notas_apagar), { apagando = false },
+        stringResource(R.string.livro_apagar_texto, LocalContext.current.tamanhoLegivel(livro.tamanho)),
+    ) { apagando = false; aoApagar() }
 }
 
 /** O que cada sugestão é, para quem nunca ouviu falar. */
@@ -321,12 +344,9 @@ fun TelaBaixarCodigo(aoVoltar: () -> Unit, aoBaixar: (String) -> Unit) = Tela(ti
     var errado by rememberSaveable { mutableStateOf(false) }
     Text(stringResource(R.string.codigo_texto))
     Parte(stringResource(R.string.codigo_sugeridos))
-    Projeto.SUGERIDOS.forEach { projeto -> Linha(projeto, SOBRE[projeto]?.let { stringResource(it) }, R.drawable.ic_baixar) { aoBaixar(projeto) } }
+    Grupo { Projeto.SUGERIDOS.forEach { projeto -> Linha(projeto, SOBRE[projeto]?.let { stringResource(it) }, R.drawable.ic_codigo, TipoItem.CODIGO.papel) { aoBaixar(projeto) } } }
     Parte(stringResource(R.string.codigo_endereco))
-    OutlinedTextField(
-        digitado, { digitado = it; errado = false }, Modifier.fillMaxWidth(), singleLine = true, isError = errado, placeholder = { Text(stringResource(R.string.codigo_exemplo)) },
-        supportingText = if (errado) ({ Text(stringResource(R.string.codigo_invalido)) }) else null,
-    )
+    Campo(digitado, { digitado = it; errado = false }, dica = stringResource(R.string.codigo_exemplo), apoio = if (errado) stringResource(R.string.codigo_invalido) else null, erro = errado, teclas = KeyboardOptions(keyboardType = KeyboardType.Uri))
     BotaoCheio(stringResource(R.string.codigo_baixar), habilitado = digitado.isNotBlank(), icone = R.drawable.ic_baixar) { Projeto.ler(digitado)?.let(aoBaixar) ?: run { errado = true } }
 }
 

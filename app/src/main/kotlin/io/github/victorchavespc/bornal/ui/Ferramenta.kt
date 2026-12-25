@@ -2,8 +2,26 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.semAcento
 
@@ -69,11 +87,41 @@ enum class Ferramenta(
     }
 }
 
+private val Ferramenta.Grupo.papel get() = when (this) {
+    Ferramenta.Grupo.SOCORRO -> Papel.BARRO
+    Ferramenta.Grupo.SINAL -> Papel.MILHO
+    Ferramenta.Grupo.ORIENTACAO -> Papel.RUMO
+    Ferramenta.Grupo.AGUA_E_TEMPO -> Papel.RIO
+    Ferramenta.Grupo.PREPARO -> Papel.MANDACARU
+    Ferramenta.Grupo.COMPARTILHAR -> Papel.TEMPORAL
+    Ferramenta.Grupo.PESSOAL -> Papel.FLOR
+}
+
 @Composable
-fun TelaFerramentas(aoAbrir: (Ferramenta) -> Unit, barra: @Composable () -> Unit = {}) =
-    Tela(titulo = stringResource(R.string.aba_ferramentas), barra = barra) {
-        Ferramenta.entries.groupBy { it.grupo }.toSortedMap().forEach { (grupo, ferramentas) ->
-            Parte(stringResource(grupo.titulo))
-            ferramentas.forEach { Linha(stringResource(it.titulo), icone = it.icone) { aoAbrir(it) } }
+fun TelaFerramentas(aoAbrir: (Ferramenta) -> Unit) {
+    val porLinha = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
+    val grupos = remember { Ferramenta.entries.groupBy { it.grupo }.toSortedMap() }
+    TelaLista(titulo = stringResource(R.string.aba_ferramentas), entre = 10.dp) {
+        grupos.forEach { (grupo, ferramentas) ->
+            item(key = grupo.name, contentType = "parte") { NaLargura { Parte(stringResource(grupo.titulo)) } }
+            items(ferramentas.chunked(porLinha), key = { it.first().name }, contentType = { "linha" }) { linha ->
+                NaLargura {
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        linha.forEach { Peca(it, Modifier.weight(1f).fillMaxHeight()) { aoAbrir(it) } }
+                        if (linha.size < porLinha) Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
         }
     }
+}
+
+@Composable
+private fun Peca(ferramenta: Ferramenta, modifier: Modifier, aoTocar: () -> Unit) = Surface(
+    onClick = aoTocar, shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainer, contentColor = MaterialTheme.colorScheme.onSurface, modifier = modifier,
+) {
+    Row(Modifier.heightIn(min = 72.dp).padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Selo(ferramenta.icone, ferramenta.grupo.papel)
+        Text(stringResource(ferramenta.titulo), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleSmall)
+    }
+}

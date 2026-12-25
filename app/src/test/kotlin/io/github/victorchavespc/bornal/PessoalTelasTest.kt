@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal
 import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -175,7 +177,7 @@ class PessoalTelasTest {
 
     @Test fun creditosTrazemTodasAsLicencas() {
         val creditos = Credito.ler(asset("licencas/creditos.txt"))
-        assertEquals(24, creditos.size)
+        assertEquals(26, creditos.size)
         creditos.mapNotNull { it.licenca }.forEach { assertTrue(it, asset("licencas/$it.txt").length > 600) }
         mostrar { TelaCreditos(creditos, {}, {}) }
         fotografar("creditos")
@@ -193,6 +195,10 @@ class PessoalTelasTest {
     @Test fun ferramentas() {
         mostrar { TelaFerramentas({}) }
         fotografar("ferramentas")
-        Ferramenta.entries.map { ApplicationProvider.getApplicationContext<Context>().getString(it.titulo) }.forEach { aparece(it) }
+        // Lista comprida: o que está fora da tela só passa a existir quando a pessoa rola até lá.
+        Ferramenta.entries.map { ApplicationProvider.getApplicationContext<Context>().getString(it.titulo) }.forEach { nome ->
+            regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(nome))
+            regra.onNodeWithText(nome).assertIsDisplayed()
+        }
     }
 }

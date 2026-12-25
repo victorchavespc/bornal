@@ -58,8 +58,8 @@ import java.io.File
 import java.io.IOException
 import java.util.Locale
 
-fun NavGraphBuilder.telasDaIa(voltar: () -> Unit, abrir: (String) -> Unit, barra: @Composable () -> Unit) {
-    composable(Rota.PERGUNTAR) { UsarPerguntar(abrir, barra) }
+fun NavGraphBuilder.telasDaIa(voltar: () -> Unit, abrir: (String) -> Unit) {
+    aba(Aba.PERGUNTAR) { UsarPerguntar(abrir) }
     composable(Rota.PERGUNTAS) { UsarHistorico(voltar, abrir) }
     composable(Rota.MODELOS) { UsarModelos(voltar) }
     composable("${Rota.TRADUTOR}?texto={texto}") { entrada -> UsarTradutor(entrada.arguments?.getString("texto").orEmpty(), voltar, abrir) }
@@ -122,7 +122,7 @@ private fun Conversa.emVoz(contexto: Context) = buildList {
 }.joinToString("\n")
 
 @Composable
-private fun UsarPerguntar(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
+private fun UsarPerguntar(abrir: (String) -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val fala = servicos.fala
@@ -156,7 +156,6 @@ private fun UsarPerguntar(abrir: (String) -> Unit, barra: @Composable () -> Unit
             baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, tentar = servicos.ia::recomecar,
             historico = { abrir(Rota.PERGUNTAS) }, modelos = { abrir(Rota.MODELOS) }, traduzir = { abrir(Rota.TRADUTOR) }, foto = { abrir(Rota.FOTO) }, baixas = servicos.acoesDeBaixa(),
         ),
-        barra,
     )
 }
 

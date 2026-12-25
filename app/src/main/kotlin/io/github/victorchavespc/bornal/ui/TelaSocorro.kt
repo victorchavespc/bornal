@@ -1,77 +1,109 @@
 package io.github.victorchavespc.bornal.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Opcao
 import io.github.victorchavespc.bornal.nucleo.Situacao
+import kotlinx.coroutines.launch
 
-/** "Ligar 192 (SAMU)", com o nome do serviço de cada número. */
-@Composable
-fun ligarPara(numero: String): String {
-    val servico = when (numero) {
-        "192" -> R.string.servico_192
-        "193" -> R.string.servico_193
-        "190" -> R.string.servico_190
-        "199" -> R.string.servico_199
-        "188" -> R.string.servico_188
-        else -> return stringResource(R.string.ligar_numero, numero)
-    }
-    return stringResource(R.string.ligar_servico, numero, stringResource(servico))
+@StringRes
+private fun servico(numero: String): Int? = when (numero) {
+    "192" -> R.string.servico_192
+    "193" -> R.string.servico_193
+    "190" -> R.string.servico_190
+    "199" -> R.string.servico_199
+    "188" -> R.string.servico_188
+    else -> null
 }
+
+/** "192 SAMU", com o nome do serviço de cada número. */
+@Composable
+fun ligarPara(numero: String): String = servico(numero)?.let { stringResource(R.string.ligar_servico, numero, stringResource(it)) } ?: stringResource(R.string.ligar_numero, numero)
 
 @Composable
 fun TelaSocorro(situacoes: List<Situacao>, aoVoltar: () -> Unit, aoLigar: (String) -> Unit, aoRcp: () -> Unit, aoOutroPais: () -> Unit, aoSinal: (() -> Unit)? = null, aoEscolher: (Int) -> Unit) =
     Tela(titulo = stringResource(R.string.socorro_titulo), aoVoltar = aoVoltar) {
         listOf(listOf("192", "193"), listOf("190", "199")).forEach { par ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                par.forEach { numero -> BotaoSocorro(ligarPara(numero), Modifier.weight(1f), icone = null) { aoLigar(numero) } }
-            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) { par.forEach { numero -> BotaoDeNumero(numero, Modifier.weight(1f)) { aoLigar(numero) } } }
         }
-        Text(stringResource(R.string.socorro_pergunta), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-        Escolha(stringResource(R.string.socorro_rcp), destaque = true, aoTocar = aoRcp)
-        situacoes.forEachIndexed { i, situacao -> Escolha(situacao.titulo) { aoEscolher(i) } }
+        Text(stringResource(R.string.socorro_pergunta), Modifier.padding(start = 2.dp, top = 12.dp), style = MaterialTheme.typography.headlineMedium)
+        Escolha(stringResource(R.string.socorro_rcp), destaque = true, icone = R.drawable.ic_rcp, aoTocar = aoRcp)
+        Grupo { situacoes.forEachIndexed { i, situacao -> Escolha(situacao.titulo) { aoEscolher(i) } } }
         // Só com o celular desbloqueado: o pedido leva a posição.
-        if (aoSinal != null) BotaoContorno(stringResource(R.string.socorro_sem_sinal), aoTocar = aoSinal)
-        BotaoContorno(stringResource(R.string.socorro_outro_pais), aoTocar = aoOutroPais)
+        if (aoSinal != null) BotaoContorno(stringResource(R.string.socorro_sem_sinal), icone = R.drawable.ic_sinal, aoTocar = aoSinal)
+        BotaoContorno(stringResource(R.string.socorro_outro_pais), icone = R.drawable.ic_mundo, aoTocar = aoOutroPais)
     }
 
+/** O número grande, para reconhecer sem ler o resto. */
 @Composable
-fun TelaOpcoes(situacao: Situacao, aoVoltar: () -> Unit, aoEscolher: (Opcao) -> Unit) = Tela(titulo = stringResource(R.string.socorro_titulo), aoVoltar = aoVoltar) {
-    Text(situacao.titulo, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    situacao.opcoes.forEach { opcao -> Escolha(opcao.rotulo) { aoEscolher(opcao) } }
+private fun BotaoDeNumero(numero: String, modifier: Modifier, aoTocar: () -> Unit) {
+    val cores = LocalCorDeSocorro.current
+    Button(aoTocar, FORMA_DO_BOTAO_GRANDE, modifier.heightIn(min = 88.dp), colors = ButtonDefaults.buttonColors(cores.fundo, cores.frente), contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(numero, style = MaterialTheme.typography.displaySmall)
+            servico(numero)?.let { Text(stringResource(it), style = MaterialTheme.typography.titleSmall) }
+        }
+    }
+}
+
+@Composable
+fun TelaOpcoes(situacao: Situacao, aoVoltar: () -> Unit, aoEscolher: (Opcao) -> Unit) = Tela(titulo = situacao.titulo, aoVoltar = aoVoltar) {
+    Grupo { situacao.opcoes.forEach { opcao -> Escolha(opcao.rotulo) { aoEscolher(opcao) } } }
 }
 
 /** Alvo grande, para mão trêmula ou suja. */
 @Composable
-private fun Escolha(texto: String, destaque: Boolean = false, aoTocar: () -> Unit) = Surface(
-    onClick = aoTocar, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth(),
-    color = if (destaque) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+private fun Escolha(texto: String, destaque: Boolean = false, @DrawableRes icone: Int? = null, aoTocar: () -> Unit) = Surface(
+    onClick = aoTocar, shape = if (destaque) MaterialTheme.shapes.large else formaDaLinha, modifier = Modifier.fillMaxWidth(),
+    color = if (destaque) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainer,
     contentColor = if (destaque) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSurface,
 ) {
-    Row(Modifier.heightIn(min = 64.dp).padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.heightIn(min = 68.dp).padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (icone != null) Icon(painterResource(icone), null, Modifier.padding(end = 14.dp).size(32.dp))
         Text(texto, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-        Icon(painterResource(R.drawable.ic_abrir), null)
+        Icon(painterResource(R.drawable.ic_abrir), null, Modifier.padding(start = 6.dp).size(26.dp))
     }
 }
 
@@ -89,46 +121,61 @@ data class AcoesPassos(
     val rcp: (() -> Unit)? = null, val soro: (() -> Unit)? = null, val mudarVoz: () -> Unit = {}, val mudarEscuta: () -> Unit = {},
 )
 
-/** Um passo por vez, com letra grande. Avança por toque, botão de volume ou voz. */
+/** Um passo por vez, com letra grande. Avança por toque, arrastando, por botão de volume ou por voz. */
 @Composable
-fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Tela(
+fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
     titulo = guia.titulo, aoVoltar = acoes.voltar,
     acoes = {
-        if (estado.escuta != null) IconButton(onClick = acoes.mudarEscuta) {
-            Icon(
-                painterResource(R.drawable.ic_microfone), stringResource(if (estado.escuta) R.string.passos_escuta_desligar else R.string.passos_escuta_ligar),
-                tint = if (estado.escuta) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        if (estado.voz != null) IconButton(onClick = acoes.mudarVoz) {
-            Icon(
-                painterResource(if (estado.voz) R.drawable.ic_voz else R.drawable.ic_voz_desligada),
-                stringResource(if (estado.voz) R.string.passos_calar else R.string.ler_em_voz_alta),
-            )
-        }
+        if (estado.escuta != null) BotaoRedondo(R.drawable.ic_microfone, stringResource(if (estado.escuta) R.string.passos_escuta_desligar else R.string.passos_escuta_ligar), Modifier.padding(end = 8.dp), ligado = estado.escuta, aoTocar = acoes.mudarEscuta)
+        if (estado.voz != null) BotaoRedondo(if (estado.voz) R.drawable.ic_voz else R.drawable.ic_voz_desligada, stringResource(if (estado.voz) R.string.passos_calar else R.string.ler_em_voz_alta), ligado = estado.voz, aoTocar = acoes.mudarVoz)
     },
     rodape = {
         val ultimo = estado.passo == guia.passos.lastIndex
         guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { acoes.ligar(numero) } }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             GrandeBotao(stringResource(R.string.passos_anterior), Modifier.weight(1f), estado.passo > 0, cheio = false) { acoes.irPara(estado.passo - 1) }
             if (ultimo) GrandeBotao(stringResource(R.string.passos_guia), Modifier.weight(1f), aoTocar = acoes.guia)
             else GrandeBotao(stringResource(R.string.passos_proximo), Modifier.weight(1f)) { acoes.irPara(estado.passo + 1) }
         }
     },
 ) {
-    Text(
-        stringResource(R.string.passos_conta, estado.passo + 1, guia.passos.size),
-        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    LinearProgressIndicator(progress = { (estado.passo + 1f) / guia.passos.size }, modifier = Modifier.fillMaxWidth())
-    Text(
-        guia.passos[estado.passo], style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold,
-        modifier = Modifier.padding(vertical = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
-    )
-    acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
-    acoes.soro?.let { BotaoCheio(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-    Text(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (guia.revisor == null) Text(stringResource(R.string.guia_nao_revisado), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)
+    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Pontos(estado.passo + 1, guia.passos.size)
+            Text(stringResource(R.string.passos_conta, estado.passo + 1, guia.passos.size), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Folhas(guia.passos.size, estado.passo, acoes.irPara, Modifier.weight(1f)) { i ->
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text(guia.passos[i], Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.headlineLarge)
+                    acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
+                    acoes.soro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
+                    Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), R.drawable.ic_voz)
+                    if (guia.revisor == null) Miudo(stringResource(R.string.guia_nao_revisado))
+                    if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
+    }
+}
+
+/** Folhas lado a lado. Quem manda é [atual]; o dedo também vira a folha, e o celular confirma com um toque leve. */
+@Composable
+private fun Folhas(quantas: Int, atual: Int, aoVirar: (Int) -> Unit, modifier: Modifier, folha: @Composable (Int) -> Unit) {
+    val estado = rememberPagerState(atual) { quantas }
+    val toque = LocalHapticFeedback.current
+    val agora by rememberUpdatedState(atual); val virar by rememberUpdatedState(aoVirar)
+    // Só o dedo pode mudar o passo por aqui: a folha que ainda está virando por causa do botão não pode desfazer o toque seguinte.
+    var pelaMao by remember { mutableStateOf(false) }
+    LaunchedEffect(atual) {
+        pelaMao = false
+        if (estado.currentPage == atual && estado.currentPageOffsetFraction == 0f) return@LaunchedEffect
+        toque.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        estado.animateScrollToPage(atual, animationSpec = tween(240))
+    }
+    LaunchedEffect(estado) {
+        launch { estado.interactionSource.interactions.collect { if (it is DragInteraction.Start) pelaMao = true } }
+        snapshotFlow { estado.settledPage }.collect { if (pelaMao && it != agora) virar(it) }
+    }
+    HorizontalPager(estado, modifier, key = { it }) { folha(it) }
 }

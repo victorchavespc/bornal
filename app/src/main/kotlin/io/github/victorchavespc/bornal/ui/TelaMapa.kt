@@ -3,63 +3,69 @@ package io.github.victorchavespc.bornal.ui
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowColumn
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
-import kotlin.math.roundToInt
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.mapa.LugarNoMapa
@@ -79,6 +85,7 @@ import io.github.victorchavespc.bornal.nucleo.metrosAte
 import io.github.victorchavespc.bornal.nucleo.rumoAte
 import java.text.DateFormat
 import java.util.Date
+import kotlin.math.roundToInt
 
 /** Situação do GPS, para a pessoa saber por que a posição não aparece. */
 enum class SituacaoDoGps { PARADO, SEM_PERMISSAO, DESLIGADO, PROCURANDO, ACHOU }
@@ -124,140 +131,161 @@ class AcoesMapa(
 val CORES_DA_CANETA = listOf("#d81b8c" to R.string.cor_rosa, "#1769c9" to R.string.cor_azul, "#e06500" to R.string.cor_laranja)
 
 @Composable
-fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit = {}, mapa: @Composable (Modifier) -> Unit) {
+fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) -> Unit) {
     val andando = dados.viagem?.andando == true
     BackHandler(enabled = dados.consulta.isNotEmpty() || dados.escolhido != null || dados.viagem != null || dados.desenho != null) {
         if (dados.consulta.isNotEmpty()) acoes.procurar("") else if (dados.desenho != null) acoes.terminarDesenho() else acoes.fechar()
     }
-    // Guiando, a tela é toda do caminho.
-    Scaffold(bottomBar = { if (!andando) barra() }) { margens ->
-        val quadro = remember { arrayOfNulls<LayoutCoordinates>(1) }
-        // A parte do mapa sem cartão por cima: é nela que o caminho tem de caber.
-        val medir = Modifier.onGloballyPositioned { livre ->
-            quadro[0]?.takeIf { it.isAttached }?.let { inteiro -> inteiro.localBoundingBoxOf(livre, clipBounds = false).let { acoes.aoCobrir(Coberto(it.top.roundToInt(), inteiro.size.height - it.bottom.roundToInt())) } }
-        }
-        Box(Modifier.fillMaxSize().padding(bottom = margens.calculateBottomPadding()).onPlaced { quadro[0] = it }) {
-            mapa(Modifier.fillMaxSize())
-            Text(
-                stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos), Modifier.align(Alignment.BottomStart).padding(start = 4.dp, bottom = 2.dp).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
-            )
-            // O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa.
-            val creditos = with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() } + 6.dp
-            Column(Modifier.fillMaxSize().statusBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    when {
-                        andando -> FaixaDaManobra(dados.viagem)
-                        dados.desenho != null -> BarraDeDesenho(dados.desenho, acoes)
-                        else -> {
-                            BuscaNoMapa(dados.consulta, acoes.procurar)
-                            if (dados.consulta.isEmpty()) Filtros(dados, acoes)
-                        }
+    val quadro = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    // A parte do mapa sem cartão por cima: é nela que o caminho tem de caber.
+    val medir = Modifier.onGloballyPositioned { livre ->
+        quadro[0]?.takeIf { it.isAttached }?.let { inteiro -> inteiro.localBoundingBoxOf(livre, clipBounds = false).let { acoes.aoCobrir(Coberto(it.top.roundToInt(), inteiro.size.height - it.bottom.roundToInt())) } }
+    }
+    val procurando = dados.consulta.isNotEmpty() && !andando
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).onPlaced { quadro[0] = it }) {
+        mapa(Modifier.fillMaxSize())
+        AnimatedVisibility(procurando, enter = fadeIn(tween(140)), exit = fadeOut(tween(140))) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) }
+        // Guiando, a barra de abas sai e o pé da tela é todo do caminho.
+        val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = if (andando) 0.dp else LocalEspacoDaBarra.current)))
+        Column(
+            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).then(if (procurando) Modifier.imePadding() else Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom))),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = MARGEM, end = MARGEM, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                when {
+                    andando -> FaixaDaManobra(dados.viagem)
+                    dados.desenho != null -> BarraDeDesenho(dados.desenho, acoes)
+                    else -> {
+                        Surface(shape = CircleShape, shadowElevation = if (procurando) 0.dp else 4.dp) { CampoDeBusca(dados.consulta, stringResource(R.string.mapa_busca), aoMudar = acoes.procurar) }
+                        if (!procurando && !dados.semMapa) Filtros(dados, acoes)
                     }
                 }
-                if (dados.consulta.isNotEmpty() && !andando) Achados(dados, acoes, Modifier.weight(1f)) else {
-                    if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
-                    else Box(Modifier.weight(1f))
-                    Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = creditos), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
+            }
+            if (procurando) Achados(dados, acoes, Modifier.weight(1f)) else {
+                if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
+                else Box(Modifier.weight(1f))
+                Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
+                // O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa.
+                Text(
+                    stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos),
+                    Modifier.align(Alignment.Start).padding(start = MARGEM, top = 4.dp, bottom = 2.dp).background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f), RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
+                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
+                )
+            }
+        }
+    }
+}
+
+private val MARGEM = 12.dp
+
+@Composable
+private fun Filtros(dados: DadosMapa, acoes: AcoesMapa) = FichasQueCorrem(margem = MARGEM) {
+    Ficha(stringResource(R.string.soro_filtro), dados.soro, icone = R.drawable.ic_soro, solta = true, aoTocar = acoes.mudarSoro)
+    TipoDeLugar.FILTROS.forEach { tipo -> Ficha(stringResource(tipo.nome), tipo in dados.filtros, icone = tipo.icone, solta = true) { acoes.filtrar(tipo) } }
+}
+
+@Composable
+private fun Achados(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) {
+    val achados = dados.achados
+    LazyColumn(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        if (achados == null) item { Costurando(Modifier.padding(24.dp)) }
+        else if (achados.isEmpty()) item {
+            NaLargura {
+                Vazio(R.drawable.gravura_orientacao, stringResource(if (dados.semMapa) R.string.mapa_busca_sem_mapa else R.string.mapa_busca_nada)) {
+                    BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
                 }
             }
-        }
+        } else itemsIndexed(achados) { i, lugar -> NaLargura { LinhaDeLugar(lugar, dados.posicao, formaNaLista(i, achados.size)) { acoes.escolher(lugar) } } }
+        item { FimDaTela(true) }
     }
 }
 
-@Composable
-private fun BuscaNoMapa(consulta: String, aoMudar: (String) -> Unit) {
-    val foco = LocalFocusManager.current
-    OutlinedTextField(
-        value = consulta, onValueChange = aoMudar, singleLine = true, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.extraLarge,
-        placeholder = { Text(stringResource(R.string.mapa_busca), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
-        trailingIcon = { if (consulta.isNotEmpty()) IconButton(onClick = { aoMudar(""); foco.clearFocus() }) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.busca_limpar)) } },
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { foco.clearFocus() }),
-        colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.background, unfocusedContainerColor = MaterialTheme.colorScheme.background),
-    )
+/** Socorro em barro, água em azul, abrigo em milho: a cor diz o tipo antes de a pessoa ler. */
+val TipoDeLugar.papel: Papel get() = when (this) {
+    TipoDeLugar.HOSPITAL, TipoDeLugar.UPA, TipoDeLugar.SAUDE, TipoDeLugar.FARMACIA, TipoDeLugar.BOMBEIROS -> Papel.BARRO
+    TipoDeLugar.POLICIA -> Papel.TEMPORAL
+    TipoDeLugar.AGUA -> Papel.RIO
+    TipoDeLugar.ABRIGO -> Papel.MILHO
+    TipoDeLugar.COMBUSTIVEL -> Papel.SOL
+    else -> Papel.RUMO
 }
 
 @Composable
-private fun Filtros(dados: DadosMapa, acoes: AcoesMapa) = Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-    if (dados.semMapa) return@Row
-    val cores = FilterChipDefaults.filterChipColors(containerColor = MaterialTheme.colorScheme.background)
-    FilterChip(dados.soro, acoes.mudarSoro, { Text(stringResource(R.string.soro_filtro)) }, leadingIcon = { Icon(painterResource(R.drawable.ic_soro), null, Modifier.size(20.dp)) }, colors = cores)
-    TipoDeLugar.FILTROS.forEach { tipo ->
-        FilterChip(tipo in dados.filtros, { acoes.filtrar(tipo) }, { Text(stringResource(tipo.nome)) }, leadingIcon = { Icon(painterResource(tipo.icone), null, Modifier.size(20.dp)) }, colors = cores)
-    }
-}
-
-@Composable
-private fun Achados(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = Surface(modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        when {
-            dados.achados == null -> CircularProgressIndicator(Modifier.padding(24.dp).size(28.dp))
-            dados.achados.isEmpty() -> {
-                Text(stringResource(if (dados.semMapa) R.string.mapa_busca_sem_mapa else R.string.mapa_busca_nada), Modifier.padding(8.dp))
-                BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
-            }
-            else -> dados.achados.forEach { LinhaDeLugar(it, dados.posicao) { acoes.escolher(it) } }
-        }
-    }
-}
-
-@Composable
-fun LinhaDeLugar(lugar: LugarNoMapa, de: Lugar?, aoTocar: () -> Unit) = Linha(
+fun LinhaDeLugar(lugar: LugarNoMapa, de: Lugar?, forma: Shape = formaDaLinha, aoTocar: () -> Unit) = Linha(
     lugar.nome.ifEmpty { stringResource(lugar.tipo.nome) },
     listOfNotNull(stringResource(lugar.tipo.nome).takeIf { lugar.nome.isNotEmpty() && lugar.tipo != TipoDeLugar.OUTRO }, lugar.cidade.ifEmpty { null }, de?.let { distanciaLegivel(it.metrosAte(lugar.lugar)) }).joinToString(", ").ifEmpty { null },
-    if (lugar.soro != null) R.drawable.ic_soro else lugar.tipo.icone, aoTocar,
+    if (lugar.soro != null) R.drawable.ic_soro else lugar.tipo.icone, lugar.tipo.papel, forma, aoTocar,
 )
 
 @Composable
-private fun Botoes(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = FlowColumn(modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+private fun Botoes(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) = FlowColumn(modifier.padding(horizontal = MARGEM, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.Bottom), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
     // Com o celular deitado falta altura: os botões passam para mais uma coluna em vez de sumir.
     val andando = dados.viagem?.andando == true
-    if (kotlin.math.abs(dados.rumoDoMapa) > 1 && !andando) BotaoRedondo(R.drawable.ic_norte, R.string.mapa_norte, girar = -dados.rumoDoMapa.toFloat(), aoTocar = acoes.norte)
-    dados.satelite?.let { ligado -> BotaoRedondo(R.drawable.ic_satelite, if (ligado) R.string.mapa_sem_satelite else R.string.mapa_satelite, ligado, aoTocar = acoes.mudarSatelite) }
-    if (andando) BotaoRedondo(if (dados.comVoz) R.drawable.ic_voz else R.drawable.ic_voz_desligada, if (dados.comVoz) R.string.rota_calar else R.string.rota_falar, dados.comVoz, aoTocar = acoes.mudarVoz)
+    if (kotlin.math.abs(dados.rumoDoMapa) > 1 && !andando) BotaoSolto(R.drawable.ic_norte, R.string.mapa_norte, girar = -dados.rumoDoMapa.toFloat(), aoTocar = acoes.norte)
+    dados.satelite?.let { ligado -> BotaoSolto(R.drawable.ic_satelite, if (ligado) R.string.mapa_sem_satelite else R.string.mapa_satelite, ligado, aoTocar = acoes.mudarSatelite) }
+    if (andando) BotaoSolto(if (dados.comVoz) R.drawable.ic_voz else R.drawable.ic_voz_desligada, if (dados.comVoz) R.string.rota_calar else R.string.rota_falar, dados.comVoz, aoTocar = acoes.mudarVoz)
     else if (dados.viagem == null) {
         // Quem já tem um estado precisa achar os outros. Sem mapa nenhum, o cartão de baixo já oferece; com um lugar aberto, falta altura.
-        if (!dados.semMapa && dados.escolhido == null) BotaoRedondo(R.drawable.ic_baixar, R.string.mapa_baixar, aoTocar = acoes.baixar)
-        BotaoRedondo(R.drawable.ic_desenhar, R.string.desenho_titulo, aoTocar = acoes.desenhar)
-        BotaoRedondo(R.drawable.ic_trilha, R.string.meus_titulo, aoTocar = acoes.meusLugares)
+        if (!dados.semMapa && dados.escolhido == null) BotaoSolto(R.drawable.ic_baixar, R.string.mapa_baixar, aoTocar = acoes.baixar)
+        BotaoSolto(R.drawable.ic_desenhar, R.string.desenho_titulo, aoTocar = acoes.desenhar)
+        BotaoSolto(R.drawable.ic_trilha, R.string.meus_titulo, aoTocar = acoes.meusLugares)
     }
-    BotaoRedondo(R.drawable.ic_posicao, R.string.mapa_posicao, dados.seguindo, aoTocar = acoes.minhaPosicao)
+    BotaoSolto(R.drawable.ic_posicao, R.string.mapa_posicao, dados.seguindo, aoTocar = acoes.minhaPosicao)
 }
 
+/** Botão redondo com sombra, por cima do mapa. */
 @Composable
-private fun BotaoRedondo(@DrawableRes icone: Int, @StringRes nome: Int, ligado: Boolean = false, girar: Float = 0f, aoTocar: () -> Unit) {
+private fun BotaoSolto(@DrawableRes icone: Int, @StringRes nome: Int, ligado: Boolean = false, girar: Float = 0f, aoTocar: () -> Unit) {
     val cores = MaterialTheme.colorScheme
-    Surface(onClick = aoTocar, shape = MaterialTheme.shapes.extraLarge, color = if (ligado) cores.primary else cores.background, contentColor = if (ligado) cores.onPrimary else cores.onBackground, shadowElevation = 3.dp, border = androidx.compose.foundation.BorderStroke(1.dp, cores.outlineVariant)) {
+    Surface(onClick = aoTocar, shape = CircleShape, color = if (ligado) cores.primary else cores.background, contentColor = if (ligado) cores.onPrimary else cores.onBackground, shadowElevation = 3.dp, border = BorderStroke(1.dp, cores.outlineVariant)) {
         Icon(painterResource(icone), stringResource(nome), Modifier.padding(12.dp).size(24.dp).rotate(girar))
+    }
+}
+
+/** Cartão que flutua sobre o mapa. Com [aoFechar], traz o X no canto. O miolo rola quando a letra é grande; os [botoes] ficam sempre à vista. */
+@Composable
+private fun Folha(titulo: String?, tom: Tom = Tom.NEUTRO, aoFechar: (() -> Unit)? = null, @StringRes fechar: Int = R.string.fechar, botoes: (@Composable ColumnScope.() -> Unit)? = null, conteudo: @Composable ColumnScope.() -> Unit) {
+    val cores = MaterialTheme.colorScheme
+    val (fundo, frente) = when (tom) { Tom.NEUTRO -> cores.surfaceContainer to cores.onSurface; Tom.AVISO -> cores.primaryContainer to cores.onPrimaryContainer; Tom.ERRO -> cores.errorContainer to cores.onErrorContainer }
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, fundo, frente, shadowElevation = 6.dp, border = BorderStroke(1.dp, cores.outlineVariant)) {
+        val lados = Modifier.padding(horizontal = 18.dp)
+        Column(Modifier.heightIn(max = 460.dp).padding(top = if (aoFechar != null) 10.dp else 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (titulo != null) Row(lados, verticalAlignment = Alignment.CenterVertically) {
+                Text(titulo, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                if (aoFechar != null) IconButton(onClick = aoFechar, Modifier.offset(x = 10.dp)) { Icon(painterResource(R.drawable.ic_fechar), stringResource(fechar)) }
+            }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp), content = conteudo)
+            if (botoes != null) Column(lados, content = botoes)
+        }
     }
 }
 
 @Composable
 private fun ColumnScope.Embaixo(dados: DadosMapa, acoes: AcoesMapa) {
     val viagem = dados.viagem
-    if (dados.gps == SituacaoDoGps.DESLIGADO && (dados.seguindo || dados.esperandoGps || viagem?.andando == true)) Cartao(stringResource(R.string.gps_desligado), Tom.ERRO) { BotaoCheio(stringResource(R.string.gps_ligar), aoTocar = acoes.ligarGps) }
+    if (dados.gps == SituacaoDoGps.DESLIGADO && (dados.seguindo || dados.esperandoGps || viagem?.andando == true)) Folha(stringResource(R.string.gps_desligado), Tom.ERRO) { BotaoCheio(stringResource(R.string.gps_ligar), aoTocar = acoes.ligarGps) }
     if (dados.gravando != null && viagem?.andando != true) CartaoDaTrilha(dados.gravando, acoes)
     when {
-        viagem?.chegou == true -> Cartao(stringResource(R.string.rota_chegou), Tom.AVISO) {
-            if (viagem.nome.isNotEmpty()) Text(viagem.nome, style = MaterialTheme.typography.titleLarge)
+        viagem?.chegou == true -> Folha(stringResource(R.string.rota_chegou), Tom.AVISO) {
+            if (viagem.nome.isNotEmpty()) Text(viagem.nome, style = MaterialTheme.typography.headlineSmall)
             BotaoCheio(stringResource(R.string.fechar), aoTocar = acoes.parar)
         }
         viagem?.andando == true -> PainelDaNavegacao(viagem, acoes)
         viagem != null -> CartaoDoCaminho(viagem, acoes)
-        dados.esperandoGps -> Cartao(stringResource(if (dados.gps == SituacaoDoGps.SEM_PERMISSAO) R.string.gps_sem_permissao else R.string.gps_procurando)) {
+        dados.esperandoGps -> Folha(stringResource(if (dados.gps == SituacaoDoGps.SEM_PERMISSAO) R.string.gps_sem_permissao else R.string.gps_procurando), aoFechar = acoes.fechar, fechar = R.string.cancelar) {
             Text(stringResource(R.string.gps_procurando_texto))
             BotaoContorno(stringResource(R.string.rota_do_centro), aoTocar = acoes.irDoCentro)
-            TextButton(onClick = acoes.fechar) { Text(stringResource(R.string.cancelar)) }
         }
         dados.desenho != null -> Unit
         dados.escolhido != null -> CartaoDoLugar(dados.escolhido, dados, acoes)
-        dados.semMapa -> Cartao(stringResource(R.string.mapa_vazio_titulo), Tom.AVISO) {
+        dados.semMapa -> Folha(stringResource(R.string.mapa_vazio_titulo), Tom.AVISO) {
             Text(stringResource(R.string.mapa_vazio))
             BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
         }
         dados.soro || dados.filtros.isNotEmpty() -> {
-            if (dados.aproximar) Surface(shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.surfaceContainer) { Text(stringResource(R.string.mapa_aproxime), Modifier.padding(12.dp)) }
+            if (dados.aproximar) Surface(shape = CircleShape, color = MaterialTheme.colorScheme.background, shadowElevation = 3.dp, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                Text(stringResource(R.string.mapa_aproxime), Modifier.padding(horizontal = 16.dp, vertical = 10.dp), style = MaterialTheme.typography.bodyMedium)
+            }
             BotaoCheio(stringResource(R.string.mapa_lista), icone = R.drawable.ic_lista, aoTocar = acoes.verLista)
         }
     }
@@ -271,33 +299,28 @@ fun distanciaEDirecao(de: Lugar, ate: Lugar): String =
 private val NOMES_DOS_RUMOS = listOf(R.string.rumo_norte, R.string.rumo_nordeste, R.string.rumo_leste, R.string.rumo_sudeste, R.string.rumo_sul, R.string.rumo_sudoeste, R.string.rumo_oeste, R.string.rumo_noroeste)
 
 @Composable
-private fun CartaoDoLugar(lugar: LugarNoMapa, dados: DadosMapa, acoes: AcoesMapa) {
-    val cores = MaterialTheme.colorScheme
-    Surface(shape = MaterialTheme.shapes.large, color = cores.surfaceContainer, shadowElevation = 4.dp, modifier = Modifier.fillMaxWidth()) {
-        // Os botões ficam sempre à vista: com letra grande, só o texto rola.
-        Column(Modifier.heightIn(max = 440.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(lugar.nome.ifEmpty { stringResource(lugar.tipo.nome) }, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                IconButton(onClick = acoes.fechar) { Icon(painterResource(R.drawable.ic_fechar), stringResource(R.string.fechar)) }
-            }
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) { DadosDoLugar(lugar, dados.posicao) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.lugar_ir), icone = R.drawable.ic_rota) { acoes.ir(lugar) } }
-                if (lugar.telefone.isNotBlank()) Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.lugar_ligar), icone = R.drawable.ic_ligar) { acoes.ligar(lugar.telefone) } }
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                TextButton(onClick = { acoes.marcar(lugar) }) { Text(stringResource(if (dados.marcado) R.string.marcador_mudar else R.string.lugar_marcar)) }
-                TextButton(onClick = { acoes.enviar(lugar) }) { Text(stringResource(R.string.lugar_enviar)) }
-            }
+private fun CartaoDoLugar(lugar: LugarNoMapa, dados: DadosMapa, acoes: AcoesMapa) = Folha(
+    lugar.nome.ifEmpty { stringResource(lugar.tipo.nome) }, aoFechar = acoes.fechar,
+    botoes = {
+        LadoALado(
+            { BotaoCheio(stringResource(R.string.lugar_ir), icone = R.drawable.ic_rota) { acoes.ir(lugar) } },
+            if (lugar.telefone.isBlank()) null else ({ BotaoContorno(stringResource(R.string.lugar_ligar), icone = R.drawable.ic_ligar) { acoes.ligar(lugar.telefone) } }),
+        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            BotaoLeve(stringResource(if (dados.marcado) R.string.marcador_mudar else R.string.lugar_marcar), icone = R.drawable.ic_marcador) { acoes.marcar(lugar) }
+            BotaoLeve(stringResource(R.string.lugar_enviar), icone = R.drawable.ic_enviar) { acoes.enviar(lugar) }
         }
-    }
-}
+    },
+) { DadosDoLugar(lugar, dados.posicao) }
 
 /** O que se sabe do lugar. No hospital com soro, o aviso de ligar antes vem sempre. */
 @Composable
 fun ColumnScope.DadosDoLugar(lugar: LugarNoMapa, de: Lugar?) {
     val fraco = MaterialTheme.colorScheme.onSurfaceVariant
-    if (de != null) Text(distanciaEDirecao(de, lugar.lugar), style = MaterialTheme.typography.titleMedium)
+    if (de != null) Row(verticalAlignment = Alignment.CenterVertically) {
+        Icon(painterResource(R.drawable.ic_norte), null, Modifier.size(20.dp).rotate(de.rumoAte(lugar.lugar).toFloat()), tint = MaterialTheme.colorScheme.secondary)
+        Text(distanciaEDirecao(de, lugar.lugar), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+    }
     lugar.soro?.let { soro ->
         if (soro.tipos.isNotEmpty()) Text(stringResource(R.string.soro_atende, soro.tipos.sorted().map { stringResource(it.titulo) }.joinToString(", ")), fontWeight = FontWeight.SemiBold)
         if (soro.suprido.isNotBlank()) Text(stringResource(R.string.soro_suprido, soro.suprido))
@@ -323,14 +346,8 @@ private fun Transporte.nome() = when (this) { Transporte.PE -> R.string.transpor
 private fun Transporte.icone() = when (this) { Transporte.PE -> R.drawable.ic_a_pe; Transporte.BICICLETA -> R.drawable.ic_bicicleta; Transporte.CARRO -> R.drawable.ic_carro }
 
 @Composable
-private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Cartao(viagem.nome.ifEmpty { stringResource(R.string.rota_titulo) }) {
-    if (!viagem.pelaTrilha) SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        Transporte.entries.forEachIndexed { i, transporte ->
-            SegmentedButton(viagem.transporte == transporte, { acoes.transporte(transporte) }, SegmentedButtonDefaults.itemShape(i, Transporte.entries.size), icon = {}) {
-                Icon(painterResource(transporte.icone()), stringResource(transporte.nome()), Modifier.size(24.dp))
-            }
-        }
-    }
+private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Folha(viagem.nome.ifEmpty { stringResource(R.string.rota_titulo) }, aoFechar = acoes.parar, fechar = R.string.cancelar) {
+    if (!viagem.pelaTrilha) Seletor(Transporte.entries.map { stringResource(it.nome()) }, viagem.transporte.ordinal, icones = Transporte.entries.map { it.icone() }) { acoes.transporte(Transporte.entries[it]) }
     val rota = viagem.rota
     when {
         !viagem.calculando && viagem.falha != null -> {
@@ -348,36 +365,37 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Cartao(viagem.no
         viagem.calculando || rota != null -> {
             // O cartão já nasce do tamanho final: se crescesse com o caminho pronto, os botões sairiam de baixo do dedo.
             val letras = MaterialTheme.typography
-            val duasLinhas = with(LocalDensity.current) { letras.headlineSmall.lineHeight.toDp() + letras.bodyLarge.lineHeight.toDp() }
-            Column(Modifier.fillMaxWidth().heightIn(min = duasLinhas), Arrangement.Center) {
-                if (viagem.calculando || rota == null) Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp)); Text(stringResource(R.string.rota_calculando), Modifier.padding(start = 12.dp)) }
-                else {
-                    Text("${duracaoLegivel(rota.duracao)}, ${distanciaLegivel(rota.total)}", style = letras.headlineSmall, fontWeight = FontWeight.Bold)
-                    if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida))
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                Column(Modifier.alpha(0f).clearAndSetSemantics {}) { Text(" ", style = letras.headlineMedium); Text(" ", style = letras.bodyLarge) }
+                if (viagem.calculando || rota == null) Row(verticalAlignment = Alignment.CenterVertically) { Costurando(tamanho = 24.dp); Text(stringResource(R.string.rota_calculando), Modifier.padding(start = 14.dp)) }
+                else Column {
+                    Text("${duracaoLegivel(rota.duracao)}, ${distanciaLegivel(rota.total)}", style = letras.headlineMedium)
+                    if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida), style = letras.bodyLarge)
                 }
             }
             // Enquanto calcula, o botão só guarda o lugar: o leitor de tela não o anuncia.
-            Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) { BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, acoes.comecar) }
+            Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) { BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, aoTocar = acoes.comecar) }
         }
     }
-    TextButton(onClick = acoes.parar) { Text(stringResource(R.string.cancelar)) }
 }
 
 @Composable
 private fun FaixaDaManobra(viagem: Viagem) {
     val cores = MaterialTheme.colorScheme
+    // À noite a faixa é escura: um verde claro desse tamanho ofuscaria quem dirige.
+    val noite = LocalPaleta.current.let { it == Paleta.ESCURA || it == Paleta.LUZ_VERMELHA }
     val andamento = viagem.andamento
     val textos = TextoDaRota(LocalContext.current.resources)
-    Surface(shape = MaterialTheme.shapes.large, color = cores.primary, contentColor = cores.onPrimary, shadowElevation = 4.dp, modifier = Modifier.fillMaxWidth()) {
-        Row(Modifier.heightIn(min = 96.dp).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, if (noite) cores.primaryContainer else cores.primary, if (noite) cores.onPrimaryContainer else cores.onPrimary, shadowElevation = 6.dp) {
+        Row(Modifier.heightIn(min = 104.dp).padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             when {
-                andamento == null -> Text(stringResource(R.string.gps_procurando), style = MaterialTheme.typography.titleLarge)
-                andamento.situacao == SituacaoNaRota.FORA -> Text(stringResource(if (viagem.pelaTrilha) R.string.rota_volte else R.string.voz_refazendo), style = MaterialTheme.typography.titleLarge)
+                andamento == null -> Text(stringResource(R.string.gps_procurando), style = MaterialTheme.typography.headlineSmall)
+                andamento.situacao == SituacaoNaRota.FORA -> Text(stringResource(if (viagem.pelaTrilha) R.string.rota_volte else R.string.voz_refazendo), style = MaterialTheme.typography.headlineSmall)
                 else -> {
                     val seta = andamento.proxima.manobra.seta()
-                    Icon(painterResource(seta.desenho), null, Modifier.size(56.dp).rotate(seta.graus))
+                    Icon(painterResource(seta.desenho), null, Modifier.size(64.dp).rotate(seta.graus))
                     Column(Modifier.padding(start = 16.dp).semantics { liveRegion = LiveRegionMode.Polite }) {
-                        Text(distanciaLegivel(andamento.metrosAteProxima), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Black)
+                        Text(distanciaLegivel(andamento.metrosAteProxima), style = MaterialTheme.typography.displaySmall)
                         Text(textos.instrucao(andamento.proxima), style = MaterialTheme.typography.titleLarge)
                     }
                 }
@@ -387,35 +405,38 @@ private fun FaixaDaManobra(viagem: Viagem) {
 }
 
 @Composable
-private fun PainelDaNavegacao(viagem: Viagem, acoes: AcoesMapa) = Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 4.dp, modifier = Modifier.fillMaxWidth()) {
-    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun PainelDaNavegacao(viagem: Viagem, acoes: AcoesMapa) = Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.surfaceContainer, shadowElevation = 6.dp, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+    Row(Modifier.padding(start = 20.dp, end = 14.dp, top = 14.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             val segundos = viagem.andamento?.segundos ?: viagem.rota!!.duracao
-            Text("${duracaoLegivel(segundos)}, ${distanciaLegivel(viagem.andamento?.faltam ?: viagem.rota!!.total)}", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("${duracaoLegivel(segundos)}, ${distanciaLegivel(viagem.andamento?.faltam ?: viagem.rota!!.total)}", style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.rota_chegada_as, DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(System.currentTimeMillis() + (segundos * 1000).toLong()))), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        BotaoSocorro(stringResource(R.string.parar), Modifier, icone = null, aoTocar = acoes.parar)
+        Button(
+            acoes.parar, FORMA_DO_BOTAO, Modifier.padding(start = 10.dp).heightIn(min = 60.dp), contentPadding = PaddingValues(horizontal = 18.dp),
+            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer),
+        ) { Icon(painterResource(R.drawable.ic_parar), null, Modifier.size(24.dp)); Text(stringResource(R.string.parar), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleLarge) }
     }
 }
 
 @Composable
-private fun CartaoDaTrilha(t: TrilhaEmCurso, acoes: AcoesMapa) = Cartao(stringResource(if (t.emPausa) R.string.trilha_pausada else R.string.trilha_gravando), Tom.AVISO) {
-    Text(stringResource(R.string.trilha_andado, distanciaLegivel(t.trilha.metros), duracaoLegivel(t.trilha.milissegundos / 1000f)))
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = acoes.pausarTrilha) { Text(stringResource(if (t.emPausa) R.string.continuar else R.string.baixa_pausar)) }
-        TextButton(onClick = acoes.terminarTrilha) { Text(stringResource(R.string.trilha_terminar)) }
-    }
+private fun CartaoDaTrilha(t: TrilhaEmCurso, acoes: AcoesMapa) = Folha(stringResource(if (t.emPausa) R.string.trilha_pausada else R.string.trilha_gravando), Tom.AVISO) {
+    Text(stringResource(R.string.trilha_andado, distanciaLegivel(t.trilha.metros), duracaoLegivel(t.trilha.milissegundos / 1000f)), style = MaterialTheme.typography.titleMedium)
+    LadoALado(
+        { BotaoContorno(stringResource(if (t.emPausa) R.string.continuar else R.string.baixa_pausar), aoTocar = acoes.pausarTrilha) },
+        { BotaoCheio(stringResource(R.string.trilha_terminar), aoTocar = acoes.terminarTrilha) },
+    )
 }
 
 @Composable
-private fun BarraDeDesenho(desenho: Desenho, acoes: AcoesMapa) = Cartao(stringResource(R.string.desenho_titulo)) {
+private fun BarraDeDesenho(desenho: Desenho, acoes: AcoesMapa) = Folha(stringResource(R.string.desenho_titulo)) {
     Text(stringResource(if (desenho.comDedo) R.string.desenho_dedo_texto else R.string.desenho_caneta_texto))
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        CORES_DA_CANETA.forEach { (cor, nome) -> FilterChip(desenho.cor == cor, { acoes.mudarCor(cor) }, { Text(stringResource(nome)) }, leadingIcon = { Surface(color = androidx.compose.ui.graphics.Color(android.graphics.Color.parseColor(cor)), shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.size(18.dp)) {} }) }
-        FilterChip(desenho.comDedo, acoes.mudarDedo, { Text(stringResource(R.string.desenho_dedo)) })
+    FichasQueCorrem(margem = 18.dp) {
+        CORES_DA_CANETA.forEach { (cor, nome) -> Ficha(stringResource(nome), desenho.cor == cor, tinta = Color(android.graphics.Color.parseColor(cor))) { acoes.mudarCor(cor) } }
+        Ficha(stringResource(R.string.desenho_dedo), desenho.comDedo, aoTocar = acoes.mudarDedo)
     }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        TextButton(onClick = acoes.desfazer, enabled = desenho.podeDesfazer) { Text(stringResource(R.string.desenho_desfazer)) }
-        TextButton(onClick = acoes.terminarDesenho) { Text(stringResource(R.string.pronto)) }
-    }
+    LadoALado(
+        { BotaoContorno(stringResource(R.string.desenho_desfazer), habilitado = desenho.podeDesfazer, aoTocar = acoes.desfazer) },
+        { BotaoCheio(stringResource(R.string.pronto), aoTocar = acoes.terminarDesenho) },
+    )
 }

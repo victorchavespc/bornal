@@ -68,7 +68,6 @@
     <string name="catalogo_ingles">Em inglês</string>
     <string name="catalogo_ingles_aviso">Não há versão em português destes.</string>
     <string name="catalogo_portugues">Em português</string>
-    <string name="catalogo_mostrar_mais">Mostrar mais</string>
     <string name="catalogo_nada">Nenhum livro com esse nome.</string>
     <string name="catalogo_data">Lista do Kiwix, consultada em %1$s.</string>
     <string name="catalogo_na_pasta">Na pasta</string>
@@ -89,8 +88,6 @@
     <string name="leitor_marcar">Marcar a página</string>
     <string name="leitor_desmarcar">Tirar a marca</string>
     <string name="leitor_letra">Tamanho da letra</string>
-    <string name="leitor_menor">Letra menor</string>
-    <string name="leitor_maior">Letra maior</string>
     <string name="leitor_procurar">Procurar na página</string>
     <string name="leitor_anterior">Anterior</string>
     <string name="leitor_proximo">Próximo</string>

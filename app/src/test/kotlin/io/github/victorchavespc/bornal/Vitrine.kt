@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.text.TextLayoutResult
@@ -55,14 +56,32 @@ class Vitrine(private val regra: ComposeContentTestRule) : TestRule {
     private fun conferir(nome: String) {
         if (!mostrou) return
         fonte = MAIOR; regra.waitForIdle()
-        val raizes = regra.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().size
-        val falhas = regra.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().flatMap { raiz -> raiz.todos().flatMap { textos(it, raiz) } } +
-            regra.onAllNodes(isRoot()).fetchSemanticsNodes().flatMap { raiz -> raiz.todos().mapNotNull(::semNome) }
-        if (raizes == 1) regra.onAllNodes(isRoot())[0].captureRoboImage("build/telas/grande/$nome.png")
-        assertEquals("$nome com a maior letra", "", falhas.distinct().joinToString("\n"))
+        val falhas = linkedSetOf<String>()
+        // Lista comprida só desenha o que está à vista: confere uma altura de tela por vez, do começo ao fim.
+        lista()?.let { inicio -> regra.runOnUiThread { inicio.config[SemanticsActions.ScrollToIndex].action!!.invoke(0) }; regra.waitForIdle() }
+        falhas += daTela()
+        if (regra.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().size == 1) regra.onAllNodes(isRoot())[0].captureRoboImage("build/telas/grande/$nome.png")
+        while (avancar()) falhas += daTela()
+        assertEquals("$nome com a maior letra", "", falhas.joinToString("\n"))
     }
 
-    private fun SemanticsNode.todos(): List<SemanticsNode> = listOf(this) + children.flatMap { it.todos() }
+    private fun daTela(): List<String> = regra.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().flatMap { raiz -> raiz.todos().flatMap { textos(it, raiz) } } +
+        regra.onAllNodes(isRoot()).fetchSemanticsNodes().flatMap { raiz -> raiz.todos().mapNotNull(::semNome) }
+
+    private fun lista(): SemanticsNode? = regra.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().firstOrNull { SemanticsProperties.VerticalScrollAxisRange in it.config }
+
+    /** Rola a lista quase uma tela. Falso quando não há lista ou ela chegou ao fim. */
+    private fun avancar(): Boolean {
+        val lista = lista() ?: return false
+        fun lugar() = lista()!!.config[SemanticsProperties.VerticalScrollAxisRange].value()
+        val antes = lugar()
+        regra.runOnUiThread { lista.config[SemanticsActions.ScrollBy].action!!.invoke(0f, lista.size.height * 0.8f) }
+        regra.waitForIdle()
+        return lugar() != antes
+    }
+
+    /** Só o que está desenhado: a lista guarda, sem mostrar, linhas que saíram da tela para reaproveitar. */
+    private fun SemanticsNode.todos(): List<SemanticsNode> = if (!layoutInfo.isPlaced) emptyList() else listOf(this) + children.flatMap { it.todos() }
 
     private fun textos(no: SemanticsNode, raiz: SemanticsNode): List<String> {
         val desenhos = mutableListOf<TextLayoutResult>()

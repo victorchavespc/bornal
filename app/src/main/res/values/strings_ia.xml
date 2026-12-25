@@ -9,7 +9,8 @@
     <string name="perguntar_nao_ouvi">Não ouvi nada. Tente de novo, mais perto do celular.</string>
     <string name="perguntar_voz_falhou">O reconhecimento de voz do aparelho falhou. Escreva a pergunta.</string>
     <string name="perguntar_sem_idioma">Falta a voz deste idioma no aparelho. Baixe em Configurações do Android, em Reconhecimento de voz no dispositivo.</string>
-    <string name="perguntar_explica">A IA do celular lê os guias, os livros e os seus documentos e responde só com o que está neles. Funciona sem internet.</string>
+    <string name="perguntar_capa">Pergunte sem internet</string>
+    <string name="perguntar_explica">A IA do celular lê os guias, os livros e os seus documentos e responde só com o que está neles.</string>
     <string name="perguntar_exemplos">Exemplos</string>
     <string-array name="perguntas_de_exemplo">
         <item>Quanta água guardar para 4 pessoas?</item>

@@ -1,12 +1,15 @@
 package io.github.victorchavespc.bornal.ui
 
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -14,8 +17,10 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Guardando
@@ -38,56 +43,64 @@ data class DadosEspaco(val usado: Long, val livre: Long, val itens: List<ItemInd
 
 /** Ver o que ocupa espaço, apagar, e mover pacotes entre o celular e um disco USB-C. */
 @Composable
-fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) -> Unit, aoLevar: (ItemIndice, Disco) -> Unit, aoTrazer: (ItemIndice, Disco) -> Unit, aoParar: () -> Unit) =
-    Tela(titulo = stringResource(R.string.espaco_titulo), aoVoltar = aoVoltar) {
-        val contexto = LocalContext.current
-        var apagando by remember { mutableStateOf<ItemIndice?>(null) }
-        val livre = dados.copiando?.parte == null
-        Text(stringResource(R.string.espaco_resumo, contexto.tamanhoLegivel(dados.usado), contexto.tamanhoLegivel(dados.livre)), style = MaterialTheme.typography.titleMedium)
-        if (dados.itens.isEmpty()) Text(stringResource(R.string.espaco_vazio))
+fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) -> Unit, aoLevar: (ItemIndice, Disco) -> Unit, aoTrazer: (ItemIndice, Disco) -> Unit, aoParar: () -> Unit) {
+    val contexto = LocalContext.current
+    var apagando by remember { mutableStateOf<ItemIndice?>(null) }
+    val livre = dados.copiando?.parte == null
+    TelaLista(titulo = stringResource(R.string.espaco_titulo), aoVoltar = aoVoltar, entre = 3.dp) {
+        item {
+            NaLargura {
+                Cartao(stringResource(R.string.espaco_resumo, contexto.tamanhoLegivel(dados.usado), contexto.tamanhoLegivel(dados.livre))) {
+                    if (dados.itens.isEmpty()) Text(stringResource(R.string.espaco_vazio)) else Ocupado(dados.itens.groupBy { it.tipo }.mapValues { (_, itens) -> itens.sumOf { it.tamanho } })
+                }
+            }
+        }
         dados.itens.groupBy { it.tipo }.toSortedMap().forEach { (tipo, itens) ->
-            Parte(stringResource(tipo.nome()) + ", " + contexto.tamanhoLegivel(itens.sumOf { it.tamanho }))
-            itens.sortedByDescending { it.tamanho }.forEach { item ->
-                Cartao(item.nome) {
-                    Text(contexto.tamanhoLegivel(item.tamanho), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Andamento(dados.copiando, item.caminho, aoParar)
-                    if (livre) Row(Modifier.fillMaxWidth()) {
-                        TextButton(onClick = { apagando = item }) { Text(stringResource(R.string.espaco_apagar), color = MaterialTheme.colorScheme.error) }
-                        dados.discos.forEach { (disco) -> TextButton(onClick = { aoLevar(item, disco) }) { Text(stringResource(R.string.espaco_mover)) } }
+            parte(tipo.nome())
+            itemsIndexed(itens.sortedByDescending { it.tamanho }, key = { _, item -> item.caminho }, contentType = { _, _ -> "item" }) { i, item ->
+                NaLargura(Modifier.animateItem()) {
+                    ItemGuardado(item, formaNaLista(i, itens.size), dados.copiando, aoParar) {
+                        if (livre) {
+                            dados.discos.forEach { (disco) -> BotaoLeve(stringResource(R.string.espaco_mover), icone = R.drawable.ic_usb) { aoLevar(item, disco) } }
+                            BotaoLeve(stringResource(R.string.espaco_apagar), perigo = true, icone = R.drawable.ic_apagar) { apagando = item }
+                        }
                     }
                 }
             }
         }
-        if (dados.discos.isEmpty()) Text(stringResource(R.string.espaco_sem_disco), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (dados.discos.isEmpty()) item { NaLargura(Modifier.padding(top = 14.dp)) { Miudo(stringResource(R.string.espaco_sem_disco), R.drawable.ic_usb) } }
         dados.discos.forEach { (disco, itens) ->
-            Parte(stringResource(R.string.espaco_no_disco, disco.nome))
-            Text(stringResource(R.string.espaco_disco_livre, contexto.tamanhoLegivel(disco.livre)), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            itens.filter { la -> dados.itens.none { it.caminho == la.caminho } }.forEach { item ->
-                Cartao(item.nome) {
-                    Text(contexto.tamanhoLegivel(item.tamanho), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Andamento(dados.copiando, item.caminho, aoParar)
-                    if (livre) TextButton(onClick = { aoTrazer(item, disco) }) { Text(stringResource(R.string.espaco_trazer)) }
+            item(contentType = "parte") {
+                NaLargura(Modifier.padding(bottom = 6.dp)) {
+                    Parte(stringResource(R.string.espaco_no_disco, disco.nome))
+                    Text(stringResource(R.string.espaco_disco_livre, contexto.tamanhoLegivel(disco.livre)), Modifier.padding(start = 2.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-        }
-        apagando?.let { item ->
-            AlertDialog(
-                onDismissRequest = { apagando = null }, title = { Text(stringResource(R.string.espaco_apagar_pergunta, item.nome)) },
-                text = { Text(stringResource(R.string.livro_apagar_texto, contexto.tamanhoLegivel(item.tamanho))) },
-                confirmButton = { TextButton(onClick = { apagando = null; aoApagar(item) }) { Text(stringResource(R.string.espaco_apagar), color = MaterialTheme.colorScheme.error) } },
-                dismissButton = { TextButton(onClick = { apagando = null }) { Text(stringResource(R.string.cancelar)) } },
-            )
+            val soLa = itens.filter { la -> dados.itens.none { it.caminho == la.caminho } }
+            itemsIndexed(soLa, contentType = { _, _ -> "item" }) { i, item ->
+                NaLargura { ItemGuardado(item, formaNaLista(i, soLa.size), dados.copiando, aoParar) { if (livre) BotaoLeve(stringResource(R.string.espaco_trazer), icone = R.drawable.ic_baixar) { aoTrazer(item, disco) } } }
+            }
         }
     }
+    apagando?.let { item ->
+        Confirmar(stringResource(R.string.espaco_apagar_pergunta, item.nome), stringResource(R.string.espaco_apagar), { apagando = null }, stringResource(R.string.livro_apagar_texto, contexto.tamanhoLegivel(item.tamanho))) { apagando = null; aoApagar(item) }
+    }
+}
 
 @Composable
-private fun Andamento(copiando: Guardando?, caminho: String, aoParar: () -> Unit) {
-    if (copiando?.chave != caminho) return
-    copiando.parte?.let { parte ->
-        LinearProgressIndicator(progress = { parte }, modifier = Modifier.fillMaxWidth())
-        TextButton(onClick = aoParar) { Text(stringResource(R.string.espaco_cancelar)) }
+private fun ItemGuardado(item: ItemIndice, forma: Shape, copiando: Guardando?, aoParar: () -> Unit, acoes: @Composable () -> Unit) = Surface(Modifier.fillMaxWidth(), forma, MaterialTheme.colorScheme.surfaceContainer) {
+    Column(Modifier.padding(start = 18.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)) {
+        Text(item.nome, Modifier.padding(end = 10.dp), style = MaterialTheme.typography.titleMedium)
+        Text(LocalContext.current.tamanhoLegivel(item.tamanho), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (copiando?.chave == item.caminho) {
+            copiando.parte?.let { parte ->
+                Andamento(parte, Modifier.padding(top = 10.dp, end = 10.dp))
+                BotaoLeve(stringResource(R.string.espaco_cancelar), Modifier.offset(x = (-12).dp), aoTocar = aoParar)
+            }
+            copiando.erro?.let { Text(stringResource(it), Modifier.padding(top = 6.dp, end = 10.dp), color = MaterialTheme.colorScheme.error) }
+        }
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { acoes() }
     }
-    copiando.erro?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
 }
 
 @Composable

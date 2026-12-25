@@ -1,29 +1,28 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.Manifest
-import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,10 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -58,21 +55,21 @@ import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Estoque
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import io.github.victorchavespc.bornal.servicos
-import kotlinx.coroutines.launch
-import kotlinx.serialization.KSerializer
-import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import kotlinx.coroutines.launch
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.Json
 
 /** Guarda o formulário se o Android fechar o app no meio da digitação. */
 private fun <T> guardar(formato: KSerializer<T>) = Saver<T, String>(save = { Json.encodeToString(formato, it) }, restore = { Json.decodeFromString(formato, it) })
 
 @Composable
 private fun Campo(rotulo: Int, valor: String, linhas: Int = 1, tipo: KeyboardType = KeyboardType.Text, modifier: Modifier = Modifier.fillMaxWidth(), aoMudar: (String) -> Unit) =
-    OutlinedTextField(
-        value = valor, onValueChange = aoMudar, label = { Text(stringResource(rotulo)) }, singleLine = linhas == 1, minLines = linhas, modifier = modifier,
-        keyboardOptions = KeyboardOptions(keyboardType = tipo, capitalization = if (tipo == KeyboardType.Text) KeyboardCapitalization.Sentences else KeyboardCapitalization.None),
+    Campo(
+        valor, aoMudar, modifier, stringResource(rotulo), linhas = linhas..if (linhas == 1) 1 else Int.MAX_VALUE,
+        teclas = KeyboardOptions(keyboardType = tipo, capitalization = if (tipo == KeyboardType.Text) KeyboardCapitalization.Sentences else KeyboardCapitalization.None),
     )
 
 /** Lista de nome e telefone que cresce e encolhe. */
@@ -80,25 +77,16 @@ private fun Campo(rotulo: Int, valor: String, linhas: Int = 1, tipo: KeyboardTyp
 private fun CamposDeContato(contatos: List<Contato>, aoMudar: (List<Contato>) -> Unit) {
     contatos.forEachIndexed { i, contato ->
         fun trocar(novo: Contato) = aoMudar(contatos.toMutableList().also { it[i] = novo })
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Campo(R.string.contato_nome, contato.nome) { trocar(contato.copy(nome = it)) }
-                Campo(R.string.contato_telefone, contato.telefone, tipo = KeyboardType.Phone) { trocar(contato.copy(telefone = it)) }
-            }
-            IconButton(onClick = { aoMudar(contatos.filterIndexed { n, _ -> n != i }) }) { Icon(painterResource(R.drawable.ic_apagar), stringResource(R.string.tirar_contato)) }
+        Cartao {
+            Campo(R.string.contato_nome, contato.nome) { trocar(contato.copy(nome = it)) }
+            Campo(R.string.contato_telefone, contato.telefone, tipo = KeyboardType.Phone) { trocar(contato.copy(telefone = it)) }
+            PeDoCartao { BotaoLeve(stringResource(R.string.tirar_contato), perigo = true, icone = R.drawable.ic_apagar) { aoMudar(contatos.filterIndexed { n, _ -> n != i }) } }
         }
     }
-    BotaoContorno(stringResource(R.string.mais_contato)) { aoMudar(contatos + Contato()) }
+    BotaoContorno(stringResource(R.string.mais_contato), icone = R.drawable.ic_mais) { aoMudar(contatos + Contato()) }
 }
 
 private fun List<Contato>.preenchidos() = filter { it.nome.isNotBlank() || it.telefone.isNotBlank() }
-
-@Composable
-fun PerguntaApagar(pergunta: Int, aoFechar: () -> Unit, aoApagar: () -> Unit) = AlertDialog(
-    onDismissRequest = aoFechar, text = { Text(stringResource(pergunta)) },
-    confirmButton = { TextButton(onClick = aoApagar) { Text(stringResource(R.string.notas_apagar)) } },
-    dismissButton = { TextButton(onClick = aoFechar) { Text(stringResource(R.string.cancelar)) } },
-)
 
 // Ficha médica
 
@@ -106,16 +94,18 @@ fun PerguntaApagar(pergunta: Int, aoFechar: () -> Unit, aoApagar: () -> Unit) = 
 fun TelaFichas(fichas: List<Guardado<Ficha>>, aoVoltar: () -> Unit, aoAbrir: (String?) -> Unit) = Tela(
     titulo = stringResource(R.string.ficha_titulo), aoVoltar = aoVoltar, rodape = { BotaoCheio(stringResource(R.string.ficha_nova), icone = R.drawable.ic_mais) { aoAbrir(null) } },
 ) {
-    Text(stringResource(R.string.ficha_explica), color = MaterialTheme.colorScheme.onSurfaceVariant)
-    fichas.sortedBy { it.valor.nome.lowercase() }.forEach { ficha ->
-        Linha(ficha.valor.nome.ifBlank { stringResource(R.string.ficha_sem_nome) }, listOf(ficha.valor.sangue, ficha.valor.alergias).filter(String::isNotBlank).joinToString(", ").ifEmpty { null }, R.drawable.ic_ficha) { aoAbrir(ficha.id) }
+    if (fichas.isEmpty()) Vazio(R.drawable.gravura_socorros, stringResource(R.string.ficha_explica)) else {
+        Fraco(stringResource(R.string.ficha_explica))
+        Grupo { fichas.sortedBy { it.valor.nome.lowercase() }.forEach { ficha ->
+            Linha(ficha.valor.nome.ifBlank { stringResource(R.string.ficha_sem_nome) }, listOf(ficha.valor.sangue, ficha.valor.alergias).filter(String::isNotBlank).joinToString(", ").ifEmpty { null }, R.drawable.ic_ficha, Papel.BARRO) { aoAbrir(ficha.id) }
+        } }
     }
 }
 
 /** Como o socorrista vê: letra grande, o mais urgente primeiro. */
 @Composable
 fun FichaParaLer(ficha: Ficha, aoLigar: (String) -> Unit) {
-    Text(ficha.nome, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+    Text(ficha.nome, style = MaterialTheme.typography.displaySmall)
     if (ficha.nascimento.isNotBlank()) Text(stringResource(R.string.ficha_nasceu, ficha.nascimento), style = MaterialTheme.typography.titleMedium)
     listOf(R.string.ficha_sangue to ficha.sangue, R.string.ficha_alergias to ficha.alergias, R.string.ficha_remedios to ficha.remedios, R.string.ficha_doencas to ficha.doencas, R.string.ficha_observacoes to ficha.observacoes)
         .filter { it.second.isNotBlank() }
@@ -125,7 +115,7 @@ fun FichaParaLer(ficha: Ficha, aoLigar: (String) -> Unit) {
 
 @Composable
 fun TelaVerFicha(ficha: Ficha, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoLigar: (String) -> Unit) = Tela(
-    titulo = stringResource(R.string.ficha_titulo), aoVoltar = aoVoltar, rodape = { BotaoContorno(stringResource(R.string.mudar), aoTocar = aoMudar) },
+    titulo = stringResource(R.string.ficha_titulo), aoVoltar = aoVoltar, rodape = { BotaoContorno(stringResource(R.string.mudar), icone = R.drawable.ic_editar, aoTocar = aoMudar) },
 ) { FichaParaLer(ficha, aoLigar) }
 
 @Composable
@@ -135,25 +125,29 @@ fun TelaMudarFicha(inicial: Ficha, nova: Boolean, aoVoltar: () -> Unit, aoSalvar
     Tela(
         titulo = stringResource(if (nova) R.string.ficha_nova else R.string.ficha_titulo), aoVoltar = aoVoltar,
         rodape = {
-            BotaoCheio(stringResource(R.string.notas_salvar), habilitado = ficha.nome.isNotBlank()) { aoSalvar(ficha.copy(contatos = ficha.contatos.preenchidos())) }
-            if (!nova) BotaoContorno(stringResource(R.string.notas_apagar), perigo = true) { perguntando = true }
+            SalvarOuApagar(ficha.nome.isNotBlank(), if (nova) null else ({ perguntando = true })) { aoSalvar(ficha.copy(contatos = ficha.contatos.preenchidos())) }
         },
     ) {
         Campo(R.string.ficha_nome, ficha.nome) { ficha = ficha.copy(nome = it) }
         Campo(R.string.ficha_nascimento, ficha.nascimento) { ficha = ficha.copy(nascimento = it) }
-        Text(stringResource(R.string.ficha_sangue))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SANGUE.forEach { tipo -> FilterChip(selected = ficha.sangue == tipo, onClick = { ficha = ficha.copy(sangue = if (ficha.sangue == tipo) "" else tipo) }, label = { Text(tipo) }) }
-        }
+        Text(stringResource(R.string.ficha_sangue), Modifier.padding(start = 2.dp), style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { SANGUE.forEach { tipo -> Ficha(tipo, ficha.sangue == tipo) { ficha = ficha.copy(sangue = if (ficha.sangue == tipo) "" else tipo) } } }
         Campo(R.string.ficha_alergias, ficha.alergias, 2) { ficha = ficha.copy(alergias = it) }
         Campo(R.string.ficha_remedios, ficha.remedios, 2) { ficha = ficha.copy(remedios = it) }
         Campo(R.string.ficha_doencas, ficha.doencas, 2) { ficha = ficha.copy(doencas = it) }
         Campo(R.string.ficha_observacoes, ficha.observacoes, 2) { ficha = ficha.copy(observacoes = it) }
         Parte(stringResource(R.string.ficha_contatos))
         CamposDeContato(ficha.contatos) { ficha = ficha.copy(contatos = it) }
-        Interruptor(stringResource(R.string.ficha_bloqueada), ficha.naTelaBloqueada, stringResource(R.string.ficha_bloqueada_texto)) { ficha = ficha.copy(naTelaBloqueada = it) }
+        Grupo { Chave(stringResource(R.string.ficha_bloqueada), stringResource(R.string.ficha_bloqueada_texto), ficha.naTelaBloqueada) { ficha = ficha.copy(naTelaBloqueada = it) } }
     }
-    if (perguntando) PerguntaApagar(R.string.ficha_apagar_pergunta, { perguntando = false }, aoApagar)
+    if (perguntando) Confirmar(stringResource(R.string.ficha_apagar_pergunta), stringResource(R.string.notas_apagar), { perguntando = false }, aoConfirmar = aoApagar)
+}
+
+/** O pé de um formulário. [aoApagar] nulo enquanto não há o que apagar. */
+@Composable
+private fun SalvarOuApagar(pode: Boolean, aoApagar: (() -> Unit)?, aoSalvar: () -> Unit) {
+    val salvar = @Composable { BotaoCheio(stringResource(R.string.notas_salvar), habilitado = pode, icone = R.drawable.ic_certo, aoTocar = aoSalvar) }
+    if (aoApagar == null) salvar() else LadoALado({ BotaoContorno(stringResource(R.string.notas_apagar), perigo = true, icone = R.drawable.ic_apagar, aoTocar = aoApagar) }, salvar)
 }
 
 private val SANGUE = listOf("O+", "O−", "A+", "A−", "B+", "B−", "AB+", "AB−")
@@ -189,17 +183,17 @@ fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar:
     Tela(
         titulo = titulo, aoVoltar = aoVoltar,
         rodape = {
-            if (partes.isEmpty()) BotaoCheio(stringResource(R.string.plano_comecar), aoTocar = aoMudar)
-            else Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.mudar), aoTocar = aoMudar) }
-                Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.plano_enviar), icone = R.drawable.ic_enviar) { aoEnviar(titulo + "\n\n" + partes.joinToString("\n\n") { (nome, valor) -> "$nome\n$valor" }) } }
-            }
+            if (partes.isEmpty()) BotaoCheio(stringResource(R.string.plano_comecar), icone = R.drawable.ic_familia, aoTocar = aoMudar)
+            else LadoALado(
+                { BotaoContorno(stringResource(R.string.mudar), icone = R.drawable.ic_editar, aoTocar = aoMudar) },
+                { BotaoCheio(stringResource(R.string.plano_enviar), icone = R.drawable.ic_enviar) { aoEnviar(titulo + "\n\n" + partes.joinToString("\n\n") { (nome, valor) -> "$nome\n$valor" }) } },
+            )
         },
     ) {
-        if (partes.isEmpty()) Text(stringResource(R.string.plano_vazio), style = MaterialTheme.typography.titleMedium)
+        if (partes.isEmpty()) Vazio(R.drawable.gravura_pessoas, stringResource(R.string.plano_vazio))
         partes.forEach { (nome, valor) -> Cartao(nome) { Text(valor, style = MaterialTheme.typography.titleMedium) } }
-        (listOf(plano.deFora) + plano.pessoas).filter { it.telefone.isNotBlank() }.forEach { BotaoContorno(stringResource(R.string.ligar_para, it.nome.ifBlank { it.telefone })) { aoLigar(it.telefone) } }
-        BotaoContorno(stringResource(R.string.plano_guia), aoTocar = aoGuia)
+        (listOf(plano.deFora) + plano.pessoas).filter { it.telefone.isNotBlank() }.forEach { BotaoContorno(stringResource(R.string.ligar_para, it.nome.ifBlank { it.telefone }), icone = R.drawable.ic_ligar) { aoLigar(it.telefone) } }
+        BotaoContorno(stringResource(R.string.plano_guia), icone = R.drawable.ic_biblioteca, aoTocar = aoGuia)
     }
 }
 
@@ -216,7 +210,7 @@ private fun partesDoPlano(plano: Plano): List<Pair<String, String>> {
 @Composable
 fun TelaMudarPlano(inicial: Plano, aoVoltar: () -> Unit, aoSalvar: (Plano) -> Unit) {
     var plano by rememberSaveable(inicial, stateSaver = guardar(Plano.serializer())) { mutableStateOf(inicial) }
-    Tela(titulo = stringResource(R.string.plano_titulo), aoVoltar = aoVoltar, rodape = { BotaoCheio(stringResource(R.string.notas_salvar)) { aoSalvar(plano.copy(pessoas = plano.pessoas.preenchidos())) } }) {
+    Tela(titulo = stringResource(R.string.plano_titulo), aoVoltar = aoVoltar, rodape = { SalvarOuApagar(true, null) { aoSalvar(plano.copy(pessoas = plano.pessoas.preenchidos())) } }) {
         Campo(R.string.plano_perto, plano.encontroPerto) { plano = plano.copy(encontroPerto = it) }
         Campo(R.string.plano_longe, plano.encontroLonge) { plano = plano.copy(encontroLonge = it) }
         Parte(stringResource(R.string.plano_de_fora))
@@ -254,24 +248,26 @@ fun TelaMantimentos(itens: List<Guardado<Mantimento>>, pessoas: Int, hoje: Long,
     titulo = stringResource(R.string.mantimentos_titulo), aoVoltar = aoVoltar, rodape = { BotaoCheio(stringResource(R.string.mantimentos_novo), icone = R.drawable.ic_mais) { aoAbrir(null) } },
 ) {
     val contas = itens.map { it.valor.item() }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(pluralStringResource(R.plurals.mantimentos_pessoas, pessoas, pessoas), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-        TextButton(onClick = { aoMudarPessoas(pessoas - 1) }, enabled = pessoas > 1) { Text(stringResource(R.string.menos_um), style = MaterialTheme.typography.titleLarge) }
-        TextButton(onClick = { aoMudarPessoas(pessoas + 1) }, enabled = pessoas < 99) { Text(stringResource(R.string.mais_um), style = MaterialTheme.typography.titleLarge) }
+    @Composable fun Dias(nome: Int, dias: Int) = Cartao(stringResource(nome), if (dias < 3) Tom.ERRO else Tom.AVISO) { Text(pluralStringResource(R.plurals.dias, dias, dias), style = MaterialTheme.typography.displaySmall) }
+    LadoALado({ Dias(R.string.mantimentos_agua, Estoque.diasDeAgua(contas, pessoas, hoje)) }, { Dias(R.string.mantimentos_comida, Estoque.diasDeComida(contas, pessoas, hoje)) })
+    Row(Modifier.padding(start = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(pluralStringResource(R.plurals.mantimentos_pessoas, pessoas, pessoas), Modifier.weight(1f).padding(end = 8.dp), style = MaterialTheme.typography.titleLarge)
+        @Composable fun Mudar(sinal: Int, novo: Int) = FilledTonalButton({ aoMudarPessoas(novo) }, Modifier.size(56.dp), novo in 1..99, CircleShape, contentPadding = PaddingValues(0.dp)) { Text(stringResource(sinal), style = MaterialTheme.typography.headlineMedium) }
+        Mudar(R.string.menos_um, pessoas - 1); Spacer(Modifier.width(8.dp)); Mudar(R.string.mais_um, pessoas + 1)
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        listOf(R.string.mantimentos_agua to Estoque.diasDeAgua(contas, pessoas, hoje), R.string.mantimentos_comida to Estoque.diasDeComida(contas, pessoas, hoje)).forEach { (nome, dias) ->
-            Box(Modifier.weight(1f)) {
-                Cartao(stringResource(nome), if (dias < 3) Tom.ERRO else Tom.NEUTRO) { Text(pluralStringResource(R.plurals.dias, dias, dias), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
-            }
-        }
-    }
-    Text(stringResource(R.string.mantimentos_conta), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (itens.isEmpty()) Text(stringResource(R.string.mantimentos_vazio))
-    itens.sortedBy { it.valor.validade ?: Long.MAX_VALUE }.forEach { guardado ->
+    Fraco(stringResource(R.string.mantimentos_conta))
+    if (itens.isEmpty()) Vazio(R.drawable.gravura_comida, stringResource(R.string.mantimentos_vazio))
+    else Grupo { itens.sortedBy { it.valor.validade ?: Long.MAX_VALUE }.forEach { guardado ->
         val m = guardado.valor
-        Linha(m.nome, listOfNotNull(quantidade(m), m.validade?.let { prazo(it, hoje) }, m.lugar.ifBlank { null }).joinToString(" · "), icone(m.tipo)) { aoAbrir(guardado.id) }
-    }
+        Linha(m.nome, listOfNotNull(quantidade(m), m.validade?.let { prazo(it, hoje) }, m.lugar.ifBlank { null }).joinToString(" · "), icone(m.tipo), papel(m.tipo)) { aoAbrir(guardado.id) }
+    } }
+}
+
+private fun papel(tipo: TipoDeMantimento) = when (tipo) {
+    TipoDeMantimento.AGUA -> Papel.RIO
+    TipoDeMantimento.COMIDA -> Papel.MILHO
+    TipoDeMantimento.REMEDIO -> Papel.BARRO
+    TipoDeMantimento.OUTRO -> Papel.MANDACARU
 }
 
 private fun icone(tipo: TipoDeMantimento) = when (tipo) {
@@ -330,19 +326,18 @@ fun TelaMantimento(inicial: Mantimento?, aoVoltar: () -> Unit, aoSalvar: (Mantim
     Tela(
         titulo = stringResource(if (inicial == null) R.string.mantimentos_novo else R.string.mantimentos_titulo), aoVoltar = aoVoltar,
         rodape = {
-            BotaoCheio(stringResource(R.string.notas_salvar), habilitado = quantidade != null && nome.isNotBlank()) {
+            SalvarOuApagar(quantidade != null && nome.isNotBlank(), if (inicial == null) null else ({ perguntando = true })) {
                 val comida = tipo == TipoDeMantimento.COMIDA
                 aoSalvar(Mantimento(nome.trim(), tipo, quantidade!!, alimento.takeIf { comida }, kcal.toIntOrNull()?.takeIf { comida }, validade, lugar.trim()))
             }
-            if (inicial != null) BotaoContorno(stringResource(R.string.notas_apagar), perigo = true) { perguntando = true }
         },
     ) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TipoDeMantimento.entries.forEach { FilterChip(selected = it == tipo, onClick = { tipo = it }, label = { Text(stringResource(nome(it))) }) }
+            TipoDeMantimento.entries.forEach { Ficha(stringResource(nome(it)), it == tipo, icone = icone(it)) { tipo = it } }
         }
         if (tipo == TipoDeMantimento.COMIDA) Box {
-            BotaoContorno(alimento?.nome ?: stringResource(R.string.mantimentos_escolher)) { lista = true }
-            DropdownMenu(lista, { lista = false }) {
+            BotaoContorno(alimento?.nome ?: stringResource(R.string.mantimentos_escolher), icone = R.drawable.ic_comida) { lista = true }
+            DropdownMenu(lista, { lista = false }, shape = MaterialTheme.shapes.medium) {
                 Alimento.entries.forEach { DropdownMenuItem({ Text(it.nome) }, { if (nome.isBlank() || nome == alimento?.nome) nome = it.nome; alimento = it; kcal = ""; lista = false }) }
             }
         }
@@ -350,20 +345,20 @@ fun TelaMantimento(inicial: Mantimento?, aoVoltar: () -> Unit, aoSalvar: (Mantim
         CampoNumero(quanto, stringResource(when (tipo) { TipoDeMantimento.AGUA -> R.string.mantimentos_litros; TipoDeMantimento.COMIDA -> R.string.mantimentos_quilos; else -> R.string.mantimentos_unidades })) { quanto = it }
         if (tipo == TipoDeMantimento.COMIDA) {
             CampoNumero(kcal, stringResource(R.string.mantimentos_kcal)) { kcal = it.filter(Char::isDigit) }
-            Text(alimento?.let { stringResource(R.string.mantimentos_kcal_taco, it.kcal) } ?: stringResource(R.string.mantimentos_kcal_ajuda), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Fraco(alimento?.let { stringResource(R.string.mantimentos_kcal_taco, it.kcal) } ?: stringResource(R.string.mantimentos_kcal_ajuda))
         }
-        BotaoContorno(validade?.let { stringResource(R.string.mantimentos_vence, data(it)) } ?: stringResource(R.string.mantimentos_por_validade)) { calendario = true }
+        BotaoContorno(validade?.let { stringResource(R.string.mantimentos_vence, data(it)) } ?: stringResource(R.string.mantimentos_por_validade), icone = R.drawable.ic_cronometro) { calendario = true }
         Campo(R.string.mantimentos_lugar, lugar) { lugar = it }
     }
     if (calendario) {
         val estado = rememberDatePickerState(initialSelectedDateMillis = validade?.times(DIA))
         DatePickerDialog(
             onDismissRequest = { calendario = false },
-            confirmButton = { TextButton(onClick = { validade = estado.selectedDateMillis?.div(DIA); calendario = false }) { Text(stringResource(R.string.notas_salvar)) } },
-            dismissButton = { TextButton(onClick = { validade = null; calendario = false }) { Text(stringResource(R.string.mantimentos_sem_validade)) } },
+            confirmButton = { BotaoLeve(stringResource(R.string.notas_salvar)) { validade = estado.selectedDateMillis?.div(DIA); calendario = false } },
+            dismissButton = { BotaoLeve(stringResource(R.string.mantimentos_sem_validade)) { validade = null; calendario = false } },
         ) { DatePicker(estado) }
     }
-    if (perguntando) PerguntaApagar(R.string.mantimentos_apagar_pergunta, { perguntando = false }, aoApagar)
+    if (perguntando) Confirmar(stringResource(R.string.mantimentos_apagar_pergunta), stringResource(R.string.notas_apagar), { perguntando = false }, aoConfirmar = aoApagar)
 }
 
 private const val DIA = 86_400_000L

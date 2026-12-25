@@ -3,9 +3,9 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O 0c8aa49 passou em tudo e saiu como 0.1.2.
+1. Versão 0.2.0 (visual novo e fluidez): conferir as fotos e as medidas dos dois emuladores, corrigir o que aparecer e publicar. Ela também serve para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. O usuário instalou no S26 e relatou que o download parava ao sair do app ou apagar a tela: corrigido na 0.1.2, já publicada. Falta ele confirmar no aparelho, com atualização e com mapa. Quando instalar, publicar outra versão com mudança visível, para ver a atualização entrar sozinha.
+3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
@@ -112,6 +112,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Gravar o mesmo arquivo por dois lados ao mesmo tempo vira fila, na classe única de acesso: os dois usavam o mesmo temporário, um tirava o do outro, e a lista de mapas acusava falta de internet.
 - Baixar outros estados é um botão redondo na tela Mapa: com um estado na pasta, o cartão que oferecia mapas some.
 - Android 15 em diante e só 64 bits, a pedido do usuário (25/12/2026): menos código para o que ele não usa, APK 8 MB menor e um jeito do Android 15 de o app já chegar acelerado. Celular mais antigo que receber o app por "Passar adiante" não consegue instalar, e a tela avisa.
+- O Hardtack não tem código nem licença publicados (conferido em 25/12/2026), e sem licença não se copia: dele vieram só ideias de uso, como um passo por vez e o mapa em tela cheia.
+- Visual próprio: gravura de cordel do sertão e costura do bornal. Verde de mandacaru é a cor principal, couro a segunda, e vermelho só em SOCORRO e em ligar. Cada assunto tem a cor de um folheto, e progresso e espera são pontos de costura.
+- Gravuras e ícone do app saem de `scripts/desenhos/gerar.py`, e as letras de `scripts/letras/gerar.py`: Bricolage Grotesque nos títulos e Atkinson Hyperlegible Next nos textos, com o zero sem corte, por causa dos telefones. Não edite os arquivos gerados.
+- As abas ficam numa barra só, fora das telas, que não se refaz a cada troca. Busca, pergunta e ações principais ficam embaixo, ao alcance do polegar.
+- O perfil de compilação vai também dentro do APK (`assets/art-profile`): do Android 15 em diante, o celular já compila o app na instalação e em cada atualização, em vez de esperar uma noite na tomada. Por isso `app/build.gradle.kts` abre o APK pronto e assina de novo, só com a assinatura v2.
+- A tela segue a taxa que o Android escolhe, que é a máxima a cada toque: forçar 120 o tempo todo gastaria bateria sem ganho. No Modo Pane, 60.
+- O Android guarda a aparência escolhida, e a janela já abre nessa cor, sem clarão. Páginas de livro recebem sempre o tema claro, e é o app que as escurece: livro com modo escuro próprio ficava com as cores trocadas.
+- `emulador.sh` mede abertura e quadros da versão publicada e da nova na mesma máquina, com o mesmo passeio: só assim dá para comparar.
 
 ## Fase 0: base
 | Função | Situação |
@@ -171,7 +179,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Mantimentos com validade | parcial: testado sem aparelho; falta conferir no S26 |
 | Respiração guiada | parcial: testado sem aparelho; falta conferir no S26 |
 | Notas | parcial: testado sem aparelho; falta conferir no S26 |
-| Aparência automática, escura, sol forte e vermelha | parcial: testado sem aparelho; falta conferir no S26 |
+| Aparência automática, escura, sol forte e vermelha | parcial: visual novo em todas as telas, testado sem aparelho; falta conferir no S26 |
 | Bloco de Configurações Rápidas, widget e tela bloqueada | parcial: widget e janela testados sem aparelho; falta conferir no S26 com o celular bloqueado |
 
 ## Fase 2: biblioteca, Farol e Passar adiante
@@ -235,9 +243,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
-| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, R8, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa e gasto de bateria; faltam as medidas no S26 |
+| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa e gasto de bateria; faltam as medidas no S26 |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
-| Licenças e créditos | pronto: 24 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
+| Licenças e créditos | pronto: 26 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |
 | PDF dos guias para revisão profissional | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada; entregue ao usuário, falta a revisão |
 | Demais estados do Brasil | parcial: ruas, lugares e caminhos dos 27 estados publicados (3,3 GB), com 2266 hospitais com soro conferidos no CNES; 80 ficam no centro da cidade, com aviso na tela; falta conferir no S26 |

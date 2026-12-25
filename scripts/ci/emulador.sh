@@ -125,6 +125,10 @@ conferir_pasta() { # apk que deve estar guardado nela
 telas() {
   instalar "$APKS/nova/testes.apk"
   instalar "$APKS/nova/app.apk"
+  # Com o perfil embutido, o Android compila o app já na instalação, em vez de esperar uma noite na tomada.
+  compilado="$(adb shell dumpsys package $PACOTE | tr -d '\r' | grep -o 'status=[a-z-]*\] \[reason=[a-z-]*' | head -1)"
+  echo "compilação na instalação: ${compilado:-não sei}"
+  [[ "$compilado" == status=speed-profile* ]] || echo "::warning::O Android API $API não usou o perfil embutido"
   testar SemPermissao
   adb shell am force-stop $PACOTE
   adb shell touch /data/local/tmp/marca; sleep 1
@@ -332,11 +336,27 @@ conferir_depois() {
   adb shell "[ -s $PASTA/mapas/arquivo-da-pessoa.txt ] && [ -s $PASTA/pessoal/copia-pessoal.bornal ]" || falha "A atualização mexeu nos arquivos da pasta"
 }
 
+# As duas versões na mesma máquina, com a mesma pasta: três partidas do zero e o mesmo passeio, com as animações ligadas.
+medir() { # nome
+  local vez
+  for vez in 1 2 3; do
+    adb shell am force-stop $PACOTE; sleep 2
+    adb shell am start -W -n $PACOTE/.MainActivity | tr -d '\r' | awk -v p="$PACOTE/" -v n="$1" '/^Activity:/ { certa = index($2, p) == 1 } /^TotalTime:/ && certa { print "medida " n ": abriu em " $2 " ms" }'
+  done
+  adb shell settings put global animator_duration_scale 1
+  testar Passeia
+  adb shell settings put global animator_duration_scale 0
+  adb shell dumpsys gfxinfo $PACOTE | tr -d '\r' >"$SAIDA/quadros-$1.txt"
+  sed -n "/^Total frames/,/^HISTOGRAM/{/^HISTOGRAM/!s/^/medida $1: /p}" "$SAIDA/quadros-$1.txt" | head -20
+}
+
 atualizar() {
   criar_dados_na_antiga
+  medir antiga
   instalar "$APKS/nova/app.apk"
   [ "$(versao)" = 1001 ] || falha "A versão nova não entrou"
   conferir_depois
+  medir nova
 }
 
 restaurar() {

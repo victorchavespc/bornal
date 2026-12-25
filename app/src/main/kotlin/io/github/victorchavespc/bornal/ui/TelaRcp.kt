@@ -1,32 +1,25 @@
 package io.github.victorchavespc.bornal.ui
 
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
@@ -51,62 +44,42 @@ fun TelaRcp(estado: EstadoRcp, acoes: AcoesRcp) = Tela(
     titulo = stringResource(R.string.rcp_titulo), aoVoltar = acoes.voltar,
     rodape = {
         BotaoSocorro(ligarPara("192"), aoTocar = acoes.ligar)
-        if (estado.momento == null) GrandeBotao(stringResource(R.string.rcp_comecar), aoTocar = acoes.comecar)
-        else GrandeBotao(stringResource(R.string.parar), cheio = false, aoTocar = acoes.parar)
+        if (estado.momento == null) GrandeBotao(stringResource(R.string.rcp_comecar), icone = R.drawable.ic_comecar, aoTocar = acoes.comecar)
+        else GrandeBotao(stringResource(R.string.parar), cheio = false, icone = R.drawable.ic_parar, aoTocar = acoes.parar)
     },
 ) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        Vitima.entries.forEachIndexed { i, vitima ->
-            SegmentedButton(
-                selected = estado.vitima == vitima, onClick = { acoes.escolherVitima(vitima) }, modifier = Modifier.height(52.dp),
-                shape = SegmentedButtonDefaults.itemShape(i, Vitima.entries.size), icon = {},
-            ) {
-                Text(stringResource(when (vitima) { Vitima.ADULTO -> R.string.rcp_adulto; Vitima.CRIANCA -> R.string.rcp_crianca; Vitima.BEBE -> R.string.rcp_bebe }))
-            }
-        }
-    }
-    Row(
-        Modifier.fillMaxWidth().toggleable(value = estado.comSopros, role = Role.Switch, onValueChange = acoes.mudarSopros).padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(end = 12.dp)) {
-            Text(stringResource(R.string.rcp_sopros), style = MaterialTheme.typography.bodyLarge)
-            Text(stringResource(R.string.rcp_sopros_texto), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        Switch(checked = estado.comSopros, onCheckedChange = null)
-    }
+    Seletor(
+        Vitima.entries.map { stringResource(when (it) { Vitima.ADULTO -> R.string.rcp_adulto; Vitima.CRIANCA -> R.string.rcp_crianca; Vitima.BEBE -> R.string.rcp_bebe }) },
+        estado.vitima.ordinal,
+    ) { acoes.escolherVitima(Vitima.entries[it]) }
     if (estado.momento != null) Batida(estado.momento, estado.segundos)
     Text(
         stringResource(when (estado.vitima) { Vitima.ADULTO -> R.string.rcp_como_adulto; Vitima.CRIANCA -> R.string.rcp_como_crianca; Vitima.BEBE -> R.string.rcp_como_bebe }),
-        style = MaterialTheme.typography.titleLarge,
+        Modifier.padding(top = 4.dp), style = MaterialTheme.typography.headlineSmall,
     )
-    if (estado.momento == null) {
-        Text(stringResource(R.string.rcp_quando), style = MaterialTheme.typography.bodyLarge)
-        BotaoContorno(stringResource(R.string.rcp_passos), aoTocar = acoes.passos)
-    }
+    if (estado.momento == null) Text(stringResource(R.string.rcp_quando), style = MaterialTheme.typography.bodyLarge)
+    Cartao { Chave(stringResource(R.string.rcp_sopros), stringResource(R.string.rcp_sopros_texto), estado.comSopros, aoMudar = acoes.mudarSopros) }
+    if (estado.momento == null) BotaoContorno(stringResource(R.string.rcp_passos), icone = R.drawable.ic_lista, aoTocar = acoes.passos)
 }
 
 @Composable
 private fun Batida(momento: RitmoRcp.Momento, segundos: Int) = Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
     val comprimindo = momento as? RitmoRcp.Momento.Comprimir
-    // Alterna de tamanho a cada batida: dá para seguir de longe, sem som.
-    val alvo = when { comprimindo == null -> 1f; comprimindo.numero % 2 == 0 -> 0.86f; else -> 1f }
-    val escala by animateFloatAsState(alvo, label = "batida")
+    val numero = comprimindo?.numero ?: (momento as RitmoRcp.Momento.Respirar).numero
+    // O círculo afunda na batida e volta, como o peito: dá para seguir de longe, sem som.
+    val escala = remember { Animatable(1f) }
+    LaunchedEffect(momento) { escala.snapTo(0.82f); escala.animateTo(1f, tween(if (comprimindo != null) 420 else 900)) }
     val cores = LocalCorDeSocorro.current
     // Cresce com a letra, para a palavra caber dentro.
-    val circulo = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.fontSize.toDp() * 7 }.coerceAtLeast(190.dp)
+    val circulo = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.fontSize.toDp() * 8 }.coerceAtLeast(210.dp)
     // Um leitor de tela falaria por cima do ritmo a cada batida; o som já faz esse papel.
-    Box(
-        Modifier.padding(8.dp).size(circulo).scale(escala).background(if (comprimindo != null) cores.fundo else MaterialTheme.colorScheme.secondaryContainer, CircleShape).clearAndSetSemantics { },
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            val cor = if (comprimindo != null) cores.frente else MaterialTheme.colorScheme.onSecondaryContainer
-            Text(
-                "${comprimindo?.numero ?: (momento as RitmoRcp.Momento.Respirar).numero}",
-                style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Black, color = cor,
-            )
-            Text(stringResource(if (comprimindo != null) R.string.rcp_comprima else R.string.rcp_sopre), style = MaterialTheme.typography.titleLarge, color = cor)
+    AroDeCostura(if (comprimindo != null) numero / 30f else 1f, circulo + 34.dp, Modifier.padding(vertical = 6.dp).clearAndSetSemantics { }, pontos = 30) {
+        Box(Modifier.padding(17.dp).fillMaxSize().graphicsLayer { scaleX = escala.value; scaleY = escala.value }.background(if (comprimindo != null) cores.fundo else MaterialTheme.colorScheme.secondaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                val cor = if (comprimindo != null) cores.frente else MaterialTheme.colorScheme.onSecondaryContainer
+                Text("$numero", style = MaterialTheme.typography.displayLarge, color = cor)
+                Text(stringResource(if (comprimindo != null) R.string.rcp_comprima else R.string.rcp_sopre), style = MaterialTheme.typography.titleLarge, color = cor)
+            }
         }
     }
     val trocar = segundos >= RitmoRcp.TROCA && segundos % RitmoRcp.TROCA < 10

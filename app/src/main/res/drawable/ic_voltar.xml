@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols, do Google, licença Apache 2.0. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24" android:autoMirrored="true">
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M20,12 H5 M11,5 L4,12 L11,19" />
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960"
+    android:autoMirrored="true">
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M326.1,525.5L512.8,712.1Q526.5,725.8 526.1,744.2Q525.7,762.6 512.0,776.3Q498.3,788.9 480,789.3Q461.6,789.7 447.9,776.0L183.9,512.0Q177.2,505.3 174.1,497.1Q171.0,488.9 171.0,480Q171.0,471.0 174.1,462.8Q177.2,454.6 183.9,447.9L448.1,183.7Q461.0,170.7 479.7,170.7Q498.3,170.7 512.0,183.7Q525.7,197.3 525.7,216.1Q525.7,234.9 512.0,248.5L326.1,434.5L762.6,434.5Q781.7,434.5 794.9,447.6Q808.1,460.8 808.1,480Q808.1,499.1 794.9,512.3Q781.7,525.5 762.6,525.5L326.1,525.5Z"/>
 </vector>

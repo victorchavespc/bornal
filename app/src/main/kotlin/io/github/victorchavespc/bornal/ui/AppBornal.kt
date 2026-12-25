@@ -7,13 +7,12 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -21,21 +20,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
@@ -134,7 +129,6 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
             restoreState = true
         }
     }
-    val abas: @Composable (String) -> Unit = { atual -> Abas(atual, trocarAba) }
     // Volta ao mapa que já está aberto por baixo. Trocar de aba traria de volta a própria lista de onde a pessoa saiu.
     val abrirMapa: () -> Unit = {
         if (!navegacao.popBackStack(Rota.MAPA, inclusive = false)) navegacao.navigate(Rota.MAPA) {
@@ -144,19 +138,35 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     }
     val telaPedida by pedida.collectAsStateWithLifecycle()
     LaunchedEffect(telaPedida) { telaPedida?.let { navegacao.navigate(it) { launchSingleTop = true }; pedida.value = null } }
-    NavHost(navegacao, startDestination = inicio) {
+    val entrada by navegacao.currentBackStackEntryAsState()
+    val barra = remember { ControleDaBarra() }
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        CompositionLocalProvider(LocalControleDaBarra provides barra) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
+        val aba = Aba.de(entrada?.destination?.route)
+        BarraDeAbas(aba, barra.recolhida && aba == Aba.MAPA, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
+    }
+}
+
+@Composable
+private fun Telas(navegacao: NavHostController, inicio: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    NavHost(
+        navegacao, startDestination = inicio, modifier = Modifier.fillMaxSize(),
+        enterTransition = Passagens.entrar, exitTransition = Passagens.sair, popEnterTransition = Passagens.voltarEntrando, popExitTransition = Passagens.voltarSaindo,
+    ) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
-        composable(Rota.INICIO) { Inicio(guias, abrir, abrirMapa) { abas(Rota.INICIO) } }
-        composable(Rota.FERRAMENTAS) { TelaFerramentas({ abrir(it.rota) }) { abas(Rota.FERRAMENTAS) } }
+        aba(Aba.KIT) { Inicio(guias, abrir, abrirMapa) }
+        aba(Aba.FERRAMENTAS) { TelaFerramentas { abrir(it.rota) } }
 
-        telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
+        telasDaBiblioteca(voltar, abrir)
         telasDoFarol(voltar, abrir)
         telasDasPessoas(voltar, abrir, abrirMapa)
         telasDaAutonomia(voltar, abrir)
-        telasDoMapa(voltar, abrir, abrirMapa) { abas(Rota.MAPA) }
-        telasDaIa(voltar, abrir) { abas(Rota.PERGUNTAR) }
+        telasDoMapa(voltar, abrir, abrirMapa)
+        telasDaIa(voltar, abrir)
         telasDeSocorro({ guias }, voltar, abrir, sinal = true) { abrir(rotaDoSoro(it)) }
 
         composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
@@ -195,45 +205,6 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
         composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }) }
     }
 }
-
-@Composable
-internal fun Abas(atual: String, aoEscolher: (String) -> Unit) = BoxWithConstraints {
-    val abas = listOf(
-        Triple(Rota.INICIO, stringResource(R.string.aba_kit), R.drawable.ic_kit),
-        Triple(Rota.BIBLIOTECA, stringResource(R.string.aba_biblioteca), R.drawable.ic_biblioteca),
-        Triple(Rota.MAPA, stringResource(R.string.aba_mapa), R.drawable.ic_mapa),
-        Triple(Rota.PERGUNTAR, stringResource(R.string.aba_perguntar), R.drawable.ic_perguntar),
-        Triple(Rota.FERRAMENTAS, stringResource(R.string.aba_ferramentas), R.drawable.ic_ferramentas),
-    )
-    val letra = letraDasAbas(abas.map { it.second }, maxWidth)
-    NavigationBar {
-        abas.forEach { (rota, nome, icone) ->
-            NavigationBarItem(
-                selected = rota == atual, onClick = { if (rota != atual) aoEscolher(rota) },
-                icon = { Icon(painterResource(icone), null) }, label = { Text(nome, style = letra, maxLines = 1, softWrap = false) },
-            )
-        }
-    }
-}
-
-/** A maior letra em que todos os nomes cabem em uma linha: em tela estreita, o mais comprido encostaria na borda. */
-@Composable
-private fun letraDasAbas(nomes: List<String>, largura: Dp): TextStyle {
-    val medidor = rememberTextMeasurer()
-    val medidas = LocalDensity.current
-    val base = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp)
-    return remember(nomes, largura, medidas, base) {
-        with(medidas) {
-            val maior = minOf(12.sp.toPx(), 13.dp.toPx())
-            val cabe = ((largura - ENTRE_ABAS * (nomes.size - 1)) / nomes.size - 6.dp).toPx()
-            val ocupa = nomes.maxOf { medidor.measure(it, base.copy(fontSize = maior.toSp()), softWrap = false, maxLines = 1).size.width }
-            base.copy(fontSize = (maior * minOf(1f, cabe / ocupa)).toSp())
-        }
-    }
-}
-
-/** O espaço que a barra do Material deixa entre uma aba e outra. */
-private val ENTRE_ABAS = 8.dp
 
 private const val LUGARES_NO_INICIO = 5
 
@@ -284,7 +255,7 @@ private fun Preparar(aoContinuar: () -> Unit) {
 }
 
 @Composable
-private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () -> Unit, barra: @Composable () -> Unit) {
+private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
@@ -348,7 +319,6 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             procurarLugares = { servicos.lugares.procurar(it, null, LUGARES_NO_INICIO) },
             abrirLugar = { servicos.mesaDoMapa.mostrar(it); abrirMapa() },
         ),
-        barra,
     )
 }
 

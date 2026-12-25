@@ -1,8 +1,21 @@
+import com.android.apksig.ApkSigner
+import com.android.build.api.artifact.ArtifactTransformationRequest
+import com.android.build.api.artifact.SingleArtifact
+import com.android.tools.profgen.ArtProfileSerializer
+import com.android.tools.profgen.extractProfileAsDm
+import com.android.zipflinger.BytesSource
+import com.android.zipflinger.ZipArchive
+import java.io.ByteArrayOutputStream
 import java.net.URI
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.KeyStore
 import java.security.MessageDigest
+import java.security.PrivateKey
+import java.security.cert.X509Certificate
 import java.util.Properties
+import java.util.zip.Deflater
+import java.util.zip.ZipInputStream
 
 plugins {
     alias(libs.plugins.android.application)
@@ -109,6 +122,53 @@ androidComponents.onVariants { variante ->
         nome.set(mundo.getProperty("nome")); sha256.set(mundo.getProperty("sha256"))
         guardados.set(gradle.gradleUserHomeDir.resolve("bornal").path)
     }, TrazerMundo::destino)
+    if (variante.isMinifyEnabled) {
+        val tarefa = tasks.register<EmbutirPerfil>("perfil${variante.name.replaceFirstChar(Char::uppercase)}")
+        val pedido = variante.artifacts.use(tarefa).wiredWithDirectories(EmbutirPerfil::entrada, EmbutirPerfil::saida).toTransformMany(SingleArtifact.APK)
+        val chave = android.buildTypes.getByName(variante.buildType!!).signingConfig
+        tarefa.configure {
+            this.pedido.set(pedido)
+            assinatura.set(chave?.run { listOf(storeFile!!.path, storeType ?: "PKCS12", storePassword!!, keyAlias!!, keyPassword!!) }.orEmpty())
+        }
+    }
+}
+
+/**
+ * Do Android 15 em diante, o sistema compila já na instalação as partes que este perfil aponta, venha o APK de onde vier: loja, navegador ou outro celular.
+ * O plugin do Android só põe no APK o perfil antigo, que só vale depois de o app abrir e o celular passar uma noite na tomada. A cada versão nova, tudo de novo.
+ */
+abstract class EmbutirPerfil : DefaultTask() {
+    @get:InputDirectory abstract val entrada: DirectoryProperty
+    @get:OutputDirectory abstract val saida: DirectoryProperty
+    @get:Internal abstract val pedido: Property<ArtifactTransformationRequest<EmbutirPerfil>>
+    /** Arquivo, tipo, senha, nome e senha da chave. Vazia: o APK sai sem assinatura, como entrou. */
+    @get:Internal abstract val assinatura: ListProperty<String>
+
+    @TaskAction fun embutir() = pedido.get().submit(this) { feito ->
+        val pronto = saida.file(File(feito.outputFile).name).get().asFile
+        val semAssinar = File(temporaryDir, pronto.name)
+        File(feito.outputFile).copyTo(semAssinar, overwrite = true)
+        ZipArchive(semAssinar.toPath()).use { it.add(BytesSource(perfil(semAssinar), "assets/art-profile/baseline.prof", Deflater.BEST_COMPRESSION)) }
+        if (assinatura.get().isEmpty()) semAssinar.copyTo(pronto, overwrite = true) else assinar(semAssinar, pronto)
+        semAssinar.delete()
+        pronto
+    }
+
+    /** O mesmo perfil que já está no APK, escrito do jeito que o Android 12 em diante lê. */
+    private fun perfil(apk: File): ByteArray {
+        val pacote = ByteArrayOutputStream().also { extractProfileAsDm(apk, ArtProfileSerializer.V0_1_5_S, ArtProfileSerializer.METADATA_0_0_2, it) }
+        return ZipInputStream(pacote.toByteArray().inputStream()).use { zip ->
+            generateSequence { zip.nextEntry }.first { it.name == "primary.prof" }
+            zip.readBytes()
+        }
+    }
+
+    private fun assinar(apk: File, pronto: File) {
+        val (arquivo, tipo, senha, nome, senhaDaChave) = assinatura.get()
+        val guarda = KeyStore.getInstance(tipo).apply { File(arquivo).inputStream().use { load(it, senha.toCharArray()) } }
+        val quem = ApkSigner.SignerConfig.Builder(nome, guarda.getKey(nome, senhaDaChave.toCharArray()) as PrivateKey, guarda.getCertificateChain(nome).map { it as X509Certificate }).build()
+        ApkSigner.Builder(listOf(quem)).setInputApk(apk).setOutputApk(pronto).setMinSdkVersion(35).setV1SigningEnabled(false).setV2SigningEnabled(true).setV3SigningEnabled(false).build().sign()
+    }
 }
 
 /** O mapa-múndi não fica no repositório: vem da Release "mapas", com SHA-256 conferido, e é guardado para as próximas compilações. */

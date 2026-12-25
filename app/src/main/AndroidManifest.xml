@@ -75,6 +75,7 @@
         android:name=".BornalApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/regras_de_extracao"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_bornal"
         android:label="@string/app_nome"

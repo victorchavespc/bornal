@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feito por scripts/desenhos/gerar.py: mude o desenho lá. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
+    android:width="412dp" android:height="176dp" android:viewportWidth="412" android:viewportHeight="176" tools:ignore="VectorPath,VectorRaster">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M174.5,59.1L176.3,59.8L178.1,58.8L181.1,55.7L185,52.8L181.2,52.9L177.5,56.7L176,57.7L174.7,57L171.6,54.1L167.8,54.6L171.7,56.4zM198.2,73.3L199.6,72.6L201.7,70.3L204.6,68.2L201.8,68.3L199.1,71L198,71.8L197,71.3L194.8,69.1L192,69.5L194.9,70.8L196.9,72.8zM150,75.8L149.1,75.2L146.8,72.9L144.5,72.8L146.9,74.6L148.7,76.5L149.8,77.1L150.9,76.7L152.6,75L155,73.9L152.7,73.6L150.8,75.4z" />
+</vector>

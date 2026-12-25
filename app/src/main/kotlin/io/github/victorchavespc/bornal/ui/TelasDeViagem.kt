@@ -1,18 +1,18 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.telephony.TelephonyManager
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
@@ -36,9 +35,9 @@ import io.github.victorchavespc.bornal.nucleo.Idioma
 import io.github.victorchavespc.bornal.nucleo.PaisDeViagem
 import io.github.victorchavespc.bornal.nucleo.semAcento
 import io.github.victorchavespc.bornal.servicos
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.Locale
 
 @Composable
 fun <T> lerDosAssets(arquivo: String, ler: (String) -> T): T? {
@@ -53,24 +52,26 @@ fun TelaFrases(idiomas: List<Idioma>, escolhido: String, aoVoltar: () -> Unit, a
     val idioma = idiomas.firstOrNull { it.codigo == escolhido } ?: idiomas[1]
     var aberto by remember { mutableStateOf(false) }
     var semVoz by remember(idioma) { mutableStateOf(false) }
-    Tela(titulo = stringResource(R.string.frases_titulo), aoVoltar = aoVoltar) {
-        Box {
-            BotaoContorno(stringResource(R.string.frases_idioma, idioma.nome)) { aberto = true }
-            DropdownMenu(aberto, { aberto = false }) { (idiomas - portugues).sortedBy { it.nome.semAcento() }.forEach { DropdownMenuItem({ Text(it.nome) }, { aoEscolher(it.codigo); aberto = false }) } }
-        }
-        Text(stringResource(R.string.frases_nao_revisadas), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (semVoz) Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.frases_sem_voz, idioma.nome)) }
-        portugues.frases.zip(idioma.frases).forEach { (nossa, deles) ->
-            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clickable { aoMostrar(idioma, deles) }.padding(vertical = 8.dp)) {
-                Text(nossa, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(deles, Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleLarge.deQualquerLado())
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                    Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.frases_falar)) { semVoz = !aoFalar(idioma, deles) } }
-                    Box(Modifier.weight(1f)) { BotaoContorno(stringResource(R.string.frases_mostrar)) { aoMostrar(idioma, deles) } }
+    val pares = portugues.frases.zip(idioma.frases)
+    TelaLista(stringResource(R.string.frases_titulo), aoVoltar) {
+        item { NaLargura { Box {
+            BotaoContorno(stringResource(R.string.frases_idioma, idioma.nome), icone = R.drawable.ic_mundo) { aberto = true }
+            DropdownMenu(aberto, { aberto = false }, shape = MaterialTheme.shapes.medium) { (idiomas - portugues).sortedBy { it.nome.semAcento() }.forEach { DropdownMenuItem({ Text(it.nome) }, { aoEscolher(it.codigo); aberto = false }) } }
+        } } }
+        if (semVoz) item { NaLargura { Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.frases_sem_voz, idioma.nome)) } } }
+        items(pares) { (nossa, deles) ->
+            NaLargura { Surface({ aoMostrar(idioma, deles) }, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
+                Column(Modifier.padding(start = 18.dp, top = 14.dp, end = 10.dp, bottom = 4.dp)) {
+                    Text(nossa, Modifier.padding(end = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(deles, Modifier.fillMaxWidth().padding(top = 2.dp, end = 8.dp), style = MaterialTheme.typography.titleLarge.deQualquerLado())
+                    PeDoCartao {
+                        BotaoLeve(stringResource(R.string.frases_falar), icone = R.drawable.ic_voz) { semVoz = !aoFalar(idioma, deles) }
+                        BotaoLeve(stringResource(R.string.frases_mostrar), icone = R.drawable.ic_letra) { aoMostrar(idioma, deles) }
+                    }
                 }
-            }
-            HorizontalDivider()
+            } }
         }
+        item { NaLargura { Miudo(stringResource(R.string.frases_nao_revisadas)) } }
     }
 }
 
@@ -80,7 +81,7 @@ private fun TextStyle.deQualquerLado() = copy(textDirection = TextDirection.Cont
 /** A frase sozinha, enorme, para virar o celular para a outra pessoa. */
 @Composable
 fun TelaFraseGrande(frase: String, aoVoltar: () -> Unit) = Tela(titulo = stringResource(R.string.frases_titulo), aoVoltar = aoVoltar) {
-    Text(frase, Modifier.fillMaxWidth().padding(vertical = 24.dp), style = MaterialTheme.typography.displayMedium.deQualquerLado(), fontWeight = FontWeight.Bold)
+    Text(frase, Modifier.fillMaxWidth().padding(vertical = 24.dp), style = MaterialTheme.typography.displayMedium.deQualquerLado())
 }
 
 @Composable
@@ -102,23 +103,30 @@ fun UsarFrases(aoVoltar: () -> Unit) {
 }
 
 @Composable
-fun TelaTelefones(paises: List<PaisDeViagem>, aqui: String?, aoVoltar: () -> Unit, aoLigar: (String) -> Unit) = Tela(titulo = stringResource(R.string.telefones_titulo), aoVoltar = aoVoltar) {
+fun TelaTelefones(paises: List<PaisDeViagem>, aqui: String?, aoVoltar: () -> Unit, aoLigar: (String) -> Unit) {
     val idioma = LocalLocale.current.platformLocale
     val nomes = remember(paises, idioma) { paises.map { it to nomeDoPais(it.codigo, idioma) }.sortedBy { it.second.semAcento() } }
     var consulta by rememberSaveable { mutableStateOf("") }
     var aberto by rememberSaveable { mutableStateOf(aqui) }
-    Text(stringResource(R.string.telefones_brasil), style = MaterialTheme.typography.titleMedium)
-    OutlinedTextField(value = consulta, onValueChange = { consulta = it }, label = { Text(stringResource(R.string.telefones_procurar)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
     val procurado = consulta.semAcento().trim()
-    val lista = nomes.filter { procurado.isEmpty() || it.second.semAcento().contains(procurado) }.sortedByDescending { it.first.codigo == aqui }
-    if (lista.isEmpty()) Text(stringResource(R.string.telefones_nada))
-    lista.forEach { (pais, nome) ->
-        if (pais.codigo == aberto || lista.size == 1) Cartao(nome, Tom.AVISO) {
-            if (pais.codigo == aqui) Text(stringResource(R.string.telefones_aqui))
-            NumerosDoPais(pais, aoLigar)
-        } else Text(nome, Modifier.fillMaxWidth().clickable { aberto = pais.codigo }.padding(vertical = 10.dp), style = MaterialTheme.typography.titleMedium)
+    val lista = remember(nomes, procurado) { nomes.filter { procurado.isEmpty() || it.second.semAcento().contains(procurado) }.sortedByDescending { it.first.codigo == aqui } }
+    TelaLista(stringResource(R.string.telefones_titulo), aoVoltar, entre = 3.dp) {
+        item { NaLargura { Text(stringResource(R.string.telefones_brasil), style = MaterialTheme.typography.titleMedium) } }
+        item { NaLargura(Modifier.padding(vertical = 9.dp)) { CampoDeBusca(consulta, stringResource(R.string.telefones_procurar)) { consulta = it } } }
+        if (lista.isEmpty()) item { NaLargura { Vazio(R.drawable.gravura_pombo, stringResource(R.string.telefones_nada)) } }
+        itemsIndexed(lista, { _, (pais, _) -> pais.codigo }, { _, (pais, _) -> pais.codigo == aberto }) { i, (pais, nome) ->
+            fun abre(n: Int) = lista.getOrNull(n).let { it == null || it.first.codigo == aberto }
+            NaLargura(Modifier.animateItem()) {
+                if (pais.codigo == aberto || lista.size == 1) Column(Modifier.padding(vertical = 6.dp)) {
+                    Cartao(nome, Tom.AVISO) {
+                        if (pais.codigo == aqui) Text(stringResource(R.string.telefones_aqui))
+                        NumerosDoPais(pais, aoLigar)
+                    }
+                } else Linha(nome, forma = formaEntre(abre(i - 1), abre(i + 1))) { aberto = pais.codigo }
+            }
+        }
+        item { NaLargura(Modifier.padding(top = 12.dp)) { Fontes(R.string.fonte_fcdo) } }
     }
-    Fontes(R.string.fonte_fcdo)
 }
 
 @Composable

@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal
 
+import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -10,6 +11,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -74,7 +76,7 @@ abstract class Janela : ComponentActivity() {
         setContent {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
             val pane by servicos.pane.estado.collectAsStateWithLifecycle()
-            LaunchedEffect(aparencia, pane.ligado) { aplicar(aparencia, pane.ligado) }
+            LaunchedEffect(aparencia, pane.ligado, isSystemInDarkTheme()) { aplicar(aparencia, pane.ligado) }
             CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { Conteudo() } }
         }
     }
@@ -88,6 +90,15 @@ abstract class Janela : ComponentActivity() {
             else -> SystemBarStyle.dark(claro)
         }
         enableEdgeToEdge(barra, barra)
+        // O Android guarda esta escolha: da próxima vez a janela já abre na cor certa, sem clarão.
+        getSystemService(UiModeManager::class.java).setApplicationNightMode(
+            when (aparencia) {
+                Aparencia.AUTOMATICA -> UiModeManager.MODE_NIGHT_AUTO
+                Aparencia.SOL_FORTE -> UiModeManager.MODE_NIGHT_NO
+                else -> UiModeManager.MODE_NIGHT_YES
+            },
+        )
+        window.setBackgroundDrawableResource(R.color.fundo_abertura)
         window.attributes = window.attributes.apply {
             screenBrightness = when (aparencia) {
                 Aparencia.SOL_FORTE -> 1f

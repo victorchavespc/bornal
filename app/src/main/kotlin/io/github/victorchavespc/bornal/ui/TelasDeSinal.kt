@@ -12,10 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -33,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -44,41 +43,36 @@ import io.github.victorchavespc.bornal.nucleo.LeitorDeToques
 import io.github.victorchavespc.bornal.nucleo.Morse
 import io.github.victorchavespc.bornal.servicos
 
-/** Opção com chave, usada nas ferramentas. */
-@Composable
-fun Interruptor(titulo: String, ligado: Boolean, texto: String? = null, aoMudar: (Boolean) -> Unit) = Row(
-    Modifier.fillMaxWidth().toggleable(value = ligado, role = Role.Switch, onValueChange = aoMudar).padding(vertical = 8.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    androidx.compose.foundation.layout.Column(Modifier.weight(1f).padding(end = 12.dp)) {
-        Text(titulo, style = MaterialTheme.typography.bodyLarge)
-        if (texto != null) Text(texto, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-    Switch(checked = ligado, onCheckedChange = null)
-}
-
 data class EstadoLanterna(val existe: Boolean, val niveis: Int, val modo: Lanterna.Modo?)
 
 @Composable
 fun TelaLanterna(estado: EstadoLanterna, aoVoltar: () -> Unit, aoLigar: (Lanterna.Modo) -> Unit, aoDesligar: () -> Unit, aoMudarForca: (Float) -> Unit, aoUsarTela: (Color) -> Unit) =
     Tela(titulo = stringResource(R.string.lanterna_titulo), aoVoltar = aoVoltar) {
         if (estado.existe) {
-            listOf(Lanterna.Modo.FIXA to R.string.lanterna_luz, Lanterna.Modo.SOS to R.string.lanterna_sos, Lanterna.Modo.ESTROBO to R.string.lanterna_estrobo).forEach { (modo, nome) ->
-                val ligado = estado.modo == modo
-                GrandeBotao(if (ligado) stringResource(R.string.desligar_nome, stringResource(nome)) else stringResource(nome), cheio = ligado) { if (ligado) aoDesligar() else aoLigar(modo) }
-            }
+            @Composable fun nome(modo: Lanterna.Modo, nome: Int) = stringResource(nome).let { if (estado.modo == modo) stringResource(R.string.desligar_nome, it) else it }
+            fun mudar(modo: Lanterna.Modo) = if (estado.modo == modo) aoDesligar() else aoLigar(modo)
+            Disco(nome(Lanterna.Modo.FIXA, R.string.lanterna_luz), R.drawable.ic_lanterna, estado.modo == Lanterna.Modo.FIXA) { mudar(Lanterna.Modo.FIXA) }
             if (estado.niveis > 1) {
                 var forca by rememberSaveable { mutableFloatStateOf(1f) }
-                Text(stringResource(R.string.lanterna_forca))
-                Slider(value = forca, onValueChange = { forca = it; aoMudarForca(it) })
+                val intensidade = stringResource(R.string.lanterna_forca)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(intensidade, Modifier.padding(end = 14.dp), style = MaterialTheme.typography.titleSmall)
+                    Regua(forca, intensidade, Modifier.weight(1f)) { forca = it; aoMudarForca(it) }
+                }
             }
-            Text(stringResource(R.string.lanterna_aviso), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LadoALado(
+                { Placa(nome(Lanterna.Modo.SOS, R.string.lanterna_sos), R.drawable.ic_sos, estado.modo == Lanterna.Modo.SOS) { mudar(Lanterna.Modo.SOS) } },
+                { Placa(nome(Lanterna.Modo.ESTROBO, R.string.lanterna_estrobo), R.drawable.ic_raio, estado.modo == Lanterna.Modo.ESTROBO) { mudar(Lanterna.Modo.ESTROBO) } },
+            )
+            Fraco(stringResource(R.string.lanterna_aviso))
         } else {
             Text(stringResource(R.string.lanterna_sem_flash))
         }
         Parte(stringResource(R.string.lanterna_tela))
-        BotaoContorno(stringResource(R.string.lanterna_tela_branca)) { aoUsarTela(Color.White) }
-        BotaoContorno(stringResource(R.string.lanterna_tela_vermelha)) { aoUsarTela(Color.Red) }
+        Grupo {
+            Linha(stringResource(R.string.lanterna_tela_branca), icone = R.drawable.ic_sol) { aoUsarTela(Color.White) }
+            Linha(stringResource(R.string.lanterna_tela_vermelha), icone = R.drawable.ic_noite) { aoUsarTela(Color.Red) }
+        }
     }
 
 /** A tela inteira acesa; um toque em qualquer lugar apaga. */
@@ -114,15 +108,16 @@ private fun BrilhoMaximo() {
 
 @Composable
 fun TelaApito(tocando: Apito?, aoVoltar: () -> Unit, aoTocar: (Apito) -> Unit, aoParar: () -> Unit) = Tela(titulo = stringResource(R.string.apito_titulo), aoVoltar = aoVoltar) {
-    listOf(
-        Triple(Apito.SOCORRO, R.string.apito_socorro, R.string.apito_socorro_texto), Triple(Apito.MONTANHA, R.string.apito_montanha, R.string.apito_montanha_texto),
-        Triple(Apito.SIRENE, R.string.apito_sirene, null), Triple(Apito.CONTINUO, R.string.apito_continuo, null),
-    ).forEach { (tipo, nome, texto) ->
-        val este = tocando == tipo
-        GrandeBotao(if (este) stringResource(R.string.desligar_nome, stringResource(nome)) else stringResource(nome), cheio = este) { if (este) aoParar() else aoTocar(tipo) }
-        if (texto != null) Text(stringResource(texto), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    @Composable fun nome(tipo: Apito, nome: Int) = stringResource(nome).let { if (tocando == tipo) stringResource(R.string.desligar_nome, it) else it }
+    fun mudar(tipo: Apito) = if (tocando == tipo) aoParar() else aoTocar(tipo)
+    Disco(nome(Apito.SOCORRO, R.string.apito_socorro), R.drawable.ic_apito, tocando == Apito.SOCORRO) { mudar(Apito.SOCORRO) }
+    Text(stringResource(R.string.apito_socorro_texto), Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    Grupo(Modifier.padding(top = 8.dp)) {
+        listOf(Triple(Apito.MONTANHA, R.string.apito_montanha, R.string.apito_montanha_texto), Triple(Apito.SIRENE, R.string.apito_sirene, null), Triple(Apito.CONTINUO, R.string.apito_continuo, null)).forEach { (tipo, nome, texto) ->
+            LinhaDeTocar(nome(tipo, nome), texto?.let { stringResource(it) }, tocando == tipo) { mudar(tipo) }
+        }
     }
-    Text(stringResource(R.string.apito_aviso), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Fraco(stringResource(R.string.apito_aviso))
 }
 
 @Composable
@@ -145,32 +140,38 @@ fun TelaMorse(transmitindo: Boolean, temLuz: Boolean, acoes: AcoesMorse) {
     val codigo = remember(texto) { Morse.codificar(texto) }
     Tela(titulo = stringResource(R.string.morse_titulo), aoVoltar = acoes.voltar) {
         Parte(stringResource(R.string.morse_enviar))
-        OutlinedTextField(value = texto, onValueChange = { texto = it }, label = { Text(stringResource(R.string.morse_texto)) }, modifier = Modifier.fillMaxWidth())
-        Text(codigo.replace('.', '•').replace('-', '—'), style = MaterialTheme.typography.titleLarge, fontFamily = FontFamily.Monospace)
-        if (temLuz) Interruptor(stringResource(R.string.morse_luz), luz) { luz = it }
-        Interruptor(stringResource(R.string.morse_som), som) { som = it }
-        Interruptor(stringResource(R.string.morse_repetir), repetir) { repetir = it }
-        if (transmitindo) GrandeBotao(stringResource(R.string.parar), cheio = false, aoTocar = acoes.parar)
-        else GrandeBotao(stringResource(R.string.morse_transmitir), habilitado = codigo.isNotEmpty() && (luz || som)) { acoes.transmitir(texto, luz, som, repetir) }
+        Campo(texto, { texto = it }, rotulo = stringResource(R.string.morse_texto), linhas = 1..4, teclas = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences))
+        Text(codigo.replace('.', '•').replace('-', '—'), Modifier.padding(horizontal = 4.dp), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.headlineSmall, fontFamily = FontFamily.Monospace)
+        Grupo {
+            if (temLuz) Chave(stringResource(R.string.morse_luz), null, luz) { luz = it }
+            Chave(stringResource(R.string.morse_som), null, som) { som = it }
+            Chave(stringResource(R.string.morse_repetir), null, repetir) { repetir = it }
+        }
+        if (transmitindo) GrandeBotao(stringResource(R.string.parar), cheio = false, icone = R.drawable.ic_parar, aoTocar = acoes.parar)
+        else GrandeBotao(stringResource(R.string.morse_transmitir), habilitado = codigo.isNotEmpty() && (luz || som), icone = R.drawable.ic_morse) { acoes.transmitir(texto, luz, som, repetir) }
 
         Parte(stringResource(R.string.morse_ler))
-        Text(stringResource(R.string.morse_ler_texto), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Fraco(stringResource(R.string.morse_ler_texto))
+        var apertado by remember { mutableStateOf(false) }
+        val cores = MaterialTheme.colorScheme
         Box(
-            Modifier.fillMaxWidth().height(160.dp).background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large).pointerInput(Unit) {
+            Modifier.fillMaxWidth().height(180.dp).background(if (apertado) cores.secondary else cores.secondaryContainer, MaterialTheme.shapes.extraLarge).pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown()
+                    apertado = true
                     val inicio = SystemClock.elapsedRealtime()
                     waitForUpOrCancellation()
+                    apertado = false
                     leitor.toque(inicio, SystemClock.elapsedRealtime())
                     lido = leitor.sinais() to leitor.texto()
                 }
             },
             contentAlignment = Alignment.Center,
-        ) { Text(stringResource(R.string.morse_toque_aqui), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.titleLarge) }
-        if (lido.first.isNotEmpty()) {
+        ) { Text(stringResource(R.string.morse_toque_aqui), color = if (apertado) cores.onSecondary else cores.onSecondaryContainer, style = MaterialTheme.typography.headlineSmall) }
+        if (lido.first.isNotEmpty()) Cartao {
             Text(lido.second, style = MaterialTheme.typography.headlineMedium)
             Text(lido.first.replace('.', '•').replace('-', '—'), fontFamily = FontFamily.Monospace)
-            BotaoContorno(stringResource(R.string.morse_limpar)) { leitor.limpar(); lido = "" to "" }
+            PeDoCartao { BotaoLeve(stringResource(R.string.morse_limpar), icone = R.drawable.ic_apagar) { leitor.limpar(); lido = "" to "" } }
         }
     }
 }

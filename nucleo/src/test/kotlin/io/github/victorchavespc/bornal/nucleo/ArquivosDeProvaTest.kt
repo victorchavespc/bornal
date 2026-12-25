@@ -14,7 +14,7 @@ class ArquivosDeProvaTest {
 
     @Test fun livroPdfEProjeto() {
         val guias = javaClass.getResourceAsStream("/livro/guias.glass")!!.use { it.readBytes() }
-        val livro = LivroDeProva.montar(linkedMapOf("Água_potável" to "Ferva a água. <a href=\"Abrigo\">Ir ao abrigo</a>", "Abrigo" to "Folhas secas. <a href=\"https://example.com/fora\">Link de fora</a>", "cascavel" to "Serpente com chocalho.", "Rede" to TENTA_SAIR), guias)
+        val livro = LivroDeProva.montar(linkedMapOf("Água_potável" to "Ferva a água. <a href=\"Abrigo\">Ir ao abrigo</a>", "Abrigo" to "$ESCURO_PROPRIO Folhas secas. <a href=\"https://example.com/fora\">Link de fora</a>", "cascavel" to "Serpente com chocalho.", "Rede" to TENTA_SAIR), guias)
         File(pasta, "prova.zim").writeBytes(livro)
         Zim(BytesNaMemoria(livro)).use { assertTrue(it.integro()) }
 
@@ -51,6 +51,9 @@ class ArquivosDeProvaTest {
     private companion object {
         /** De propósito: tudo o que uma página pode usar para falar com fora. A porta é vigiada pelo teste no aparelho. */
         const val FORA = "127.0.0.1:38917"
+        /** Página com modo escuro próprio: o app já escurece a página, e os dois juntos trocariam as cores. */
+        const val ESCURO_PROPRIO = "<style>@media (prefers-color-scheme: dark){html{background:#00f}}</style>"
+
         val TENTA_SAIR = """
             <link rel="preconnect" href="https://$FORA"><link rel="prefetch" href="https://$FORA/a"><link rel="stylesheet" href="https://$FORA/b.css">
             <img src="https://$FORA/c.png" alt=""><img src="http://$FORA/d.png" alt=""><iframe src="https://$FORA/e" width="1" height="1"></iframe>

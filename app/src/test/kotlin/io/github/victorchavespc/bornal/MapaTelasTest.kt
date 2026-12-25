@@ -11,7 +11,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
@@ -19,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -240,7 +243,8 @@ class MapaTelasTest {
         mostrar("soro") { TelaPerto(dados, AcoesPerto(escolherSoro = { tipo = it })) }
         regra.onNodeWithText("Coral").performScrollTo().performClick()
         assertEquals(TipoDeSoro.CORAL, tipo)
-        regra.onNodeWithText("Lista do Ministério da Saúde com data de 31/08/2026. Posições pelo CNES, pelo OpenStreetMap ou pelo endereço.").performScrollTo().assertIsDisplayed()
+        val fonte = "Lista do Ministério da Saúde com data de 31/08/2026. Posições pelo CNES, pelo OpenStreetMap ou pelo endereço."
+        regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(fonte)); regra.onNodeWithText(fonte).assertIsDisplayed()
     }
 
     @Test fun maisPertoSemPosicao() {

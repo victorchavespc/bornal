@@ -87,6 +87,16 @@ licença: apache
 Tink, do Google. Licença Apache 2.0. Traz dentro a Protocol Buffers, também do Google.
 licença: tink
 
+# Letra dos títulos
+Bricolage Grotesque, de Mathieu Triay e colaboradores. SIL Open Font License 1.1. Aqui, só com os sinais que o app usa.
+https://github.com/ateliertriay/bricolage
+licença: bricolage
+
+# Letra dos textos
+Atkinson Hyperlegible Next, dos autores do projeto, para o Braille Institute. SIL Open Font License 1.1. Aqui o zero foi redesenhado sem o corte no meio, para os telefones ficarem claros.
+https://github.com/googlefonts/atkinson-hyperlegible-next
+licença: atkinson
+
 # Ícones
 Material Symbols, do Google. Licença Apache 2.0.
 licença: apache

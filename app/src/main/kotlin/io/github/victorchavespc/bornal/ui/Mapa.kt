@@ -17,9 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,10 +58,12 @@ import io.github.victorchavespc.bornal.nucleo.semAcento
 import io.github.victorchavespc.bornal.servicos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
 import java.io.IOException
 import java.text.SimpleDateFormat
@@ -114,7 +118,8 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
     val mesa = servicos.mesaDoMapa
     val navegador = servicos.navegador
     val escopo = rememberCoroutineScope()
-    val controle = remember { ControleDoMapa() }
+    val densidade = LocalDensity.current.density
+    val controle = remember { ControleDoMapa(densidade) }
     val (local, pedirLocal) = lembrarLocal()
     val posicao = local.posicao
     val mapas by servicos.mapas.naPasta.collectAsStateWithLifecycle()
@@ -157,11 +162,18 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
         val alvo = destino ?: return@LaunchedEffect
         if (posicao != null) planejar(posicao.lugar, alvo) else if (!local.permitida) pedirLocal()
     }
-    LaunchedEffect(viagem?.rota, viagem?.andando) { viagem?.takeIf { !it.andando && !it.chegou }?.rota?.let { controle.enquadrar(it.pontos) } }
+    // O que deve aparecer inteiro. Os cartões mudam de altura logo depois do pedido, e o quadro se ajeita com eles.
+    var emFoco by remember { mutableStateOf<List<Lugar>>(emptyList()) }
+    LaunchedEffect(emFoco) {
+        if (emFoco.isEmpty()) return@LaunchedEffect
+        withTimeoutOrNull(ESPERA_DOS_CARTOES) { snapshotFlow { controle.coberto }.filterNotNull().collect { controle.enquadrar(emFoco) } }
+        emFoco = emptyList()
+    }
+    LaunchedEffect(viagem?.rota, viagem?.andando) { emFoco = viagem?.takeIf { !it.andando && !it.chegou }?.rota?.pontos.orEmpty() }
     LaunchedEffect(olhar) {
         if (olhar.isEmpty()) return@LaunchedEffect
         seguindo = false
-        if (olhar.size == 1) controle.irPara(olhar.first(), 15.0) else controle.enquadrar(olhar)
+        emFoco = olhar
         mesa.olhar.value = emptyList()
     }
     val guiado = viagem?.takeIf { it.andando }
@@ -237,7 +249,7 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
             filtrar = { tipo -> mesa.filtros.value = if (tipo in filtros) filtros - tipo else filtros + tipo },
             mudarSoro = { mesa.soro.value = !comSoro },
             verLista = { abrir(if (filtros.isEmpty()) rotaDoSoro() else rotaDosMaisPerto(filtros)) },
-            minhaPosicao = { if (!local.permitida || !local.ligada) pedirLocal(); seguindo = !seguindo || posicao == null },
+            minhaPosicao = { if (!local.permitida || !local.ligada) pedirLocal(); emFoco = emptyList(); seguindo = !seguindo || posicao == null },
             norte = controle::norte,
             mudarSatelite = { satelite = !satelite; servicos.ajustes.vistaDeSatelite = satelite },
             baixar = { abrir(Rota.BAIXAR_MAPAS) },
@@ -254,6 +266,7 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
             meusLugares = { abrir(Rota.MEUS_LUGARES) },
             pausarTrilha = { if (gravando?.emPausa == true) servicos.gravador.continuar() else servicos.gravador.pausar() },
             terminarTrilha = { servicos.gravador.terminar(); abrir(Rota.MEUS_LUGARES) },
+            aoCobrir = { controle.coberto = it },
             desenhar = { desenhando = true; mesa.escolhido.value = null },
             mudarCor = { cor = it }, mudarDedo = { comDedo = !comDedo },
             desfazer = { riscos.maxByOrNull { it.alteradoEm }?.let { ultimo -> servicos.escopo.launch { servicos.pessoais.apagar(ultimo.id) } } },
@@ -272,7 +285,7 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
             aoTocar = { _, id -> if (viagem == null && !desenhando) mesa.escolhido.value = id?.let(porId::get) },
             aoSegurar = { lugar -> if (viagem == null && !desenhando) mesa.escolhido.value = LugarNoMapa(pontoNoMapa, TipoDeLugar.OUTRO, lugar) },
             aoParar = { nova -> vista = nova; mesa.vista = nova; servicos.ajustes.ultimaVista = nova.paraTexto() },
-            aoArrastar = { seguindo = false },
+            aoArrastar = { seguindo = false; emFoco = emptyList() },
         )
     }
     marcando?.let { lugar ->
@@ -444,3 +457,4 @@ private suspend fun Servicos.trazerGpx(uri: Uri, contexto: Context): String = wi
 }
 
 private const val MAXIMO_NA_TELA = 400
+private const val ESPERA_DOS_CARTOES = 3_000L

@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 
 /** Uma ida a algum lugar: primeiro a pessoa vê o caminho; quando toca em começar, passa a ser guiada. */
 data class Viagem(
@@ -82,6 +83,9 @@ class Navegador(
                 Log.i(MARCA, "Sem rota: ${erro.falha}", erro)
                 if (erro.falha == FalhaDeRota.CANCELADA) return@launch
                 Result.failure(erro)
+            } catch (erro: IOException) {
+                Log.w(MARCA, "Sem rota: arquivo ilegível", erro)
+                Result.failure(RotaImpossivel(FalhaDeRota.ERRO, detalhe = erro.toString()))
             }
             _viagem.update { atual ->
                 if (atual == null || atual.destino != pedido.destino || atual.transporte != pedido.transporte) atual
@@ -97,7 +101,10 @@ class Navegador(
         val memoria = app.getSystemService(ActivityManager::class.java).memoryClass
         val novo = Roteirista(perfis.raiz, atual.pasta.arquivos.resolver(Mapas.ROTAS), (memoria / 3).coerceIn(48, 192))
         roteirista = novo
-        novo.calcular(de, ate, transporte, rumo).comNomes { lugar, direcao -> mapas.rua(atual, lugar, direcao) }
+        novo.calcular(de, ate, transporte, rumo).comNomes { lugar, direcao ->
+            // Mapa de ruas danificado tira o nome da rua, e não o caminho.
+            try { mapas.rua(atual, lugar, direcao) } catch (erro: IOException) { Log.w(MARCA, "Rua sem nome", erro); null }
+        }
     }
 
     /** O roteador só lê arquivo comum: as regras saem do APK para a área interna. */

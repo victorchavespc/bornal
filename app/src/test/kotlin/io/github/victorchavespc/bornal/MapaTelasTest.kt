@@ -4,10 +4,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -50,6 +52,7 @@ import io.github.victorchavespc.bornal.ui.AcoesMapa
 import io.github.victorchavespc.bornal.ui.AcoesMeusLugares
 import io.github.victorchavespc.bornal.ui.AcoesPerto
 import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.Coberto
 import io.github.victorchavespc.bornal.ui.DadosBaixarMapas
 import io.github.victorchavespc.bornal.ui.DadosMapa
 import io.github.victorchavespc.bornal.ui.DadosPerto
@@ -59,8 +62,11 @@ import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
 import io.github.victorchavespc.bornal.ui.TelaMapa
 import io.github.victorchavespc.bornal.ui.TelaMeusLugares
 import io.github.victorchavespc.bornal.ui.TelaPerto
+import io.github.victorchavespc.bornal.ui.folgas
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -90,6 +96,24 @@ class MapaTelasTest {
 
     private fun mapa(nome: String, dados: DadosMapa, acoes: AcoesMapa = AcoesMapa(), aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f) =
         mostrar(nome, aparencia, fonte) { TelaMapa(dados, acoes) { Box(it.background(if (aparencia == Aparencia.AUTOMATICA) Color(0xFFE3EAD2) else Color(0xFF1B211B))) } }
+
+    /** A tela diz ao mapa o que os cartões cobrem, para o caminho caber inteiro no que sobra. */
+    @Test fun dizOQueOsCartoesCobrem() {
+        var coberto: Coberto? = null
+        vitrine.mostrar(Aparencia.AUTOMATICA, 1f) { TelaMapa(DadosMapa(viagem = viagem), AcoesMapa(aoCobrir = { coberto = it })) { Box(it.testTag("mapa")) } }
+        regra.waitForIdle()
+        val mapa = regra.onNodeWithTag("mapa").fetchSemanticsNode().boundsInRoot
+        val titulo = regra.onNodeWithText(hospital.nome).fetchSemanticsNode().boundsInRoot
+        val filtro = regra.onNodeWithText("Soro antiveneno").fetchSemanticsNode().boundsInRoot
+        assertTrue("$coberto, título em ${titulo.top}, mapa até ${mapa.bottom}", mapa.bottom - coberto!!.baixo in titulo.top - 80..titulo.top)
+        assertTrue("$coberto, filtros até ${filtro.bottom}", coberto!!.alto.toFloat() in filtro.bottom..filtro.bottom + 60)
+    }
+
+    @Test fun caminhoCabeEntreOsCartoes() {
+        // Tela do tamanho da do S26 Ultra, com os cartões que cobriam o caminho.
+        assertArrayEquals(intArrayOf(126, 500 + 126, 266, 1000 + 126), folgas(2800, Coberto(500, 1000), 3.5f))
+        assertArrayEquals(intArrayOf(126, 126, 266, 126), folgas(2800, Coberto(900, 1500), 3.5f))
+    }
 
     @Test fun semMapa() {
         var pediu = false

@@ -247,11 +247,8 @@ class UsaMapa {
         ver("A partir de onde você está")
         tocar("Ir até lá")
         // Cada meio usa outra regra do roteador: um pode falhar sozinho.
-        for (meio in listOf("De bicicleta", "De carro", "A pé")) {
-            tocar(meio)
-            ver("Começar")
-        }
-        verMapaDesenhado()
+        for (meio in listOf("De bicicleta", "De carro", "A pé")) irDe(meio)
+        verCaminhoInteiro()
         fotografar("84-caminho")
         tocar("Começar")
         permitir()

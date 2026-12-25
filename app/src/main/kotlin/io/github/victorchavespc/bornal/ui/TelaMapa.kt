@@ -38,6 +38,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
+import kotlin.math.roundToInt
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -108,6 +113,7 @@ class AcoesMapa(
     val ligar: (String) -> Unit = {}, val marcar: (LugarNoMapa) -> Unit = {}, val enviar: (LugarNoMapa) -> Unit = {}, val ligarGps: () -> Unit = {},
     val meusLugares: () -> Unit = {}, val gravar: () -> Unit = {}, val pausarTrilha: () -> Unit = {}, val terminarTrilha: () -> Unit = {},
     val desenhar: () -> Unit = {}, val mudarCor: (String) -> Unit = {}, val mudarDedo: () -> Unit = {}, val desfazer: () -> Unit = {}, val terminarDesenho: () -> Unit = {},
+    val aoCobrir: (Coberto) -> Unit = {},
 )
 
 /** Cores da caneta: fortes sobre qualquer mapa. */
@@ -121,7 +127,12 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit =
     }
     // Guiando, a tela é toda do caminho.
     Scaffold(bottomBar = { if (!andando) barra() }) { margens ->
-        Box(Modifier.fillMaxSize().padding(bottom = margens.calculateBottomPadding())) {
+        val quadro = remember { arrayOfNulls<LayoutCoordinates>(1) }
+        // A parte do mapa sem cartão por cima: é nela que o caminho tem de caber.
+        val medir = Modifier.onGloballyPositioned { livre ->
+            quadro[0]?.takeIf { it.isAttached }?.let { inteiro -> inteiro.localBoundingBoxOf(livre, clipBounds = false).let { acoes.aoCobrir(Coberto(it.top.roundToInt(), inteiro.size.height - it.bottom.roundToInt())) } }
+        }
+        Box(Modifier.fillMaxSize().padding(bottom = margens.calculateBottomPadding()).onPlaced { quadro[0] = it }) {
             mapa(Modifier.fillMaxSize())
             Text(
                 stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos), Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 2.dp),
@@ -141,7 +152,7 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit =
                     }
                 }
                 if (dados.consulta.isNotEmpty() && !andando) Achados(dados, acoes, Modifier.weight(1f)) else {
-                    if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth()) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
+                    if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
                     else Box(Modifier.weight(1f))
                     Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = creditos), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
                 }

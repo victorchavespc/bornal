@@ -51,9 +51,23 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.sources.GeoJsonSource
 import kotlin.math.hypot
+import kotlin.math.pow
+
+/** Quanto os cartões cobrem do mapa no alto e embaixo, em pixels. */
+data class Coberto(val alto: Int, val baixo: Int)
+
+/** Folga à esquerda, no alto, à direita e embaixo para um caminho caber inteiro na parte livre do mapa, com espaço para as figuras das pontas. */
+internal fun folgas(altura: Int, coberto: Coberto, densidade: Float): IntArray {
+    val beira = (36 * densidade).toInt()
+    val botoes = (76 * densidade).toInt()
+    val livre = altura - coberto.alto - coberto.baixo - 2 * beira
+    // Com letra muito grande os cartões tomam quase tudo: aí o caminho passa por baixo deles, mas não vira um risco.
+    return if (livre < 72 * densidade) intArrayOf(beira, beira, botoes, beira) else intArrayOf(beira, coberto.alto + beira, botoes, coberto.baixo + beira)
+}
 
 /** Comanda o mapa de fora dele: a tela pede, o mapa anda. */
-class ControleDoMapa {
+class ControleDoMapa(private val densidade: Float) {
+    var coberto by mutableStateOf<Coberto?>(null)
     internal var mapa: MapLibreMap? = null
         set(valor) { field = valor; if (valor != null) { pendente?.invoke(valor); pendente = null } }
     private var pendente: ((MapLibreMap) -> Unit)? = null
@@ -66,15 +80,25 @@ class ControleDoMapa {
         m.easeCamera(CameraUpdateFactory.newCameraPosition(posicao.build()), if (rapido) 900 else 500)
     }
 
-    /** Mostra todos os pontos, com folga para os cartões por cima do mapa. */
+    /** Mostra todos os pontos na parte do mapa que os cartões deixam livre, com o norte para cima. */
     fun enquadrar(pontos: List<Lugar>) = fazer { m ->
         if (pontos.isEmpty()) return@fazer
+        val folga = folgas(m.height.toInt(), coberto ?: Coberto(0, 0), densidade)
+        if (pontos.distinct().size < 2) return@fazer centrar(m, pontos.first(), 15.0, folga)
         val caixa = LatLngBounds.Builder().apply { pontos.forEach { include(LatLng(it.latitude, it.longitude)) } }
-        if (pontos.distinct().size < 2) irPara(pontos.first(), 15.0)
-        else runCatching { m.easeCamera(CameraUpdateFactory.newLatLngBounds(caixa.build(), 90, 380, 90, 700), 700) }.onFailure { irPara(pontos.last(), 13.0) }
+        runCatching { m.easeCamera(CameraUpdateFactory.newLatLngBounds(caixa.build(), 0.0, 0.0, folga[0], folga[1], folga[2], folga[3]), 700) }.onFailure { centrar(m, pontos.last(), 13.0, folga) }
+    }
+
+    /** O lugar fica no meio da parte livre, e não atrás do cartão que fala dele. */
+    private fun centrar(m: MapLibreMap, lugar: Lugar, zoom: Double, folga: IntArray) {
+        val metrosPorPixel = m.projection.getMetersPerPixelAtLatitude(lugar.latitude) * 2.0.pow(m.cameraPosition.zoom - zoom)
+        val desvio = (folga[3] - folga[1]) / 2 * metrosPorPixel / METROS_POR_GRAU
+        m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng((lugar.latitude - desvio).coerceIn(-85.0, 85.0), lugar.longitude)).zoom(zoom).bearing(0.0).tilt(0.0).build()), 500)
     }
 
     fun norte() = fazer { m -> m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(0.0).tilt(0.0).build()), 400) }
+
+    private companion object { const val METROS_POR_GRAU = 111_320.0 }
 }
 
 /** O traço em andamento: [terminou] quando a caneta sai da tela. */

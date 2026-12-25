@@ -3,11 +3,11 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio (só o Cofre falta confirmar). Corrigir o que falhar.
+1. Ver no Actions o resultado dos dois emuladores para o último envio (falta confirmar o caminho inteiro à vista no mapa). Corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
-5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e começar a Fase 7: acabamento.
+5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -80,6 +80,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O R8 tira do app final o que só é chamado pelo nome, e os testes sem aparelho não veem isso: o que usa nome (roteador, Zstandard, IA) precisa de regra em `proguard-rules.pro` e de prova no emulador.
 - Erro inesperado no cálculo de rota vira aviso na tela, nunca queda do app.
 - O Android 17 devolve erro ao fechar um arquivo da pasta comum que foi trocado enquanto era lido: `RaizSegura` ignora esse aviso na leitura, e o Cofre fecha o antigo antes da troca.
+- O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
 - Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
@@ -178,7 +179,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé passou nos dois emuladores, em modo avião; a de carro quebrava no app final e foi corrigida: falta passar nos emuladores e conferir com voz e em movimento no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; os cartões cobriam parte do caminho no mapa e o quadro foi refeito: falta passar nos emuladores; falta conferir com voz e em movimento no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
@@ -208,8 +209,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes; passou nos dois emuladores; falta medir a bateria no S26 |
 | Guardião do kit | parcial: conferência, conserto, atualização e nota; passou nos dois emuladores; falta ver uma ronda sozinha no S26 |
-| Ensaio de pane | parcial: 15 provas com a internet do app fechada; o cálculo de rota falhava nos emuladores e foi corrigido: falta passar de novo e conferir no S26 |
-| Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho; falta confirmar no emulador e, com digital e pendrive, no S26 |
+| Ensaio de pane | parcial: 15 provas com a internet do app fechada; passou nos dois emuladores, com o cálculo de rota já corrigido; falta no S26 |
+| Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho e nos dois emuladores; falta conferir no S26, com digital e pendrive |
 
 ## Fase 7: acabamento
 | Função | Situação |

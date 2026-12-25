@@ -222,8 +222,11 @@ arquivos() {
   soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
   [ -z "$soltos" ] || falha "Arquivo fora da pasta Bornal: $soltos"
   [ -z "$(adb shell ls $PASTA/exportados)" ] || falha "O teste de velocidade deixou arquivo para trás"
-  adb shell am force-stop $PACOTE
-  adb shell am start -W -n $PACOTE/.MainActivity | tee "$SAIDA/abertura.txt" | grep TotalTime
+  # Três partidas do zero. A primeira logo depois de fechar o app pode medir a tela inicial do Android, e essa não conta.
+  for vez in 1 2 3; do
+    adb shell am force-stop $PACOTE; sleep 3
+    adb shell am start -W -n $PACOTE/.MainActivity | tee -a "$SAIDA/abertura.txt" | tr -d '\r' | awk -v p="$PACOTE/" '/^Activity:/ { certa = index($2, p) == 1 } /^TotalTime:/ { print (certa ? "Abriu em " $2 " ms" : "Medida perdida: era outro app") }'
+  done
   # O passo seguinte desinstala: espera o app acabar de abrir e o fecha, senão ele some no meio da partida.
   timeout 60 bash -c "until adb shell dumpsys window | grep mCurrentFocus | grep -q '$PACOTE/'; do sleep 1; done" || falha "O app não abriu"
   sleep 3; adb shell am force-stop $PACOTE

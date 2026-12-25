@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.Rect
 import android.os.SystemClock
 import android.provider.MediaStore
 import androidx.test.platform.app.InstrumentationRegistry
@@ -18,6 +20,7 @@ import androidx.test.uiautomator.Until
 import java.io.File
 import java.io.OutputStream
 import java.util.regex.Pattern
+import kotlin.math.abs
 
 const val PACOTE = "io.github.victorchavespc.bornal"
 const val NOTA = "Nota criada antes da atualização"
@@ -136,6 +139,45 @@ class Robo {
 
     /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
     fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
+
+    /** Escolhe o meio de transporte e espera o caminho dele, e não o do meio anterior. */
+    fun irDe(meio: String) {
+        tocar(meio)
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        while (true) {
+            try {
+                // A figura fica dentro do botão, e é o botão que aparece como marcado.
+                if (aparelho.findObjects(By.pkg(PACOTE).desc(meio)).any { figura -> generateSequence(figura) { it.parent }.take(3).any { it.isChecked || it.isSelected } }) break
+            } catch (_: StaleObjectException) {
+            }
+            if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-meio"); error("Não ficou escolhido: $meio") }
+            SystemClock.sleep(100)
+        }
+        ver("Começar")
+    }
+
+    /** O caminho azul aparece inteiro, sem passar por baixo dos filtros nem do cartão. */
+    fun verCaminhoInteiro() {
+        val dp = contexto.resources.displayMetrics.density
+        val alto = ver("Soro antiveneno").visibleBounds.bottom
+        val baixo = aparelho.findObject(By.pkg(PACOTE).desc("A pé")).visibleBounds.top
+        val fim = SystemClock.uptimeMillis() + 30_000
+        var azul = Rect()
+        do {
+            aparelho.waitForIdle()
+            azul = Rect()
+            InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)?.let { foto ->
+                for (y in alto until baixo step 2) for (x in 0 until foto.width step 2) if (foto.getPixel(x, y).pareceComARota()) azul.union(x, y)
+            }
+            // O nome do lugar fica entre o alto do cartão e os meios de transporte.
+            if (azul.height() + azul.width() > 100 * dp && azul.top > alto + 12 * dp && azul.bottom < baixo - 80 * dp && azul.left > 12 * dp) return
+            SystemClock.sleep(500)
+        } while (SystemClock.uptimeMillis() < fim)
+        fotografar("falhou-caminho")
+        error("O caminho não aparece inteiro: azul em $azul, livre de $alto a $baixo")
+    }
+
+    private fun Int.pareceComARota() = abs(Color.red(this) - 0x17) < 14 && abs(Color.green(this) - 0x69) < 14 && abs(Color.blue(this) - 0xC9) < 14
 
     /** Tira fotos até a área pedida, em porcentagem da tela, ter as cores que se espera. */
     private fun verNaFoto(nome: String, altura: IntRange, largura: IntRange, certo: (Map<Int, Int>) -> Boolean) {

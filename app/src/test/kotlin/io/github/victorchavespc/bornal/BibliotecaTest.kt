@@ -91,6 +91,18 @@ class BibliotecaTest {
         assertTrue(pasta.conferir(completo = true).isEmpty())
     }
 
+    /** O Guardião e a volta das permissões reconferem a pasta a qualquer hora: baixar gigabytes de novo por isso seria um desperdício. */
+    @Test fun reconferirAPastaNaoJogaForaOQueBaixou() = runBlocking<Unit> {
+        val armazenamento = app.servicos.armazenamento
+        armazenamento.reavaliar()
+        var pedidos = 0
+        servidor.createContext("/lento.zip") { pedidos++; runBlocking { armazenamento.reavaliar() }; it.entregar(zip) }
+        val downloads = downloads()
+        downloads.pedir(listOf(pacote("lento.zip", "2026-01", null)))
+        assertTrue(downloads.trabalhar({ false })); assertEquals(1, pedidos); assertTrue(downloads.fila.value.isEmpty())
+        assertEquals(listOf("biblioteca/codigo/2026-01.zip"), armazenamento.pasta().lerIndice().itens.filter { it.tipo == TipoItem.CODIGO }.map { it.caminho })
+    }
+
     @Test fun falhaFicaNaTelaENadaEntraNoIndice() = runBlocking<Unit> {
         app.servicos.armazenamento.reavaliar()
         val downloads = downloads()

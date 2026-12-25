@@ -140,7 +140,7 @@ class Downloads(
                 }
             }
             // A pasta mudou de lugar no meio do caminho: o arquivo ficou na antiga, então recomeça na certa.
-            if (armazenamento.pasta() !== pasta) throw IOException("A pasta mudou")
+            if (armazenamento.pasta().arquivos.raiz != pasta.arquivos.raiz) throw IOException("A pasta mudou")
             // O GitHub não informa o SHA-256 do código: a prova é o ZIP abrir inteiro até a lista do fim.
             if (pacote.sha256 == null && pacote.urlDoSha256 == null && pacote.caminho.endsWith(".zip")) try {
                 Zip(pasta.arquivos.abrirBytes(pacote.caminho)).close()

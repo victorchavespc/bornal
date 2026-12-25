@@ -1,10 +1,2 @@
-Primeira versão do Bornal, tudo sem internet.
-SOCORRO com passos em voz alta, ritmo de RCP e ligação para 192, 193, 190 e 199.
-115 guias com fontes, de primeiros socorros a desastres.
-20 ferramentas: lanterna, apito, bússola, céu, água, frases, ficha médica, mantimentos e outras.
-Biblioteca com livros da Wikipédia e outros, PDF e projetos, e o Farol para passar tudo a quem está perto.
-Mapa com ruas, hospitais com soro antiveneno, trilhas e caminho falado, a pé, de bicicleta ou de carro.
-Perguntar: a IA do celular responde só com os guias, livros e documentos seus, traduz e lê texto de foto.
-Pessoas: conversa sem internet por Bluetooth e Wi-Fi, posição da família, encontrar alguém e pedido de socorro por perto.
-Autonomia: Modo Pane com os passos das 72 horas, Guardião e Ensaio do kit, e cofre de documentos com senha e digital.
-Pasta única, cópia cifrada e atualização automática.
+Primeira versão publicada: a partir dela, o Bornal se atualiza sozinho.
+Download grande não recomeça do zero quando o app reconfere a pasta.

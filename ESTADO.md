@@ -10,7 +10,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
 ## Decisões
-- O registro no Google fica para depois, por escolha do usuário: em 25/12/2026 a página de perguntas do Google diz que APK instalado direto ainda não entra na regra. Risco aceito: a conta gratuita pode recusar o pacote por já ter sido visto; restariam a conta de US$ 25 ou liberar no próprio celular.
+- O registro no Google fica para depois, por escolha do usuário: em 25/12/2026 a página de perguntas do Google diz que APK instalado direto ainda não entra na regra. Risco, já avisado a ele: a conta gratuita pode recusar o pacote por já ter sido visto; restariam a conta de US$ 25 ou liberar no próprio celular.
 - Notas entrou já na Fase 0: sem um dado pessoal real não dá para testar cópia cifrada nem atualização.
 - Um registro cifrado por linha, com tipo e JSON: função nova com dado pessoal não exige migrar o banco.
 - Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.

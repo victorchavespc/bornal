@@ -109,10 +109,17 @@ class MapaTelasTest {
         assertTrue("$coberto, filtros até ${filtro.bottom}", coberto!!.alto.toFloat() in filtro.bottom..filtro.bottom + 60)
     }
 
+    /** O caminho acaba na rua, e o hospital pode ficar um pouco além dela. */
+    @Test fun oDestinoTambemFicaAVista() {
+        val dentroDoTerreno = Lugar(-12.5312, -40.3101)
+        assertEquals(pontos + dentroDoTerreno, viagem.copy(destino = dentroDoTerreno).aVista)
+        assertEquals(emptyList<Lugar>(), viagem.copy(rota = null).aVista)
+    }
+
     @Test fun caminhoCabeEntreOsCartoes() {
         // Tela do tamanho da do S26 Ultra, com os cartões que cobriam o caminho.
-        assertArrayEquals(intArrayOf(126, 500 + 126, 266, 1000 + 126), folgas(2800, Coberto(500, 1000), 3.5f))
-        assertArrayEquals(intArrayOf(126, 126, 266, 126), folgas(2800, Coberto(900, 1500), 3.5f))
+        assertArrayEquals(intArrayOf(182, 500 + 126, 266, 1000 + 182), folgas(2800, Coberto(500, 1000), 3.5f))
+        assertArrayEquals(intArrayOf(182, 126, 266, 182), folgas(2800, Coberto(900, 1500), 3.5f))
     }
 
     @Test fun semMapa() {

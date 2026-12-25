@@ -312,6 +312,9 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
     val pane by servicos.pane.estado.collectAsStateWithLifecycle()
     val preparacao = lembrarPreparacao()
     val pedirPasta = lembrarPedidoDaPasta()
+    val acervo by servicos.biblioteca.acervo.collectAsStateWithLifecycle()
+    val lidos by servicos.documentos.lidos.collectAsStateWithLifecycle()
+    val mapas by servicos.mapas.naPasta.collectAsStateWithLifecycle()
     TelaInicio(
         DadosInicio(
             versao = BuildConfig.VERSION_NAME,
@@ -324,6 +327,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             abrindoCopia = abertura == CopiaPessoal.Abertura.ABRINDO,
             pane = pane,
             prontidao = remember(preparacao) { preparacao?.nota() },
+            oQueHa = listOf(acervo, lidos, mapas),
         ),
         AcoesInicio(
             socorro = { abrir(Rota.SOCORRO) },

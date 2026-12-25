@@ -18,9 +18,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -67,6 +67,8 @@ data class DadosInicio(
     val pane: ModoPane.Estado = ModoPane.Estado(),
     /** Nula enquanto o kit ainda está sendo olhado. */
     val prontidao: Prontidao? = null,
+    /** Muda quando livro, documento, código ou mapa entra ou sai: a busca que está na tela se refaz. */
+    val oQueHa: Any? = null,
 )
 
 data class AcoesInicio(
@@ -105,7 +107,7 @@ fun TelaInicio(dados: DadosInicio, acoes: AcoesInicio, barra: @Composable () -> 
     ) {
         BotaoGrandeDeSocorro(acoes.socorro)
         CampoDeBusca(consulta) { consulta = it }
-        if (consulta.isNotBlank()) Resultados(consulta, dados.guias, acoes) else Kit(dados, acoes)
+        if (consulta.isNotBlank()) Resultados(consulta, dados.guias, dados.oQueHa, acoes) else Kit(dados, acoes)
     }
 }
 
@@ -135,7 +137,7 @@ private fun CampoDeBusca(consulta: String, aoMudar: (String) -> Unit) = Outlined
 )
 
 @Composable
-private fun Resultados(consulta: String, guias: GuiasDoApp?, acoes: AcoesInicio) {
+private fun Resultados(consulta: String, guias: GuiasDoApp?, oQueHa: Any?, acoes: AcoesInicio) {
     val nomes = Ferramenta.entries.associateWith { stringResource(it.titulo) + " " + stringResource(it.palavras) }
     val achados = remember(consulta, guias) { guias?.procurar(consulta).orEmpty() }
     val ferramentas = remember(consulta, nomes) { Ferramenta.procurar(consulta, nomes) }
@@ -145,10 +147,10 @@ private fun Resultados(consulta: String, guias: GuiasDoApp?, acoes: AcoesInicio)
     ferramentas.forEach { Linha(stringResource(it.titulo), stringResource(R.string.ferramenta), it.icone) { acoes.abrirFerramenta(it) } }
     outros.forEach { LinhaDeGuia(it) { acoes.abrirGuia(it) } }
     // Os livros demoram um pouco mais: entram embaixo quando ficam prontos, sem mexer no que já está na tela.
-    val naBiblioteca by produceState<AchadosNaBiblioteca?>(null, consulta) {
-        value = null
+    var naBiblioteca by remember(consulta) { mutableStateOf<AchadosNaBiblioteca?>(null) }
+    LaunchedEffect(consulta, oQueHa) {
         delay(ESPERA_DA_DIGITACAO)
-        value = coroutineScope {
+        naBiblioteca = coroutineScope {
             val livros = async { acoes.procurarLivros(consulta) }
             val documentos = async { acoes.procurarDocumentos(consulta) }
             val codigo = async { acoes.procurarCodigo(consulta) }

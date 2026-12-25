@@ -13,6 +13,8 @@ import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.semAcento
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -26,6 +28,10 @@ data class AchadoNoDocumento(val caminho: String, val nome: String, val pagina: 
  */
 class Documentos(contexto: Context, private val biblioteca: Biblioteca, private val arquivos: Arquivos) :
     SQLiteOpenHelper(contexto, "busca.db", null, 1) {
+
+    private val _lidos = MutableStateFlow(0)
+    /** Aumenta cada vez que o banco fica igual à pasta: quem mostra uma busca sabe que é hora de refazê-la. */
+    val lidos: StateFlow<Int> = _lidos
 
     override fun onCreate(banco: SQLiteDatabase) {
         banco.execSQL("CREATE TABLE arquivo (caminho TEXT PRIMARY KEY, nome TEXT NOT NULL, tamanho INTEGER NOT NULL)")
@@ -42,6 +48,7 @@ class Documentos(contexto: Context, private val biblioteca: Biblioteca, private 
             } catch (erro: SQLiteException) {
                 Log.w(MARCA, "Busca nos documentos parada", erro)
             }
+            _lidos.value++
         }
     }
 

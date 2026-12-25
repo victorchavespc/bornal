@@ -169,7 +169,7 @@ private fun UsarMapa(abrir: (String) -> Unit, barra: @Composable () -> Unit) {
         withTimeoutOrNull(ESPERA_DOS_CARTOES) { snapshotFlow { controle.coberto }.filterNotNull().collect { controle.enquadrar(emFoco) } }
         emFoco = emptyList()
     }
-    LaunchedEffect(viagem?.rota, viagem?.andando) { emFoco = viagem?.takeIf { !it.andando && !it.chegou }?.rota?.pontos.orEmpty() }
+    LaunchedEffect(viagem?.rota, viagem?.andando) { emFoco = viagem?.takeIf { !it.andando && !it.chegou }?.aVista.orEmpty() }
     LaunchedEffect(olhar) {
         if (olhar.isEmpty()) return@LaunchedEffect
         seguindo = false

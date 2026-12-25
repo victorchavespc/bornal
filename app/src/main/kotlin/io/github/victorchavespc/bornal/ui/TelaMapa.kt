@@ -3,6 +3,8 @@ package io.github.victorchavespc.bornal.ui
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -135,7 +137,7 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit =
         Box(Modifier.fillMaxSize().padding(bottom = margens.calculateBottomPadding()).onPlaced { quadro[0] = it }) {
             mapa(Modifier.fillMaxSize())
             Text(
-                stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos), Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 2.dp),
+                stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos), Modifier.align(Alignment.BottomStart).padding(start = 4.dp, bottom = 2.dp).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.8f), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
             )
             // O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa.

@@ -2,6 +2,9 @@ package io.github.victorchavespc.bornal
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -14,7 +17,10 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.biblioteca.AchadosNoLivro
+import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.RitmoRcp
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.Vitima
@@ -129,5 +135,20 @@ class SocorroTelasTest {
         fotografar("busca")
         regra.onNodeWithText(guias.guia("engasgo")!!.titulo).performClick()
         assertEquals("engasgo", aberto)
+    }
+
+    /** Quem digita logo depois de pôr um livro na pasta não precisa digitar de novo. */
+    @Test fun livroQueChegaDuranteABuscaAparece() {
+        val livro = Livro("biblioteca/prova.zim", "Livro de prova", "", 1)
+        var dados by mutableStateOf(DadosInicio("0.1.0", null, EstadoAtualizacao.EmDia, guias, oQueHa = 0))
+        var naPasta = emptyList<AchadosNoLivro>()
+        mostrar { TelaInicio(dados, AcoesInicio(procurarLivros = { naPasta })) }
+        regra.onNode(hasSetTextAction()).performTextInput("cascav")
+        regra.mainClock.advanceTimeBy(2_000)
+        regra.onNodeWithText("cascavel").assertDoesNotExist()
+        naPasta = listOf(AchadosNoLivro(livro, listOf(ResultadoDeLivro("C/cascavel", "cascavel"))))
+        dados = dados.copy(oQueHa = 1)
+        regra.mainClock.advanceTimeBy(2_000)
+        regra.onNodeWithText("cascavel").assertExists()
     }
 }

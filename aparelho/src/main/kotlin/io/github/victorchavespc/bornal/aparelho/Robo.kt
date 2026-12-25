@@ -246,8 +246,7 @@ class Robo {
         val achado = aparelho.wait(Until.findObject(arquivo), ESPERA)
         if (achado == null) { fotografar("falhou-arquivos"); error("O arquivo não apareceu: $nome") }
         achado.click()
-        check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) { "Não voltou ao Bornal" }
-        aparelho.waitForIdle()
+        esperarAVolta()
     }
 
     /** Aceita o lugar e o nome que o Android sugere. */
@@ -256,8 +255,15 @@ class Robo {
         val botao = aparelho.wait(Until.findObject(salvar), ESPERA)
         if (botao == null) { fotografar("falhou-salvar"); error("Não há botão de salvar") }
         botao.click()
+        esperarAVolta()
+    }
+
+    /** Enquanto a tela de arquivos ainda está saindo, o Android joga fora os toques dados no app de baixo. */
+    private fun esperarAVolta() {
         check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) { "Não voltou ao Bornal" }
+        check(aparelho.wait(Until.gone(By.pkg(Pattern.compile(".*documentsui"))), ESPERA)) { "A tela de arquivos não saiu" }
         aparelho.waitForIdle()
+        SystemClock.sleep(1_000)
     }
 
     fun fotografar(nome: String) {
@@ -275,7 +281,10 @@ class Robo {
             rolar(paraBaixo)
             esperar(500, paraTocar, seletores)?.let { return it }
         }
-        fotografar("falhou-" + texto.lowercase().replace(Regex("[^a-z0-9]+"), "-").take(40))
+        val nome = "falhou-" + texto.lowercase().replace(Regex("[^a-z0-9]+"), "-").take(40)
+        fotografar(nome)
+        // Nas telas protegidas a foto sai preta: a lista do que havia na tela diz o que aconteceu.
+        aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "$nome.xml"))
         error("Não achei na tela: $texto")
     }
 

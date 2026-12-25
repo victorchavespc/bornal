@@ -87,6 +87,8 @@ adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell setti
 adb shell svc wifi disable; adb shell svc data disable
 sleep 3
 if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then falha "O emulador ainda tem internet"; fi
+# Com o tamanho padrão, o registro dos primeiros testes some antes do fim.
+adb logcat -G 16M || true
 adb logcat -c
 
 # Um defeito não esconde os outros: anota, segue e reprova no fim.

@@ -39,7 +39,10 @@ data class Viagem(
     val andando: Boolean = false, val andamento: Andamento? = null, val chegou: Boolean = false,
     /** Volta por uma trilha gravada: não há outro caminho para calcular. */
     val pelaTrilha: Boolean = false,
-)
+) {
+    /** O que a pessoa precisa ver antes de sair: o caminho e o lugar, que pode ficar um pouco além do fim da rua. */
+    val aVista: List<Lugar> get() = rota?.let { it.pontos + destino }.orEmpty()
+}
 
 /** Calcula o caminho e guia a pessoa, com voz, tudo no aparelho. Continua com a tela apagada. */
 class Navegador(

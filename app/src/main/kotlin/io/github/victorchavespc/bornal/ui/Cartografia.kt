@@ -56,13 +56,14 @@ import kotlin.math.pow
 /** Quanto os cartões cobrem do mapa no alto e embaixo, em pixels. */
 data class Coberto(val alto: Int, val baixo: Int)
 
-/** Folga à esquerda, no alto, à direita e embaixo para um caminho caber inteiro na parte livre do mapa, com espaço para as figuras das pontas. */
+/** Folga à esquerda, no alto, à direita e embaixo para um caminho caber inteiro na parte livre do mapa, com espaço para as figuras das pontas e o nome embaixo delas. */
 internal fun folgas(altura: Int, coberto: Coberto, densidade: Float): IntArray {
     val beira = (36 * densidade).toInt()
+    val nome = (52 * densidade).toInt()
     val botoes = (76 * densidade).toInt()
-    val livre = altura - coberto.alto - coberto.baixo - 2 * beira
+    val livre = altura - coberto.alto - coberto.baixo - beira - nome
     // Com letra muito grande os cartões tomam quase tudo: aí o caminho passa por baixo deles, mas não vira um risco.
-    return if (livre < 72 * densidade) intArrayOf(beira, beira, botoes, beira) else intArrayOf(beira, coberto.alto + beira, botoes, coberto.baixo + beira)
+    return if (livre < 72 * densidade) intArrayOf(nome, beira, botoes, nome) else intArrayOf(nome, coberto.alto + beira, botoes, coberto.baixo + nome)
 }
 
 /** Comanda o mapa de fora dele: a tela pede, o mapa anda. */

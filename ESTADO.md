@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio (o destino entrou no quadro do caminho: ver na foto `84-caminho` o nome do hospital inteiro). Corrigir o que falhar.
+1. O envio 412a411 passou inteiro nos dois emuladores e na trava de publicação: a 0.1.0 só espera o segredo. A cada envio novo, conferir os dois emuladores e corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -85,6 +85,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Os testes de tela usam 384 dp de largura, a dos Galaxy Ultra: em 412 passavam nomes que lá encostam na borda ou quebram.
 - O emulador roda com a placa `swangle`: na `swiftshader` o mapa perde nomes, pinos e linhas tracejadas, e com a mesma biblioteca do app a `swangle` mostra tudo. OpenGL fica, porque alcança mais celulares que Vulkan.
 - A busca do início se refaz quando a pasta muda: quem digitava logo depois de pôr um livro não o via até digitar de novo.
+- O tempo de abertura no emulador varia com a máquina da nuvem (o mesmo código do app deu de 1,2 a 2,0 segundos no Android 17): só a medida no S26 decide a meta de 2 segundos.
 - Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.

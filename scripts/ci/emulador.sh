@@ -246,10 +246,24 @@ recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão n
 chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
 # Do Android 14 em diante o pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
 adormecer() { if [ "$API" -ge 34 ]; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi; }
+com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
+# No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar: liga de novo até a rede voltar mesmo.
+religar_a_rede() {
+  local vez t
+  for vez in 1 2 3 4 5 6; do
+    adb shell svc wifi enable
+    for t in $(seq 1 15); do
+      if com_rede; then echo "a rede voltou na tentativa $vez"; return; fi
+      sleep 2
+    done
+    adb shell svc wifi disable; sleep 3
+  done
+  falha "O emulador não voltou à internet: o teste não chegou a começar"
+}
 esperar_no_escuro() { # condição
   local inicio=$SECONDS
   until "$@"; do
-    [ $((SECONDS - inicio)) -lt 420 ] || { adb logcat -d -s BornalAtualiza BornalBaixa | tail -30; adb shell ls -lR $PASTA/mapas $PASTA/rotas; adb shell dumpsys jobscheduler $PACOTE | head -60; falha "O download não terminou com a tela apagada em 7 minutos"; }
+    [ $((SECONDS - inicio)) -lt 420 ] || { adb logcat -d -s BornalAtualiza BornalBaixa | tail -30; adb shell ls -lR $PASTA/mapas $PASTA/rotas; adb shell ip -4 addr show wlan0; adb shell dumpsys jobscheduler $PACOTE | grep -A25 'JOB #' | head -80; falha "O download não terminou com a tela apagada em 7 minutos"; }
     sleep 3
   done
   apagada "A tela acendeu no meio do teste"
@@ -271,7 +285,7 @@ segundo_plano() {
   apagada "A tela não apagou"
   if chegou "rotas/*.rd5" || [ "$(recebidas)" -gt 0 ]; then falha "O download acabou antes de a rede cair: assim o teste não prova nada"; fi
   adormecer
-  adb shell svc wifi enable
+  religar_a_rede
   # A chave deste app é a de teste: a versão publicada chega inteira e é recusada, como tem de ser.
   esperar_no_escuro mapa_e_versao
   echo "passou: com a rede caindo no meio, o mapa e a versão nova chegaram inteiros com o app fechado e a tela apagada"

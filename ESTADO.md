@@ -3,9 +3,9 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O e582646 passou em tudo e saiu como 0.1.1.
+1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O 0c8aa49 passou em tudo e saiu como 0.1.2.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. O usuário instalou no S26 e relatou que o download parava ao sair do app ou apagar a tela: corrigido na 0.1.2. Falta ele confirmar no aparelho, com atualização e com mapa. Depois, publicar outra versão para ver a atualização entrar sozinha.
+3. O usuário instalou no S26 e relatou que o download parava ao sair do app ou apagar a tela: corrigido na 0.1.2, já publicada. Falta ele confirmar no aparelho, com atualização e com mapa. Quando instalar, publicar outra versão com mudança visível, para ver a atualização entrar sozinha.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
@@ -178,7 +178,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
 | Download com pausa, retomada e SHA-256 | parcial: testado com servidor de verdade; falta conferir no S26 |
-| Download com o app fechado e a tela apagada | em andamento: escrito; o primeiro passo de `emulador.sh` prova nos dois emuladores; falta conferir no S26 |
+| Download com o app fechado e a tela apagada | parcial: passou nos dois emuladores, com o app fora dos recentes, a tela apagada e a rede caindo no meio (no Android 17, também em sono profundo); falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |

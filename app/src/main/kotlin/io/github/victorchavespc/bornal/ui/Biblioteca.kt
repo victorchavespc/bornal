@@ -34,6 +34,7 @@ import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Origem
 import io.github.victorchavespc.bornal.dados.MarcaDePagina
 import io.github.victorchavespc.bornal.dados.Tipo
+import io.github.victorchavespc.bornal.mapa.EstadoDaLista
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.Paginas
 import io.github.victorchavespc.bornal.nucleo.PaginaSozinha
@@ -113,8 +114,13 @@ private fun UsarKit(voltar: () -> Unit) {
     val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
     val livre by produceState(0L) { value = servicos.armazenamento.livre() }
     val escopo = rememberCoroutineScope()
+    val mapas by servicos.mapas.lista.collectAsStateWithLifecycle()
+    val pasta by servicos.armazenamento.estado.collectAsStateWithLifecycle()
+    val (local, _) = lembrarLocal()
     LaunchedEffect(Unit) { servicos.catalogo.consultar() }
-    if (livre > 0) TelaKit(catalogo, livre, acervo.orEmpty().map { it.pacote }.toSet() + fila.map { it.pacote.id }, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }) { servicos.downloads.pedir(it); voltar() }
+    LaunchedEffect(Unit) { servicos.mapas.consultar() }
+    val jaTem = acervo.orEmpty().map { it.pacote }.toSet() + pasta?.indice?.itens.orEmpty().mapNotNull { it.pacote } + fila.map { it.pacote.id }
+    if (livre > 0) TelaKit(catalogo, livre, jaTem, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }, (mapas as? EstadoDaLista.Pronta)?.lista, local.posicao?.lugar) { servicos.downloads.pedir(it); voltar() }
 }
 
 @Composable

@@ -231,6 +231,9 @@
     <string name="baixar_mapas_titulo">Baixar mapas</string>
     <string name="baixar_mapas_sem_internet">Para ver os mapas disponíveis é preciso internet, só desta vez.</string>
     <string name="baixar_mapas_tudo">Baixar ruas, lugares e caminhos (%1$s)</string>
+    <string name="baixar_mapas_perto">Perto de você</string>
+    <string name="baixar_mapas_estados">Escolha o estado</string>
+    <string name="baixar_mapas_outros">Outros estados</string>
     <string name="baixar_mapas_ruas">Ruas e lugares</string>
     <string name="baixar_mapas_ruas_texto">Mapa de ruas, busca, hospitais com soro, farmácias, água, abrigos e outros.</string>
     <string name="baixar_mapas_rotas">Caminhos</string>

@@ -196,6 +196,23 @@ class MapaTelasTest {
         assertEquals(listOf("ruas-ba", "lugares-ba", "W40_S15"), pedidos.single())
     }
 
+    @Test fun muitosEstados() {
+        val nomes = listOf("AL" to "Alagoas", "BA" to "Bahia", "PE" to "Pernambuco", "SE" to "Sergipe")
+        val caixas = mapOf("BA" to listOf(-46.7, -18.5, -37.2, -8.4), "SE" to listOf(-38.4, -11.7, -36.2, -9.4))
+        val ruas = nomes.map { (sigla, nome) -> pacote("ruas-$sigla", "Ruas: $nome", "base", 50_000_000) }
+        val lista = ListaDeMapas(1, nomes.mapIndexed { i, (sigla, nome) -> EstadoNoMapa(sigla, nome, caixas[sigla] ?: listOf(0.0, 0.0, 1.0, 1.0), listOf(ruas[i].id)) }, ruas)
+        val tem = ItemIndice(ruas[3].caminho, TipoItem.MAPA, "2026-12", ruas[3].nome, 10, "0".repeat(64), ruas[3].id)
+        val pedidos = mutableListOf<String>()
+        mostrar("baixar-estados") { TelaBaixarMapas(DadosBaixarMapas(EstadoDaLista.Pronta(lista), listOf(tem), emptyList(), true, aqui), {}, {}, { p -> pedidos += p.map { it.id } }, AcoesBiblioteca()) }
+        // O que já está no celular vem aberto, o de perto vem antes, e os outros abrem com um toque.
+        regra.onNodeWithText("No celular, de 12/2026").assertIsDisplayed()
+        regra.onNodeWithText("Perto de você").assertExists()
+        regra.onNodeWithText("Outros estados").assertExists()
+        regra.onNodeWithText("Pernambuco").performScrollTo().performClick()
+        regra.onNodeWithText("Baixar ruas, lugares e caminhos", substring = true).performScrollTo().performClick()
+        assertEquals(listOf("ruas-PE"), pedidos)
+    }
+
     @Test fun baixandoMapas() {
         val ruas = pacote("ruas-ba", "Ruas da Bahia", "base", 242_000_000); val caminhos = pacote("W40_S15", "Caminhos", "rotas", 14_000_000)
         val lista = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.4, -37.3, -8.5), listOf(ruas.id, caminhos.id))), listOf(ruas, caminhos))

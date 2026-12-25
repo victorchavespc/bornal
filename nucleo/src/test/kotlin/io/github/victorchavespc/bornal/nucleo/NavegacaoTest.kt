@@ -81,4 +81,14 @@ class NavegacaoTest {
         assertEquals(listOf("a"), lista.pacotes.map { it.id }); assertEquals(listOf("a"), lista.estados.single().pacotes); assertEquals(1, lista.de(lista.estados.single(), "base").size)
         assertEquals(lista, ListaDeMapas.ler(lista.paraTexto()))
     }
+
+    @Test fun achaOEstadoDaPessoa() {
+        val estados = listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.5, -37.2, -8.4), listOf("a")), EstadoNoMapa("MG", "Minas Gerais", listOf(-51.2, -23.1, -39.7, -14.1), listOf("b")), EstadoNoMapa("SE", "Sergipe", listOf(-38.4, -11.7, -36.2, -9.4), listOf("c")))
+        val lista = ListaDeMapas(1, estados)
+        assertEquals(listOf("BA"), lista.perto(Lugar(-12.53, -40.31)).map { it.sigla })
+        assertEquals("SE", lista.perto(Lugar(-10.91, -37.07)).first().sigla)
+        // Na divisa os retângulos se cruzam: os dois aparecem.
+        assertEquals(setOf("BA", "MG"), lista.perto(Lugar(-15.5, -41.0)).map { it.sigla }.toSet())
+        assertEquals(emptyList<EstadoNoMapa>(), lista.perto(Lugar(38.7, -9.1)))
+    }
 }

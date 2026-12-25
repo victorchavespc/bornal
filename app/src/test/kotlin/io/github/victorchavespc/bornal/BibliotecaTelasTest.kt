@@ -16,9 +16,12 @@ import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
 import io.github.victorchavespc.bornal.biblioteca.Guardando
 import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Situacao
+import io.github.victorchavespc.bornal.nucleo.EstadoNoMapa
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
+import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
+import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.NoDoZip
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
@@ -92,6 +95,19 @@ class BibliotecaTelasTest {
         regra.onNodeWithText("1,0 GB").performClick()
         regra.onNodeWithText("Baixar 294 MB").performScrollTo().performClick()
         assertEquals(listOf(medicina), pedido)
+    }
+
+    @Test fun kitLevaOMapaDoEstado() {
+        fun pacote(id: String, parte: String, tamanho: Long) = Pacote(id, id, TipoItem.MAPA, "2026-12", "https://exemplo.invalid/$id", tamanho, "mapas/$id", parte = parte)
+        val mapas = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.5, -37.2, -8.4), listOf("ruas-ba", "quadro")), EstadoNoMapa("SE", "Sergipe", listOf(-38.4, -11.7, -36.2, -9.4), listOf("ruas-se", "quadro"))), listOf(pacote("ruas-ba", "base", 156_000_000), pacote("ruas-se", "base", 16_000_000), pacote("quadro", "rotas", 34_000_000)))
+        var pedido = emptyList<Pacote>()
+        // A posição já liberada sugere a Bahia; a pessoa acrescenta Sergipe, e o quadro de caminhos dos dois entra uma vez só.
+        mostrar("kit-mapas") { TelaKit(catalogo, 300_000_000_000, emptySet(), {}, {}, mapas, Lugar(-12.5, -40.3)) { pedido = it } }
+        regra.onNodeWithText("Mapas: Bahia").assertExists()
+        regra.onNodeWithContentDescription("Sergipe").performScrollTo().performClick()
+        regra.onNodeWithText("Mapas: Bahia, Sergipe").assertExists()
+        regra.onNodeWithText("Baixar", substring = true).performScrollTo().performClick()
+        assertEquals(listOf(medicina.id, "ruas-ba", "quadro", "ruas-se"), pedido.map { it.id }.take(4))
     }
 
     @Test fun kitSemInternet() {

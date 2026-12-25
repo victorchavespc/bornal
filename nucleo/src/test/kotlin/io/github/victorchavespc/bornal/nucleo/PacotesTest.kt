@@ -31,6 +31,11 @@ class PacotesTest {
         assertEquals("wikipedia_pt_all/mini", Kit.montar(tudo, giga * 3)[1].id)
         assertEquals("wikipedia_pt_all/nopic", Kit.montar(tudo, giga * 10)[1].id)
         assertTrue(Kit.montar(tudo, giga * 50).none { it.idioma != "por" })
+        // Os mapas entram todos ou nenhum, logo depois da medicina.
+        val mapas = listOf(Pacote("ruas", "Ruas", TipoItem.MAPA, "2026-12", "https://exemplo.invalid/r", giga / 4, "mapas/r"), Pacote("quadro", "Caminhos", TipoItem.ROTA, "2026-12", "https://exemplo.invalid/q", giga / 4, "rotas/q"))
+        assertEquals(listOf("ruas", "quadro"), Kit.montar(tudo, giga * 3, mapas).map { it.id }.subList(1, 3))
+        assertTrue(Kit.montar(tudo, giga * 3, mapas).sumOf { it.tamanho } <= giga * 3)
+        assertTrue(Kit.montar(tudo, giga / 5, mapas).none { it in mapas })
     }
 
     @Test fun projetosDoGitHub() {

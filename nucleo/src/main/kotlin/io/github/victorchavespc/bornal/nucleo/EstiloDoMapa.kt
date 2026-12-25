@@ -66,21 +66,21 @@ object EstiloDoMapa {
         }
         val camadas = buildList {
             add("""{"id":"fundo","type":"background","paint":{"background-color":"${cores.agua}"}}""")
-            addAll(Desenho("mundo", "mundo", cores, false, estados).chao())
-            add(Desenho("mundo", "mundo", cores, false, estados).estradasDoMundo())
+            addAll(Desenho("mundo", "mundo", cores, false).chao())
+            add(Desenho("mundo", "mundo", cores, false).estradasDoMundo())
             for (e in estados) addAll(Desenho(e.nome, "ruas-${e.nome}", cores, false).chao())
             for (s in satelites) add("""{"id":"satelite-${s.nome}","type":"raster","source":"satelite-${s.nome}","minzoom":8,"paint":{"raster-opacity":["interpolate",["linear"],["zoom"],8,0,9,1]}}""")
             for (e in estados) addAll(Desenho(e.nome, "ruas-${e.nome}", cores, comSatelite).caminhos())
-            add(Desenho("mundo", "mundo", cores, false, estados).divisas())
+            add(Desenho("mundo", "mundo", cores, false).divisas())
             addAll(linhasDoAplicativo(cores))
             for (e in estados) addAll(Desenho(e.nome, "ruas-${e.nome}", cores, comSatelite).nomes())
-            addAll(Desenho("mundo", "mundo", cores, comSatelite, estados).nomesDoMundo())
+            addAll(Desenho("mundo", "mundo", cores, comSatelite).nomesDoMundo())
             addAll(simbolosDoAplicativo(cores))
         }
         return """{"version":8,"name":"Bornal","glyphs":"$letras","sources":{${fontes.joinToString(",")}},"layers":[${camadas.joinToString(",\n")}]}"""
     }
 
-    private class Desenho(val sufixo: String, val fonte: String, val c: CoresDoMapa, val sobreFoto: Boolean, val cobertos: List<FonteDeMapa> = emptyList()) {
+    private class Desenho(val sufixo: String, val fonte: String, val c: CoresDoMapa, val sobreFoto: Boolean) {
         private fun camada(id: String, tipo: String, origem: String, resto: String) = """{"id":"$id-$sufixo","type":"$tipo","source":"$fonte","source-layer":"$origem",$resto}"""
         private val brilho = if (sobreFoto) ""","line-opacity":0.5""" else ""
 
@@ -128,18 +128,14 @@ object EstiloDoMapa {
             camada("cidades", "symbol", "places", """"minzoom":5,"filter":["all",["==",["get","kind"],"locality"],["in",["get","kind_detail"],["literal",["city","town"]]]],"layout":{"symbol-sort-key":["get","min_zoom"],"text-field":["get","name"],"text-font":["Noto Sans Medium"],"text-size":["interpolate",["linear"],["zoom"],5,["case",["<=",["get","min_zoom"],5],13,11],12,["case",["<=",["get","min_zoom"],7],20,16]],"text-max-width":8},"paint":{${texto(c.texto)}}"""),
         )
 
-        private fun foraDosEstados(): String = cobertos.joinToString("") { e ->
-            val (o, s, l, n) = e.caixa
-            """,["!",["within",{"type":"Polygon","coordinates":[[[$o,$s],[$l,$s],[$l,$n],[$o,$n],[$o,$s]]]}]]"""
-        }
-
         fun estradasDoMundo() = camada("estrada", "line", "roads", """"minzoom":4,"maxzoom":9,"filter":["in",["get","kind"],["literal",["highway","major_road"]]],"paint":{"line-color":"${c.rodovia}","line-width":["interpolate",["linear"],["zoom"],4,0.4,8,1.4],"line-opacity":0.8}""")
 
         fun divisas() = camada("divisa", "line", "boundaries", """"paint":{"line-color":"${c.divisa}","line-dasharray":[3,2],"line-width":["case",["==",["get","kind"],"country"],1.6,0.8]}""")
 
         fun nomesDoMundo() = listOf(
             camada("oceano", "symbol", "water", """"filter":["all",["==",["geometry-type"],"Point"],["has","name"]],"layout":{"text-field":["get","name"],"text-font":["Noto Sans Italic"],"text-size":13,"text-max-width":7},"paint":{${texto(c.nomeDaAgua)}}"""),
-            camada("cidade-longe", "symbol", "places", """"minzoom":3,"filter":["all",["==",["get","kind"],"locality"]${foraDosEstados()}],"layout":{"symbol-sort-key":["get","min_zoom"],"text-field":["get","name"],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],3,11,8,15],"text-max-width":8},"paint":{${texto(c.texto)}}"""),
+            // Onde há mapa do estado, a mesma cidade tem o nome dele no mesmo ponto: o MapLibre não deixa os dois se cruzarem, e vence o de cima.
+            camada("cidade-longe", "symbol", "places", """"minzoom":3,"filter":["all",["==",["get","kind"],"locality"]],"layout":{"symbol-sort-key":["get","min_zoom"],"text-field":["get","name"],"text-font":["Noto Sans Regular"],"text-size":["interpolate",["linear"],["zoom"],3,11,8,15],"text-max-width":8},"paint":{${texto(c.texto)}}"""),
             camada("regiao", "symbol", "places", """"minzoom":4,"maxzoom":8,"filter":["==",["get","kind"],"region"],"layout":{"text-field":["get","name"],"text-font":["Noto Sans Medium"],"text-size":12,"text-letter-spacing":0.08,"text-max-width":8},"paint":{${texto(c.textoFraco)}}"""),
             camada("pais", "symbol", "places", """"maxzoom":6,"filter":["==",["get","kind"],"country"],"layout":{"symbol-sort-key":["get","min_zoom"],"text-field":["get","name"],"text-font":["Noto Sans Medium"],"text-size":["interpolate",["linear"],["zoom"],1,11,5,16],"text-max-width":7},"paint":{${texto(c.texto)}}"""),
         )

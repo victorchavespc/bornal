@@ -375,9 +375,11 @@ private fun UsarBaixarMapas(voltar: () -> Unit) {
     val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
     val soWifi by servicos.ajustes.soWifi.collectAsStateWithLifecycle()
     val escopo = rememberCoroutineScope()
+    // Sem pedir nada: só vale se a posição já foi liberada antes.
+    val (local, _) = lembrarLocal()
     LaunchedEffect(Unit) { servicos.mapas.consultar() }
     TelaBaixarMapas(
-        DadosBaixarMapas(lista, pasta?.indice?.itens.orEmpty(), fila, soWifi), voltar, { escopo.launch { servicos.mapas.consultar(obrigar = true) } }, servicos.downloads::pedir,
+        DadosBaixarMapas(lista, pasta?.indice?.itens.orEmpty(), fila, soWifi, local.posicao?.lugar), voltar, { escopo.launch { servicos.mapas.consultar(obrigar = true) } }, servicos.downloads::pedir,
         AcoesBiblioteca(pausar = servicos.downloads::pausar, continuar = servicos.downloads::continuar, desistir = { servicos.escopo.launch { servicos.downloads.cancelar(it) } }, mudarSoWifi = servicos.downloads::mudarSoWifi),
     )
 }

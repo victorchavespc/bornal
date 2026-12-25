@@ -50,6 +50,10 @@
     <string name="kit_titulo">Montar meu kit</string>
     <string name="kit_quanto">Quanto espaço usar?</string>
     <string name="kit_livre">Livre no celular: %1$s</string>
+    <string name="kit_mapas">Mapas de quais estados?</string>
+    <string name="kit_mapas_texto">Ruas, hospitais com soro e caminhos para ir a pé, de bicicleta ou de carro.</string>
+    <string name="kit_mapas_nome">Mapas: %1$s</string>
+    <string name="kit_mapas_nao_cabem">Os mapas não cabem nesse espaço: precisam de %1$s.</string>
     <string name="kit_leva">O que cabe</string>
     <string name="kit_nada">Nada cabe nesse espaço. Escolha mais.</string>
     <string name="kit_tudo_aqui">Tudo o que cabe nesse espaço já está na pasta ou na fila.</string>

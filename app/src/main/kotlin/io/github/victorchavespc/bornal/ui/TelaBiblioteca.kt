@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Baixa
@@ -38,6 +41,8 @@ import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Situacao
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.Kit
+import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
+import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.Projeto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
@@ -161,7 +166,7 @@ private fun ComCatalogo(estado: EstadoCatalogo, aoTentar: () -> Unit, conteudo: 
 private const val GIGA = 1_000_000_000L
 
 @Composable
-fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, aoBaixar: (List<Pacote>) -> Unit) = Tela(titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar) {
+fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, aoBaixar: (List<Pacote>) -> Unit) = Tela(titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar) {
     val contexto = LocalContext.current
     ComCatalogo(estado, aoTentar) { pronto ->
         val opcoes = remember(livre) { listOf(1L, 3L, 10L, 20L).map { it * GIGA }.filter { it < livre }.ifEmpty { listOf(GIGA) } }
@@ -172,22 +177,44 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
             opcoes.forEach { opcao -> FilterChip(selected = opcao == espaco, onClick = { espaco = opcao }, label = { Text(contexto.tamanhoLegivel(opcao)) }) }
         }
         Text(stringResource(R.string.kit_livre, contexto.tamanhoLegivel(livre)), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val cabe = remember(pronto, espaco) { Kit.montar(pronto.pacotes, espaco) }
+        val siglas = if (mapas == null) emptyList() else EscolherEstados(mapas, onde)
+        val doMapa = mapas?.estados.orEmpty().filter { it.sigla in siglas }.flatMap { mapas!!.essencial(it) }.distinctBy { it.id }
+        val cabe = remember(pronto, espaco, doMapa) { Kit.montar(pronto.pacotes, espaco, doMapa) }
         val faltam = cabe.filter { it.id !in jaTem }
         if (cabe.isEmpty()) Text(stringResource(R.string.kit_nada)) else Cartao(stringResource(R.string.kit_leva)) {
-            cabe.forEach { pacote ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(if (pacote.id in jaTem) R.drawable.ic_pronto else R.drawable.ic_biblioteca), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                    androidx.compose.foundation.layout.Column(Modifier.padding(start = 12.dp)) {
-                        Text(pacote.nome, style = MaterialTheme.typography.titleSmall)
-                        Text(pacote.detalhe(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
+            val (mapasQueCabem, livros) = cabe.partition { it in doMapa }
+            if (mapasQueCabem.isNotEmpty()) ItemDoKit(stringResource(R.string.kit_mapas_nome, mapas!!.estados.filter { it.sigla in siglas }.joinToString(", ") { it.nome }), contexto.tamanhoLegivel(mapasQueCabem.sumOf { it.tamanho }), if (mapasQueCabem.all { it.id in jaTem }) R.drawable.ic_pronto else R.drawable.ic_mapa)
+            livros.forEach { ItemDoKit(it.nome, it.detalhe(), if (it.id in jaTem) R.drawable.ic_pronto else R.drawable.ic_biblioteca) }
         }
+        if (doMapa.isNotEmpty() && cabe.none { it in doMapa }) Text(stringResource(R.string.kit_mapas_nao_cabem, contexto.tamanhoLegivel(doMapa.sumOf { it.tamanho })), color = MaterialTheme.colorScheme.error)
         if (faltam.isNotEmpty()) BotaoCheio(stringResource(R.string.kit_baixar, contexto.tamanhoLegivel(faltam.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { aoBaixar(faltam) }
         else if (cabe.isNotEmpty()) Text(stringResource(R.string.kit_tudo_aqui))
     }
+}
+
+@Composable
+private fun ItemDoKit(nome: String, detalhe: String, @DrawableRes icone: Int) = Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Icon(painterResource(icone), null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+    androidx.compose.foundation.layout.Column(Modifier.padding(start = 12.dp)) {
+        Text(nome, style = MaterialTheme.typography.titleSmall)
+        Text(detalhe, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Os estados que vão no kit. Com a posição já liberada, começa pelo da pessoa. */
+@Composable
+private fun EscolherEstados(mapas: ListaDeMapas, onde: Lugar?): List<String> {
+    var escolhidos by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    val sugerido = remember(mapas, onde) { onde?.let(mapas::perto)?.firstOrNull()?.sigla }
+    val siglas = escolhidos ?: listOfNotNull(sugerido)
+    Text(stringResource(R.string.kit_mapas), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.kit_mapas_texto), color = MaterialTheme.colorScheme.onSurfaceVariant)
+    FlowRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        mapas.estados.sortedBy { it.sigla }.forEach { e ->
+            FilterChip(selected = e.sigla in siglas, onClick = { escolhidos = if (e.sigla in siglas) siglas - e.sigla else siglas + e.sigla }, label = { Text(e.sigla, Modifier.semantics { contentDescription = e.nome }) })
+        }
+    }
+    return siglas
 }
 
 @Composable

@@ -127,7 +127,8 @@ private fun DeOnde(dados: DadosPerto, acoes: AcoesPerto) {
     }
 }
 
-data class DadosBaixarMapas(val lista: EstadoDaLista, val naPasta: List<ItemIndice>, val fila: List<Baixa>, val soWifi: Boolean)
+/** [onde]: a posição, se a pessoa já deu a permissão. Serve só para pôr o estado dela no alto. */
+data class DadosBaixarMapas(val lista: EstadoDaLista, val naPasta: List<ItemIndice>, val fila: List<Baixa>, val soWifi: Boolean, val onde: Lugar? = null)
 
 @Composable
 fun TelaBaixarMapas(dados: DadosBaixarMapas, aoVoltar: () -> Unit, aoTentar: () -> Unit, aoBaixar: (List<Pacote>) -> Unit, baixas: AcoesBiblioteca) = Tela(titulo = stringResource(R.string.baixar_mapas_titulo), aoVoltar = aoVoltar) {
@@ -137,19 +138,37 @@ fun TelaBaixarMapas(dados: DadosBaixarMapas, aoVoltar: () -> Unit, aoTentar: () 
     when (val lista = dados.lista) {
         EstadoDaLista.Lendo -> CircularProgressIndicator(Modifier.padding(16.dp).size(28.dp))
         EstadoDaLista.SemInternet -> Cartao { Text(stringResource(R.string.baixar_mapas_sem_internet)); BotaoContorno(stringResource(R.string.catalogo_tentar), aoTocar = aoTentar) }
-        is EstadoDaLista.Pronta -> lista.lista.estados.forEach { EstadoParaBaixar(it, lista.lista, dados, aoBaixar) }
+        is EstadoDaLista.Pronta -> EstadosParaBaixar(lista.lista, dados, aoBaixar)
     }
     Text(stringResource(R.string.baixar_mapas_origem), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Cartao { Chave(stringResource(R.string.so_wifi), stringResource(R.string.so_wifi_texto), dados.soWifi, baixas.mudarSoWifi) }
 }
 
+/** Os que a pessoa já tem vêm abertos; depois os de perto dela e, por fim, os outros, que abrem com um toque. */
+@Composable
+private fun EstadosParaBaixar(lista: ListaDeMapas, dados: DadosBaixarMapas, aoBaixar: (List<Pacote>) -> Unit) {
+    var abertos by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val meus = lista.estados.filter { e -> lista.estados.size == 1 || lista.de(e, ListaDeMapas.BASE).any { p -> dados.naPasta.any { it.pacote == p.id } || dados.fila.any { it.pacote.id == p.id } } }
+    val perto = dados.onde?.let(lista::perto).orEmpty() - meus.toSet()
+    val contexto = LocalContext.current
+    meus.forEach { EstadoParaBaixar(it, lista, dados, aoBaixar) }
+    for ((titulo, estados) in listOf(R.string.baixar_mapas_perto to perto, (if (meus.isEmpty() && perto.isEmpty()) R.string.baixar_mapas_estados else R.string.baixar_mapas_outros) to lista.estados - meus.toSet() - perto.toSet())) {
+        if (estados.isEmpty()) continue
+        Parte(stringResource(titulo))
+        estados.forEach { estado ->
+            if (estado.sigla in abertos) EstadoParaBaixar(estado, lista, dados, aoBaixar)
+            else Linha(estado.nome, contexto.tamanhoLegivel(lista.essencial(estado).sumOf { it.tamanho })) { abertos = abertos + estado.sigla }
+        }
+    }
+}
+
 @Composable
 private fun EstadoParaBaixar(estado: EstadoNoMapa, lista: ListaDeMapas, dados: DadosBaixarMapas, aoBaixar: (List<Pacote>) -> Unit) {
     fun falta(pacotes: List<Pacote>) = pacotes.filter { p -> dados.naPasta.none { it.pacote == p.id && it.versao >= p.versao } && dados.fila.none { it.pacote.id == p.id } }
-    val essencial = lista.de(estado, ListaDeMapas.BASE) + lista.de(estado, ListaDeMapas.ROTAS)
+    val essencial = lista.essencial(estado)
     Parte(estado.nome)
     val falta = falta(essencial)
-    if (falta.isNotEmpty() && essencial.none { p -> dados.naPasta.any { it.pacote == p.id } }) BotaoCheio(stringResource(R.string.baixar_mapas_tudo, LocalContext.current.tamanhoLegivel(falta.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { aoBaixar(falta) }
+    if (falta.isNotEmpty() && lista.de(estado, ListaDeMapas.BASE).none { p -> dados.naPasta.any { it.pacote == p.id } }) BotaoCheio(stringResource(R.string.baixar_mapas_tudo, LocalContext.current.tamanhoLegivel(falta.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { aoBaixar(falta) }
     LinhaDePacote(stringResource(R.string.baixar_mapas_ruas), stringResource(R.string.baixar_mapas_ruas_texto), lista.de(estado, ListaDeMapas.BASE), ::falta, dados, aoBaixar)
     LinhaDePacote(stringResource(R.string.baixar_mapas_rotas), stringResource(R.string.baixar_mapas_rotas_texto), lista.de(estado, ListaDeMapas.ROTAS), ::falta, dados, aoBaixar)
     lista.de(estado, ListaDeMapas.SATELITE).forEach { LinhaDePacote(it.nome, stringResource(R.string.baixar_mapas_satelite_texto), listOf(it), ::falta, dados, aoBaixar) }

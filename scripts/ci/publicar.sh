@@ -9,6 +9,15 @@ if gh release view "$ETIQUETA" --repo "$REPO" >/dev/null 2>&1; then
   echo "::notice::A versão $NOME já foi publicada. Para publicar outra, mude versao.properties."
   exit 0
 fi
+# Prova de que os dois emuladores foram até o fim neste mesmo commit, com os testes de atualização.
+provas="$(mktemp -d)"
+for android in antigo recente; do
+  numero="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[]|select(.name==\"emulador-$android\" and (.expired|not))]|max_by(.id).id // empty")"
+  [ -n "$numero" ] || falha "Não achei o registro do emulador $android: não publico."
+  gh api "repos/$REPO/actions/artifacts/$numero/zip" >"$provas/$android.zip"
+  [ "$(unzip -p "$provas/$android.zip" aprovado.txt 2>/dev/null || true)" = "$GITHUB_SHA" ] || falha "O emulador $android não terminou os testes de atualização neste commit: não publico."
+done
+echo "Testes de atualização conferidos nos dois emuladores."
 if [ -z "${ASSINATURA:-}" ]; then
   echo "::warning::Versão $NOME pronta, mas não publicada: falta o segredo ASSINATURA."
   exit 0

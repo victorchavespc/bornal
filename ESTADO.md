@@ -19,6 +19,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - FAT32 é detectado pedindo ao disco um arquivo de 4 GB vazio: o Android não informa o formato ao app.
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
 - Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android 10, sem biblioteca extra.
+- Só publica com a prova, deixada por cada emulador, de que os testes de atualização rodaram até o fim naquele commit: trabalho verde sozinho não basta.
 - O segredo ASSINATURA leva um código de conferência: texto cortado ao copiar no celular é detectado antes de publicar.
 - `gradle/certificado-sha256.txt` guarda a impressão digital pública da chave: o Actions recusa qualquer outra.
 - Publica a partir da `main` e de `claude/**`; o mesmo commit nas duas roda uma vez só.

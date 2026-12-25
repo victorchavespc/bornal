@@ -303,4 +303,6 @@ passo "2. Atualização por cima da versão anterior" atualizar
 passo "3. Desinstalar, instalar de novo e abrir os dados com a senha" restaurar
 passo "4. O app se atualiza sozinho" sozinho
 if [ -s "$FALHAS" ]; then aviso "Falhas no Android API $API"; cat "$FALHAS"; exit 1; fi
+# publicar.sh exige este arquivo: "não falhou" não basta, os testes de atualização têm de ter rodado até o fim.
+git rev-parse HEAD >"$SAIDA/aprovado.txt"
 aviso "Tudo passou no Android API $API"

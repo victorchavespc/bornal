@@ -80,6 +80,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O R8 tira do app final o que só é chamado pelo nome, e os testes sem aparelho não veem isso: o que usa nome (roteador, Zstandard, IA) precisa de regra em `proguard-rules.pro` e de prova no emulador.
 - Erro inesperado no cálculo de rota vira aviso na tela, nunca queda do app.
 - O Android 17 devolve erro ao fechar um arquivo da pasta comum que foi trocado enquanto era lido: `RaizSegura` ignora esse aviso na leitura, e o Cofre fecha o antigo antes da troca.
+- Todo texto do app é em português: datas, números e nomes de países seguem o português mesmo com o celular em outro idioma (`Idioma.kt`). Muda quando houver outra tradução.
+- Os testes de tela usam 384 dp de largura, a dos Galaxy Ultra: em 412 passavam nomes que lá encostam na borda ou quebram.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
@@ -174,7 +176,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Mapa-múndi dentro do APK | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Pacotes por estado gerados no Actions todo mês | pronto para a Bahia: 13 arquivos na Release `mapas`, com índice e SHA-256; os outros estados ficam para a Fase 7 |
+| Pacotes por estado gerados no Actions todo mês | pronto: Release `mapas`, com índice e SHA-256; os 27 estados estão na Fase 7 |
 | Ruas da Bahia | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |

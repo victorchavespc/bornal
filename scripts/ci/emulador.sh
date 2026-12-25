@@ -23,7 +23,6 @@ aviso() { printf '\n== %s (aos %s min)\n' "$*" "$((SECONDS / 60))"; }
 aviso "Emulador (em paralelo com a compilação)"
 ( (yes || true) | sdkmanager "emulator" "$IMAGEM" >"$SAIDA/sdkmanager.txt" 2>&1 ) &
 instalacao=$!
-if [ -f scripts/ci/prova_mapa.sh ]; then set +e; source scripts/ci/prova_mapa.sh; fi
 
 aviso "Versão nova e testes"
 compilar() { # pasta do código, versionCode, destino

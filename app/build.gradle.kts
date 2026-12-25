@@ -166,7 +166,7 @@ dependencies {
     // No aparelho vale o pacote para Android; nos testes, o de Linux que o nucleo já usa.
     implementation(variantOf(libs.zstd) { artifactType("aar") })
     implementation(libs.zxing)
-    if (findProperty("bornal.mapa") == "vulkan") implementation("org.maplibre.gl:android-sdk-vulkan:13.8.1") else implementation(libs.maplibre)
+    implementation(libs.maplibre)
     implementation(libs.tink.android)
     ksp(libs.androidx.room.compiler)
 

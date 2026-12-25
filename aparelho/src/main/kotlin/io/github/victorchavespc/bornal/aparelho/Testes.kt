@@ -111,9 +111,12 @@ class KitSemInternet {
         tocar("Ferramentas")
         FERRAMENTAS.forEachIndexed { i, nome ->
             tocar(nome)
-            ver(nome)
+            verTela(nome)
+            // O emulador está em inglês, e o app não.
+            if (nome == "Emergência em outros países") ver("Afeganistão")
             fotografar("%d-%s".format(30 + i, nome.lowercase().replace(Regex("[^a-z]+"), "-")))
             voltar()
+            ver("Ferramentas")
         }
     }
 
@@ -214,7 +217,6 @@ class AbreMapa {
         tocar("Mapa")
         ver("Falta o mapa do seu estado")
         verMundo()
-        SystemClock.sleep(6_000)
         fotografar("80-mundo")
         tocar("Baixar mapas")
         fotografar("81-baixar-sem-internet")

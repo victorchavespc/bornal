@@ -106,6 +106,12 @@ class Robo {
         }
     }
 
+    /** Só as telas de dentro têm a seta de voltar: sem ela, o nome achado ainda é o do botão que as abre. */
+    fun verTela(titulo: String) {
+        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc("Voltar")), ESPERA)) { fotografar("falhou-abrir"); error("Não abriu: $titulo") }
+        ver(titulo)
+    }
+
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
 
     /** [ordem] conta só os campos à vista. Se a tela foi rolada, volta ao começo dela. */
@@ -134,8 +140,11 @@ class Robo {
     /** O mapa é uma figura só para o leitor de tela: confere pela foto se há desenho nele, e não um fundo liso. */
     fun verMapaDesenhado() = verNaFoto("mapa", 25..50, 10..70) { it.size >= 12 }
 
-    /** O mapa-múndi só tem duas cores: mar e terra, cada uma com um bom pedaço da tela. */
-    fun verMundo() = verNaFoto("mundo", 12..55, 2..98) { cores -> cores.values.sorted().takeLast(2).let { it.size == 2 && it.first() >= cores.values.sum() / 10 } }
+    /** O mapa-múndi: mar e terra, cada um com um bom pedaço da tela, e por cima os nomes e as divisas, que dependem de outra parte da placa de vídeo. */
+    fun verMundo() = verNaFoto("mundo", 12..38, 2..98) { cores ->
+        val chao = cores.values.sorted().takeLast(2)
+        chao.size == 2 && chao.first() >= cores.values.sum() / 10 && cores.filterKeys { it.parece(COR_DOS_NOMES) }.values.sum() >= 40 && cores.filterKeys { it.parece(COR_DAS_DIVISAS) }.values.sum() >= 15
+    }
 
     /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
     fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
@@ -162,22 +171,28 @@ class Robo {
         val alto = ver("Soro antiveneno").visibleBounds.bottom
         val baixo = aparelho.findObject(By.pkg(PACOTE).desc("A pé")).visibleBounds.top
         val fim = SystemClock.uptimeMillis() + 30_000
-        var azul = Rect()
+        var azul: Rect?
+        var verde: Int
         do {
             aparelho.waitForIdle()
-            azul = Rect()
+            azul = null; verde = 0
             InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)?.let { foto ->
-                for (y in alto until baixo step 2) for (x in 0 until foto.width step 2) if (foto.getPixel(x, y).pareceComARota()) azul.union(x, y)
+                for (y in alto until baixo step 2) for (x in 0 until foto.width step 2) when {
+                    foto.getPixel(x, y).parece(COR_DA_ROTA) -> azul = azul?.apply { union(x, y) } ?: Rect(x, y, x, y)
+                    // Os botões redondos ficam à direita: aqui só interessa a bandeira da chegada.
+                    x < foto.width * 3 / 4 && foto.getPixel(x, y).parece(COR_DA_CHEGADA) -> verde++
+                }
             }
             // O nome do lugar fica entre o alto do cartão e os meios de transporte.
-            if (azul.height() + azul.width() > 100 * dp && azul.top > alto + 12 * dp && azul.bottom < baixo - 80 * dp && azul.left > 12 * dp) return
+            val inteiro = azul?.let { it.height() + it.width() > 100 * dp && it.top > alto + 12 * dp && it.bottom < baixo - 80 * dp && it.left > 12 * dp } == true
+            if (inteiro && verde > 100 * dp) return
             SystemClock.sleep(500)
         } while (SystemClock.uptimeMillis() < fim)
         fotografar("falhou-caminho")
-        error("O caminho não aparece inteiro: azul em $azul, livre de $alto a $baixo")
+        error("O caminho não aparece inteiro, com a bandeira na chegada: azul em $azul, $verde pontos verdes, livre de $alto a $baixo")
     }
 
-    private fun Int.pareceComARota() = abs(Color.red(this) - 0x17) < 14 && abs(Color.green(this) - 0x69) < 14 && abs(Color.blue(this) - 0xC9) < 14
+    private fun Int.parece(cor: Int) = abs(Color.red(this) - Color.red(cor)) < 14 && abs(Color.green(this) - Color.green(cor)) < 14 && abs(Color.blue(this) - Color.blue(cor)) < 14
 
     /** Tira fotos até a área pedida, em porcentagem da tela, ter as cores que se espera. */
     private fun verNaFoto(nome: String, altura: IntRange, largura: IntRange, certo: (Map<Int, Int>) -> Boolean) {
@@ -247,6 +262,8 @@ class Robo {
 
     fun fotografar(nome: String) {
         aparelho.waitForIdle()
+        // No emulador, o texto já está na árvore da tela antes de o quadro novo ser desenhado.
+        SystemClock.sleep(700)
         aparelho.takeScreenshot(File(contexto.getExternalFilesDir(null), "$nome.png"))
     }
 
@@ -279,5 +296,11 @@ class Robo {
 
     private companion object {
         const val ESPERA = 5_000L
+
+        // As cores do mapa claro, de EstiloDoMapa e do tema.
+        val COR_DA_ROTA = Color.rgb(0x17, 0x69, 0xC9)
+        val COR_DA_CHEGADA = Color.rgb(0x1B, 0x5A, 0x41)
+        val COR_DOS_NOMES = Color.rgb(0x2A, 0x25, 0x1A)
+        val COR_DAS_DIVISAS = Color.rgb(0x8B, 0x7F, 0x98)
     }
 }

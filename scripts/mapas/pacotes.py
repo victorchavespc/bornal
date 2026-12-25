@@ -54,7 +54,7 @@ def listar(pasta, anterior, saida, sigla, versao, endereco):
         if not 1000 < tamanho < LIMITE:
             sys.exit(f"{arquivo}: tamanho fora do esperado ({tamanho})")
         # Fonte que veio pela metade não pode trocar um mapa bom.
-        if tamanho < 0.7 * tamanhos.get(identidade, 0):
+        if tamanho < 0.6 * tamanhos.get(identidade, 0):
             sys.exit(f"{arquivo}: encolheu de {tamanhos[identidade]} para {tamanho}")
         with open(local, "rb") as aberto:
             soma = hashlib.file_digest(aberto, "sha256").hexdigest()

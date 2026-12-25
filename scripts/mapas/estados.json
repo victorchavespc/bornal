@@ -1,19 +1,245 @@
 {
+  "AC": {
+    "nome": "Acre",
+    "ibge": 12,
+    "caixa": [-74.1, -11.3, -66.5, -7.0],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/acre-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/acre",
+    "rotas": ["W75_S15", "W75_S10", "W70_S15", "W70_S10"],
+    "satelite": {}
+  },
+  "AL": {
+    "nome": "Alagoas",
+    "ibge": 27,
+    "caixa": [-38.4, -10.6, -35.0, -8.7],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/alagoas-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/alagoas",
+    "rotas": ["W40_S15", "W40_S10"],
+    "satelite": {}
+  },
+  "AP": {
+    "nome": "Amapá",
+    "ibge": 16,
+    "caixa": [-55.0, -1.4, -49.7, 4.6],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/amapa-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/amapa",
+    "rotas": ["W55_S5", "W55_N0", "W50_N0"],
+    "satelite": {}
+  },
+  "AM": {
+    "nome": "Amazonas",
+    "ibge": 13,
+    "caixa": [-73.9, -10.0, -56.0, 2.4],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/amazonas-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/amazonas",
+    "rotas": ["W75_S10", "W75_S5", "W75_N0", "W70_S10", "W70_S5", "W70_N0", "W65_S10", "W65_S5", "W65_N0", "W60_S10", "W60_S5", "W60_N0"],
+    "satelite": {}
+  },
   "BA": {
     "nome": "Bahia",
-    "caixa": [-46.7, -18.4, -37.3, -8.5],
+    "ibge": 29,
+    "caixa": [-46.7, -18.5, -37.2, -8.4],
     "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/bahia-latest.osm.pbf",
     "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/bahia",
-    "rotas": ["W50_S20", "W50_S15", "W50_S10", "W45_S20", "W45_S15", "W45_S10", "W40_S20", "W40_S15", "W40_S10"],
-    "satelite": {
-      "itaberaba": {
-        "nome": "Itaberaba", "caixa": [-40.36, -12.58, -40.25, -12.47],
-        "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20230416_197_129"}]
-      },
-      "salvador": {
-        "nome": "Salvador", "caixa": [-38.56, -13.02, -38.30, -12.80],
-        "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20240703_195_129"}, {"id": "CBERS4A_WPM_PCA_RGB321_20250710_195_129", "caixa": [-38.60, -13.05, -38.415, -12.945]}]
-      }
-    }
+    "rotas": ["W50_S20", "W50_S15", "W45_S20", "W45_S15", "W45_S10", "W40_S20", "W40_S15", "W40_S10"],
+    "satelite": {"itaberaba": {"nome": "Itaberaba", "caixa": [-40.36, -12.58, -40.25, -12.47], "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20230416_197_129"}]}, "salvador": {"nome": "Salvador", "caixa": [-38.56, -13.02, -38.3, -12.8], "cenas": [{"id": "CBERS4A_WPM_PCA_RGB321_20240703_195_129"}, {"id": "CBERS4A_WPM_PCA_RGB321_20250710_195_129", "caixa": [-38.6, -13.05, -38.415, -12.945]}]}}
+  },
+  "CE": {
+    "nome": "Ceará",
+    "ibge": 23,
+    "caixa": [-41.6, -8.0, -37.1, -2.6],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/ceara-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/ceara",
+    "rotas": ["W45_S10", "W45_S5", "W40_S10", "W40_S5"],
+    "satelite": {}
+  },
+  "DF": {
+    "nome": "Distrito Federal",
+    "ibge": 53,
+    "caixa": [-48.4, -16.2, -47.2, -15.4],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/central-west/distrito-federal-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/distrito-federal",
+    "rotas": ["W50_S20"],
+    "satelite": {}
+  },
+  "ES": {
+    "nome": "Espírito Santo",
+    "ibge": 32,
+    "caixa": [-42.0, -21.4, -39.5, -17.8],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/southeast/espirito-santo-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/espirito-santo",
+    "rotas": ["W45_S25", "W45_S20", "W40_S20"],
+    "satelite": {}
+  },
+  "GO": {
+    "nome": "Goiás",
+    "ibge": 52,
+    "caixa": [-53.4, -19.6, -45.8, -12.2],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/central-west/goias-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/goias",
+    "rotas": ["W55_S20", "W55_S15", "W50_S20", "W50_S15"],
+    "satelite": {}
+  },
+  "MA": {
+    "nome": "Maranhão",
+    "ibge": 21,
+    "caixa": [-48.9, -10.4, -41.7, -0.9],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/maranhao-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/maranhao",
+    "rotas": ["W50_S15", "W50_S10", "W50_S5", "W45_S10", "W45_S5"],
+    "satelite": {}
+  },
+  "MT": {
+    "nome": "Mato Grosso",
+    "ibge": 51,
+    "caixa": [-61.8, -18.2, -50.1, -7.2],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/central-west/mato-grosso-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/mato-grosso",
+    "rotas": ["W65_S20", "W65_S15", "W65_S10", "W60_S20", "W60_S15", "W60_S10", "W55_S20", "W55_S15", "W55_S10"],
+    "satelite": {}
+  },
+  "MS": {
+    "nome": "Mato Grosso do Sul",
+    "ibge": 50,
+    "caixa": [-58.3, -24.2, -50.8, -17.0],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/central-west/mato-grosso-do-sul-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/mato-grosso-do-sul",
+    "rotas": ["W60_S25", "W60_S20", "W55_S25", "W55_S20"],
+    "satelite": {}
+  },
+  "MG": {
+    "nome": "Minas Gerais",
+    "ibge": 31,
+    "caixa": [-51.2, -23.1, -39.7, -14.1],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/southeast/minas-gerais-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/minas-gerais",
+    "rotas": ["W55_S25", "W55_S20", "W50_S25", "W50_S20", "W50_S15", "W45_S25", "W45_S20", "W45_S15", "W40_S20"],
+    "satelite": {}
+  },
+  "PA": {
+    "nome": "Pará",
+    "ibge": 15,
+    "caixa": [-59.0, -10.0, -45.9, 2.7],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/para-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/para",
+    "rotas": ["W60_S10", "W60_S5", "W60_N0", "W55_S10", "W55_S5", "W55_N0", "W50_S10", "W50_S5", "W50_N0"],
+    "satelite": {}
+  },
+  "PB": {
+    "nome": "Paraíba",
+    "ibge": 25,
+    "caixa": [-38.9, -8.4, -34.6, -5.9],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/paraiba-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/paraiba",
+    "rotas": ["W40_S10", "W35_S10"],
+    "satelite": {}
+  },
+  "PR": {
+    "nome": "Paraná",
+    "ibge": 41,
+    "caixa": [-54.8, -26.9, -47.9, -22.4],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/south/parana-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/parana",
+    "rotas": ["W55_S30", "W55_S25", "W50_S30", "W50_S25"],
+    "satelite": {}
+  },
+  "PE": {
+    "nome": "Pernambuco",
+    "ibge": 26,
+    "caixa": [-41.5, -9.6, -32.3, -3.7],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/pernambuco-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/pernambuco",
+    "rotas": ["W45_S10", "W40_S10", "W35_S10", "W35_S5"],
+    "satelite": {}
+  },
+  "PI": {
+    "nome": "Piauí",
+    "ibge": 22,
+    "caixa": [-46.2, -11.1, -40.2, -2.6],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/piaui-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/piaui",
+    "rotas": ["W50_S15", "W50_S10", "W45_S15", "W45_S10", "W45_S5"],
+    "satelite": {}
+  },
+  "RJ": {
+    "nome": "Rio de Janeiro",
+    "ibge": 33,
+    "caixa": [-45.0, -23.5, -40.8, -20.6],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/southeast/rio-de-janeiro-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/rio-de-janeiro",
+    "rotas": ["W45_S25"],
+    "satelite": {}
+  },
+  "RN": {
+    "nome": "Rio Grande do Norte",
+    "ibge": 24,
+    "caixa": [-38.7, -7.1, -34.8, -4.7],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/rio-grande-do-norte-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/rio-grande-do-norte",
+    "rotas": ["W40_S10", "W40_S5", "W35_S10"],
+    "satelite": {}
+  },
+  "RS": {
+    "nome": "Rio Grande do Sul",
+    "ibge": 43,
+    "caixa": [-57.7, -33.9, -49.6, -26.9],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/south/rio-grande-do-sul-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/rio-grande-do-sul",
+    "rotas": ["W60_S35", "W60_S30", "W55_S35", "W55_S30", "W50_S30"],
+    "satelite": {}
+  },
+  "RO": {
+    "nome": "Rondônia",
+    "ibge": 11,
+    "caixa": [-67.0, -13.8, -59.6, -7.8],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/rondonia-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/rondonia",
+    "rotas": ["W70_S15", "W70_S10", "W65_S15", "W65_S10", "W60_S15"],
+    "satelite": {}
+  },
+  "RR": {
+    "nome": "Roraima",
+    "ibge": 14,
+    "caixa": [-65.0, -1.7, -58.7, 5.4],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/roraima-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/roraima",
+    "rotas": ["W65_S5", "W65_N0", "W65_N5", "W60_N0", "W60_N5"],
+    "satelite": {}
+  },
+  "SC": {
+    "nome": "Santa Catarina",
+    "ibge": 42,
+    "caixa": [-54.0, -29.5, -48.2, -25.8],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/south/santa-catarina-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/santa-catarina",
+    "rotas": ["W55_S30", "W50_S30"],
+    "satelite": {}
+  },
+  "SP": {
+    "nome": "São Paulo",
+    "ibge": 35,
+    "caixa": [-53.2, -25.5, -44.0, -19.6],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/southeast/sao-paulo-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/sao-paulo",
+    "rotas": ["W55_S25", "W55_S20", "W50_S30", "W50_S25", "W50_S20", "W45_S25"],
+    "satelite": {}
+  },
+  "SE": {
+    "nome": "Sergipe",
+    "ibge": 28,
+    "caixa": [-38.4, -11.7, -36.2, -9.4],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/northeast/sergipe-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/sergipe",
+    "rotas": ["W40_S15", "W40_S10"],
+    "satelite": {}
+  },
+  "TO": {
+    "nome": "Tocantins",
+    "ibge": 17,
+    "caixa": [-50.9, -13.6, -45.6, -5.0],
+    "osm": "https://download.openstreetmap.fr/extracts/south-america/brazil/north/tocantins-latest.osm.pbf",
+    "soro": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/tocantins",
+    "rotas": ["W55_S15", "W55_S10", "W50_S15", "W50_S10"],
+    "satelite": {}
   }
 }

@@ -135,32 +135,136 @@ def sede(municipio, povoacoes):
     return next(((lat, lon) for outro, lat, lon in povoacoes if junto(outro) == junto(nome) and forma.covers(shapely.Point(lon, lat))), None)
 
 
-def conferir_soro(hospitais, leitor, municipio_em):
-    """Posição longe da cidade do hospital mandaria alguém ao lugar errado: fica o centro da cidade, e a tela avisa."""
+def som(palavra):
+    """O mesmo de soro.py: Sousa e Souza, Nayla e Naila."""
+    for de, para in (("ph", "f"), ("th", "t"), ("ck", "k"), ("y", "i"), ("z", "s"), ("w", "v")):
+        palavra = palavra.replace(de, para)
+    return re.sub(r"(.)\1", r"\1", palavra)
+
+
+def palavras(nome):
+    return {som(p) for p in sem_acento(nome).split()}
+
+
+class Prova:
+    """O que o mapa diz para confirmar a posição de um hospital: outro serviço de saúde ali, ou a rua do endereço."""
+
+    def __init__(self, leitor, comuns):
+        self.comuns = set(comuns)
+        povoados = {TIPOS["CIDADE"], TIPOS["POVOADO"], TIPOS["BAIRRO"]}
+        self.povoados = [(palavras(l[1]) - self.comuns, l[2], l[3]) for l in leitor.lugares if l[0] in povoados]
+        saude = {TIPOS["HOSPITAL"], TIPOS["UPA"], TIPOS["SAUDE"]}
+        self.saude = [(palavras(l[1]), l[2], l[3]) for l in leitor.lugares if l[0] in saude]
+        self.ruas = [(palavras(nome), lat, lon) for nome, pontos in leitor.ruas.items() for lat, lon in pontos]
+        self.arvores = [STRtree([shapely.Point(p[2], p[1]) for p in grupo]) if grupo else None for grupo in (self.saude, self.ruas)]
+
+    def perto(self, qual, lat, lon, km_max):
+        if self.arvores[qual] is None:
+            return
+        grupo, folga = (self.saude, self.ruas)[qual], km_max / 100
+        for i in self.arvores[qual].query(shapely.box(lon - folga, lat - folga, lon + folga, lat + folga)):
+            if km(lat, lon, grupo[i][1], grupo[i][2]) <= km_max:
+                yield grupo[i]
+
+    def confirma(self, h):
+        if any(True for _ in self.perto(0, h["lat"], h["lon"], 0.4)):
+            return True
+        rua = set(h["rua"])
+        return any(len(nome & rua) >= 2 or len(nome & rua) == 1 and len(nome) <= 2 for nome, _, _ in self.perto(1, h["lat"], h["lon"], 0.6))
+
+    @staticmethod
+    def um_so(achados):
+        return achados[0] if achados and all(km(*achados[0], *a) < 0.4 for a in achados) else None
+
+    def pelo_nome(self, h, municipio_em, cidade):
+        """O prédio com o nome do hospital, se só há um na cidade."""
+        quer = {p.rstrip("s") for p in h["palavras"]}
+        if not quer or len(quer) == 1 and len(next(iter(quer))) < 5:
+            return None
+        inteiros, curtos = [], []
+        for nome, lat, lon in self.saude:
+            nome = {p.rstrip("s") for p in nome}
+            proprias = nome - self.comuns
+            if quer <= nome:
+                inteiros.append((lat, lon))
+            elif len(proprias) >= 2 and proprias <= quer or len(proprias) == 1 and proprias <= quer and h["sigla"] in proprias:
+                # No mapa o nome costuma ser mais curto que o da lista, ou só a sigla.
+                curtos.append((lat, lon))
+        for achados in (inteiros, curtos):
+            achado = self.um_so([a for a in achados if cidade == "Brasília" or municipio_em(*a) == cidade])
+            if achado:
+                return achado
+        return None
+
+    def pela_comunidade(self, h):
+        """O posto de aldeia ou povoado fica nele. O nome precisa ser único no estado."""
+        quer = set(h["palavras"])
+        return self.um_so([(lat, lon) for nome, lat, lon in self.povoados if nome and nome == quer]) if quer else None
+
+
+def so_minutos(lat, lon):
+    """Posição copiada em graus e minutos, sem os segundos: pode errar por mais de 1 km, e quase sempre é o centro de alguma coisa."""
+    return all(abs(v * 60 - round(v * 60)) < 0.001 for v in (lat, lon))
+
+
+def conferir_soro(hospitais, leitor, municipio_em, comuns):
+    """Posição errada mandaria alguém ao lugar errado: na dúvida fica o centro da cidade, e a tela avisa."""
+    prova = Prova(leitor, comuns)
+    conta = defaultdict(int)
+    # O Distrito Federal é um município só, e no mapa as regiões dele aparecem como se fossem cidades.
+    capital = ("Brasília", "", shapely.union_all([m[2] for m in leitor.municipios])) if any(h["ibge"] == "530010" for h in hospitais) else None
     for h in hospitais:
-        municipio = next((m for m in leitor.municipios if h["ibge"] and m[1].startswith(h["ibge"])), None) or next((m for m in leitor.municipios if junto(m[0]) == junto(h["municipio"])), None)
-        centro = municipio and sede(municipio, leitor.povoacoes)
+        municipio = capital or next((m for m in leitor.municipios if h["ibge"] and m[1].startswith(h["ibge"])), None) or next((m for m in leitor.municipios if junto(m[0]) == junto(h["municipio"])), None)
+        if not municipio:
+            # A lista do Amapá traz postos do Pará, que ficam fora deste mapa: vale o CNES.
+            if h["lat"] is None:
+                sys.exit(f"Soro: cidade não achada no mapa: {h['municipio']} {h['ibge']} ({h['cnes']})")
+            h["precisao"] = "endereco"
+            conta["fora do estado"] += 1
+            continue
+        nome, _, forma = municipio
+        centro = capital and next(((lat, lon) for outro, lat, lon in leitor.povoacoes if junto(outro) == junto(h["municipio"])), None) or sede(municipio, leitor.povoacoes)
         if not centro:
-            sys.exit(f"Soro: cidade não achada no mapa: {h['municipio']} {h['ibge']} ({h['cnes']})")
-        # O nome certo do município, sem os erros de digitação da lista.
-        h["municipio"] = municipio[0]
-        if h["lat"] is None:
-            print(f"::warning::Soro: sem posição, uso o centro da cidade: {h['municipio']}, {h['nome']} ({h['cnes']})")
+            meio = forma.representative_point()
+            centro = (meio.y, meio.x)
+            print(f"::warning::Soro: a cidade {nome} não tem ponto no mapa, uso o meio do município")
+        if not capital:
+            h["municipio"] = nome
+        if h["precisao"] != "cnes" and h["lat"] is not None:
+            conta["à mão"] += 1
+            continue
+        motivo = "sem posição"
+        if h["lat"] is not None and h["precisao"] == "cnes":
+            longe, dentro = km(h["lat"], h["lon"], *centro), forma.distance(shapely.Point(h["lon"], h["lat"])) < 0.02
+            if longe <= LONGE_DA_SEDE and not so_minutos(h["lat"], h["lon"]) or dentro and prova.confirma(h):
+                conta["CNES"] += 1
+                continue
+            if dentro and h["longe"]:
+                # Aldeia, distrito ou zona rural: o mapa não tem como confirmar, e o centro da cidade estaria errado com certeza.
+                h["precisao"] = "endereco"
+                conta["CNES, sem confirmar"] += 1
+                continue
+            motivo = f"posição a {longe:.0f} km da cidade" + ("" if dentro else ", fora do município")
+        achado = prova.pelo_nome(h, municipio_em, nome) or h["longe"] and prova.pela_comunidade(h)
+        if achado:
+            h["lat"], h["lon"], h["precisao"] = *achado, "endereco"
+            conta["achados no mapa"] += 1
+            print(f"Soro: {motivo}, achei no mapa: {nome}, {h['nome']} ({h['cnes']})")
+        else:
             h["lat"], h["lon"], h["precisao"] = *centro, "cidade"
-        elif h["precisao"] == "cnes":
-            longe = km(h["lat"], h["lon"], *centro)
-            if longe > LONGE_DA_SEDE:
-                print(f"::warning::Soro: posição a {longe:.0f} km da cidade, uso o centro: {h['municipio']}, {h['nome']} ({h['cnes']})")
-                h["lat"], h["lon"], h["precisao"] = *centro, "cidade"
-        dentro = municipio_em(h["lat"], h["lon"])
-        if dentro != h["municipio"]:
-            print(f"::notice::Soro: {h['nome']}, de {h['municipio']}, fica em {dentro or 'lugar nenhum'} ({h['cnes']})")
+            conta["centro da cidade"] += 1
+            print(f"Soro: {motivo}, uso o centro da cidade: {nome}, {h['nome']} ({h['cnes']})")
+    print("Posições dos hospitais com soro:", ", ".join(f"{k} {v}" for k, v in sorted(conta.items())))
+    # Fonte trocada de formato ou mapa incompleto deixaria quase tudo no centro da cidade.
+    if conta["centro da cidade"] > 0.25 * len(hospitais) + 2:
+        sys.exit("Soro: hospitais demais sem posição")
 
 
 def principal(entrada, saida, versao, soro=None):
     leitor = Leitor()
     leitor.apply_file(entrada, locations=True)
-    if len(leitor.municipios) < 10 or len(leitor.ruas) < 1000:
+    # O Distrito Federal é um município só.
+    if not leitor.municipios or len(leitor.ruas) < 1000:
         sys.exit("O mapa do estado veio incompleto")
     arvore = STRtree([m[2] for m in leitor.municipios])
 
@@ -207,7 +311,7 @@ def principal(entrada, saida, versao, soro=None):
 
     if soro:
         dados = json.load(open(soro, encoding="utf-8"))
-        conferir_soro(dados["hospitais"], leitor, municipio_em)
+        conferir_soro(dados["hospitais"], leitor, municipio_em, dados["comuns"])
         for h in dados["hospitais"]:
             banco.execute("INSERT INTO soro VALUES(?,?,?,?,?,?,?,?,?,?,?)", (h["cnes"], h["nome"], h["municipio"], h["endereco"], h["telefone"], h["telefone_cnes"], h["lat"], h["lon"], h["precisao"], ",".join(h["tipos"]), h["suprido"]))
         for chave in ("lista_data", "lista_url", "cnes_data"):

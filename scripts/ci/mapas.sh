@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Gera os pacotes de mapa por estado e publica na Release "mapas", sempre com make_latest=false.
-# ESTADO vazio: todos os de scripts/mapas/estados.json. ESTADO=BA:falta gera só o que ainda não está na lista. ESTADO=mundo: o mapa-múndi que vai dentro do APK.
+# ESTADO vazio: todos os de scripts/mapas/estados.json. ESTADO="SE AL": só esses. ESTADO=BA:falta gera só o que ainda não está na lista, e ":falta" faz isso com todos. ESTADO=mundo: o mapa-múndi que vai dentro do APK.
 source "$(dirname "$0")/comum.sh"
 REPO="${GITHUB_REPOSITORY:-victorchavespc/bornal}"
 ETIQUETA=mapas
 VERSAO="$(date -u +%Y-%m)"
 FERRAMENTAS="$RAIZ/scripts/mapas"
-# A máquina do Actions é descartada no fim: nada aqui precisa ser apagado.
 CASA="$(mktemp -d)"
-baixar() { curl -fsSL --retry 8 --retry-all-errors --retry-delay 10 --speed-limit 1000 --speed-time 120 -o "$2" "$1" || falha "Não baixou: $1"; }
+baixar() { curl -fsSL --compressed --retry 8 --retry-all-errors --retry-delay 10 --speed-limit 1000 --speed-time 120 -o "$2" "$1" || falha "Não baixou: $1"; }
 
 aviso "Preparando"
 python3 -m venv "$CASA/venv"
@@ -82,7 +81,9 @@ gerar_estado() { # sigla
 
   if ! pular "ruas-$uf-$VERSAO.pmtiles"; then
     aviso "$1: ruas"
-    "$PMTILES" extract "$PLANETA" "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles" --bbox="$(dado "$1" caixa)" --maxzoom=14
+    baixar "https://servicodados.ibge.gov.br/api/v3/malhas/estados/$(dado "$1" ibge)?formato=application/vnd.geo%2Bjson&qualidade=intermediaria" "$pasta/malha.json"
+    py contorno "$pasta/malha.json" "$pasta/contorno.geojson"
+    "$PMTILES" extract "$PLANETA" "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles" --region="$pasta/contorno.geojson" --maxzoom=14
     "$PMTILES" verify "$pasta/prontos/ruas-$uf-$VERSAO.pmtiles"
   fi
 
@@ -91,7 +92,8 @@ gerar_estado() { # sigla
     baixar "$(dado "$1" osm)" "$pasta/estado.osm.pbf"
     baixar "$(dado "$1" soro)" "$pasta/soro.pdf"
     [ -s "$CASA/cnes.zip" ] || baixar https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/CNES/cnes_estabelecimentos_csv.zip "$CASA/cnes.zip"
-    py soro "$pasta/soro.pdf" "$CASA/cnes.zip" "$FERRAMENTAS/posicoes.json" "$pasta/soro.json" "$(dado "$1" soro)" "$(date -u +%Y-%m-%d)"
+    [ -s "$CASA/municipios.json" ] || baixar "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado" "$CASA/municipios.json"
+    py soro "$pasta/soro.pdf" "$CASA/cnes.zip" "$CASA/municipios.json" "$FERRAMENTAS/posicoes.json" "$pasta/soro.json" "$1" "$(dado "$1" soro)" "$(date -u +%Y-%m-%d)"
     py lugares "$pasta/estado.osm.pbf" "$pasta/prontos/lugares-$uf-$VERSAO.db" "$VERSAO" "$pasta/soro.json"
   fi
 
@@ -99,7 +101,8 @@ gerar_estado() { # sigla
   while read -r arquivo parte; do
     case "$parte" in
       rotas)
-        if pular "$arquivo"; then continue; fi
+        # Um quadro de rotas serve a vários estados.
+        if ja_tem "$arquivo"; then continue; fi
         nome="${arquivo#rota-}"; nome="${nome%-"$VERSAO".rd5}"
         baixar "https://brouter.de/brouter/segments4/$nome.rd5" "$pasta/prontos/$arquivo" ;;
       satelite)
@@ -129,4 +132,12 @@ if [ "${ESTADO:-}" = mundo ]; then gerar_mundo; exit 0; fi
 SO_FALTA=0; ESTADO="${ESTADO:-}"
 if [ "$ESTADO" != "${ESTADO%:falta}" ]; then SO_FALTA=1; ESTADO="${ESTADO%:falta}"; fi
 if [ -n "${ESTADO:-}" ]; then SIGLAS="${ESTADO^^}"; else SIGLAS="$(python3 -c 'import json,sys; print(*json.load(open(sys.argv[1])))' "$FERRAMENTAS/estados.json")"; fi
-for sigla in $SIGLAS; do gerar_estado "$sigla"; done
+falharam=""
+for sigla in $SIGLAS; do
+  # Um estado com problema não segura os outros. O "set -e" só vale dentro do parêntese se ele não estiver num "if".
+  set +e; (set -e; gerar_estado "$sigla"); resultado=$?; set -e
+  [ "$resultado" = 0 ] || { falharam="$falharam $sigla"; echo "::error::Mapa não publicado: $sigla"; }
+  # Só a pasta deste estado, dentro da pasta temporária deste programa: a máquina não tem espaço para todos juntos.
+  rm -rf "${CASA:?}/${sigla:?}"
+done
+[ -z "$falharam" ] || falha "Estados que faltaram:$falharam"

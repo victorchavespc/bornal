@@ -92,6 +92,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Download pedido pela pessoa usa o trabalho "iniciado pelo usuário" do Android 14 em diante (`tarefa/SegundoPlano.kt`): o WorkManager não o oferece, e só ele resiste à tela apagada, ao app fechado e à queda de rede. Antes do 14, serviço com aviso fixo; no 12 e no 13, uma queda longa de rede com o app fechado pode esperar a pessoa abrir o app.
 - Ao baixar mapa, livro ou versão nova, o app pede a permissão de avisos (Android 13 em diante): sem ela, o download com o app fechado segue, mas invisível.
 - A assinatura da versão nova é conferida assim que ela chega, e não só na hora de instalar: o app não diz "pronta" para um arquivo que não vai entrar.
+- A pasta é relida toda vez que uma tela do app aparece, e não só quando ele volta do zero: reaberto depressa, um livro recém-chegado ficava fora da busca.
 - O pedaço já baixado de uma versão mais nova é guardado entre aberturas: antes, o app o apagava ao abrir e recomeçava do zero.
 - Download pronto só é descartado se a pasta mudou de lugar, não quando ela é apenas reconferida: antes, o app podia baixar de novo um arquivo já completo.
 - Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.

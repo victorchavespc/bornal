@@ -164,6 +164,7 @@ class Presenca : Application.ActivityLifecycleCallbacks {
     val ocupacoes: StateFlow<Set<Ocupacao>> = _ocupacoes
     val naTela: Boolean get() = visiveis > 0
     var aoSairDaTela: () -> Unit = {}
+    /** Toda vez que uma tela do app aparece: reaberto depressa, a tela nova chega antes de o Android encerrar a antiga, e a conta não passa pelo zero. */
     var aoEntrarNaTela: () -> Unit = {}
 
     fun ocupar(ocupacao: Ocupacao) = _ocupacoes.update { it + ocupacao }
@@ -171,7 +172,8 @@ class Presenca : Application.ActivityLifecycleCallbacks {
     fun liberar(ocupacao: Ocupacao) = _ocupacoes.update { it - ocupacao }
 
     override fun onActivityStarted(activity: Activity) {
-        if (visiveis++ == 0) aoEntrarNaTela()
+        visiveis++
+        aoEntrarNaTela()
     }
 
     override fun onActivityStopped(activity: Activity) {

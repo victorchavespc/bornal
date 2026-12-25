@@ -237,37 +237,61 @@ arquivos() {
   sleep 3; adb shell am force-stop $PACOTE
 }
 
-# O caso de quem pede o download e guarda o celular no bolso: app fechado, tela apagada e a rede caindo no meio.
+acordar() {
+  if [ "$API" -ge 34 ]; then adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset; fi
+  adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+}
+apagada() { if adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null; then falha "$1"; fi; }
+recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
+chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
+# Do Android 14 em diante o pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
+adormecer() { if [ "$API" -ge 34 ]; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi; }
+esperar_no_escuro() { # condição
+  local inicio=$SECONDS
+  until "$@"; do
+    [ $((SECONDS - inicio)) -lt 420 ] || { adb logcat -d -s BornalAtualiza BornalBaixa | tail -30; adb shell ls -lR $PASTA/mapas $PASTA/rotas; adb shell dumpsys jobscheduler $PACOTE | head -60; falha "O download não terminou com a tela apagada em 7 minutos"; }
+    sleep 3
+  done
+  apagada "A tela acendeu no meio do teste"
+  echo "chegou em $((SECONDS - inicio)) segundos"
+}
+mapa_e_versao() { chegou "mapas/ruas-es-*.pmtiles" && chegou rotas/W45_S25.rd5 && [ "$(recebidas)" -gt 0 ]; }
+
+# O caso de quem pede o download e guarda o celular no bolso: app fora dos recentes e tela apagada.
 segundo_plano() {
-  local inicio antes
+  local parte
   sumir; adb shell rm -rf $PASTA
   instalar "$APKS/primeira/app.apk"
   instalar "$APKS/nova/testes.apk"
   liberar
+  adb logcat -c
+
+  # Primeiro, com a rede caindo no meio e voltando só depois de tudo apagado.
   testar PedeDownloadEFecha
-  adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null && falha "A tela não apagou"
-  recebida() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
-  if adb shell dumpsys activity recents | grep "Recent #.*$PACOTE" >/dev/null; then echo "::warning::O app continuou na lista de recentes"; else echo "fora da lista de recentes"; fi
-  [ -z "$(adb shell "ls $PASTA/rotas/*.rd5* 2>/dev/null")" ] || falha "O mapa inteiro chegou antes de a rede cair: assim o teste não prova nada"
-  antes="$(recebida)"
-  # Do Android 14 em diante o pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
-  if [ "$API" -ge 34 ]; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi
+  apagada "A tela não apagou"
+  if chegou "rotas/*.rd5" || [ "$(recebidas)" -gt 0 ]; then falha "O download acabou antes de a rede cair: assim o teste não prova nada"; fi
+  adormecer
   adb shell svc wifi enable
-  inicio=$SECONDS
-  until adb shell "ls $PASTA/mapas/ruas-es-*.pmtiles $PASTA/rotas/W45_S25.rd5" >/dev/null 2>&1 && [ "$(recebida)" -gt "$antes" ]; do
-    [ $((SECONDS - inicio)) -lt 420 ] || { adb logcat -d -s BornalAtualiza BornalBaixa | tail -30; adb shell ls -lR $PASTA/mapas $PASTA/rotas; adb shell dumpsys jobscheduler $PACOTE | head -60; falha "O download não terminou com a tela apagada em 7 minutos"; }
-    sleep 5
-  done
-  adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null && falha "A tela acendeu no meio do teste"
   # A chave deste app é a de teste: a versão publicada chega inteira e é recusada, como tem de ser.
-  echo "passou: mapa e versão nova chegaram inteiros com o app fechado e a tela apagada, em $((SECONDS - inicio)) segundos"
+  esperar_no_escuro mapa_e_versao
+  echo "passou: com a rede caindo no meio, o mapa e a versão nova chegaram inteiros com o app fechado e a tela apagada"
+
+  # Depois, fechando o app com o download andando.
+  acordar
+  testar FechaBaixando
+  apagada "A tela não apagou"
+  if chegou rotas/W55_S25.rd5; then falha "O download acabou antes de o app fechar: assim o teste não prova nada"; fi
+  parte="$(adb shell du -s $PASTA/mapas | cut -f1)"
+  adormecer
+  esperar_no_escuro chegou rotas/W55_S25.rd5
+  chegou "mapas/ruas-mg-*.pmtiles" || falha "As ruas de Minas não chegaram"
+  echo "passou: fechado com $((parte / 1024)) MB na pasta de mapas, o download seguiu até o fim, com $(($(adb shell du -s $PASTA/mapas | cut -f1) / 1024)) MB"
 }
 
-# Vem primeiro porque é o que mais depende do Android: se falhar, a rodada mostra em poucos minutos.
+# Vem primeiro: sem arquivos na pasta nem versão instalada, só o download pode ter trazido o que aparecer nela.
 passo "Download com o app fechado e a tela apagada" segundo_plano
 # Mesmo se falhou: os passos seguintes começam de um aparelho aceso, sem internet e sem o Bornal.
-if [ "$API" -ge 34 ]; then adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; fi
-adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+acordar; adb shell svc wifi disable
 sumir; adb shell rm -rf $PASTA
 passo "1. Primeira abertura e todas as telas" telas
 passo "Biblioteca" biblioteca

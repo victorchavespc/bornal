@@ -40,8 +40,10 @@ class Robo {
             aparelho.pressHome()
             aparelho.waitForIdle()
             contexto.startActivity(tela)
-            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) return
+            // Por 5 segundos depois do botão de início, o Android 10 segura qualquer app que tente abrir, e só então o deixa passar.
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) return
         }
+        fotografar("falhou-abrir-o-app")
         error("O Bornal não abriu")
     }
 
@@ -94,14 +96,15 @@ class Robo {
     }
 
     /**
-     * Toca no botão que começa com [botao] e corta a rede assim que o arquivo [nome] começa a chegar.
+     * Toca no botão que começa com [botao] e volta assim que o arquivo [nome] começa a chegar.
      * Olha a pasta, e não a tela: com a barra andando a tela nunca fica quieta, e o robô só a leria depois do download inteiro.
      */
-    fun baixarECortarAInternet(botao: String, nome: String) {
+    fun comecarABaixar(botao: String, nome: String) {
         achar(botao, true, By.pkg(PACOTE).textStartsWith(botao)).click()
         esperarAte(90_000, "O download não começou: $nome", "ls /storage/emulated/0/Bornal/mapas") { nome in it && it.trim().endsWith(".parcial") }
-        aparelho.executeShellCommand("svc wifi disable")
     }
+
+    fun cortarAInternet() { aparelho.executeShellCommand("svc wifi disable") }
 
     private fun esperarAte(prazo: Long, falha: String, comando: String = "dumpsys connectivity", certa: (String) -> Boolean) {
         val fim = SystemClock.uptimeMillis() + prazo
@@ -114,15 +117,26 @@ class Robo {
     /** Sai do app, tira-o da lista de recentes e apaga a tela, como quem guarda o celular no bolso. */
     fun fecharEApagarATela() {
         aparelho.pressHome()
-        aparelho.waitForIdle()
-        aparelho.pressRecentApps()
-        SystemClock.sleep(2_000)
-        aparelho.swipe(aparelho.displayWidth / 2, aparelho.displayHeight * 6 / 10, aparelho.displayWidth / 2, aparelho.displayHeight / 20, 10)
-        SystemClock.sleep(1_000)
+        repeat(3) {
+            if (tarefa() == null) return@repeat
+            aparelho.pressRecentApps()
+            SystemClock.sleep(2_000)
+            // Devagar: rápido demais, o Android 17 entende um toque e seleciona o texto da miniatura.
+            aparelho.swipe(aparelho.displayWidth / 2, aparelho.displayHeight * 6 / 10, aparelho.displayWidth / 2, aparelho.displayHeight / 20, 40)
+            SystemClock.sleep(1_500)
+        }
         fotografar("99-fora-dos-recentes")
+        // O gesto depende da tela inicial de cada Android. Este é o pedido que ela mesma faz ao sistema.
+        tarefa()?.let { Log.w("Robo", "O gesto não tirou o app dos recentes"); aparelho.executeShellCommand("am stack remove $it"); SystemClock.sleep(1_500) }
+        check(tarefa() == null) { "O app continuou na lista de recentes" }
         aparelho.pressHome()
         aparelho.sleep()
     }
+
+    /** O número do app na lista de recentes, ou nulo se ele não está nela. O Android 10 remove pela pilha; os novos, pela tarefa. */
+    private fun tarefa(): String? = aparelho.executeShellCommand("dumpsys activity recents").lineSequence()
+        .firstOrNull { "Recent #" in it && DO_APP.containsMatchIn(it) }
+        ?.let { linha -> (Regex("StackId=(\\d+)").find(linha) ?: Regex("#(\\d+) (?:type|A)").find(linha))?.groupValues?.get(1) ?: error("Não entendi a lista de recentes: $linha") }
 
     /** Quando o título ou a aba têm o mesmo texto: toca no que está dentro de um botão. */
     fun tocarNoBotao(texto: String) {
@@ -379,6 +393,8 @@ class Robo {
 
     private companion object {
         const val ESPERA = 5_000L
+        /** Sem confundir com o próprio robô, cujo pacote começa igual. */
+        val DO_APP = Regex(Regex.escape(PACOTE) + "(?![.\\w])")
         val FOCO = Regex("FocusedWindows:\\s+displayId=0, name='([^']+)'")
 
         // As cores do mapa claro, de EstiloDoMapa e do tema.

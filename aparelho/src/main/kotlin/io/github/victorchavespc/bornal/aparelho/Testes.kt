@@ -594,7 +594,8 @@ class PedeDownloadEFecha {
         tocar("Baixar mapas")
         verEm("Escolha o estado", 90_000)
         tocar("Espírito Santo")
-        baixarECortarAInternet("Baixar ruas, lugares", "ruas-es")
+        comecarABaixar("Baixar ruas, lugares", "ruas-es")
+        cortarAInternet()
         // Do Android 13 em diante, o app pede para mostrar o andamento nos avisos.
         permitir()
         fotografar("97-baixando-mapa")
@@ -604,6 +605,20 @@ class PedeDownloadEFecha {
         tocar("Procurar agora")
         ver("Sem internet agora")
         fotografar("98-sem-internet")
+        fecharEApagarATela()
+    }
+}
+
+/** Fecha o app e apaga a tela com um download grande no meio. O resto dele chega sem ninguém olhando. */
+@RunWith(AndroidJUnit4::class)
+class FechaBaixando {
+    @Test fun eGuardaOCelular() = Robo().run {
+        abrir()
+        tocar("Mapa")
+        tocar("Baixar mapas")
+        verEm("Outros estados", 90_000)
+        tocar("Minas Gerais")
+        comecarABaixar("Baixar ruas, lugares", "ruas-mg")
         fecharEApagarATela()
     }
 }

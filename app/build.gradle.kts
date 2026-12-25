@@ -74,6 +74,8 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        // A IA só existe em 64 bits (Modelos.possivel): nos aparelhos de 32 estes arquivos seriam peso morto.
+        jniLibs.excludes += "lib/armeabi-v7a/lib{LiteRt,LiteRtClGlAccelerator,litert_jni}.so"
     }
 
     // O livro de prova é o mesmo dos testes do nucleo.

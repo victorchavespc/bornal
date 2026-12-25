@@ -82,13 +82,34 @@ class Robo {
         error("A tela não parou de mudar: $texto")
     }
 
-    /** Para botão que termina com um número, como o tamanho do download. */
-    fun tocarNoQueComeca(texto: String) {
-        achar(texto, true, By.pkg(PACOTE).textStartsWith(texto)).click()
-        aparelho.waitForIdle()
+    fun desligar(chave: String) {
+        tocar(chave)
+        val ligada = generateSequence(ver(chave)) { it.parent }.firstOrNull { it.isCheckable }?.isChecked
+        check(ligada == false) { "Não desligou: $chave" }
     }
 
-    fun cortarAInternet() { aparelho.executeShellCommand("svc wifi disable") }
+    fun ligarAInternet() {
+        aparelho.executeShellCommand("svc wifi enable")
+        esperarAte(120_000, "O emulador não chegou à internet") { "NetworkAgentInfo" in it && "VALIDATED" in it }
+    }
+
+    /**
+     * Toca no botão que começa com [botao] e corta a rede assim que o arquivo [nome] começa a chegar.
+     * Olha a pasta, e não a tela: com a barra andando a tela nunca fica quieta, e o robô só a leria depois do download inteiro.
+     */
+    fun baixarECortarAInternet(botao: String, nome: String) {
+        achar(botao, true, By.pkg(PACOTE).textStartsWith(botao)).click()
+        esperarAte(90_000, "O download não começou: $nome", "ls /storage/emulated/0/Bornal/mapas") { nome in it && it.trim().endsWith(".parcial") }
+        aparelho.executeShellCommand("svc wifi disable")
+    }
+
+    private fun esperarAte(prazo: Long, falha: String, comando: String = "dumpsys connectivity", certa: (String) -> Boolean) {
+        val fim = SystemClock.uptimeMillis() + prazo
+        while (aparelho.executeShellCommand(comando).lineSequence().none(certa)) {
+            if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-internet"); error(falha) }
+            SystemClock.sleep(200)
+        }
+    }
 
     /** Sai do app, tira-o da lista de recentes e apaga a tela, como quem guarda o celular no bolso. */
     fun fecharEApagarATela() {

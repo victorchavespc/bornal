@@ -585,18 +585,18 @@ class ConfirmaAtualizacao {
 class PedeDownloadEFecha {
     @Test fun eGuardaOCelular() = Robo().run {
         abrir()
-        tocar("Kit")
         tocar("Ajustes")
-        // Sem a busca automática, só o pedido da pessoa pode trazer a versão nova.
-        tocar("Atualizar sozinho")
+        // Sem a busca automática, só o pedido da pessoa pode trazer a versão nova. A internet só chega depois disso.
+        desligar("Atualizar sozinho")
+        ligarAInternet()
         voltar()
         tocar("Mapa")
         tocar("Baixar mapas")
         verEm("Escolha o estado", 90_000)
         tocar("Espírito Santo")
-        tocarNoQueComeca("Baixar ruas, lugares")
-        ver("Pode sair do app")
-        cortarAInternet()
+        baixarECortarAInternet("Baixar ruas, lugares", "ruas-es")
+        // Do Android 13 em diante, o app pede para mostrar o andamento nos avisos.
+        permitir()
         fotografar("97-baixando-mapa")
         voltar()
         tocar("Kit")

@@ -263,6 +263,7 @@ class MapaTelasTest {
         val lista = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.4, -37.3, -8.5), listOf(ruas.id, caminhos.id))), listOf(ruas, caminhos))
         val tem = ItemIndice(caminhos.caminho, TipoItem.ROTA, "2026-11", caminhos.nome, 10, "0".repeat(64), caminhos.id)
         mostrar("baixando", Aparencia.ESCURA) { TelaBaixarMapas(DadosBaixarMapas(EstadoDaLista.Pronta(lista), listOf(tem), listOf(Baixa(ruas, Situacao.BAIXANDO, 90_000_000)), false), {}, {}, {}, AcoesBiblioteca()) }
+        regra.onNodeWithText("Pode sair do app ou apagar a tela: o download continua.").performScrollTo().assertIsDisplayed()
         regra.onNodeWithText("Atualizar", substring = true).performScrollTo().assertIsDisplayed()
     }
 

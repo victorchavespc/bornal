@@ -315,6 +315,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
     val acervo by servicos.biblioteca.acervo.collectAsStateWithLifecycle()
     val lidos by servicos.documentos.lidos.collectAsStateWithLifecycle()
     val mapas by servicos.mapas.naPasta.collectAsStateWithLifecycle()
+    val avisosDoDownload = lembrarPedidoDeAvisos()
     TelaInicio(
         DadosInicio(
             versao = BuildConfig.VERSION_NAME,
@@ -335,7 +336,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             abrirTema = { abrir("${Rota.TEMA}/${it.pasta}") },
             abrirFerramenta = { abrir(it.rota) },
             ativarPasta = pedirPasta,
-            atualizar = { contexto.atualizarAgora() },
+            atualizar = { contexto.atualizarAgora(avisosDoDownload) },
             fecharNovidades = {
                 servicos.ajustes.versaoVista = BuildConfig.VERSION_CODE.toLong()
                 novidades = emptyList()
@@ -397,6 +398,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
         avisos = permitido
         if (!permitido) contexto.abrir(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName))
     }
+    val avisosDoDownload = lembrarPedidoDeAvisos()
     val removido = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         // Se a pessoa cancelar a desinstalação, o app volta a ter uma pasta vazia e segue funcionando.
         servicos.escopo.launch { servicos.armazenamento.reavaliar() }
@@ -417,8 +419,8 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
         AcoesAjustes(
             voltar = voltar,
             mudarAtualizarSozinho = servicos.atualizador::mudarAutomatica,
-            procurar = { servicos.atualizador.pedir(naTela = false) },
-            atualizar = { contexto.atualizarAgora() },
+            procurar = { servicos.atualizador.pedir(naTela = false); avisosDoDownload() },
+            atualizar = { contexto.atualizarAgora(avisosDoDownload) },
             ligarAvisos = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
             definirSenha = { senha ->
                 // No escopo do app: sair da tela no meio não pode deixar a pessoa sem a cópia que ela pediu.
@@ -505,9 +507,9 @@ fun Context.abrir(tela: Intent) {
     }
 }
 
-private fun Context.atualizarAgora() {
+private fun Context.atualizarAgora(pedirAvisos: () -> Unit) {
     if (!podeInstalar()) abrir(telaDeInstalacao())
     // Versão já baixada entra mesmo sem internet.
     else if (servicos.atualizador.estado.value is EstadoAtualizacao.Pronta) servicos.escopo.launch { servicos.atualizador.instalarBaixada(pedida = true) }
-    else servicos.atualizador.pedir(naTela = true)
+    else { servicos.atualizador.pedir(naTela = true); pedirAvisos() }
 }

@@ -246,7 +246,7 @@
     <string name="baixar_mapas_satelite_texto">Foto de satélite com detalhe de 2 metros.</string>
     <string name="baixar_mapas_botao">Baixar (%1$s)</string>
     <string name="baixar_mapas_atualizar">Atualizar (%1$s)</string>
-    <string name="baixar_mapas_na_fila">Na fila de downloads</string>
+    <string name="baixar_mapas_na_fila">Na fila de downloads. Pode sair do app ou apagar a tela: ele continua.</string>
     <string name="baixar_mapas_pronto">No celular, de %1$s</string>
     <string name="baixar_mapas_origem">Ruas e lugares do OpenStreetMap, de quem mapeia de graça. Satélite do INPE. São refeitos todo mês.</string>
 

@@ -148,6 +148,8 @@ class Atualizador(
             is Avaliacao.Recusar -> throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, resultado.motivo)
             is Avaliacao.Baixar -> {
                 baixar(manifesto.versionName, manifesto.versionCode, manifesto.url, manifesto.tamanho, manifesto.sha256, conexao, parado, aoBaixar)
+                // Antes de dizer "pronta": arquivo com outra chave nunca vai entrar.
+                conferirAssinatura(temporarios.resolver(nomeDoArquivo(manifesto.versionCode)))
                 _estado.value = EstadoAtualizacao.Pronta(manifesto.versionName)
                 instalarSePuder(pedida)
             }

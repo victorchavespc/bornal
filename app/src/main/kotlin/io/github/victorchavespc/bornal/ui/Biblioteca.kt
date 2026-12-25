@@ -95,12 +95,13 @@ private fun UsarBiblioteca(abrir: (String) -> Unit, barra: @Composable () -> Uni
     val escolher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) { servicos.arquivos.lembrar(uri); abrir(rotaDoArquivo(uri.toString())) }
     }
+    val avisos = lembrarPedidoDeAvisos()
     TelaBiblioteca(
         DadosBiblioteca(acervo, fila, soWifi, novas),
         AcoesBiblioteca(
             abrirLivro = { abrir(it.rota()) }, montarKit = { abrir(Rota.KIT) }, verCatalogo = { abrir(Rota.CATALOGO) }, verEspaco = { abrir(Rota.ESPACO) }, abrirArquivo = { escolher.launch(arrayOf("*/*")) }, baixarCodigo = { abrir(Rota.CODIGO) },
             pausar = servicos.downloads::pausar, continuar = servicos.downloads::continuar, desistir = { escopo.launch { servicos.downloads.cancelar(it) } },
-            baixar = servicos.downloads::pedir, mudarSoWifi = servicos.downloads::mudarSoWifi,
+            baixar = { servicos.downloads.pedir(it); avisos() }, mudarSoWifi = servicos.downloads::mudarSoWifi,
         ),
         barra,
     )
@@ -119,8 +120,9 @@ private fun UsarKit(voltar: () -> Unit) {
     val (local, _) = lembrarLocal()
     LaunchedEffect(Unit) { servicos.catalogo.consultar() }
     LaunchedEffect(Unit) { servicos.mapas.consultar() }
+    val avisos = lembrarPedidoDeAvisos()
     val jaTem = acervo.orEmpty().map { it.pacote }.toSet() + pasta?.indice?.itens.orEmpty().mapNotNull { it.pacote } + fila.map { it.pacote.id }
-    if (livre > 0) TelaKit(catalogo, livre, jaTem, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }, (mapas as? EstadoDaLista.Pronta)?.lista, local.posicao?.lugar) { servicos.downloads.pedir(it); voltar() }
+    if (livre > 0) TelaKit(catalogo, livre, jaTem, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }, (mapas as? EstadoDaLista.Pronta)?.lista, local.posicao?.lugar) { servicos.downloads.pedir(it); avisos(); voltar() }
 }
 
 @Composable
@@ -131,14 +133,17 @@ private fun UsarCatalogo(voltar: () -> Unit) {
     val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
     val escopo = rememberCoroutineScope()
     LaunchedEffect(Unit) { servicos.catalogo.consultar() }
-    TelaCatalogo(catalogo, acervo.orEmpty().map { it.pacote }.toSet(), fila.map { it.pacote.id }.toSet(), voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }) { servicos.downloads.pedir(listOf(it)) }
+    val avisos = lembrarPedidoDeAvisos()
+    TelaCatalogo(catalogo, acervo.orEmpty().map { it.pacote }.toSet(), fila.map { it.pacote.id }.toSet(), voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }) { servicos.downloads.pedir(listOf(it)); avisos() }
 }
 
 @Composable
 private fun UsarCodigo(voltar: () -> Unit) {
     val servicos = LocalContext.current.servicos
+    val avisos = lembrarPedidoDeAvisos()
     TelaBaixarCodigo(voltar) { projeto ->
         servicos.downloads.pedir(listOf(Projeto.pacote(projeto, SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date()))))
+        avisos()
         voltar()
     }
 }

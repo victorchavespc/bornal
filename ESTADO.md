@@ -90,6 +90,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O cartão do caminho já nasce do tamanho final enquanto calcula: antes ele crescia, e quem tocava em "De bicicleta" nessa hora acertava outro lugar.
 - O robô dos testes espera a janela ter o foco antes de "voltar" e o pedido de permissão poder ser lido: com a máquina da nuvem ocupada, o Android descarta ou atrasa os dois.
 - Download pedido pela pessoa usa o trabalho "iniciado pelo usuário" do Android 14 em diante (`tarefa/SegundoPlano.kt`): o WorkManager não o oferece, e só ele resiste à tela apagada, ao app fechado e à queda de rede. Antes do 14, serviço com aviso fixo; no 12 e no 13, uma queda longa de rede com o app fechado pode esperar a pessoa abrir o app.
+- Ao baixar mapa, livro ou versão nova, o app pede a permissão de avisos (Android 13 em diante): sem ela, o download com o app fechado segue, mas invisível.
+- A assinatura da versão nova é conferida assim que ela chega, e não só na hora de instalar: o app não diz "pronta" para um arquivo que não vai entrar.
 - O pedaço já baixado de uma versão mais nova é guardado entre aberturas: antes, o app o apagava ao abrir e recomeçava do zero.
 - Download pronto só é descartado se a pasta mudou de lugar, não quando ela é apenas reconferida: antes, o app podia baixar de novo um arquivo já completo.
 - Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
@@ -173,7 +175,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
 | Download com pausa, retomada e SHA-256 | parcial: testado com servidor de verdade; falta conferir no S26 |
-| Download com o app fechado e a tela apagada | em andamento: escrito; o passo 5 de `emulador.sh` prova nos dois emuladores; falta conferir no S26 |
+| Download com o app fechado e a tela apagada | em andamento: escrito; o primeiro passo de `emulador.sh` prova nos dois emuladores; falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |

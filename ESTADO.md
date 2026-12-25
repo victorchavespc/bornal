@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio (só o Cofre falta confirmar) e o do workflow Mapas (27 estados). Corrigir o que falhar.
+1. Ver no Actions o resultado dos dois emuladores para o último envio (só o Cofre falta confirmar). Corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -216,4 +216,4 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Licenças e créditos | pronto: 24 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |
 | PDF dos guias para revisão profissional | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada; entregue ao usuário, falta a revisão |
-| Demais estados do Brasil | em andamento: scripts prontos para os 27, com a lista de soro conferida no CNES; a primeira geração roda no workflow Mapas |
+| Demais estados do Brasil | parcial: ruas, lugares e caminhos dos 27 estados publicados (3,3 GB), com 2266 hospitais com soro conferidos no CNES; 80 ficam no centro da cidade, com aviso na tela; falta conferir no S26 |

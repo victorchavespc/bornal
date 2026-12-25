@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio (falta confirmar o caminho inteiro à vista no mapa). Corrigir o que falhar.
+1. Ver no Actions o resultado dos dois emuladores para o último envio (falta confirmar nomes, divisas, pinos e a bandeira de chegada no mapa, com a placa de vídeo nova do emulador). Corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -82,6 +82,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O Android 17 devolve erro ao fechar um arquivo da pasta comum que foi trocado enquanto era lido: `RaizSegura` ignora esse aviso na leitura, e o Cofre fecha o antigo antes da troca.
 - Todo texto do app é em português: datas, números e nomes de países seguem o português mesmo com o celular em outro idioma (`Idioma.kt`). Muda quando houver outra tradução.
 - Os testes de tela usam 384 dp de largura, a dos Galaxy Ultra: em 412 passavam nomes que lá encostam na borda ou quebram.
+- O emulador roda com a placa `swangle`: na `swiftshader` o mapa perde nomes, pinos e linhas tracejadas, e com a mesma biblioteca do app a `swangle` mostra tudo. OpenGL fica, porque alcança mais celulares que Vulkan.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
@@ -175,13 +176,13 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 3: mapas e rotas
 | Função | Situação |
 |---|---|
-| Mapa-múndi dentro do APK | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Mapa-múndi dentro do APK | parcial: abre nos dois emuladores, em modo avião; nomes e divisas conferidos só no Android 10; falta conferir no Android 17 e no S26 |
 | Pacotes por estado gerados no Actions todo mês | pronto: Release `mapas`, com índice e SHA-256; os 27 estados estão na Fase 7 |
 | Ruas da Bahia | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; os cartões cobriam parte do caminho no mapa e o quadro foi refeito: falta passar nos emuladores; falta conferir com voz e em movimento no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro fica à vista entre os cartões; falta ver a bandeira de chegada nos emuladores; falta conferir com voz e em movimento no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
@@ -201,7 +202,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Chat por perto, aberto e privado cifrado | parcial: passou nos dois emuladores, com outra pessoa simulada pela rede; falta, por Bluetooth, com dois celulares |
 | Mensagem repassada por até 3 dias | parcial: prazo, repasse e guarda cifrada testados sem aparelho; falta conferir com três celulares |
-| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; passou nos dois emuladores; falta conferir em movimento |
+| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; passou nos dois emuladores, mas falta ver o pino desenhado; falta conferir em movimento |
 | Encontrar pessoa por UWB ou Bluetooth | parcial: pedido, permissão e telas testados sem aparelho, com medida simulada; UWB e força do Bluetooth só dá para conferir com dois celulares |
 | Sinal de socorro por Bluetooth | parcial: formato e telas testados sem aparelho; o rádio só dá para conferir com dois celulares |
 | Etiqueta NFC da ficha médica | parcial: texto por ordem de importância e telas testados sem aparelho; gravar e ler só dá para conferir no S26 com uma etiqueta |

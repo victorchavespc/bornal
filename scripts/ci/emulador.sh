@@ -23,7 +23,6 @@ aviso() { printf '\n== %s (aos %s min)\n' "$*" "$((SECONDS / 60))"; }
 aviso "Emulador (em paralelo com a compilação)"
 ( (yes || true) | sdkmanager "emulator" "$IMAGEM" >"$SAIDA/sdkmanager.txt" 2>&1 ) &
 instalacao=$!
-if [ -f scripts/ci/prova_mapa.sh ]; then set +e; source scripts/ci/prova_mapa.sh; fi
 
 aviso "Versão nova e testes"
 compilar() { # pasta do código, versionCode, destino
@@ -53,7 +52,8 @@ wait "$instalacao" || { tail -20 "$SAIDA/sdkmanager.txt"; falha "O emulador não
 aviso "Ligando o Android API $API"
 [ -w /dev/kvm ] || sudo chmod 666 /dev/kvm
 echo no | avdmanager create avd -n bornal -k "$IMAGEM" -d pixel_7_pro --force >/dev/null
-emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 4096 -cores 4 >"$SAIDA/emulador.txt" 2>&1 &
+# A placa "swiftshader" do emulador não desenha nomes, pinos nem linhas tracejadas do mapa; esta desenha.
+emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 >"$SAIDA/emulador.txt" 2>&1 &
 EMULADOR=$!
 encerrar() {
   local codigo=$?

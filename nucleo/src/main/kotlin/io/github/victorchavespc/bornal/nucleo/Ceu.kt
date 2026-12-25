@@ -14,7 +14,7 @@ data class Posicao(val azimute: Double, val altura: Double)
 
 data class DiaSolar(
     /** Instantes em milissegundos desde 1970; nulos quando o sol não nasce ou não se põe naquele dia. */
-    val nascer: Long?, val por: Long?, val meioDia: Long, val crepusculoFim: Long?,
+    val nascer: Long?, val por: Long?, val meioDia: Long, val crepusculoInicio: Long?, val crepusculoFim: Long?,
 )
 
 /**
@@ -114,8 +114,15 @@ object Ceu {
             nascer = cruzar(meioDia - meiaVolta, meioDia, HORIZONTE, latitude, longitude),
             por = cruzar(meioDia + meiaVolta, meioDia, HORIZONTE, latitude, longitude),
             meioDia = meioDia,
+            crepusculoInicio = cruzar(meioDia - meiaVolta, meioDia, CREPUSCULO_CIVIL, latitude, longitude),
             crepusculoFim = cruzar(meioDia + meiaVolta, meioDia, CREPUSCULO_CIVIL, latitude, longitude),
         )
+    }
+
+    /** Quando começa a clarear, se agora está escuro. Depois do anoitecer, vale o amanhecer do dia seguinte. */
+    fun quandoClareia(instante: Long, latitude: Double, longitude: Double, fuso: Long): Long? {
+        if (sol(instante, latitude, longitude).altura > CREPUSCULO_CIVIL) return null
+        return (0..1L).firstNotNullOfOrNull { dias -> dia(instante + dias * DIA.toLong(), latitude, longitude, fuso).crepusculoInicio?.takeIf { it > instante } }
     }
 
     /** Acha o instante em que o sol cruza [altura], entre a noite e o meio-dia. */

@@ -47,6 +47,21 @@ class FerramentasTest {
         assertTrue("no equinócio, ao meio-dia, o sol fica ao norte de Salvador", aoMeioDia.azimute < 5 || aoMeioDia.azimute > 355)
     }
 
+    /** Conta à parte, pelo ângulo horário: em 24 de dezembro, em Salvador, o sol cruza 6 graus abaixo do horizonte 23,4 minutos antes de nascer. */
+    @Test fun quandoComecaAClarear() {
+        val fuso = -3 * 3_600_000L
+        fun clareia(texto: String) = Ceu.quandoClareia(em(texto), -12.97, -38.50, fuso)
+        val dia = Ceu.dia(em("2026-12-24T15:00:00Z"), -12.97, -38.50, fuso)
+        assertEquals(23.4, (dia.nascer!! - dia.crepusculoInicio!!) / 60_000.0, 0.5)
+        // Às 2 da manhã vale o amanhecer de hoje; às 10 da noite, o de amanhã.
+        assertEquals(0.0, (clareia("2026-12-24T05:00:00Z")!! - dia.crepusculoInicio) / 60_000.0, 0.1)
+        assertEquals(24.0, (clareia("2026-12-25T01:00:00Z")!! - dia.crepusculoInicio) / 3_600_000.0, 0.05)
+        assertNull("às 5 da manhã já dá para ver", clareia("2026-12-24T08:00:00Z"))
+        assertNull("no meio da tarde não há o que esperar", clareia("2026-12-24T18:00:00Z"))
+        assertNull("sol da meia-noite", Ceu.quandoClareia(em("2026-06-21T00:00:00Z"), 80.0, 0.0, 0))
+        assertNull("noite polar", Ceu.quandoClareia(em("2026-12-21T12:00:00Z"), 85.0, 0.0, 0))
+    }
+
     @Test fun solQueNaoSePoe() {
         val verao = Ceu.dia(em("2026-06-21T12:00:00Z"), 80.0, 0.0, 0)
         assertNull(verao.por)

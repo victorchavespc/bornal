@@ -230,7 +230,9 @@ data class EstadoSolELua(val agora: Long, val local: EstadoLocal, val capital: C
 fun TelaSolELua(estado: EstadoSolELua, aoVoltar: () -> Unit, aoLiberar: () -> Unit, aoEscolher: (Capital) -> Unit) = Tela(titulo = stringResource(R.string.sol_titulo), aoVoltar = aoVoltar) {
     val (lat, lon) = estado.lugar
     val minuto = estado.agora / 60_000
-    val dia = remember(minuto, estado.lugar) { Ceu.dia(estado.agora, lat, lon, TimeZone.getDefault().getOffset(estado.agora).toLong()) }
+    val fuso = TimeZone.getDefault().getOffset(estado.agora).toLong()
+    val dia = remember(minuto, estado.lugar) { Ceu.dia(estado.agora, lat, lon, fuso) }
+    val clareia = remember(minuto, estado.lugar) { Ceu.quandoClareia(estado.agora, lat, lon, fuso) }
     val sol = Ceu.sol(estado.agora, lat, lon)
     val lua = Ceu.lua(estado.agora, lat, lon)
     val (iluminada, crescendo) = Ceu.fase(estado.agora)
@@ -239,7 +241,8 @@ fun TelaSolELua(estado: EstadoSolELua, aoVoltar: () -> Unit, aoLiberar: () -> Un
     Cartao(tom = Tom.AVISO) {
         Text(stringResource(if (resta != null) R.string.sol_resta else R.string.sol_noite), style = MaterialTheme.typography.titleMedium)
         if (resta != null) Text(stringResource(R.string.sol_duracao, resta / 3_600_000, resta / 60_000 % 60), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
-        if (dia.crepusculoFim?.let { it > estado.agora } == true) Text(stringResource(R.string.sol_crepusculo, hora(dia.crepusculoFim)))
+        if (clareia != null) Text(stringResource(R.string.sol_clareia, hora(clareia)))
+        else if (dia.crepusculoFim?.let { it > estado.agora } == true) Text(stringResource(R.string.sol_crepusculo, hora(dia.crepusculoFim)))
     }
     Cartao(stringResource(R.string.sol_sol)) {
         Dado(stringResource(R.string.sol_nasce), hora(dia.nascer)); Dado(stringResource(R.string.sol_meio_dia), hora(dia.meioDia)); Dado(stringResource(R.string.sol_se_poe), hora(dia.por))

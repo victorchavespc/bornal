@@ -2,9 +2,11 @@ package io.github.victorchavespc.bornal
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -45,6 +47,7 @@ import io.github.victorchavespc.bornal.ui.TelaRadiacao
 import io.github.victorchavespc.bornal.ui.TelaRaio
 import io.github.victorchavespc.bornal.ui.TelaRespiracao
 import io.github.victorchavespc.bornal.ui.TelaSolELua
+import io.github.victorchavespc.bornal.ui.escrito
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -126,7 +129,19 @@ class FerramentasTelasTest {
 
     @Test fun solDeNoite() {
         mostrar { TelaSolELua(EstadoSolELua(tarde + 7 * hora, comGps, Capital.SALVADOR), {}, {}, {}) }
-        aparece("O sol está abaixo do horizonte")
+        aparece("O sol está abaixo do horizonte"); aparece("Começa a clarear perto de 04:43.")
+    }
+
+    @Test fun numeroSemMenosZero() {
+        val portugues = java.util.Locale.forLanguageTag("pt-BR")
+        assertEquals(listOf("0", "0", "-0,1", "-10", "1.234,5"), listOf(-0.04, 0.0, -0.1, -10.0, 1234.5).map { it.escrito(1, portugues) })
+    }
+
+    /** Antes do amanhecer está escuro: o fim da tarde de hoje não interessa ainda. */
+    @Test fun solDeMadrugada() {
+        mostrar { TelaSolELua(EstadoSolELua(tarde - 13 * hora, comGps, Capital.SALVADOR), {}, {}, {}) }
+        aparece("Começa a clarear perto de")
+        regra.onAllNodesWithText("Dá para enxergar", substring = true).assertCountEquals(0)
     }
 
     private fun carta() = CartaDoCeu.ler(ApplicationProvider.getApplicationContext<Context>().assets.open("ceu.txt").use { it.readBytes().toString(Charsets.UTF_8) })

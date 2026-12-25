@@ -65,6 +65,8 @@ import kotlin.math.roundToInt
 
 /** Número com vírgula, com no máximo [casas] decimais e sem zeros sobrando. */
 fun Double.escrito(casas: Int, idioma: Locale): String = java.text.NumberFormat.getNumberInstance(idioma).apply { maximumFractionDigits = casas }.format(this)
+    // Um triz abaixo de zero arredonda para "-0".
+    .let { if (it.any { letra -> letra in '1'..'9' }) it else it.removePrefix("-") }
 
 @Composable
 internal fun Double.escrito(casas: Int) = escrito(casas, LocalLocale.current.platformLocale)

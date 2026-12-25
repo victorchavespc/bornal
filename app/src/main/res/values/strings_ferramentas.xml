@@ -83,6 +83,7 @@
     <string name="sol_noite">O sol está abaixo do horizonte</string>
     <string name="sol_duracao">%1$d h %2$02d min</string>
     <string name="sol_crepusculo">Dá para enxergar sem lanterna até cerca de %1$s.</string>
+    <string name="sol_clareia">Começa a clarear perto de %1$s.</string>
     <string name="sol_sol">Sol</string>
     <string name="sol_lua">Lua</string>
     <string name="sol_nasce">Nasce</string>

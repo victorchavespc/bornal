@@ -30,6 +30,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Secao
@@ -67,9 +68,9 @@ fun LinhaDeGuia(guia: Guia, aoTocar: () -> Unit) = Linha(guia.titulo, guia.resum
 /** O folheto aberto: a capa no alto e os guias embaixo. */
 @Composable
 fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
-    item(contentType = "capa") { NaLargura(Modifier.padding(bottom = 11.dp)) { Capa(stringResource(tema.nome()), pluralStringResource(R.plurals.guias_quantos, guias.size, guias.size), tema.gravura(), tema.papel) } }
+    item(contentType = "capa") { NaLargura(Modifier.zIndex(1f).padding(bottom = 11.dp)) { Capa(stringResource(tema.nome()), pluralStringResource(R.plurals.guias_quantos, guias.size, guias.size), tema.gravura(), tema.papel) } }
     itemsIndexed(guias, key = { _, guia -> guia.id }, contentType = { _, _ -> "guia" }) { i, guia ->
-        NaLargura { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size)) { aoAbrir(guia) } }
+        NaLargura(LocalPassagemDaCapa.current?.resto() ?: Modifier) { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size)) { aoAbrir(guia) } }
     }
 }
 
@@ -107,7 +108,7 @@ fun TelaGuia(
 @Composable
 private fun UmaSecao(secao: Secao) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     val corpo: @Composable () -> Unit = {
-        secao.texto.forEach { Text(it, style = MaterialTheme.typography.bodyLarge) }
+        secao.texto.forEach { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge) }
         secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo) }
     }
     if (secao.titulo.startsWith("Não ") || secao.titulo.startsWith("Nunca")) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
@@ -117,7 +118,7 @@ private fun UmaSecao(secao: Secao) = Column(verticalArrangement = Arrangement.sp
 @Composable
 private fun Vetado(texto: String) = Row(Modifier.fillMaxWidth()) {
     Icon(painterResource(R.drawable.ic_fechar), null, Modifier.padding(top = 2.dp).size(20.dp), tint = MaterialTheme.colorScheme.error)
-    Text(texto, Modifier.padding(start = 10.dp), style = MaterialTheme.typography.bodyLarge)
+    Text(texto.comTelefoneInteiro(), Modifier.padding(start = 10.dp), style = MaterialTheme.typography.bodyLarge)
 }
 
 /** Rola até aqui uma vez, ao abrir: é a parte que uma resposta citou. */

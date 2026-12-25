@@ -2,18 +2,12 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -63,7 +57,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
@@ -166,47 +159,5 @@ private fun medirAbas(nomes: List<String>, largura: Dp): Pair<TextStyle, List<Dp
             val precisam = larguras(letra); val sobra = (largura - precisam.fold(0.dp, Dp::plus)) / nomes.size
             base.copy(fontSize = letra.toSp(), lineHeight = (letra * 1.2f).toSp()) to precisam.map { it + sobra }
         }
-    }
-}
-
-/** Quem chega começa depressa e pousa devagar; quem sai só acelera. */
-private val CHEGAR = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
-private val SAIR = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
-
-private typealias Passagem = AnimatedContentTransitionScope<NavBackStackEntry>
-
-/**
- * As passagens entre telas. Entrar numa tela é ir para a direita, voltar é ir para a esquerda; entre abas, um deslize curto para o lado da aba.
- * Todas duram menos de três décimos e aceitam toque no meio. Em SOCORRO não há deslize: a tela aparece.
- */
-object Passagens {
-    private fun rota(entrada: NavBackStackEntry) = entrada.destination.route.orEmpty()
-    private fun urgente(rota: String) = rota.startsWith(Rota.SOCORRO) || rota.startsWith(Rota.PASSOS) || rota == Ferramenta.RCP.rota
-    /** Para que lado fica a aba de destino, ou nulo quando a troca não é entre abas. */
-    private fun Passagem.lado(): Int? { val de = Aba.de(rota(initialState)); val para = Aba.de(rota(targetState)); return if (de == null || para == null) null else para.compareTo(de).coerceIn(-1, 1) }
-
-    val entrar: Passagem.() -> EnterTransition = {
-        val lado = lado()
-        when {
-            urgente(rota(targetState)) -> fadeIn(tween(90))
-            lado != null -> slideInHorizontally(tween(280, easing = CHEGAR)) { lado * it / 12 } + fadeIn(tween(170, delayMillis = 30))
-            else -> slideInHorizontally(tween(290, easing = CHEGAR)) { it / 4 } + fadeIn(tween(140))
-        }
-    }
-    val sair: Passagem.() -> ExitTransition = {
-        when {
-            urgente(rota(targetState)) -> fadeOut(tween(120))
-            lado() != null -> fadeOut(tween(110))
-            else -> slideOutHorizontally(tween(290, easing = CHEGAR)) { -it / 10 } + fadeOut(tween(110, delayMillis = 180))
-        }
-    }
-    val voltarEntrando: Passagem.() -> EnterTransition = {
-        val lado = lado()
-        if (lado != null) slideInHorizontally(tween(280, easing = CHEGAR)) { lado * it / 12 } + fadeIn(tween(170, delayMillis = 30))
-        else slideInHorizontally(tween(260, easing = CHEGAR)) { -it / 10 } + fadeIn(tween(120))
-    }
-    val voltarSaindo: Passagem.() -> ExitTransition = {
-        if (lado() != null) fadeOut(tween(110))
-        else slideOutHorizontally(tween(240)) { it / 4 } + fadeOut(tween(170, delayMillis = 40))
     }
 }

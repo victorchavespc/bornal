@@ -254,7 +254,8 @@ private fun Folha(titulo: String?, tom: Tom = Tom.NEUTRO, aoFechar: (() -> Unit)
                 Text(titulo, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 if (aoFechar != null) IconButton(onClick = aoFechar, Modifier.offset(x = 10.dp)) { Icon(painterResource(R.drawable.ic_fechar), stringResource(fechar)) }
             }
-            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp), content = conteudo)
+            val rolagem = rememberScrollState()
+            Column(Modifier.weight(1f, fill = false).then(if (botoes != null) Modifier.veuNoPe(fundo, rolagem::resta) else Modifier).verticalScroll(rolagem).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp), content = conteudo)
             if (botoes != null) Column(lados, content = botoes)
         }
     }

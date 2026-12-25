@@ -205,6 +205,20 @@ class Robo {
         ver(titulo)
     }
 
+    /** De volta a uma aba: sai a seta de voltar e fica a barra de baixo. */
+    fun verInicio() {
+        if (!aparelho.wait(Until.gone(By.pkg(PACOTE).desc("Voltar")), ESPERA)) { fotografar("falhou-voltar"); error("Não voltou ao início") }
+        ver("Ferramentas")
+    }
+
+    /** A cor do papel em que um botão está escrito, tirada logo ao lado do texto. */
+    fun corAoLado(botao: String): Int {
+        // Livre da barra de abas: por trás dela, a cor seria a da barra.
+        val lugar = achar(botao, true, By.pkg(PACOTE).text(botao)).visibleBounds
+        aparelho.waitForIdle()
+        return InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()!!.copy(Bitmap.Config.ARGB_8888, false).getPixel(lugar.left - 6, lugar.centerY())
+    }
+
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
 
     /** [ordem] conta só os campos à vista. Se a tela foi rolada, volta ao começo dela. */

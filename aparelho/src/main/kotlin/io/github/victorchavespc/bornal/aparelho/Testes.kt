@@ -148,6 +148,26 @@ class Passeia {
     }
 }
 
+/** Com as animações ligadas: o cartão do assunto vira a tela dele, segue para um guia e, na volta, está de novo no lugar. */
+@RunWith(AndroidJUnit4::class)
+class AbreAssunto {
+    @Test fun idaEVolta() = Robo().run {
+        abrir()
+        val papel = corAoLado("Abrigo e fogo")
+        tocar("Abrigo e fogo")
+        verTela("Abrigo e fogo")
+        fotografar("23-assunto")
+        tocar("Fazer fogo")
+        ver("Montar")
+        voltar()
+        verTela("Dormir no frio")
+        voltar()
+        verInicio()
+        assertEquals("o cartão não voltou ao lugar", papel, corAoLado("Abrigo e fogo"))
+        fotografar("24-de-volta")
+    }
+}
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {
@@ -253,6 +273,9 @@ class UsaMapa {
         abrir()
         ver("Arquivos conferidos")
         tocar("Mapa")
+        // O mapa que acabou de chegar já aparece, sem procurar no Brasil inteiro.
+        verMapaDesenhado()
+        fotografar("82-mapa-no-estado")
         escrever(0, "Itaberaba")
         ver("Cidade")
         fotografar("82-busca-de-lugar")

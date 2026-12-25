@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Versão 0.2.0 (visual novo e fluidez): conferir as fotos e as medidas dos dois emuladores, corrigir o que aparecer e publicar. Ela também serve para ver no S26 a atualização entrar sozinha.
+1. Versão 0.2.0 (visual novo e fluidez) enviada: o Actions a publica sozinho se os dois emuladores passarem. Ver as fotos e as medidas deles e corrigir o que aparecer (se ela já tiver saído, numa 0.2.1). Ela também serve para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -119,6 +119,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O perfil de compilação vai também dentro do APK (`assets/art-profile`): do Android 15 em diante, o celular já compila o app na instalação e em cada atualização, em vez de esperar uma noite na tomada. Por isso `app/build.gradle.kts` abre o APK pronto e assina de novo, só com a assinatura v2.
 - A tela segue a taxa que o Android escolhe, que é a máxima a cada toque: forçar 120 o tempo todo gastaria bateria sem ganho. No Modo Pane, 60.
 - O Android guarda a aparência escolhida, e a janela já abre nessa cor, sem clarão. Páginas de livro recebem sempre o tema claro, e é o app que as escurece: livro com modo escuro próprio ficava com as cores trocadas.
+- O cartão de assunto que cresce e vira a tela é só desenho (`Passagens.kt`): nada é medido de novo a cada quadro, e o gesto de voltar usa a mesma conta, no passo do dedo.
+- Mapa recém-baixado aparece sozinho na primeira visita; depois disso, vale o ponto em que a pessoa deixou o mapa.
+- As trocas de tela moram num lugar só (`Palco`, em `Passagens.kt`), usado pelo app e pela tela de bloqueio: sem isso, o SOCORRO com o celular bloqueado esmaecia por 0,7 segundo, que é o padrão do Android.
+- O texto que passa para trás dos botões de baixo some aos poucos (`veuNoPe`), em vez de aparecer cortado ao meio.
+- O leitor de páginas do Android liga quando a lista de um livro aparece ou quando a busca acha algo nos livros, e não na hora de abrir a página: ligado ali, travava a passagem.
 - `emulador.sh` mede abertura e quadros da versão publicada e da nova na mesma máquina, com o mesmo passeio: só assim dá para comparar.
 
 ## Fase 0: base

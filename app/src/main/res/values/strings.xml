@@ -111,6 +111,7 @@
     <string name="fluidez_abertura">Abertura: %1$d ms</string>
     <string name="fluidez_tela">Tela a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
     <string name="fluidez_mapa">Mapa a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
+    <string name="fluidez_espera">Mapa inteiro em %1$d ms, na pior vez %2$d ms</string>
     <string name="fluidez_bateria">Bateria do celular: %1$d mAh em %2$d min fora da tomada</string>
     <string name="velocidade_botao">Começar</string>
     <string name="velocidade_compartilhar">Enviar resultado</string>

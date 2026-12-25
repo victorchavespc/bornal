@@ -158,7 +158,10 @@ private fun lembrarLivro(caminho: String): Livro? {
 
 @Composable
 private fun UsarLivro(caminho: String, voltar: () -> Unit, abrir: (String) -> Unit) {
-    val servicos = LocalContext.current.servicos
+    val contexto = LocalContext.current
+    val servicos = contexto.servicos
+    // Quem está na capa do livro vai abrir uma página: o leitor já fica ligado, depois que esta tela acabar de entrar.
+    LaunchedEffect(Unit) { delay(400); ligarLeitor(contexto) }
     val biblioteca = servicos.biblioteca
     val livro = lembrarLivro(caminho) ?: return
     val marcas by remember { servicos.pessoais.observar(Tipo.MARCA) }.collectAsStateWithLifecycle(emptyList())

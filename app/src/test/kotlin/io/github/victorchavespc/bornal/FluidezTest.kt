@@ -35,6 +35,12 @@ class FluidezTest {
         assertEquals("Tela a 120 Hz: 1 quadros, 0,0% atrasados, o pior com 20 ms\nMapa a 120 Hz: 1.000 quadros, 0,2% atrasados, o pior com 30 ms", fluidez.texto())
     }
 
+    @Test fun esperaDoMapaMostraAComumEAPior() {
+        val fluidez = Fluidez(app)
+        listOf(900L, 210, 180, 250, 200).forEach(fluidez::mapaInteiro)
+        assertEquals("Mapa inteiro em 210 ms, na pior vez 900 ms", fluidez.texto())
+    }
+
     @Test fun bateriaSoDepoisDeDezMinutosEForaDaTomada() {
         carga(4_000_000)
         val fluidez = Fluidez(app)

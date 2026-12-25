@@ -78,8 +78,8 @@
     <string name="passar_permitir_1">Ter Android 15 ou mais novo.</string>
     <string name="passar_permitir_2">Ao abrir o arquivo, o Android pergunta se pode instalar apps desta origem. Toque em Configurações e permita.</string>
     <string name="passar_permitir_3">Se o Play Protect perguntar, confirme a instalação.</string>
-    <string name="passar_limite">Limite de 50 celulares</string>
-    <string name="passar_limite_texto">O Google exige registro de quem publica apps. A conta gratuita do Bornal cobre até 50 celulares, autorizados um a um e com internet. Em celular não autorizado, o Android pode recusar a instalação. A saída oficial é liberar apps não registrados nas opções do desenvolvedor: leva 1 dia e se faz uma vez só.</string>
+    <string name="passar_limite">Se o Android recusar</string>
+    <string name="passar_limite_texto">O Google exige registro de quem publica apps, e o Bornal ainda não tem. Se o outro celular recusar a instalação, a saída oficial é liberar apps não registrados nas opções do desenvolvedor: leva 1 dia e se faz uma vez só. Com o registro gratuito, o limite será de 50 celulares, autorizados um a um e com internet.</string>
     <string name="passar_pacotes">2. Copiar livros e outros pacotes</string>
     <string name="passar_pacotes_texto">Com o Bornal nos dois: ligue o Farol em um e toque em Receber no outro.</string>
     <string name="passar_receber">Receber de outro Bornal</string>

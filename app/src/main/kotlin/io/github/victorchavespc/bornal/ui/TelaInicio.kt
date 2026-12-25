@@ -336,13 +336,14 @@ private fun quantos(numero: Int?): String = numero?.let { pluralStringResource(R
 @Composable
 private fun CapaLarga(tema: Tema, numero: Int?, aoTocar: () -> Unit) {
     val cores = tema.papel.cores
-    Surface(onClick = aoTocar, shape = MaterialTheme.shapes.large, color = cores.papel, contentColor = cores.texto, modifier = Modifier.fillMaxWidth()) {
+    val cartao = lembrarCartao(tema)
+    Surface(onClick = { cartao.tocado(); aoTocar() }, shape = MaterialTheme.shapes.large, color = cores.papel, contentColor = cores.texto, modifier = Modifier.fillMaxWidth().then(cartao.papel)) {
         Row(Modifier.heightIn(min = 108.dp).padding(start = 18.dp, end = 14.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(tema.nome()), style = MaterialTheme.typography.headlineSmall)
                 Text(quantos(numero), style = MaterialTheme.typography.titleSmall, color = cores.tinta)
             }
-            Gravura(tema.gravura(), cores.tinta, 88.dp)
+            Gravura(tema.gravura(), cores.tinta, 88.dp, cartao.gravura)
         }
     }
 }
@@ -350,13 +351,14 @@ private fun CapaLarga(tema: Tema, numero: Int?, aoTocar: () -> Unit) {
 @Composable
 private fun Capa(tema: Tema, numero: Int?, modifier: Modifier, aoTocar: () -> Unit) {
     val cores = tema.papel.cores
-    Surface(onClick = aoTocar, shape = MaterialTheme.shapes.large, color = cores.papel, contentColor = cores.texto, modifier = modifier) {
+    val cartao = lembrarCartao(tema)
+    Surface(onClick = { cartao.tocado(); aoTocar() }, shape = MaterialTheme.shapes.large, color = cores.papel, contentColor = cores.texto, modifier = modifier.then(cartao.papel)) {
         Column(Modifier.padding(start = 16.dp, end = 10.dp, top = 14.dp, bottom = 10.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.padding(end = 4.dp)) {
                 Text(stringResource(tema.nome()), style = MaterialTheme.typography.titleLarge)
                 Text(quantos(numero), style = MaterialTheme.typography.titleSmall, color = cores.tinta)
             }
-            Gravura(tema.gravura(), cores.tinta, 76.dp, Modifier.align(Alignment.End))
+            Gravura(tema.gravura(), cores.tinta, 76.dp, Modifier.align(Alignment.End).then(cartao.gravura))
         }
     }
 }

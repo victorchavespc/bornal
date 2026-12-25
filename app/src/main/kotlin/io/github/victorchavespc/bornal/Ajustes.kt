@@ -80,6 +80,9 @@ class Ajustes(contexto: Context) {
     var ultimaVista by Texto("ultima_vista")
     var vistaDeSatelite by Logico("vista_de_satelite")
 
+    /** Mapas que já foram apresentados: a câmera só vai sozinha até um estado na primeira vez. Um caminho por linha. */
+    var mapasMostrados by Texto("mapas_mostrados")
+
     /** Hora da explosão no relógio de precipitação nuclear; zero se nunca marcada. */
     var explosaoEm by Numero("explosao_em")
 

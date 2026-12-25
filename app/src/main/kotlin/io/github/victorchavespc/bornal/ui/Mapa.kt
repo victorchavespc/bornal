@@ -171,6 +171,12 @@ private fun UsarMapa(abrir: (String) -> Unit) {
         emFoco = emptyList()
     }
     LaunchedEffect(viagem?.rota, viagem?.andando) { emFoco = viagem?.takeIf { !it.andando && !it.chegou }?.aVista.orEmpty() }
+    LaunchedEffect(mapas) {
+        val ruas = mapas?.ruas ?: return@LaunchedEffect
+        val cantos = mesa.cantosDoQueChegou(ruas, servicos.ajustes.mapasMostrados.orEmpty().lines().toSet())
+        servicos.ajustes.mapasMostrados = ruas.joinToString("\n") { it.caminho }
+        if (cantos.isNotEmpty() && viagem == null) emFoco = cantos
+    }
     LaunchedEffect(olhar) {
         if (olhar.isEmpty()) return@LaunchedEffect
         seguindo = false

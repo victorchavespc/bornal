@@ -11,11 +11,15 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.victorchavespc.bornal.dados.Banco
 import io.github.victorchavespc.bornal.dados.DadosPessoais
 import io.github.victorchavespc.bornal.dados.Tipo
+import io.github.victorchavespc.bornal.mapa.ArquivoDeMapa
 import io.github.victorchavespc.bornal.mapa.Gravador
+import io.github.victorchavespc.bornal.mapa.LugarNoMapa
+import io.github.victorchavespc.bornal.mapa.MesaDoMapa
 import io.github.victorchavespc.bornal.mapa.Precisao
 import io.github.victorchavespc.bornal.mapa.TextoDaRota
 import io.github.victorchavespc.bornal.mapa.TipoDeLugar
 import io.github.victorchavespc.bornal.mapa.TipoDeSoro
+import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.Aviso
 import io.github.victorchavespc.bornal.nucleo.FalhaDeRota
 import io.github.victorchavespc.bornal.nucleo.Instrucao
@@ -28,6 +32,8 @@ import io.github.victorchavespc.bornal.nucleo.Trilha
 import io.github.victorchavespc.bornal.nucleo.comoRota
 import io.github.victorchavespc.bornal.nucleo.metrosAte
 import io.github.victorchavespc.bornal.ui.primeiroTelefone
+import java.io.File
+import java.time.Duration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -42,8 +48,6 @@ import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
-import java.io.File
-import java.time.Duration
 
 /** Lugares, navegação e trilha com a pasta de verdade, um banco pequeno e um GPS de mentira. */
 @RunWith(AndroidJUnit4::class)
@@ -79,6 +83,21 @@ class MapaTest {
             lugar(6, TipoDeLugar.UPA, "UPA 24h", -12.5400, -40.3100, "Itaberaba", "upa 24h itaberaba")
         }
         app.servicos.armazenamento.medir()
+    }
+
+    /** Mapa recém-baixado: a câmera vai até ele uma vez, e nunca tira a pessoa do que ela está vendo. */
+    @Test fun mapaNovoApareceNaPrimeiraVisita() {
+        val bahia = ArquivoDeMapa("mapas/ba.pmtiles", "", listOf(-46.6, -18.4, -37.3, -8.5), 1)
+        val sergipe = ArquivoDeMapa("mapas/se.pmtiles", "", listOf(-38.3, -11.6, -36.4, -9.5), 1)
+        val mesa = MesaDoMapa(Vista.BRASIL)
+        assertEquals(listOf(Lugar(-18.4, -46.6), Lugar(-8.5, -37.3)), mesa.cantosDoQueChegou(listOf(bahia), emptySet()))
+        assertEquals("só o que chegou agora", listOf(Lugar(-11.6, -38.3), Lugar(-9.5, -36.4)), mesa.cantosDoQueChegou(listOf(bahia, sergipe), setOf(bahia.caminho)))
+        assertEquals("nada novo", emptyList<Lugar>(), mesa.cantosDoQueChegou(listOf(bahia), setOf(bahia.caminho)))
+        mesa.vista = Vista(centro, 14.0)
+        assertEquals("já olhava de perto", emptyList<Lugar>(), mesa.cantosDoQueChegou(listOf(bahia), emptySet()))
+        mesa.vista = Vista.BRASIL
+        mesa.mostrar(LugarNoMapa("Hospital", TipoDeLugar.HOSPITAL, centro))
+        assertEquals("havia outra coisa para mostrar", emptyList<Lugar>(), mesa.cantosDoQueChegou(listOf(bahia), emptySet()))
     }
 
     @Test fun achaLugares() = runBlocking<Unit> {

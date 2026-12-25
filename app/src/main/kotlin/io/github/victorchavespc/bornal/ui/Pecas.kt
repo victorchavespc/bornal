@@ -11,6 +11,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -91,9 +92,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
@@ -124,12 +127,15 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
+import kotlin.math.ceil
 
 /** Quanto a barra de abas cobre do pé da tela. Zero nas telas de dentro, que não têm barra. */
 val LocalEspacoDaBarra = compositionLocalOf { 0.dp }
@@ -151,7 +157,7 @@ fun Tela(
 ) {
     val rolagem = rememberScrollState()
     Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape) {
-        Column(Modifier.fillMaxSize().verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta) else Modifier).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (aoVoltar != null) TituloGrande(titulo)
                 conteudo()
@@ -175,13 +181,27 @@ fun TelaLista(
     conteudo: LazyListScope.() -> Unit,
 ) = Moldura(titulo, aoVoltar, acoes, { if (estado.firstVisibleItemIndex > 0) Float.MAX_VALUE else estado.firstVisibleItemScrollOffset.toFloat() }, rodape) {
     LazyColumn(
-        Modifier.fillMaxSize(), estado, horizontalAlignment = Alignment.CenterHorizontally,
+        Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, estado::resta) else Modifier), estado, horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(entre),
     ) {
         if (aoVoltar != null && grande) item(contentType = "titulo") { NaLargura(Modifier.padding(bottom = (12.dp - entre).coerceAtLeast(0.dp))) { TituloGrande(titulo) } }
         conteudo()
         item(contentType = "fim") { FimDaTela(rodape == null) }
     }
+}
+
+/** O texto que passa para trás dos botões de baixo some aos poucos, em vez de aparecer cortado ao meio. [resta] é quanto ainda há para rolar, lido só ao desenhar. */
+fun Modifier.veuNoPe(fundo: Color, resta: () -> Float): Modifier = drawWithCache {
+    val alto = 28.dp.toPx().coerceAtMost(size.height); val cima = size.height - alto
+    val veu = Brush.verticalGradient(listOf(fundo.copy(alpha = 0f), fundo), cima, size.height)
+    onDrawWithContent { drawContent(); val parte = (resta() / alto).coerceIn(0f, 1f); if (parte > 0f) drawRect(veu, Offset(0f, cima), Size(size.width, alto), alpha = parte) }
+}
+
+fun ScrollState.resta(): Float = if (maxValue == Int.MAX_VALUE) 0f else (maxValue - value).toFloat()
+
+private fun LazyListState.resta(): Float = layoutInfo.run {
+    val ultimo = visibleItemsInfo.lastOrNull() ?: return 0f
+    if (ultimo.index < totalItemsCount - 1) Float.MAX_VALUE else (ultimo.offset + ultimo.size - viewportEndOffset).toFloat()
 }
 
 /** Título de uma parte, dentro de uma lista. */
@@ -197,29 +217,34 @@ fun NaLargura(modifier: Modifier = Modifier, conteudo: @Composable ColumnScope.(
 fun Moldura(
     titulo: String, aoVoltar: (() -> Unit)?, acoes: @Composable RowScope.() -> Unit = {}, rolado: (() -> Float)? = null,
     rodape: (@Composable ColumnScope.() -> Unit)? = null, corpo: @Composable () -> Unit,
-) = Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
+) {
     val barra = LocalEspacoDaBarra.current
-    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
-        Alto(titulo, aoVoltar, rolado, acoes)
-        // O teclado empurra o rodapé; sem teclado, ele fica acima da barra de abas.
-        val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = barra)))
-        Column(Modifier.weight(1f).fillMaxWidth().then(if (rodape != null) Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)) else Modifier.imePadding()), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { corpo() }
-            if (rodape != null) Column(
-                Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp), content = rodape,
-            )
+    val fundo = MaterialTheme.colorScheme.background
+    // Vindo de um cartão, só a capa nasce inteira: o resto da tela aparece aos poucos em volta dela.
+    val passagem = LocalPassagemDaCapa.current
+    Surface(Modifier.fillMaxSize().then(passagem?.fundo(fundo) ?: Modifier), color = if (passagem == null) fundo else Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
+            Alto(titulo, aoVoltar, passagem?.resto() ?: Modifier, rolado, acoes)
+            // O teclado empurra o rodapé; sem teclado, ele fica acima da barra de abas.
+            val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = barra)))
+            Column(Modifier.weight(1f).fillMaxWidth().then(if (rodape != null) Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)) else Modifier.imePadding()), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.weight(1f).fillMaxWidth()) { corpo() }
+                if (rodape != null) Column(
+                    Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp), content = rodape,
+                )
+            }
         }
     }
 }
 
 /** O alto de toda tela. [rolado] é lido só na hora de desenhar: rolar não refaz nada. */
 @Composable
-fun Alto(titulo: String, aoVoltar: (() -> Unit)?, rolado: (() -> Float)? = null, acoes: @Composable RowScope.() -> Unit = {}) {
+fun Alto(titulo: String, aoVoltar: (() -> Unit)?, modifier: Modifier = Modifier, rolado: (() -> Float)? = null, acoes: @Composable RowScope.() -> Unit = {}) {
     val quanto = rolado ?: { Float.MAX_VALUE }
     val linha = MaterialTheme.colorScheme.outlineVariant
     Row(
-        Modifier.fillMaxWidth()
+        modifier.fillMaxWidth()
             .drawBehind { val parte = (quanto() / 24.dp.toPx()).coerceIn(0f, 1f); if (parte > 0f) costura(linha.copy(alpha = linha.alpha * parte), size.height - 1.dp.toPx()) }
             .statusBarsPadding().defaultMinSize(minHeight = 64.dp).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -371,8 +396,31 @@ private fun ComIcone(texto: String, @DrawableRes icone: Int?, estilo: TextStyle 
         Icon(painterResource(icone), null, Modifier.size(24.dp))
         Spacer(Modifier.width(10.dp))
     }
-    Text(texto, style = estilo, textAlign = TextAlign.Center)
+    TextoJusto(texto, estilo)
 }
+
+/** Texto de duas linhas pede a largura toda, mesmo sem usar, e o desenho ao lado ficaria longe dele. Este ocupa só o que a linha mais comprida pede. */
+@Composable
+private fun TextoJusto(texto: String, estilo: TextStyle) {
+    val medidor = rememberTextMeasurer(1)
+    Text(
+        texto,
+        Modifier.layout { peca, limites ->
+            val numaLinha = !limites.hasBoundedWidth || peca.maxIntrinsicWidth(Constraints.Infinity) <= limites.maxWidth
+            val largura = if (numaLinha) limites.maxWidth else medidor.measure(texto, estilo, constraints = Constraints(maxWidth = limites.maxWidth)).run {
+                (0 until lineCount).maxOf { ceil(getLineRight(it) - getLineLeft(it)).toInt() + 1 }.coerceIn(limites.minWidth, limites.maxWidth)
+            }
+            val justo = peca.measure(limites.copy(maxWidth = largura))
+            layout(justo.width, justo.height) { justo.place(0, 0) }
+        },
+        style = estilo, textAlign = TextAlign.Center,
+    )
+}
+
+private val TELEFONE = Regex("""0800 \d{3} \d{4}|\(\d{2}\) \d{4,5}-\d{4}""")
+
+/** Número de telefone não se parte no fim da linha: quem disca precisa ler de uma vez. */
+fun String.comTelefoneInteiro() = replace(TELEFONE) { it.value.replace(' ', '\u00A0') }
 
 /** Botão de segunda opção. O fundo é um véu da cor do texto em volta, e por isso combina com qualquer cartão. No sol forte ganha borda: ali a diferença de fundo some. */
 @Composable
@@ -402,7 +450,7 @@ fun BotaoLeve(texto: String, modifier: Modifier = Modifier, perigo: Boolean = fa
     colors = ButtonDefaults.textButtonColors(contentColor = corDeAcao(perigo)),
 ) {
     if (icone != null) { Icon(painterResource(icone), null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
-    Text(texto, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
+    TextoJusto(texto, MaterialTheme.typography.titleSmall)
 }
 
 /** Botão alto, para usar sem olhar direito. */
@@ -588,14 +636,18 @@ fun Andamento(parte: Float, modifier: Modifier = Modifier, cor: Color = Material
 @Composable
 fun Capa(titulo: String, texto: String, @DrawableRes gravura: Int, papel: Papel, conteudo: (@Composable ColumnScope.() -> Unit)? = null) {
     val cores = papel.cores
-    Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, cores.papel, cores.texto) {
-        Column(Modifier.padding(start = 20.dp, end = 16.dp, top = 16.dp, bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val passagem = LocalPassagemDaCapa.current
+    CompositionLocalProvider(LocalContentColor provides cores.texto) {
+        Column(
+            Modifier.fillMaxWidth().then(passagem?.papel(cores.papel) ?: Modifier.background(cores.papel, MaterialTheme.shapes.extraLarge)).padding(start = 20.dp, end = 16.dp, top = 16.dp, bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Row(Modifier.heightIn(min = 108.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                Column(Modifier.weight(1f).padding(end = 8.dp).then(passagem?.letras() ?: Modifier)) {
                     Text(titulo, Modifier.semantics { heading() }, style = if (conteudo == null) estiloDoTitulo() else MaterialTheme.typography.headlineMedium)
                     if (conteudo == null) Text(texto, style = MaterialTheme.typography.titleMedium, color = cores.tinta)
                 }
-                Gravura(gravura, cores.tinta, 108.dp)
+                Gravura(gravura, cores.tinta, 108.dp, passagem?.gravura() ?: Modifier)
             }
             if (conteudo != null) {
                 Text(texto, style = MaterialTheme.typography.bodyLarge)
@@ -678,7 +730,7 @@ fun Numerado(numero: Int, texto: String, modifier: Modifier = Modifier, estilo: 
     Box(Modifier.size(lado).background(cores.primaryContainer, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
         Text("$numero", style = MaterialTheme.typography.titleMedium, color = cores.onPrimaryContainer)
     }
-    Text(texto, Modifier.padding(start = 14.dp, top = 4.dp), style = estilo)
+    Text(texto.comTelefoneInteiro(), Modifier.padding(start = 14.dp, top = 4.dp), style = estilo)
 }
 
 /** Um endereço ou uma saída do app, no meio de um cartão. */

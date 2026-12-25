@@ -28,31 +28,28 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.BuildConfig
-import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.acesso.AcessoRapido
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.novidades
-import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
-import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Tipo
+import io.github.victorchavespc.bornal.desempenho.TesteVelocidade
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Tema
-import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
 import io.github.victorchavespc.bornal.servicos
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.launch
 import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 object Rota {
     const val PREPARAR = "preparar"
@@ -140,8 +137,9 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     LaunchedEffect(telaPedida) { telaPedida?.let { navegacao.navigate(it) { launchSingleTop = true }; pedida.value = null } }
     val entrada by navegacao.currentBackStackEntryAsState()
     val barra = remember { ControleDaBarra() }
+    val origem = remember { CartaoDeOrigem() }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        CompositionLocalProvider(LocalControleDaBarra provides barra) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
+        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
         val aba = Aba.de(entrada?.destination?.route)
         BarraDeAbas(aba, barra.recolhida && aba == Aba.MAPA, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
     }
@@ -151,10 +149,7 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
 private fun Telas(navegacao: NavHostController, inicio: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
-    NavHost(
-        navegacao, startDestination = inicio, modifier = Modifier.fillMaxSize(),
-        enterTransition = Passagens.entrar, exitTransition = Passagens.sair, popEnterTransition = Passagens.voltarEntrando, popExitTransition = Passagens.voltarSaindo,
-    ) {
+    Palco(navegacao, inicio) {
         composable(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
@@ -183,9 +178,9 @@ private fun Telas(navegacao: NavHostController, inicio: String, guias: GuiasDoAp
         composable(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
         composable(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }
 
-        composable("${Rota.TEMA}/{tema}") { entrada ->
+        composable(ROTA_DO_TEMA) { entrada ->
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
-            TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") }
+            CapaQueCresce(tema, navegacao) { TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") } }
         }
         composable(Ferramenta.FRASES.rota) { UsarFrases(voltar) }
         composable(Ferramenta.FICHA.rota) { UsarFichas(voltar) { id -> abrir("${Rota.FICHA}?id=${id.orEmpty()}") } }
@@ -309,7 +304,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             desligarPane = servicos.pane::desligar,
             dispensarPane = servicos.pane::dispensar,
             verEspaco = { abrir(Rota.ESPACO) },
-            procurarLivros = { servicos.biblioteca.procurar(it) },
+            procurarLivros = { consulta -> servicos.biblioteca.procurar(consulta).also { if (it.isNotEmpty()) ligarLeitor(contexto) } },
             procurarDocumentos = { servicos.documentos.procurar(it) },
             procurarCodigo = { servicos.biblioteca.procurarCodigo(it) },
             abrirDocumento = { abrir(rotaDoArquivo(it.caminho, lugar = it.pagina + 1)) },

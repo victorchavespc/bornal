@@ -135,6 +135,10 @@ telas() {
   liberar
   testar PercorreTelas
   testar KitSemInternet
+  # As outras provas correm sem animação, para não perder tempo; esta é sobre ela.
+  adb shell settings put global animator_duration_scale 1
+  testar AbreAssunto
+  adb shell settings put global animator_duration_scale 0
   conferir_pasta "$APKS/nova/app.apk"
 }
 

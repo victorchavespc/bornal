@@ -14,8 +14,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.atualizacao.Falha
-import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Guardado
+import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
@@ -36,6 +36,7 @@ import io.github.victorchavespc.bornal.ui.TelaNota
 import io.github.victorchavespc.bornal.ui.TelaNotas
 import io.github.victorchavespc.bornal.ui.TelaPreparar
 import io.github.victorchavespc.bornal.ui.TelaVelocidade
+import io.github.victorchavespc.bornal.ui.comTelefoneInteiro
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -106,6 +107,12 @@ class TelasTest {
         regra.onNode(hasSetTextAction()).performTextInput("teste")
         regra.onNodeWithText("Salvar").performClick()
         assertEquals("teste", salvo)
+    }
+
+    @Test fun telefoneNaoSeParteNoFimDaLinha() {
+        assertEquals("Ligue 192 ou 0800\u00A0722\u00A06001 agora", "Ligue 192 ou 0800 722 6001 agora".comTelefoneInteiro())
+        assertEquals("(75)\u00A03251-0000 / 3251-0001", "(75) 3251-0000 / 3251-0001".comTelefoneInteiro())
+        assertEquals("Beba 800 ml por hora", "Beba 800 ml por hora".comTelefoneInteiro())
     }
 
     @Test fun removerTudoSoDepoisDeConfirmar() {

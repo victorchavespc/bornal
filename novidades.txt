@@ -1,4 +1,6 @@
-A versão nova, os mapas, os livros e os modelos de IA baixam até o fim com o app fechado ou a tela apagada.
-Se a internet cair, o download continua sozinho de onde parou.
-Botão novo na tela Mapa para baixar outros estados.
-Corrigido: a lista de mapas às vezes dizia estar sem internet com a rede funcionando.
+Visual novo: gravuras de cordel, letra maior e botões ao alcance do polegar.
+As telas trocam em menos da metade do tempo. As de SOCORRO abrem na hora, também com o celular bloqueado.
+No início, o cartão do assunto cresce e vira a tela. No gesto de voltar, ele acompanha o dedo.
+O mapa que você baixar já aparece aberto no seu estado.
+Livro que tem modo escuro próprio não troca mais as cores.
+Daqui em diante, o Bornal pede Android 15 ou mais novo.

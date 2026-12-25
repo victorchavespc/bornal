@@ -39,6 +39,7 @@ class Fluidez(private val contexto: Context) {
     private val linha by lazy { Handler(HandlerThread("fluidez", Process.THREAD_PRIORITY_BACKGROUND).apply { start() }.looper) }
     @Volatile private var abertura: Long? = null
     @Volatile private var periodo = SEGUNDO / 60
+    private val esperas = mutableListOf<Long>()
 
     init {
         // Entrou ou saiu da tomada: a conta da bateria recomeça.
@@ -59,6 +60,9 @@ class Fluidez(private val contexto: Context) {
     /** O mapa desenha por conta própria, fora dos quadros da tela. [segundos] é o tempo que ele levou neste. */
     fun quadroDoMapa(segundos: Double) = mapa.contar((segundos * SEGUNDO).toLong(), periodo)
 
+    /** Quanto cada visita ao mapa esperou até ele aparecer inteiro, em milissegundos. */
+    fun mapaInteiro(espera: Long) { synchronized(esperas) { esperas += espera } }
+
     /** Vale a taxa mais alta vista: parada, a tela descansa em taxas menores. */
     fun taxa(hertz: Float) { if (hertz > 0) periodo = minOf(periodo, (SEGUNDO / hertz).toLong()) }
 
@@ -66,6 +70,7 @@ class Fluidez(private val contexto: Context) {
         abertura?.let { contexto.getString(R.string.fluidez_abertura, it.toInt()) },
         quadros(R.string.fluidez_tela, tela.copia()),
         quadros(R.string.fluidez_mapa, mapa.copia()),
+        synchronized(esperas) { esperas.sorted() }.takeIf { it.isNotEmpty() }?.let { contexto.getString(R.string.fluidez_espera, it[it.size / 2].toInt(), it.last().toInt()) },
         bateria(),
     ).joinToString("\n")
 

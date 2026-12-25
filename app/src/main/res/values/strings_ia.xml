@@ -125,7 +125,7 @@
     <string name="foto_nada">Não achei texto nesta foto. Tente mais de perto e com mais luz. Planta, cogumelo, bicho e comprimido o Bornal não reconhece por foto.</string>
     <string name="foto_recusa_titulo">Não reconheço isto por foto</string>
     <string name="foto_recusa">O Bornal não diz qual é a planta, o cogumelo, o bicho ou o comprimido de uma foto. Um engano aqui pode matar. Se alguém comeu, bebeu ou foi picado, ligue para o Disque-Intoxicação ou para o 192.</string>
-    <string name="foto_disque_intoxicacao">Disque-Intoxicação: 0800 722 6001</string>
+    <string name="foto_disque_intoxicacao">Disque-Intoxicação: 0800\u00A0722\u00A06001</string>
     <string name="foto_falhou">Não consegui ler esta foto. Tente de novo.</string>
     <string name="foto_sem_permissao">Sem a permissão da câmera, escolha uma foto já tirada. Para liberar: Configurações do celular, Apps, Bornal, Permissões.</string>
     <string name="foto_sem_camera">Nenhum app de câmera respondeu. Escolha uma foto já tirada.</string>

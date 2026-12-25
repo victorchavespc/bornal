@@ -28,6 +28,16 @@ class MesaDoMapa(@Volatile var vista: Vista) {
     /** Pontos que a câmera deve mostrar assim que o mapa abrir. */
     val olhar = MutableStateFlow<List<Lugar>>(emptyList())
 
+    /**
+     * Os dois cantos dos mapas que acabaram de chegar, para a câmera ir até eles em vez de deixar a pessoa procurar no Brasil inteiro.
+     * Vazia quando não há mapa novo, quando a pessoa já olha de perto ou quando há outra coisa para mostrar.
+     */
+    fun cantosDoQueChegou(ruas: List<ArquivoDeMapa>, mostrados: Set<String>): List<Lugar> {
+        val novos = ruas.filter { it.caminho !in mostrados }
+        if (novos.isEmpty() || vista.zoom > DE_LONGE || destino.value != null || escolhido.value != null || olhar.value.isNotEmpty()) return emptyList()
+        return listOf(Lugar(novos.minOf { it.caixa[1] }, novos.minOf { it.caixa[0] }), Lugar(novos.maxOf { it.caixa[3] }, novos.maxOf { it.caixa[2] }))
+    }
+
     fun mostrar(lugar: LugarNoMapa) {
         destino.value = null
         escolhido.value = lugar
@@ -43,4 +53,7 @@ class MesaDoMapa(@Volatile var vista: Vista) {
         trilha.value = nova
         olhar.value = nova.partes.flatten().map { it.lugar }
     }
+
+    /** Até aqui cabe um estado grande inteiro na tela. */
+    private companion object { const val DE_LONGE = 5.0 }
 }

@@ -8,12 +8,11 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
-import android.view.MotionEvent
-import android.widget.FrameLayout
 import android.os.SystemClock
 import android.util.Log
+import android.view.MotionEvent
+import android.widget.FrameLayout
 import androidx.annotation.DrawableRes
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -23,12 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.toColorInt
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -38,20 +37,20 @@ import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.servicos
-import org.maplibre.android.log.Logger
-import org.maplibre.android.log.LoggerDefinition
+import kotlin.math.hypot
+import kotlin.math.pow
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
+import org.maplibre.android.log.Logger
+import org.maplibre.android.log.LoggerDefinition
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.MapLibreMapOptions
 import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.sources.GeoJsonSource
-import kotlin.math.hypot
-import kotlin.math.pow
 
 /** Quanto os cartões cobrem do mapa no alto e embaixo, em pixels. */
 data class Coberto(val alto: Int, val baixo: Int)
@@ -194,7 +193,8 @@ fun MapaDesenhado(
     desenho: ModoDeDesenho = ModoDeDesenho(), aoTocar: (Lugar, String?) -> Unit = { _, _ -> }, aoSegurar: (Lugar) -> Unit = {}, aoParar: (Vista) -> Unit = {}, aoArrastar: () -> Unit = {},
 ) {
     val contexto = LocalContext.current
-    val fundo = MaterialTheme.colorScheme.background.toArgb()
+    // Enquanto o desenho não chega, a cor da terra: a troca quase não se nota.
+    val fundo = LocalCoresDoMapa.current.terra.toColorInt()
     val falado = stringResource(R.string.mapa_falado)
     val moldura = remember {
         MapLibre.getInstance(contexto.applicationContext)
@@ -203,6 +203,8 @@ fun MapaDesenhado(
             .camera(CameraPosition.Builder().target(LatLng(inicio.centro.latitude, inicio.centro.longitude)).zoom(inicio.zoom).build())
         Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null); contentDescription = falado }).also(QuadroQueFalhou::vigiar).also { nova ->
             val fluidez = contexto.servicos.fluidez
+            val criado = SystemClock.elapsedRealtime(); var inteiro = false
+            nova.visao.addOnDidFinishRenderingMapListener { completo -> if (completo && !inteiro) { inteiro = true; fluidez.mapaInteiro(SystemClock.elapsedRealtime() - criado) } }
             nova.visao.addOnDidFinishRenderingFrameListener { _: Boolean, montar: Double, desenhar: Double -> fluidez.quadroDoMapa(montar + desenhar) }
         }
     }

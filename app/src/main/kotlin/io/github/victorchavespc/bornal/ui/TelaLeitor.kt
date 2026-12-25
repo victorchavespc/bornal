@@ -54,6 +54,8 @@ import androidx.webkit.ProxyConfig
 import androidx.webkit.ProxyController
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import androidx.webkit.WebViewOutcomeReceiver
+import androidx.webkit.WebViewStartUpConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Paginas
@@ -63,6 +65,8 @@ import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.SequenceInputStream
+import java.util.concurrent.Executor
+import kotlin.concurrent.thread
 import kotlin.math.roundToInt
 
 /** Endereço inventado, que não existe na internet: tudo o que a página pede é respondido pelo próprio livro. */
@@ -204,6 +208,21 @@ private object SemSaida {
         WebViewCompat.addDocumentStartJavaScript(tela, SEM_CONVERSA, setOf("*"))
         return true
     }
+}
+
+private var ligado = false
+
+/**
+ * Liga o navegador embutido do Android antes da hora, em pedaços e já com a tranca.
+ * Ligado só quando a página abre, ele seguraria a passagem de tela por uma fração de segundo que se nota.
+ */
+fun ligarLeitor(contexto: Context) {
+    if (ligado) return
+    ligado = true
+    val aplicacao = contexto.applicationContext
+    // Aparelho sem esse componente: o erro fica para a tela do livro, que sabe explicar.
+    val aoLado = Executor { tarefa -> thread(name = "leitor") { runCatching { tarefa.run() }.onFailure { Log.w("Leitor", "O navegador embutido não ligou antes da hora", it) } } }
+    WebViewCompat.startUpWebView(aplicacao, WebViewStartUpConfig.Builder(aoLado).build(), WebViewOutcomeReceiver { if (SemSaida.possivel) SemSaida.trancar(aplicacao) {} })
 }
 
 /** Nulo quando o aparelho está sem o componente que mostra páginas, ou com um que não dá para trancar. */

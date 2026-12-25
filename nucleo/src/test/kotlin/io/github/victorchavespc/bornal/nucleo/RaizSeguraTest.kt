@@ -65,6 +65,15 @@ class RaizSeguraTest {
         assertEquals(4L, raiz.tamanhoTotal())
     }
 
+    @Test fun leDoMeioESobreviveATroca() {
+        raiz.gravarTexto("a.txt", "0123456789")
+        raiz.abrir("a.txt", desde = 7).use { lendo ->
+            raiz.gravarTexto("a.txt", "novo")
+            assertEquals("789", lendo.readBytes().toString(Charsets.UTF_8))
+        }
+        assertEquals("novo", raiz.abrir("a.txt").use { it.readBytes().toString(Charsets.UTF_8) })
+    }
+
     @Test fun falhaNoMeioPreservaOArquivoAntigo() {
         raiz.gravarTexto("a.txt", "antigo")
         assertThrows(IllegalStateException::class.java) {

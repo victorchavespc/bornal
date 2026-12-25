@@ -77,6 +77,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A conferência de letra grande fica em `Vitrine.kt`, usada por todos os testes de tela: tela nova já nasce conferida.
 - Engasgo e bateria só se medem no aparelho: `Fluidez` conta enquanto o app está aberto, guarda só na memória e aparece no Teste de velocidade, que a pessoa envia se quiser.
 - O perfil de compilação cobre o app inteiro por curinga, em vez de um roteiro gravado: o código próprio é pequeno e assim nada fica de fora.
+- O R8 tira do app final o que só é chamado pelo nome, e os testes sem aparelho não veem isso: o que usa nome (roteador, Zstandard, IA) precisa de regra em `proguard-rules.pro` e de prova no emulador.
+- Erro inesperado no cálculo de rota vira aviso na tela, nunca queda do app.
+- O Android 17 devolve erro ao fechar um arquivo da pasta comum que foi trocado enquanto era lido: `RaizSegura` ignora esse aviso na leitura, e o Cofre fecha o antigo antes da troca.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
 - Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
@@ -175,7 +178,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; passou nos dois emuladores, em modo avião; falta conferir com voz e em movimento no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé passou nos dois emuladores, em modo avião; a de carro quebrava no app final e foi corrigida: falta passar nos emuladores e conferir com voz e em movimento no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
@@ -205,7 +208,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes; passou nos dois emuladores; falta medir a bateria no S26 |
 | Guardião do kit | parcial: conferência, conserto, atualização e nota; passou nos dois emuladores; falta ver uma ronda sozinha no S26 |
-| Ensaio de pane | parcial: 15 provas com a internet do app fechada; passou nos dois emuladores; falta no S26 |
+| Ensaio de pane | parcial: 15 provas com a internet do app fechada; o cálculo de rota falhava nos emuladores e foi corrigido: falta passar de novo e conferir no S26 |
 | Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho; falta confirmar no emulador e, com digital e pendrive, no S26 |
 
 ## Fase 7: acabamento

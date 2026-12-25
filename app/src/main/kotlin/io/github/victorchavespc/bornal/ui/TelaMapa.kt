@@ -322,6 +322,7 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Cartao(viagem.no
                     FalhaDeRota.FALTA_MAPA -> stringResource(R.string.rota_falta_mapa)
                     FalhaDeRota.LONGE_DE_CAMINHO -> stringResource(R.string.rota_longe)
                     FalhaDeRota.MEMORIA -> stringResource(R.string.rota_memoria)
+                    FalhaDeRota.ERRO -> stringResource(R.string.rota_erro)
                     else -> stringResource(R.string.rota_sem_caminho)
                 },
             )

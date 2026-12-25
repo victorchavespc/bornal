@@ -58,7 +58,8 @@ class CofreDeDocumentos private constructor(private val raiz: RaizSegura, val pa
     fun renomear(id: String, nome: String) {
         raiz.abrir(caminho(id)).use { arquivo ->
             val (cabecalho, conteudo) = decifrar(arquivo, id)
-            gravar(id, cabecalho.copy(nome = nome.limpo()), conteudo)
+            // Fecha o antigo antes de o novo tomar o lugar dele.
+            gravar(id, cabecalho.copy(nome = nome.limpo()), conteudo, aoLerTudo = arquivo::close)
         }
     }
 
@@ -128,7 +129,7 @@ class CofreDeDocumentos private constructor(private val raiz: RaizSegura, val pa
     private fun idDe(nome: String) = nome.removeSuffix(SUFIXO).takeIf { nome.endsWith(SUFIXO) && ID.matches(it) }
     private fun dadosDe(id: String) = "bornal-cofre-1:$id".toByteArray()
 
-    private fun gravar(id: String, cabecalho: Cabecalho, conteudo: InputStream): DocumentoGuardado {
+    private fun gravar(id: String, cabecalho: Cabecalho, conteudo: InputStream, aoLerTudo: () -> Unit = {}): DocumentoGuardado {
         val gravado = raiz.gravar(caminho(id)) { arquivo ->
             // Fechar é o que escreve o último pedaço; o arquivo de baixo é fechado por quem o abriu.
             val cifrado = cifra.newEncryptingStream(SemFechar(arquivo), dadosDe(id))
@@ -137,6 +138,7 @@ class CofreDeDocumentos private constructor(private val raiz: RaizSegura, val pa
                 saida.writeInt(topo.size); saida.write(topo)
                 conteudo.emBlocos { bloco, lidos -> saida.write(bloco, 0, lidos) }
             }
+            aoLerTudo()
         }
         return DocumentoGuardado(id, cabecalho.nome, cabecalho.tipo, gravado.tamanho, cabecalho.quando)
     }

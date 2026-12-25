@@ -6,6 +6,7 @@ import org.junit.Assert.fail
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.File
+import java.nio.file.Files
 
 class RotaTest {
     private val perfis = File(System.getProperty("bornal.perfis"))
@@ -29,6 +30,23 @@ class RotaTest {
             Roteirista(perfis, File("nao-existe")).calcular(itaberaba, salvador, Transporte.CARRO); fail()
         } catch (erro: RotaImpossivel) {
             assertEquals(FalhaDeRota.FALTA_MAPA, erro.falha); assertEquals(listOf("W45_S15", "W40_S15"), erro.faltam)
+        }
+    }
+
+    @Test fun regraQueNaoCarregaViraFalhaENaoQueda() {
+        val pasta = Files.createTempDirectory("rota").toFile()
+        try {
+            perfis.copyRecursively(pasta)
+            val carro = File(pasta, "car-vario.brf")
+            val modelo = Regex("---model:(\\S+)").find(carro.readText())!!.groupValues[1]
+            Class.forName(modelo)
+            carro.writeText(carro.readText().replace(modelo, "nao.existe"))
+            File(pasta, "W45_S15.rd5").writeBytes(ByteArray(0))
+            Roteirista(pasta, pasta).calcular(itaberaba, Lugar(-12.515321, -40.311074), Transporte.CARRO); fail()
+        } catch (erro: RotaImpossivel) {
+            assertEquals(FalhaDeRota.ERRO, erro.falha); assertTrue(erro.message.orEmpty().contains("nao.existe"))
+        } finally {
+            pasta.deleteRecursively()
         }
     }
 

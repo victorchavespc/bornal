@@ -263,6 +263,7 @@
     <string name="rota_falta_mapa">Faltam os mapas de caminhos desta região.</string>
     <string name="rota_longe">Não há rua nem trilha conhecida perto de um dos pontos. Siga pela direção em linha reta.</string>
     <string name="rota_sem_caminho">Não achei caminho. Tente outro meio de transporte ou siga pela direção em linha reta.</string>
+    <string name="rota_erro">O cálculo do caminho deu erro. Siga pela direção em linha reta e confira os mapas em Ferramentas, Guardião do kit.</string>
     <string name="rota_memoria">O caminho é longo demais para a memória deste celular. Escolha um ponto no meio e vá por partes.</string>
     <string name="navegando">Guiando você</string>
     <string name="transporte_pe">A pé</string>

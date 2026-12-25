@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal.nucleo
 
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.InputStream
 import java.io.OutputStream
@@ -24,6 +25,14 @@ data class Gravado(val tamanho: Long, val sha256: String)
 class RaizSegura(raiz: File) {
     val raiz: File = raiz.canonicalFile
 
+    /**
+     * O Android 17 devolve erro ao fechar, na pasta comum, um arquivo que foi trocado ou apagado enquanto era lido.
+     * O que se leu está certo e não havia nada a gravar: o aviso não pode virar falha de quem leu.
+     */
+    private class Leitura(arquivo: File) : FileInputStream(arquivo) {
+        override fun close() { try { super.close() } catch (_: java.io.IOException) { } }
+    }
+
     /** Converte um caminho relativo em arquivo, ou lança [CaminhoRecusado]. */
     fun resolver(relativo: String): File {
         val partes = validar(relativo)
@@ -38,10 +47,10 @@ class RaizSegura(raiz: File) {
 
     fun existe(relativo: String): Boolean = resolver(relativo).exists()
 
-    fun abrir(relativo: String): InputStream = resolver(relativo).inputStream()
+    fun abrir(relativo: String, desde: Long = 0): InputStream = Leitura(resolver(relativo)).also { if (desde > 0) it.channel.position(desde) }
 
     /** Para ler um arquivo grande aos pedaços, sem percorrer do começo. */
-    fun abrirBytes(relativo: String): Bytes = resolver(relativo).inputStream().let { BytesDeArquivo(it.channel, it) }
+    fun abrirBytes(relativo: String): Bytes = Leitura(resolver(relativo)).let { BytesDeArquivo(it.channel, it) }
 
     fun criarPasta(relativo: String): File {
         val pasta = resolver(relativo)

@@ -229,7 +229,7 @@ class CofreDoApp(
         val raiz = RaizSegura(File(disco.raiz))
         // Se já há cópia de hoje no disco, a nova não apaga a outra antes de estar conferida.
         val nome = nomeDaCopia()
-        copiar({ raiz.acrescentar(nome, desdeOComeco = true) }, { raiz.resolver(nome + RaizSegura.SUFIXO_PARCIAL).inputStream() }) { raiz.concluirParcial(nome) }
+        copiar({ raiz.acrescentar(nome, desdeOComeco = true) }, { raiz.abrir(nome + RaizSegura.SUFIXO_PARCIAL) }) { raiz.concluirParcial(nome) }
         withContext(Dispatchers.IO) { tentar { raiz.apagarParcial(nome) } }
     }
 

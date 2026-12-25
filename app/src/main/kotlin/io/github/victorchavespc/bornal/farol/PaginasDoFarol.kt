@@ -57,10 +57,11 @@ class PaginasDoFarol(
     private fun item(codigo: String?, tipo: TipoItem) = itens().firstOrNull { it.tipo == tipo && it.codigo() == codigo }
 
     private fun arquivo(caminho: String, tipo: String, nome: String): Entrega {
-        val arquivo = pasta()!!.paraEntregar(caminho)
+        val pasta = pasta()!!
+        val arquivo = pasta.paraEntregar(caminho)
         val seguro = nome.replace(Regex("[^A-Za-z0-9._-]"), "_")
         return Entrega(200, tipo, arquivo.length(), mapOf("Content-Disposition" to "attachment; filename=\"$seguro\"; filename*=UTF-8''${Endereco.codificar(nome)}"), continua = true) { desde ->
-            arquivo.inputStream().also { it.channel.position(desde) }
+            pasta.arquivos.abrir(caminho, desde)
         }
     }
 

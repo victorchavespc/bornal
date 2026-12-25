@@ -60,7 +60,8 @@ fun Trilha.comoRota(aoContrario: Boolean = true): RotaPronta? {
 /** 4 km por hora, em metros por segundo. */
 private const val PASSO_A_PE = 1.11
 
-enum class FalhaDeRota { FALTA_MAPA, LONGE_DE_CAMINHO, SEM_CAMINHO, MEMORIA, CANCELADA }
+/** ERRO: o próprio cálculo quebrou, por defeito ou arquivo estragado. */
+enum class FalhaDeRota { FALTA_MAPA, LONGE_DE_CAMINHO, SEM_CAMINHO, MEMORIA, CANCELADA, ERRO }
 
 /** [faltam]: arquivos de rota que a pasta não tem, como "W40_S15". */
 class RotaImpossivel(val falha: FalhaDeRota, val faltam: List<String> = emptyList(), detalhe: String? = null) : Exception(detalhe)
@@ -73,7 +74,14 @@ class Roteirista(private val perfis: File, private val mapas: File, private val 
 
     /** Demora de menos de um segundo a dezenas deles, conforme a distância. [rumo]: para onde a pessoa já vai, para não mandar voltar. */
     @Synchronized
-    fun calcular(de: Lugar, ate: Lugar, transporte: Transporte, rumo: Double? = null): RotaPronta {
+    fun calcular(de: Lugar, ate: Lugar, transporte: Transporte, rumo: Double? = null): RotaPronta = try {
+        contar(de, ate, transporte, rumo)
+    } catch (erro: RuntimeException) {
+        // Quem procura um hospital precisa de um aviso na tela, e não de um app que fecha.
+        throw RotaImpossivel(FalhaDeRota.ERRO, detalhe = erro.toString()).apply { initCause(erro) }
+    }
+
+    private fun contar(de: Lugar, ate: Lugar, transporte: Transporte, rumo: Double?): RotaPronta {
         val faltam = quadrosEntre(de, ate).filterNot { File(mapas, "$it.rd5").exists() }
         if (listOf(de, ate).map(::quadro).any { it in faltam }) throw RotaImpossivel(FalhaDeRota.FALTA_MAPA, faltam)
         val regras = RoutingContext().apply {

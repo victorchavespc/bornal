@@ -246,7 +246,11 @@ class UsaMapa {
         tocar("Lista dos mais perto")
         ver("A partir de onde você está")
         tocar("Ir até lá")
-        ver("Começar")
+        // Cada meio usa outra regra do roteador: um pode falhar sozinho.
+        for (meio in listOf("De bicicleta", "De carro", "A pé")) {
+            tocar(meio)
+            ver("Começar")
+        }
         verMapaDesenhado()
         fotografar("84-caminho")
         tocar("Começar")
@@ -429,7 +433,7 @@ class UsaPreparo {
         verEm("Funciona sem internet", 400_000)
         fotografar("87-ensaio")
         // Estes têm de funcionar em qualquer aparelho com os arquivos no lugar; o resto depende do emulador.
-        for (prova in listOf("Guias e triagem", "Livros", "Mapa", "Ficha, plano e notas", "Nada usou a internet")) verPronto(prova)
+        for (prova in listOf("Guias e triagem", "Livros", "Arquivos do kit", "Mapa", "Busca de lugares", "Cálculo de rota", "Resposta da IA", "Ficha, plano e notas", "Nada usou a internet")) verPronto(prova)
         fotografar("88-ensaio-fim")
         voltar()
 

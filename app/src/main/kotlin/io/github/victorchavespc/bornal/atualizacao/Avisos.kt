@@ -34,6 +34,7 @@ object Avisos {
     private const val ID_SOCORRO = 10
     private const val ID_PANE = 11
     private const val ID_GUARDIAO = 12
+    const val ID_ATUALIZANDO = 13
     private const val CANAL_PANE = "pane"
     private const val CANAL_GUARDIAO = "guardiao"
     private const val CANAL_CONVERSA = "conversa"

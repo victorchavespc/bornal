@@ -141,6 +141,7 @@ fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesB
             },
         )
         if (baixa.total > 0 && baixa.feito > 0) LinearProgressIndicator(progress = { (baixa.feito.toFloat() / baixa.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+        if (baixa.situacao == Situacao.BAIXANDO) Text(stringResource(R.string.baixando_pode_sair), style = MaterialTheme.typography.bodyMedium)
         Row(Modifier.fillMaxWidth()) {
             if (baixa.situacao == Situacao.BAIXANDO || baixa.situacao == Situacao.NA_FILA) TextButton(onClick = { acoes.pausar(id) }) { Text(stringResource(R.string.baixa_pausar)) }
             else TextButton(onClick = { acoes.continuar(id) }) { Text(stringResource(R.string.baixa_continuar)) }

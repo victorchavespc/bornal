@@ -33,6 +33,8 @@ compilar() { # pasta do código, versionCode, destino
 }
 APKS="$(mktemp -d)"
 compilar "$RAIZ" 1001 "$APKS/nova"
+# A mesma, com o número 1: para ela, a versão publicada na internet é sempre novidade.
+compilar "$RAIZ" 1 "$APKS/primeira"
 ./gradlew :nucleo:test --tests '*ArquivosDeProvaTest' -q
 
 # A versão anterior é a última publicada. Antes da primeira publicação, a própria versão atual com número menor.
@@ -301,9 +303,39 @@ sozinho() {
   conferir_depois
 }
 
+# O caso de quem pede o download e guarda o celular no bolso: app fechado, tela apagada e a rede caindo no meio.
+segundo_plano() {
+  local inicio antes
+  sumir; adb shell rm -rf $PASTA
+  instalar "$APKS/primeira/app.apk"
+  instalar "$APKS/nova/testes.apk"
+  liberar
+  adb shell svc wifi enable
+  timeout 120 bash -c 'until adb shell dumpsys connectivity 2>/dev/null | grep NetworkAgentInfo | grep VALIDATED >/dev/null; do sleep 2; done' || falha "O emulador não chegou à internet"
+  testar PedeDownloadEFecha
+  adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null && falha "A tela não apagou"
+  recebida() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
+  [ -z "$(adb shell ls $PASTA/rotas)" ] || falha "O mapa inteiro chegou antes de a rede cair: assim o teste não prova nada"
+  antes="$(recebida)"
+  # Do Android 14 em diante o pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
+  if [ "$API" -ge 34 ]; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi
+  adb shell svc wifi enable
+  inicio=$SECONDS
+  until adb shell "[ -s $PASTA/rotas/W45_S25.rd5 ]" && [ "$(recebida)" -gt "$antes" ]; do
+    [ $((SECONDS - inicio)) -lt 420 ] || { adb logcat -d -s BornalAtualiza BornalBaixa | tail -30; adb shell ls -lR $PASTA/mapas $PASTA/rotas; adb shell dumpsys jobscheduler $PACOTE | head -60; falha "O download não terminou com a tela apagada em 7 minutos"; }
+    sleep 5
+  done
+  adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null && falha "A tela acendeu no meio do teste"
+  # A chave deste app é a de teste: a versão publicada chega inteira e é recusada, como tem de ser.
+  echo "passou: mapa e versão nova chegaram inteiros com o app fechado e a tela apagada, em $((SECONDS - inicio)) segundos"
+  if [ "$API" -ge 34 ]; then adb shell dumpsys deviceidle unforce; adb shell dumpsys battery reset; fi
+  adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+}
+
 passo "2. Atualização por cima da versão anterior" atualizar
 passo "3. Desinstalar, instalar de novo e abrir os dados com a senha" restaurar
 passo "4. O app se atualiza sozinho" sozinho
+passo "5. Download com o app fechado e a tela apagada" segundo_plano
 if [ -s "$FALHAS" ]; then aviso "Falhas no Android API $API"; cat "$FALHAS"; exit 1; fi
 # publicar.sh exige este arquivo: "não falhou" não basta, os testes de atualização têm de ter rodado até o fim.
 git rev-parse HEAD >"$SAIDA/aprovado.txt"

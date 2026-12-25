@@ -71,7 +71,7 @@
     <string name="atualizacao_pronta">A versão %1$s está pronta. Ela entra quando você sair do app.</string>
     <string name="atualizacao_instalar">Atualizar agora</string>
     <string name="atualizacao_instalando">Instalando a versão %1$s. O app vai fechar por um instante.</string>
-    <string name="atualizacao_sem_internet">Sem internet agora. Tento de novo depois.</string>
+    <string name="atualizacao_sem_internet">Sem internet agora. Continuo sozinho, de onde parei, quando ela voltar.</string>
 
     <string name="ajustes_copia">Cópia dos seus dados</string>
     <string name="ajustes_copia_texto">Suas notas vão protegidas por senha dentro da pasta Bornal. Sem a senha, não há como abrir em outro celular.</string>

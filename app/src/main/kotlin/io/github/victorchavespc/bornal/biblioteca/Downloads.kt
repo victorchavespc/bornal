@@ -2,20 +2,8 @@ package io.github.victorchavespc.bornal.biblioteca
 
 import android.content.Context
 import android.net.ConnectivityManager
-import android.content.pm.ServiceInfo
 import android.util.Log
-import androidx.work.BackoffPolicy
-import androidx.work.Constraints
-import androidx.work.CoroutineWorker
-import androidx.work.ExistingWorkPolicy
-import androidx.work.ForegroundInfo
-import androidx.work.NetworkType
-import androidx.work.OneTimeWorkRequestBuilder
-import androidx.work.WorkManager
-import androidx.work.WorkerParameters
 import io.github.victorchavespc.bornal.Ajustes
-import io.github.victorchavespc.bornal.R
-import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.nucleo.Baixador
 import io.github.victorchavespc.bornal.nucleo.DownloadParado
 import io.github.victorchavespc.bornal.nucleo.DownloadRecusado
@@ -26,17 +14,19 @@ import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.Zip
 import io.github.victorchavespc.bornal.pasta.Armazenamento
-import io.github.victorchavespc.bornal.servicos
+import io.github.victorchavespc.bornal.tarefa.SegundoPlano
+import io.github.victorchavespc.bornal.tarefa.Transferencia
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 @Serializable enum class Situacao { NA_FILA, BAIXANDO, PAUSADO, FALHOU }
 
@@ -53,16 +43,28 @@ class Downloads(
 ) {
     private val _fila = MutableStateFlow(ler())
     val fila: StateFlow<List<Baixa>> = _fila
+    private val umPorVez = Mutex()
     @Volatile private var trabalhando = false
+    /** Como o último trabalho foi agendado: só em rede sem cobrança, e a pedido da pessoa. */
+    private var agendado: Pair<Boolean, Boolean>? = null
 
+    /** O app pode ter sido aberto pelo próprio download, que o Android recomeçou: nesse caso não há o que agendar. */
     fun aoAbrir() {
-        if (_fila.value.any { it.situacao == Situacao.NA_FILA }) agendar()
+        if (parada() && !SegundoPlano.pendente(contexto, Transferencia.BIBLIOTECA)) agendar()
     }
+
+    /** Com a pessoa ali, o que esperava para tentar de novo começa já, e segue com o app fechado. */
+    fun aoEntrarNaTela() {
+        if (parada()) agendar(trocar = true)
+    }
+
+    private fun parada() = !trabalhando && _fila.value.any { it.situacao == Situacao.NA_FILA }
 
     fun pedir(pacotes: List<Pacote>) {
         mudar { fila -> fila + pacotes.filter { novo -> fila.none { it.pacote.id == novo.id } }.map(::Baixa) }
         // Um pedido repetido de algo pausado ou com falha é um "continue".
-        pacotes.forEach { continuar(it.id) }
+        pacotes.forEach { retomar(it.id) }
+        agendar()
     }
 
     /** O Guardião troca o que envelheceu ou se estragou. O que a pessoa pausou ou já pediu fica como ela deixou. */
@@ -76,9 +78,11 @@ class Downloads(
     fun pausar(id: String) = mudarUm(id) { it.copy(situacao = Situacao.PAUSADO) }
 
     fun continuar(id: String) {
-        mudarUm(id) { if (it.situacao == Situacao.BAIXANDO) it else it.copy(situacao = Situacao.NA_FILA, falha = null, soSemCobranca = false) }
+        retomar(id)
         agendar()
     }
+
+    private fun retomar(id: String) = mudarUm(id) { if (it.situacao == Situacao.BAIXANDO) it else it.copy(situacao = Situacao.NA_FILA, falha = null, soSemCobranca = false) }
 
     /** Desiste e apaga o pedaço que já veio. */
     suspend fun cancelar(id: String) {
@@ -93,33 +97,43 @@ class Downloads(
         if (_fila.value.any { it.situacao == Situacao.NA_FILA || it.situacao == Situacao.BAIXANDO }) agendar(trocar = true)
     }
 
-    private fun agendar(trocar: Boolean = false) {
-        val rede = if (ajustes.soWifi.value || _fila.value.filter { it.situacao == Situacao.NA_FILA }.all { it.soSemCobranca }) NetworkType.UNMETERED else NetworkType.CONNECTED
-        WorkManager.getInstance(contexto).enqueueUniqueWork(
-            // Rodando: o novo pedido entra atrás, para nada ficar esquecido. Parado ou esperando para tentar de novo: começa já.
-            TRABALHO, if (trabalhando && !trocar) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
-            OneTimeWorkRequestBuilder<TrabalhoBaixar>().setConstraints(Constraints.Builder().setRequiredNetworkType(rede).build())
-                .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.SECONDS).build(),
-        )
+    private fun agendar(trocar: Boolean = false) = synchronized(this) {
+        val esperando = _fila.value.filter { it.situacao == Situacao.NA_FILA || it.situacao == Situacao.BAIXANDO }
+        val semCobranca = ajustes.soWifi.value || esperando.all { it.soSemCobranca }
+        val como = semCobranca to esperando.any { !it.soSemCobranca }
+        // Quem já está rodando pega o pedido novo sozinho, se a rede for a mesma. O que o app começou por conta própria não resiste à tela apagada.
+        if (trabalhando && !trocar && como == agendado) return
+        agendado = como
+        SegundoPlano.agendar(contexto, Transferencia.BIBLIOTECA, semCobranca, aPedido = como.second)
     }
 
     /** Esvazia a fila. Devolve falso se a rede caiu e é preciso tentar mais tarde. */
     suspend fun trabalhar(parado: () -> Boolean, aoAndar: (Baixa) -> Unit = {}): Boolean = withContext(Dispatchers.IO) {
-        trabalhando = true
-        val semRede = mutableSetOf<String>()
-        try {
-            while (!parado()) {
-                val prontas = _fila.value.filter { it.situacao == Situacao.NA_FILA && it.pacote.id !in semRede }
-                val vez = prontas.firstOrNull { !it.soSemCobranca || !comCobranca() }
-                // Só sobrou o que espera uma rede sem cobrança: o trabalho recomeça quando ela aparecer.
-                if (vez == null && prontas.isNotEmpty()) agendar()
-                if (vez == null) break
-                if (!baixar(vez, parado, aoAndar)) semRede += vez.pacote.id
+        umPorVez.withLock {
+            trabalhando = true
+            val semRede = mutableSetOf<String>()
+            try {
+                while (true) {
+                    val vez = proxima(parado, semRede) ?: break
+                    if (!baixar(vez, parado, aoAndar)) semRede += vez.pacote.id
+                }
+            } finally {
+                trabalhando = false
             }
-        } finally {
-            trabalhando = false
+            semRede.isEmpty()
         }
-        semRede.isEmpty()
+    }
+
+    /** Escolhe e encerra de uma vez só: um pedido que chegue agora ou entra nesta rodada, ou já acha a fila parada e agenda outra. */
+    private fun proxima(parado: () -> Boolean, semRede: Set<String>): Baixa? = synchronized(this) {
+        val prontas = if (parado()) emptyList() else _fila.value.filter { it.situacao == Situacao.NA_FILA && it.pacote.id !in semRede }
+        val vez = prontas.firstOrNull { !it.soSemCobranca || !comCobranca() }
+        if (vez == null) {
+            trabalhando = false
+            // Só sobrou o que espera uma rede sem cobrança: o trabalho recomeça quando ela aparecer.
+            if (prontas.isNotEmpty()) agendar()
+        }
+        vez
     }
 
     private suspend fun baixar(baixa: Baixa, parado: () -> Boolean, aoAndar: (Baixa) -> Unit): Boolean {
@@ -178,34 +192,8 @@ class Downloads(
 
     private companion object {
         const val MARCA = "BornalBaixa"
-        const val TRABALHO = "downloads"
         const val INTERVALO = 300_000_000L
         val FORMATO = Json { ignoreUnknownKeys = true }
         val LISTA = ListSerializer(Baixa.serializer())
-    }
-}
-
-class TrabalhoBaixar(contexto: Context, parametros: WorkerParameters) : CoroutineWorker(contexto, parametros) {
-    override suspend fun doWork(): Result {
-        val downloads = applicationContext.servicos.downloads
-        // Com o app fechado o Android pode negar o aviso fixo: o download segue em partes, sem ele.
-        runCatching { setForeground(getForegroundInfo()) }
-        var avisado = 0L
-        val completo = downloads.trabalhar(parado = { isStopped }) { baixa ->
-            val agora = System.nanoTime()
-            if (agora - avisado > 1_000_000_000L) {
-                avisado = agora
-                runCatching { setForegroundAsync(aviso(baixa)) }
-            }
-        }
-        return if (completo) Result.success() else Result.retry()
-    }
-
-    override suspend fun getForegroundInfo(): ForegroundInfo = aviso(null)
-
-    private fun aviso(baixa: Baixa?): ForegroundInfo {
-        val titulo = baixa?.let { applicationContext.getString(R.string.baixando_nome, it.pacote.nome) } ?: applicationContext.getString(R.string.baixando)
-        val parte = baixa?.takeIf { it.total > 0 }?.let { it.feito.toFloat() / it.total } ?: 0f
-        return ForegroundInfo(Avisos.ID_DOWNLOAD, Avisos.tarefa(applicationContext, titulo, parte), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
     }
 }

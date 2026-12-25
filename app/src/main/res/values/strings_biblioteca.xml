@@ -31,7 +31,8 @@
     <string name="so_wifi">Baixar só em Wi-Fi</string>
     <string name="so_wifi_texto">Desligado, usa também a internet do celular.</string>
 
-    <string name="baixando">Baixando livros</string>
+    <string name="baixando">Baixando arquivos</string>
+    <string name="baixando_pode_sair">Pode sair do app ou apagar a tela: o download continua.</string>
     <string name="baixando_nome">Baixando: %1$s</string>
     <string name="baixa_andamento">%1$s de %2$s</string>
     <string name="baixa_conferindo">Conferindo o arquivo</string>

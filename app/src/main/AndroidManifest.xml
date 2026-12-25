@@ -37,6 +37,8 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- Downloads que a pessoa pediu seguem com a tela apagada. -->
+    <uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
 
     <!-- Socorro e ferramentas. O microfone só é pedido quando a pessoa liga o avanço por voz. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
@@ -196,6 +198,12 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Tarefa ligada pela pessoa que precisa continuar com a tela apagada: sinal luminoso ou por rádio de socorro, conversa com aparelhos próximos sem internet, Farol na rede local e cópia de arquivos" />
         </service>
+
+        <service
+            android:name=".tarefa.ServicoDeDownload"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            tools:targetApi="34" />
 
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"

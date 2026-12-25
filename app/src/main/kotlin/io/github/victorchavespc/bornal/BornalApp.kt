@@ -136,6 +136,7 @@ class Servicos(app: Application) {
             cofreDeDocumentos.voltouParaATela()
             escopo.launch { armazenamento.medir() }
             escopo.launch { pane.conferir() }
+            escopo.launch(Dispatchers.IO) { downloads.aoEntrarNaTela() }
         }
         presenca.aoSairDaTela = {
             atualizador.tentarInstalarDepois()

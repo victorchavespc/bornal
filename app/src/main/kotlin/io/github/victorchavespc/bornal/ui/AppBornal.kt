@@ -417,7 +417,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
         AcoesAjustes(
             voltar = voltar,
             mudarAtualizarSozinho = servicos.atualizador::mudarAutomatica,
-            procurar = { servicos.escopo.launch { servicos.atualizador.executar(pedida = false) } },
+            procurar = { servicos.atualizador.pedir(naTela = false) },
             atualizar = { contexto.atualizarAgora() },
             ligarAvisos = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
             definirSenha = { senha ->
@@ -507,9 +507,7 @@ fun Context.abrir(tela: Intent) {
 
 private fun Context.atualizarAgora() {
     if (!podeInstalar()) abrir(telaDeInstalacao())
-    else servicos.escopo.launch {
-        // Versão já baixada entra mesmo sem internet.
-        if (servicos.atualizador.estado.value is EstadoAtualizacao.Pronta) servicos.atualizador.instalarBaixada(pedida = true)
-        else servicos.atualizador.executar(pedida = true)
-    }
+    // Versão já baixada entra mesmo sem internet.
+    else if (servicos.atualizador.estado.value is EstadoAtualizacao.Pronta) servicos.escopo.launch { servicos.atualizador.instalarBaixada(pedida = true) }
+    else servicos.atualizador.pedir(naTela = true)
 }

@@ -103,6 +103,15 @@ class BibliotecaTest {
         assertEquals(listOf("biblioteca/codigo/2026-01.zip"), armazenamento.pasta().lerIndice().itens.filter { it.tipo == TipoItem.CODIGO }.map { it.caminho })
     }
 
+    @Test fun pedidoFeitoDuranteUmDownloadEntraNaMesmaRodada() = runBlocking<Unit> {
+        app.servicos.armazenamento.reavaliar()
+        val downloads = downloads()
+        servidor.createContext("/primeiro.zip") { downloads.pedir(listOf(pacote("a.zip", "2026-02", null).copy(id = "segundo"))); it.entregar(zip) }
+        downloads.pedir(listOf(pacote("primeiro.zip", "2026-01", null)))
+        assertTrue(downloads.trabalhar({ false })); assertTrue(downloads.fila.value.isEmpty())
+        assertEquals(setOf("teste", "segundo"), app.servicos.armazenamento.pasta().lerIndice().itens.filter { it.tipo == TipoItem.CODIGO }.map { it.pacote }.toSet())
+    }
+
     @Test fun falhaFicaNaTelaENadaEntraNoIndice() = runBlocking<Unit> {
         app.servicos.armazenamento.reavaliar()
         val downloads = downloads()

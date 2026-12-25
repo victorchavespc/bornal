@@ -580,6 +580,34 @@ class ConfirmaAtualizacao {
     }
 }
 
+/** Pede um mapa e a versão nova, perde a internet, fecha o app e apaga a tela. Quem devolve a internet e confere se tudo chega é emulador.sh. */
+@RunWith(AndroidJUnit4::class)
+class PedeDownloadEFecha {
+    @Test fun eGuardaOCelular() = Robo().run {
+        abrir()
+        tocar("Kit")
+        tocar("Ajustes")
+        // Sem a busca automática, só o pedido da pessoa pode trazer a versão nova.
+        tocar("Atualizar sozinho")
+        voltar()
+        tocar("Mapa")
+        tocar("Baixar mapas")
+        verEm("Escolha o estado", 90_000)
+        tocar("Espírito Santo")
+        tocarNoQueComeca("Baixar ruas, lugares")
+        ver("Pode sair do app")
+        cortarAInternet()
+        fotografar("97-baixando-mapa")
+        voltar()
+        tocar("Kit")
+        tocar("Ajustes")
+        tocar("Procurar agora")
+        ver("Sem internet agora")
+        fotografar("98-sem-internet")
+        fecharEApagarATela()
+    }
+}
+
 /** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
 @RunWith(AndroidJUnit4::class)
 class UsaIa {

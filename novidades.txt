@@ -1,3 +1,2 @@
-Primeira versão publicada: a partir dela, o Bornal se atualiza sozinho.
-Download grande não recomeça do zero quando o app reconfere a pasta.
-Os botões a pé, de bicicleta e de carro não saem mais do lugar quando o caminho fica pronto.
+A versão nova, os mapas, os livros e os modelos de IA baixam até o fim com o app fechado ou a tela apagada.
+Se a internet cair, o download continua sozinho de onde parou.

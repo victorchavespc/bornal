@@ -5,7 +5,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Próximo passo
 1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O e582646 passou em tudo e saiu como 0.1.1.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. A 0.1.0 (versionCode 1) foi entregue fora do repositório e a 0.1.1 (versionCode 2) está publicada, com o segredo ASSINATURA conferido. Falta o usuário dizer se a 0.1.1 entrou sozinha por cima da 0.1.0 e o que falhou no aparelho.
+3. O usuário instalou no S26 e relatou que o download parava ao sair do app ou apagar a tela: corrigido na 0.1.2. Falta ele confirmar no aparelho, com atualização e com mapa. Depois, publicar outra versão para ver a atualização entrar sozinha.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
@@ -89,6 +89,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O tempo de abertura no emulador varia com a máquina da nuvem (o mesmo código do app deu de 1,2 a 2,0 segundos no Android 17): só a medida no S26 decide a meta de 2 segundos.
 - O cartão do caminho já nasce do tamanho final enquanto calcula: antes ele crescia, e quem tocava em "De bicicleta" nessa hora acertava outro lugar.
 - O robô dos testes espera a janela ter o foco antes de "voltar" e o pedido de permissão poder ser lido: com a máquina da nuvem ocupada, o Android descarta ou atrasa os dois.
+- Download pedido pela pessoa usa o trabalho "iniciado pelo usuário" do Android 14 em diante (`tarefa/SegundoPlano.kt`): o WorkManager não o oferece, e só ele resiste à tela apagada, ao app fechado e à queda de rede. Antes do 14, serviço com aviso fixo; no 12 e no 13, uma queda longa de rede com o app fechado pode esperar a pessoa abrir o app.
+- O pedaço já baixado de uma versão mais nova é guardado entre aberturas: antes, o app o apagava ao abrir e recomeçava do zero.
 - Download pronto só é descartado se a pasta mudou de lugar, não quando ela é apenas reconferida: antes, o app podia baixar de novo um arquivo já completo.
 - Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
@@ -170,7 +172,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
-| Download com pausa, retomada e SHA-256 | parcial: testado sem aparelho com servidor de verdade; falta conferir no S26 |
+| Download com pausa, retomada e SHA-256 | parcial: testado com servidor de verdade; falta conferir no S26 |
+| Download com o app fechado e a tela apagada | em andamento: escrito; o passo 5 de `emulador.sh` prova nos dois emuladores; falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |

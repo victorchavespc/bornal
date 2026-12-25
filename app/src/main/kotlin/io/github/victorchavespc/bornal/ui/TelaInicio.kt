@@ -291,6 +291,7 @@ fun SituacaoAtualizacao(estado: EstadoAtualizacao, aoAtualizar: () -> Unit) {
         is EstadoAtualizacao.Baixando -> {
             Text(stringResource(R.string.atualizacao_baixando, estado.versao))
             LinearProgressIndicator(progress = { estado.parte }, modifier = Modifier.fillMaxWidth())
+            Text(stringResource(R.string.baixando_pode_sair))
         }
         is EstadoAtualizacao.Pronta -> {
             Text(stringResource(R.string.atualizacao_pronta, estado.versao))

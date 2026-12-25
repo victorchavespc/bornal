@@ -82,6 +82,27 @@ class Robo {
         error("A tela não parou de mudar: $texto")
     }
 
+    /** Para botão que termina com um número, como o tamanho do download. */
+    fun tocarNoQueComeca(texto: String) {
+        achar(texto, true, By.pkg(PACOTE).textStartsWith(texto)).click()
+        aparelho.waitForIdle()
+    }
+
+    fun cortarAInternet() { aparelho.executeShellCommand("svc wifi disable") }
+
+    /** Sai do app, tira-o da lista de recentes e apaga a tela, como quem guarda o celular no bolso. */
+    fun fecharEApagarATela() {
+        aparelho.pressHome()
+        aparelho.waitForIdle()
+        aparelho.pressRecentApps()
+        SystemClock.sleep(2_000)
+        aparelho.swipe(aparelho.displayWidth / 2, aparelho.displayHeight * 6 / 10, aparelho.displayWidth / 2, aparelho.displayHeight / 20, 10)
+        SystemClock.sleep(1_000)
+        fotografar("99-fora-dos-recentes")
+        aparelho.pressHome()
+        aparelho.sleep()
+    }
+
     /** Quando o título ou a aba têm o mesmo texto: toca no que está dentro de um botão. */
     fun tocarNoBotao(texto: String) {
         aparelho.wait(Until.hasObject(By.pkg(PACOTE).text(texto)), ESPERA)

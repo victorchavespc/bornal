@@ -2,11 +2,14 @@ package io.github.victorchavespc.bornal.atualizacao
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
 import android.os.Build
 import android.util.Log
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
@@ -17,9 +20,11 @@ import androidx.work.WorkerParameters
 import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.Presenca
+import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Avaliacao
 import io.github.victorchavespc.bornal.nucleo.Baixador
 import io.github.victorchavespc.bornal.nucleo.Conexao
+import io.github.victorchavespc.bornal.nucleo.DownloadParado
 import io.github.victorchavespc.bornal.nucleo.DownloadRecusado
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
@@ -30,9 +35,12 @@ import io.github.victorchavespc.bornal.nucleo.RegrasAtualizacao
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.versaoDoApk
 import io.github.victorchavespc.bornal.servicos
+import io.github.victorchavespc.bornal.tarefa.SegundoPlano
+import io.github.victorchavespc.bornal.tarefa.Transferencia
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -67,6 +75,8 @@ class Atualizador(
     val estado: StateFlow<EstadoAtualizacao> = _estado
     private val instalador = Instalador(contexto)
     private val conexao = Conexao()
+    @Volatile private var instalarNaTela = false
+    @Volatile private var atendendo = false
     /** Temporário na área interna; vira definitivo só quando o sistema instala. */
     private val temporarios = RaizSegura(File(contexto.cacheDir, "atualizacao"))
 
@@ -109,8 +119,27 @@ class Atualizador(
         )
     }
 
+    /** A pessoa pediu: segue até o fim, mesmo que ela saia do app ou apague a tela. [naTela] instala também com o app aberto. */
+    fun pedir(naTela: Boolean) {
+        instalarNaTela = naTela
+        if (atendendo) return
+        val semRede = contexto.getSystemService(ConnectivityManager::class.java).activeNetwork == null
+        _estado.update { if (it is EstadoAtualizacao.Baixando) it else if (semRede) EstadoAtualizacao.SemInternet else EstadoAtualizacao.Consultando }
+        SegundoPlano.agendar(contexto, Transferencia.ATUALIZACAO, soSemCobranca = false)
+    }
+
+    suspend fun atenderPedido(parado: () -> Boolean, aoBaixar: (String, Float) -> Unit): Boolean {
+        atendendo = true
+        try {
+            return executar(instalarNaTela, parado, aoBaixar)
+        } finally {
+            atendendo = false
+        }
+    }
+
     /** @param pedida a pessoa tocou em "Atualizar agora": instala mesmo com o app na tela. */
-    suspend fun executar(pedida: Boolean): Boolean = tentar {
+    suspend fun executar(pedida: Boolean, parado: () -> Boolean = { false }, aoBaixar: (String, Float) -> Unit = { _, _ -> }): Boolean = tentar {
+        if (parado()) throw DownloadParado()
         _estado.value = EstadoAtualizacao.Consultando
         val manifesto = consultar()
         ajustes.ultimaConsulta = System.currentTimeMillis()
@@ -118,7 +147,7 @@ class Atualizador(
             Avaliacao.EmDia -> concluir(EstadoAtualizacao.EmDia)
             is Avaliacao.Recusar -> throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, resultado.motivo)
             is Avaliacao.Baixar -> {
-                baixar(manifesto.versionName, manifesto.versionCode, manifesto.url, manifesto.tamanho, manifesto.sha256, conexao)
+                baixar(manifesto.versionName, manifesto.versionCode, manifesto.url, manifesto.tamanho, manifesto.sha256, conexao, parado, aoBaixar)
                 _estado.value = EstadoAtualizacao.Pronta(manifesto.versionName)
                 instalarSePuder(pedida)
             }
@@ -135,6 +164,10 @@ class Atualizador(
                 Log.w(MARCA, erro.message, erro)
                 falhou(erro.falha)
                 true
+            } catch (_: DownloadParado) {
+                Log.i(MARCA, "Interrompido: continua de onde parou")
+                _estado.value = EstadoAtualizacao.SemInternet
+                false
             } catch (erro: IOException) {
                 Log.i(MARCA, "Sem acesso à versão nova", erro)
                 _estado.value = EstadoAtualizacao.SemInternet
@@ -172,12 +205,16 @@ class Atualizador(
         runCatching { ManifestoVersao.ler(texto) }.getOrElse { throw ErroDeAtualizacao(Falha.ARQUIVO_INVALIDO, "versao.json ilegível") }
     }
 
-    private fun baixar(versao: String, codigo: Long, url: String, tamanho: Long, sha256: String, conexao: Conexao) {
+    private fun baixar(
+        versao: String, codigo: Long, url: String, tamanho: Long, sha256: String, conexao: Conexao,
+        parado: () -> Boolean = { false }, aoBaixar: (String, Float) -> Unit = { _, _ -> },
+    ) {
         temporarios.raiz.mkdirs()
         if (temporarios.raiz.usableSpace < tamanho * 3) throw ErroDeAtualizacao(Falha.SEM_ESPACO, "Pouco espaço")
         try {
-            Baixador(temporarios, conexao).baixar(Pacote("app", versao, TipoItem.APP, versao, url, tamanho, nomeDoArquivo(codigo), sha256 = sha256), parar = { false }) { feito, total ->
+            Baixador(temporarios, conexao).baixar(Pacote("app", versao, TipoItem.APP, versao, url, tamanho, nomeDoArquivo(codigo), sha256 = sha256), parado) { feito, total ->
                 _estado.value = EstadoAtualizacao.Baixando(versao, feito.toFloat() / total)
+                aoBaixar(versao, feito.toFloat() / total)
             }
         } catch (erro: DownloadRecusado) {
             throw ErroDeAtualizacao(if (erro.falha == FalhaDeDownload.SEM_ESPACO) Falha.SEM_ESPACO else Falha.ARQUIVO_INVALIDO, "Download recusado: ${erro.falha}")
@@ -218,7 +255,9 @@ class Atualizador(
 
     private fun limparAntigos() {
         if (!temporarios.raiz.isDirectory) return
-        temporarios.listar().filter { (contexto.versaoDoApk(temporarios.resolver(it)) ?: 0) <= BuildConfig.VERSION_CODE }
+        // O pedaço de uma versão mais nova fica: o download continua dele.
+        val continua = { nome: String -> PEDACO.matchEntire(nome)?.let { (it.groupValues[1].toLongOrNull() ?: 0) > BuildConfig.VERSION_CODE } == true }
+        temporarios.listar().filter { !continua(it) && (contexto.versaoDoApk(temporarios.resolver(it)) ?: 0) <= BuildConfig.VERSION_CODE }
             .forEach { temporarios.apagar(it) }
         baixada()?.let { _estado.value = EstadoAtualizacao.Pronta(nomeDaVersao(it)) }
     }
@@ -255,14 +294,30 @@ class Atualizador(
         const val AO_ABRIR = "atualizar-ao-abrir"
         const val INSTALAR = "atualizar-instalar"
         const val LIMITE_MANIFESTO = 1 shl 18
+        val PEDACO = Regex("bornal-(\\d+)\\.apk\\.parcial")
     }
 }
 
 class TrabalhoAtualizar(contexto: Context, parametros: WorkerParameters) : CoroutineWorker(contexto, parametros) {
-    override suspend fun doWork(): Result =
+    override suspend fun doWork(): Result {
+        val servicos = applicationContext.servicos
+        var avisado = 0L
         // Em pane, a bateria vale mais que uma versão nova; ela também não seria instalada.
-        if (applicationContext.servicos.pane.estado.value.ligado || applicationContext.servicos.atualizador.executar(pedida = false)) Result.success()
-        else if (runAttemptCount < 5) Result.retry() else Result.failure()
+        return if (servicos.pane.estado.value.ligado || servicos.atualizador.executar(pedida = false, { isStopped }) { versao, parte ->
+                val agora = System.nanoTime()
+                if (avisado == 0L || agora - avisado > 1_000_000_000L) {
+                    avisado = agora
+                    // Só aparece se houver o que baixar. Com o app fechado o Android pode negar: o download segue em partes.
+                    runCatching { setForegroundAsync(aviso(versao, parte)) }
+                }
+            }
+        ) Result.success() else if (runAttemptCount < 5) Result.retry() else Result.failure()
+    }
+
+    private fun aviso(versao: String, parte: Float) = ForegroundInfo(
+        Avisos.ID_ATUALIZANDO, Avisos.tarefa(applicationContext, applicationContext.getString(R.string.atualizacao_baixando, versao), parte),
+        ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+    )
 }
 
 class TrabalhoInstalar(contexto: Context, parametros: WorkerParameters) : CoroutineWorker(contexto, parametros) {

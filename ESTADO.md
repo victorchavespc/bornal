@@ -3,9 +3,9 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O 412a411 passou em tudo.
+1. A cada envio novo, conferir os dois emuladores e a trava de publicação, e corrigir o que falhar. O e582646 passou em tudo e saiu como 0.1.1.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. A 0.1.0 (versionCode 1) foi entregue fora do repositório para instalar já: ver o que falhou no aparelho. Assim que o usuário criar o segredo ASSINATURA, publicar a 0.1.1 (versionCode 2; é preciso novo envio ou nova execução) e conferir com ele se ela entrou sozinha.
+3. A 0.1.0 (versionCode 1) foi entregue fora do repositório e a 0.1.1 (versionCode 2) está publicada, com o segredo ASSINATURA conferido. Falta o usuário dizer se a 0.1.1 entrou sozinha por cima da 0.1.0 e o que falhou no aparelho.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
@@ -20,6 +20,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
 - Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android 10, sem biblioteca extra.
 - Só publica com a prova, deixada por cada emulador, de que os testes de atualização rodaram até o fim naquele commit: trabalho verde sozinho não basta.
+- Segredo criado com a rodada em andamento não vale para ela: basta repetir só o trabalho `publicar`.
 - O segredo ASSINATURA leva um código de conferência: texto cortado ao copiar no celular é detectado antes de publicar.
 - `gradle/certificado-sha256.txt` guarda a impressão digital pública da chave: o Actions recusa qualquer outra.
 - Publica a partir da `main` e de `claude/**`; o mesmo commit nas duas roda uma vez só.
@@ -109,11 +110,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Acesso à rede do ambiente de trabalho | pronto: rede em Full, todos os endereços da lista respondem |
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
-| Chave de assinatura definitiva | em andamento: gerada e conferida; falta o usuário criar o segredo ASSINATURA |
+| Chave de assinatura definitiva | pronto: segredo criado e conferido no Actions ao publicar a 0.1.1 |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
 | Actions: emulador em modo avião, Android 10 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
 | Teste de atualização por cima da versão anterior | pronto: passou no Android 10 e no 17, inclusive com o app se trocando sozinho |
-| Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
+| Release com APK assinado, versao.json, SHA-256 e novidades | pronto: 0.1.1 publicada; baixada de fora, com SHA-256, tamanho e certificado conferidos |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; adiado pelo usuário; pode ser preciso quando a regra alcançar APK instalado direto |
 | Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |
 | Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |

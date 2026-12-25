@@ -86,6 +86,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O emulador roda com a placa `swangle`: na `swiftshader` o mapa perde nomes, pinos e linhas tracejadas, e com a mesma biblioteca do app a `swangle` mostra tudo. OpenGL fica, porque alcança mais celulares que Vulkan.
 - A busca do início se refaz quando a pasta muda: quem digitava logo depois de pôr um livro não o via até digitar de novo.
 - O tempo de abertura no emulador varia com a máquina da nuvem (o mesmo código do app deu de 1,2 a 2,0 segundos no Android 17): só a medida no S26 decide a meta de 2 segundos.
+- O cartão do caminho já nasce do tamanho final enquanto calcula: antes ele crescia, e quem tocava em "De bicicleta" nessa hora acertava outro lugar.
+- O robô dos testes espera a janela ter o foco antes de "voltar" e o pedido de permissão poder ser lido: com a máquina da nuvem ocupada, o Android descarta ou atrasa os dois.
 - Download pronto só é descartado se a pasta mudou de lugar, não quando ela é apenas reconferida: antes, o app podia baixar de novo um arquivo já completo.
 - Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.

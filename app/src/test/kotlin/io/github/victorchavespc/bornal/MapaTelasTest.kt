@@ -3,9 +3,13 @@ package io.github.victorchavespc.bornal
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -162,6 +166,22 @@ class MapaTelasTest {
         regra.onNodeWithContentDescription("A pé").performClick()
         assertEquals(listOf(Transporte.PE), trocas)
         regra.onNodeWithText("Começar").assertIsDisplayed()
+    }
+
+    /** Quem toca no meio de transporte bem na hora em que o caminho fica pronto não pode acertar outro botão. */
+    @Test fun osMeiosDeTransporteNaoSaemDoLugarQuandoOCaminhoFicaPronto() {
+        val calculando = DadosMapa(viagem = viagem.copy(rota = null, calculando = true))
+        var dados by mutableStateOf(calculando)
+        mostrar("calculando") { TelaMapa(dados, AcoesMapa()) { Box(it) } }
+        fun lugar() = regra.onNodeWithContentDescription("De bicicleta", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val antes = lugar()
+        regra.onNodeWithText("Calculando o caminho").assertIsDisplayed()
+        regra.onNodeWithText("Começar").assertDoesNotExist()
+        for (pronta in listOf(viagem, viagem.copy(transporte = Transporte.PE, rota = RotaPronta(Transporte.PE, pontos, rota.instrucoes, rota.segundos, 40)))) {
+            dados = DadosMapa(viagem = pronta)
+            regra.onNodeWithText("Começar").assertIsDisplayed()
+            assertEquals(antes, lugar())
+        }
     }
 
     @Test fun caminhoSemMapa() {

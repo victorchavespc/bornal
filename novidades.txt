@@ -1,2 +1,3 @@
 Primeira versão publicada: a partir dela, o Bornal se atualiza sozinho.
 Download grande não recomeça do zero quando o app reconfere a pasta.
+Os botões a pé, de bicicleta e de carro não saem mais do lugar quando o caminho fica pronto.

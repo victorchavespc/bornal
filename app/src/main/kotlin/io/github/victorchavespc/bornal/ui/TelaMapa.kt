@@ -53,6 +53,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -328,8 +329,7 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Cartao(viagem.no
     }
     val rota = viagem.rota
     when {
-        viagem.calculando -> Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp)); Text(stringResource(R.string.rota_calculando), Modifier.padding(start = 12.dp)) }
-        viagem.falha != null -> {
+        !viagem.calculando && viagem.falha != null -> {
             Text(
                 when (viagem.falha.falha) {
                     FalhaDeRota.FALTA_MAPA -> stringResource(R.string.rota_falta_mapa)
@@ -341,10 +341,19 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Cartao(viagem.no
             )
             if (viagem.falha.falha == FalhaDeRota.FALTA_MAPA) BotaoCheio(stringResource(R.string.mapa_baixar), icone = R.drawable.ic_baixar, aoTocar = acoes.baixar)
         }
-        rota != null -> {
-            Text("${duracaoLegivel(rota.duracao)}, ${distanciaLegivel(rota.total)}", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida))
-            BotaoCheio(stringResource(R.string.rota_comecar), icone = R.drawable.ic_norte, aoTocar = acoes.comecar)
+        viagem.calculando || rota != null -> {
+            // O cartão já nasce do tamanho final: se crescesse com o caminho pronto, os botões sairiam de baixo do dedo.
+            val letras = MaterialTheme.typography
+            val duasLinhas = with(LocalDensity.current) { letras.headlineSmall.lineHeight.toDp() + letras.bodyLarge.lineHeight.toDp() }
+            Column(Modifier.fillMaxWidth().heightIn(min = duasLinhas), Arrangement.Center) {
+                if (viagem.calculando || rota == null) Row(verticalAlignment = Alignment.CenterVertically) { CircularProgressIndicator(Modifier.size(24.dp)); Text(stringResource(R.string.rota_calculando), Modifier.padding(start = 12.dp)) }
+                else {
+                    Text("${duracaoLegivel(rota.duracao)}, ${distanciaLegivel(rota.total)}", style = letras.headlineSmall, fontWeight = FontWeight.Bold)
+                    if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida))
+                }
+            }
+            // Enquanto calcula, o botão só guarda o lugar: o leitor de tela não o anuncia.
+            Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) { BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, acoes.comecar) }
         }
     }
     TextButton(onClick = acoes.parar) { Text(stringResource(R.string.cancelar)) }

@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
 import android.os.SystemClock
+import android.util.Log
 import android.provider.MediaStore
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -99,21 +100,29 @@ class Robo {
     }
 
     /** Aceita o pedido de permissão do Android, se ele aparecer. */
-    fun permitir() {
-        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))), ESPERA)?.click()
-        aparelho.waitForIdle()
-    }
+    fun permitir() { aceitarPedido(ESPERA) }
 
     /** Vários pedidos seguidos, um para cada grupo de permissões. */
-    fun permitirTudo() {
-        val sim = By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))
-        repeat(6) {
-            val botao = aparelho.wait(Until.findObject(sim), if (it == 0) ESPERA else 2_000) ?: return
-            // O pedido entra deslizando: o botão achado no meio do caminho já não vale na hora do toque.
-            try { botao.click() } catch (_: StaleObjectException) { }
-            aparelho.waitForIdle()
+    fun permitirTudo() = repeat(6) { if (!aceitarPedido(if (it == 0) ESPERA else 2_000)) return }
+
+    private fun aceitarPedido(espera: Long): Boolean {
+        val sim = Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button")))
+        repeat(5) {
+            // Com a máquina ocupada, passam segundos entre o Android abrir o pedido e deixar que ele seja lido.
+            val botao = aparelho.wait(sim, espera) ?: if (pedidoAberto()) aparelho.wait(sim, 30_000) else return false
+            if (botao == null) { fotografar("falhou-permissao"); error("O pedido de permissão abriu, mas sem o botão de aceitar") }
+            try {
+                botao.click()
+                aparelho.waitForIdle()
+                return true
+            } catch (_: StaleObjectException) {
+                // O pedido entra deslizando: o botão achado no meio do caminho já não vale na hora do toque.
+            }
         }
+        error("O pedido de permissão não parou de mudar")
     }
+
+    private fun pedidoAberto() = aparelho.executeShellCommand("dumpsys activity activities").lineSequence().any { "ResumedActivity" in it && "GrantPermissionsActivity" in it }
 
     /** Só as telas de dentro têm a seta de voltar: sem ela, o nome achado ainda é o do botão que as abre. */
     fun verTela(titulo: String) {
@@ -142,8 +151,22 @@ class Robo {
     }
 
     fun voltar() {
+        esperarOFoco()
         aparelho.pressBack()
         aparelho.waitForIdle()
+    }
+
+    /** Enquanto um aviso se fecha, nenhuma janela recebe teclas, e o Android descarta o "voltar": espera a mesma janela em duas leituras seguidas. */
+    private fun esperarOFoco() {
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        var antes: String? = null
+        while (SystemClock.uptimeMillis() < fim) {
+            val agora = FOCO.find(aparelho.executeShellCommand("dumpsys input"))?.groupValues?.get(1)
+            if (agora != null && agora == antes) return
+            antes = agora
+            SystemClock.sleep(200)
+        }
+        Log.w("Robo", "Nenhuma janela firme com o foco: $antes")
     }
 
     /** O mapa é uma figura só para o leitor de tela: confere pela foto se há desenho nele, e não um fundo liso. */
@@ -314,6 +337,7 @@ class Robo {
 
     private companion object {
         const val ESPERA = 5_000L
+        val FOCO = Regex("FocusedWindows:\\s+displayId=0, name='([^']+)'")
 
         // As cores do mapa claro, de EstiloDoMapa e do tema.
         val COR_DA_ROTA = Color.rgb(0x17, 0x69, 0xC9)

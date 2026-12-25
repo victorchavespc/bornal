@@ -5,12 +5,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Próximo passo
 1. O envio 412a411 passou inteiro nos dois emuladores e na trava de publicação: a 0.1.0 só espera o segredo. A cada envio novo, conferir os dois emuladores e corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
+3. A 0.1.0 assinada foi entregue fora do repositório para instalar já (versionCode 1): ver o que falhou no aparelho. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
 ## Decisões
-- O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
+- O registro no Google fica para depois, por escolha do usuário: em 25/12/2026 a página de perguntas do Google diz que APK instalado direto ainda não entra na regra. Risco aceito: a conta gratuita pode recusar o pacote por já ter sido visto; restariam a conta de US$ 25 ou liberar no próprio celular.
 - Notas entrou já na Fase 0: sem um dado pessoal real não dá para testar cópia cifrada nem atualização.
 - Um registro cifrado por linha, com tipo e JSON: função nova com dado pessoal não exige migrar o banco.
 - Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.
@@ -111,7 +111,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Actions: emulador em modo avião, Android 10 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
 | Teste de atualização por cima da versão anterior | pronto: passou no Android 10 e no 17, inclusive com o app se trocando sozinho |
 | Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
-| Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; o usuário precisa registrar antes de instalar o primeiro APK |
+| Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; adiado pelo usuário; pode ser preciso quando a regra alcançar APK instalado direto |
 | Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |
 | Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |
 | Área própria do app quando a permissão for negada | pronto: passou nos dois emuladores |

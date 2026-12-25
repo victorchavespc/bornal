@@ -2,9 +2,16 @@
 
 Consultado em 24/12/2026 nas páginas oficiais do Google (links no fim).
 
-**Ordem obrigatória: registrar o pacote antes de instalar o primeiro APK em qualquer celular.**
-A conta gratuita só aceita pacote "nunca visto no Android". Depois da primeira instalação o nome passa a ser
-"existente", e a saída seria a conta completa (US$ 25) ou trocar o pacote, o que quebraria a atualização.
+## É preciso agora?
+Conferido em 25/12/2026. A página de perguntas diz que a regra ainda não vale para APK instalado direto pela pessoa.
+A página da distribuição limitada é mais dura: no Brasil, desde 30/09/2026, pacote não registrado não se instala.
+As duas não combinam. Se o celular bloquear, há saída nele mesmo, sem computador: opções do desenvolvedor, permitir
+apps de desenvolvedores não verificados, reiniciar, esperar 1 dia e escolher por tempo indeterminado. Com essa
+permissão desligada, a atualização de app não registrado também falha.
+
+**Para usar a conta gratuita, o mais seguro é registrar o pacote antes de instalar o primeiro APK.**
+A conta gratuita só aceita pacote "nunca visto no Android". O Google não diz se instalar direto já
+conta. Se contar, a saída seria a conta completa (US$ 25) ou trocar o pacote, o que quebraria a atualização.
 
 ## Dados do Bornal
 - Pacote: `io.github.victorchavespc.bornal`

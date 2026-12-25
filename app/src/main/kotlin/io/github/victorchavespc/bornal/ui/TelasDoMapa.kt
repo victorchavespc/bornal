@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.ui
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -214,7 +215,7 @@ fun TelaMeusLugares(marcadores: List<Guardado<Marcador>>, trilhas: List<Guardado
             Cartao(t.nome) {
                 Text(stringResource(R.string.trilha_andado, distanciaLegivel(t.metros), duracaoLegivel(t.milissegundos / 1000f)) + if (t.subida >= 10) ", " + stringResource(R.string.rota_subida, t.subida.toInt()) else "")
                 BotaoCheio(stringResource(R.string.trilha_voltar)) { acoes.voltarPelaTrilha(guardada) }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     TextButton(onClick = { acoes.abrirTrilha(guardada) }) { Text(stringResource(R.string.lugar_ver)) }
                     TextButton(onClick = { renomeando = guardada.id }) { Text(stringResource(R.string.trilha_renomear)) }
                     TextButton(onClick = { apagando = guardada.id }) { Text(stringResource(R.string.notas_apagar)) }

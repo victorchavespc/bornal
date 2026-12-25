@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -92,9 +93,11 @@ private fun Batida(momento: RitmoRcp.Momento, segundos: Int) = Column(Modifier.f
     val alvo = when { comprimindo == null -> 1f; comprimindo.numero % 2 == 0 -> 0.86f; else -> 1f }
     val escala by animateFloatAsState(alvo, label = "batida")
     val cores = LocalCorDeSocorro.current
+    // Cresce com a letra, para a palavra caber dentro.
+    val circulo = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.fontSize.toDp() * 7 }.coerceAtLeast(190.dp)
     // Um leitor de tela falaria por cima do ritmo a cada batida; o som já faz esse papel.
     Box(
-        Modifier.padding(8.dp).size(190.dp).scale(escala).background(if (comprimindo != null) cores.fundo else MaterialTheme.colorScheme.secondaryContainer, CircleShape).clearAndSetSemantics { },
+        Modifier.padding(8.dp).size(circulo).scale(escala).background(if (comprimindo != null) cores.fundo else MaterialTheme.colorScheme.secondaryContainer, CircleShape).clearAndSetSemantics { },
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

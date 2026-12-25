@@ -56,17 +56,17 @@ private val SolForte = lightColorScheme(
 
 /** Só luz vermelha: não estraga a visão acostumada ao escuro. */
 private val Vermelha = darkColorScheme(
-    primary = Color(0xFFE02A2A), onPrimary = Color.Black,
+    primary = Color(0xFFE83434), onPrimary = Color.Black,
     primaryContainer = Color(0xFF3A0000), onPrimaryContainer = Color(0xFFFF4A4A),
     secondary = Color(0xFFC02020), onSecondary = Color.Black,
     secondaryContainer = Color(0xFF3A0000), onSecondaryContainer = Color(0xFFFF4A4A),
     error = Color(0xFFFF4A4A), onError = Color.Black,
     errorContainer = Color(0xFF520000), onErrorContainer = Color(0xFFFF6060),
-    background = Color.Black, onBackground = Color(0xFFE02A2A),
-    surface = Color.Black, onSurface = Color(0xFFE02A2A),
-    surfaceVariant = Color(0xFF240000), onSurfaceVariant = Color(0xFFC83030),
+    background = Color.Black, onBackground = Color(0xFFE83434),
+    surface = Color.Black, onSurface = Color(0xFFE83434),
+    surfaceVariant = Color(0xFF240000), onSurfaceVariant = Color(0xFFE04040),
     surfaceContainer = Color(0xFF170000), surfaceContainerHigh = Color(0xFF200000), surfaceContainerHighest = Color(0xFF2A0000),
-    outline = Color(0xFF8F1C1C), outlineVariant = Color(0xFF4A0808),
+    outline = Color(0xFFB83030), outlineVariant = Color(0xFF4A0808),
 )
 
 class CorDeSocorro(val fundo: Color, val frente: Color)
@@ -95,6 +95,10 @@ fun TemaBornal(aparencia: Aparencia = Aparencia.AUTOMATICA, conteudo: @Composabl
         Aparencia.SOL_FORTE -> CoresDoMapa.SOL
         Aparencia.VERMELHA -> CoresDoMapa.VERMELHO
     }
-    val socorro = if (aparencia == Aparencia.VERMELHA) CorDeSocorro(Color(0xFFB01010), Color.Black) else LocalCorDeSocorro.current
+    val socorro = when (aparencia) {
+        Aparencia.VERMELHA -> CorDeSocorro(Color(0xFFE83434), Color.Black)
+        Aparencia.SOL_FORTE -> CorDeSocorro(Color(0xFF9B0000), Color.White)
+        else -> CorDeSocorro(Color(0xFFC4211A), Color.White)
+    }
     CompositionLocalProvider(LocalCorDeSocorro provides socorro, LocalLuzVermelha provides (aparencia == Aparencia.VERMELHA), LocalCoresDoMapa provides mapa) { MaterialTheme(colorScheme = cores, content = conteudo) }
 }

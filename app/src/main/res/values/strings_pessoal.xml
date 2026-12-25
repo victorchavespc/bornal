@@ -120,6 +120,7 @@
     <string name="acesso_bloco">Pôr o bloco: %1$s</string>
     <string name="acesso_widget">Pôr o widget na tela inicial</string>
 
+    <string name="privacidade_titulo">Privacidade</string>
     <string name="creditos_titulo">Créditos e licenças</string>
     <string name="creditos_mais">Mostrar mais</string>
     <string name="creditos_licenca">Ler a licença</string>

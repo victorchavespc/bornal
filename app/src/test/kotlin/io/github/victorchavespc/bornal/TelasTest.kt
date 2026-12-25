@@ -1,8 +1,6 @@
 package io.github.victorchavespc.bornal
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -10,7 +8,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -36,7 +33,6 @@ import io.github.victorchavespc.bornal.ui.TelaNota
 import io.github.victorchavespc.bornal.ui.TelaNotas
 import io.github.victorchavespc.bornal.ui.TelaPreparar
 import io.github.victorchavespc.bornal.ui.TelaVelocidade
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -52,17 +48,15 @@ class TelasTest {
         val GUIAS by lazy { GuiasDoApp.ler(ApplicationProvider.getApplicationContext<android.content.Context>().assets) }
     }
 
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
     private val pasta = ResumoPasta(true, 5_400_000, mapOf(TipoItem.APP to 5_390_000L), 0)
     private val inicio = DadosInicio("0.1.0", pasta, EstadoAtualizacao.EmDia, GUIAS)
     private val ajustes = DadosAjustes(true, EstadoAtualizacao.EmDia, false, true, "24/12/2026 14:30", "/storage/emulated/0/Bornal", 5_400_000, true)
 
     private fun mostrar(nome: String, escuro: Boolean = true, fonte: Float = 1f, aparencia: Aparencia? = null, tela: @Composable () -> Unit) {
-        regra.setContent {
-            val densidade = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia ?: if (escuro) Aparencia.ESCURA else Aparencia.AUTOMATICA, tela) }
-        }
+        vitrine.mostrar(aparencia ?: if (escuro) Aparencia.ESCURA else Aparencia.AUTOMATICA, fonte, tela)
         regra.onRoot().captureRoboImage("build/telas/$nome.png")
     }
 
@@ -89,7 +83,7 @@ class TelasTest {
     @Test fun ajustesInteiro() = mostrar("ajustes") { TelaAjustes(ajustes, AcoesAjustes()) }
 
     @Test fun ajustesFim() {
-        regra.setContent { TemaBornal { TelaAjustes(ajustes, AcoesAjustes()) } }
+        vitrine.mostrar { TelaAjustes(ajustes, AcoesAjustes()) }
         regra.onNodeWithText("Remover tudo").performScrollTo()
         regra.onRoot().captureRoboImage("build/telas/ajustes-fim.png")
     }
@@ -100,7 +94,7 @@ class TelasTest {
 
     @Test fun salvarNotaEntregaOTexto() {
         var salvo = ""
-        regra.setContent { TemaBornal { TelaNota("", true, {}, { salvo = it }, {}) } }
+        vitrine.mostrar { TelaNota("", true, {}, { salvo = it }, {}) }
         regra.onNode(hasSetTextAction()).performTextInput("teste")
         regra.onNodeWithText("Salvar").performClick()
         assertEquals("teste", salvo)
@@ -108,7 +102,7 @@ class TelasTest {
 
     @Test fun removerTudoSoDepoisDeConfirmar() {
         var removeu = false
-        regra.setContent { TemaBornal { TelaAjustes(ajustes, AcoesAjustes(removerTudo = { removeu = true })) } }
+        vitrine.mostrar { TelaAjustes(ajustes, AcoesAjustes(removerTudo = { removeu = true })) }
         regra.onNodeWithText("Remover tudo").performScrollTo().performClick()
         assertEquals(false, removeu)
         regra.onNodeWithText("Apagar tudo").performClick()

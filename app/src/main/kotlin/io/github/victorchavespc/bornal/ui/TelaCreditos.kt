@@ -49,3 +49,24 @@ fun UsarCreditos(aoVoltar: () -> Unit) {
 }
 
 private const val PARAGRAFOS = 150
+
+/** Uma parte da política de privacidade. O mesmo arquivo é lido na página do projeto, por isso está em Markdown. */
+data class ParteDaPolitica(val titulo: String, val linhas: List<String>) {
+    companion object {
+        /** O que vem antes do primeiro "## " fica com título vazio: a data em que as regras passam a valer. */
+        fun ler(texto: String): List<ParteDaPolitica> = texto.split(Regex("(?m)^## ")).mapIndexed { i, parte ->
+            val linhas = parte.lines().map(String::trim).filter { it.isNotEmpty() && !it.startsWith("# ") }.map { if (it.startsWith("- ")) "• ${it.drop(2)}" else it }
+            if (i == 0) ParteDaPolitica("", linhas) else ParteDaPolitica(linhas.first(), linhas.drop(1))
+        }
+    }
+}
+
+@Composable
+fun TelaPrivacidade(partes: List<ParteDaPolitica>, aoVoltar: () -> Unit) = Tela(titulo = stringResource(R.string.privacidade_titulo), aoVoltar = aoVoltar) {
+    partes.forEach { parte -> if (parte.titulo.isEmpty()) parte.linhas.forEach { Text(it) } else Cartao(parte.titulo) { parte.linhas.forEach { Text(it) } } }
+}
+
+@Composable
+fun UsarPrivacidade(aoVoltar: () -> Unit) {
+    TelaPrivacidade(lerDosAssets("privacidade.md", ParteDaPolitica::ler) ?: return, aoVoltar)
+}

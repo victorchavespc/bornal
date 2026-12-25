@@ -368,7 +368,7 @@ class UsaConversa {
         tocar("Ler código de alguém")
         if (haNaTela("Usar a câmera")) { tocar("Usar a câmera"); permitirTudo() }
         SystemClock.sleep(4_000)
-        ver("Ou cole aqui o código")
+        ver("Ou cole o código aqui")
         fotografar("76-ler-codigo")
         voltar()
 
@@ -459,7 +459,7 @@ class UsaCofre {
         try {
             abrir()
             tocar("Ferramentas")
-            tocar("Cofre")
+            tocar("Cofre de documentos")
             escrever(0, SENHA); escrever(1, SENHA)
             tocar("Criar o cofre")
             ver("O cofre está vazio.")

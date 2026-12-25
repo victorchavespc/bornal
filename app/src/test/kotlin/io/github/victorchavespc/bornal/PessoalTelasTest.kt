@@ -2,8 +2,6 @@ package io.github.victorchavespc.bornal
 
 import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -15,7 +13,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -33,7 +30,9 @@ import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.Credito
 import io.github.victorchavespc.bornal.ui.Ferramenta
+import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.TelaCreditos
+import io.github.victorchavespc.bornal.ui.TelaPrivacidade
 import io.github.victorchavespc.bornal.ui.TelaFerramentas
 import io.github.victorchavespc.bornal.ui.TelaFraseGrande
 import io.github.victorchavespc.bornal.ui.TelaFrases
@@ -42,7 +41,6 @@ import io.github.victorchavespc.bornal.ui.TelaMantimentos
 import io.github.victorchavespc.bornal.ui.TelaMudarFicha
 import io.github.victorchavespc.bornal.ui.TelaPlano
 import io.github.victorchavespc.bornal.ui.TelaTelefones
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import io.github.victorchavespc.bornal.ui.nomeDoPais
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -56,12 +54,10 @@ import java.util.Locale
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h1300dp-420dpi")
 class PessoalTelasTest {
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
-    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = regra.setContent {
-        val densidade = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
-    }
+    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = vitrine.mostrar(aparencia, fonte, tela)
 
     private fun fotografar(nome: String) = regra.onRoot().captureRoboImage("build/telas/p-$nome.png")
     private fun aparece(texto: String) = regra.onAllNodesWithText(texto, substring = true).onFirst().performScrollTo().assertIsDisplayed()
@@ -179,11 +175,19 @@ class PessoalTelasTest {
 
     @Test fun creditosTrazemTodasAsLicencas() {
         val creditos = Credito.ler(asset("licencas/creditos.txt"))
-        assertEquals(22, creditos.size)
+        assertEquals(23, creditos.size)
         creditos.mapNotNull { it.licenca }.forEach { assertTrue(it, asset("licencas/$it.txt").length > 600) }
         mostrar { TelaCreditos(creditos, {}, {}) }
         fotografar("creditos")
         aparece("Open Government Licence")
+    }
+
+    @Test fun privacidadeDizQuemRecebeCadaPedido() {
+        val partes = ParteDaPolitica.ler(asset("privacidade.md"))
+        assertEquals("", partes.first().titulo); assertTrue(partes.drop(1).all { it.titulo.isNotBlank() && it.linhas.isNotEmpty() })
+        mostrar { TelaPrivacidade(partes) {} }
+        fotografar("privacidade")
+        listOf("GitHub", "Kiwix", "Hugging Face", "Quando o Bornal usa a internet").forEach { aparece(it) }
     }
 
     @Test fun ferramentas() {

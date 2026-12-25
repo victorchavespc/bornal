@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.ui
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -126,6 +127,8 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit =
                 stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos), Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 2.dp),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
             )
+            // O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa.
+            val creditos = with(LocalDensity.current) { MaterialTheme.typography.labelSmall.lineHeight.toDp() } + 6.dp
             Column(Modifier.fillMaxSize().statusBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     when {
@@ -140,7 +143,7 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, barra: @Composable () -> Unit =
                 if (dados.consulta.isNotEmpty() && !andando) Achados(dados, acoes, Modifier.weight(1f)) else {
                     if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth()) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
                     else Box(Modifier.weight(1f))
-                    Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
+                    Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = creditos), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
                 }
             }
         }

@@ -10,6 +10,8 @@ import android.graphics.PointF
 import android.graphics.RectF
 import android.view.MotionEvent
 import android.widget.FrameLayout
+import android.os.SystemClock
+import android.util.Log
 import androidx.annotation.DrawableRes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -33,6 +35,8 @@ import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
 import io.github.victorchavespc.bornal.nucleo.Lugar
+import org.maplibre.android.log.Logger
+import org.maplibre.android.log.LoggerDefinition
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -110,6 +114,46 @@ private class Moldura(contexto: Context, val visao: MapView) : FrameLayout(conte
     }
 }
 
+/**
+ * O MapLibre desiste do quadro que falhou por falta de memória de vídeo, e o mapa ficaria em branco até a pessoa mexer nele.
+ * Aqui cada falha pede outro quadro, com folga e limite, para nunca girar em falso. Uma parte das falhas só aparece no registro dele.
+ */
+private object QuadroQueFalhou : LoggerDefinition {
+    @Volatile private var moldura: Moldura? = null
+    @Volatile private var esperando = false
+    private var seguidas = 0
+    private var ultima = 0L
+
+    fun vigiar(nova: Moldura) { moldura = nova; seguidas = 0; esperando = false; Logger.setLoggerDefinition(this); nova.visao.addOnRenderErrorListener { refazer() } }
+    fun largar(antiga: Moldura) { if (moldura === antiga) moldura = null }
+
+    private fun refazer() {
+        val alvo = moldura ?: return
+        if (esperando) return
+        esperando = true
+        alvo.post {
+            val agora = SystemClock.uptimeMillis()
+            seguidas = if (agora - ultima > 10_000) 1 else seguidas + 1
+            ultima = agora
+            if (seguidas <= TENTATIVAS) alvo.postDelayed({ esperando = false; if (moldura === alvo) alvo.mapa?.triggerRepaint() }, 150L + 50 * seguidas) else esperando = false
+        }
+    }
+
+    override fun e(marca: String, texto: String) { Log.e(marca, texto); if (marca == DESENHISTA) refazer() }
+    override fun e(marca: String, texto: String, erro: Throwable) { Log.e(marca, texto, erro) }
+    override fun w(marca: String, texto: String) { Log.w(marca, texto) }
+    override fun w(marca: String, texto: String, erro: Throwable) { Log.w(marca, texto, erro) }
+    override fun i(marca: String, texto: String) { Log.i(marca, texto) }
+    override fun i(marca: String, texto: String, erro: Throwable) { Log.i(marca, texto, erro) }
+    override fun d(marca: String, texto: String) = Unit
+    override fun d(marca: String, texto: String, erro: Throwable) = Unit
+    override fun v(marca: String, texto: String) = Unit
+    override fun v(marca: String, texto: String, erro: Throwable) = Unit
+
+    private const val DESENHISTA = "Mbgl-MapRenderer"
+    private const val TENTATIVAS = 40
+}
+
 class ModoDeDesenho(val ligado: Boolean = false, val comDedo: Boolean = false, val aoRiscar: AoRiscar = AoRiscar { _, _ -> })
 
 /**
@@ -128,7 +172,7 @@ fun MapaDesenhado(
         MapLibre.setConnected(false)
         val opcoes = MapLibreMapOptions.createFromAttributes(contexto).logoEnabled(false).attributionEnabled(false).compassEnabled(false).foregroundLoadColor(fundo)
             .camera(CameraPosition.Builder().target(LatLng(inicio.centro.latitude, inicio.centro.longitude)).zoom(inicio.zoom).build())
-        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null) })
+        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null) }).also(QuadroQueFalhou::vigiar)
     }
     var pronto by remember { mutableStateOf<Style?>(null) }
     val tocar by rememberUpdatedState(aoTocar); val segurar by rememberUpdatedState(aoSegurar); val parar by rememberUpdatedState(aoParar); val arrastar by rememberUpdatedState(aoArrastar)
@@ -183,6 +227,7 @@ fun MapaDesenhado(
         onDispose {
             dono.lifecycle.removeObserver(ouvinte)
             controle.mapa = null
+            QuadroQueFalhou.largar(moldura)
             if (ativo) visao.onPause()
             if (iniciado) visao.onStop()
             visao.onDestroy()

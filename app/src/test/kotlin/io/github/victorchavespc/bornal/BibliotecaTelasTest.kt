@@ -42,7 +42,6 @@ import io.github.victorchavespc.bornal.ui.TelaKit
 import io.github.victorchavespc.bornal.ui.TelaLivro
 import io.github.victorchavespc.bornal.ui.TelaTexto
 import io.github.victorchavespc.bornal.ui.TelaZip
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -52,10 +51,11 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
 class BibliotecaTelasTest {
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
     private fun mostrar(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA, tela: @Composable () -> Unit) {
-        regra.setContent { TemaBornal(aparencia, tela) }
+        vitrine.mostrar(aparencia, tela = tela)
         regra.onRoot().captureRoboImage("build/telas/b-$nome.png")
     }
 

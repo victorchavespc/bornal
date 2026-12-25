@@ -173,7 +173,7 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
         // Começa pelo kit padrão: 10 GB levam a Wikipédia inteira em texto.
         var espaco by rememberSaveable(opcoes) { mutableStateOf(opcoes.lastOrNull { it <= 10 * GIGA } ?: opcoes.first()) }
         Text(stringResource(R.string.kit_quanto), style = MaterialTheme.typography.titleMedium)
-        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
+        FlowRow(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
             opcoes.forEach { opcao -> FilterChip(selected = opcao == espaco, onClick = { espaco = opcao }, label = { Text(contexto.tamanhoLegivel(opcao)) }) }
         }
         Text(stringResource(R.string.kit_livre, contexto.tamanhoLegivel(livre)), color = MaterialTheme.colorScheme.onSurfaceVariant)

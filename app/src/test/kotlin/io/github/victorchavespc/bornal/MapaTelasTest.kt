@@ -3,9 +3,7 @@ package io.github.victorchavespc.bornal
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -15,7 +13,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.biblioteca.Baixa
@@ -62,7 +59,6 @@ import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
 import io.github.victorchavespc.bornal.ui.TelaMapa
 import io.github.victorchavespc.bornal.ui.TelaMeusLugares
 import io.github.victorchavespc.bornal.ui.TelaPerto
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -74,7 +70,8 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
 class MapaTelasTest {
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
     private val aqui = Lugar(-12.5276, -40.3070)
     private val hospital = LugarNoMapa(
@@ -87,10 +84,7 @@ class MapaTelasTest {
     private val viagem = Viagem(hospital.lugar, hospital.nome, Transporte.CARRO, rota)
 
     private fun mostrar(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f, tela: @Composable () -> Unit) {
-        regra.setContent {
-            val densidade = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
-        }
+        vitrine.mostrar(aparencia, fonte, tela)
         regra.onRoot().captureRoboImage("build/telas/m-$nome.png")
     }
 

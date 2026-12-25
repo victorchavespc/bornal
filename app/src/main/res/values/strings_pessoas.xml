@@ -91,7 +91,7 @@
     <string name="codigo_numeros">Seus números, para conferir de longe:</string>
     <string name="codigo_ler">Ler código de alguém</string>
     <string name="codigo_ler_texto">Aponte para o código na tela da outra pessoa.</string>
-    <string name="codigo_colar">Ou cole aqui o código recebido por mensagem</string>
+    <string name="codigo_colar">Ou cole o código aqui</string>
     <string name="codigo_usar">Usar este código</string>
     <string name="codigo_ruim">Isto não é um código de contato do Bornal.</string>
     <string name="codigo_proprio">Este é o seu próprio código.</string>

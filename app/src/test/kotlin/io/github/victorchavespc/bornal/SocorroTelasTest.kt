@@ -2,8 +2,6 @@ package io.github.victorchavespc.bornal
 
 import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -12,7 +10,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -35,7 +32,6 @@ import io.github.victorchavespc.bornal.ui.TelaPassos
 import io.github.victorchavespc.bornal.ui.TelaRcp
 import io.github.victorchavespc.bornal.ui.TelaSocorro
 import io.github.victorchavespc.bornal.ui.TelaTema
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -46,15 +42,13 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
 class SocorroTelasTest {
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
     private val guias by lazy { GuiasDoApp.ler(ApplicationProvider.getApplicationContext<Context>().assets) }
     private val rcp get() = guias.guia("parada-cardiaca")!!
 
-    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = regra.setContent {
-        val densidade = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
-    }
+    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = vitrine.mostrar(aparencia, fonte, tela)
 
     private fun fotografar(nome: String) = regra.onRoot().captureRoboImage("build/telas/$nome.png")
 

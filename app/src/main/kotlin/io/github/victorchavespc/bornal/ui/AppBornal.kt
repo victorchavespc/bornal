@@ -77,6 +77,7 @@ object Rota {
     const val AJUSTES = "ajustes"
     const val COPIAR = "copiar"
     const val CREDITOS = "creditos"
+    const val PRIVACIDADE = "privacidade"
     const val VELOCIDADE = "velocidade"
     const val MAPA = "mapa"
     const val PERTO = "mais-perto"
@@ -181,8 +182,9 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
         composable("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
-        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }) }
+        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }) }
         composable(Rota.CREDITOS) { UsarCreditos(voltar) }
+        composable(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
         composable(Rota.COPIAR) { Copiar(voltar) }
         composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }.takeIf { Modelos.possivel }) }
     }
@@ -341,7 +343,7 @@ private fun EditarNota(id: String?, voltar: () -> Unit) {
 }
 
 @Composable
-private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit) {
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
@@ -404,6 +406,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,
             creditos = abrirCreditos,
+            privacidade = abrirPrivacidade,
         ),
     )
 }

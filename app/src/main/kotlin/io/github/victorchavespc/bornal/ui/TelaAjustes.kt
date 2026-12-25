@@ -61,6 +61,7 @@ data class AcoesAjustes(
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
     val creditos: () -> Unit = {},
+    val privacidade: () -> Unit = {},
 )
 
 @Composable
@@ -107,6 +108,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             Text(stringResource(R.string.velocidade_texto))
             BotaoContorno(stringResource(R.string.velocidade_titulo), aoTocar = acoes.velocidade)
         }
+        BotaoContorno(stringResource(R.string.privacidade_titulo), aoTocar = acoes.privacidade)
         BotaoContorno(stringResource(R.string.creditos_titulo), aoTocar = acoes.creditos)
     }
     if (escolhendoSenha) DialogoSenha(aoCancelar = { escolhendoSenha = false }) {

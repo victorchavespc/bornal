@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -251,7 +252,7 @@ fun TelaHistorico(perguntas: List<Guardado<PerguntaFeita>>?, aoVoltar: () -> Uni
                 Text(data.format(Date(feita.alteradoEm)), style = MaterialTheme.typography.bodySmall)
                 if (feita.valor.linhas.isEmpty()) Text(stringResource(R.string.resposta_nada))
                 else Linhas(feita.valor.linhas) { n -> feita.valor.fontes.firstOrNull { it.numero == n }?.let { aoAbrirFonte(it.de) } }
-                Row {
+                FlowRow {
                     TextButton(onClick = { aoPerguntar(feita.valor.pergunta) }) { Text(stringResource(R.string.perguntar_de_novo)) }
                     TextButton(onClick = { aberta = null; aoApagar(listOf(feita.id)) }) { Text(stringResource(R.string.historico_apagar), color = MaterialTheme.colorScheme.error) }
                 }

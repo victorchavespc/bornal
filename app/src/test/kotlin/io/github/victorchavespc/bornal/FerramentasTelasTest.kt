@@ -2,8 +2,6 @@ package io.github.victorchavespc.bornal
 
 import android.content.Context
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -12,7 +10,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
-import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -48,7 +45,6 @@ import io.github.victorchavespc.bornal.ui.TelaRadiacao
 import io.github.victorchavespc.bornal.ui.TelaRaio
 import io.github.victorchavespc.bornal.ui.TelaRespiracao
 import io.github.victorchavespc.bornal.ui.TelaSolELua
-import io.github.victorchavespc.bornal.ui.TemaBornal
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -61,16 +57,14 @@ import java.util.TimeZone
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h1300dp-420dpi")
 class FerramentasTelasTest {
-    @get:Rule val regra = createComposeRule()
+    private val regra = createComposeRule()
+    @get:Rule val vitrine = Vitrine(regra)
 
     private val fuso = TimeZone.getDefault()
     @Before fun naBahia() = TimeZone.setDefault(TimeZone.getTimeZone("America/Bahia"))
     @After fun devolverFuso() = TimeZone.setDefault(fuso)
 
-    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = regra.setContent {
-        val densidade = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(densidade.density, fonte)) { TemaBornal(aparencia, tela) }
-    }
+    private fun mostrar(aparencia: Aparencia = Aparencia.ESCURA, fonte: Float = 1f, tela: @Composable () -> Unit) = vitrine.mostrar(aparencia, fonte, tela)
 
     private fun fotografar(nome: String) = regra.onRoot().captureRoboImage("build/telas/f-$nome.png")
     private fun aparece(texto: String) = regra.onNodeWithText(texto, substring = true).performScrollTo().assertIsDisplayed()

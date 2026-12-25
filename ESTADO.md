@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio (Conversa e Fase 6 são o que falta confirmar) e corrigir o que falhar.
+1. Ver no Actions o resultado dos dois emuladores para o último envio (só o Cofre falta confirmar) e o do workflow Mapas (27 estados). Corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -69,6 +69,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A carta leva quanto tempo já andou, e não a hora em que foi escrita: celular com relógio errado não estraga o prazo de 3 dias. Quem carrega carta particular não sabe de quem é nem para quem.
 - Bluetooth por conexão direta entre aparelhos (L2CAP), sem parear; no Wi-Fi, os Bornais se acham pelo anúncio da rede local (NSD) e pelo dono do ponto de acesso.
 - O pedido de socorro cabe em 13 bytes do anúncio Bluetooth: chega a quem está por perto sem conexão nenhuma.
+- Mapas recortados pelo contorno do estado (IBGE) com 10 km de folga: a Bahia caiu de 242 para 156 MB, e os vizinhos não vão junto.
+- Soro: o código do CNES na lista oficial só vale se a cidade bater; senão o hospital é procurado pelo nome. Posição longe da cidade precisa de prova no mapa; sem prova, vale o centro da cidade, e a tela avisa.
+- `scripts/mapas/posicoes.json` guarda as correções à mão, cada uma com o motivo. A geração para se hospitais demais ficarem sem posição.
+- O kit leva os mapas do estado logo depois da enciclopédia de medicina, todos ou nenhum: mapa sem lugares ou sem caminhos não serve.
+- Quadro do mapa que falha por falta de memória de vídeo é pedido de novo pelo app: o MapLibre deixaria a tela em branco.
+- A conferência de letra grande fica em `Vitrine.kt`, usada por todos os testes de tela: tela nova já nasce conferida.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
 - Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
@@ -185,9 +191,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 5: pessoas
 | Função | Situação |
 |---|---|
-| Chat por perto, aberto e privado cifrado | parcial: sala, particular, recibo, pedido de contato e bloqueio testados sem aparelho, por rede, com outra pessoa simulada; falta confirmar no emulador e, por Bluetooth, com dois celulares |
+| Chat por perto, aberto e privado cifrado | parcial: passou nos dois emuladores, com outra pessoa simulada pela rede; falta, por Bluetooth, com dois celulares |
 | Mensagem repassada por até 3 dias | parcial: prazo, repasse e guarda cifrada testados sem aparelho; falta conferir com três celulares |
-| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; testado sem aparelho; falta conferir em movimento |
+| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; passou nos dois emuladores; falta conferir em movimento |
 | Encontrar pessoa por UWB ou Bluetooth | parcial: pedido, permissão e telas testados sem aparelho, com medida simulada; UWB e força do Bluetooth só dá para conferir com dois celulares |
 | Sinal de socorro por Bluetooth | parcial: formato e telas testados sem aparelho; o rádio só dá para conferir com dois celulares |
 | Etiqueta NFC da ficha médica | parcial: texto por ordem de importância e telas testados sem aparelho; gravar e ler só dá para conferir no S26 com uma etiqueta |
@@ -195,17 +201,17 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 6: autonomia
 | Função | Situação |
 |---|---|
-| Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes testados sem aparelho; falta confirmar no emulador e medir a bateria no S26 |
-| Guardião do kit | parcial: conferência, conserto, atualização e nota testados sem aparelho; falta confirmar no emulador e ver uma ronda sozinha no S26 |
-| Ensaio de pane | parcial: 15 provas com a internet do app fechada, testadas sem aparelho; falta confirmar no emulador e no S26 |
+| Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes; passou nos dois emuladores; falta medir a bateria no S26 |
+| Guardião do kit | parcial: conferência, conserto, atualização e nota; passou nos dois emuladores; falta ver uma ronda sozinha no S26 |
+| Ensaio de pane | parcial: 15 provas com a internet do app fechada; passou nos dois emuladores; falta no S26 |
 | Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho; falta confirmar no emulador e, com digital e pendrive, no S26 |
 
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
 | Desempenho e bateria no S26 Ultra | não iniciado |
-| Acessibilidade | não iniciado |
+| Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas e IA |
-| Política de privacidade | não iniciado |
-| PDF dos guias para revisão profissional | não iniciado |
-| Demais estados do Brasil | não iniciado |
+| Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |
+| PDF dos guias para revisão profissional | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada; entregue ao usuário, falta a revisão |
+| Demais estados do Brasil | em andamento: scripts prontos para os 27, com a lista de soro conferida no CNES; a primeira geração roda no workflow Mapas |

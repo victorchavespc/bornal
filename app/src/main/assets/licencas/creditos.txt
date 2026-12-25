@@ -22,6 +22,10 @@ licença: d3-celestial
 https://www.openstreetmap.org/copyright
 licença: odbl
 
+# Contorno dos estados e municípios
+Malha municipal do Instituto Brasileiro de Geografia e Estatística (IBGE).
+https://servicodados.ibge.gov.br/api/docs/malhas
+
 # Desenho das ruas em quadros
 Protomaps, a partir do OpenStreetMap e do Natural Earth.
 https://protomaps.com

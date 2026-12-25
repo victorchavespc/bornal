@@ -46,6 +46,15 @@ class Robo {
 
     fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
 
+    /** Página feita para computador não pode aparecer encolhida, com a letra pequena demais para ler. */
+    fun verLegivel(texto: String) {
+        val minimo = 12 * contexto.resources.displayMetrics.density
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        var altura = ver(texto).visibleBounds.height()
+        while (altura < minimo && SystemClock.uptimeMillis() < fim) { SystemClock.sleep(300); altura = ver(texto).visibleBounds.height() }
+        if (altura < minimo) { fotografar("falhou-letra-miuda"); error("Letra miúda, com $altura pontos de altura: $texto") }
+    }
+
     /** Linha com o sinal de pronto, no Guardião e no Ensaio. */
     fun verPronto(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).desc("$texto: pronto"))
 

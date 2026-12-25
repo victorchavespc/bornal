@@ -85,6 +85,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Os testes de tela usam 384 dp de largura, a dos Galaxy Ultra: em 412 passavam nomes que lá encostam na borda ou quebram.
 - O emulador roda com a placa `swangle`: na `swiftshader` o mapa perde nomes, pinos e linhas tracejadas, e com a mesma biblioteca do app a `swangle` mostra tudo. OpenGL fica, porque alcança mais celulares que Vulkan.
 - A busca do início se refaz quando a pasta muda: quem digitava logo depois de pôr um livro não o via até digitar de novo.
+- Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.

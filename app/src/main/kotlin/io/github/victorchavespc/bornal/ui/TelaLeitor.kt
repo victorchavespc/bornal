@@ -63,6 +63,7 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Paginas
 import io.github.victorchavespc.bornal.nucleo.Resposta
+import io.github.victorchavespc.bornal.nucleo.noCelular
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -300,7 +301,7 @@ private fun responder(contexto: Context, pedido: WebResourceRequest, abrirLivro:
             return pagina("text/html", "<meta http-equiv=\"refresh\" content=\"0;url=${endereco(resposta.caminho)}\">".toByteArray())
         }
         repeat(4) { (resposta as? Resposta.Desvio)?.let { caminho = it.caminho; resposta = livro.responder(caminho) } }
-        val achada = resposta as? Resposta.Pagina ?: return semPagina(contexto, pedido)
+        val achada = (resposta as? Resposta.Pagina ?: return semPagina(contexto, pedido)).let { if (pedido.isForMainFrame) it.noCelular() else it }
         val tipo = achada.tipo.substringBefore(';').trim()
         val corpo = if (escuro && tipo == "text/html") SequenceInputStream(achada.abrir(), ESTILO_ESCURO.byteInputStream()) else achada.abrir()
         WebResourceResponse(tipo, "UTF-8", 200, "OK", CABECALHOS, corpo)

@@ -22,6 +22,15 @@ class LivroAbertoTest {
         assertTrue(livro.precisaDeCodigo); assertFalse(livro.buscaNoTexto)
     }
 
+    @Test fun paginaDeComputadorGanhaALarguraDoCelular() {
+        val sem = (livro.responder("Jararaca") as Resposta.Pagina).noCelular()
+        val conteudo = sem.abrir().use { it.readBytes() }
+        assertTrue(conteudo.toString(Charsets.UTF_8).startsWith(texto("Jararaca") + "<meta name=\"viewport\"")); assertEquals(sem.tamanho, conteudo.size.toLong())
+        // Quem já diz a largura, e o que não é página, passa sem mudança nenhuma.
+        val com = "<html><head>${" ".repeat(9_000)}<META NAME=Viewport content='width=600'></head></html>".toByteArray()
+        for (outra in listOf(Resposta.Pagina("text/html; charset=utf-8", com.size.toLong()) { com.inputStream() }, livro.responder("estilo.css") as Resposta.Pagina)) assertTrue(outra === outra.noCelular())
+    }
+
     @Test fun procuraPorTituloSemRepetir() {
         assertEquals(listOf("Jararaca"), livro.procurar("jararaca").map { it.caminho })
         assertEquals(listOf("Água_potável"), livro.procurar("Água").map { it.caminho })

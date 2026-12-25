@@ -137,7 +137,7 @@ class LeBiblioteca {
         // Busca única: guia primeiro, livro e documento depois.
         escrever(0, "cascav")
         tocar("cascavel")
-        ver("Serpente com chocalho.")
+        verLegivel("Serpente com chocalho.")
         fotografar("60-achado-no-livro")
         voltar()
         escrever(0, "")

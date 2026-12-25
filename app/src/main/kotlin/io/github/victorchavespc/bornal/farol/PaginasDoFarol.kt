@@ -16,6 +16,7 @@ import io.github.victorchavespc.bornal.nucleo.Resposta
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
+import io.github.victorchavespc.bornal.nucleo.noCelular
 import io.github.victorchavespc.bornal.ui.nome
 import io.github.victorchavespc.bornal.ui.tamanhoLegivel
 import java.security.MessageDigest
@@ -127,7 +128,7 @@ class PaginasDoFarol(
         val livro = biblioteca.abrir(item.caminho)
         return when (val resposta = livro.responder(Endereco.decodificar(codificado))) {
             is Resposta.Desvio -> Entrega.desvio("/livro/${item.codigo()}/${Endereco.codificar(resposta.caminho)}")
-            is Resposta.Pagina -> Entrega(200, resposta.tipo.let { if (it.startsWith("text/") && "charset" !in it) "$it; charset=utf-8" else it }, resposta.tamanho, mapOf("Content-Security-Policy" to SO_DAQUI)) { resposta.abrir() }
+            is Resposta.Pagina -> resposta.noCelular().let { pagina -> Entrega(200, pagina.tipo.let { if (it.startsWith("text/") && "charset" !in it) "$it; charset=utf-8" else it }, pagina.tamanho, mapOf("Content-Security-Policy" to SO_DAQUI)) { pagina.abrir() } }
             Resposta.NaoTem -> pagina(contexto.getString(R.string.leitor_sem_pagina), "", 404)
         }
     }

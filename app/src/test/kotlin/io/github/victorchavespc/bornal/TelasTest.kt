@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -19,6 +20,7 @@ import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.EstadoCopia
+import io.github.victorchavespc.bornal.ui.Abas
 import io.github.victorchavespc.bornal.ui.AcoesAjustes
 import io.github.victorchavespc.bornal.ui.AcoesInicio
 import io.github.victorchavespc.bornal.ui.Aparencia
@@ -26,6 +28,7 @@ import io.github.victorchavespc.bornal.ui.DadosAjustes
 import io.github.victorchavespc.bornal.ui.DadosInicio
 import io.github.victorchavespc.bornal.ui.EstadoVelocidade
 import io.github.victorchavespc.bornal.ui.ResumoPasta
+import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.TelaAjustes
 import io.github.victorchavespc.bornal.ui.TelaCopiar
 import io.github.victorchavespc.bornal.ui.TelaInicio
@@ -42,7 +45,7 @@ import org.robolectric.annotation.Config
 
 /** Desenha cada tela sem o app real por trás e guarda a imagem em build/telas. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h832dp-450dpi")
 class TelasTest {
     private companion object {
         val GUIAS by lazy { GuiasDoApp.ler(ApplicationProvider.getApplicationContext<android.content.Context>().assets) }
@@ -59,6 +62,11 @@ class TelasTest {
         vitrine.mostrar(aparencia ?: if (escuro) Aparencia.ESCURA else Aparencia.AUTOMATICA, fonte, tela)
         regra.onRoot().captureRoboImage("build/telas/$nome.png")
     }
+
+    @Test fun abas() = mostrar("abas", escuro = false) { Column { Abas(Rota.INICIO) {}; Abas(Rota.FERRAMENTAS) {} } }
+
+    /** Com o "zoom da tela" do Android no máximo, sobra ainda menos largura. */
+    @Test @Config(qualifiers = "w320dp-h693dp-540dpi") fun abasComZoom() = mostrar("abas-zoom", escuro = false) { Abas(Rota.MAPA) {} }
 
     @Test fun prepararVazio() = mostrar("preparar", escuro = false) { TelaPreparar(false, false, {}, {}, {}) }
 

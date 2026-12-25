@@ -112,8 +112,8 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Tela(
         guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { acoes.ligar(numero) } }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             GrandeBotao(stringResource(R.string.passos_anterior), Modifier.weight(1f), estado.passo > 0, cheio = false) { acoes.irPara(estado.passo - 1) }
-            if (ultimo) GrandeBotao(stringResource(R.string.passos_guia), Modifier.weight(1.5f), aoTocar = acoes.guia)
-            else GrandeBotao(stringResource(R.string.passos_proximo), Modifier.weight(1.5f)) { acoes.irPara(estado.passo + 1) }
+            if (ultimo) GrandeBotao(stringResource(R.string.passos_guia), Modifier.weight(1f), aoTocar = acoes.guia)
+            else GrandeBotao(stringResource(R.string.passos_proximo), Modifier.weight(1f)) { acoes.irPara(estado.passo + 1) }
         }
     },
 ) {

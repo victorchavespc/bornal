@@ -74,7 +74,7 @@ import org.robolectric.annotation.Config
 
 /** As telas do mapa. O mapa em si, que precisa de placa de vídeo, é conferido no emulador; aqui fica um fundo liso no lugar. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h891dp-420dpi")
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h832dp-450dpi")
 class MapaTelasTest {
     private val regra = createComposeRule()
     @get:Rule val vitrine = Vitrine(regra)

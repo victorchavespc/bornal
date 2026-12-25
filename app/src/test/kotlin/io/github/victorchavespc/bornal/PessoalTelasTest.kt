@@ -52,7 +52,7 @@ import org.robolectric.annotation.Config
 import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w412dp-h1300dp-420dpi")
+@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h1300dp-450dpi")
 class PessoalTelasTest {
     private val regra = createComposeRule()
     @get:Rule val vitrine = Vitrine(regra)

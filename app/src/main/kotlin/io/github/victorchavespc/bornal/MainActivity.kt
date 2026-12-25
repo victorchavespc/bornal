@@ -1,6 +1,8 @@
 package io.github.victorchavespc.bornal
 
+import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -53,6 +55,17 @@ abstract class Janela : ComponentActivity() {
     @Composable protected abstract fun Conteudo()
 
     private val volume = BotoesDeVolume()
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        applyOverrideConfiguration(Idioma.soPortugues())
+        Idioma.fixar()
+    }
+
+    override fun onConfigurationChanged(nova: Configuration) {
+        super.onConfigurationChanged(nova)
+        Idioma.fixar()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

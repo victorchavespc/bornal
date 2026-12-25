@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -262,8 +263,8 @@ private fun onde(posicao: Posicao) = if (posicao.altura < 0) stringResource(R.st
 
 /** Nome à esquerda, valor à direita. */
 @Composable
-fun Dado(nome: String, valor: String) = Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-    Text(nome, Modifier.weight(1f)); Text(valor, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End)
+fun Dado(nome: String, valor: String) = FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    Text(nome, Modifier.padding(end = 8.dp)); Text(valor, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End)
 }
 
 @Composable

@@ -8,7 +8,9 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -21,8 +23,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -191,20 +199,43 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
 }
 
 @Composable
-private fun Abas(atual: String, aoEscolher: (String) -> Unit) = NavigationBar {
-    listOfNotNull(
-        Triple(Rota.INICIO, R.string.aba_kit, R.drawable.ic_kit),
-        Triple(Rota.BIBLIOTECA, R.string.aba_biblioteca, R.drawable.ic_biblioteca),
-        Triple(Rota.MAPA, R.string.aba_mapa, R.drawable.ic_mapa),
-        Triple(Rota.PERGUNTAR, R.string.aba_perguntar, R.drawable.ic_perguntar).takeIf { Modelos.possivel },
-        Triple(Rota.FERRAMENTAS, R.string.aba_ferramentas, R.drawable.ic_ferramentas),
-    ).forEach { (rota, nome, icone) ->
-        NavigationBarItem(
-            selected = rota == atual, onClick = { if (rota != atual) aoEscolher(rota) },
-            icon = { Icon(painterResource(icone), null) }, label = { Text(stringResource(nome)) },
-        )
+internal fun Abas(atual: String, aoEscolher: (String) -> Unit) = BoxWithConstraints {
+    val abas = listOfNotNull(
+        Triple(Rota.INICIO, stringResource(R.string.aba_kit), R.drawable.ic_kit),
+        Triple(Rota.BIBLIOTECA, stringResource(R.string.aba_biblioteca), R.drawable.ic_biblioteca),
+        Triple(Rota.MAPA, stringResource(R.string.aba_mapa), R.drawable.ic_mapa),
+        Triple(Rota.PERGUNTAR, stringResource(R.string.aba_perguntar), R.drawable.ic_perguntar).takeIf { Modelos.possivel },
+        Triple(Rota.FERRAMENTAS, stringResource(R.string.aba_ferramentas), R.drawable.ic_ferramentas),
+    )
+    val letra = letraDasAbas(abas.map { it.second }, maxWidth)
+    NavigationBar {
+        abas.forEach { (rota, nome, icone) ->
+            NavigationBarItem(
+                selected = rota == atual, onClick = { if (rota != atual) aoEscolher(rota) },
+                icon = { Icon(painterResource(icone), null) }, label = { Text(nome, style = letra, maxLines = 1, softWrap = false) },
+            )
+        }
     }
 }
+
+/** A maior letra em que todos os nomes cabem em uma linha: em tela estreita, o mais comprido encostaria na borda. */
+@Composable
+private fun letraDasAbas(nomes: List<String>, largura: Dp): TextStyle {
+    val medidor = rememberTextMeasurer()
+    val medidas = LocalDensity.current
+    val base = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp)
+    return remember(nomes, largura, medidas, base) {
+        with(medidas) {
+            val maior = minOf(12.sp.toPx(), 13.dp.toPx())
+            val cabe = ((largura - ENTRE_ABAS * (nomes.size - 1)) / nomes.size - 6.dp).toPx()
+            val ocupa = nomes.maxOf { medidor.measure(it, base.copy(fontSize = maior.toSp()), softWrap = false, maxLines = 1).size.width }
+            base.copy(fontSize = (maior * minOf(1f, cabe / ocupa)).toSp())
+        }
+    }
+}
+
+/** O espaço que a barra do Material deixa entre uma aba e outra. */
+private val ENTRE_ABAS = 8.dp
 
 private const val LUGARES_NO_INICIO = 5
 

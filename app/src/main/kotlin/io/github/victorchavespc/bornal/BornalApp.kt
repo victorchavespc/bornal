@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Bundle
 import io.github.victorchavespc.bornal.ia.Ia
 import io.github.victorchavespc.bornal.ia.Modelos
@@ -58,6 +59,16 @@ import kotlinx.coroutines.launch
 open class BornalApp : Application() {
     lateinit var servicos: Servicos
         private set
+
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base)
+        Idioma.fixar()
+    }
+
+    override fun onConfigurationChanged(nova: Configuration) {
+        super.onConfigurationChanged(nova)
+        Idioma.fixar()
+    }
 
     override fun onCreate() {
         super.onCreate()

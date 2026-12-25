@@ -439,7 +439,7 @@ private fun Velocidade(voltar: () -> Unit, abrirIa: (() -> Unit)?) {
             escopo.launch {
                 estado = try {
                     val resultado = TesteVelocidade(contexto.applicationContext, contexto.servicos.armazenamento).executar { estado = EstadoVelocidade.Medindo(it) }
-                    EstadoVelocidade.Pronto(resultado.texto())
+                    EstadoVelocidade.Pronto(resultado.texto(contexto.servicos.fluidez.texto()))
                 } catch (erro: IOException) {
                     EstadoVelocidade.Falhou(erro.message.orEmpty())
                 }

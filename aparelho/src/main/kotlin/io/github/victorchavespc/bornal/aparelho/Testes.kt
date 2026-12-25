@@ -77,6 +77,7 @@ class PercorreTelas {
         tocar("Teste de velocidade")
         tocar("Começar")
         assertTrue("o teste de velocidade não terminou", aparelho.wait(Until.hasObject(By.pkg(PACOTE).text("Enviar resultado")), 120_000))
+        assertTrue("o teste de velocidade não contou os quadros", aparelho.hasObject(By.pkg(PACOTE).textContains("Tela a ")))
         fotografar("08-velocidade")
         voltar()
         tocar("Remover tudo")

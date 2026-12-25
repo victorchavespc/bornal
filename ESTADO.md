@@ -75,6 +75,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O kit leva os mapas do estado logo depois da enciclopédia de medicina, todos ou nenhum: mapa sem lugares ou sem caminhos não serve.
 - Quadro do mapa que falha por falta de memória de vídeo é pedido de novo pelo app: o MapLibre deixaria a tela em branco.
 - A conferência de letra grande fica em `Vitrine.kt`, usada por todos os testes de tela: tela nova já nasce conferida.
+- Engasgo e bateria só se medem no aparelho: `Fluidez` conta enquanto o app está aberto, guarda só na memória e aparece no Teste de velocidade, que a pessoa envia se quiser.
+- O perfil de compilação cobre o app inteiro por curinga, em vez de um roteiro gravado: o código próprio é pequeno e assim nada fica de fora.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.
 - Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
@@ -209,7 +211,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
-| Desempenho e bateria no S26 Ultra | não iniciado |
+| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, R8, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa e gasto de bateria; faltam as medidas no S26 |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | parcial: em dia com o que já existe, inclusive mapas e IA |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |

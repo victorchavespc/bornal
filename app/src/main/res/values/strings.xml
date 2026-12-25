@@ -107,7 +107,11 @@
     <string name="bateria_botao">Abrir configurações de bateria</string>
 
     <string name="velocidade_titulo">Teste de velocidade</string>
-    <string name="velocidade_texto">Compara a leitura da pasta com a da área interna, do jeito que a IA, a busca e o mapa leem. Usa 256 MB por alguns segundos e apaga no fim.</string>
+    <string name="velocidade_texto">Compara a leitura da pasta com a da área interna, do jeito que a IA, a busca e o mapa leem. Usa 256 MB por alguns segundos e apaga no fim. Mostra também quadros atrasados, abertura e bateria desde que o app abriu: use o mapa e outras telas antes.</string>
+    <string name="fluidez_abertura">Abertura: %1$d ms</string>
+    <string name="fluidez_tela">Tela a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
+    <string name="fluidez_mapa">Mapa a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
+    <string name="fluidez_bateria">Bateria do celular: %1$d mAh em %2$d min fora da tomada</string>
     <string name="velocidade_botao">Começar</string>
     <string name="velocidade_compartilhar">Enviar resultado</string>
     <string name="velocidade_falhou">O teste não terminou: %1$s</string>
@@ -141,6 +145,7 @@
     <string name="continuar">Continuar</string>
     <string name="pronto">Pronto</string>
 
+    <string name="mapa_falado">Mapa. A busca e a lista dos mais perto dizem os lugares, a distância e a direção.</string>
     <string name="mapa_busca">Lugar, rua ou coordenada</string>
     <string name="mapa_busca_nada">Nada encontrado. Confira o nome ou tente com a cidade junto.</string>
     <string name="mapa_busca_sem_mapa">Para achar ruas e lugares, baixe o mapa do estado. Coordenadas funcionam sem ele.</string>
@@ -206,7 +211,7 @@
     <string name="soro_aranha">aranha</string>
     <string name="soro_lagarta">lagarta</string>
     <string name="soro_atende">Atende: %1$s</string>
-    <string name="soro_suprido">Observação da lista oficial: %1$s</string>
+    <string name="soro_suprido">Observação: %1$s</string>
     <string name="soro_ligue">Ligue antes: o estoque muda.</string>
     <string name="soro_ligue_antes">Ligue antes de sair: o estoque de soro muda. Se a pessoa está mal, ligue 192 e vá ao hospital mais perto.</string>
     <string name="soro_aproximada">Posição aproximada, tirada do endereço. Confirme o caminho ao ligar.</string>

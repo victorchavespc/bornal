@@ -38,6 +38,8 @@ import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -401,7 +403,7 @@ fun TelaRespiracao(momento: Respiracao.Momento?, minutos: Int, aoVoltar: () -> U
         val cores = MaterialTheme.colorScheme
         val tamanho = if (momento.inspirando) momento.parte else 1 - momento.parte
         Text(
-            stringResource(if (momento.inspirando) R.string.respiracao_puxe else R.string.respiracao_solte), Modifier.fillMaxWidth().padding(top = 16.dp),
+            stringResource(if (momento.inspirando) R.string.respiracao_puxe else R.string.respiracao_solte), Modifier.fillMaxWidth().padding(top = 16.dp).semantics { liveRegion = LiveRegionMode.Assertive },
             style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold,
         )
         Canvas(Modifier.fillMaxWidth(0.8f).align(Alignment.CenterHorizontally).aspectRatio(1f)) {

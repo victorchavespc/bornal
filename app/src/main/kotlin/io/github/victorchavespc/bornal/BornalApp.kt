@@ -24,6 +24,7 @@ import io.github.victorchavespc.bornal.dados.Cofre
 import io.github.victorchavespc.bornal.dados.CofreDoAparelho
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.DadosPessoais
+import io.github.victorchavespc.bornal.desempenho.Fluidez
 import io.github.victorchavespc.bornal.farol.Farol
 import io.github.victorchavespc.bornal.farol.Visita
 import io.github.victorchavespc.bornal.ferramentas.Cronometros
@@ -75,6 +76,7 @@ class Servicos(app: Application) {
     val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     val ajustes = Ajustes(app)
     val presenca = Presenca()
+    val fluidez by lazy { Fluidez(app) }
     val armazenamento = Armazenamento(app)
     private val cofre: Cofre by lazy { CofreDoAparelho() }
     private val banco by lazy { Banco.abrir(app) }

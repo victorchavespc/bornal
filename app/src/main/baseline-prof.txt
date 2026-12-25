@@ -1,0 +1,4 @@
+# Compila tudo o que é do Bornal já na instalação, em vez de esperar o Android aprender com o uso.
+# O código do app é pequeno (as bibliotecas de tela trazem o próprio perfil), então vale para ele inteiro.
+HSPLio/github/victorchavespc/bornal/**->**(**)**
+Lio/github/victorchavespc/bornal/**;

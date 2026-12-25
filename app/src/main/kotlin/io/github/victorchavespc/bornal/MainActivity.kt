@@ -57,6 +57,7 @@ abstract class Janela : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        servicos.fluidez.vigiar(this)
         setContent {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
             val pane by servicos.pane.estado.collectAsStateWithLifecycle()
@@ -83,6 +84,9 @@ abstract class Janela : ComponentActivity() {
             preferredRefreshRate = if (poupar) 60f else 0f
         }
     }
+
+    /** O celular acelera a tela enquanto a pessoa mexe nela. */
+    override fun onUserInteraction() { super.onUserInteraction(); window.decorView.display?.refreshRate?.let(servicos.fluidez::taxa) }
 
     override fun onKeyDown(tecla: Int, evento: KeyEvent): Boolean {
         val acao = volume.aoApertar?.takeIf { tecla.deVolume() } ?: return super.onKeyDown(tecla, evento)

@@ -25,16 +25,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
 import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.servicos
 import org.maplibre.android.log.Logger
 import org.maplibre.android.log.LoggerDefinition
 import org.maplibre.android.MapLibre
@@ -167,12 +170,16 @@ fun MapaDesenhado(
 ) {
     val contexto = LocalContext.current
     val fundo = MaterialTheme.colorScheme.background.toArgb()
+    val falado = stringResource(R.string.mapa_falado)
     val moldura = remember {
         MapLibre.getInstance(contexto.applicationContext)
         MapLibre.setConnected(false)
         val opcoes = MapLibreMapOptions.createFromAttributes(contexto).logoEnabled(false).attributionEnabled(false).compassEnabled(false).foregroundLoadColor(fundo)
             .camera(CameraPosition.Builder().target(LatLng(inicio.centro.latitude, inicio.centro.longitude)).zoom(inicio.zoom).build())
-        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null) }).also(QuadroQueFalhou::vigiar)
+        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null); contentDescription = falado }).also(QuadroQueFalhou::vigiar).also { nova ->
+            val fluidez = contexto.servicos.fluidez
+            nova.visao.addOnDidFinishRenderingFrameListener { _: Boolean, montar: Double, desenhar: Double -> fluidez.quadroDoMapa(montar + desenhar) }
+        }
     }
     var pronto by remember { mutableStateOf<Style?>(null) }
     val tocar by rememberUpdatedState(aoTocar); val segurar by rememberUpdatedState(aoSegurar); val parar by rememberUpdatedState(aoParar); val arrastar by rememberUpdatedState(aoArrastar)

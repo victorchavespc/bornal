@@ -22,13 +22,14 @@ import kotlin.random.Random
 data class Medida(val sequencialMBs: Double, val busca4k: Double, val mapa64k: Double, val direto: Boolean)
 
 data class Comparacao(val pasta: Medida, val areaInterna: Medida, val pastaUnica: Boolean) {
-    fun texto(): String = buildString {
+    fun texto(uso: String): String = buildString {
         appendLine("Bornal ${BuildConfig.VERSION_NAME}, ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}")
         appendLine(if (pastaUnica) "Pasta única ativa" else "Pasta única desativada: os dois lugares são internos")
         linha("IA (MB/s)", pasta.sequencialMBs, areaInterna.sequencialMBs)
         linha("Busca (leituras de 4 KB/s)", pasta.busca4k, areaInterna.busca4k)
         linha("Mapa (leituras de 64 KB/s)", pasta.mapa64k, areaInterna.mapa64k)
         append(if (pasta.direto && areaInterna.direto) "Leitura direta do armazenamento" else "Atenção: parte da leitura veio da memória, não do armazenamento")
+        if (uso.isNotEmpty()) append("\n").append(uso)
     }
 
     private fun StringBuilder.linha(nome: String, daPasta: Double, interna: Double) {

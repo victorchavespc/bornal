@@ -90,7 +90,7 @@ class TelasTest {
 
     @Test fun copiarComDisco() = mostrar("copiar") { TelaCopiar(listOf(Disco("Pendrive", "/x", 64_000_000_000)), EstadoCopia.DiscoFat32, {}, {}, {}, {}) }
 
-    @Test fun velocidade() = mostrar("velocidade") { TelaVelocidade(EstadoVelocidade.Pronto("IA (MB/s): pasta 1800, área interna 1900 (95%)"), {}, {}, {}) }
+    @Test fun velocidade() = mostrar("velocidade") { TelaVelocidade(EstadoVelocidade.Pronto("IA (MB/s): pasta 1800, área interna 1900 (95%)\nTela a 120 Hz: 12.300 quadros, 0,4% atrasados, o pior com 21 ms"), {}, {}, {}) }
 
     @Test fun salvarNotaEntregaOTexto() {
         var salvo = ""

@@ -34,9 +34,10 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -101,7 +102,12 @@ class ConversasTest {
         conversas = nova()
     }
 
-    @After fun fechar() { conversas.desligar(); escopo.cancel(); banco.close() }
+    @After fun fechar() {
+        conversas.desligar()
+        // Espera a última carta sair: com o banco já fechado, o erro cairia na prova seguinte.
+        runBlocking { withTimeout(PRAZO) { escopo.coroutineContext.job.cancelAndJoin() } }
+        banco.close()
+    }
 
     private suspend fun ligar() { conversas.ligar(); withTimeout(PRAZO) { while (runCatching { Socket("127.0.0.1", porta).close() }.isFailure) delay(20) } }
     private suspend fun pessoa(id: String, qual: (Pessoa) -> Boolean): Pessoa = withTimeout(PRAZO) { conversas.pessoas.first { lista -> lista.any { it.id == id && qual(it.valor) } }.first { it.id == id }.valor }

@@ -277,8 +277,8 @@ private fun UsarTradutor(inicial: String, voltar: () -> Unit, abrir: (String) ->
     )
 }
 
-/** A foto passa pela área temporária só enquanto é lida. */
-private class FotoTemporaria(private val contexto: Context) {
+/** A foto passa pela área temporária só enquanto é lida pela IA ou guardada no cofre. */
+internal class FotoTemporaria(private val contexto: Context) {
     private val arquivo: File get() = RaizSegura(File(contexto.cacheDir, "fotos").apply { mkdirs() }).resolver("foto.jpg")
 
     fun endereco(): Uri = FileProvider.getUriForFile(contexto, "${contexto.packageName}.fotos", arquivo)

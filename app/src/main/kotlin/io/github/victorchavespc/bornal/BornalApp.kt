@@ -9,6 +9,10 @@ import io.github.victorchavespc.bornal.ia.Modelos
 import io.github.victorchavespc.bornal.ia.Perguntador
 import io.github.victorchavespc.bornal.atualizacao.Atualizador
 import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.autonomia.CofreDoApp
+import io.github.victorchavespc.bornal.autonomia.Ensaio
+import io.github.victorchavespc.bornal.autonomia.Guardiao
+import io.github.victorchavespc.bornal.autonomia.ModoPane
 import io.github.victorchavespc.bornal.biblioteca.Arquivos
 import io.github.victorchavespc.bornal.biblioteca.Biblioteca
 import io.github.victorchavespc.bornal.biblioteca.Catalogo
@@ -102,6 +106,10 @@ class Servicos(app: Application) {
     val cronometros by lazy { Cronometros(app) }
     val vigia by lazy { VigiaDoTempo(app) }
     val radio by lazy { RadioBluetooth(app) }
+    val pane by lazy { ModoPane(app, ajustes, presenca) }
+    val guardiao by lazy { Guardiao(app, armazenamento, downloads, catalogo, mapas) }
+    val ensaio by lazy { Ensaio(app, this) }
+    val cofreDeDocumentos by lazy { CofreDoApp(app, escopo, armazenamento, presenca) }
     val conversas by lazy { Conversas(app, escopo, ajustes, presenca, localizacao, cofre, radio) { pessoais } }
     val sinal by lazy { PedidoPorRadio(app, escopo, radio, localizacao, presenca) { conversas } }
 
@@ -111,17 +119,24 @@ class Servicos(app: Application) {
 
     fun iniciar() {
         // Arquivo posto na pasta por outro app, por cabo ou pelo Quick Share aparece ao voltar para cá.
-        presenca.aoEntrarNaTela = { escopo.launch { armazenamento.medir() } }
+        presenca.aoEntrarNaTela = {
+            cofreDeDocumentos.voltouParaATela()
+            escopo.launch { armazenamento.medir() }
+            escopo.launch { pane.conferir() }
+        }
         presenca.aoSairDaTela = {
             atualizador.tentarInstalarDepois()
+            cofreDeDocumentos.saiuDaTela()
             escopo.launch { copiaPessoal.gravarSeMudou() }
         }
+        pane.aoAbrir()
         if (ajustes.conversaLigada) conversas.ligar()
         escopo.launch(Dispatchers.IO) { _guias.value = GuiasDoApp.ler(assets) }
         escopo.launch(Dispatchers.IO) {
             armazenamento.reavaliar()
             atualizador.aoAbrir()
             downloads.aoAbrir()
+            guardiao.aoAbrir()
             documentos.acompanhar(escopo)
             copiaPessoal.acompanhar(escopo)
         }

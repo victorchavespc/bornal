@@ -11,6 +11,7 @@ import androidx.core.content.edit
 import io.github.victorchavespc.bornal.MainActivity
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.Avisos
+import io.github.victorchavespc.bornal.autonomia.ModoPane
 import io.github.victorchavespc.bornal.servicos
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -72,7 +73,10 @@ class Cronometros(private val contexto: Context) {
 class RecebeAlarme : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         val cronometros = contexto.servicos.cronometros
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) return cronometros.remarcar()
+        val pane = contexto.servicos.pane
+        val acao = intent.action.orEmpty()
+        if (acao == Intent.ACTION_BOOT_COMPLETED) { cronometros.remarcar(); return pane.remarcar() }
+        if (acao.startsWith(ModoPane.LEMBRETE)) return pane.lembrar(acao.removePrefix(ModoPane.LEMBRETE).toIntOrNull() ?: return)
         Cronometros.Tipo.entries.firstOrNull { it.name == intent.action }?.let(cronometros::tocar)
     }
 }

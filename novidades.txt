@@ -6,4 +6,5 @@ Biblioteca com livros da Wikipédia e outros, PDF e projetos, e o Farol para pas
 Mapa com ruas, hospitais com soro antiveneno, trilhas e caminho falado, a pé, de bicicleta ou de carro.
 Perguntar: a IA do celular responde só com os guias, livros e documentos seus, traduz e lê texto de foto.
 Pessoas: conversa sem internet por Bluetooth e Wi-Fi, posição da família, encontrar alguém e pedido de socorro por perto.
+Autonomia: Modo Pane com os passos das 72 horas, Guardião e Ensaio do kit, e cofre de documentos com senha e digital.
 Pasta única, cópia cifrada e atualização automática.

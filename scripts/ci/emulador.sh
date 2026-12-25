@@ -210,6 +210,13 @@ conversa() {
   testar UsaConversa
 }
 
+preparo() {
+  adb shell am force-stop $PACOTE
+  testar UsaPreparo
+  testar UsaCofre
+  adb shell "rm -f /sdcard/Download/Bornal-cofre-*"
+}
+
 arquivos() {
   local soltos
   soltos="$(adb shell "find /storage/emulated/0 -type f -newer /data/local/tmp/marca" | grep -v "^$PASTA/\|/Android/data/$PACOTE.aparelho/" || true)"
@@ -229,6 +236,7 @@ passo "IA sem internet" inteligencia
 passo "Farol, visitado de fora com a tela apagada" farol
 passo "Conversa com outra pessoa" conversa
 adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+passo "Pane, ensaio, guardião e cofre" preparo
 passo "Nada fora da pasta" arquivos
 
 criar_dados_na_antiga() {

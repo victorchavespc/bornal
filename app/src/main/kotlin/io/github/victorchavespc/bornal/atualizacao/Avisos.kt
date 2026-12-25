@@ -32,6 +32,10 @@ object Avisos {
     private const val ID_ALARME = 100
     private const val ID_MENSAGEM = 9
     private const val ID_SOCORRO = 10
+    private const val ID_PANE = 11
+    private const val ID_GUARDIAO = 12
+    private const val CANAL_PANE = "pane"
+    private const val CANAL_GUARDIAO = "guardiao"
     private const val CANAL_CONVERSA = "conversa"
     private const val CANAL_SOCORRO = "socorro_por_perto"
     private const val CANAL_ALARME = "alarme"
@@ -45,6 +49,8 @@ object Avisos {
             NotificationChannel(CANAL_VALIDADE, contexto.getString(R.string.canal_validade), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_CONVERSA, contexto.getString(R.string.canal_conversa), NotificationManager.IMPORTANCE_HIGH),
             NotificationChannel(CANAL_SOCORRO, contexto.getString(R.string.canal_socorro), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CANAL_PANE, contexto.getString(R.string.pane_titulo), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CANAL_GUARDIAO, contexto.getString(R.string.guardiao_titulo), NotificationManager.IMPORTANCE_DEFAULT),
             NotificationChannel(CANAL_TEMPESTADE, contexto.getString(R.string.canal_tempestade), NotificationManager.IMPORTANCE_HIGH),
             NotificationChannel(CANAL_ALARME, contexto.getString(R.string.canal_alarme), NotificationManager.IMPORTANCE_HIGH).apply {
                 setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build())
@@ -75,6 +81,11 @@ object Avisos {
     fun tirarMensagem(contexto: Context, pessoa: String) = gerente(contexto).cancel(pessoa, ID_MENSAGEM)
 
     fun socorroPorPerto(contexto: Context, texto: String) = mostrar(contexto, ID_SOCORRO, contexto.getString(R.string.sinal_ouvido), texto, abrirApp(contexto, Ferramenta.SINAL_RADIO.rota), CANAL_SOCORRO)
+
+    fun pane(contexto: Context, titulo: String, texto: String) = mostrar(contexto, ID_PANE, titulo, texto, abrirApp(contexto, Ferramenta.PANE.rota), CANAL_PANE)
+    fun tirarPane(contexto: Context) = gerente(contexto).cancel(ID_PANE)
+
+    fun guardiao(contexto: Context, texto: String) = mostrar(contexto, ID_GUARDIAO, contexto.getString(R.string.guardiao_achou), texto, abrirApp(contexto, Ferramenta.GUARDIAO.rota), CANAL_GUARDIAO)
 
     /** Toca o som de alarme até a pessoa mexer no aviso. */
     fun alarme(contexto: Context, numero: Int, titulo: String) {

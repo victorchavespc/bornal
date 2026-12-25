@@ -47,7 +47,7 @@ class Gravador(private val app: Application, private val escopo: CoroutineScope,
     private fun ouvir() {
         trabalho = escopo.launch(Dispatchers.Default) {
             var guardada = 0L
-            localizacao.acompanhar().collect { p ->
+            localizacao.acompanhar(if (Ocupacao.MODO_PANE in presenca.ocupacoes.value) RITMO_NA_PANE else 1_000).collect { p ->
                 val atual = _emCurso.value ?: return@collect
                 // A primeira leitura pode ser a última posição conhecida, de horas atrás.
                 if (p.instante < atual.comecou - 5_000 || !gravacao.chegou(p.lugar, p.altitude, p.erro.toDouble(), p.instante)) return@collect
@@ -98,6 +98,7 @@ class Gravador(private val app: Application, private val escopo: CoroutineScope,
     private companion object {
         const val NOME = "trilha"
         const val INTERVALO = 30_000_000_000L
+        const val RITMO_NA_PANE = 5_000L
     }
 }
 

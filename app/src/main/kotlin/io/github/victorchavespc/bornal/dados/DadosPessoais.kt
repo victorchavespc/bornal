@@ -168,6 +168,8 @@ class DadosPessoais(private val dao: PessoalDao, private val cofre: Cofre) {
 
     suspend fun vazio(): Boolean = dao.todos().isEmpty()
 
+    suspend fun ilegiveis(): Int = withContext(Dispatchers.Default) { dao.todos().count { abrir(it) == null } }
+
     /** Registro ilegível é pulado: um dado estragado não pode impedir a leitura dos outros. */
     private fun abrir(registro: RegistroPessoal): String? =
         runCatching { cofre.decifrar(registro.conteudo).toString(Charsets.UTF_8) }.getOrNull()

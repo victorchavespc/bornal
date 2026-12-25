@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Só para vigiar, no próprio aparelho, se alguma página da biblioteca tenta sair para a rede. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Só para saber se o Bluetooth do emulador está ligado, e assim o que a tela deve mostrar. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <queries>
         <package android:name="io.github.victorchavespc.bornal" />
     </queries>

@@ -452,7 +452,7 @@ class Conversas(
             }
             anteriores.keys.retainAll(familia.toSet())
             // Quem acabou de ser escolhido não espera a próxima volta.
-            withTimeoutOrNull(ENTRE_POSICOES) { pessoas.map { lista -> lista.filter { it.valor.daFamilia }.map { it.id }.toSet() }.distinctUntilChanged().first { it != familia.toSet() } }
+            withTimeoutOrNull(if (Ocupacao.MODO_PANE in presenca.ocupacoes.value) REPETIR_POSICAO else ENTRE_POSICOES) { pessoas.map { lista -> lista.filter { it.valor.daFamilia }.map { it.id }.toSet() }.distinctUntilChanged().first { it != familia.toSet() } }
         }
     }
 

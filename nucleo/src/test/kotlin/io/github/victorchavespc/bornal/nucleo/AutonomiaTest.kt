@@ -19,13 +19,23 @@ class AutonomiaTest {
     private fun em(dia: Int, h: Int, m: Int = 0) = LocalDateTime.of(2026, 12, dia, h, m).atZone(fuso).toInstant().toEpochMilli()
 
     @Test fun ofereceSoDepoisDeHorasSemInternet() {
-        val ultima = em(10, 8)
-        assertFalse(Pane.semInternet(ultima, ultima + 2 * hora, false))
-        assertTrue(Pane.semInternet(ultima, ultima + 3 * hora, false))
-        assertFalse("modo avião é escolha", Pane.semInternet(ultima, ultima + 9 * hora, true))
-        assertFalse("nunca conferiu", Pane.semInternet(0, ultima, false))
-        assertFalse("relógio voltou", Pane.semInternet(ultima, ultima - hora, false))
-        assertFalse("app parado por meses", Pane.semInternet(ultima, ultima + 90 * 24 * hora, false))
+        val falta = em(10, 8)
+        assertEquals("com internet não há falta", 0, Pane.semInternetDesde(falta, true, false, falta + hora))
+        assertEquals("primeira conferência sem internet", falta, Pane.semInternetDesde(0, false, false, falta))
+        assertEquals("a falta é a mesma", falta, Pane.semInternetDesde(falta, false, false, falta + 9 * hora))
+        assertEquals("modo avião é escolha", 0, Pane.semInternetDesde(falta, false, true, falta + 9 * hora))
+        assertEquals("relógio voltou", falta - hora, Pane.semInternetDesde(falta, false, false, falta - hora))
+        assertEquals("app parado por meses", falta + 90 * 24 * hora, Pane.semInternetDesde(falta, false, false, falta + 90 * 24 * hora))
+        assertFalse(Pane.oferecer(falta, falta + 2 * hora)); assertTrue(Pane.oferecer(falta, falta + 3 * hora)); assertFalse(Pane.oferecer(0, falta))
+    }
+
+    @Test fun ensaioTrancaAInternet() {
+        Conexao.trancada = true
+        try {
+            assertThrows(java.io.IOException::class.java) { Conexao().baixar("https://localhost:1/nada", 10) }.let { assertTrue(it.message, "ensaio" in it.message.orEmpty()) }
+        } finally {
+            Conexao.trancada = false
+        }
     }
 
     @Test fun cadaPassoDaPaneSaiDeUmGuiaComFonte() {

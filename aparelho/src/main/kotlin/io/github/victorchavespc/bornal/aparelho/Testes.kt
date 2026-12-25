@@ -1,5 +1,7 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.graphics.Paint
+import android.graphics.pdf.PdfDocument
 import android.os.Build
 import android.os.SystemClock
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -379,7 +381,8 @@ class UsaConversa {
         voltar()
 
         tocar("Socorro por Bluetooth")
-        ver("Pedir socorro por Bluetooth")
+        // Em modo avião o Bluetooth costuma ficar desligado: a tela tem de oferecer só o que o rádio permite agora.
+        ver(when (bluetoothLigado()) { null -> "Este aparelho não tem o Bluetooth necessário"; false -> "Ligar o Bluetooth"; true -> "Pedir socorro por Bluetooth" })
         fotografar("77-sinal")
         voltar()
         tocar("Etiqueta NFC da ficha")
@@ -395,6 +398,107 @@ class UsaConversa {
         SystemClock.sleep(5_000)
         fotografar("79-bia-no-mapa")
         Unit
+    }
+}
+
+/** Modo Pane, Ensaio e Guardião, com os livros, o mapa e o modelo que os outros testes deixaram na pasta. */
+@RunWith(AndroidJUnit4::class)
+class UsaPreparo {
+    @Test fun paneEnsaioEGuardiao() = Robo().run {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Modo Pane")
+        ver("O que muda")
+        tocar("Ligar o Modo Pane")
+        permitir()
+        ver("Modo Pane ligado")
+        ver("Saia do perigo")
+        fotografar("86-pane")
+        tocar("Saia do perigo: fogo, água, fio, gás, parede rachada.")
+        abrir()
+        // O modo e o passo feito sobrevivem ao app reaberto.
+        tocar("Modo Pane ligado")
+        tocar("Desligar o Modo Pane")
+        ver("O que muda")
+        voltar()
+
+        tocar("Ferramentas")
+        tocar("Ensaio de pane")
+        tocar("Começar o ensaio")
+        verEm("Funciona sem internet", 400_000)
+        fotografar("87-ensaio")
+        // Estes têm de funcionar em qualquer aparelho com os arquivos no lugar; o resto depende do emulador.
+        for (prova in listOf("Guias e triagem", "Livros", "Mapa", "Ficha, plano e notas", "Nada usou a internet")) verPronto(prova)
+        fotografar("88-ensaio-fim")
+        voltar()
+
+        tocar("Guardião do kit")
+        ver("de 100")
+        fotografar("89-guardiao")
+        tocar("Conferir tudo agora")
+        verEm("Última conferência", 200_000)
+        ver("Nenhum arquivo faltando ou estragado.")
+        fotografar("90-guardiao-fim")
+        Unit
+    }
+}
+
+/** O cofre com um PDF escolhido pela tela do próprio Android, e a cópia de segurança que vai e volta. */
+@RunWith(AndroidJUnit4::class)
+class UsaCofre {
+    private val nome = "Apolice de prova.pdf"
+
+    @Test fun guardaMostraCopiaETraz() = Robo().run {
+        val original = porNosDownloads(nome) { saida ->
+            PdfDocument().run {
+                val folha = startPage(PdfDocument.PageInfo.Builder(300, 400, 1).create())
+                folha.canvas.drawText("Apólice 123", 40f, 80f, Paint().apply { textSize = 24f })
+                finishPage(folha); writeTo(saida); close()
+            }
+        }
+        try {
+            abrir()
+            tocar("Ferramentas")
+            tocar("Cofre")
+            escrever(0, SENHA); escrever(1, SENHA)
+            tocar("Criar o cofre")
+            ver("O cofre está vazio.")
+            tocar("Adicionar arquivos")
+            escolherNoAndroid(nome)
+            ver("1 documento guardado.")
+            tocar(nome)
+            ver("Página 1 de 1")
+            tocar("Mudar o nome")
+            escrever(0, "Apólice da casa")
+            tocar("Salvar")
+            ver("Apólice da casa")
+            voltar()
+
+            tocar("Salvar cópia em arquivo")
+            salvarNoAndroid()
+            verEm("Cópia feita e conferida", 60_000)
+            tocar("Fechar o cofre")
+            escrever(0, "senha errada")
+            tocar("Abrir")
+            ver("Esta senha não abre o cofre.")
+            escrever(0, SENHA)
+            tocar("Abrir")
+            tocar("Apólice da casa")
+            tocar("Apagar documento")
+            tocar("Apagar")
+            ver("O cofre está vazio.")
+            tocar("Trazer cópia de segurança")
+            escrever(0, SENHA)
+            tocar("Trazer")
+            escolherNoAndroid("Bornal-cofre-")
+            verEm("1 documento novo no cofre.", 60_000)
+            tocar("Apólice da casa")
+            ver("Página 1 de 1")
+            verEscondida("91-cofre")
+        } finally {
+            // A cópia do cofre é apagada por emulador.sh.
+            original()
+        }
     }
 }
 

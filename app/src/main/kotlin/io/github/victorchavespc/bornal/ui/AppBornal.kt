@@ -93,13 +93,14 @@ object Rota {
     const val MEU_CODIGO = "meu-codigo"
     const val LER_CODIGO = "ler-codigo"
     const val ENCONTRAR = "encontrar"
+    const val DOCUMENTO = "documento-do-cofre"
 
     fun conversaCom(pessoa: String) = "$CONVERSA?id=$pessoa"
 
     private val CONVERSA_COM = Regex("conversa\\?id=[0-9a-f]{32}")
 
     /** Verdadeiro para as telas que um aviso pode abrir. */
-    fun temAviso(rota: String) = rota == Ferramenta.SINAL_RADIO.rota || CONVERSA_COM.matches(rota)
+    fun temAviso(rota: String) = rota in setOf(Ferramenta.SINAL_RADIO.rota, Ferramenta.PANE.rota, Ferramenta.GUARDIAO.rota) || CONVERSA_COM.matches(rota)
 }
 
 @Composable
@@ -146,6 +147,7 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
         telasDaBiblioteca(voltar, abrir) { abas(Rota.BIBLIOTECA) }
         telasDoFarol(voltar, abrir)
         telasDasPessoas(voltar, abrir, abrirMapa)
+        telasDaAutonomia(voltar, abrir)
         telasDoMapa(voltar, abrir, abrirMapa) { abas(Rota.MAPA) }
         telasDaIa(voltar, abrir) { abas(Rota.PERGUNTAR) }
         telasDeSocorro({ guias }, voltar, abrir, sinal = true) { abrir(rotaDoSoro(it)) }
@@ -274,6 +276,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
     }
     var haCopia by remember { mutableStateOf(false) }
     LaunchedEffect(pasta?.pasta, abertura) { if (pasta != null) haCopia = servicos.copiaPessoal.haCopiaParaAbrir() }
+    val pane by servicos.pane.estado.collectAsStateWithLifecycle()
+    val preparacao = lembrarPreparacao()
     val pedirPasta = lembrarPedidoDaPasta()
     TelaInicio(
         DadosInicio(
@@ -285,6 +289,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             haCopia = haCopia,
             senhaErrada = abertura == CopiaPessoal.Abertura.SENHA_ERRADA,
             abrindoCopia = abertura == CopiaPessoal.Abertura.ABRINDO,
+            pane = pane,
+            prontidao = remember(preparacao) { preparacao?.nota() },
         ),
         AcoesInicio(
             socorro = { abrir(Rota.SOCORRO) },
@@ -303,6 +309,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
                 servicos.escopo.launch { servicos.copiaPessoal.dispensar() }
             },
             abrirAjustes = { abrir(Rota.AJUSTES) },
+            desligarPane = servicos.pane::desligar,
+            dispensarPane = servicos.pane::dispensar,
             verEspaco = { abrir(Rota.ESPACO) },
             procurarLivros = { servicos.biblioteca.procurar(it) },
             procurarDocumentos = { servicos.documentos.procurar(it) },

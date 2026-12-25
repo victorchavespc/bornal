@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal.biblioteca
 
 import android.content.Context
+import android.net.ConnectivityManager
 import android.content.pm.ServiceInfo
 import android.util.Log
 import androidx.work.BackoffPolicy
@@ -39,11 +40,15 @@ import java.util.concurrent.TimeUnit
 
 @Serializable enum class Situacao { NA_FILA, BAIXANDO, PAUSADO, FALHOU }
 
-@Serializable data class Baixa(val pacote: Pacote, val situacao: Situacao = Situacao.NA_FILA, val feito: Long = 0, val total: Long = pacote.tamanho, val falha: FalhaDeDownload? = null)
+@Serializable data class Baixa(val pacote: Pacote, val situacao: Situacao = Situacao.NA_FILA, val feito: Long = 0, val total: Long = pacote.tamanho, val falha: FalhaDeDownload? = null,
+    /** Pedido pelo Guardião, e não pela pessoa: nunca gasta o pacote de dados, qualquer que seja a escolha dela para os outros. */
+    val soSemCobranca: Boolean = false,
+)
 
 /** Fila de downloads: um por vez, só em Wi-Fi se a pessoa não mudar, e sempre continuando de onde parou. */
 class Downloads(
     private val contexto: Context, private val ajustes: Ajustes, private val armazenamento: Armazenamento,
+    private val comCobranca: () -> Boolean = { contexto.getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered },
     private val criarBaixador: (RaizSegura) -> Baixador = { Baixador(it) },
 ) {
     private val _fila = MutableStateFlow(ler())
@@ -60,10 +65,18 @@ class Downloads(
         pacotes.forEach { continuar(it.id) }
     }
 
+    /** O Guardião troca o que envelheceu ou se estragou. O que a pessoa pausou ou já pediu fica como ela deixou. */
+    fun pedirSemCobranca(pacotes: List<Pacote>) {
+        val novos = pacotes.filter { novo -> _fila.value.none { it.pacote.id == novo.id } }
+        if (novos.isEmpty()) return
+        mudar { fila -> fila + novos.map { Baixa(it, soSemCobranca = true) } }
+        agendar()
+    }
+
     fun pausar(id: String) = mudarUm(id) { it.copy(situacao = Situacao.PAUSADO) }
 
     fun continuar(id: String) {
-        mudarUm(id) { if (it.situacao == Situacao.BAIXANDO) it else it.copy(situacao = Situacao.NA_FILA, falha = null) }
+        mudarUm(id) { if (it.situacao == Situacao.BAIXANDO) it else it.copy(situacao = Situacao.NA_FILA, falha = null, soSemCobranca = false) }
         agendar()
     }
 
@@ -81,7 +94,7 @@ class Downloads(
     }
 
     private fun agendar(trocar: Boolean = false) {
-        val rede = if (ajustes.soWifi.value) NetworkType.UNMETERED else NetworkType.CONNECTED
+        val rede = if (ajustes.soWifi.value || _fila.value.filter { it.situacao == Situacao.NA_FILA }.all { it.soSemCobranca }) NetworkType.UNMETERED else NetworkType.CONNECTED
         WorkManager.getInstance(contexto).enqueueUniqueWork(
             // Rodando: o novo pedido entra atrás, para nada ficar esquecido. Parado ou esperando para tentar de novo: começa já.
             TRABALHO, if (trabalhando && !trocar) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,
@@ -96,7 +109,11 @@ class Downloads(
         val semRede = mutableSetOf<String>()
         try {
             while (!parado()) {
-                val vez = _fila.value.firstOrNull { it.situacao == Situacao.NA_FILA && it.pacote.id !in semRede } ?: break
+                val prontas = _fila.value.filter { it.situacao == Situacao.NA_FILA && it.pacote.id !in semRede }
+                val vez = prontas.firstOrNull { !it.soSemCobranca || !comCobranca() }
+                // Só sobrou o que espera uma rede sem cobrança: o trabalho recomeça quando ela aparecer.
+                if (vez == null && prontas.isNotEmpty()) agendar()
+                if (vez == null) break
                 if (!baixar(vez, parado, aoAndar)) semRede += vez.pacote.id
             }
         } finally {

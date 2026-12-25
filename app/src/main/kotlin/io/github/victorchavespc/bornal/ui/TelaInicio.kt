@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.autonomia.ModoPane
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
 import io.github.victorchavespc.bornal.biblioteca.AchadoNoDocumento
 import io.github.victorchavespc.bornal.biblioteca.AchadosNoLivro
@@ -44,6 +45,7 @@ import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.mapa.LugarNoMapa
+import io.github.victorchavespc.bornal.nucleo.Prontidao
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import kotlinx.coroutines.async
@@ -62,6 +64,9 @@ data class DadosInicio(
     val haCopia: Boolean = false,
     val senhaErrada: Boolean = false,
     val abrindoCopia: Boolean = false,
+    val pane: ModoPane.Estado = ModoPane.Estado(),
+    /** Nula enquanto o kit ainda está sendo olhado. */
+    val prontidao: Prontidao? = null,
 )
 
 data class AcoesInicio(
@@ -75,6 +80,8 @@ data class AcoesInicio(
     val restaurar: (String) -> Unit = {},
     val dispensarCopia: () -> Unit = {},
     val abrirAjustes: () -> Unit = {},
+    val desligarPane: () -> Unit = {},
+    val dispensarPane: () -> Unit = {},
     val verEspaco: () -> Unit = {},
     val procurarLivros: suspend (String) -> List<AchadosNoLivro> = { emptyList() },
     val procurarDocumentos: suspend (String) -> List<AchadoNoDocumento> = { emptyList() },
@@ -173,6 +180,7 @@ private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val document
 
 @Composable
 private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
+    CartaoDaPane(dados.pane, acoes)
     if (dados.novidades.isNotEmpty()) Cartao(stringResource(R.string.inicio_novidades, dados.versao), Tom.AVISO) {
         dados.novidades.forEach { Text("• $it") }
         TextButton(onClick = acoes.fecharNovidades) { Text(stringResource(R.string.fechar)) }
@@ -188,6 +196,7 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
         else -> Unit
     }
     Atalhos(acoes.abrirFerramenta)
+    dados.prontidao?.let { LinhaDaProntidao(it) { acoes.abrirFerramenta(Ferramenta.GUARDIAO) } }
     Parte(stringResource(R.string.inicio_guias))
     Tema.entries.forEach { tema ->
         val quantos = dados.guias?.doTema(tema)?.size
@@ -195,6 +204,26 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
     }
     if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)
 }
+
+@Composable
+private fun CartaoDaPane(pane: ModoPane.Estado, acoes: AcoesInicio) {
+    when {
+        pane.voltou -> CartaoVoltou(acoes.desligarPane, acoes.dispensarPane)
+        pane.ligado -> Linha(stringResource(R.string.pane_ligado), stringResource(R.string.pane_ver_passos), R.drawable.ic_pane) { acoes.abrirFerramenta(Ferramenta.PANE) }
+        pane.oferecer -> Cartao(stringResource(R.string.pane_oferta), Tom.AVISO) {
+            Text(stringResource(R.string.pane_oferta_texto))
+            BotaoCheio(stringResource(R.string.pane_titulo)) { acoes.abrirFerramenta(Ferramenta.PANE) }
+            BotaoContorno(stringResource(R.string.pane_agora_nao), aoTocar = acoes.dispensarPane)
+        }
+    }
+}
+
+@Composable
+private fun LinhaDaProntidao(prontidao: Prontidao, aoTocar: () -> Unit) = Linha(
+    stringResource(R.string.guardiao_linha, prontidao.nota),
+    prontidao.falta.firstOrNull()?.let { stringResource(R.string.guardiao_linha_falta, stringResource(it.preparo.titulo()).lowercase()) } ?: stringResource(R.string.guardiao_linha_pronta),
+    R.drawable.ic_guardiao, aoTocar,
+)
 
 /** Uma linha só; com letra grande, três por linha, para não quebrar palavra. */
 @Composable

@@ -28,6 +28,7 @@ interface RespostaDaRede {
 class Conexao(private val vizinho: SocketFactory? = null) {
 
     fun <T> pedir(endereco: String, desde: Long = 0, usar: (RespostaDaRede) -> T): T {
+        if (vizinho == null) conferirTranca()
         var atual = endereco
         repeat(MAXIMO_DE_DESVIOS) {
             val uri = conferir(atual)
@@ -50,7 +51,7 @@ class Conexao(private val vizinho: SocketFactory? = null) {
                 if (conexao.responseCode !in DESVIOS) return usar(object : RespostaDaRede {
                     override val codigo = conexao.responseCode
                     override val tamanho get() = conexao.contentLengthLong
-                    override val entrada: InputStream get() = conexao.inputStream
+                    override val entrada: InputStream get() = ComTranca(conexao.inputStream)
                     override fun cabecalho(nome: String): String? = conexao.getHeaderField(nome)
                 })
                 atual = uri.resolve(conexao.getHeaderField("Location") ?: throw IOException("Desvio sem destino")).toString()
@@ -95,14 +96,24 @@ class Conexao(private val vizinho: SocketFactory? = null) {
         return uri
     }
 
+    /** Um download que já corria também para quando o ensaio começa. */
+    private class ComTranca(dentro: InputStream) : java.io.FilterInputStream(dentro) {
+        override fun read(): Int { conferirTranca(); return super.read() }
+        override fun read(destino: ByteArray, inicio: Int, quantos: Int): Int { conferirTranca(); return super.read(destino, inicio, quantos) }
+    }
+
     private class Lido<T>(val valor: T)
 
-    private companion object {
-        const val MAXIMO_DE_DESVIOS = 8
-        const val ESPERA_PARA_LIGAR = 20_000
-        const val ESPERA_PARA_LER = 40_000
-        val DESVIOS = setOf(301, 302, 303, 307, 308)
-        val NUMERICO = Regex("\\d{1,3}(?:\\.\\d{1,3}){3}")
+    companion object {
+        /** O ensaio de pane fecha a internet para o app inteiro: o que funcionar assim funciona sem ela. */
+        @Volatile var trancada = false
+        private fun conferirTranca() { if (trancada) throw IOException("Internet trancada pelo ensaio de pane") }
+
+        private const val MAXIMO_DE_DESVIOS = 8
+        private const val ESPERA_PARA_LIGAR = 20_000
+        private const val ESPERA_PARA_LER = 40_000
+        private val DESVIOS = setOf(301, 302, 303, 307, 308)
+        private val NUMERICO = Regex("\\d{1,3}(?:\\.\\d{1,3}){3}")
     }
 }
 

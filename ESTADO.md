@@ -3,11 +3,11 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Ver no Actions o resultado dos dois emuladores para o último envio e corrigir o que falhar.
+1. Ver no Actions o resultado dos dois emuladores para o último envio (Conversa e Fase 6 são o que falta confirmar) e corrigir o que falhar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Publicar a 0.1.0 assim que o usuário criar o segredo ASSINATURA (é preciso novo envio ou nova execução) e, depois que ele instalar, a 0.1.1 com uma mudança visível.
-4. Fechar a Fase 2 com o que os emuladores mostrarem. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
-5. Fechar as Fases 3, 4 e 5 no aparelho (a 5 pede dois celulares e uma etiqueta NFC) e começar a Fase 6: autonomia.
+4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
+5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e começar a Fase 7: acabamento.
 
 ## Decisões
 - O primeiro APK só deve ser instalado depois do registro no Google: a conta gratuita recusa pacote já visto em algum Android.
@@ -74,6 +74,13 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Código QR lido com CameraX e ZXing: nenhuma imagem é guardada, e quem não quiser dar a câmera cola o código.
 - Desconhecido que leu o seu código aparece como pedido (no máximo 20 à espera) e não recebe sinal de que chegou até você aceitar.
 - A IA escreve sempre a palavra mais provável, sem sorteio: a mesma pergunta dá a resposta que foi avaliada.
+- O Modo Pane só é oferecido, nunca se liga sozinho. O app pergunta ao Android se há internet, sem mandar nada por ela. Modo avião escolhido pela pessoa não conta como pane.
+- Os passos das 72 horas repetem, palavra por palavra, os guias que já têm fonte; um teste confere.
+- O Guardião relê cada arquivo inteiro uma vez por mês, e tudo quando a pessoa pede. Só baixa sozinho em rede sem cobrança, na tomada, e só o que ela já tinha escolhido.
+- Arquivo da própria pessoa que mudou junto com a data de gravação foi editado; mudou sem a data, se estragou.
+- O Ensaio fecha a internet na única classe que dá acesso a ela (`Conexao`) e confere pelo contador do Android que nada passou.
+- Cofre: cada documento é um arquivo cifrado com a Tink, e a chave é sorteada e protegida pela senha própria do cofre. A digital solta uma cópia da chave guardada no Keystore; cadastrar outra digital a inutiliza.
+- O cofre se fecha 1 minuto depois de a pessoa sair do app (5, se foi escolher um arquivo). Documento aberto fica só na memória; no Android 10, o leitor de PDF exige um arquivo temporário, apagado assim que é aberto.
 
 ## Fase 0: base
 | Função | Situação |
@@ -82,7 +89,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | em andamento: gerada e conferida; falta o usuário criar o segredo ASSINATURA |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
-| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | em andamento: roda nos dois; a última rodada reprovou livro, mapa e Farol, já corrigidos; confirmar no próximo envio |
+| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
 | Teste de atualização por cima da versão anterior | pronto: passou no Android 10 e no 17, inclusive com o app se trocando sozinho |
 | Release com APK assinado, versao.json, SHA-256 e novidades | em andamento: escrito; depende do segredo ASSINATURA |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; o usuário precisa registrar antes de instalar o primeiro APK |
@@ -142,33 +149,33 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade; os mapas da região se baixam na aba Mapa, ainda fora da montagem do kit |
 | Download com pausa, retomada e SHA-256 | parcial: testado sem aparelho com servidor de verdade; falta conferir no S26 |
 | Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
-| Leitor ZIM com fonte, busca na página e marcadores | em andamento: testado com livros reais, sem aparelho; confirmar no emulador |
-| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
-| Busca única em guias, livros, documentos, lugares e código | em andamento: testado sem aparelho; confirmar no emulador |
-| Tela de espaço: ver, apagar e mover | em andamento: testado sem aparelho; confirmar no emulador e, com disco, no S26 |
-| Código-fonte de projetos públicos | em andamento: testado sem aparelho; confirmar no emulador |
-| Farol com QR Code e mural | em andamento: servidor, páginas, mural e códigos testados sem aparelho; confirmar no emulador, e a rede própria no S26 com outro celular |
+| Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |
+| Busca única em guias, livros, documentos, lugares e código | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Tela de espaço: ver, apagar e mover | parcial: ver passou nos dois emuladores; apagar e mover testados sem aparelho; falta conferir no S26, com disco |
+| Código-fonte de projetos públicos | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Farol com QR Code e mural | parcial: visitado de fora com a tela apagada, nos dois emuladores, inclusive com caminhos maliciosos; falta a rede própria no S26 com outro celular |
 | Passar adiante: Quick Share, ponto de acesso e Farol | em andamento: testado sem aparelho; falta passar de verdade do S26 a outro celular |
 | Cópia de pacotes entre aparelhos | em andamento: retomada e SHA-256 testadas sem aparelho; falta testar com dois celulares |
 
 ## Fase 3: mapas e rotas
 | Função | Situação |
 |---|---|
-| Mapa-múndi dentro do APK | em andamento: gerado e embutido; confirmar no emulador |
+| Mapa-múndi dentro do APK | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Pacotes por estado gerados no Actions todo mês | pronto para a Bahia: 13 arquivos na Release `mapas`, com índice e SHA-256; os outros estados ficam para a Fase 7 |
-| Ruas da Bahia | em andamento: desenho conferido fora do app com dados reais; confirmar no emulador |
-| Lugares e busca por nome, rua ou coordenada | em andamento: testado sem aparelho; confirmar no emulador |
-| Hospitais com soro antiveneno | em andamento: lista oficial cruzada com o CNES, ligada aos guias de picada; confirmar no emulador |
+| Ruas da Bahia | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | em andamento: rota, avisos, desvio e recálculo testados sem aparelho com mapas reais; confirmar no emulador e, com voz e em movimento, no S26 |
-| Marcadores, trilha, GPX e S Pen | em andamento: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; passou nos dois emuladores, em modo avião; falta conferir com voz e em movimento no S26 |
+| Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
 | Função | Situação |
 |---|---|
-| Modelos Gemma 4 E4B e E2B, com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; falta confirmar o motor no emulador e a placa de vídeo no S26 |
+| Modelos Gemma 4 E4B e E2B, com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; o motor passou nos dois emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
 | Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
-| Guia fixo de SOCORRO antes da IA em emergência | parcial: testado sem aparelho; falta confirmar no emulador |
+| Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
 | Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
@@ -188,10 +195,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 6: autonomia
 | Função | Situação |
 |---|---|
-| Modo Pane | não iniciado |
-| Guardião do kit | não iniciado |
-| Ensaio de pane | não iniciado |
-| Cofre de documentos | não iniciado |
+| Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes testados sem aparelho; falta confirmar no emulador e medir a bateria no S26 |
+| Guardião do kit | parcial: conferência, conserto, atualização e nota testados sem aparelho; falta confirmar no emulador e ver uma ronda sozinha no S26 |
+| Ensaio de pane | parcial: 15 provas com a internet do app fechada, testadas sem aparelho; falta confirmar no emulador e no S26 |
+| Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho; falta confirmar no emulador e, com digital e pendrive, no S26 |
 
 ## Fase 7: acabamento
 | Função | Situação |

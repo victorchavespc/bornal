@@ -16,10 +16,17 @@ object Pane {
     private const val EXAGERO = 60 * 24 * HORA
 
     /**
-     * [ultimaInternet] é a última vez em que o Android confirmou internet de verdade. Com o modo avião ligado, a falta é escolha da pessoa.
+     * Instante em que a internet foi vista faltando pela primeira vez, sem ter voltado depois; zero se ela não falta. [antes] é a resposta da conferência anterior.
+     * Conta da primeira falta vista, e não da última internet vista: um celular que dormiu a noite inteira acorda alguns segundos sem rede.
+     * Com o modo avião ligado, a falta é escolha da pessoa.
      */
-    fun semInternet(ultimaInternet: Long, agora: Long, modoAviao: Boolean): Boolean =
-        !modoAviao && ultimaInternet > 0 && agora - ultimaInternet in ESPERA..EXAGERO
+    fun semInternetDesde(antes: Long, temInternet: Boolean, modoAviao: Boolean, agora: Long): Long = when {
+        temInternet || modoAviao -> 0
+        antes > 0 && agora - antes in 0..EXAGERO -> antes
+        else -> agora
+    }
+
+    fun oferecer(semInternetDesde: Long, agora: Long): Boolean = semInternetDesde > 0 && agora - semInternetDesde >= ESPERA
 }
 
 /** Um passo do Modo Pane: o texto é, palavra por palavra, o de um passo do [guia], que traz a fonte. */

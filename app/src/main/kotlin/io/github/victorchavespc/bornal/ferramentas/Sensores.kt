@@ -90,9 +90,9 @@ class Localizacao(private val contexto: Context) {
     /** Falso quando a localização está desligada nos ajustes rápidos do Android. */
     fun ligada() = LocationManagerCompat.isLocationEnabled(gerente)
 
-    /** Começa pela última posição conhecida e melhora conforme os satélites respondem. */
+    /** Começa pela última posição conhecida e melhora conforme os satélites respondem. [ritmo]: milissegundos entre uma leitura e outra; espaçar poupa bateria. */
     @SuppressLint("MissingPermission") // Conferida em [permitida], na primeira linha.
-    fun acompanhar(): Flow<Posicao> = callbackFlow {
+    fun acompanhar(ritmo: Long = 1_000): Flow<Posicao> = callbackFlow {
         if (!permitida()) { close(); return@callbackFlow }
         var melhor: Location? = null
         fun receber(nova: Location) {
@@ -105,7 +105,7 @@ class Localizacao(private val contexto: Context) {
         fontes.forEach { fonte ->
             try {
                 gerente.getLastKnownLocation(fonte)?.let(::receber)
-                gerente.requestLocationUpdates(fonte, 1_000, 0f, ouvinte, Looper.getMainLooper())
+                gerente.requestLocationUpdates(fonte, ritmo, 0f, ouvinte, Looper.getMainLooper())
             } catch (_: SecurityException) {
                 // Só a posição aproximada foi permitida: as outras fontes respondem.
             }

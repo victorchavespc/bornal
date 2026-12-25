@@ -1,9 +1,13 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.bluetooth.BluetoothManager
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.provider.MediaStore
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -12,6 +16,7 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import java.io.File
+import java.io.OutputStream
 import java.util.regex.Pattern
 
 const val PACOTE = "io.github.victorchavespc.bornal"
@@ -37,6 +42,9 @@ class Robo {
     }
 
     fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
+
+    /** Linha com o sinal de pronto, no Guardião e no Ensaio. */
+    fun verPronto(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).desc("$texto: pronto"))
 
     /** Para o que demora mais que o normal, como a IA escrevendo. */
     fun verEm(texto: String, prazo: Long) {
@@ -88,7 +96,9 @@ class Robo {
     fun permitirTudo() {
         val sim = By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button"))
         repeat(6) {
-            (aparelho.wait(Until.findObject(sim), if (it == 0) ESPERA else 2_000) ?: return).click()
+            val botao = aparelho.wait(Until.findObject(sim), if (it == 0) ESPERA else 2_000) ?: return
+            // O pedido entra deslizando: o botão achado no meio do caminho já não vale na hora do toque.
+            try { botao.click() } catch (_: StaleObjectException) { }
             aparelho.waitForIdle()
         }
     }
@@ -142,6 +152,55 @@ class Robo {
         } while (SystemClock.uptimeMillis() < fim)
         fotografar("falhou-$nome")
         error("Não apareceu na tela: $nome. Cores: ${cores.entries.sortedByDescending { it.value }.take(5).map { "%08x".format(it.key) to it.value }}, ${cores.size} no total")
+    }
+
+    /** Tela que o Android não deixa fotografar: a foto sai lisa, sem nada do que ela mostra. */
+    fun verEscondida(nome: String) {
+        aparelho.waitForIdle()
+        fotografar(nome)
+        val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return
+        val cores = buildSet { for (y in foto.height * 20 / 100..foto.height * 80 / 100 step 4) for (x in foto.width / 10..foto.width * 9 / 10 step 4) add(foto.getPixel(x, y)) }
+        check(cores.size == 1) { "A tela do cofre saiu na foto, com ${cores.size} cores" }
+    }
+
+    /** Nulo sem rádio que sirva. */
+    fun bluetoothLigado(): Boolean? = contexto.getSystemService(BluetoothManager::class.java)?.adapter?.takeIf { contexto.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE) }?.isEnabled
+
+    // A tela de arquivos do próprio Android
+
+    /** Põe um PDF na pasta de downloads, como se tivesse vindo de outro app. Devolve como apagá-lo. */
+    fun porNosDownloads(nome: String, escrever: (OutputStream) -> Unit): () -> Unit {
+        val valores = ContentValues().apply { put(MediaStore.MediaColumns.DISPLAY_NAME, nome); put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf") }
+        val endereco = contexto.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, valores)!!
+        contexto.contentResolver.openOutputStream(endereco)!!.use(escrever)
+        return { contexto.contentResolver.delete(endereco, null, null) }
+    }
+
+    /** Toca no arquivo entre os recentes ou, se ele não estiver ali, dentro de Downloads. */
+    fun escolherNoAndroid(nome: String) {
+        val fora = By.pkg(Pattern.compile(".*documentsui"))
+        check(aparelho.wait(Until.hasObject(fora), ESPERA)) { "A tela de arquivos não abriu" }
+        val arquivo = By.pkg(Pattern.compile(".*documentsui")).textStartsWith(nome)
+        if (!aparelho.wait(Until.hasObject(arquivo), 6_000)) {
+            // As três barras do alto abrem a lista de lugares.
+            aparelho.findObject(By.pkg(Pattern.compile(".*documentsui")).clazz("android.widget.ImageButton"))?.click()
+            aparelho.wait(Until.findObject(By.pkg(Pattern.compile(".*documentsui")).res("android:id/title").text("Downloads")), ESPERA)?.click()
+        }
+        val achado = aparelho.wait(Until.findObject(arquivo), ESPERA)
+        if (achado == null) { fotografar("falhou-arquivos"); error("O arquivo não apareceu: $nome") }
+        achado.click()
+        check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) { "Não voltou ao Bornal" }
+        aparelho.waitForIdle()
+    }
+
+    /** Aceita o lugar e o nome que o Android sugere. */
+    fun salvarNoAndroid() {
+        val salvar = By.res("android:id/button1")
+        val botao = aparelho.wait(Until.findObject(salvar), ESPERA)
+        if (botao == null) { fotografar("falhou-salvar"); error("Não há botão de salvar") }
+        botao.click()
+        check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), ESPERA)) { "Não voltou ao Bornal" }
+        aparelho.waitForIdle()
     }
 
     fun fotografar(nome: String) {

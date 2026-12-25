@@ -260,7 +260,8 @@ class Atualizador(
 
 class TrabalhoAtualizar(contexto: Context, parametros: WorkerParameters) : CoroutineWorker(contexto, parametros) {
     override suspend fun doWork(): Result =
-        if (applicationContext.servicos.atualizador.executar(pedida = false)) Result.success()
+        // Em pane, a bateria vale mais que uma versão nova; ela também não seria instalada.
+        if (applicationContext.servicos.pane.estado.value.ligado || applicationContext.servicos.atualizador.executar(pedida = false)) Result.success()
         else if (runAttemptCount < 5) Result.retry() else Result.failure()
 }
 

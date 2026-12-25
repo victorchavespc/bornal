@@ -59,13 +59,14 @@ abstract class Janela : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
-            LaunchedEffect(aparencia) { aplicar(aparencia) }
+            val pane by servicos.pane.estado.collectAsStateWithLifecycle()
+            LaunchedEffect(aparencia, pane.ligado) { aplicar(aparencia, pane.ligado) }
             CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { Conteudo() } }
         }
     }
 
-    /** Ícones do sistema legíveis e brilho certo: tudo no sol, mínimo na luz vermelha. */
-    private fun aplicar(aparencia: Aparencia) {
+    /** Ícones do sistema legíveis e brilho certo: tudo no sol, mínimo na luz vermelha. No Modo Pane a tela se redesenha metade das vezes. */
+    private fun aplicar(aparencia: Aparencia, poupar: Boolean) {
         val claro = android.graphics.Color.TRANSPARENT
         val barra = when (aparencia) {
             Aparencia.AUTOMATICA -> SystemBarStyle.auto(claro, claro)
@@ -79,6 +80,7 @@ abstract class Janela : ComponentActivity() {
                 Aparencia.VERMELHA -> 0.05f
                 else -> WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
             }
+            preferredRefreshRate = if (poupar) 60f else 0f
         }
     }
 

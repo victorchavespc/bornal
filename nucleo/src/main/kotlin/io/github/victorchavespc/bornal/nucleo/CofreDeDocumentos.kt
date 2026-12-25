@@ -185,6 +185,9 @@ class CofreDeDocumentos private constructor(private val raiz: RaizSegura, val pa
         fun achar(raiz: RaizSegura): List<String> = if (!raiz.existe(PastaBornal.PESSOAL)) emptyList()
         else raiz.listar(PastaBornal.PESSOAL).filter { it.endsWith("/$CHAVE") }.map { it.removeSuffix("/$CHAVE") }.filter(PASTA::matches)
 
+        /** Quantos documentos há nos cofres da pasta. Não precisa abrir nenhum. */
+        fun quantos(raiz: RaizSegura): Int = achar(raiz).sumOf { cofre -> raiz.listar(cofre).count { it.endsWith(SUFIXO) } }
+
         /** Lança [SenhaOuArquivoInvalido] se a senha não abrir. */
         fun comSenha(raiz: RaizSegura, pasta: String, senha: CharArray): CofreDeDocumentos = CofreDeDocumentos(raiz, conferida(pasta), raiz.abrir("$pasta/$CHAVE").use { abrirChave(it, senha) })
 

@@ -9,6 +9,8 @@ import java.util.zip.GZIPInputStream
 import kotlin.math.PI
 import kotlin.math.asinh
 import kotlin.math.floor
+import kotlin.math.ln
+import kotlin.math.sin
 import kotlin.math.tan
 
 /** Lê quadros de um mapa PMTiles (versão 3). Quem desenha é o MapLibre; aqui se descobre nome de rua e se confere o arquivo. */
@@ -55,6 +57,13 @@ class Pmtiles(private val bytes: Bytes) : Closeable {
             lista = indice(folhas + achado.inicio, achado.tamanho.toLong())
         }
         return null
+    }
+
+    /** O quadro mais detalhado do meio do mapa: se ele sai inteiro, o arquivo se deixa ler. */
+    fun amostra(): ByteArray? = (maiorZoom downTo menorZoom).firstNotNullOfOrNull { zoom ->
+        val lado = 1 shl zoom
+        val seno = sin(Math.toRadians((sul + norte) / 2))
+        quadro(zoom, (((oeste + leste) / 2 + 180) / 360 * lado).toInt().coerceIn(0, lado - 1), ((0.5 - ln((1 + seno) / (1 - seno)) / (4 * PI)) * lado).toInt().coerceIn(0, lado - 1))
     }
 
     override fun close() = bytes.close()

@@ -214,6 +214,7 @@ class AbreMapa {
         tocar("Mapa")
         ver("Falta o mapa do seu estado")
         verMundo()
+        SystemClock.sleep(6_000)
         fotografar("80-mundo")
         tocar("Baixar mapas")
         fotografar("81-baixar-sem-internet")

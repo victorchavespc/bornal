@@ -35,7 +35,7 @@ import java.util.zip.ZipOutputStream
 
 /** A biblioteca com a pasta de verdade e um servidor local no lugar da internet. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class BibliotecaTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private lateinit var servidor: HttpServer

@@ -100,8 +100,6 @@ private fun Perguntar(pergunta: String, @StringRes acao: Int, aoFechar: () -> Un
 
 data class DadosConversas(
     val estado: EstadoDaConversa, val radio: RadioBluetooth.Situacao, val nome: String, val pessoas: List<Guardado<Pessoa>>, val ultimaDaSala: String? = null,
-    /** Até o Android 11 a permissão pedida é outra, e a explicação também. */
-    val androidAntigo: Boolean = false,
     /** Quem pediu para me encontrar e espera resposta. */
     val querAchar: String? = null, val sendoAchadoPor: String? = null,
 )
@@ -157,7 +155,7 @@ private fun Alcance(dados: DadosConversas, acoes: AcoesConversas) {
             RadioBluetooth.Situacao.PRONTO -> Unit
             RadioBluetooth.Situacao.SEM_RADIO -> Text(stringResource(R.string.conversas_sem_bluetooth))
             RadioBluetooth.Situacao.SEM_PERMISSAO -> {
-                Text(stringResource(if (dados.androidAntigo) R.string.conversas_sem_permissao_antiga else R.string.conversas_sem_permissao))
+                Text(stringResource(R.string.conversas_sem_permissao))
                 BotaoCheio(stringResource(R.string.liberar), aoTocar = acoes.liberar)
             }
             RadioBluetooth.Situacao.DESLIGADO -> {
@@ -423,7 +421,7 @@ private const val EM_FRENTE = 12.0
 /** [ouvidos]: com a força do sinal já suavizada. */
 data class DadosSinal(
     val mandando: SinalDeSocorro?, val radio: RadioBluetooth.Situacao, val ouvidos: List<Pair<SinalOuvido, Aproximacao.Leitura>>, val agora: Long, val posicaoLiberada: Boolean = true,
-    val conversaLigada: Boolean = false, val androidAntigo: Boolean = false,
+    val conversaLigada: Boolean = false,
 )
 
 class AcoesSinal(val voltar: () -> Unit = {}, val pedir: () -> Unit = {}, val parar: () -> Unit = {}, val liberar: () -> Unit = {}, val ligarBluetooth: () -> Unit = {}, val ir: (SinalDeSocorro) -> Unit = {}, val conversas: () -> Unit = {})
@@ -441,7 +439,7 @@ fun TelaSinal(dados: DadosSinal, acoes: AcoesSinal) = Tela(titulo = stringResour
     }
     when (dados.radio) {
         RadioBluetooth.Situacao.SEM_RADIO -> Text(stringResource(R.string.sinal_sem_radio), color = MaterialTheme.colorScheme.error)
-        RadioBluetooth.Situacao.SEM_PERMISSAO -> { Text(stringResource(if (dados.androidAntigo) R.string.sinal_radio_sem_permissao_antiga else R.string.sinal_radio_sem_permissao)); BotaoCheio(stringResource(R.string.liberar), aoTocar = acoes.liberar) }
+        RadioBluetooth.Situacao.SEM_PERMISSAO -> { Text(stringResource(R.string.sinal_radio_sem_permissao)); BotaoCheio(stringResource(R.string.liberar), aoTocar = acoes.liberar) }
         RadioBluetooth.Situacao.DESLIGADO -> { Text(stringResource(R.string.sinal_radio_desligado)); BotaoCheio(stringResource(R.string.ligar_bluetooth), aoTocar = acoes.ligarBluetooth) }
         RadioBluetooth.Situacao.PRONTO -> if (sinal == null) BotaoSocorro(stringResource(R.string.sinal_pedir), icone = R.drawable.ic_sinal, aoTocar = acoes.pedir)
     }

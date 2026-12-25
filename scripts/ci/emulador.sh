@@ -3,7 +3,7 @@
 # Percorre as telas, confere a pasta única e testa a atualização por cima da versão anterior.
 source "$(dirname "$0")/comum.sh"
 case "$1" in
-  antigo)  API=29;   IMAGEM="system-images;android-29;google_apis;x86_64" ;;
+  antigo)  API=35;   IMAGEM="system-images;android-35;google_apis;x86_64" ;;
   recente) API=37;   IMAGEM="system-images;android-37.2;google_apis;x86_64" ;;
   *) falha "Uso: emulador.sh antigo|recente" ;;
 esac
@@ -101,8 +101,7 @@ passo() { aviso "$1"; ( "$2" ) || anotar "Parou no meio: $1"; }
 instalar() { adb install -r -t "$1" >/dev/null || falha "Não instalou: $1"; }
 versao() { adb shell dumpsys package $PACOTE | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
 liberar() {
-  if [ "$API" -ge 30 ]; then adb shell appops set --uid $PACOTE MANAGE_EXTERNAL_STORAGE allow
-  else adb shell pm grant $PACOTE android.permission.WRITE_EXTERNAL_STORAGE; fi
+  adb shell appops set --uid $PACOTE MANAGE_EXTERNAL_STORAGE allow
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
@@ -238,14 +237,14 @@ arquivos() {
 }
 
 acordar() {
-  if [ "$API" -ge 34 ]; then adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset; fi
+  adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset
   adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 }
 apagada() { if adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null; then falha "$1"; fi; }
 recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
 chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
-# Do Android 14 em diante o pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
-adormecer() { if [ "$API" -ge 34 ]; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi; }
+# O pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
+adormecer() { adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; }
 com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
 # No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar: liga de novo até a rede voltar mesmo.
 religar_a_rede() {
@@ -355,14 +354,10 @@ sozinho() {
   adb shell mkdir -p $DADOS/atualizacao
   adb push "$APKS/nova/app.apk" $DADOS/atualizacao/bornal-1001.apk >/dev/null
   adb shell "chown -R $DONO:$DONO $DADOS && restorecon -R $DADOS"
-  if [ "$API" -ge 31 ]; then
-    adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
-    sleep 5
-    [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
-    adb shell input keyevent KEYCODE_HOME
-  else
-    testar ConfirmaAtualizacao
-  fi
+  adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
+  sleep 5
+  [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
+  adb shell input keyevent KEYCODE_HOME
   inicio=$SECONDS
   until [ "$(versao)" = 1001 ]; do
     [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }

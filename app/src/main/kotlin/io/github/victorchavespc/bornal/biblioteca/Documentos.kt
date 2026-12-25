@@ -6,7 +6,6 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
 import android.graphics.pdf.PdfRenderer
-import android.os.Build
 import android.util.Log
 import io.github.victorchavespc.bornal.nucleo.TipoDeArquivo
 import io.github.victorchavespc.bornal.nucleo.TipoItem
@@ -81,8 +80,7 @@ class Documentos(contexto: Context, private val biblioteca: Biblioteca, private 
     }
 
     private fun textos(caminho: String): List<String> = when (arquivos.tipo(Origem(caminho))) {
-        // O Android só entrega o texto de PDF a partir da versão 15; antes disso, vale a busca pelo nome.
-        TipoDeArquivo.PDF -> if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) emptyList() else arquivos.descritor(Origem(caminho)).use { descritor ->
+        TipoDeArquivo.PDF -> arquivos.descritor(Origem(caminho)).use { descritor ->
             PdfRenderer(descritor).use { pdf -> (0 until pdf.pageCount).map { n -> pdf.openPage(n).use { pagina -> pagina.textContents.joinToString("\n") { it.text } } } }
         }
         TipoDeArquivo.TEXTO, TipoDeArquivo.PAGINA -> listOf(arquivos.conteudo(Origem(caminho), MAIOR_TEXTO).toString(Charsets.UTF_8))

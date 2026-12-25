@@ -56,7 +56,7 @@ private const val HORA = 3_600_000L
 
 /** Modo Pane, Guardião, Ensaio e Cofre com a pasta de verdade. A internet, o relógio e a digital são de mentira. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class AutonomiaTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos
@@ -282,14 +282,6 @@ class AutonomiaTest {
         cofre.renomear(rg.id, "Identidade"); assertEquals(listOf("Identidade", "receita.txt"), cofre.abertos.map { it.nome })
         cofre.trocarSenha("outra senha"); cofre.apagar(rg.id); assertEquals(1, cofre.abertos.size)
         val reaberto = cofre(); reaberto.abrirComSenha("outra senha"); assertEquals(1, reaberto.abertos.size)
-    }
-
-    @Test fun leitorDePdfRecebeArquivoSemRastro() = runBlocking<Unit> {
-        val cofre = cofre(); cofre.criar("senha comprida"); cofre.guardar(listOf(arquivo("a.pdf", "conteudo secreto"))) { "a.pdf" }
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
-            cofre.arquivoParaLer(cofre.abertos.single().id)!!.use { android.os.ParcelFileDescriptor.AutoCloseInputStream(it).use { lido -> assertEquals("conteudo secreto", lido.readBytes().toString(Charsets.UTF_8)) } }
-            assertTrue(File(app.cacheDir, "cofre").listFiles().orEmpty().isEmpty())
-        }
     }
 
     @Test fun digitalAbreAteOutraDigitalSerCadastrada() = runBlocking<Unit> {

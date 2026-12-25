@@ -172,7 +172,6 @@ class ModoPane(
         if (medidas.lastOrNull()?.carregando == true) return null
         Energia.horasQueRestam(medidas)?.let { return it }
         // Enquanto a conta própria não tem meia hora de medidas, serve a do Android, se ele tiver uma.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
         return contexto.getSystemService(PowerManager::class.java).batteryDischargePrediction?.takeIf { !it.isZero && !it.isNegative }?.let { it.toMinutes() / 60.0 }
     }
 

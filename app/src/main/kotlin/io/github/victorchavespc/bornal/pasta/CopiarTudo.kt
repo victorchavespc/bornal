@@ -2,7 +2,6 @@ package io.github.victorchavespc.bornal.pasta
 
 import android.content.Context
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageManager
 import androidx.work.CoroutineWorker
@@ -45,16 +44,8 @@ object CopiarTudo {
     val estado: StateFlow<EstadoCopia> = andamento
 
     fun discos(contexto: Context): List<Disco> {
-        val raizes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            contexto.getSystemService(StorageManager::class.java).storageVolumes
-                .filter { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }
-                .mapNotNull { volume -> volume.directory?.let { volume.getDescription(contexto) to it } }
-        } else {
-            contexto.getExternalFilesDirs(null).filterNotNull().drop(1)
-                .mapNotNull { pasta -> pasta.path.substringBefore("/Android/", "").takeIf(String::isNotEmpty)?.let(::File) }
-                .map { it.name to it }
-        }
-        return raizes.map { (nome, raiz) -> Disco(nome, raiz.path, raiz.usableSpace) }
+        val volumes = contexto.getSystemService(StorageManager::class.java).storageVolumes.filter { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }
+        return volumes.mapNotNull { volume -> volume.directory?.let { Disco(volume.getDescription(contexto), it.path, it.usableSpace) } }
     }
 
     fun iniciar(contexto: Context, disco: Disco) {

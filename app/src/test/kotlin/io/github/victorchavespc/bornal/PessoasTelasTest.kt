@@ -85,7 +85,7 @@ class PessoasTelasTest {
 
     @Test fun conversasSemRadioNemRedeAvisa() {
         var liberou = 0
-        mostrar("conversas-sem-radio") { TelaConversas(DadosConversas(EstadoDaConversa(true), Situacao.SEM_PERMISSAO, "", emptyList(), androidAntigo = true), AcoesConversas(liberar = { liberou++ })) }
+        mostrar("conversas-sem-radio") { TelaConversas(DadosConversas(EstadoDaConversa(true), Situacao.SEM_PERMISSAO, "", emptyList()), AcoesConversas(liberar = { liberou++ })) }
         regra.onNodeWithText("Liberar").performScrollTo().performClick(); assertEquals(1, liberou)
         regra.onNodeWithText("Também sem Wi-Fi agora: ninguém consegue alcançar este celular.").performScrollTo().assertIsDisplayed()
     }

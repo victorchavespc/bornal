@@ -13,7 +13,6 @@ import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ferramentas.Localizacao
 import io.github.victorchavespc.bornal.ia.EstadoDaIa
-import io.github.victorchavespc.bornal.ia.Modelos
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.mapa.TipoDeLugar
 import io.github.victorchavespc.bornal.nucleo.metrosAte
@@ -65,7 +64,7 @@ class Ensaio(private val contexto: Context, private val servicos: Servicos, priv
     enum class Motivo(@param:StringRes val texto: Int) {
         SEM_LIVRO(R.string.ensaio_sem_livro), LIVRO_NAO_ABRE(R.string.ensaio_livro_nao_abre), ARQUIVO_RUIM(R.string.ensaio_arquivo_ruim), SEM_MAPA(R.string.ensaio_sem_mapa),
         MAPA_NAO_ABRE(R.string.ensaio_mapa_nao_abre), SEM_LUGARES(R.string.ensaio_sem_lugares), SEM_ROTAS(R.string.ensaio_sem_rotas), ROTA_NAO_SAI(R.string.ensaio_rota_nao_sai),
-        SEM_MODELO(R.string.ensaio_sem_modelo), IA_NAO_LIGA(R.string.ensaio_ia_nao_liga), IA_DESCANSA(R.string.ensaio_ia_descansa), SEM_IA(R.string.ensaio_sem_ia), SEM_VOZ(R.string.ensaio_sem_voz),
+        SEM_MODELO(R.string.ensaio_sem_modelo), IA_NAO_LIGA(R.string.ensaio_ia_nao_liga), IA_DESCANSA(R.string.ensaio_ia_descansa), SEM_VOZ(R.string.ensaio_sem_voz),
         SEM_DITADO(R.string.ensaio_sem_ditado), SEM_PERMISSAO_DE_POSICAO(R.string.ensaio_sem_permissao_posicao), POSICAO_DESLIGADA(R.string.ensaio_posicao_desligada), SEM_BUSSOLA(R.string.ensaio_sem_bussola),
         BUSSOLA_MUDA(R.string.ensaio_bussola_muda), DADOS_NAO_ABREM(R.string.ensaio_dados_nao_abrem), SEM_COPIA(R.string.ensaio_sem_copia), SEM_AVISOS(R.string.ensaio_sem_avisos),
         USOU_REDE(R.string.ensaio_usou_rede), REDE_LOCAL(R.string.ensaio_rede_local), DEMOROU(R.string.ensaio_demorou), QUEBROU(R.string.ensaio_quebrou),
@@ -166,7 +165,7 @@ class Ensaio(private val contexto: Context, private val servicos: Servicos, priv
             }
             Prova.ROTA -> rota().let { motivo -> if (motivo == null) passou() else if (motivo == Motivo.SEM_ROTAS || motivo == Motivo.SEM_LUGARES) falta(motivo) else falhou(motivo) }
             Prova.IA -> ia().let { motivo ->
-                when (motivo) { null -> passou(); Motivo.SEM_MODELO -> falta(motivo); Motivo.SEM_IA, Motivo.IA_DESCANSA -> pula(motivo); else -> falhou(motivo) }
+                when (motivo) { null -> passou(); Motivo.SEM_MODELO -> falta(motivo); Motivo.IA_DESCANSA -> pula(motivo); else -> falhou(motivo) }
             }
             Prova.VOZ -> {
                 withContext(Dispatchers.Main) { servicos.fala.preparar() }
@@ -205,7 +204,6 @@ class Ensaio(private val contexto: Context, private val servicos: Servicos, priv
 
     /** Liga o modelo e espera a primeira palavra. */
     private suspend fun ia(): Motivo? {
-        if (!Modelos.possivel) return Motivo.SEM_IA
         if (servicos.modelos.naPasta.filterNotNull().first().emUso == null) return Motivo.SEM_MODELO
         servicos.ia.entrar()
         return try {

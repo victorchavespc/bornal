@@ -51,8 +51,7 @@ class Cronometros(private val contexto: Context) {
     internal fun remarcar() = _ativas.value.forEach { (tipo, contagem) -> marcar(tipo, contagem.fim) }
 
     private fun marcar(tipo: Tipo, fim: Long) {
-        val exato = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmes.canScheduleExactAlarms()
-        if (exato) {
+        if (alarmes.canScheduleExactAlarms()) {
             val tela = PendingIntent.getActivity(contexto, 0, Intent(contexto, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
             alarmes.setAlarmClock(AlarmManager.AlarmClockInfo(fim, tela), alarme(tipo))
         } else {

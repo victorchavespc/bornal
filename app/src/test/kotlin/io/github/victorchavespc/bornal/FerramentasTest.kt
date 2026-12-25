@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowCameraCharacteristics
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [32, 36], application = android.app.Application::class)
+@Config(sdk = [35, 36], application = android.app.Application::class)
 class FerramentasTest {
     private val contexto = ApplicationProvider.getApplicationContext<android.app.Application>()
     private val alarmes = shadowOf(contexto.getSystemService(AlarmManager::class.java))

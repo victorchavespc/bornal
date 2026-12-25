@@ -388,7 +388,7 @@ fun UsarMantimento(id: String?, aoVoltar: () -> Unit) {
         aoSalvar = { novo ->
             servicos.escopo.launch { servicos.pessoais.gravar(Tipo.MANTIMENTO, novo, id) }
             if (novo.validade != null) VigiaDeValidade.ligar(contexto)
-            if (novo.validade != null && !Avisos.permitidos(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) else aoVoltar()
+            if (novo.validade != null && !Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) else aoVoltar()
         },
         aoApagar = { servicos.escopo.launch { servicos.pessoais.apagar(id!!) }; aoVoltar() },
     )

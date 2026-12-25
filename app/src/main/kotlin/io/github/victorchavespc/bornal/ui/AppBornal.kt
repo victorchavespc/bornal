@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -50,7 +49,6 @@ import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.nucleo.Tema
-import io.github.victorchavespc.bornal.ia.Modelos
 import io.github.victorchavespc.bornal.nucleo.Triagem
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
@@ -194,17 +192,17 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
         composable(Rota.CREDITOS) { UsarCreditos(voltar) }
         composable(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
         composable(Rota.COPIAR) { Copiar(voltar) }
-        composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }.takeIf { Modelos.possivel }) }
+        composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }) }
     }
 }
 
 @Composable
 internal fun Abas(atual: String, aoEscolher: (String) -> Unit) = BoxWithConstraints {
-    val abas = listOfNotNull(
+    val abas = listOf(
         Triple(Rota.INICIO, stringResource(R.string.aba_kit), R.drawable.ic_kit),
         Triple(Rota.BIBLIOTECA, stringResource(R.string.aba_biblioteca), R.drawable.ic_biblioteca),
         Triple(Rota.MAPA, stringResource(R.string.aba_mapa), R.drawable.ic_mapa),
-        Triple(Rota.PERGUNTAR, stringResource(R.string.aba_perguntar), R.drawable.ic_perguntar).takeIf { Modelos.possivel },
+        Triple(Rota.PERGUNTAR, stringResource(R.string.aba_perguntar), R.drawable.ic_perguntar),
         Triple(Rota.FERRAMENTAS, stringResource(R.string.aba_ferramentas), R.drawable.ic_ferramentas),
     )
     val letra = letraDasAbas(abas.map { it.second }, maxWidth)
@@ -244,7 +242,7 @@ private const val LUGARES_NO_INICIO = 5
 fun lembrarPedidoDeAvisos(): () -> Unit {
     val contexto = LocalContext.current
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    return { if (!Avisos.permitidos(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) }
+    return { if (!Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) }
 }
 
 /** Abre a tela do sistema que libera a pasta e reavalia tudo na volta. */
@@ -254,18 +252,8 @@ private fun lembrarPedidoDaPasta(): () -> Unit {
     val escopo = contexto.servicos.escopo
     val reavaliar: () -> Unit = { escopo.launch { contexto.servicos.armazenamento.reavaliar() } }
     val tela = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { reavaliar() }
-    val permissao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { liberada ->
-        // Negada de vez no Android 10: só a tela do app nas configurações resolve.
-        if (liberada) reavaliar() else tela.launch(contexto.telaDoApp())
-    }
-    return {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Alguns aparelhos não têm a tela direta; a segunda é a lista geral.
-            Armazenamento.telasDePermissao(contexto).any { runCatching { tela.launch(it) }.isSuccess }
-        } else {
-            permissao.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
-        }
-    }
+    // Alguns aparelhos não têm a tela direta; a segunda é a lista geral.
+    return { Armazenamento.telasDePermissao(contexto).any { runCatching { tela.launch(it) }.isSuccess } }
 }
 
 @Composable
@@ -421,7 +409,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             mudarAtualizarSozinho = servicos.atualizador::mudarAutomatica,
             procurar = { servicos.atualizador.pedir(naTela = false); avisosDoDownload() },
             atualizar = { contexto.atualizarAgora(avisosDoDownload) },
-            ligarAvisos = { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
+            ligarAvisos = { pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
             definirSenha = { senha ->
                 // No escopo do app: sair da tela no meio não pode deixar a pessoa sem a cópia que ela pediu.
                 servicos.escopo.launch {
@@ -438,7 +426,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
                 }
             },
             mudarAparencia = servicos.ajustes::mudarAparencia,
-            porBloco = if (AcessoRapido.podePedirBloco()) { bloco -> AcessoRapido.pedirBloco(contexto, bloco) } else null,
+            porBloco = { bloco -> AcessoRapido.pedirBloco(contexto, bloco) },
             porWidget = if (AcessoRapido.podePedirWidget(contexto)) { { AcessoRapido.pedirWidget(contexto) } } else null,
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,
@@ -466,7 +454,7 @@ private fun Copiar(voltar: () -> Unit) {
 }
 
 @Composable
-private fun Velocidade(voltar: () -> Unit, abrirIa: (() -> Unit)?) {
+private fun Velocidade(voltar: () -> Unit, abrirIa: () -> Unit) {
     val contexto = LocalContext.current
     val escopo = rememberCoroutineScope()
     var estado by remember { mutableStateOf<EstadoVelocidade>(EstadoVelocidade.Parado) }

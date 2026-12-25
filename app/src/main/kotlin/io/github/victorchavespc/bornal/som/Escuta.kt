@@ -2,18 +2,15 @@ package io.github.victorchavespc.bornal.som
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import androidx.annotation.RequiresApi
 import io.github.victorchavespc.bornal.nucleo.Comando
 
 /** Ouve "próximo", "voltar" e "repetir" com o reconhecimento do próprio aparelho. Nada sai do celular. */
-@RequiresApi(Build.VERSION_CODES.S)
 class Escuta(private val contexto: Context, private val aoOuvir: (Comando) -> Unit, private val aoFalhar: () -> Unit) {
     private val espera = Handler(Looper.getMainLooper())
     private var ouvinte: SpeechRecognizer? = null
@@ -89,5 +86,4 @@ class Escuta(private val contexto: Context, private val aoOuvir: (Comando) -> Un
 }
 
 /** Verdadeiro quando o aparelho reconhece fala sem mandar nada para a internet. */
-fun podeEscutarSemInternet(contexto: Context): Boolean =
-    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(contexto)
+fun podeEscutarSemInternet(contexto: Context): Boolean = SpeechRecognizer.isOnDeviceRecognitionAvailable(contexto)

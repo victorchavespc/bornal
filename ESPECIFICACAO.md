@@ -1,6 +1,11 @@
 # MISSÃO
 Construa neste repositório o Bornal: um app Android nativo de sobrevivência, em português do Brasil, que funciona inteiro sem internet. Ele precisa ser útil numa pane global de internet, telefonia ou energia. Quero todas as funções abaixo funcionando de verdade, não uma demonstração.
 
+
+# MUDANÇAS PEDIDAS DEPOIS (valem no lugar do texto original)
+- 25/12/2026: Android 15 em diante. Onde o texto abaixo diz minSdk 29, Android 10 ou 32 bits, leia minSdk 35, Android 15 e só 64 bits.
+- 25/12/2026: melhorar a fluidez e o visual, com inspiração no que o Hardtack tem de bom. O pedido supunha que ele fosse de código aberto; não foi achada licença que permita copiar, então a identidade segue própria: ideias podem inspirar; nome, ícone, textos, visual e código, não.
+
 # DECISÕES JÁ TOMADAS
 - Nome: Bornal. Pacote: io.github.victorchavespc.bornal (nunca muda).
 - Repositório público, licença GPLv3 (o leitor do Kiwix exige).

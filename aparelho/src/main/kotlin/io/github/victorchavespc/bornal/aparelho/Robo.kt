@@ -40,7 +40,7 @@ class Robo {
             aparelho.pressHome()
             aparelho.waitForIdle()
             contexto.startActivity(tela)
-            // Por 5 segundos depois do botão de início, o Android 10 segura qualquer app que tente abrir, e só então o deixa passar.
+            // Logo depois do botão de início, o Android pode segurar por alguns segundos o app que tenta abrir.
             if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) return
         }
         fotografar("falhou-abrir-o-app")
@@ -133,10 +133,10 @@ class Robo {
         aparelho.sleep()
     }
 
-    /** O número do app na lista de recentes, ou nulo se ele não está nela. O Android 10 remove pela pilha; os novos, pela tarefa. */
+    /** O número do app na lista de recentes, ou nulo se ele não está nela. */
     private fun tarefa(): String? = aparelho.executeShellCommand("dumpsys activity recents").lineSequence()
         .firstOrNull { "Recent #" in it && DO_APP.containsMatchIn(it) }
-        ?.let { linha -> (Regex("StackId=(\\d+)").find(linha) ?: Regex("#(\\d+) (?:type|A)").find(linha))?.groupValues?.get(1) ?: error("Não entendi a lista de recentes: $linha") }
+        ?.let { linha -> Regex("#(\\d+) (?:type|A)").find(linha)?.groupValues?.get(1) ?: error("Não entendi a lista de recentes: $linha") }
 
     /** Quando o título ou a aba têm o mesmo texto: toca no que está dentro de um botão. */
     fun tocarNoBotao(texto: String) {

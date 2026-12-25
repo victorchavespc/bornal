@@ -60,8 +60,7 @@ object Avisos {
         ),
     )
 
-    fun permitidos(contexto: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-        contexto.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    fun permitidos(contexto: Context) = contexto.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
     fun novidades(contexto: Context, versao: String, itens: List<String>) = mostrar(
         contexto, ID_NOVIDADES, contexto.getString(R.string.aviso_atualizado, versao), itens.joinToString("\n"), abrirApp(contexto),

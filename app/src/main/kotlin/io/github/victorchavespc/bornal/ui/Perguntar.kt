@@ -83,7 +83,6 @@ private fun ComIa(servicos: Servicos, foto: Boolean = false) = LifecycleStartEff
 /** [ouvindo] nulo quando o aparelho não reconhece fala sem internet. */
 private class Microfone(val ouvindo: Boolean?, @param:StringRes val aviso: Int?, val alternar: () -> Unit)
 
-@SuppressLint("NewApi") // [podeEscutarSemInternet] só é verdadeiro a partir do Android 12.
 @Composable
 private fun lembrarMicrofone(idioma: String, aoOuvir: (texto: String, pronto: Boolean) -> Unit): Microfone {
     val contexto = LocalContext.current

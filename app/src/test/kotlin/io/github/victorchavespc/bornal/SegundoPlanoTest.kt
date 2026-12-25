@@ -2,7 +2,6 @@ package io.github.victorchavespc.bornal
 
 import android.app.job.JobInfo
 import android.app.job.JobScheduler
-import android.os.Build
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.WorkManager
@@ -24,20 +23,19 @@ import java.io.File
 
 /** O que a pessoa pediu para baixar tem de seguir com o app fechado e a tela apagada: quem cuida é o Android, não a tela. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class SegundoPlanoTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
-    private val doSistema = Build.VERSION.SDK_INT >= 34
 
     private fun noSistema(qual: Transferencia): JobInfo? = app.getSystemService(JobScheduler::class.java).getPendingJob(qual.numero)
     private fun noWorkManager(qual: Transferencia) = WorkManager.getInstance(app).getWorkInfosForUniqueWork(qual.nome).get().count { !it.state.isFinished }
     private fun pacote(id: String) = Pacote(id, id, TipoItem.CODIGO, "2026-01", "https://example.com/$id.zip", 10, "biblioteca/codigo/$id.zip")
 
-    /** Um só dos dois cuida do pedido, e no Android novo é o sistema, como pedido da pessoa. */
+    /** Um só dos dois cuida do pedido: do que a pessoa pediu, o sistema; do que o app decidiu sozinho, o WorkManager. */
     private fun conferir(qual: Transferencia, aPedido: Boolean = true, soSemCobranca: Boolean = false) {
         assertTrue(SegundoPlano.pendente(app, qual))
         val trabalho = noSistema(qual)
-        if (!doSistema || !aPedido) { assertEquals(null, trabalho); assertEquals(1, noWorkManager(qual)); return }
+        if (!aPedido) { assertEquals(null, trabalho); assertEquals(1, noWorkManager(qual)); return }
         assertEquals(0, noWorkManager(qual))
         assertTrue(trabalho!!.isUserInitiated); assertTrue(trabalho.isPersisted)
         @Suppress("DEPRECATION")

@@ -276,10 +276,8 @@ class RadioBluetooth(private val contexto: Context) {
         private const val PRAZO_PARA_ATENDER = 12_000L
         private const val PRAZO = 60_000L
 
-        fun faltam(contexto: Context): List<String> = (
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_ADVERTISE)
-            // Até o Android 11, ouvir por Bluetooth exige a permissão de localização.
-            else listOf(Manifest.permission.ACCESS_FINE_LOCATION)
-        ).filter { contexto.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        fun faltam(contexto: Context): List<String> =
+            listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.BLUETOOTH_ADVERTISE)
+                .filter { contexto.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
     }
 }

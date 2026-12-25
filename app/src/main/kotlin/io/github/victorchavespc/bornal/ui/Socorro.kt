@@ -131,7 +131,6 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
     }
 
     if (podeEscutar) {
-        @SuppressLint("NewApi") // [podeEscutar] só é verdadeiro a partir do Android 12.
         val escuta = remember {
             Escuta(
                 contexto,
@@ -146,7 +145,6 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
             )
         }
         // Não ouve enquanto fala, para não obedecer à própria voz.
-        @SuppressLint("NewApi")
         LifecycleStartEffect(escutando, falando) {
             if (escutando && !falando) escuta.ligar() else escuta.desligar()
             onStopOrDispose { escuta.desligar() }

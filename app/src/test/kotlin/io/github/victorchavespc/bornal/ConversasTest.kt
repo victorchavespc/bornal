@@ -54,7 +54,7 @@ import org.robolectric.annotation.Config
 
 /** O app de verdade de um lado; do outro, outra pessoa com o mesmo núcleo, falando pela rede do próprio computador. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class ConversasTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos

@@ -56,7 +56,7 @@ data class AcoesAjustes(
     val removerTudo: () -> Unit = {},
     val mudarAparencia: (Aparencia) -> Unit = {},
     /** Nulo onde o Android não deixa o app oferecer: a pessoa põe à mão. */
-    val porBloco: ((Bloco) -> Unit)? = null,
+    val porBloco: (Bloco) -> Unit = {},
     val porWidget: (() -> Unit)? = null,
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
@@ -77,7 +77,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
         }
         Cartao(stringResource(R.string.acesso_titulo)) {
             Text(stringResource(R.string.acesso_texto))
-            if (acoes.porBloco == null) Text(stringResource(R.string.acesso_a_mao)) else Bloco.entries.forEach { bloco -> BotaoContorno(stringResource(R.string.acesso_bloco, stringResource(bloco.nome))) { acoes.porBloco(bloco) } }
+            Bloco.entries.forEach { bloco -> BotaoContorno(stringResource(R.string.acesso_bloco, stringResource(bloco.nome))) { acoes.porBloco(bloco) } }
             if (acoes.porWidget != null) BotaoContorno(stringResource(R.string.acesso_widget), aoTocar = acoes.porWidget)
         }
         Cartao(stringResource(R.string.ajustes_atualizacao)) {
@@ -221,7 +221,7 @@ sealed interface EstadoVelocidade {
 }
 
 @Composable
-fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: () -> Unit, aoEnviar: (String) -> Unit, aoVerIa: (() -> Unit)? = null) {
+fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: () -> Unit, aoEnviar: (String) -> Unit, aoVerIa: () -> Unit = {}) {
     Tela(titulo = stringResource(R.string.velocidade_titulo), aoVoltar = aoVoltar) {
         Text(stringResource(R.string.velocidade_texto))
         when (estado) {
@@ -234,6 +234,6 @@ fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: ()
             EstadoVelocidade.Parado -> Unit
         }
         if (estado !is EstadoVelocidade.Medindo) BotaoContorno(stringResource(R.string.velocidade_botao), aoTocar = aoComecar)
-        aoVerIa?.let { Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, it) }
+        Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, aoVerIa)
     }
 }

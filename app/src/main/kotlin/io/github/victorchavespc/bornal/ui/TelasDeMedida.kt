@@ -150,7 +150,7 @@ fun UsarAgua(aoVoltar: () -> Unit, aoGuia: () -> Unit) {
         comecar = { tipo, minutos ->
             cronometros.comecar(tipo, minutos)
             // Sem o aviso, a contagem só aparece com o app aberto: por isso a permissão é pedida aqui.
-            if (!Avisos.permitidos(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
+            if (!Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
         },
         cancelar = cronometros::cancelar, guia = aoGuia,
     ))
@@ -306,7 +306,7 @@ fun UsarBarometro(aoVoltar: () -> Unit) {
             aoVoltar,
             vigiar = {
                 vigia.ligar(it)
-                if (it && !Avisos.permitidos(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
+                if (it && !Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
             },
             calibrar = { metros -> pressao?.let { noMar = Barometro.noNivelDoMar(it.toDouble(), metros); vigia.noMar = noMar } },
         ),

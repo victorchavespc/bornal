@@ -60,9 +60,8 @@ class RedeLocal(private val contexto: Context) {
         }.filter { contexto.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
 
         /** Falta, além disso, para criar uma rede. */
-        fun permissoesParaCriar(contexto: Context) = permissoesDaRede(contexto) + listOf(
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.NEARBY_WIFI_DEVICES else Manifest.permission.ACCESS_FINE_LOCATION,
-        ).filter { contexto.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        fun permissoesParaCriar(contexto: Context) = permissoesDaRede(contexto) +
+            listOf(Manifest.permission.NEARBY_WIFI_DEVICES).filter { contexto.checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
     }
 }
 
@@ -97,7 +96,6 @@ class PontoDeAcesso(contexto: Context) {
                 }
             }, Handler(Looper.getMainLooper()))
         } catch (erro: SecurityException) {
-            // Também acontece no Android 10 a 12 com a localização desligada.
             Log.w("BornalFarol", "Rede sem permissão", erro); aoFalhar(Falha.SEM_PERMISSAO)
         } catch (erro: IllegalStateException) {
             Log.w("BornalFarol", "Rede já pedida", erro); aoFalhar(Falha.RECUSADA)
@@ -110,16 +108,8 @@ class PontoDeAcesso(contexto: Context) {
         reserva = null
     }
 
-    private fun dados(reserva: WifiManager.LocalOnlyHotspotReservation): RedePropria? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        reserva.softApConfiguration.run {
-            @Suppress("DEPRECATION")
-            val nome = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) wifiSsid?.toString()?.removeSurrounding("\"") else ssid
-            nome?.let { RedePropria(it, passphrase.orEmpty()) }
-        }
-    } else {
-        @Suppress("DEPRECATION")
-        reserva.wifiConfiguration?.run { SSID?.let { RedePropria(it.removeSurrounding("\""), preSharedKey.orEmpty().removeSurrounding("\"")) } }
-    }
+    private fun dados(reserva: WifiManager.LocalOnlyHotspotReservation): RedePropria? =
+        reserva.softApConfiguration.run { wifiSsid?.toString()?.removeSurrounding("\"")?.let { RedePropria(it, passphrase.orEmpty()) } }
 }
 
 /** O texto que a câmera dos celulares entende como "entrar nesta rede". */

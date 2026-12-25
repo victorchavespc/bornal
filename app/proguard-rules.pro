@@ -6,7 +6,7 @@
 # O mesmo vale para a IA: o código nativo chama e monta estas classes pelo nome.
 -keep class com.google.ai.edge.litertlm.** { *; }
 
-# O roteador pergunta o nome do próprio pacote ao abrir. Sem nome de pacote, calcular um caminho derruba o app no Android 10.
+# O roteador pergunta o nome do próprio pacote ao abrir. Sem nome de pacote, calcular um caminho derruba o app.
 -keepnames class btools.**
 
 # A regra de carro pede o seu modelo de cálculo pelo nome, escrito em car-vario.brf. Sem isto, só a rota de carro falha.

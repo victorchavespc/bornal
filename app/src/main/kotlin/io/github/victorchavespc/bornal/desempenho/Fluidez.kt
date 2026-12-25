@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
-import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Process
@@ -53,7 +52,7 @@ class Fluidez(private val contexto: Context) {
         janela.window.addOnFrameMetricsAvailableListener(Window.OnFrameMetricsAvailableListener { _, medida, _ ->
             val primeiro = medida.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 1L
             if (primeiro) { if (abrindo && abertura == null) abertura = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() }
-            else tela.contar(medida.getMetric(FrameMetrics.TOTAL_DURATION), if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) medida.getMetric(FrameMetrics.DEADLINE) else periodo)
+            else tela.contar(medida.getMetric(FrameMetrics.TOTAL_DURATION), medida.getMetric(FrameMetrics.DEADLINE))
         }, linha)
     }
 

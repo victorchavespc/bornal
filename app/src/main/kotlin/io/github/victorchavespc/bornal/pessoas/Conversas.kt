@@ -187,8 +187,7 @@ class Conversas(
         if (sim) { escopo.launch(Dispatchers.IO) { lerMalote(); mostrarSala() }; avisarVizinhos() }
     }
 
-    /** Até o Android 11, o Bluetooth só escuta com a tela apagada se a tarefa disser que usa a posição. */
-    private fun tarefa(comPosicao: Boolean) = TarefaAtiva(R.string.conversa_ligada, comSom = false, comPosicao = comPosicao || Build.VERSION.SDK_INT < Build.VERSION_CODES.S, diaTodo = true, parar = ::desligar)
+    private fun tarefa(comPosicao: Boolean) = TarefaAtiva(R.string.conversa_ligada, comSom = false, comPosicao = comPosicao, diaTodo = true, parar = ::desligar)
 
     // Malote
 

@@ -5,7 +5,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
-import android.os.Build
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.core.content.IntentCompat
@@ -35,9 +34,7 @@ class Instalador(private val contexto: Context) {
         val parametros = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(contexto.packageName)
             setSize(apk.length())
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
-            }
+            setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
         }
         var numero = -1
         try {
@@ -63,9 +60,9 @@ class Instalador(private val contexto: Context) {
             contexto, numero,
             Intent(contexto, RecebeResultado::class.java).setPackage(contexto.packageName),
             // O sistema acrescenta o resultado ao aviso, por isso ele precisa ser mutável.
-            PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
         ).intentSender
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && souOInstaladorRegistrado() && !contexto.servicos.presenca.naTela) {
+        if (souOInstaladorRegistrado() && !contexto.servicos.presenca.naTela) {
             try {
                 instalador.commitSessionAfterInstallConstraintsAreMet(
                     numero, retorno, PackageInstaller.InstallConstraints.GENTLE_UPDATE, ESPERA_MAXIMA,
@@ -79,7 +76,7 @@ class Instalador(private val contexto: Context) {
         sessao.commit(retorno)
     }
 
-    private fun souOInstaladorRegistrado(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+    private fun souOInstaladorRegistrado(): Boolean =
         runCatching { contexto.packageManager.getInstallSourceInfo(contexto.packageName).installingPackageName }.getOrNull() == contexto.packageName
 
     private fun abandonar(instalador: PackageInstaller, numero: Int) {
@@ -106,13 +103,11 @@ class RecebeResultado : BroadcastReceiver() {
                 confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (contexto.servicos.presenca.naTela) contexto.startActivity(confirmar) else Avisos.confirmar(contexto, confirmar)
             }
-            else -> if (status == ESGOTOU_ESPERA) atualizador.adiar() else atualizador.falhou(interpretar(status, mensagem, intent))
+            else -> if (status == PackageInstaller.STATUS_FAILURE_TIMEOUT) atualizador.adiar() else atualizador.falhou(interpretar(status, mensagem, intent))
         }
     }
 
     companion object {
-        /** STATUS_FAILURE_TIMEOUT, que só existe a partir do Android 14. */
-        private const val ESGOTOU_ESPERA = 8
         private const val MOTIVO_DESENVOLVEDOR = "android.content.pm.extra.DEVELOPER_VERIFICATION_FAILURE_REASON"
         private const val DESENVOLVEDOR_SEM_REDE = 1
 

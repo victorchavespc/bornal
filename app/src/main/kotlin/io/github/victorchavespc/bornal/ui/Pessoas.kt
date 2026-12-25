@@ -69,8 +69,6 @@ fun NavGraphBuilder.telasDasPessoas(voltar: () -> Unit, abrir: (String) -> Unit,
     composable(Ferramenta.ETIQUETA.rota) { UsarEtiqueta(voltar) { abrir(Ferramenta.FICHA.rota) } }
 }
 
-private val ANTIGO = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
-
 /** Pede o que falta e segue de qualquer jeito: negar uma permissão tira só a parte que depende dela. */
 @Composable
 private fun lembrarPedido(faltam: () -> List<String>, seguir: () -> Unit): () -> Unit {
@@ -81,7 +79,7 @@ private fun lembrarPedido(faltam: () -> List<String>, seguir: () -> Unit): () ->
 private fun Context.semPermissao(vararg quais: String) = quais.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
 
 private fun Context.faltamParaConversar() = RadioBluetooth.faltam(this) + RedeLocal.permissoesDaRede(this) +
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Avisos.permitidos(this)) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
+    if (!Avisos.permitidos(this)) listOf(Manifest.permission.POST_NOTIFICATIONS) else emptyList()
 
 /** Permissão do rádio. Negada de vez, o Android não pergunta mais: só a tela do app resolve. */
 @Composable
@@ -137,7 +135,7 @@ private fun UsarConversas(voltar: () -> Unit, abrir: (String) -> Unit) {
     val (querAchar, sendoAchado) = lembrarBusca(pessoas)
     TelaConversas(
         DadosConversas(
-            estado, radio, nome ?: perfil?.nome.orEmpty(), pessoas, sala.lastOrNull()?.let { ultima -> listOf(ultima.nome, ultima.texto).filter { it.isNotBlank() }.joinToString(": ").take(80) }, ANTIGO,
+            estado, radio, nome ?: perfil?.nome.orEmpty(), pessoas, sala.lastOrNull()?.let { ultima -> listOf(ultima.nome, ultima.texto).filter { it.isNotBlank() }.joinToString(": ").take(80) },
             querAchar?.valor?.nome, sendoAchado?.valor?.nome,
         ),
         AcoesConversas(
@@ -333,7 +331,7 @@ private fun UsarSinal(voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: ()
     val pedir = lembrarPedido({ RadioBluetooth.faltam(contexto) + if (servicos.localizacao.permitida()) emptyList() else Localizacao.PERMISSOES.toList() }) { servicos.sinal.ligar() }
     TelaSinal(
         DadosSinal(
-            mandando, situacao, sinais.values.sortedByDescending { it.visto }.mapNotNull { s -> leituras[s.sinal.numero]?.let { s to it.second } }, lembrarRelogio(), servicos.localizacao.permitida(), conversa.ligada, ANTIGO,
+            mandando, situacao, sinais.values.sortedByDescending { it.visto }.mapNotNull { s -> leituras[s.sinal.numero]?.let { s to it.second } }, lembrarRelogio(), servicos.localizacao.permitida(), conversa.ligada,
         ),
         AcoesSinal(
             voltar, pedir, servicos.sinal::desligar, lembrarLiberarRadio(), lembrarLigarBluetooth(),

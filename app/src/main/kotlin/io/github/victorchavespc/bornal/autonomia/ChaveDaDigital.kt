@@ -3,7 +3,6 @@ package io.github.victorchavespc.bornal.autonomia
 import android.content.Context
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricPrompt
-import android.os.Build
 import android.os.CancellationSignal
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyPermanentlyInvalidatedException
@@ -32,8 +31,7 @@ class ChaveDaDigitalNoAparelho(private val contexto: Context) : ChaveDaDigital {
 
     override fun disponivel(): Boolean {
         val gerente = contexto.getSystemService(BiometricManager::class.java) ?: return false
-        val resposta = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) gerente.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) else @Suppress("DEPRECATION") gerente.canAuthenticate()
-        return resposta == BiometricManager.BIOMETRIC_SUCCESS
+        return gerente.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) == BiometricManager.BIOMETRIC_SUCCESS
     }
 
     override fun paraGuardar(): Cipher {
@@ -41,8 +39,8 @@ class ChaveDaDigitalNoAparelho(private val contexto: Context) : ChaveDaDigital {
             val molde = KeyGenParameterSpec.Builder(NOME, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
                 .setBlockModes(KeyProperties.BLOCK_MODE_GCM).setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).setKeySize(256)
                 .setUserAuthenticationRequired(true).setInvalidatedByBiometricEnrollment(true)
-            // Uma digital para cada uso, e só digital ou rosto forte: a senha da tela de bloqueio não serve.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) molde.setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)
+                // Uma digital para cada uso, e só digital ou rosto forte: a senha da tela de bloqueio não serve.
+                .setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)
             init(molde.build())
             generateKey()
         }
@@ -67,9 +65,8 @@ class ChaveDaDigitalNoAparelho(private val contexto: Context) : ChaveDaDigital {
 
 /** Mostra o pedido de digital do próprio Android. [aoDesistir] recebe a mensagem do sistema, ou nulo se a pessoa só fechou. */
 fun Context.pedirDigital(titulo: String, usarSenha: String, cifra: Cipher, aoPassar: (Cipher) -> Unit, aoDesistir: (String?) -> Unit) {
-    val pedido = BiometricPrompt.Builder(this).setTitle(titulo).setNegativeButton(usarSenha, mainExecutor) { _, _ -> aoDesistir(null) }
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) pedido.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
-    pedido.build().authenticate(
+    BiometricPrompt.Builder(this).setTitle(titulo).setNegativeButton(usarSenha, mainExecutor) { _, _ -> aoDesistir(null) }
+        .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG).build().authenticate(
         BiometricPrompt.CryptoObject(cifra), CancellationSignal(), mainExecutor,
         object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(resultado: BiometricPrompt.AuthenticationResult) { resultado.cryptoObject?.cipher?.let(aoPassar) ?: aoDesistir(null) }

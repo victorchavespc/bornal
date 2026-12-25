@@ -38,8 +38,7 @@ class Lanterna(private val contexto: Context, private val escopo: CoroutineScope
 
     /** Quantos níveis de luz o aparelho oferece; 1 quando só liga e desliga. */
     val niveis: Int by lazy {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || camera == null) 1
-        else cameras.getCameraCharacteristics(camera!!)[CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL] ?: 1
+        camera?.let { cameras.getCameraCharacteristics(it)[CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL] } ?: 1
     }
 
     private val _modo = MutableStateFlow<Modo?>(null)
@@ -99,7 +98,7 @@ class Lanterna(private val contexto: Context, private val escopo: CoroutineScope
     private fun acender(ligada: Boolean): Boolean {
         val id = camera ?: return false
         return try {
-            if (ligada && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && niveis > 1) cameras.turnOnTorchWithStrengthLevel(id, if (nivel == 0) niveis else nivel)
+            if (ligada && niveis > 1) cameras.turnOnTorchWithStrengthLevel(id, if (nivel == 0) niveis else nivel)
             else cameras.setTorchMode(id, ligada)
             true
         } catch (_: CameraAccessException) {

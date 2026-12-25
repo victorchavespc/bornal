@@ -3,9 +3,7 @@ package io.github.victorchavespc.bornal.ui
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
-import android.os.Build
 import android.os.ParcelFileDescriptor
-import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -114,7 +112,6 @@ class PdfAberto(descritor: ParcelFileDescriptor) : Closeable {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     suspend fun contem(numero: Int, texto: String): Boolean = trava.withLock { withContext(Dispatchers.IO) { pdf.openPage(numero).use { it.searchText(texto).isNotEmpty() } } }
 
     /** Espera a folha que está sendo desenhada: fechar no meio derruba o app. */
@@ -159,7 +156,7 @@ fun TelaPdf(titulo: String, pdf: PdfAberto, primeira: Int, aoVoltar: () -> Unit,
     var consulta by rememberSaveable { mutableStateOf("") }
     val achadas by produceState<List<Int>?>(null, consulta) {
         value = null
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && consulta.trim().length > 1) {
+        if (consulta.trim().length > 1) {
             kotlinx.coroutines.delay(ESPERA_DA_DIGITACAO)
             value = (0 until pdf.paginas).filter { pdf.contem(it, consulta.trim()) }
         }
@@ -175,8 +172,7 @@ fun TelaPdf(titulo: String, pdf: PdfAberto, primeira: Int, aoVoltar: () -> Unit,
     TelaLivre(
         titulo, aoVoltar,
         acoes = {
-            // Procurar no texto do PDF só existe a partir do Android 15.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) IconButton(onClick = { procurando = !procurando; if (!procurando) consulta = "" }) { Icon(painterResource(if (procurando) R.drawable.ic_fechar else R.drawable.ic_buscar), stringResource(R.string.pdf_procurar)) }
+            IconButton(onClick = { procurando = !procurando; if (!procurando) consulta = "" }) { Icon(painterResource(if (procurando) R.drawable.ic_fechar else R.drawable.ic_buscar), stringResource(R.string.pdf_procurar)) }
             acoes()
         },
     ) {

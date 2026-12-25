@@ -11,7 +11,7 @@ import org.robolectric.Robolectric
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class PresencaTest {
     @Test fun reabertoDepressaTambemRelePasta() {
         val presenca = Presenca(); var entrou = 0; var saiu = 0

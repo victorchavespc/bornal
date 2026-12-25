@@ -36,7 +36,7 @@ import java.net.URLEncoder
 
 /** O Farol inteiro, com pasta e guias de verdade, visitado pela rede do próprio computador. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class)
+@Config(sdk = [35, 36], application = AppDeTeste::class)
 class FarolTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos

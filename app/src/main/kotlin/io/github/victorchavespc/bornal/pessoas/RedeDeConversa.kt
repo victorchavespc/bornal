@@ -88,7 +88,7 @@ class RedeDeConversa(private val contexto: Context, private val escopo: Coroutin
         runCatching { gerente.discoverServices(TIPO, NsdManager.PROTOCOL_DNS_SD, escuta); procura = escuta }.onFailure { Log.i(MARCA, "Sem procura na rede", it) }
     }
 
-    @Suppress("DEPRECATION") // O jeito novo só existe a partir do Android 14.
+    @Suppress("DEPRECATION") // O jeito novo fica avisando a cada mudança; aqui basta uma resposta.
     private suspend fun resolver(info: NsdServiceInfo): InetSocketAddress? = withTimeoutOrNull(8_000) {
         suspendCancellableCoroutine { volta ->
             gerente.resolveService(info, object : NsdManager.ResolveListener {

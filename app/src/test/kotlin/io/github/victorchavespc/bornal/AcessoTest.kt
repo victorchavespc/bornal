@@ -29,7 +29,7 @@ class AppDeTeste : BornalApp(), Configuration.Provider {
 }
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [29, 36], application = AppDeTeste::class, qualifiers = "pt-rBR-w412dp-h900dp-420dpi")
+@Config(sdk = [35, 36], application = AppDeTeste::class, qualifiers = "pt-rBR-w412dp-h900dp-420dpi")
 class AcessoTest {
     @get:Rule val regra = createEmptyComposeRule()
     private val app = ApplicationProvider.getApplicationContext<Application>()

@@ -73,7 +73,7 @@
     <string name="passar_por_farol_texto">Para quem já está na mesma rede Wi-Fi.</string>
     <string name="passar_baixar_app">2. Baixar o app</string>
     <string name="passar_permitir">O que o outro celular precisa permitir</string>
-    <string name="passar_permitir_1">Ter Android 10 ou mais novo.</string>
+    <string name="passar_permitir_1">Ter Android 15 ou mais novo.</string>
     <string name="passar_permitir_2">Ao abrir o arquivo, o Android pergunta se pode instalar apps desta origem. Toque em Configurações e permita.</string>
     <string name="passar_permitir_3">Se o Play Protect perguntar, confirme a instalação.</string>
     <string name="passar_limite">Limite de 50 celulares</string>

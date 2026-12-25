@@ -8,7 +8,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
-import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.widget.RemoteViews
@@ -35,9 +34,7 @@ abstract class BlocoDeTela(private val destino: SemDesbloquear.Destino) : TileSe
     }
 
     override fun onClick() {
-        val tela = SemDesbloquear.tela(this, destino)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) startActivityAndCollapse(PendingIntent.getActivity(this, destino.ordinal, tela, PendingIntent.FLAG_IMMUTABLE))
-        else @Suppress("DEPRECATION", "StartActivityAndCollapseDeprecated") startActivityAndCollapse(tela)
+        startActivityAndCollapse(PendingIntent.getActivity(this, destino.ordinal, SemDesbloquear.tela(this, destino), PendingIntent.FLAG_IMMUTABLE))
     }
 }
 
@@ -83,10 +80,7 @@ class Atalhos : AppWidgetProvider() {
 private fun Lanterna.alternar() = if (modo.value == null) ligar(Lanterna.Modo.FIXA) else desligar()
 
 object AcessoRapido {
-    fun podePedirBloco() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-
     fun pedirBloco(contexto: Context, bloco: Bloco) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         contexto.getSystemService(StatusBarManager::class.java)
             .requestAddTileService(ComponentName(contexto, bloco.servico), contexto.getString(bloco.nome), Icon.createWithResource(contexto, bloco.icone), contexto.mainExecutor) { }
     }

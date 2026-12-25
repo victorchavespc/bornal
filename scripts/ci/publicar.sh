@@ -53,7 +53,7 @@ import hashlib, json, os, sys
 apk, codigo, nome, repo = sys.argv[1:]
 novidades = [l.strip() for l in open('novidades.txt', encoding='utf-8') if l.strip()]
 print(json.dumps({
-    'pacote': 'io.github.victorchavespc.bornal', 'versionCode': int(codigo), 'versionName': nome, 'minSdk': 29,
+    'pacote': 'io.github.victorchavespc.bornal', 'versionCode': int(codigo), 'versionName': nome, 'minSdk': 35,
     'url': f'https://github.com/{repo}/releases/download/v{nome}/{os.path.basename(apk)}',
     'tamanho': os.path.getsize(apk), 'sha256': hashlib.file_digest(open(apk, 'rb'), 'sha256').hexdigest(),
     'novidades': novidades,

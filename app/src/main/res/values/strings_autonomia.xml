@@ -142,7 +142,6 @@
     <string name="ensaio_sem_modelo">Nenhum modelo de IA baixado.</string>
     <string name="ensaio_ia_nao_liga">O modelo está na pasta, mas não respondeu.</string>
     <string name="ensaio_ia_descansa">A IA está em descanso por bateria baixa ou calor. Carregue o celular e repita.</string>
-    <string name="ensaio_sem_ia">Este celular não roda a IA.</string>
     <string name="ensaio_sem_voz">Falta a voz em português sem internet. Instale nas configurações de voz do celular.</string>
     <string name="ensaio_sem_ditado">Este celular não reconhece fala sem internet.</string>
     <string name="ensaio_sem_permissao_posicao">A permissão de localização não foi dada ao Bornal.</string>

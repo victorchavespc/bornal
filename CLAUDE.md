@@ -31,7 +31,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Enquanto um profissional não revisar: "Conteúdo ainda não revisado por profissional".
 
 ## Técnica
-- Versões fixas em `gradle/libs.versions.toml`. minSdk 29, targetSdk 37, compileSdk 37.2.
+- Versões fixas em `gradle/libs.versions.toml`. minSdk 35 (Android 15), targetSdk 37, compileSdk 37.2.
 - `scripts/ambiente.sh` prepara qualquer sessão (SDK do Android e JDK 21).
 - O espelho `https://maven-central.storage-download.googleapis.com/maven2/` vem antes do Maven Central, que devolve 404 e 429 falsos na nuvem.
 - Os arquivos de `.github/workflows` são mínimos e só chamam `scripts/ci/*`. Mude os scripts, não os workflows.

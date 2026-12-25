@@ -7,9 +7,7 @@ import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.ServiceInfo
-import android.os.Build
 import android.util.Log
-import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
@@ -66,17 +64,15 @@ internal suspend fun insistir(parado: () -> Boolean, tarefa: suspend () -> Boole
 }
 
 /**
- * Do Android 14 em diante, o próprio sistema cuida do download pedido pela pessoa: não para com a tela apagada nem com o app fechado,
- * e recomeça sozinho quando a rede volta. Antes disso, um serviço com aviso fixo.
+ * O próprio sistema cuida do download pedido pela pessoa: não para com a tela apagada nem com o app fechado, e recomeça sozinho quando a rede volta.
+ * O que o app decidiu sozinho vai pelo WorkManager.
  */
 object SegundoPlano {
     /** [aPedido] falso é para o que o app decidiu sozinho: o Android não deixa tratar isso como pedido da pessoa. */
     fun agendar(contexto: Context, qual: Transferencia, soSemCobranca: Boolean, aPedido: Boolean = true) {
         val trabalhos = WorkManager.getInstance(contexto)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            if (aPedido && agendarNoSistema(contexto, qual, soSemCobranca)) { trabalhos.cancelUniqueWork(qual.nome); return }
-            agenda(contexto).cancel(qual.numero)
-        }
+        if (aPedido && agendarNoSistema(contexto, qual, soSemCobranca)) { trabalhos.cancelUniqueWork(qual.nome); return }
+        agenda(contexto).cancel(qual.numero)
         val rede = Constraints.Builder().setRequiredNetworkType(if (soSemCobranca) NetworkType.UNMETERED else NetworkType.CONNECTED).build()
         trabalhos.enqueueUniqueWork(
             qual.nome, ExistingWorkPolicy.REPLACE,
@@ -86,11 +82,9 @@ object SegundoPlano {
 
     /** Já há um rodando ou esperando a rede. Consulta o disco: não chamar na tela. */
     fun pendente(contexto: Context, qual: Transferencia): Boolean =
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && agenda(contexto).getPendingJob(qual.numero) != null ||
-            WorkManager.getInstance(contexto).getWorkInfosForUniqueWork(qual.nome).get().any { !it.state.isFinished }
+        agenda(contexto).getPendingJob(qual.numero) != null || WorkManager.getInstance(contexto).getWorkInfosForUniqueWork(qual.nome).get().any { !it.state.isFinished }
 
     /** Falso quando o app não está na tela: o Android só aceita o pedido com a pessoa ali. */
-    @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
     private fun agendarNoSistema(contexto: Context, qual: Transferencia, soSemCobranca: Boolean): Boolean = agenda(contexto).schedule(
         JobInfo.Builder(qual.numero, ComponentName(contexto, ServicoDeDownload::class.java)).setUserInitiated(true).setPersisted(true)
             .setRequiredNetworkType(if (soSemCobranca) JobInfo.NETWORK_TYPE_UNMETERED else JobInfo.NETWORK_TYPE_ANY)
@@ -100,7 +94,6 @@ object SegundoPlano {
     private fun agenda(contexto: Context) = contexto.getSystemService(JobScheduler::class.java)
 }
 
-@RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 class ServicoDeDownload : JobService() {
     private val paradas = ConcurrentHashMap<Int, AtomicBoolean>()
 

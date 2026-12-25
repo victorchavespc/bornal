@@ -199,8 +199,7 @@ class LeBiblioteca {
             assertEquals(1, chegadas.get())
             escrever(0, "red")
             tocar("Rede")
-            // O navegador embutido que vem no Android 10 não deixa tirar voz e vídeo da página: nele o app não roda código nenhum.
-            ver(if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) "Tentativas feitas" else "Código parado")
+            ver("Tentativas feitas")
             SystemClock.sleep(8_000)
             fotografar("64-tentou-sair")
             assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())
@@ -565,21 +564,6 @@ class RestauraDados {
     }
 }
 
-/** Android 10 e 11 sempre pedem confirmação: a pessoa toca no app e depois no aviso do sistema. */
-@RunWith(AndroidJUnit4::class)
-class ConfirmaAtualizacao {
-    @Test fun comUmToque() = Robo().run {
-        abrir()
-        tocar("Atualizar agora")
-        val instalar = By.res("android:id/button1")
-        assertTrue("o sistema não pediu a confirmação", aparelho.wait(Until.hasObject(instalar), 30_000))
-        fotografar("12-confirmar")
-        aparelho.findObject(instalar).click()
-        aparelho.waitForIdle()
-        Unit
-    }
-}
-
 /** Pede um mapa e a versão nova, perde a internet, fecha o app e apaga a tela. Quem devolve a internet e confere se tudo chega é emulador.sh. */
 @RunWith(AndroidJUnit4::class)
 class PedeDownloadEFecha {
@@ -596,7 +580,7 @@ class PedeDownloadEFecha {
         tocar("Espírito Santo")
         comecarABaixar("Baixar ruas, lugares", "ruas-es")
         cortarAInternet()
-        // Do Android 13 em diante, o app pede para mostrar o andamento nos avisos.
+        // O app pede para mostrar o andamento nos avisos.
         permitir()
         fotografar("97-baixando-mapa")
         voltar()

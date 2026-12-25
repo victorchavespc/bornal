@@ -2,7 +2,6 @@ package io.github.victorchavespc.bornal.ia
 
 import android.app.ActivityManager
 import android.content.Context
-import android.os.Process
 import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
@@ -40,9 +39,4 @@ class Modelos(contexto: Context, armazenamento: Armazenamento, private val ajust
     }.distinctUntilChanged().flowOn(Dispatchers.IO).stateIn(escopo, SharingStarted.Eagerly, null)
 
     fun escolher(modelo: Modelo) = ajustes.mudarModeloDaIa(modelo.caminho)
-
-    companion object {
-        /** A biblioteca da IA só existe em 64 bits: nos outros aparelhos a aba nem aparece. */
-        val possivel: Boolean get() = Process.is64Bit()
-    }
 }

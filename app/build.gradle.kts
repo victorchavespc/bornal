@@ -22,12 +22,12 @@ android {
 
     defaultConfig {
         applicationId = "io.github.victorchavespc.bornal"
-        minSdk = 29
+        minSdk = 35
         targetSdk = 37
         // Na publicação, o Actions passa um número maior que o da última versão.
         versionCode = (findProperty("bornal.versionCode") as String?)?.toInt() ?: 1
         versionName = versao.getProperty("nome")
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        ndk { abiFilters += "arm64-v8a" }
     }
 
     signingConfigs {
@@ -74,8 +74,6 @@ android {
 
     packaging {
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        // A IA só existe em 64 bits (Modelos.possivel): nos aparelhos de 32 estes arquivos seriam peso morto.
-        jniLibs.excludes += "lib/armeabi-v7a/lib{LiteRt,LiteRtClGlAccelerator,litert_jni}.so"
     }
 
     // O livro de prova é o mesmo dos testes do nucleo.

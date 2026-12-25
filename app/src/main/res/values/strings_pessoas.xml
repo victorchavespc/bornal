@@ -21,7 +21,6 @@
         <item quantity="other">%d Bornais ao alcance</item>
     </plurals>
     <string name="conversas_sem_permissao">Sem a permissão de aparelhos por perto, a conversa só funciona na mesma rede Wi-Fi.</string>
-    <string name="conversas_sem_permissao_antiga">Neste Android, o Bluetooth por perto exige a permissão de localização. Sem ela, a conversa só funciona na mesma rede Wi-Fi.</string>
     <string name="conversas_bluetooth_desligado">O Bluetooth está desligado. Sem ele, a conversa só funciona na mesma rede Wi-Fi.</string>
     <string name="conversas_sem_bluetooth">Este aparelho não tem o Bluetooth necessário: a conversa funciona só na mesma rede Wi-Fi ou no ponto de acesso de alguém.</string>
     <string name="conversas_sem_rede">Também sem Wi-Fi agora: ninguém consegue alcançar este celular.</string>
@@ -153,7 +152,6 @@
     <string name="sinal_acabou">Parei de pedir socorro.</string>
     <string name="sinal_radio_desligado">Ligue o Bluetooth para pedir e ouvir socorro.</string>
     <string name="sinal_radio_sem_permissao">Libere os aparelhos por perto para pedir e ouvir socorro por Bluetooth.</string>
-    <string name="sinal_radio_sem_permissao_antiga">Neste Android, pedir e ouvir socorro por Bluetooth exige a permissão de localização.</string>
     <string name="sinal_sem_radio">Este aparelho não tem o Bluetooth necessário. Use a lanterna e o apito.</string>
     <string name="sinal_marcador">Pedido de socorro</string>
 

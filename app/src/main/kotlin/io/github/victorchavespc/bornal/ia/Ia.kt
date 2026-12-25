@@ -200,7 +200,6 @@ class Ia(
     }
 
     private fun caiu(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return true
         val ultima = runCatching { contexto.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(contexto.packageName, 0, 1).firstOrNull() }.getOrNull() ?: return false
         return ultima.reason == ApplicationExitInfo.REASON_CRASH_NATIVE || ultima.reason == ApplicationExitInfo.REASON_ANR
     }

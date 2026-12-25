@@ -18,7 +18,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O SDK é baixado direto do Google em `scripts/ambiente.sh`: o sdkmanager levava 2 minutos e envia estatísticas.
 - FAT32 é detectado pedindo ao disco um arquivo de 4 GB vazio: o Android não informa o formato ao app.
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
-- Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android 10, sem biblioteca extra.
+- Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android, sem biblioteca extra.
 - Só publica com a prova, deixada por cada emulador, de que os testes de atualização rodaram até o fim naquele commit: trabalho verde sozinho não basta.
 - Segredo criado com a rodada em andamento não vale para ela: basta repetir só o trabalho `publicar`.
 - O segredo ASSINATURA leva um código de conferência: texto cortado ao copiar no celular é detectado antes de publicar.
@@ -89,8 +89,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O tempo de abertura no emulador varia com a máquina da nuvem (o mesmo código do app deu de 1,2 a 2,0 segundos no Android 17): só a medida no S26 decide a meta de 2 segundos.
 - O cartão do caminho já nasce do tamanho final enquanto calcula: antes ele crescia, e quem tocava em "De bicicleta" nessa hora acertava outro lugar.
 - O robô dos testes espera a janela ter o foco antes de "voltar" e o pedido de permissão poder ser lido: com a máquina da nuvem ocupada, o Android descarta ou atrasa os dois.
-- Download pedido pela pessoa usa o trabalho "iniciado pelo usuário" do Android 14 em diante (`tarefa/SegundoPlano.kt`): o WorkManager não o oferece, e só ele resiste à tela apagada, ao app fechado e à queda de rede. Antes do 14, serviço com aviso fixo; no 12 e no 13, uma queda longa de rede com o app fechado pode esperar a pessoa abrir o app.
-- Ao baixar mapa, livro ou versão nova, o app pede a permissão de avisos (Android 13 em diante): sem ela, o download com o app fechado segue, mas invisível.
+- Download pedido pela pessoa usa o trabalho "iniciado pelo usuário" do Android (`tarefa/SegundoPlano.kt`): o WorkManager não o oferece, e só ele resiste à tela apagada, ao app fechado e à queda de rede.
+- Ao baixar mapa, livro ou versão nova, o app pede a permissão de avisos: sem ela, o download com o app fechado segue, mas invisível.
 - A assinatura da versão nova é conferida assim que ela chega, e não só na hora de instalar: o app não diz "pronta" para um arquivo que não vai entrar.
 - A pasta é relida toda vez que uma tela do app aparece, e não só quando ele volta do zero: reaberto depressa, um livro recém-chegado ficava fora da busca.
 - O pedaço já baixado de uma versão mais nova é guardado entre aberturas: antes, o app o apagava ao abrir e recomeçava do zero.
@@ -108,9 +108,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Arquivo da própria pessoa que mudou junto com a data de gravação foi editado; mudou sem a data, se estragou.
 - O Ensaio fecha a internet na única classe que dá acesso a ela (`Conexao`) e confere pelo contador do Android que nada passou.
 - Cofre: cada documento é um arquivo cifrado com a Tink, e a chave é sorteada e protegida pela senha própria do cofre. A digital solta uma cópia da chave guardada no Keystore; cadastrar outra digital a inutiliza.
-- O cofre se fecha 1 minuto depois de a pessoa sair do app (5, se foi escolher um arquivo). Documento aberto fica só na memória; no Android 10, o leitor de PDF exige um arquivo temporário, apagado assim que é aberto.
+- O cofre se fecha 1 minuto depois de a pessoa sair do app (5, se foi escolher um arquivo). Documento aberto fica só na memória.
 - Gravar o mesmo arquivo por dois lados ao mesmo tempo vira fila, na classe única de acesso: os dois usavam o mesmo temporário, um tirava o do outro, e a lista de mapas acusava falta de internet.
 - Baixar outros estados é um botão redondo na tela Mapa: com um estado na pasta, o cartão que oferecia mapas some.
+- Android 15 em diante e só 64 bits, a pedido do usuário (25/12/2026): menos código para o que ele não usa, APK 8 MB menor e um jeito do Android 15 de o app já chegar acelerado. Celular mais antigo que receber o app por "Passar adiante" não consegue instalar, e a tela avisa.
 
 ## Fase 0: base
 | Função | Situação |
@@ -119,8 +120,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | pronto: segredo criado e conferido no Actions ao publicar a 0.1.1 |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
-| Actions: emulador em modo avião, Android 10 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
-| Teste de atualização por cima da versão anterior | pronto: passou no Android 10 e no 17, inclusive com o app se trocando sozinho |
+| Actions: emulador em modo avião, Android 15 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
+| Teste de atualização por cima da versão anterior | pronto: passa no Android 15 e no 17, inclusive com o app se trocando sozinho |
 | Release com APK assinado, versao.json, SHA-256 e novidades | pronto: 0.1.1 publicada; baixada de fora, com SHA-256, tamanho e certificado conferidos |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; adiado pelo usuário; pode ser preciso quando a regra alcançar APK instalado direto |
 | Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |

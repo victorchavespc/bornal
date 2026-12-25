@@ -2,7 +2,6 @@ package io.github.victorchavespc.bornal.autonomia
 
 import android.content.Context
 import android.net.Uri
-import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.system.Os
@@ -192,24 +191,14 @@ class CofreDoApp(
 
     /** Um arquivo que nunca aparece em pasta nenhuma e some quando é fechado. */
     private fun semRastro(conteudo: InputStream): ParcelFileDescriptor {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val memoria = Os.memfd_create("documento", 0)
-            try {
-                // Sem fechar a saída: ela é dona do mesmo arquivo que o leitor vai usar.
-                conteudo.copyTo(FileOutputStream(memoria))
-                Os.lseek(memoria, 0, OsConstants.SEEK_SET)
-                return ParcelFileDescriptor.dup(memoria)
-            } finally {
-                Os.close(memoria)
-            }
-        }
-        // No Android 10, o arquivo perde o nome assim que é aberto: ninguém mais o acha, e o espaço volta quando o leitor fecha.
-        val temporarios = RaizSegura(File(contexto.cacheDir, "cofre").apply { mkdirs() })
+        val memoria = Os.memfd_create("documento", 0)
         try {
-            temporarios.gravar(TEMPORARIO) { conteudo.copyTo(it) }
-            return ParcelFileDescriptor.open(temporarios.resolver(TEMPORARIO), ParcelFileDescriptor.MODE_READ_ONLY)
+            // Sem fechar a saída: ela é dona do mesmo arquivo que o leitor vai usar.
+            conteudo.copyTo(FileOutputStream(memoria))
+            Os.lseek(memoria, 0, OsConstants.SEEK_SET)
+            return ParcelFileDescriptor.dup(memoria)
         } finally {
-            temporarios.apagar(TEMPORARIO)
+            Os.close(memoria)
         }
     }
 
@@ -316,7 +305,6 @@ class CofreDoApp(
         private const val MAIOR_NA_MEMORIA = 64 shl 20
         private const val FOLGA = 60_000L
         private const val FOLGA_LONGA = 5 * 60_000L
-        private const val TEMPORARIO = "documento"
         private const val PASTA = "pasta"
         private const val PASTA_DA_DIGITAL = "pasta_da_digital"
         private const val CHAVE = "chave"

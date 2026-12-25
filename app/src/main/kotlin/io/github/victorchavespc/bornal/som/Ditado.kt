@@ -2,15 +2,12 @@ package io.github.victorchavespc.bornal.som
 
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
-import androidx.annotation.RequiresApi
 
 /** Escreve o que a pessoa fala, uma frase por vez, com o reconhecimento do próprio aparelho. Nada sai do celular. */
-@RequiresApi(Build.VERSION_CODES.S)
 class Ditado(private val contexto: Context, private val aoOuvir: (texto: String, pronto: Boolean) -> Unit, private val aoFalhar: (Motivo) -> Unit) {
     enum class Motivo { NAO_OUVI, SEM_IDIOMA, FALHOU }
 

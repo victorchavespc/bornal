@@ -227,7 +227,7 @@ class LivroNoLeitorDeTela {
     private companion object { const val ABERTURAS = 12 }
 }
 
-/** Uma vez, no Android 17, o "voltar" dado logo depois de fechar a pergunta do link de fora se perdeu. Só repetindo se vê: o registro de teclas do Android diz quem ficou com ela. */
+/** O "voltar" dado logo depois de fechar a pergunta do link de fora volta uma página, sempre. Só repetindo se vê: o registro de teclas do Android diz quem ficou com ele. */
 @RunWith(AndroidJUnit4::class)
 class VoltaNoLivro {
     @Test fun voltarDepoisDaPerguntaNuncaSePerde() = Robo().run {
@@ -249,46 +249,6 @@ class VoltaNoLivro {
         assertEquals("Vezes em que o voltar se perdeu", emptyList<Int>(), perdidos)
     }
 }
-
-/** Passageiros, para achar o que faz o "voltar" se perder: a procura na página, a troca de noite e dia, ou as duas. */
-private fun Robo.repetirOVoltar(vezes: Int, procura: Boolean, noite: Boolean) {
-    abrir()
-    ver("Arquivos conferidos")
-    tocar("Biblioteca")
-    tocar("Livro de prova")
-    tocar("Abrir a página inicial")
-    val inicio = android.os.SystemClock.uptimeMillis()
-    val perdidos = (1..vezes).filter {
-        if (android.os.SystemClock.uptimeMillis() - inicio > 520_000) return@filter false
-        android.util.Log.i("BornalVoltar", "== volta $it")
-        ver("Ferva a água.")
-        if (procura) { tocar("Procurar na página"); escrever(0, "ferva"); ver("1 de 1"); tocar("Fechar") }
-        tocar("Ir ao abrigo")
-        ver("Folhas secas.")
-        if (noite) { noEscuro { ver("Folhas secas.") }; ver("Folhas secas.") }
-        tocar("Link de fora")
-        ver("https://example.com/fora")
-        cancelar()
-        voltar()
-        val voltou = apareceu("Ferva a água.")
-        if (!voltou) {
-            android.util.Log.w("BornalVoltar", "PERDIDO na volta $it")
-            anotarTeclas("voltar $it"); voltar()
-            android.util.Log.w("BornalVoltar", "de novo: ${apareceu("Ferva a água.")}")
-        }
-        !voltou
-    }
-    assertEquals("Vezes em que o voltar se perdeu", emptyList<Int>(), perdidos)
-}
-
-@RunWith(AndroidJUnit4::class)
-class VoltaComProcura { @Test fun repete() = Robo().repetirOVoltar(20, procura = true, noite = false) }
-
-@RunWith(AndroidJUnit4::class)
-class VoltaComNoite { @Test fun repete() = Robo().repetirOVoltar(20, procura = false, noite = true) }
-
-@RunWith(AndroidJUnit4::class)
-class VoltaComTudo { @Test fun repete() = Robo().repetirOVoltar(20, procura = true, noite = true) }
 
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
@@ -316,7 +276,7 @@ class LeBiblioteca {
         tocar("Procurar na página")
         escrever(0, "ferva")
         ver("1 de 1")
-        tocar("Fechar")
+        fecharProcura("Procurar na página")
         tocar("Ir ao abrigo")
         ver("Folhas secas.")
         verPagina(PAPEL_DE_DIA, TINTA_DE_DIA)
@@ -346,7 +306,7 @@ class LeBiblioteca {
         escrever(0, "gerador")
         ver("1 página com este texto")
         verPalavraNoPdf("65-pdf-achado")
-        tocar("Fechar")
+        fecharProcura("Procurar no PDF")
         voltar()
         tocar("projeto.zip")
         tocar("fonte")

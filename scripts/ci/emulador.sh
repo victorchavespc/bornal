@@ -184,7 +184,6 @@ biblioteca() {
   testar LeBiblioteca
   testar LivroNoLeitorDeTela
   testar VoltaNoLivro
-  if curta; then testar VoltaComTudo; testar VoltaComNoite; testar VoltaComProcura; fi
 }
 
 mapas() {

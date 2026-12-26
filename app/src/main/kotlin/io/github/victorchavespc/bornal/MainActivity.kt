@@ -37,8 +37,6 @@ class BotoesDeVolume {
 val LocalBotoesDeVolume = staticCompositionLocalOf { BotoesDeVolume() }
 
 class MainActivity : Janela() {
-    private var criada = false
-    override fun getOnBackInvokedDispatcher(): android.window.OnBackInvokedDispatcher = super.getOnBackInvokedDispatcher().let { if (criada) Espia(it) { navigationEventDispatcher } else it }
     /** Tela pedida por um aviso, até o app abri-la. */
     private val pedida = MutableStateFlow<String?>(null)
 
@@ -47,7 +45,6 @@ class MainActivity : Janela() {
     override fun onCreate(savedInstanceState: Bundle?) {
         if (savedInstanceState == null) ler(intent)
         super.onCreate(savedInstanceState)
-        criada = true
     }
 
     override fun onNewIntent(pedido: Intent) { super.onNewIntent(pedido); ler(pedido) }

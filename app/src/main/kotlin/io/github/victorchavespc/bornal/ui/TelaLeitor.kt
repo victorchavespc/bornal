@@ -12,6 +12,7 @@ import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeProvider
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
@@ -216,23 +217,31 @@ private object SemSaida {
 }
 
 /**
- * A página só se mostra ao leitor de tela depois de pronta. O navegador que vem com o Android 15 guarda cópia de cada pedaço que lhe perguntam:
- * o parágrafo consultado antes de as palavras chegarem ficava mudo para sempre, com a página perfeita na tela.
+ * A página só se mostra ao leitor de tela depois de pronta. O navegador embutido só monta a lista do que há nela quando alguém a pede,
+ * e o que vem com o Android 15 guarda cópia de cada pedaço que entrega: quem perguntava no meio da montagem recebia a página sem as palavras,
+ * e assim ela ficava, perfeita na tela e muda. Aqui a lista é pedida assim que a página começa a chegar, e entregue só no fim.
  */
 private class Folha(contexto: Context) : WebView(contexto) {
+    private val acessibilidade = contexto.getSystemService(AccessibilityManager::class.java)
+    private var pedida = false
     private var pronta = false
     private val mostrar = Runnable { pronta = true; parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) }
 
-    fun chegando() { pronta = false; mostrarEm(PRAZO) }
+    fun chegando() { pronta = false; if (acessibilidade.isEnabled) getAccessibilityNodeProvider(); mostrarEm(PRAZO) }
 
-    /** Chegou, mas falta desenhar, e a lista do que há na página vai atrás do desenho. */
+    /** Chegou, mas falta desenhar, e a lista vai atrás do desenho. */
     fun chegou() = postVisualStateCallback(0, object : VisualStateCallback() {
         override fun onComplete(pedido: Long) { if (!pronta) mostrarEm(FOLGA) }
     })
 
     private fun mostrarEm(prazo: Long) { removeCallbacks(mostrar); postDelayed(mostrar, prazo) }
 
-    override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? = if (pronta) super.getAccessibilityNodeProvider() else null
+    override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? {
+        val lista = super.getAccessibilityNodeProvider()
+        // Leitor de tela ligado com a página já aberta: a montagem começa só agora.
+        if (!pedida) { pedida = true; if (pronta) { pronta = false; mostrarEm(FOLGA) } }
+        return lista.takeIf { pronta }
+    }
 
     override fun destroy() { removeCallbacks(mostrar); super.destroy() }
 

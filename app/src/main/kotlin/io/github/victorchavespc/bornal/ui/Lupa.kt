@@ -8,9 +8,9 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.calculateCentroid
 import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberScrollable2DState
 import androidx.compose.foundation.gestures.scrollable2D
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -27,18 +27,24 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.GraphicsLayerScope
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
+import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.pow
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
  * O aumento de uma folha ou de uma figura: com dois dedos, com dois toques e, já aumentada, arrastando para qualquer lado.
+ * Com uma mão só, dois toques sem soltar o segundo: o polegar para baixo aproxima, e para cima afasta.
  * O ponto que está debaixo dos dedos continua debaixo deles. Só o desenho estica: nada é medido nem desenhado de novo a cada passo.
  *
  * Com [lista], são folhas uma embaixo da outra: para o lado a folha anda, e para baixo quem rola é a lista.
@@ -130,9 +136,33 @@ fun Modifier.comLupa(lupa: Lupa): Modifier {
                 } while (evento.changes.any { it.pressed })
             }
         }
-        .pointerInput(lupa) { detectTapGestures(onDoubleTap = { onde -> lupa.andando = escopo.launch { lupa.alternar(onde) } }) }
+        .pointerInput(lupa) { awaitEachGesture { segundoToque(lupa) { onde -> lupa.andando = escopo.launch { lupa.alternar(onde) } } } }
         .scrollable2D(arrastar, enabled = aumentada)
 }
+
+private suspend fun AwaitPointerEventScope.segundoToque(lupa: Lupa, alternar: (Offset) -> Unit) {
+    awaitFirstDown()
+    val solto = waitForUpOrCancellation() ?: return
+    val segundo = withTimeoutOrNull(viewConfiguration.doubleTapTimeoutMillis) {
+        var dedo: PointerInputChange
+        do dedo = awaitFirstDown(pass = PointerEventPass.Initial) while (dedo.uptimeMillis - solto.uptimeMillis < viewConfiguration.doubleTapMinTimeMillis)
+        dedo
+    } ?: return
+    val antes = lupa.escala
+    var andou = false
+    while (true) {
+        val evento = awaitPointerEvent(PointerEventPass.Initial)
+        val dedo = evento.changes.singleOrNull() ?: return
+        val desceu = dedo.position.y - segundo.position.y
+        andou = andou || abs(desceu) > viewConfiguration.touchSlop
+        if (andou) lupa.mexer(antes * 2f.pow(desceu / DOBRAR.toPx()), segundo.position)
+        dedo.consume()
+        if (!dedo.pressed) { if (!andou) alternar(segundo.position); return }
+    }
+}
+
+/** Quanto o polegar desce para dobrar o tamanho. */
+private val DOBRAR = 100.dp
 
 /** A lista por baixo da [lupa]: aumentada, cabe menos folha de cada vez, e ela mede só a altura que aparece. */
 fun Modifier.listaNaLupa(lupa: Lupa): Modifier = layout { lista, limites ->

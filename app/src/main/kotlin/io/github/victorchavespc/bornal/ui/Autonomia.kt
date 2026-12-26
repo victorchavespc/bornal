@@ -286,7 +286,7 @@ private fun UsarDocumento(id: String, voltar: () -> Unit) {
     when (deAgora) {
         null -> TelaLivre(documento.nome, voltar) { Abrindo() }
         Conteudo.SemLeitor -> TelaSemLeitor(documento, voltar, acoes)
-        is Conteudo.Pdf -> TelaPdf(documento.nome, deAgora.pdf, 0, voltar, botoes)
+        is Conteudo.Pdf -> TelaPdf(documento.nome, deAgora.pdf, 0, voltar, acoes = botoes)
         is Conteudo.Imagem -> TelaImagem(documento.nome, deAgora.bytes, voltar, botoes)
         is Conteudo.Texto -> TelaTexto(documento.nome, deAgora.texto, null, 0, false, 100, voltar, botoes)
     }

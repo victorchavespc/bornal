@@ -1,6 +1,6 @@
 # Privacidade no Bornal
 
-Vale a partir de 25 de dezembro de 2026.
+Vale a partir de 26 de dezembro de 2026.
 
 ## Resumo
 O Bornal não tem conta, anúncio nem rastreamento. O que você escreve fica no seu celular. Quem faz o Bornal não recebe nenhum dado seu e não tem servidor para isso.
@@ -8,7 +8,7 @@ O Bornal não tem conta, anúncio nem rastreamento. O que você escreve fica no 
 ## O que fica guardado no celular
 Notas, fichas médicas, contatos, lugares, trilhas, desenhos no mapa, posição da família, conversas, perguntas à IA, itens do kit, plano e documentos.
 Tudo isso fica cifrado, com a chave no cofre do próprio Android. Os documentos do cofre têm ainda uma senha sua.
-Os ajustes do aplicativo, como aparência e cronômetros, ficam na área interna, sem cifra.
+Os ajustes do aplicativo, como aparência e cronômetros, e a página em que você parou em cada PDF, sem o nome do arquivo, ficam na área interna, sem cifra.
 Nada vai para o backup do Google nem para a troca de aparelho do Android.
 
 ## A cópia da pasta Bornal

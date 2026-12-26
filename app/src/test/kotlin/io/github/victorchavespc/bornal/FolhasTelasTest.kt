@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.TouchInjectionScope
 import androidx.compose.ui.test.center
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -143,6 +144,19 @@ class FolhasTelasTest {
         regra.waitForIdle(); assertTrue("parou na $paginaAtual", paginaAtual > 4)
     }
 
+    @Test fun comUmaMaoSo() {
+        mostrar("pdf-uma-mao-antes") { TelaPdf("Manual do posto.pdf", manual, 3, {}) }
+        val onde = Offset(telaInteira.width * 0.7f, telaInteira.height * 0.5f); val debaixo = folha(4).debaixoDe(onde)
+        // Dois toques sem soltar o segundo, e o polegar desce 100 dp: dobra, em volta de onde ele tocou.
+        val cemDp = 100 * 450f / 160
+        lista().performTouchInput { click(onde); advanceEventTime(100); down(onde); repeat(20) { moveBy(Offset(0f, cemDp / 20)) }; up() }
+        parar(); folha(4).run { assertEquals(telaInteira.width * 2f, naTela(1f, 0f).x - naTela(0f, 0f).x, 3f); parecido(onde, localToWindow(debaixo)) }
+        // Subindo além do começo, a folha volta a caber na tela, e a lista não rolou com nada disso.
+        lista().performTouchInput { click(onde); advanceEventTime(100); down(onde); repeat(20) { moveBy(Offset(0f, -cemDp / 5)) }; up() }
+        parar(); folha(4).run { assertEquals(0f, naTela(0f, 0f).x, 1f); assertEquals(telaInteira.width.toFloat(), naTela(1f, 0f).x, 1f) }
+        assertEquals(4, paginaAtual)
+    }
+
     /** A plaquinha do número da página fica bem onde o polegar cai. */
     @Test fun arrastarPelaPlaquinhaTambemRola() {
         mostrar("pdf-plaquinha") { TelaPdf("Manual do posto.pdf", manual, 3, {}) }
@@ -183,6 +197,13 @@ class FolhasTelasTest {
         // Parada, ela se recolhe sozinha.
         regra.mainClock.advanceTimeBy(4_000); regra.onNodeWithContentDescription("Ir para outra página").assertDoesNotExist()
         regra.mainClock.autoAdvance = true
+    }
+
+    @Test fun lembraAPaginaEmQueParou() {
+        val paradas = mutableListOf<Int>()
+        vitrine.mostrar { TelaPdf("Manual do posto.pdf", manual, 7, {}, paradas::add) }
+        parar(); assertEquals(emptyList<Int>(), paradas) // Passar por uma página não é parar nela.
+        regra.mainClock.advanceTimeBy(1_000); regra.waitForIdle(); assertEquals(listOf(8), paradas)
     }
 
     @Test fun slidesDeitados() {

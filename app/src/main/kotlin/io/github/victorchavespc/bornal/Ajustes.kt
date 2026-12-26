@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.core.content.edit
 import io.github.victorchavespc.bornal.nucleo.Capital
 import io.github.victorchavespc.bornal.ui.Aparencia
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -66,6 +67,15 @@ class Ajustes(contexto: Context) {
     /** Tamanho da letra nos livros, em porcentagem; zero enquanto a pessoa não muda. */
     var letraDosLivros by Numero("letra_dos_livros")
 
+    /** Em que página a pessoa parou em cada PDF. No lugar do nome do arquivo, que pode ser particular, fica um código tirado dele. */
+    private var paginasDosPdfs by Texto("paginas_dos_pdfs")
+    private fun codigo(arquivo: String) = "${UUID.nameUUIDFromBytes(arquivo.toByteArray())}="
+    fun paginaDoPdf(arquivo: String): Int = paginasDosPdfs.orEmpty().split(' ').firstOrNull { it.startsWith(codigo(arquivo)) }?.substringAfter('=')?.toIntOrNull() ?: 1
+    fun pararNoPdf(arquivo: String, pagina: Int) {
+        val outros = paginasDosPdfs.orEmpty().split(' ').filter { it.isNotEmpty() && !it.startsWith(codigo(arquivo)) }
+        paginasDosPdfs = (outros + (codigo(arquivo) + pagina)).takeLast(PDFS_LEMBRADOS).joinToString(" ")
+    }
+
     /** A pessoa ligou a conversa por perto. Fica ligada até ela desligar. */
     var conversaLigada by Logico("conversa_ligada")
 
@@ -107,6 +117,8 @@ class Ajustes(contexto: Context) {
     var repeticoesCopia by Numero("copia_repeticoes")
     var copiaFeitaEm by Numero("copia_feita_em")
     var dispensouRestauracao by Texto("dispensou_restauracao")
+
+    private companion object { const val PDFS_LEMBRADOS = 200 }
 
     private inner class Logico(val nome: String) {
         operator fun getValue(alvo: Any?, p: kotlin.reflect.KProperty<*>) = guardado.getBoolean(nome, false)

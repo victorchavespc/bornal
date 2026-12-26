@@ -286,7 +286,11 @@ private fun UsarArquivo(origem: Origem, lugar: Int, voltar: () -> Unit, abrir: (
         Aberto.Falhou -> TelaLivre(nome, voltar) { SemConteudo(stringResource(R.string.arquivo_falhou)) }
         Aberto.Desconhecido -> TelaLivre(nome, voltar, guardar) { SemConteudo(stringResource(R.string.arquivo_desconhecido)) }
         Aberto.Livro -> UsarLivro(origem.arquivo, voltar, abrir)
-        is Aberto.Pdf -> TelaPdf(nome, atual.pdf, (lugar - 1).coerceAtLeast(0), voltar, guardar)
+        is Aberto.Pdf -> {
+            // Quem vem de uma busca ou de uma resposta vai à página dela; quem só abre o arquivo volta à que estava lendo.
+            val chave = "${origem.arquivo}\n${origem.dentro}"
+            TelaPdf(nome, atual.pdf, (if (lugar > 0) lugar else remember { servicos.ajustes.paginaDoPdf(chave) }) - 1, voltar, { servicos.ajustes.pararNoPdf(chave, it) }, guardar)
+        }
         is Aberto.Imagem -> TelaImagem(nome, atual.conteudo, voltar, guardar)
         is Aberto.Pagina -> Leitor(nome, atual.primeira, { atual.paginas }, voltar, { abrir(rotaDoArquivo(origem.arquivo, it)) })
         is Aberto.Texto -> TelaTexto(

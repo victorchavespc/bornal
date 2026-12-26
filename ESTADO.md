@@ -156,6 +156,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O robô põe o widget na tela inicial do Android, no claro e no escuro, e toca nele: quem desenha o widget é outro programa, que só aceita parte das peças.
 - PDF e figura usam a mesma `Lupa`: o ponto debaixo dos dedos não foge, dois toques aumentam e voltam, e só o desenho estica durante o gesto. A folha ocupa a largura da tela: antes tinha 400 dp fixos, e no S26, com 384, ficaria cortada.
 - De perto, o PDF é desenhado de novo só no pedaço à vista, no tamanho em que aparece: a folha inteira nítida em 8 vezes não caberia na memória. A palavra procurada sai marcada na folha, e a busca começa pela página aberta.
+- Com uma mão só: dois toques sem soltar o segundo, e o polegar aproxima e afasta, como no mapa. O PDF reabre na página em que a pessoa parou; o ajuste guarda um código no lugar do nome do arquivo, que pode ser particular, e no cofre não guarda nada.
 - Foto e figura abrem com o `ImageDecoder`, fora da linha que desenha a tela: ele vira a foto para o lado em que a câmera a tirou, o que o leitor antigo ignorava. Acima de 16 milhões de pontos, a figura é reduzida na leitura.
 - O leitor de páginas diz ao Android que ocupa a tela toda: sem isso ele informa altura zero à página, e à noite o que sobrava abaixo de um texto curto ficava branco.
 - O robô renova a cópia da tela que o Android guarda: página de livro nem sempre avisa que mudou, e ele procurava numa tela velha.

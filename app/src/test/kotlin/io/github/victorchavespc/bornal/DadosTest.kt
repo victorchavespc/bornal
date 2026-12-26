@@ -15,6 +15,8 @@ import io.github.victorchavespc.bornal.dados.Nota
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.nucleo.SenhaOuArquivoInvalido
 import io.github.victorchavespc.bornal.pasta.Armazenamento
+import java.io.File
+import kotlin.experimental.xor
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -26,8 +28,6 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.io.File
-import kotlin.experimental.xor
 
 /** Cifra de mentira, uma por aparelho: a chave real do Keystore só existe em celular ou emulador. */
 internal class CofreDeTeste(private val chave: Byte) : Cofre {
@@ -109,6 +109,19 @@ class DadosTest {
         assertFalse(estado.pastaUnica)
         assertTrue(estado.pasta.arquivos.raiz.path.startsWith(contexto.filesDir.canonicalPath))
         assertTrue(estado.pasta.arquivos.existe("LEIA-ME.txt"))
+    }
+
+    @Test fun lembraAPaginaDeCadaPdfSemGuardarONome() {
+        limparAjustes()
+        val ajustes = Ajustes(contexto)
+        assertEquals(1, ajustes.paginaDoPdf("biblioteca/exame.pdf"))
+        ajustes.pararNoPdf("biblioteca/exame.pdf", 57); ajustes.pararNoPdf("biblioteca/manual.pdf", 3); ajustes.pararNoPdf("biblioteca/exame.pdf", 58)
+        assertEquals(58, Ajustes(contexto).paginaDoPdf("biblioteca/exame.pdf")); assertEquals(3, ajustes.paginaDoPdf("biblioteca/manual.pdf"))
+        assertFalse(contexto.getSharedPreferences("ajustes", 0).all.toString().contains("exame"))
+        // Só os mais recentes ficam.
+        repeat(200) { ajustes.pararNoPdf("outro$it", 2) }
+        assertEquals(1, ajustes.paginaDoPdf("biblioteca/exame.pdf")); assertEquals(2, ajustes.paginaDoPdf("outro199"))
+        limparAjustes()
     }
 
     @Test fun explicaPorQueNaoInstalou() {

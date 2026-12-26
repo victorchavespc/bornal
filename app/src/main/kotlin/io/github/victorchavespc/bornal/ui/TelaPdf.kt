@@ -157,11 +157,14 @@ private const val PARADA = 180L
 /** Milissegundos até a régua das páginas se recolher sozinha. */
 private const val RECOLHER = 3_000L
 
+/** Milissegundos numa página para ela valer como a que a pessoa está lendo. */
+private const val LENDO = 800L
+
 /** Com poucas folhas, rolar é mais rápido que a régua. */
 private const val POUCAS = 5
 
 @Composable
-fun TelaPdf(titulo: String, pdf: Folhas, primeira: Int, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}) {
+fun TelaPdf(titulo: String, pdf: Folhas, primeira: Int, aoVoltar: () -> Unit, aoParar: (pagina: Int) -> Unit = {}, acoes: @Composable RowScope.() -> Unit = {}) {
     val lista = rememberLazyListState(primeira.coerceIn(0, (pdf.paginas - 1).coerceAtLeast(0)))
     val lupa = remember(lista) { Lupa(lista) }
     var procurando by rememberSaveable { mutableStateOf(false) }
@@ -222,6 +225,7 @@ fun TelaPdf(titulo: String, pdf: Folhas, primeira: Int, aoVoltar: () -> Unit, ac
         }
         // A que mais aparece. Com várias inteiras na tela, a primeira delas.
         val atual by remember { derivedStateOf { lista.layoutInfo.run { visibleItemsInfo.maxByOrNull { minOf(it.offset + it.size, viewportEndOffset) - maxOf(it.offset, viewportStartOffset) }?.index ?: lista.firstVisibleItemIndex } + 1 } }
+        LaunchedEffect(atual) { delay(LENDO); aoParar(atual) }
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHighest).comLupa(lupa)) {
             val largura = constraints.maxWidth.toFloat()
             LazyColumn(

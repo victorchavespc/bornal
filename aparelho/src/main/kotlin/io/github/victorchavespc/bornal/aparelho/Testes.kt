@@ -250,6 +250,46 @@ class VoltaNoLivro {
     }
 }
 
+/** Passageiros, para achar o que faz o "voltar" se perder: a procura na página, a troca de noite e dia, ou as duas. */
+private fun Robo.repetirOVoltar(vezes: Int, procura: Boolean, noite: Boolean) {
+    abrir()
+    ver("Arquivos conferidos")
+    tocar("Biblioteca")
+    tocar("Livro de prova")
+    tocar("Abrir a página inicial")
+    val inicio = android.os.SystemClock.uptimeMillis()
+    val perdidos = (1..vezes).filter {
+        if (android.os.SystemClock.uptimeMillis() - inicio > 520_000) return@filter false
+        android.util.Log.i("BornalVoltar", "== volta $it")
+        ver("Ferva a água.")
+        if (procura) { tocar("Procurar na página"); escrever(0, "ferva"); ver("1 de 1"); tocar("Fechar") }
+        tocar("Ir ao abrigo")
+        ver("Folhas secas.")
+        if (noite) { noEscuro { ver("Folhas secas.") }; ver("Folhas secas.") }
+        tocar("Link de fora")
+        ver("https://example.com/fora")
+        cancelar()
+        voltar()
+        val voltou = apareceu("Ferva a água.")
+        if (!voltou) {
+            android.util.Log.w("BornalVoltar", "PERDIDO na volta $it")
+            anotarTeclas("voltar $it"); voltar()
+            android.util.Log.w("BornalVoltar", "de novo: ${apareceu("Ferva a água.")}")
+        }
+        !voltou
+    }
+    assertEquals("Vezes em que o voltar se perdeu", emptyList<Int>(), perdidos)
+}
+
+@RunWith(AndroidJUnit4::class)
+class VoltaComProcura { @Test fun repete() = Robo().repetirOVoltar(20, procura = true, noite = false) }
+
+@RunWith(AndroidJUnit4::class)
+class VoltaComNoite { @Test fun repete() = Robo().repetirOVoltar(20, procura = false, noite = true) }
+
+@RunWith(AndroidJUnit4::class)
+class VoltaComTudo { @Test fun repete() = Robo().repetirOVoltar(20, procura = true, noite = true) }
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {

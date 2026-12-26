@@ -95,8 +95,16 @@ class Robo {
 
     /** Desiste da pergunta e espera ela sair: um "voltar" dado antes disso só a fecharia de novo. */
     fun cancelar() {
+        esperarOFoco()
+        val pergunta = comOFoco()
         tocar("Cancelar")
         check(aparelho.wait(Until.gone(By.pkg(PACOTE).text("Cancelar")), 2 * ESPERA)) { "A pergunta não fechou" }
+        // Já fora da tela, a pergunta ainda fica com as teclas por um instante. O nome dela é o mesmo da janela do app: só o código que vem antes do nome diz que o foco saiu.
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        while (comOFoco().let { it == null || it == pergunta }) {
+            if (SystemClock.uptimeMillis() > fim) { Log.w("Robo", "O foco não saiu de: $pergunta"); return }
+            SystemClock.sleep(100)
+        }
     }
 
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */

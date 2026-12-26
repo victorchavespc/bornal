@@ -29,7 +29,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.LocalBotoesDeVolume
 import io.github.victorchavespc.bornal.nucleo.Comando
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
@@ -58,25 +57,25 @@ fun rotaDoGuia(id: String, parte: Int? = null) = "${Rota.GUIA}/$id" + parte?.let
 
 /** Triagem, passos, RCP e guias: as telas que funcionam também sem desbloquear o celular. */
 fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, sinal: Boolean = false, verSoro: ((TipoDeSoro) -> Unit)? = null) {
-    composable(Rota.SOCORRO) {
+    tela(Rota.SOCORRO) {
         val triagem = guias()?.triagem.orEmpty()
         TelaSocorro(triagem, voltar, LocalContext.current::discar, aoRcp = { abrir(Ferramenta.RCP.rota) }, aoOutroPais = { abrir(Ferramenta.TELEFONES.rota) }, aoSinal = { abrir(Ferramenta.SINAL_RADIO.rota) }.takeIf { sinal }) { i ->
             val unica = triagem[i].opcoes.singleOrNull()
             abrir(if (unica == null) "${Rota.SOCORRO}/$i" else "${Rota.PASSOS}/${unica.guia}")
         }
     }
-    composable("${Rota.SOCORRO}/{situacao}") { entrada ->
-        val situacao = guias()?.triagem?.getOrNull(entrada.arguments?.getString("situacao")?.toIntOrNull() ?: -1) ?: return@composable
+    tela("${Rota.SOCORRO}/{situacao}") { entrada ->
+        val situacao = guias()?.triagem?.getOrNull(entrada.arguments?.getString("situacao")?.toIntOrNull() ?: -1) ?: return@tela
         TelaOpcoes(situacao, voltar) { abrir(if (it.guia == Triagem.RCP) Ferramenta.RCP.rota else "${Rota.PASSOS}/${it.guia}") }
     }
-    composable("${Rota.PASSOS}/{guia}") { entrada ->
-        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+    tela("${Rota.PASSOS}/{guia}") { entrada ->
+        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@tela
         Passos(guia, voltar, abrirGuia = { abrir("${Rota.GUIA}/${guia.id}") }, abrirRcp = { abrir(Ferramenta.RCP.rota) }, verSoro = guia.soro(verSoro))
     }
-    composable(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
-    composable(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
-    composable("${Rota.GUIA}/{guia}?parte={parte}") { entrada ->
-        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@composable
+    tela(Ferramenta.RCP.rota) { Rcp(voltar) { abrir("${Rota.PASSOS}/${Triagem.RCP}") } }
+    tela(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
+    tela("${Rota.GUIA}/{guia}?parte={parte}") { entrada ->
+        val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@tela
         LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull()) { abrir("${Rota.PASSOS}/${guia.id}") }
     }
 }

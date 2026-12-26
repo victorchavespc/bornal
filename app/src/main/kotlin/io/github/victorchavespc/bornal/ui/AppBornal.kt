@@ -28,7 +28,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.BuildConfig
@@ -144,6 +143,7 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val entrada by navegacao.currentBackStackEntryAsState()
     val barra = remember { ControleDaBarra() }
     val origem = remember { CartaoDeOrigem() }
+    val passagem = remember { Passagem() }
     val paleta = LocalPaleta.current
     DisposableEffect(navegacao) {
         val ouvinte = NavController.OnDestinationChangedListener { _, destino, _ -> destino.route?.let { servicos.fluidez.foiPara(it) } }
@@ -152,18 +152,17 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     }
     LaunchedEffect(paleta) { delay(DEPOIS_DE_ABRIR); withContext(Dispatchers.Default) { FigurasDoMapa.de(paleta, contexto) } }
     Box(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
-        val aba = Aba.de(entrada?.destination?.route)
-        BarraDeAbas(aba, barra.recolhida && aba == Aba.MAPA, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
+        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, passagem, inicio, guias, voltar, abrir, abrirMapa) }
+        BarraDeAbas(Aba.de(entrada?.destination?.route), passagem, barra, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
     }
 }
 
 @Composable
-private fun Telas(navegacao: NavHostController, inicio: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
+private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
-    Palco(navegacao, inicio) {
-        composable(Rota.PREPARAR) {
+    Palco(navegacao, inicio, passagem) {
+        tela(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
         aba(Aba.KIT) { Inicio(guias, abrir, abrirMapa) }
@@ -177,40 +176,40 @@ private fun Telas(navegacao: NavHostController, inicio: String, guias: GuiasDoAp
         telasDaIa(voltar, abrir)
         telasDeSocorro({ guias }, voltar, abrir, sinal = true) { abrir(rotaDoSoro(it)) }
 
-        composable(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
-        composable(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }
-        composable(Ferramenta.APITO.rota) { UsarApito(voltar) }
-        composable(Ferramenta.MORSE.rota) { UsarMorse(voltar) }
-        composable(Ferramenta.BUSSOLA.rota) { UsarBussola(voltar) }
-        composable(Ferramenta.SOL.rota) { UsarSolELua(voltar) }
-        composable(Ferramenta.CEU.rota) { UsarCeu(voltar) }
-        composable(Ferramenta.AGUA.rota) { UsarAgua(voltar) { abrir("${Rota.GUIA}/tornar-potavel") } }
-        composable(Ferramenta.RAIO.rota) { UsarRaio(voltar) { abrir("${Rota.GUIA}/tempestade-e-raio") } }
-        composable(Ferramenta.BAROMETRO.rota) { UsarBarometro(voltar) }
-        composable(Ferramenta.NIVEL.rota) { UsarNivel(voltar) }
-        composable(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
-        composable(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }
+        tela(Ferramenta.RESPIRACAO.rota) { UsarRespiracao(voltar) }
+        tela(Ferramenta.LANTERNA.rota) { UsarLanterna(voltar) }
+        tela(Ferramenta.APITO.rota) { UsarApito(voltar) }
+        tela(Ferramenta.MORSE.rota) { UsarMorse(voltar) }
+        tela(Ferramenta.BUSSOLA.rota) { UsarBussola(voltar) }
+        tela(Ferramenta.SOL.rota) { UsarSolELua(voltar) }
+        tela(Ferramenta.CEU.rota) { UsarCeu(voltar) }
+        tela(Ferramenta.AGUA.rota) { UsarAgua(voltar) { abrir("${Rota.GUIA}/tornar-potavel") } }
+        tela(Ferramenta.RAIO.rota) { UsarRaio(voltar) { abrir("${Rota.GUIA}/tempestade-e-raio") } }
+        tela(Ferramenta.BAROMETRO.rota) { UsarBarometro(voltar) }
+        tela(Ferramenta.NIVEL.rota) { UsarNivel(voltar) }
+        tela(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
+        tela(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }
 
-        composable(ROTA_DO_TEMA) { entrada ->
+        tela(ROTA_DO_TEMA) { entrada ->
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
             CapaQueCresce(tema, navegacao) { TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") } }
         }
-        composable(Ferramenta.FRASES.rota) { UsarFrases(voltar) }
-        composable(Ferramenta.FICHA.rota) { UsarFichas(voltar) { id -> abrir("${Rota.FICHA}?id=${id.orEmpty()}") } }
-        composable("${Rota.FICHA}?id={id}") { entrada -> UsarFicha(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
-        composable(Ferramenta.PLANO.rota) { UsarPlano(voltar, { abrir("${Rota.GUIA}/plano-de-familia") }, contexto::enviarTexto) }
-        composable(Ferramenta.MANTIMENTOS.rota) { UsarMantimentos(voltar) { id -> abrir("${Rota.MANTIMENTO}?id=${id.orEmpty()}") } }
-        composable("${Rota.MANTIMENTO}?id={id}") { entrada -> UsarMantimento(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
-        composable(Ferramenta.NOTAS.rota) {
+        tela(Ferramenta.FRASES.rota) { UsarFrases(voltar) }
+        tela(Ferramenta.FICHA.rota) { UsarFichas(voltar) { id -> abrir("${Rota.FICHA}?id=${id.orEmpty()}") } }
+        tela("${Rota.FICHA}?id={id}") { entrada -> UsarFicha(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
+        tela(Ferramenta.PLANO.rota) { UsarPlano(voltar, { abrir("${Rota.GUIA}/plano-de-familia") }, contexto::enviarTexto) }
+        tela(Ferramenta.MANTIMENTOS.rota) { UsarMantimentos(voltar) { id -> abrir("${Rota.MANTIMENTO}?id=${id.orEmpty()}") } }
+        tela("${Rota.MANTIMENTO}?id={id}") { entrada -> UsarMantimento(entrada.arguments?.getString("id")?.ifEmpty { null }, voltar) }
+        tela(Ferramenta.NOTAS.rota) {
             val notas by remember { servicos.pessoais.observar(Tipo.NOTA) }.collectAsStateWithLifecycle(null)
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
-        composable("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
-        composable(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }) }
-        composable(Rota.CREDITOS) { UsarCreditos(voltar) }
-        composable(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
-        composable(Rota.COPIAR) { Copiar(voltar) }
-        composable(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }) }
+        tela("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
+        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }) }
+        tela(Rota.CREDITOS) { UsarCreditos(voltar) }
+        tela(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
+        tela(Rota.COPIAR) { Copiar(voltar) }
+        tela(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }) }
     }
 }
 

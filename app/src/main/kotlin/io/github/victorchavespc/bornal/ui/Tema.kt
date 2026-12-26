@@ -163,6 +163,10 @@ enum class Paleta(val esquema: ColorScheme, val mapa: CoresDoMapa, val socorro: 
     ESCURA(Escuro, CoresDoMapa.ESCURO, CorDeSocorro(Color(0xFFC4211A), Color.White)),
     SOL(SolForte, CoresDoMapa.SOL, CorDeSocorro(Color(0xFF9B0000), Color.White)),
     LUZ_VERMELHA(Vermelha, CoresDoMapa.VERMELHO, CorDeSocorro(Color(0xFFE83434), Color.Black)),
+    ;
+
+    /** Quanto escurece a tela que fica por baixo de outra. No papel claro, pouco já se nota. */
+    val sombra get() = if (esquema.background == Color.Black) 0.6f else 0.2f
 }
 
 val LocalPaleta = staticCompositionLocalOf { Paleta.CLARA }

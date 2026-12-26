@@ -30,7 +30,6 @@ import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.Servicos
 import io.github.victorchavespc.bornal.dados.Tipo
@@ -60,10 +59,10 @@ import kotlinx.coroutines.withContext
 
 fun NavGraphBuilder.telasDaIa(voltar: () -> Unit, abrir: (String) -> Unit) {
     aba(Aba.PERGUNTAR) { UsarPerguntar(abrir) }
-    composable(Rota.PERGUNTAS) { UsarHistorico(voltar, abrir) }
-    composable(Rota.MODELOS) { UsarModelos(voltar) }
-    composable("${Rota.TRADUTOR}?texto={texto}") { entrada -> UsarTradutor(entrada.arguments?.getString("texto").orEmpty(), voltar, abrir) }
-    composable(Rota.FOTO) { UsarFoto(voltar, abrir) }
+    tela(Rota.PERGUNTAS) { UsarHistorico(voltar, abrir) }
+    tela(Rota.MODELOS) { UsarModelos(voltar) }
+    tela("${Rota.TRADUTOR}?texto={texto}") { entrada -> UsarTradutor(entrada.arguments?.getString("texto").orEmpty(), voltar, abrir) }
+    tela(Rota.FOTO) { UsarFoto(voltar, abrir) }
 }
 
 /** A tela que mostra a fonte: o guia na parte citada, a página do livro ou a folha do documento. */

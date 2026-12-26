@@ -27,7 +27,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.Servicos
 import io.github.victorchavespc.bornal.dados.Guardado
@@ -79,13 +78,13 @@ private fun rotaDosMaisPerto(tipos: Set<TipoDeLugar>) = "${Rota.PERTO}?soro=&tip
 
 fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
     aba(Aba.MAPA) { UsarMapa(abrir) }
-    composable("${Rota.PERTO}?soro={soro}&tipos={tipos}") { entrada ->
+    tela("${Rota.PERTO}?soro={soro}&tipos={tipos}") { entrada ->
         val soro = entrada.arguments?.getString("soro").orEmpty()
         val tipos = entrada.arguments?.getString("tipos").orEmpty().split('-').mapNotNull { it.toIntOrNull()?.let(TipoDeLugar::de) }.toSet()
         UsarPerto(soro.isNotEmpty(), TipoDeSoro.de(soro), tipos, voltar, abrir, abrirMapa)
     }
-    composable(Rota.BAIXAR_MAPAS) { UsarBaixarMapas(voltar) }
-    composable(Rota.MEUS_LUGARES) { UsarMeusLugares(voltar, abrirMapa) }
+    tela(Rota.BAIXAR_MAPAS) { UsarBaixarMapas(voltar) }
+    tela(Rota.MEUS_LUGARES) { UsarMeusLugares(voltar, abrirMapa) }
 }
 
 /** As figuras do mapa nas cores da aparência atual. Desenhar todas toma dois quadros da tela: o app as deixa prontas antes da primeira visita, e elas ficam guardadas para as outras. */

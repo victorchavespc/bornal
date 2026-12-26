@@ -12,7 +12,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import io.github.victorchavespc.bornal.Janela
 import io.github.victorchavespc.bornal.R
@@ -24,6 +23,7 @@ import io.github.victorchavespc.bornal.ui.Palco
 import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.Tela
 import io.github.victorchavespc.bornal.ui.discar
+import io.github.victorchavespc.bornal.ui.tela
 import io.github.victorchavespc.bornal.ui.telasDeSocorro
 
 /**
@@ -54,7 +54,7 @@ class SemDesbloquear : Janela() {
             val voltar: () -> Unit = { if (!navegacao.popBackStack()) finish() }
             Palco(navegacao, if (destino == Destino.FICHA) FICHA else Rota.SOCORRO) {
                 telasDeSocorro({ guias }, voltar, abrir = { navegacao.navigate(it) { launchSingleTop = true } })
-                composable(FICHA) { FichasLiberadas(voltar) }
+                tela(FICHA) { FichasLiberadas(voltar) }
             }
         }
     }

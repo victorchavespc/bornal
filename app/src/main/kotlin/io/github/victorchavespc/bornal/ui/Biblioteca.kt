@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Arquivos
 import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
@@ -66,13 +65,13 @@ fun Livro.rota() = if (tipo == TipoItem.BIBLIOTECA) rotaDoLivro(caminho) else ro
 
 fun NavGraphBuilder.telasDaBiblioteca(voltar: () -> Unit, abrir: (String) -> Unit) {
     aba(Aba.BIBLIOTECA) { UsarBiblioteca(abrir) }
-    composable(Rota.KIT) { UsarKit(voltar) }
-    composable(Rota.CATALOGO) { UsarCatalogo(voltar) }
-    composable(Rota.ESPACO) { UsarEspaco(voltar) }
-    composable(Rota.CODIGO) { UsarCodigo(voltar) }
-    composable("${Rota.LIVRO}?livro={livro}") { entrada -> UsarLivro(entrada.arguments?.getString("livro").orEmpty(), voltar, abrir) }
-    composable("${Rota.LEITOR}?livro={livro}&pagina={pagina}") { entrada -> UsarLeitor(entrada.arguments?.getString("livro").orEmpty(), entrada.arguments?.getString("pagina").orEmpty(), voltar, abrir) }
-    composable("${Rota.ARQUIVO}?arquivo={arquivo}&dentro={dentro}&lugar={lugar}") { entrada ->
+    tela(Rota.KIT) { UsarKit(voltar) }
+    tela(Rota.CATALOGO) { UsarCatalogo(voltar) }
+    tela(Rota.ESPACO) { UsarEspaco(voltar) }
+    tela(Rota.CODIGO) { UsarCodigo(voltar) }
+    tela("${Rota.LIVRO}?livro={livro}") { entrada -> UsarLivro(entrada.arguments?.getString("livro").orEmpty(), voltar, abrir) }
+    tela("${Rota.LEITOR}?livro={livro}&pagina={pagina}") { entrada -> UsarLeitor(entrada.arguments?.getString("livro").orEmpty(), entrada.arguments?.getString("pagina").orEmpty(), voltar, abrir) }
+    tela("${Rota.ARQUIVO}?arquivo={arquivo}&dentro={dentro}&lugar={lugar}") { entrada ->
         val dados = entrada.arguments
         UsarArquivo(Origem(dados?.getString("arquivo").orEmpty(), dados?.getString("dentro").orEmpty()), dados?.getString("lugar")?.toIntOrNull() ?: 0, voltar, abrir)
     }

@@ -20,13 +20,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.AppBornal
+import io.github.victorchavespc.bornal.ui.LocalRodaDeCores
+import io.github.victorchavespc.bornal.ui.RodaDeCores
 import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.TemaBornal
+import io.github.victorchavespc.bornal.ui.fotografar
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** Empresta os botões de volume à tela que precisar deles. Recebe verdadeiro para o botão de aumentar. */
@@ -82,9 +87,11 @@ abstract class Janela : ComponentActivity() {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
             val pane by servicos.pane.estado.collectAsStateWithLifecycle()
             LaunchedEffect(aparencia, pane.ligado, isSystemInDarkTheme()) { aplicar(aparencia, pane.ligado) }
-            CompositionLocalProvider(LocalBotoesDeVolume provides volume) {
+            val escopo = rememberCoroutineScope()
+            val roda = remember { RodaDeCores(escopo) { window.fotografar() } }
+            CompositionLocalProvider(LocalBotoesDeVolume provides volume, LocalRodaDeCores provides roda) {
                 // O único fundo garantido da janela: o que nenhuma tela pinta, durante uma passagem ou antes de os dados chegarem, sai na cor certa.
-                TemaBornal(aparencia) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { Conteudo() } }
+                TemaBornal(aparencia) { Box(Modifier.fillMaxSize().then(roda.desenho).background(MaterialTheme.colorScheme.background)) { Conteudo() } }
             }
         }
     }

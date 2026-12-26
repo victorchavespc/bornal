@@ -175,7 +175,7 @@ private fun Folhas(quantas: Int, atual: Int, aoVirar: (Int) -> Unit, modifier: M
         pelaMao = false
         if (estado.currentPage == atual && estado.currentPageOffsetFraction == 0f) return@LaunchedEffect
         toque.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        estado.animateScrollToPage(atual, animationSpec = tween(240))
+        estado.animateScrollToPage(atual, animationSpec = tween(320, easing = DESLIZAR))
     }
     LaunchedEffect(estado) {
         launch { estado.interactionSource.interactions.collect { if (it is DragInteraction.Start) pelaMao = true } }

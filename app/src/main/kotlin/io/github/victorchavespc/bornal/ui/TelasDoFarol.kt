@@ -35,7 +35,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
@@ -56,10 +55,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 fun NavGraphBuilder.telasDoFarol(voltar: () -> Unit, abrir: (String) -> Unit) {
-    composable(Ferramenta.FAROL.rota) { UsarFarol(voltar) { abrir(Rota.MURAL) } }
-    composable(Rota.MURAL) { UsarMural(voltar) }
-    composable(Ferramenta.PASSAR.rota) { UsarPassar(voltar, { abrir(Ferramenta.FAROL.rota) }, { abrir(Rota.RECEBER) }) }
-    composable(Rota.RECEBER) { UsarReceber(voltar) }
+    tela(Ferramenta.FAROL.rota) { UsarFarol(voltar) { abrir(Rota.MURAL) } }
+    tela(Rota.MURAL) { UsarMural(voltar) }
+    tela(Ferramenta.PASSAR.rota) { UsarPassar(voltar, { abrir(Ferramenta.FAROL.rota) }, { abrir(Rota.RECEBER) }) }
+    tela(Rota.RECEBER) { UsarReceber(voltar) }
 }
 
 data class AcoesFarol(

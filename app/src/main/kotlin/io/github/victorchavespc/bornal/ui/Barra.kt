@@ -3,10 +3,11 @@ package io.github.victorchavespc.bornal.ui
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
@@ -32,7 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,10 +43,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -57,8 +64,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 
 /** As cinco telas da barra de baixo, na ordem em que aparecem. */
@@ -83,27 +88,55 @@ class ControleDaBarra { var recolhida by mutableStateOf(false) }
 
 val LocalControleDaBarra = staticCompositionLocalOf { ControleDaBarra() }
 
-/** Tela de aba: sabe quanto a barra flutuante cobre do pé. */
-fun NavGraphBuilder.aba(aba: Aba, conteudo: @Composable () -> Unit) = composable(aba.rota) {
-    CompositionLocalProvider(LocalEspacoDaBarra provides ALTURA + FOLGA, content = conteudo)
-}
+/** O que a barra flutuante cobre do pé das telas de aba. */
+internal val ESPACO_DA_BARRA = ALTURA + FOLGA
 
-/** Fica por cima das telas, uma só para as cinco abas: nada pisca na troca, e o fundo escolhido desliza de uma para a outra. */
+/**
+ * Fica por cima das telas, uma só para as cinco abas: na troca de aba ela não sai do lugar, e o fundo escolhido desliza de uma para a outra.
+ * Quando outra tela cobre a aba, a barra é coberta junto, como se fosse parte dela.
+ */
 @Composable
-fun BarraDeAbas(atual: Aba?, recolhida: Boolean, modifier: Modifier = Modifier, aoEscolher: (Aba) -> Unit) {
+fun BarraDeAbas(atual: Aba?, passagem: Passagem, controle: ControleDaBarra, modifier: Modifier = Modifier, aoEscolher: (Aba) -> Unit) {
     var ultima by remember { mutableStateOf(atual ?: Aba.KIT) }
-    if (atual != null) ultima = atual
+    // No gesto de voltar, a aba de baixo já aparece antes de ser a atual.
+    val aVista = atual ?: passagem.abas.keys.takeIf { passagem.jeito == Jeito.AVANCAR || passagem.jeito == Jeito.VOLTAR }?.let { if (ultima in it) ultima else it.firstOrNull() }
+    if (aVista != null) ultima = aVista
+    val recolhida = controle.recolhida && ultima == Aba.MAPA
+    // Só desliza sozinha quando não há tela andando com ela: ao abrir um assunto e ao recolher no mapa.
+    val memoria = remember { booleanArrayOf(false) }
+    val sozinha = recolhida || memoria[0] || passagem.jeito == Jeito.FOLHETO
+    SideEffect { memoria[0] = recolhida }
     AnimatedVisibility(
-        atual != null && !recolhida, modifier,
-        enter = slideInVertically(tween(260, easing = CHEGAR)) { it } + fadeIn(tween(160)),
-        exit = slideOutVertically(tween(180, easing = SAIR)) { it } + fadeOut(tween(140)),
+        aVista != null && !recolhida, modifier.cobertaComA(ultima, passagem),
+        enter = if (sozinha) slideInVertically(tween(300, easing = CHEGAR)) { it } else EnterTransition.None,
+        exit = if (sozinha) slideOutVertically(tween(200, easing = SAIR)) { it } else ExitTransition.None,
     ) {
         val fundo = MaterialTheme.colorScheme.background
         // Sobre o mapa a barra flutua solta; nas listas, o conteúdo some aos poucos atrás dela.
-        val veu = if (ultima == Aba.MAPA) Modifier else Modifier.background(Brush.verticalGradient(0f to fundo.copy(alpha = 0f), 0.45f to fundo.copy(alpha = 0.92f), 1f to fundo))
-        Box(Modifier.fillMaxWidth().then(veu).navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = FOLGA), contentAlignment = Alignment.Center) {
-            Abas(ultima, aoEscolher)
-        }
+        val veu = animateFloatAsState(if (ultima == Aba.MAPA) 0f else 1f, tween(200), label = "véu da barra")
+        val papel = remember(fundo) { Brush.verticalGradient(0f to fundo.copy(alpha = 0f), 0.45f to fundo.copy(alpha = 0.92f), 1f to fundo) }
+        Box(
+            Modifier.fillMaxWidth().drawBehind { drawRect(papel, alpha = veu.value) }.navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = FOLGA),
+            contentAlignment = Alignment.Center,
+        ) { Abas(ultima, aoEscolher) }
+    }
+}
+
+/** Anda e escurece com a [aba], e some por baixo da tela que a cobre. */
+@Composable
+private fun Modifier.cobertaComA(aba: Aba, passagem: Passagem): Modifier {
+    val sombra = LocalPaleta.current.sombra
+    fun lugar() = if (passagem.jeito == Jeito.ABAS) 0f else passagem.abas[aba]?.value ?: 0f
+    return drawWithContent {
+        val coberta = passagem.coberta(lugar()); val livre = size.width * (1f - coberta)
+        if (coberta < 1f) clipRect(if (passagem.lado > 0) 0f else size.width - livre, -size.height, if (passagem.lado > 0) livre else size.width, size.height) { this@drawWithContent.drawContent() }
+    }.graphicsLayer {
+        translationX = lugar() * size.width
+        if (passagem.coberta(lugar()) > 0f) compositingStrategy = CompositingStrategy.Offscreen
+    }.drawWithContent {
+        drawContent()
+        val coberta = passagem.coberta(lugar())
+        if (coberta > 0f) drawRect(Color.Black, alpha = coberta * sombra, blendMode = BlendMode.SrcAtop)
     }
 }
 

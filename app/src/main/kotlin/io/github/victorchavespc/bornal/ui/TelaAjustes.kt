@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.ui
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -35,6 +36,9 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
@@ -136,10 +140,16 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
 @Composable
 private fun Aparencias(escolhida: Aparencia, aoEscolher: (Aparencia) -> Unit) {
     val porLinha = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
+    val roda = LocalRodaDeCores.current
+    val lugares = remember { arrayOfNulls<LayoutCoordinates>(Aparencia.entries.size) }
+    fun escolher(opcao: Aparencia) {
+        val onde = lugares[opcao.ordinal]?.takeIf { it.isAttached }?.boundsInRoot()?.center
+        if (roda == null || onde == null || opcao == escolhida) aoEscolher(opcao) else roda.trocar(onde) { aoEscolher(opcao) }
+    }
     Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Aparencia.entries.chunked(porLinha).forEach { fila ->
             Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                fila.forEach { opcao -> OpcaoDeAparencia(opcao, opcao == escolhida, Modifier.weight(1f).fillMaxHeight()) { aoEscolher(opcao) } }
+                fila.forEach { opcao -> OpcaoDeAparencia(opcao, opcao == escolhida, Modifier.weight(1f).fillMaxHeight().onPlaced { lugares[opcao.ordinal] = it }) { escolher(opcao) } }
             }
         }
     }
@@ -263,12 +273,18 @@ fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: ()
     }
     Tela(titulo = stringResource(R.string.velocidade_titulo), aoVoltar = aoVoltar, rodape = pe) {
         Text(stringResource(R.string.velocidade_texto))
-        when (estado) {
-            is EstadoVelocidade.Medindo -> Andamento(estado.parte)
-            is EstadoVelocidade.Pronto -> Cartao { estado.texto.lines().forEach { Text(it) } }
-            is EstadoVelocidade.Falhou -> Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.velocidade_falhou, estado.motivo)) }
-            EstadoVelocidade.Parado -> Unit
+        Column {
+            Column(Modifier.fillMaxWidth().acomoda()) {
+                if (estado != EstadoVelocidade.Parado) Box(Modifier.padding(bottom = 12.dp).chega(estado::class)) {
+                    when (estado) {
+                        is EstadoVelocidade.Medindo -> Andamento(estado.parte)
+                        is EstadoVelocidade.Pronto -> Cartao { estado.texto.lines().forEach { Text(it) } }
+                        is EstadoVelocidade.Falhou -> Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.velocidade_falhou, estado.motivo)) }
+                        EstadoVelocidade.Parado -> Unit
+                    }
+                }
+            }
+            Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, aoTocar = aoVerIa)
         }
-        Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, aoTocar = aoVerIa)
     }
 }

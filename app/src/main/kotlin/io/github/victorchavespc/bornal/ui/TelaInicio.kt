@@ -1,8 +1,12 @@
 package io.github.victorchavespc.bornal.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -146,12 +150,15 @@ fun TelaInicio(dados: DadosInicio, acoes: AcoesInicio) {
     val teclado = WindowInsets.isImeVisible
     LaunchedEffect(teclado) { if (!teclado && consulta.isEmpty()) foco.clearFocus() }
     LaunchedEffect(procurando) { if (procurando) rolagem.animateScrollTo(0) }
+    // Fechado o cartão de novidades, que é comprido, a pessoa volta ao alto. Sem isso ela cairia no fim da lista.
+    val comNovidades = dados.novidades.isNotEmpty(); val tinha = remember { booleanArrayOf(comNovidades) }
+    LaunchedEffect(comNovidades) { if (tinha[0] && !comNovidades) rolagem.animateScrollTo(0, tween(FECHANDO, easing = DESLIZAR)); tinha[0] = comNovidades }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
         Column(Modifier.fillMaxSize().veuNoAlto(MaterialTheme.colorScheme.background) { rolagem.value.toFloat() }.imePadding().verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Paisagem(procurando, acoes.abrirAjustes) { rolagem.value.toFloat() }
             Column(
                 Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(ENTRE_CARTOES),
             ) {
                 BotaoGrandeDeSocorro(procurando, acoes.socorro)
                 CampoDeBusca(consulta, stringResource(R.string.busca_dica), Modifier.onFocusChanged { noCampo = it.isFocused }) { consulta = it }
@@ -263,7 +270,24 @@ private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val document
 @Composable
 private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
     CartaoDaPane(dados.pane, acoes)
-    if (dados.novidades.isNotEmpty()) CartaoDeNovidades(dados.versao, dados.novidades, acoes.fecharNovidades)
+    // O vão até o próximo cartão faz parte do que recolhe: sem isso, a lista daria um pulinho no fim.
+    Column {
+        val guardadas = remember { arrayOf(dados.novidades) }
+        if (dados.novidades.isNotEmpty()) guardadas[0] = dados.novidades
+        AnimatedVisibility(dados.novidades.isNotEmpty(), exit = shrinkVertically(tween(FECHANDO, easing = DESLIZAR), Alignment.Top) + fadeOut(tween(FECHANDO / 2))) {
+            Box(Modifier.padding(bottom = ENTRE_CARTOES)) { CartaoDeNovidades(dados.versao, guardadas[0], acoes.fecharNovidades) }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(ENTRE_CARTOES)) { RestoDoKit(dados, acoes) }
+    }
+}
+
+private val ENTRE_CARTOES = 14.dp
+
+/** Milissegundos que o cartão de novidades leva para recolher. */
+private const val FECHANDO = 420
+
+@Composable
+private fun RestoDoKit(dados: DadosInicio, acoes: AcoesInicio) {
     if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, dados.abrindoCopia, acoes)
     if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes)
     // Em dia ou sem internet não é notícia: só aparece aqui o que pede atenção.
@@ -285,7 +309,7 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
 @Composable
 private fun CartaoDeNovidades(versao: String, novidades: List<String>, aoFechar: () -> Unit) = Cartao(stringResource(R.string.inicio_novidades, versao), Tom.AVISO) {
     var todas by rememberSaveable { mutableStateOf(novidades.size <= PRIMEIRAS_NOVIDADES + 1) }
-    (if (todas) novidades else novidades.take(PRIMEIRAS_NOVIDADES)).forEach { Marcado(it) }
+    Column(Modifier.acomoda(), verticalArrangement = Arrangement.spacedBy(10.dp)) { (if (todas) novidades else novidades.take(PRIMEIRAS_NOVIDADES)).forEach { Marcado(it) } }
     LadoALado(
         if (todas) null else ({ BotaoContorno(stringResource(R.string.inicio_novidades_mais, novidades.size - PRIMEIRAS_NOVIDADES)) { todas = true } }),
         { BotaoContorno(stringResource(R.string.fechar), aoTocar = aoFechar) },

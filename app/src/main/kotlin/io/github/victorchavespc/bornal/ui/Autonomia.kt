@@ -29,7 +29,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.autonomia.CofreDoApp
 import io.github.victorchavespc.bornal.autonomia.Ensaio
@@ -49,11 +48,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 fun NavGraphBuilder.telasDaAutonomia(voltar: () -> Unit, abrir: (String) -> Unit) {
-    composable(Ferramenta.PANE.rota) { UsarPane(voltar, abrir) }
-    composable(Ferramenta.GUARDIAO.rota) { UsarGuardiao(voltar, abrir) }
-    composable(Ferramenta.ENSAIO.rota) { UsarEnsaio(voltar, abrir) }
-    composable(Ferramenta.COFRE.rota) { UsarCofre(voltar) { abrir("${Rota.DOCUMENTO}?id=$it") } }
-    composable("${Rota.DOCUMENTO}?id={id}") { entrada -> UsarDocumento(entrada.arguments?.getString("id").orEmpty(), voltar) }
+    tela(Ferramenta.PANE.rota) { UsarPane(voltar, abrir) }
+    tela(Ferramenta.GUARDIAO.rota) { UsarGuardiao(voltar, abrir) }
+    tela(Ferramenta.ENSAIO.rota) { UsarEnsaio(voltar, abrir) }
+    tela(Ferramenta.COFRE.rota) { UsarCofre(voltar) { abrir("${Rota.DOCUMENTO}?id=$it") } }
+    tela("${Rota.DOCUMENTO}?id={id}") { entrada -> UsarDocumento(entrada.arguments?.getString("id").orEmpty(), voltar) }
 }
 
 private fun escrita(instante: Long): String = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(instante))

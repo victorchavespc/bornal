@@ -31,7 +31,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.dados.Ficha
@@ -58,15 +57,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 fun NavGraphBuilder.telasDasPessoas(voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
-    composable(Ferramenta.CONVERSAS.rota) { UsarConversas(voltar, abrir) }
-    composable(Rota.SALA) { UsarSala(voltar, abrir, abrirMapa) }
-    composable("${Rota.CONVERSA}?id={id}") { entrada -> UsarConversa(entrada.arguments?.getString("id").orEmpty(), voltar, abrir, abrirMapa) }
-    composable("${Rota.PESSOA}?id={id}") { entrada -> UsarPessoa(entrada.arguments?.getString("id").orEmpty(), voltar, abrir, abrirMapa) }
-    composable(Rota.MEU_CODIGO) { UsarMeuCodigo(voltar) }
-    composable(Rota.LER_CODIGO) { UsarLerCodigo(voltar) { id -> voltar(); abrir(Rota.conversaCom(id)) } }
-    composable("${Rota.ENCONTRAR}?id={id}") { entrada -> UsarEncontrar(entrada.arguments?.getString("id").orEmpty(), voltar) }
-    composable(Ferramenta.SINAL_RADIO.rota) { UsarSinal(voltar, abrir, abrirMapa) }
-    composable(Ferramenta.ETIQUETA.rota) { UsarEtiqueta(voltar) { abrir(Ferramenta.FICHA.rota) } }
+    tela(Ferramenta.CONVERSAS.rota) { UsarConversas(voltar, abrir) }
+    tela(Rota.SALA) { UsarSala(voltar, abrir, abrirMapa) }
+    tela("${Rota.CONVERSA}?id={id}") { entrada -> UsarConversa(entrada.arguments?.getString("id").orEmpty(), voltar, abrir, abrirMapa) }
+    tela("${Rota.PESSOA}?id={id}") { entrada -> UsarPessoa(entrada.arguments?.getString("id").orEmpty(), voltar, abrir, abrirMapa) }
+    tela(Rota.MEU_CODIGO) { UsarMeuCodigo(voltar) }
+    tela(Rota.LER_CODIGO) { UsarLerCodigo(voltar) { id -> voltar(); abrir(Rota.conversaCom(id)) } }
+    tela("${Rota.ENCONTRAR}?id={id}") { entrada -> UsarEncontrar(entrada.arguments?.getString("id").orEmpty(), voltar) }
+    tela(Ferramenta.SINAL_RADIO.rota) { UsarSinal(voltar, abrir, abrirMapa) }
+    tela(Ferramenta.ETIQUETA.rota) { UsarEtiqueta(voltar) { abrir(Ferramenta.FICHA.rota) } }
 }
 
 /** Pede o que falta e segue de qualquer jeito: negar uma permissão tira só a parte que depende dela. */

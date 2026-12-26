@@ -143,7 +143,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O robô caminha: na navegação ele põe no lugar do GPS um que anda pelas ruas de Itaberaba, e confere que a instrução muda na esquina e que a seta não sai do lugar.
 - Tocar no botão principal fecha o teclado: depois de escrever o nome e ligar a conversa, ele cobria a lista. O robô também o fecha antes de rolar.
 - Pedido de permissão só recebe o toque do robô quando está com o foco de entrada (`dumpsys input`): o foco das janelas muda antes, e o toque caía no app, embaixo.
-- O mapa é pintado atrás da janela e sumia ao sair da aba, para voltar vazio. Agora um retrato dele, só na memória, cobre a saída e a volta até o mapa vivo ficar pronto; quem pede outro lugar não vê o de há pouco.
+- O mapa é pintado atrás da janela e sumia ao sair da aba, para voltar vazio. Agora um retrato dele, só na memória, cobre a saída e a volta até o mapa vivo ficar pronto e sair de trás da cor lisa com que o MapLibre abre (terceiro quadro inteiro); quem pede outro lugar não vê o de há pouco.
 - O desenho do mapa era montado duas vezes a cada abertura, porque a tela se refazia quando ele nascia. É montado uma vez e, com o retrato à vista, só depois que a passagem entre telas acaba.
 - O que a tela pede antes de o mapa existir vale de uma vez, sem viagem a partir do lugar antigo. Quem para de guiar acha o mapa deitado e com o norte para cima.
 - Atrás de outros apps, o Bornal larga da memória as figuras que sabe refazer: ocupando menos, o Android demora mais a fechá-lo.

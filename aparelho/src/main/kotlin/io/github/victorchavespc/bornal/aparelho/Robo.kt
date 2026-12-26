@@ -377,6 +377,16 @@ class Robo {
         try { acao() } finally { aparelho.executeShellCommand("cmd uimode night no"); SystemClock.sleep(3_000) }
     }
 
+    /** Como [ver], sem reprovar nem rolar a tela. */
+    fun apareceu(texto: String): Boolean = esperar(2 * ESPERA, false, arrayOf(By.pkg(PACOTE).textContains(texto))) != null
+
+    /** O que o Android fez com as últimas teclas e que janela as recebe. */
+    fun anotarTeclas(quando: String) {
+        val teclas = aparelho.executeShellCommand("dumpsys input").lines().dropWhile { "Input Dispatcher State" !in it }
+        val janela = aparelho.executeShellCommand("dumpsys window").lines().filter { "mCurrentFocus" in it || "mFocusedApp" in it || "BackNavigation" in it }
+        (listOf("== $quando") + janela + teclas).filter(String::isNotBlank).take(400).forEach { Log.w("RoboTeclas", it) }
+    }
+
     private fun comOFoco() = FOCO.find(aparelho.executeShellCommand("dumpsys input"))?.groupValues?.get(1)
 
     /** Enquanto um aviso se fecha, nenhuma janela recebe teclas, e o Android descarta o "voltar": espera a mesma janela em duas leituras seguidas. */

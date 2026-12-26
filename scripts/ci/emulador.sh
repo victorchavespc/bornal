@@ -160,6 +160,7 @@ biblioteca() {
   adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
   testar LeBiblioteca
   testar LivroNoLeitorDeTela
+  testar VoltaNoLivro
 }
 
 mapas() {

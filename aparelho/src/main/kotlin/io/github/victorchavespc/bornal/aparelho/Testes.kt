@@ -227,6 +227,29 @@ class LivroNoLeitorDeTela {
     private companion object { const val ABERTURAS = 12 }
 }
 
+/** Uma vez, no Android 17, o "voltar" dado logo depois de fechar a pergunta do link de fora se perdeu. Só repetindo se vê: o registro de teclas do Android diz quem ficou com ela. */
+@RunWith(AndroidJUnit4::class)
+class VoltaNoLivro {
+    @Test fun voltarDepoisDaPerguntaNuncaSePerde() = Robo().run {
+        abrir()
+        ver("Arquivos conferidos")
+        tocar("Biblioteca")
+        tocar("Livro de prova")
+        tocar("Abrir a página inicial")
+        val perdidos = (1..20).filter {
+            tocar("Ir ao abrigo")
+            tocar("Link de fora")
+            ver("https://example.com/fora")
+            cancelar()
+            voltar()
+            val voltou = apareceu("Ferva a água.")
+            if (!voltou) { anotarTeclas("voltar $it"); voltar(); ver("Ferva a água.") }
+            !voltou
+        }
+        assertEquals("Vezes em que o voltar se perdeu", emptyList<Int>(), perdidos)
+    }
+}
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {

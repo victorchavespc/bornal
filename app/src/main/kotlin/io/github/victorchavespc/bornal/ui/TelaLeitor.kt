@@ -100,7 +100,7 @@ fun TelaLeitor(
     // A página de wiki segue por trás da barra de gestos e tem folga no fim. A dos outros livros pode ter botões no pé: para acima da barra.
     var ateOFim by remember { mutableStateOf(false) }
     fun fecharBusca() { procurando = false; consulta = ""; contagem = null; tela?.clearMatches() }
-    BackHandler(enabled = voltaNoLivro) { tela?.goBack() }
+    BackHandler(enabled = voltaNoLivro) { Log.i("BornalLeitor", "Voltar uma página: ${tela?.canGoBack()}"); tela?.goBack() }
     BackHandler(enabled = procurando) { fecharBusca() }
     val vermelha = LocalLuzVermelha.current
     val paleta = LocalPaleta.current

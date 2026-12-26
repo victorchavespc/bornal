@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.ContextThemeWrapper
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
 import android.webkit.ServiceWorkerController
@@ -236,6 +237,8 @@ private fun criarTela(
         return null
     }
     if (!SemSaida.possivel) return null
+    // Sem dizer que ocupa a tela, ela informa altura zero à página: à noite, o que sobrava abaixo do texto ficava branco.
+    tela.layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     val codigo = SemSaida.semConversa(tela) && runCatching { abrirLivro().precisaDeCodigo }.getOrDefault(false)
     tela.settings.apply {
         javaScriptEnabled = codigo

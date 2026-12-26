@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Point
 import android.graphics.Rect
 import android.location.Location
 import android.location.LocationManager
@@ -21,6 +22,7 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.UiSelector
 import androidx.test.uiautomator.Until
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.RotaPronta
@@ -354,6 +356,42 @@ class Robo {
     /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
     fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
 
+    /**
+     * Com o PDF na busca, a marca cai em cima da palavra achada. Dois dedos que se afastam em volta dela dobram a folha
+     * ali mesmo: a palavra não foge, e a marca vai junto.
+     */
+    fun verPalavraNoPdf(foto: String) {
+        val antes = marcaNoPdf()
+        fotografar(foto)
+        val (x, y) = antes.centerX() to antes.centerY()
+        aparelho.findObject(UiSelector().packageName(PACOTE)).performTwoPointerGesture(Point(x - 100, y), Point(x + 100, y), Point(x - 200, y), Point(x + 200, y), 40)
+        SystemClock.sleep(1_000)
+        val depois = marcaNoPdf()
+        fotografar("$foto-de-perto")
+        val vezes = depois.width().toFloat() / antes.width()
+        check(vezes in 1.85f..2.15f && abs(depois.centerX() - x) < 25 && abs(depois.centerY() - y) < 25) { "Os dedos dobraram a distância em volta de $x, $y, e a palavra foi de $antes para $depois" }
+    }
+
+    /** Onde está a marca da busca. A palavra de prova é a última da linha: há letras nas duas pontas da marca e antes dela, e nenhuma depois. */
+    private fun marcaNoPdf(): Rect {
+        val fim = SystemClock.uptimeMillis() + 30_000
+        var erro = "nenhuma foto"
+        do {
+            SystemClock.sleep(500)
+            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: continue
+            val largura = foto.width; val pontos = IntArray(largura * foto.height).also { foto.getPixels(it, 0, largura, 0, 0, largura, foto.height) }
+            val marca = Rect()
+            pontos.forEachIndexed { i, ponto -> if (ponto.parece(COR_DA_MARCA)) (i % largura to i / largura).let { (x, y) -> if (marca.isEmpty) marca.set(x, y, x + 1, y + 1) else marca.union(x, y) } }
+            if (marca.isEmpty) { erro = "nenhuma marca"; continue }
+            val letras = (0 until largura).filter { x -> (marca.top..marca.bottom).any { y -> pontos[y * largura + x].let { maxOf(Color.red(it), Color.green(it), Color.blue(it)) < 60 } } }
+            val dentro = letras.filter { it in marca.left..marca.right }; val folga = marca.width() / 6
+            if (dentro.isNotEmpty() && dentro.first() < marca.left + folga && dentro.last() > marca.right - folga && letras.first() < marca.left - 8 && letras.last() < marca.right + 8) return marca
+            erro = "marca em $marca, letras de ${letras.firstOrNull()} a ${letras.lastOrNull()}, dentro dela de ${dentro.firstOrNull()} a ${dentro.lastOrNull()}"
+        } while (SystemClock.uptimeMillis() < fim)
+        fotografar("falhou-marca")
+        error("A marca da busca não está em cima da palavra: $erro")
+    }
+
     /** A página do livro com o papel e a tinta do app, e não as que o livro traz. */
     fun verPagina(papel: Int, tinta: Int) = verNaFoto("pagina", 15..60, 5..90) { cores -> cores.filterKeys { it.parece(papel) }.values.sum() >= cores.values.sum() / 2 && cores.keys.any { it.parece(tinta) } }
 
@@ -639,5 +677,7 @@ class Robo {
         val COR_DA_CHEGADA = Color.rgb(0x1B, 0x5A, 0x41)
         val COR_DOS_NOMES = Color.rgb(0x2A, 0x25, 0x1A)
         val COR_DAS_DIVISAS = Color.rgb(0x8B, 0x7F, 0x98)
+        /** O marca-texto da busca no PDF: Papel.MILHO, em Gravura.kt. */
+        val COR_DA_MARCA = Color.rgb(0xF6, 0xE0, 0xA8)
     }
 }

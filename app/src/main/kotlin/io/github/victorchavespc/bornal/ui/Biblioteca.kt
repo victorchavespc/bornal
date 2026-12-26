@@ -4,8 +4,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -285,7 +282,7 @@ private fun UsarArquivo(origem: Origem, lugar: Int, voltar: () -> Unit, abrir: (
     DisposableEffect(deAgora) { onDispose { (deAgora as? Aberto.Pdf)?.pdf?.close() } }
     val guardar: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = { if (origem.dentro.isEmpty()) BotaoGuardar(origem.arquivo) }
     when (val atual = aberto) {
-        null -> TelaLivre(nome, voltar) { Box(Modifier.fillMaxSize(), Alignment.Center) { Costurando(tamanho = 56.dp, modifier = Modifier.nomeado(stringResource(R.string.arquivo_abrindo))) } }
+        null -> TelaLivre(nome, voltar) { Abrindo() }
         Aberto.Falhou -> TelaLivre(nome, voltar) { SemConteudo(stringResource(R.string.arquivo_falhou)) }
         Aberto.Desconhecido -> TelaLivre(nome, voltar, guardar) { SemConteudo(stringResource(R.string.arquivo_desconhecido)) }
         Aberto.Livro -> UsarLivro(origem.arquivo, voltar, abrir)

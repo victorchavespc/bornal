@@ -1,23 +1,13 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.pdf.PdfRenderer
-import android.os.ParcelFileDescriptor
-import androidx.activity.compose.BackHandler
+import android.graphics.ImageDecoder
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.calculateZoom
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -25,27 +15,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,11 +34,10 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -69,14 +49,8 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.EntradaDoZip
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.NoDoZip
-import java.io.Closeable
-import java.util.concurrent.atomic.AtomicBoolean
-import kotlinx.coroutines.DelicateCoroutinesApi
+import java.nio.ByteBuffer
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** Moldura das telas que cuidam da própria rolagem. */
@@ -97,124 +71,14 @@ fun BarraDeProcura(consulta: String, dica: String, achados: String?, aoMudar: (S
     }
 }
 
-/** Um PDF aberto. O Android só deixa uma página aberta por vez, daí a trava. */
-class PdfAberto(descritor: ParcelFileDescriptor) : Closeable {
-    private val pdf = PdfRenderer(descritor)
-    private val trava = Mutex()
-    private val fechado = AtomicBoolean(false)
-    val paginas: Int = pdf.pageCount
-
-    /** Altura dividida pela largura. */
-    suspend fun formato(numero: Int): Float = trava.withLock { withContext(Dispatchers.IO) { pdf.openPage(numero).use { it.height.toFloat() / it.width.coerceAtLeast(1) } } }
-
-    suspend fun desenhar(numero: Int, largura: Int): Bitmap = trava.withLock {
-        withContext(Dispatchers.IO) {
-            pdf.openPage(numero).use { pagina ->
-                val l = largura.coerceIn(1, MAIOR_LARGURA)
-                val imagem = Bitmap.createBitmap(l, (l.toLong() * pagina.height / pagina.width.coerceAtLeast(1)).toInt().coerceIn(1, MAIOR_ALTURA), Bitmap.Config.ARGB_8888)
-                imagem.eraseColor(android.graphics.Color.WHITE)
-                pagina.render(imagem, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                imagem
-            }
-        }
-    }
-
-    suspend fun contem(numero: Int, texto: String): Boolean = trava.withLock { withContext(Dispatchers.IO) { pdf.openPage(numero).use { it.searchText(texto).isNotEmpty() } } }
-
-    /** Espera a folha que está sendo desenhada: fechar no meio derruba o app. */
-    @OptIn(DelicateCoroutinesApi::class)
-    override fun close() {
-        if (fechado.compareAndSet(false, true)) GlobalScope.launch(Dispatchers.IO) { trava.withLock { pdf.close() } }
-    }
-
-    private companion object {
-        const val MAIOR_LARGURA = 2400
-        const val MAIOR_ALTURA = 6000
-    }
-}
-
 /** Fundo escuro ou vermelho também no papel branco do PDF e da imagem. */
 @Composable
-private fun filtroDaAparencia(inverter: Boolean): ColorFilter? {
+internal fun filtroDaAparencia(inverter: Boolean): ColorFilter? {
     val escuro = MaterialTheme.colorScheme.background.red < 0.5f
     return when {
         LocalLuzVermelha.current -> (if (inverter) -1f to 255f else 1f to 0f).let { (s, d) -> ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(0.299f * s, 0.587f * s, 0.114f * s, 0f, d, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 1f, 0f))) }
         escuro && inverter -> ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(-1f, 0f, 0f, 0f, 255f, 0f, -1f, 0f, 0f, 255f, 0f, 0f, -1f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
         else -> null
-    }
-}
-
-/** Dois dedos aumentam; um dedo continua rolando. */
-private fun Modifier.beliscar(aoMudar: (Float) -> Unit) = pointerInput(Unit) {
-    awaitEachGesture {
-        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-        do {
-            val evento = awaitPointerEvent(PointerEventPass.Initial)
-            if (evento.changes.count { it.pressed } > 1) { aoMudar(evento.calculateZoom()); evento.changes.forEach { it.consume() } }
-        } while (evento.changes.any { it.pressed })
-    }
-}
-
-@Composable
-fun TelaPdf(titulo: String, pdf: PdfAberto, primeira: Int, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}) {
-    val lista = rememberLazyListState(primeira.coerceIn(0, (pdf.paginas - 1).coerceAtLeast(0)))
-    var zoom by rememberSaveable { mutableFloatStateOf(1f) }
-    var procurando by rememberSaveable { mutableStateOf(false) }
-    var consulta by rememberSaveable { mutableStateOf("") }
-    val achadas by produceState<List<Int>?>(null, consulta) {
-        value = null
-        if (consulta.trim().length > 1) {
-            kotlinx.coroutines.delay(ESPERA_DA_DIGITACAO)
-            value = (0 until pdf.paginas).filter { pdf.contem(it, consulta.trim()) }
-        }
-    }
-    val escopo = rememberCoroutineScope()
-    val atual by remember { derivedStateOf { lista.firstVisibleItemIndex + 1 } }
-    fun irPara(paraFrente: Boolean) {
-        val paginas = achadas.orEmpty()
-        val alvo = if (paraFrente) paginas.firstOrNull { it > lista.firstVisibleItemIndex } ?: paginas.firstOrNull() else paginas.lastOrNull { it < lista.firstVisibleItemIndex } ?: paginas.lastOrNull()
-        if (alvo != null) escopo.launch { lista.scrollToItem(alvo) }
-    }
-    LaunchedEffect(achadas) { achadas?.let { paginas -> if (paginas.isNotEmpty() && lista.firstVisibleItemIndex !in paginas) irPara(true) } }
-    TelaLivre(
-        titulo, aoVoltar,
-        acoes = {
-            if (!procurando) BotaoRedondo(R.drawable.ic_buscar, stringResource(R.string.pdf_procurar)) { procurando = true }
-            acoes()
-        },
-        rodape = if (!procurando) null else ({
-            BarraDeProcura(
-                consulta, stringResource(R.string.pdf_procurar), achadas?.let { if (it.isEmpty()) stringResource(R.string.pdf_sem_texto) else stringResource(R.string.pdf_achou, it.size) },
-                { consulta = it }, ::irPara,
-            ) { procurando = false; consulta = "" }
-        }),
-    ) {
-        BackHandler(enabled = procurando) { procurando = false; consulta = "" }
-        Box(Modifier.fillMaxSize()) {
-            BoxWithConstraints(Modifier.fillMaxSize().beliscar { zoom = (zoom * it).coerceIn(1f, 4f) }.horizontalScroll(rememberScrollState(), enabled = zoom > 1f)) {
-                // Dentro da rolagem lateral a largura não tem limite: a da tela vem daqui.
-                val largura = (if (constraints.hasBoundedWidth) maxWidth else LARGURA_PADRAO) * zoom
-                LazyColumn(Modifier.width(largura), lista, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(pdf.paginas) { numero -> PaginaDoPdf(pdf, numero, largura) }
-                }
-            }
-            Surface(Modifier.align(Alignment.BottomCenter).padding(bottom = 14.dp), CircleShape, MaterialTheme.colorScheme.inverseSurface, MaterialTheme.colorScheme.inverseOnSurface) {
-                Text(stringResource(R.string.pdf_pagina, atual, pdf.paginas), Modifier.padding(horizontal = 16.dp, vertical = 9.dp), style = MaterialTheme.typography.labelLarge)
-            }
-        }
-    }
-}
-
-private val LARGURA_PADRAO = 400.dp
-
-@Composable
-private fun PaginaDoPdf(pdf: PdfAberto, numero: Int, largura: androidx.compose.ui.unit.Dp) {
-    val pontos = with(LocalDensity.current) { largura.roundToPx() }
-    val formato by produceState(1.414f, numero) { value = runCatching { pdf.formato(numero) }.getOrDefault(1.414f) }
-    val imagem by produceState<Bitmap?>(null, numero, pontos) { value = runCatching { pdf.desenhar(numero, pontos) }.getOrNull() ?: value }
-    val filtro = filtroDaAparencia(inverter = true)
-    Box(Modifier.fillMaxWidth().aspectRatio(1f / formato.coerceIn(0.05f, 20f)).background(MaterialTheme.colorScheme.surfaceContainer)) {
-        imagem?.let { Image(it.asImageBitmap(), stringResource(R.string.pdf_pagina, numero + 1, pdf.paginas), Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds, colorFilter = filtro) }
     }
 }
 
@@ -241,32 +105,40 @@ fun TelaTexto(titulo: String, texto: String, aviso: String?, linha: Int, deCodig
 
 @Composable
 fun TelaImagem(titulo: String, conteudo: ByteArray, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}) {
-    val imagem = remember(conteudo) { abrirImagem(conteudo) }
-    var zoom by rememberSaveable { mutableFloatStateOf(1f) }
-    TelaLivre(titulo, aoVoltar, acoes) {
-        if (imagem == null) { SemConteudo(stringResource(R.string.arquivo_falhou)); return@TelaLivre }
-        BoxWithConstraints(Modifier.fillMaxSize().beliscar { zoom = (zoom * it).coerceIn(1f, 6f) }) {
-            val largura = maxWidth * zoom
-            LazyColumn(Modifier.fillMaxSize().horizontalScroll(rememberScrollState())) {
-                item { Image(imagem.asImageBitmap(), stringResource(R.string.imagem_de, titulo), Modifier.width(largura).aspectRatio(imagem.width.toFloat() / imagem.height), contentScale = ContentScale.FillBounds, colorFilter = filtroDaAparencia(inverter = false)) }
-            }
-        }
+    // Foto de câmera leva décimos de segundo para abrir: fora da linha que desenha a tela, para a passagem não travar.
+    val imagem by produceState<Result<Bitmap>?>(null, conteudo) { value = withContext(Dispatchers.IO) { runCatching { abrirImagem(conteudo) } } }
+    TelaLivre(titulo, aoVoltar, acoes) { imagem?.fold({ Figura(it, stringResource(R.string.imagem_de, titulo)) }) { SemConteudo(stringResource(R.string.arquivo_falhou)) } ?: Abrindo() }
+}
+
+/** Inteira na tela, e com dois dedos ou dois toques se vê de perto. */
+@Composable
+private fun Figura(imagem: Bitmap, nome: String) {
+    val lupa = remember(imagem) { Lupa(proporcao = imagem.width.toFloat() / imagem.height) }
+    Box(Modifier.fillMaxSize().comLupa(lupa)) {
+        Image(
+            imagem.asImageBitmap(), nome, Modifier.fillMaxSize().graphicsLayer { lupa.run { esticar() } }, contentScale = ContentScale.Fit,
+            colorFilter = filtroDaAparencia(inverter = false), filterQuality = FilterQuality.Medium,
+        )
     }
 }
+
+@Composable
+fun Abrindo() = Box(Modifier.fillMaxSize(), Alignment.Center) { Costurando(Modifier.nomeado(stringResource(R.string.arquivo_abrindo)), 56.dp) }
 
 /** No lugar do arquivo, quando ele não abre. */
 @Composable
 fun SemConteudo(motivo: String) = Box(Modifier.fillMaxSize(), Alignment.Center) { Vazio(R.drawable.gravura_livros, motivo) }
 
-/** Foto de 200 megapixels não cabe na memória: reduz na leitura. */
-private fun abrirImagem(conteudo: ByteArray): Bitmap? {
-    val medida = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    BitmapFactory.decodeByteArray(conteudo, 0, conteudo.size, medida)
-    if (medida.outWidth <= 0 || medida.outHeight <= 0) return null
+/** Do lado certo, como a câmera gravou. Foto de 200 megapixels não cabe na memória: reduz na leitura. */
+internal fun abrirImagem(conteudo: ByteArray): Bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(conteudo))) { decodificador, medida, _ ->
+    decodificador.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
     var reducao = 1
-    while (medida.outWidth / reducao > 4096 || medida.outHeight / reducao > 4096) reducao *= 2
-    return BitmapFactory.decodeByteArray(conteudo, 0, conteudo.size, BitmapFactory.Options().apply { inSampleSize = reducao })
-}
+    while (medida.size.width.toLong() * medida.size.height / (reducao * reducao) > MAIOR_FIGURA) reducao++
+    decodificador.setTargetSampleSize(reducao)
+}.apply { prepareToDraw() }
+
+/** Em pontos: 64 MB na memória. */
+private const val MAIOR_FIGURA = 16_000_000
 
 data class DadosZip(
     val titulo: String, val nos: List<NoDoZip>, val consulta: String = "", val porNome: List<EntradaDoZip> = emptyList(),

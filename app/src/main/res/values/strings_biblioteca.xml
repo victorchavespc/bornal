@@ -131,7 +131,8 @@
     <string name="zip_muitas">Há mais resultados. Escreva um texto mais específico.</string>
     <string name="pdf_pagina">Página %1$d de %2$d</string>
     <string name="pdf_procurar">Procurar no PDF</string>
-    <string name="pdf_achou">%1$d páginas com este texto</string>
+    <plurals name="pdf_achou"><item quantity="one">%1$d página com este texto</item><item quantity="many">%1$d páginas com este texto</item><item quantity="other">%1$d páginas com este texto</item></plurals>
+    <string name="pdf_ir">Ir para outra página</string>
     <string name="pdf_sem_texto">Nenhuma página com este texto. PDF digitalizado é só imagem e não dá para procurar.</string>
     <string name="imagem_de">Imagem %1$s</string>
     <string name="texto_grande">Arquivo de %1$s: mostrando só o começo.</string>

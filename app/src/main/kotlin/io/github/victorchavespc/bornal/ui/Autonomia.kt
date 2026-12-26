@@ -12,8 +12,6 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -25,10 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,18 +35,18 @@ import io.github.victorchavespc.bornal.autonomia.CofreDoApp
 import io.github.victorchavespc.bornal.autonomia.Ensaio
 import io.github.victorchavespc.bornal.autonomia.Preparacao
 import io.github.victorchavespc.bornal.autonomia.pedirDigital
-import io.github.victorchavespc.bornal.nucleo.Preparo
 import io.github.victorchavespc.bornal.nucleo.DocumentoGuardado
+import io.github.victorchavespc.bornal.nucleo.Preparo
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
 import io.github.victorchavespc.bornal.servicos
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.text.DateFormat
 import java.time.LocalDate
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 fun NavGraphBuilder.telasDaAutonomia(voltar: () -> Unit, abrir: (String) -> Unit) {
     composable(Ferramenta.PANE.rota) { UsarPane(voltar, abrir) }
@@ -288,7 +284,7 @@ private fun UsarDocumento(id: String, voltar: () -> Unit) {
     val acoes = AcoesDocumento({ nome -> servicos.escopo.launch { cofre.renomear(id, nome) } }, { cofre.vaiVoltar(); salvar.launch(documento.nome) }, { servicos.escopo.launch { cofre.apagar(id) } })
     val botoes: @Composable RowScope.() -> Unit = { BotoesDoDocumento(documento, acoes) }
     when (deAgora) {
-        null -> TelaLivre(documento.nome, voltar) { Text(stringResource(R.string.arquivo_abrindo), Modifier.padding(16.dp)) }
+        null -> TelaLivre(documento.nome, voltar) { Abrindo() }
         Conteudo.SemLeitor -> TelaSemLeitor(documento, voltar, acoes)
         is Conteudo.Pdf -> TelaPdf(documento.nome, deAgora.pdf, 0, voltar, botoes)
         is Conteudo.Imagem -> TelaImagem(documento.nome, deAgora.bytes, voltar, botoes)

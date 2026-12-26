@@ -173,7 +173,7 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
     )
 }
 
-private fun Context.leitorDeTelaLigado() = getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
+internal fun Context.leitorDeTelaLigado() = getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true
 
 @Composable
 fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {

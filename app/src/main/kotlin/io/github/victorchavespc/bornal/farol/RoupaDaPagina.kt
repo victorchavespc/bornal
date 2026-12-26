@@ -3,19 +3,19 @@ package io.github.victorchavespc.bornal.farol
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.annotation.DrawableRes
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Entrega
 import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.ui.LETRAS_DO_APP
 import io.github.victorchavespc.bornal.ui.Paleta
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.coresDaCena
+import io.github.victorchavespc.bornal.ui.css
 import io.github.victorchavespc.bornal.ui.gravura
 import io.github.victorchavespc.bornal.ui.papel
-import org.xmlpull.v1.XmlPullParser
 import java.util.concurrent.ConcurrentHashMap
+import org.xmlpull.v1.XmlPullParser
 
 /**
  * A roupa das páginas do Farol: as cores, as letras e as gravuras do próprio app, para quem visita reconhecer o Bornal.
@@ -71,7 +71,7 @@ internal class RoupaDaPagina(private val contexto: Context) {
 
     /** As letras do app, pedidas pela folha de estilo. O número da versão no endereço faz o navegador buscar de novo depois de uma atualização. */
     fun letra(nome: String?): Entrega? {
-        val arquivo = LETRAS[nome] ?: return null
+        val arquivo = LETRAS_DO_APP[nome] ?: return null
         val dados = contexto.resources.openRawResource(arquivo).use { it.readBytes() }
         return Entrega(200, "font/ttf", dados.size.toLong(), mapOf("Cache-Control" to "max-age=31536000, immutable")) { desde -> dados.inputStream().apply { skip(desde) } }
     }
@@ -106,9 +106,6 @@ internal class RoupaDaPagina(private val contexto: Context) {
 
     private companion object {
         const val ANDROID = "http://schemas.android.com/apk/res/android"
-        val LETRAS = mapOf("cartaz.ttf" to R.font.cartaz, "titulo.ttf" to R.font.titulo, "texto.ttf" to R.font.texto)
-
-        fun Color.css() = "#%06x".format(toArgb() and 0xFFFFFF)
 
         /** Medidas em rem e em em: a página cresce junto com a letra que a pessoa escolheu no navegador. */
         const val FOLHA = """

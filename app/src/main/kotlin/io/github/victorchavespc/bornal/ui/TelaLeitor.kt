@@ -37,11 +37,11 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -64,7 +64,6 @@ import io.github.victorchavespc.bornal.nucleo.noCelular
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
-import java.io.SequenceInputStream
 import java.util.concurrent.Executor
 import kotlin.concurrent.thread
 import kotlin.math.roundToInt
@@ -98,9 +97,10 @@ fun TelaLeitor(
     fun fecharBusca() { procurando = false; consulta = ""; contagem = null; tela?.clearMatches() }
     BackHandler(enabled = voltaNoLivro) { tela?.goBack() }
     BackHandler(enabled = procurando) { fecharBusca() }
-    val escuro = MaterialTheme.colorScheme.background.luminance() < 0.5f
     val vermelha = LocalLuzVermelha.current
-
+    val paleta = LocalPaleta.current
+    val roupa = remember(paleta) { RoupaDoLivro.estilo(paleta) }
+    val roupaDeAgora by rememberUpdatedState(roupa)
     val fundo = MaterialTheme.colorScheme.background.toArgb()
 
     Moldura(
@@ -128,7 +128,7 @@ fun TelaLeitor(
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { contexto ->
-                        criarTela(contexto, abrirLivro, { escuro }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
+                        criarTela(contexto, abrirLivro, { roupaDeAgora }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
                             nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
                             tela = nova
                             SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(pagina.caminho)) }
@@ -136,8 +136,8 @@ fun TelaLeitor(
                     },
                     update = { vista ->
                         (vista as? WebView)?.settings?.textZoom = letra
-                        // Sem isto a tela pisca em branco antes de a página chegar.
-                        vista.setBackgroundColor(if (escuro) fundo else android.graphics.Color.WHITE)
+                        // Sem isto a tela pisca em branco antes de a página chegar. É também o papel da página que não diz a cor do seu.
+                        vista.setBackgroundColor(fundo)
                         vista.setLayerType(if (vermelha) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, if (vermelha) SO_VERMELHO else null)
                     },
                     onRelease = { vista ->
@@ -151,9 +151,9 @@ fun TelaLeitor(
     fora?.let { link ->
         Confirmar(stringResource(R.string.leitor_fora_titulo), stringResource(R.string.leitor_fora_abrir), { fora = null }, link, perigo = false) { fora = null; aoAbrirFora(link) }
     }
-    // A aparência faz parte da página entregue: ao mudar, é preciso pedir de novo.
-    var aparenciaDaPagina by remember { mutableStateOf(escuro) }
-    LaunchedEffect(escuro) { if (aparenciaDaPagina != escuro) { aparenciaDaPagina = escuro; tela?.reload() } }
+    // A roupa vai escrita na página entregue: ao mudar, é preciso pedir a página de novo.
+    var roupaDaPagina by remember { mutableStateOf(roupa) }
+    LaunchedEffect(roupa) { if (roupaDaPagina != roupa) { roupaDaPagina = roupa; tela?.reload() } }
 }
 
 /** O tamanho da letra, numa régua ao alcance do polegar. A página muda junto com o dedo. */
@@ -177,9 +177,6 @@ private const val PASSO_DA_LETRA = 15
 private val SO_VERMELHO = Paint().apply {
     colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(0.299f, 0.587f, 0.114f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
 }
-
-/** Página escura sem depender do livro: inverte as cores e desinverte as figuras. */
-private const val ESTILO_ESCURO = "<style>html{filter:invert(1) hue-rotate(180deg);background:#fff}img,video,svg image,.mwe-math-element{filter:invert(1) hue-rotate(180deg)}</style>"
 
 /** Sem conexão com nada de fora, mesmo que a página tente por código. */
 private const val SO_O_LIVRO = "default-src 'self' data: blob: 'unsafe-inline' 'unsafe-eval'; connect-src 'self' data: blob:; form-action 'self'; webrtc 'block'"
@@ -229,11 +226,11 @@ fun ligarLeitor(contexto: Context) {
 /** Nulo quando o aparelho está sem o componente que mostra páginas, ou com um que não dá para trancar. */
 @SuppressLint("SetJavaScriptEnabled")
 private fun criarTela(
-    contexto: Context, abrirLivro: () -> Paginas, escuro: () -> Boolean, aoMudarPagina: (String, String) -> Unit,
+    contexto: Context, abrirLivro: () -> Paginas, roupa: () -> String, aoMudarPagina: (String, String) -> Unit,
     aoSairDoLivro: (String) -> Unit, aoAbrirArquivo: (String) -> Unit, aoAndar: (Boolean) -> Unit, aoCair: () -> Unit,
 ): WebView? {
     val tela = try {
-        // Tema claro sempre: livro que tem modo escuro próprio o ligaria sozinho, e ESTILO_ESCURO o deixaria claro de novo.
+        // Tema claro sempre: livro que tem modo escuro próprio o ligaria sozinho, e RoupaDoLivro o deixaria claro de novo.
         WebView(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
     } catch (_: RuntimeException) {
         return null
@@ -258,11 +255,11 @@ private fun criarTela(
     ServiceWorkerController.getInstance().run {
         serviceWorkerWebSettings.blockNetworkLoads = true
         setServiceWorkerClient(object : ServiceWorkerClient() {
-            override fun shouldInterceptRequest(pedido: WebResourceRequest): WebResourceResponse = responder(contexto, pedido, abrirLivro, false)
+            override fun shouldInterceptRequest(pedido: WebResourceRequest): WebResourceResponse = responder(contexto, pedido, abrirLivro, "")
         })
     }
     tela.webViewClient = object : WebViewClient() {
-        override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest): WebResourceResponse = responder(contexto, pedido, abrirLivro, escuro())
+        override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest): WebResourceResponse = responder(contexto, pedido, abrirLivro, roupa())
 
         override fun shouldOverrideUrlLoading(vista: WebView, pedido: WebResourceRequest): Boolean {
             val link = pedido.url
@@ -299,23 +296,23 @@ private fun criarTela(
 }
 
 /** Responde sempre: nenhum pedido segue para a rede. */
-private fun responder(contexto: Context, pedido: WebResourceRequest, abrirLivro: () -> Paginas, escuro: Boolean): WebResourceResponse {
-    if (pedido.url.host != SERVIDOR) return semPagina(contexto, pedido)
+private fun responder(contexto: Context, pedido: WebResourceRequest, abrirLivro: () -> Paginas, roupa: String): WebResourceResponse {
+    if (pedido.url.host != SERVIDOR) return semPagina(contexto, pedido, roupa)
     return try {
-        val livro = abrirLivro()
         var caminho = Endereco.decodificar(pedido.url.encodedPath.orEmpty())
+        RoupaDoLivro.letra(contexto, caminho)?.let { return it }
+        val livro = abrirLivro()
         var resposta = livro.responder(caminho)
         if (resposta is Resposta.Desvio && pedido.isForMainFrame) {
             // A tela não aceita desvio na resposta; a própria página leva ao endereço certo, para os links dela funcionarem.
             return pagina("text/html", "<meta http-equiv=\"refresh\" content=\"0;url=${endereco(resposta.caminho)}\">".toByteArray())
         }
         repeat(4) { (resposta as? Resposta.Desvio)?.let { caminho = it.caminho; resposta = livro.responder(caminho) } }
-        val achada = (resposta as? Resposta.Pagina ?: return semPagina(contexto, pedido)).let { if (pedido.isForMainFrame) it.noCelular() else it }
-        val tipo = achada.tipo.substringBefore(';').trim()
-        val corpo = if (escuro && tipo == "text/html") SequenceInputStream(achada.abrir(), ESTILO_ESCURO.byteInputStream()) else achada.abrir()
-        WebResourceResponse(tipo, "UTF-8", 200, "OK", CABECALHOS, corpo)
+        // Página dentro de página já é vestida pela de fora.
+        val achada = (resposta as? Resposta.Pagina ?: return semPagina(contexto, pedido, roupa)).let { if (pedido.isForMainFrame) it.noCelular(roupa) else it }
+        WebResourceResponse(achada.tipo.substringBefore(';').trim(), "UTF-8", 200, "OK", CABECALHOS, achada.abrir())
     } catch (_: IOException) {
-        semPagina(contexto, pedido)
+        semPagina(contexto, pedido, roupa)
     }
 }
 
@@ -323,7 +320,7 @@ private val CABECALHOS = mapOf("Content-Security-Policy" to SO_O_LIVRO, "Referre
 
 private fun pagina(tipo: String, corpo: ByteArray, codigo: Int = 200, motivo: String = "OK") = WebResourceResponse(tipo, "UTF-8", codigo, motivo, CABECALHOS, ByteArrayInputStream(corpo) as InputStream)
 
-private fun semPagina(contexto: Context, pedido: WebResourceRequest): WebResourceResponse {
-    val texto = if (pedido.isForMainFrame) "<meta name=\"viewport\" content=\"width=device-width\"><p style=\"font:20px sans-serif;margin:2em\">${contexto.getString(R.string.leitor_sem_pagina)}</p>" else ""
+private fun semPagina(contexto: Context, pedido: WebResourceRequest, roupa: String): WebResourceResponse {
+    val texto = if (pedido.isForMainFrame) "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width\">$roupa</head><body class=\"mediawiki\"><p style=\"font-size:20px;line-height:1.5;margin:1.2em 0\">${contexto.getString(R.string.leitor_sem_pagina)}</p></body></html>" else ""
     return pagina("text/html", texto.toByteArray(), 404, "Not Found")
 }

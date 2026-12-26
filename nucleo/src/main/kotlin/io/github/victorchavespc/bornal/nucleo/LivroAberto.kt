@@ -24,20 +24,26 @@ interface Paginas {
 }
 
 private const val LARGURA_DO_CELULAR = "<meta name=\"viewport\" content=\"width=device-width\">"
-private const val COMECO_DA_PAGINA = 65_536L
+/** Dá para o cabeçalho inteiro, mesmo com os estilos que alguns livros escrevem dentro dele. */
+private const val COMECO_DA_PAGINA = 262_144L
 
 /**
- * Página feita só para computador não diz a largura da tela, e o navegador do celular a encolhe até a letra sumir.
- * O aviso vai no fim, para não mudar o modo como o resto dela é lido. Quem já traz o seu fica como está.
+ * Página feita só para computador não diz a largura da tela, e o navegador do celular a encolhe até a letra sumir: ganha esse aviso. Quem já traz o seu fica sem outro.
+ * O [estilo] entra junto, no fim do cabeçalho: depois dos estilos do livro, para valer mais que eles, e antes do texto, para a página já nascer vestida.
+ * Sem cabeçalho, os dois vão no fim, para não mudar o modo como o resto é lido.
  */
-fun Resposta.Pagina.noCelular(): Resposta.Pagina {
+fun Resposta.Pagina.noCelular(estilo: String = ""): Resposta.Pagina {
     if (!tipo.startsWith("text/html")) return this
-    val comeco = ByteArray(minOf(tamanho, COMECO_DA_PAGINA).toInt())
-    var lidos = 0
-    abrir().use { while (lidos < comeco.size) { val n = it.read(comeco, lidos, comeco.size - lidos); if (n < 0) break; lidos += n } }
-    if (String(comeco, 0, lidos, Charsets.ISO_8859_1).contains("viewport", ignoreCase = true)) return this
-    val aviso = LARGURA_DO_CELULAR.toByteArray()
-    return Resposta.Pagina(tipo, tamanho + aviso.size) { SequenceInputStream(abrir(), aviso.inputStream()) }
+    val comeco = abrir().use { it.readNBytes(minOf(tamanho, COMECO_DA_PAGINA).toInt()) }
+    val texto = String(comeco, Charsets.ISO_8859_1)
+    val corte = texto.indexOf("</head>", ignoreCase = true)
+    val temLargura = (if (corte < 0) texto else texto.substring(0, corte)).contains("viewport", ignoreCase = true)
+    val acrescimo = ((if (temLargura) "" else LARGURA_DO_CELULAR) + estilo).toByteArray()
+    if (acrescimo.isEmpty()) return this
+    return Resposta.Pagina(tipo, tamanho + acrescimo.size) {
+        if (corte < 0) SequenceInputStream(abrir(), acrescimo.inputStream())
+        else SequenceInputStream(SequenceInputStream(ByteArrayInputStream(comeco, 0, corte), acrescimo.inputStream()), abrir().apply { skipNBytes(corte.toLong()) })
+    }
 }
 
 /** Páginas guardadas dentro de um ZIP, com as figuras e os estilos que elas citam. */

@@ -21,6 +21,10 @@ object LivroDeProva {
 
     private class Item(val caminho: String, val titulo: String, val tipo: String?, val conteudo: ByteArray = ByteArray(0), val para: String? = null, val grupo: Int = 0)
 
+    /** Com as marcas que as páginas da Wikipédia trazem, e sem o aviso da largura do celular, que nem todo livro tem. */
+    private fun pagina(nome: String, texto: String) =
+        "<!DOCTYPE html><html><head><title>$nome</title><link rel=\"stylesheet\" href=\"estilo.css\"></head><body class=\"mediawiki\"><h1 class=\"firstHeading\">$nome</h1><div class=\"mw-parser-output\"><p>$texto</p></div></body></html>"
+
     /** O Zstandard do app só roda em Android: os testes dele na máquina usam [zstd] falso. */
     fun montar(artigos: Map<String, String>, indice: ByteArray? = null, zstd: Boolean = true): ByteArray {
         val itens = mutableListOf(
@@ -30,7 +34,7 @@ object LivroDeProva {
             Item("M/Title", "", "text/plain", "Livro de prova".toByteArray(), grupo = 2),
             Item("W/mainPage", "", null, para = "C/" + artigos.keys.first()),
         )
-        artigos.entries.forEachIndexed { i, (nome, texto) -> itens += Item("C/$nome", nome.replace('_', ' '), "text/html", "<html><body><h1>$nome</h1><p>$texto</p></body></html>".toByteArray(), grupo = i % 2) }
+        artigos.entries.forEachIndexed { i, (nome, texto) -> itens += Item("C/$nome", nome.replace('_', ' '), "text/html", pagina(nome, texto).toByteArray(), grupo = i % 2) }
         if (indice != null) itens += Item("X/fulltext/xapian", "", "application/octet-stream+xapian", indice, grupo = 2)
         itens += Item("X/listing/titleOrdered/v1", "", "application/octet-stream+zimlisting", grupo = 3)
         itens.sortWith { a, b -> ordem(a.caminho.toByteArray(), b.caminho.toByteArray()) }

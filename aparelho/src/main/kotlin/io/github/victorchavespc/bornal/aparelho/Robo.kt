@@ -354,6 +354,9 @@ class Robo {
     /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
     fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
 
+    /** A página do livro com o papel e a tinta do app, e não as que o livro traz. */
+    fun verPagina(papel: Int, tinta: Int) = verNaFoto("pagina", 15..60, 5..90) { cores -> cores.filterKeys { it.parece(papel) }.values.sum() >= cores.values.sum() / 2 && cores.keys.any { it.parece(tinta) } }
+
     /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. */
     fun andando(caminho: List<Lugar>, velocidade: Float, acao: () -> Unit) {
         aparelho.executeShellCommand("appops set ${contexto.packageName} android:mock_location allow")

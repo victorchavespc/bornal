@@ -95,7 +95,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A pasta é relida toda vez que uma tela do app aparece, e não só quando ele volta do zero: reaberto depressa, um livro recém-chegado ficava fora da busca.
 - O pedaço já baixado de uma versão mais nova é guardado entre aberturas: antes, o app o apagava ao abrir e recomeçava do zero.
 - Download pronto só é descartado se a pasta mudou de lugar, não quando ela é apenas reconferida: antes, o app podia baixar de novo um arquivo já completo.
-- Página de livro que não diz a largura da tela ganha esse aviso no fim, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
+- Página de livro que não diz a largura da tela ganha esse aviso no fim do cabeçalho, no leitor e no Farol: sem ele, o navegador a encolhe até a letra sumir.
+- Páginas de wiki (Wikipédia, Wikivoyage, Wikilivros, Vikidia) abrem com a letra, o papel e as cores do app (`ui/RoupaDoLivro`), sem código na página. A folha entra no fim do cabeçalho: no fim da página, artigo longo piscava branco à noite. Livro de outro tipo mantém o desenho dele e, à noite, só troca as cores.
+- À noite a página passa por um filtro que troca as cores e desfaz a si mesmo: a cor do app vai trocada antes, para sair certa depois dele. Figura transparente de traço preto ganha papel por trás.
+- Rodada curta: uma linha `[so telas biblioteca LeBiblioteca]` na mensagem do commit roda só isso nos emuladores, em uns 15 minutos, e nunca publica (`scripts/ci/comum.sh`).
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.

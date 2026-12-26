@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
 import android.os.SystemClock
@@ -226,8 +227,16 @@ class LeBiblioteca {
         tocar("Fechar")
         tocar("Ir ao abrigo")
         ver("Folhas secas.")
-        verFolha()
-        fotografar("63-pagina-com-modo-escuro")
+        verPagina(PAPEL_DE_DIA, TINTA_DE_DIA)
+        fotografar("64-pagina-de-dia")
+        // Com o livro aberto, a noite chega: a página troca junto, e o modo escuro que ela mesma traz não se mete.
+        noEscuro {
+            ver("Folhas secas.")
+            verPagina(PAPEL_DA_NOITE, TINTA_DA_NOITE)
+            fotografar("64-pagina-a-noite")
+        }
+        ver("Folhas secas.")
+        verPagina(PAPEL_DE_DIA, TINTA_DE_DIA)
         tocar("Link de fora")
         ver("https://example.com/fora")
         cancelar()
@@ -258,6 +267,14 @@ class LeBiblioteca {
         fotografar("68-espaco")
         voltar()
         Unit
+    }
+
+    private companion object {
+        // Do tema do app, em Tema.kt.
+        val PAPEL_DE_DIA = Color.rgb(0xF6, 0xF0, 0xE3)
+        val TINTA_DE_DIA = Color.rgb(0x1B, 0x1D, 0x17)
+        val PAPEL_DA_NOITE = Color.rgb(0, 0, 0)
+        val TINTA_DA_NOITE = Color.rgb(0xF3, 0xEE, 0xDF)
     }
 
     private fun Robo.semSairParaARede() {

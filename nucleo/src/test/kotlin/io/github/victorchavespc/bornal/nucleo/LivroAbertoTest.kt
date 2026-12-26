@@ -22,13 +22,37 @@ class LivroAbertoTest {
         assertTrue(livro.precisaDeCodigo); assertFalse(livro.buscaNoTexto)
     }
 
+    /** O texto entregue, conferindo que o tamanho anunciado é o de verdade: o Farol depende dele para retomar. */
+    private fun Resposta.Pagina.lida() = abrir().use { it.readBytes() }.also { assertEquals(tamanho, it.size.toLong()) }.toString(Charsets.UTF_8)
+
+    private fun pagina(texto: String) = texto.toByteArray().let { Resposta.Pagina("text/html; charset=utf-8", it.size.toLong()) { it.inputStream() } }
+
+    private val largura = "<meta name=\"viewport\" content=\"width=device-width\">"
+
     @Test fun paginaDeComputadorGanhaALarguraDoCelular() {
-        val sem = (livro.responder("Jararaca") as Resposta.Pagina).noCelular()
-        val conteudo = sem.abrir().use { it.readBytes() }
-        assertTrue(conteudo.toString(Charsets.UTF_8).startsWith(texto("Jararaca") + "<meta name=\"viewport\"")); assertEquals(sem.tamanho, conteudo.size.toLong())
+        // No fim do cabeçalho, antes do texto, sem mexer em mais nada.
+        val vestida = (livro.responder("Água_potável") as Resposta.Pagina).noCelular().lida()
+        assertTrue(vestida.contains("$largura</head>")); assertEquals(texto("Água_potável"), vestida.replace(largura, ""))
         // Quem já diz a largura, e o que não é página, passa sem mudança nenhuma.
-        val com = "<html><head>${" ".repeat(9_000)}<META NAME=Viewport content='width=600'></head></html>".toByteArray()
-        for (outra in listOf(Resposta.Pagina("text/html; charset=utf-8", com.size.toLong()) { com.inputStream() }, livro.responder("estilo.css") as Resposta.Pagina)) assertTrue(outra === outra.noCelular())
+        for (outra in listOf(pagina("<html><head>${" ".repeat(9_000)}<META NAME=Viewport content='width=600'></head></html>"), livro.responder("estilo.css") as Resposta.Pagina)) assertTrue(outra === outra.noCelular())
+        // Falar de "viewport" no texto não é dizer a largura.
+        assertEquals("<HEAD>a${largura}</HEAD>O viewport da tela", pagina("<HEAD>a</HEAD>O viewport da tela").noCelular().lida())
+    }
+
+    @Test fun paginaRecebeOEstiloNoFimDoCabecalho() {
+        val estilo = "<style>p{color:red}</style>"
+        assertEquals("<head>é$largura$estilo</head>água", pagina("<head>é</head>água").noCelular(estilo).lida())
+        assertEquals("<head><meta name=viewport>$estilo</head>água", pagina("<head><meta name=viewport></head>água").noCelular(estilo).lida())
+        // Sem cabeçalho, vai no fim.
+        assertEquals("<p>água$largura$estilo", pagina("<p>água").noCelular(estilo).lida())
+        // Artigo comprido chega inteiro, também para quem o lê aos poucos.
+        val comprida = "<head>x</head>" + "água limpa ".repeat(60_000)
+        val pronta = pagina(comprida).noCelular(estilo)
+        assertEquals(comprida, pronta.lida().replace(largura + estilo, ""))
+        val aosPoucos = pronta.abrir().use { corrente -> generateSequence { ByteArray(7_919).let { parte -> corrente.read(parte).takeIf { it > 0 }?.let(parte::copyOf) } }.fold(ByteArray(0)) { a, b -> a + b } }
+        assertEquals(pronta.lida(), aosPoucos.toString(Charsets.UTF_8))
+        val folha = livro.responder("estilo.css") as Resposta.Pagina
+        assertTrue(folha === folha.noCelular(estilo))
     }
 
     @Test fun procuraPorTituloSemRepetir() {

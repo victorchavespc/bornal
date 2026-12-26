@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="fundo_abertura">#000000</color>
+
+    <!-- O widget segue o tema claro ou escuro do celular. As cores são as do app: Tema.kt e Gravura.kt. -->
+    <color name="widget_fundo">#000000</color>
+    <color name="widget_borda">#2E3932</color>
+    <color name="widget_letra">#F3EEDF</color>
+    <color name="widget_lanterna">#F2C25E</color>
+    <color name="widget_lanterna_papel">#45310A</color>
+    <color name="widget_ficha">#FFB4A3</color>
+    <color name="widget_ficha_papel">#4A1E1A</color>
+    <color name="widget_astro">#F3E2B8</color>
+    <color name="widget_serra">#1F4F3A</color>
+    <color name="widget_chao">#2F7354</color>
+    <color name="widget_mandacaru">#93D8AC</color>
+    <color name="widget_flor">#E9B765</color>
+    <item name="widget_ceu" type="drawable">@drawable/cena_lua</item>
 </resources>

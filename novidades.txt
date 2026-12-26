@@ -1,9 +1,9 @@
-O mapa reaparece na hora quando você volta para a aba dele, e abre mais depressa.
-Na navegação, a seta fica parada no lugar certo da rua, sem atraso, e o mapa desliza por baixo dela, com mais caminho à frente.
-Ao tocar no botão principal, o teclado sai da frente.
 Visual novo: gravuras de cordel, letra maior e botões ao alcance do polegar.
 As telas trocam em menos da metade do tempo. As de SOCORRO abrem na hora, também com o celular bloqueado.
-No início, o cartão do assunto cresce e vira a tela. No gesto de voltar, ele acompanha o dedo.
-O mapa que você baixar já aparece aberto no seu estado.
+Widget novo para a tela inicial, com SOCORRO, lanterna e ficha médica. Ele fica claro ou escuro como o celular.
+O mapa que você baixar já abre no seu estado, e reaparece na hora quando você volta para a aba dele.
+Na navegação, a seta fica no lugar certo da rua, sem atraso, e o mapa desliza por baixo dela, com mais caminho à frente.
 Com o celular deitado, os botões vão para o lado, e a RCP e os passos cabem inteiros.
+Em Perguntar, os trechos dos guias vêm com passos numerados, e o que não fazer vem em vermelho.
+O Teste de velocidade, em Ajustes, diz em quais telas houve atraso.
 Daqui em diante, o Bornal pede Android 15 ou mais novo.

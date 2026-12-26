@@ -135,6 +135,7 @@ telas() {
   liberar
   testar PercorreTelas
   testar KitSemInternet
+  testar PoeWidget
   # As outras provas correm sem animação, para não perder tempo; esta é sobre ela.
   adb shell settings put global animator_duration_scale 1
   testar AbreAssunto

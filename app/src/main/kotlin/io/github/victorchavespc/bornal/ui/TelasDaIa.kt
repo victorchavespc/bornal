@@ -455,6 +455,7 @@ fun TelaFoto(dados: DadosFoto, acoes: AcoesFoto) {
                 { BotaoContorno(stringResource(R.string.foto_escolher), aoTocar = acoes.escolher) },
             )
         }),
+        novidade = dados.foto,
     ) {
         IaPronta(dados.ia, R.string.foto_sem_ia, acoes.modelos)
         if (!pronta && dados.foto == null) return@Tela

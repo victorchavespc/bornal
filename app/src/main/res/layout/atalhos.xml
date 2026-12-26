@@ -1,44 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/fundo_widget"
-    android:gravity="center"
-    android:orientation="horizontal"
-    android:padding="8dp">
+    android:clipToOutline="true"
+    android:foreground="@drawable/borda_widget"
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/socorro"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="2"
-        android:background="@drawable/fundo_socorro"
-        android:gravity="center"
-        android:text="@string/bloco_socorro"
-        android:textAllCaps="true"
-        android:textColor="#FFFFFFFF"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <ImageView
-        android:id="@+id/lanterna"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+    <!-- O sertão do alto do Início. As camadas são as mesmas de Cena, em Gravura.kt. -->
+    <FrameLayout
+        android:id="@+id/cena"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:contentDescription="@string/lanterna_titulo"
-        android:padding="8dp"
-        android:scaleType="center"
-        android:src="@drawable/ic_lanterna"
-        android:tint="#FFFFFFFF" />
+        android:contentDescription="@string/app_nome">
 
-    <ImageView
-        android:id="@+id/ficha"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/widget_ceu"
+            android:tint="@color/widget_astro"
+            android:translationY="20dp" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_papel_longe"
+            android:tint="@color/widget_fundo" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_longe"
+            android:tint="@color/widget_serra" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_papel_chao"
+            android:tint="@color/widget_fundo" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_chao"
+            android:tint="@color/widget_chao" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_papel_mandacarus"
+            android:tint="@color/widget_fundo" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_mandacarus"
+            android:tint="@color/widget_mandacaru" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="152dp"
+            android:layout_gravity="bottom"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/cena_flores"
+            android:tint="@color/widget_flor" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
         android:layout_weight="1"
-        android:contentDescription="@string/ficha_titulo"
-        android:padding="8dp"
-        android:scaleType="center"
-        android:src="@drawable/ic_ficha"
-        android:tint="#FFFFFFFF" />
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:id="@+id/socorro"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            android:background="@drawable/fundo_socorro"
+            android:contentDescription="@string/bloco_socorro"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <ImageView
+                android:id="@+id/estrela"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginEnd="8dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_socorro"
+                android:tint="#FFFFFFFF" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/letreiro_socorro" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/lanterna"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/toque_widget"
+            android:contentDescription="@string/lanterna_titulo"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/papel_lanterna"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_lanterna"
+                android:tint="@color/widget_lanterna" />
+
+            <TextView
+                android:id="@+id/nome_lanterna"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:layout_marginTop="4dp"
+                android:autoSizeMaxTextSize="12.5sp"
+                android:autoSizeMinTextSize="8dp"
+                android:autoSizeStepGranularity="0.5dp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:text="@string/lanterna_titulo"
+                android:textColor="@color/widget_letra" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ficha"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/toque_widget"
+            android:contentDescription="@string/ficha_titulo"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/papel_ficha"
+                android:importantForAccessibility="no"
+                android:scaleType="center"
+                android:src="@drawable/ic_ficha"
+                android:tint="@color/widget_ficha" />
+
+            <TextView
+                android:id="@+id/nome_ficha"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:layout_marginTop="4dp"
+                android:autoSizeMaxTextSize="12.5sp"
+                android:autoSizeMinTextSize="8dp"
+                android:autoSizeStepGranularity="0.5dp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:text="@string/ficha_titulo"
+                android:textColor="@color/widget_letra" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

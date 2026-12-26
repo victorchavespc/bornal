@@ -2,8 +2,12 @@ package io.github.victorchavespc.bornal
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -153,6 +157,19 @@ class AutonomiaTelasTest {
     }
 
     private val documentos = listOf(DocumentoGuardado("a", "Apólice.pdf", "application/pdf", 240_000, agora), DocumentoGuardado("b", "RG", "image/jpeg", 1_900_000, agora), DocumentoGuardado("c", "", "", 9_000, 0, true))
+
+    /** Quem traz a cópia toca num botão lá embaixo, e o resultado sai no alto: a tela tem de subir até ele. */
+    @Test fun resultadoDoCofreApareceParaQuemEstavaEmbaixo() {
+        val documentos = List(8) { DocumentoGuardado("d$it", "Documento $it.pdf", "application/pdf", 1_000_000, agora) }
+        var dados by mutableStateOf(DadosCofre(CofreDoApp.Estado.Aberto(documentos, false, false, 0)))
+        vitrine.mostrar(Aparencia.AUTOMATICA) { TelaCofre(dados, AcoesCofre()) }
+        val trazer = regra.onNodeWithText("Trazer cópia de segurança").performScrollTo().assertIsDisplayed()
+        dados = dados.copy(recado = CofreDoApp.Recado(R.plurals.cofre_trazido, 1)); regra.waitForIdle()
+        regra.onNodeWithText("1 documento novo no cofre.").assertIsDisplayed(); trazer.assertIsNotDisplayed()
+        // Lido o resultado, quem desce de novo não é trazido de volta.
+        trazer.performScrollTo(); dados = dados.copy(copiadoEm = "hoje"); regra.waitForIdle()
+        trazer.assertIsDisplayed()
+    }
 
     @Test fun cofreAberto() {
         val pedidos = mutableListOf<String>()

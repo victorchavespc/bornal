@@ -84,6 +84,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -169,9 +170,14 @@ fun Tela(
     acoes: @Composable RowScope.() -> Unit = {},
     rodape: (@Composable ColumnScope.() -> Unit)? = null,
     botoesAoLado: Boolean = true,
+    /** O que há de novo no alto. Quando muda, a tela sobe: quem tocou num botão lá embaixo vê o que aconteceu. */
+    novidade: Any? = null,
     conteudo: @Composable ColumnScope.() -> Unit,
 ) {
     val rolagem = rememberScrollState()
+    // O que já estava lá quando a tela abriu não é novidade.
+    val vista = remember { arrayOf(novidade) }
+    LaunchedEffect(novidade) { if (novidade != vista[0]) { vista[0] = novidade; if (novidade != null) rolagem.animateScrollTo(0) } }
     // Deitado, a altura é toda do conteúdo: o título fica só na barra.
     val grande = aoVoltar != null && !telaBaixa()
     Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape, botoesAoLado, grande) {
@@ -389,6 +395,10 @@ fun Cartao(titulo: String? = null, tom: Tom = Tom.NEUTRO, conteudo: @Composable 
         }
     }
 }
+
+/** O que resultou do que a pessoa pediu. O leitor de tela anuncia sozinho. */
+@Composable
+fun Resultado(texto: String, tom: Tom = Tom.NEUTRO) = Cartao(tom = tom) { Text(texto, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
 
 /** A cor dos botões sem fundo próprio. Num cartão colorido, é a do texto dele; fora, a principal do tema. */
 private val LocalCorDeAcao = compositionLocalOf { Color.Unspecified }

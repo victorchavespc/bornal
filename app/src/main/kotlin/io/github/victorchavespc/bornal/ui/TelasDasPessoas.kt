@@ -466,7 +466,7 @@ data class DadosEtiqueta(
 class AcoesEtiqueta(val voltar: () -> Unit = {}, val escolher: (String) -> Unit = {}, val agir: (EtiquetaNfc.Acao?) -> Unit = {}, val fichas: () -> Unit = {}, val ligarNfc: () -> Unit = {})
 
 @Composable
-fun TelaEtiqueta(dados: DadosEtiqueta, acoes: AcoesEtiqueta) = Tela(titulo = stringResource(R.string.etiqueta_titulo), aoVoltar = acoes.voltar) {
+fun TelaEtiqueta(dados: DadosEtiqueta, acoes: AcoesEtiqueta) = Tela(titulo = stringResource(R.string.etiqueta_titulo), aoVoltar = acoes.voltar, novidade = dados.resultado ?: dados.acao) {
     Text(stringResource(R.string.etiqueta_explica))
     Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.etiqueta_aviso)) }
     when (dados.nfc) {

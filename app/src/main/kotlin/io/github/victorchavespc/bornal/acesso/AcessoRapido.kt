@@ -10,9 +10,12 @@ import android.content.Intent
 import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.util.SizeF
+import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import io.github.victorchavespc.bornal.MainActivity
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.ferramentas.Lanterna
 import io.github.victorchavespc.bornal.servicos
@@ -58,23 +61,41 @@ class BlocoLanterna : TileService() {
     override fun onClick() = servicos.lanterna.alternar()
 }
 
-/** Widget com SOCORRO, lanterna e ficha médica. Em aparelhos que aceitam, também na tela de bloqueio. */
+/**
+ * Widget com SOCORRO, lanterna e ficha médica. Em aparelhos que aceitam, também na tela de bloqueio.
+ * Alto, ele traz a paisagem do Início; baixo ou estreito, fica só com os botões, e as figuras dizem o que são.
+ */
 class Atalhos : AppWidgetProvider() {
     override fun onReceive(contexto: Context, pedido: Intent) {
         if (pedido.action == LANTERNA) contexto.servicos.lanterna.alternar() else super.onReceive(contexto, pedido)
     }
 
-    override fun onUpdate(contexto: Context, gerente: AppWidgetManager, ids: IntArray) {
-        fun tela(destino: SemDesbloquear.Destino) = PendingIntent.getActivity(contexto, destino.ordinal, SemDesbloquear.tela(contexto, destino), PendingIntent.FLAG_IMMUTABLE)
-        val vista = RemoteViews(contexto.packageName, R.layout.atalhos).apply {
+    override fun onUpdate(contexto: Context, gerente: AppWidgetManager, ids: IntArray) = gerente.updateAppWidget(ids, paraTodosOsTamanhos(contexto))
+
+    internal companion object {
+        private const val LANTERNA = "io.github.victorchavespc.bornal.LANTERNA"
+        /** Fora dos números das telas que abrem sem desbloquear. */
+        private const val ABRIR = 100
+        private const val ESTREITO = 208f; private const val LARGO = 290f
+        private const val BAIXO = 64f; private const val MEDIO = 86f; private const val ALTO = 150f
+
+        /** O Android escolhe a maior destas que cabe no espaço que a pessoa deu, e troca sozinho quando ela estica. */
+        fun paraTodosOsTamanhos(contexto: Context) = RemoteViews(
+            listOf(ESTREITO, LARGO).flatMap { largura -> listOf(BAIXO, MEDIO, ALTO).map { SizeF(largura, it) } }
+                .associateWith { vista(contexto, it.width >= LARGO, it.height >= MEDIO, it.height >= ALTO) },
+        )
+
+        private fun vista(contexto: Context, largo: Boolean, comNomes: Boolean, comPaisagem: Boolean) = RemoteViews(contexto.packageName, R.layout.atalhos).apply {
+            fun mostrar(parte: Int, sim: Boolean) = setViewVisibility(parte, if (sim) View.VISIBLE else View.GONE)
+            fun tela(destino: SemDesbloquear.Destino) = PendingIntent.getActivity(contexto, destino.ordinal, SemDesbloquear.tela(contexto, destino), PendingIntent.FLAG_IMMUTABLE)
+            mostrar(R.id.cena, comPaisagem); mostrar(R.id.estrela, largo)
+            listOf(R.id.nome_lanterna, R.id.nome_ficha).forEach { mostrar(it, largo && comNomes) }
             setOnClickPendingIntent(R.id.socorro, tela(SemDesbloquear.Destino.SOCORRO))
             setOnClickPendingIntent(R.id.ficha, tela(SemDesbloquear.Destino.FICHA))
             setOnClickPendingIntent(R.id.lanterna, PendingIntent.getBroadcast(contexto, 0, Intent(contexto, Atalhos::class.java).setAction(LANTERNA), PendingIntent.FLAG_IMMUTABLE))
+            setOnClickPendingIntent(R.id.cena, PendingIntent.getActivity(contexto, ABRIR, Intent(contexto, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
         }
-        gerente.updateAppWidget(ids, vista)
     }
-
-    private companion object { const val LANTERNA = "io.github.victorchavespc.bornal.LANTERNA" }
 }
 
 private fun Lanterna.alternar() = if (modo.value == null) ligar(Lanterna.Modo.FIXA) else desligar()

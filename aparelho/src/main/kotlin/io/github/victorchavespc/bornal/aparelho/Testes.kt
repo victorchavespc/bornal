@@ -85,7 +85,7 @@ class PercorreTelas {
         tocar("Remover tudo")
         ver("Não dá para desfazer")
         fotografar("09-remover")
-        tocar("Cancelar")
+        cancelar()
         voltar()
         ver("Arquivos conferidos")
         Unit
@@ -171,6 +171,26 @@ class AbreAssunto {
     }
 }
 
+/** O widget é desenhado pela tela inicial, em outro programa, que só aceita parte das peças do Android: só ali se vê se ele abre. */
+@RunWith(AndroidJUnit4::class)
+class PoeWidget {
+    @Test fun naTelaInicial() = Robo().run {
+        abrir()
+        tocar("Ajustes")
+        tocar("Pôr o widget na tela inicial")
+        porOWidget()
+        fotografar("26-widget")
+        noEscuro { ver("Lanterna"); fotografar("27-widget-escuro") }
+        tocarNoIcone("Socorro")
+        ver("RCP: não respira")
+        fotografar("28-socorro-pelo-widget")
+        voltar()
+        tocarNoIcone("Bornal")
+        ver("Arquivos conferidos")
+        Unit
+    }
+}
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {
@@ -204,7 +224,7 @@ class LeBiblioteca {
         fotografar("63-pagina-com-modo-escuro")
         tocar("Link de fora")
         ver("https://example.com/fora")
-        tocar("Cancelar")
+        cancelar()
         voltar()
         ver("Ferva a água.")
         voltar()
@@ -549,7 +569,7 @@ class UsaCofre {
 
             tocar("Salvar cópia em arquivo")
             salvarNoAndroid()
-            verEm("Cópia feita e conferida", 60_000)
+            verNaHora("Cópia feita e conferida", 60_000)
             tocar("Fechar o cofre")
             escrever(0, "senha errada")
             tocar("Abrir")
@@ -564,7 +584,7 @@ class UsaCofre {
             escrever(0, SENHA)
             tocar("Trazer")
             escolherNoAndroid("Bornal-cofre-")
-            verEm("1 documento novo no cofre.", 60_000)
+            verNaHora("1 documento novo no cofre.", 60_000)
             tocar("Apólice da casa")
             ver("Página 1 de 1")
             verEscondida("91-cofre")

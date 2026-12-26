@@ -5,7 +5,12 @@ import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.util.SizeF
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.RemoteViews
+import android.widget.TextView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -18,12 +23,14 @@ import androidx.work.Configuration
 import io.github.victorchavespc.bornal.acesso.Atalhos
 import io.github.victorchavespc.bornal.acesso.SemDesbloquear
 import io.github.victorchavespc.bornal.ui.nomeDoPais
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -47,6 +54,37 @@ class AcessoTest {
             assertEquals(SemDesbloquear::class.java.name, pedido.component?.className)
             assertEquals(destino, pedido.getStringExtra("destino"))
         }
+    }
+
+    /** Do mais baixo e estreito ao de duas fileiras, no claro e no escuro: nada cortado, espremido nem pequeno para o dedo. */
+    @Test fun widgetCabeEmTodosOsTamanhos() {
+        val aplicar = RemoteViews::class.java.methods.single { it.name == "apply" && it.parameterCount == 4 && it.parameterTypes.last() == SizeF::class.java }
+        val erros = mutableListOf<String>()
+        for ((tema, letra) in listOf("notnight" to 1f, "night" to 1f, "night" to 2f)) for ((largura, altura) in listOf(208 to 64, 208 to 100, 276 to 212, 300 to 64, 372 to 100, 372 to 212)) {
+            RuntimeEnvironment.setQualifiers("+$tema"); RuntimeEnvironment.setFontScale(letra)
+            val dp = app.resources.displayMetrics.density; val nome = "$largura x $altura $tema, letra $letra"
+            val casa = FrameLayout(app)
+            val vista = aplicar.invoke(Atalhos.paraTodosOsTamanhos(app), app, casa, null, SizeF(largura.toFloat(), altura.toFloat())) as ViewGroup
+            casa.addView(vista)
+            val w = (largura * dp).toInt(); val h = (altura * dp).toInt()
+            casa.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)); casa.layout(0, 0, w, h)
+            val foto = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GRAY) }
+            casa.draw(Canvas(foto))
+            File("build/telas/widget").apply { mkdirs() }.resolve("$largura-$altura-$tema${if (letra > 1) "-grande" else ""}.png").outputStream().use { foto.compress(Bitmap.CompressFormat.PNG, 100, it) }
+
+            fun conferir(parte: View) {
+                if (parte.visibility != View.VISIBLE || parte.id == R.id.cena) return
+                val dentro = parte.parent as View
+                val medida = "${(parte.width / dp).toInt()} x ${(parte.height / dp).toInt()}"
+                if (parte.left < 0 || parte.top < 0 || parte.right > dentro.width || parte.bottom > dentro.height) erros += "$nome: ${parte.javaClass.simpleName} de $medida sai de ${(dentro.width / dp).toInt()} x ${(dentro.height / dp).toInt()}"
+                if (parte is TextView && parte.layout.getEllipsisCount(0) > 0) erros += "$nome: ${parte.text} cortado"
+                if (parte.hasOnClickListeners() && (parte.contentDescription.isNullOrEmpty() || parte.width < 40 * dp || parte.height < 44 * dp)) erros += "$nome: ${parte.contentDescription} com $medida, pequeno para o dedo"
+                if (parte is ViewGroup) (0 until parte.childCount).forEach { conferir(parte.getChildAt(it)) }
+            }
+            conferir(vista)
+            if (altura >= 150 != (vista.findViewById<View>(R.id.cena).visibility == View.VISIBLE)) erros += "$nome: paisagem"
+        }
+        assertEquals(emptyList<String>(), erros)
     }
 
     @Test @Config(qualifiers = "en-rUS-w412dp-h900dp-night-420dpi") fun celularEmInglesNaoMudaDatasNemPaises() {

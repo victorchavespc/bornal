@@ -37,11 +37,11 @@ data class AcoesCofre(
 )
 
 @Composable
-fun TelaCofre(dados: DadosCofre, acoes: AcoesCofre) = Tela(stringResource(R.string.cofre_titulo), acoes.voltar) {
+fun TelaCofre(dados: DadosCofre, acoes: AcoesCofre) = Tela(stringResource(R.string.cofre_titulo), acoes.voltar, novidade = dados.recado ?: dados.trabalho?.nome) {
     dados.trabalho?.let { trabalho ->
         if (trabalho.parte == null) Trabalhando(stringResource(trabalho.nome)) else Cartao(stringResource(trabalho.nome)) { Andamento(trabalho.parte) }
     }
-    dados.recado?.let { Cartao(tom = if (it.falhou) Tom.ERRO else Tom.NEUTRO) { Text(if (it.quantos == null) stringResource(it.texto) else pluralStringResource(it.texto, it.quantos, it.quantos)) } }
+    dados.recado?.let { Resultado(if (it.quantos == null) stringResource(it.texto) else pluralStringResource(it.texto, it.quantos, it.quantos), if (it.falhou) Tom.ERRO else Tom.NEUTRO) }
     val livre = dados.trabalho == null
     when (val estado = dados.estado) {
         CofreDoApp.Estado.Lendo -> Unit

@@ -227,8 +227,9 @@ fun TelaMeusLugares(marcadores: List<Guardado<Marcador>>, trilhas: List<Guardado
     Tela(
         titulo = stringResource(R.string.meus_titulo), aoVoltar = acoes.voltar,
         rodape = if (gravando) null else ({ BotaoCheio(stringResource(R.string.trilha_gravar), icone = R.drawable.ic_gravar, aoTocar = acoes.gravar) }),
+        novidade = aviso,
     ) {
-        if (aviso != null) Cartao(tom = Tom.AVISO) { Text(aviso) }
+        if (aviso != null) Resultado(aviso, Tom.AVISO)
         if (marcadores.isEmpty() && trilhas.isEmpty()) Vazio(R.drawable.gravura_orientacao, stringResource(R.string.meus_sem_marcadores) + " " + stringResource(R.string.meus_sem_trilhas))
         if (marcadores.isNotEmpty()) {
             Parte(stringResource(R.string.meus_marcadores))

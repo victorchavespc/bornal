@@ -447,7 +447,7 @@ private fun UsarMeusLugares(voltar: () -> Unit, abrirMapa: () -> Unit) {
     val textos = LocalResources.current
     var aviso by rememberSaveable { mutableStateOf<String?>(null) }
     val escolher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) escopo.launch { aviso = servicos.trazerGpx(uri, contexto) }
+        if (uri != null) { aviso = null; escopo.launch { aviso = servicos.trazerGpx(uri, contexto) } }
     }
     TelaMeusLugares(
         marcadores, trilhas, riscos.size, gravando != null, aviso,

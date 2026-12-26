@@ -60,7 +60,7 @@ fun haQuantasHoras(desde: Long, agora: Long): String =
     ((agora - desde) / HORA).toInt().let { if (it < 1) stringResource(R.string.ha_pouco) else pluralStringResource(R.plurals.ha_horas, it, it) }
 
 @Composable
-fun TelaPane(dados: DadosPane, acoes: AcoesPane) = Tela(stringResource(R.string.pane_titulo), acoes.voltar) {
+fun TelaPane(dados: DadosPane, acoes: AcoesPane) = Tela(stringResource(R.string.pane_titulo), acoes.voltar, novidade = dados.pane.ligado) {
     if (dados.pane.ligado) PaneLigada(dados, acoes) else PaneDesligada(dados, acoes)
     Grupo(Modifier.padding(top = 4.dp)) { Chave(stringResource(R.string.pane_avisar), stringResource(R.string.pane_avisar_texto), dados.avisar, acoes.mudarAvisar) }
 }
@@ -272,7 +272,7 @@ data class AcoesEnsaio(val voltar: () -> Unit = {}, val comecar: () -> Unit = {}
 
 /** [feitoEm] já escrito. [temSolucao]: há uma tela que resolve esta linha. */
 @Composable
-fun TelaEnsaio(estado: Ensaio.Estado, feitoEm: String?, temSolucao: (Ensaio.Linha) -> Boolean, acoes: AcoesEnsaio) = Tela(stringResource(R.string.ensaio_titulo), acoes.voltar) {
+fun TelaEnsaio(estado: Ensaio.Estado, feitoEm: String?, temSolucao: (Ensaio.Linha) -> Boolean, acoes: AcoesEnsaio) = Tela(stringResource(R.string.ensaio_titulo), acoes.voltar, novidade = estado.agora == null) {
     val agora = estado.agora
     val ultimo = estado.ultimo
     when {

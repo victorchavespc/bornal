@@ -80,6 +80,17 @@ class Robo {
         }
     }
 
+    /** Sem rolar: o resultado do que a pessoa pediu tem de aparecer à vista dela, onde quer que ela esteja na tela. */
+    fun verNaHora(texto: String, prazo: Long) {
+        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), prazo)) { fotografar("falhou-resultado"); error("Não apareceu à vista em ${prazo / 1000} segundos: $texto") }
+    }
+
+    /** Desiste da pergunta e espera ela sair: um "voltar" dado antes disso só a fecharia de novo. */
+    fun cancelar() {
+        tocar("Cancelar")
+        check(aparelho.wait(Until.gone(By.pkg(PACOTE).text("Cancelar")), 2 * ESPERA)) { "A pergunta não fechou" }
+    }
+
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */
     fun tocar(texto: String) {
         repeat(5) {
@@ -285,6 +296,29 @@ class Robo {
         esperarOFoco()
         aparelho.pressBack()
         aparelho.waitForIdle()
+    }
+
+    /** Aceita o pedido de pôr o widget, que é da tela inicial do Android, e vai até a página em que ela o pôs. */
+    fun porOWidget() {
+        val botao = aparelho.wait(Until.findObject(By.pkg(LANCADOR).clickable(true).text(Pattern.compile("(?i)add\\b.*"))), 3 * ESPERA)
+        if (botao == null) { fotografar("falhou-pedido-do-widget"); error("O Android não perguntou se pode pôr o widget") }
+        fotografar("25-pedido-do-widget")
+        botao.click()
+        aparelho.waitForIdle()
+        aparelho.pressHome()
+        repeat(4) {
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc("Ficha médica")), 2 * ESPERA)) return
+            val meio = aparelho.displayHeight / 2
+            aparelho.swipe(aparelho.displayWidth * 8 / 10, meio, aparelho.displayWidth * 2 / 10, meio, 20)
+        }
+        fotografar("falhou-widget")
+        error("O widget não apareceu na tela inicial")
+    }
+
+    fun noEscuro(acao: () -> Unit) {
+        aparelho.executeShellCommand("cmd uimode night yes")
+        SystemClock.sleep(3_000)
+        try { acao() } finally { aparelho.executeShellCommand("cmd uimode night no"); SystemClock.sleep(3_000) }
     }
 
     private fun comOFoco() = FOCO.find(aparelho.executeShellCommand("dumpsys input"))?.groupValues?.get(1)
@@ -580,6 +614,7 @@ class Robo {
         /** Em dp, com folga. */
         const val FAIXA_DE_GESTOS = 32
         val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")
+        val LANCADOR: Pattern = Pattern.compile(".*launcher.*")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */
         val DO_APP = Regex(Regex.escape(PACOTE) + "(?![.\\w])")
         val FOCO = Regex("FocusedWindows:\\s+displayId=0, name='([^']+)'")

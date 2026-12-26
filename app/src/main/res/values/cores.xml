@@ -3,4 +3,20 @@
     <!-- A cor da janela antes de o app desenhar a primeira tela: a mesma do fundo do tema. -->
     <color name="fundo_abertura">#F6F0E3</color>
     <color name="icone_fundo">#17372A</color>
+
+    <!-- O widget segue o tema claro ou escuro do celular. As cores são as do app: Tema.kt e Gravura.kt. -->
+    <color name="socorro">#C4211A</color>
+    <color name="widget_fundo">#F6F0E3</color>
+    <color name="widget_borda">#D3CAB6</color>
+    <color name="widget_letra">#1B1D17</color>
+    <color name="widget_lanterna">#5E3F00</color>
+    <color name="widget_lanterna_papel">#F6E0A8</color>
+    <color name="widget_ficha">#7A2417</color>
+    <color name="widget_ficha_papel">#F6CFC4</color>
+    <color name="widget_astro">#C9862B</color>
+    <color name="widget_serra">#A9C8B1</color>
+    <color name="widget_chao">#1B5A41</color>
+    <color name="widget_mandacaru">#17372A</color>
+    <color name="widget_flor">#C9862B</color>
+    <item name="widget_ceu" type="drawable">@drawable/cena_sol</item>
 </resources>

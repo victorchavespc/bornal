@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Versões 0.2.0 (visual novo e fluidez) e 0.2.1 (o mapa reaparece na hora) enviadas: o Actions publica cada uma sozinho se os dois emuladores passarem. Ver as fotos e as medidas deles e corrigir o que aparecer. Elas também servem para ver no S26 a atualização entrar sozinha.
+1. A 0.2.2 (visual novo, fluidez e widget) foi enviada: o Actions a publica sozinho se os dois emuladores passarem. A 0.2.0 e a 0.2.1 não saíram, porque o emulador achou um defeito do cofre. Ver as fotos e as medidas e corrigir o que aparecer. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -145,6 +145,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Atrás de outros apps, o Bornal larga da memória as figuras que sabe refazer: ocupando menos, o Android demora mais a fechá-lo.
 - Os pinos do mapa tomavam 16 ms (dois quadros a 120 Hz) a cada visita à aba, medidos sem aparelho. São desenhados uma vez, fora da linha da tela, logo depois da abertura do app.
 - Trecho de guia em Perguntar sai como no próprio guia: passos numerados e o "Não faça" em cartão de alerta. Trecho de livro continua como texto corrido.
+- O widget traz a paisagem do Início quando a pessoa lhe dá duas fileiras, e só os botões quando é baixo. O Android não deixa widget usar letra própria: a palavra SOCORRO é um desenho (`scripts/desenhos/letreiro.py`), e o leitor de tela lê o texto de `strings.xml`.
+- O Teste de velocidade separa os quadros por tela, e os do primeiro meio segundo dos de depois: é a única vista do que engasga no aparelho, porque o desempenho no S26 só se mede nele.
+- Rodada atrasada do Actions não publica versão mais velha que a última que saiu.
+- Quando algo novo aparece no alto (resultado, andamento, ligado ou desligado), a tela sobe sozinha: `novidade`, em `Tela`. No cofre, quem trazia uma cópia pelo botão de baixo não via se tinha dado certo.
+- O motor do mapa não é carregado antes da hora em outra linha: ao carregar, ele se prende à linha que o chamou, e o mapa não funcionaria. O que dá para adiantar são os pinos.
+- O robô põe o widget na tela inicial do Android, no claro e no escuro, e toca nele: quem desenha o widget é outro programa, que só aceita parte das peças.
 
 ## Fase 0: base
 | Função | Situação |
@@ -205,7 +211,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Respiração guiada | parcial: testado sem aparelho; falta conferir no S26 |
 | Notas | parcial: testado sem aparelho; falta conferir no S26 |
 | Aparência automática, escura, sol forte e vermelha | parcial: visual novo em todas as telas, testado sem aparelho; falta conferir no S26 |
-| Bloco de Configurações Rápidas, widget e tela bloqueada | parcial: widget e janela testados sem aparelho; falta conferir no S26 com o celular bloqueado |
+| Bloco de Configurações Rápidas, widget e tela bloqueada | parcial: widget, em seis tamanhos, e janela testados sem aparelho; falta conferir no S26 com o celular bloqueado |
 
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |
@@ -268,7 +274,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
-| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa, em quais telas o atraso aconteceu e gasto de bateria; faltam as medidas no S26 |
+| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa, em quais telas o atraso aconteceu e gasto de bateria; no emulador, cada quadro de rolagem custa menos de 1 ms ao app, igual à 0.1.2; faltam as medidas no S26 |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | pronto: 26 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |

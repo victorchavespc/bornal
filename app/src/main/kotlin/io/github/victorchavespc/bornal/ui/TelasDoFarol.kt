@@ -68,7 +68,7 @@ data class AcoesFarol(
 )
 
 @Composable
-fun TelaFarol(estado: EstadoFarol, comDocumentos: Boolean, acoes: AcoesFarol) = Tela(titulo = stringResource(R.string.farol_titulo), aoVoltar = acoes.voltar) {
+fun TelaFarol(estado: EstadoFarol, comDocumentos: Boolean, acoes: AcoesFarol) = Tela(titulo = stringResource(R.string.farol_titulo), aoVoltar = acoes.voltar, novidade = estado.falha ?: estado.ligado) {
     estado.falha?.let { falha ->
         Cartao(tom = Tom.ERRO) {
             Text(stringResource(falha))
@@ -186,7 +186,7 @@ private fun UsarMural(voltar: () -> Unit) {
 data class AcoesPassar(val voltar: () -> Unit = {}, val porApps: () -> Unit = {}, val porRede: () -> Unit = {}, val porFarol: () -> Unit = {}, val desligar: () -> Unit = {}, val receber: () -> Unit = {}, val abrirPermissoes: () -> Unit = {})
 
 @Composable
-fun TelaPassar(estado: EstadoFarol, acoes: AcoesPassar) = Tela(titulo = stringResource(R.string.passar_titulo), aoVoltar = acoes.voltar) {
+fun TelaPassar(estado: EstadoFarol, acoes: AcoesPassar) = Tela(titulo = stringResource(R.string.passar_titulo), aoVoltar = acoes.voltar, novidade = estado.falha ?: estado.ligado) {
     if (estado.rede != null) {
         // O código leva direto ao app: quem recebe não precisa achar o caminho na página.
         CodigosDoFarol(estado, stringResource(R.string.passar_baixar_app)) { "$it/instalar" }
@@ -238,7 +238,7 @@ data class DadosReceber(
 data class AcoesReceber(val voltar: () -> Unit = {}, val abrir: (Vizinho) -> Unit = {}, val digitar: (String) -> Unit = {}, val copiar: (List<ItemIndice>) -> Unit = {}, val parar: () -> Unit = {}, val atualizar: () -> Unit = {}, val abrirPermissoes: () -> Unit = {})
 
 @Composable
-fun TelaReceber(dados: DadosReceber, acoes: AcoesReceber) = Tela(titulo = stringResource(R.string.receber_titulo), aoVoltar = acoes.voltar) {
+fun TelaReceber(dados: DadosReceber, acoes: AcoesReceber) = Tela(titulo = stringResource(R.string.receber_titulo), aoVoltar = acoes.voltar, novidade = (dados.copia != null) to dados.aberto?.endereco) {
     if (dados.copia != null) { AndamentoDaCopia(dados.copia, acoes.parar) }
     val aberto = dados.aberto
     when {

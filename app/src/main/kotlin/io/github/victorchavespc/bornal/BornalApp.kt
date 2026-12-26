@@ -52,6 +52,7 @@ import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.ui.Prontos
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -139,6 +140,10 @@ class Servicos(app: Application) {
     /** Nulo só na primeira fração de segundo, enquanto os guias são lidos. */
     val guias: StateFlow<GuiasDoApp?> = _guias
 
+    /** O que o app arruma sozinho ao abrir, até a limpeza: quem mexe na pasta por fora, como os testes, espera por ela. */
+    lateinit var abertura: Job
+        private set
+
     fun iniciar() {
         // Arquivo posto na pasta por outro app, por cabo ou pelo Quick Share aparece ao voltar para cá.
         presenca.aoEntrarNaTela = {
@@ -155,7 +160,7 @@ class Servicos(app: Application) {
         pane.aoAbrir()
         if (ajustes.conversaLigada) conversas.ligar()
         escopo.launch(Dispatchers.IO) { _guias.value = GuiasDoApp.ler(assets) }
-        escopo.launch(Dispatchers.IO) {
+        abertura = escopo.launch(Dispatchers.IO) {
             armazenamento.reavaliar()
             atualizador.aoAbrir()
             downloads.aoAbrir()

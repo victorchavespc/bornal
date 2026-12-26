@@ -33,7 +33,8 @@ class LimpezaTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos
 
-    @Before fun preparar() = runBlocking<Unit> { Conexao.trancada = true; servicos.armazenamento.reavaliar() }
+    /** O app também limpa sozinho ao abrir: os restos do teste só entram depois. */
+    @Before fun preparar() = runBlocking<Unit> { Conexao.trancada = true; servicos.abertura.join(); servicos.armazenamento.reavaliar() }
     @After fun fechar() { Conexao.trancada = false }
 
     private suspend fun arquivos() = servicos.armazenamento.pasta().arquivos

@@ -74,7 +74,10 @@ def guia_em_html(numero, guia):
     ligar = f'<span class="ligar">Ligue {e(c["ligar"][0])}</span>' if c.get("ligar", [""])[0] else ""
     for titulo, linhas in guia["secoes"]:
         partes.append(f"<h4>{e(titulo)}</h4>")
-        for texto in linhas:
+        for i, texto in enumerate(linhas):
+            # Passos seguidos com o mesmo desenho: um só basta, como no aplicativo.
+            if texto.startswith("> ") and i >= 2 and linhas[i - 2] == texto:
+                continue
             conta += 1
             partes.append(linha_do_guia(f"{numero}.{conta}", texto))
     fontes = "".join(f'<li>{e(nome.strip())}<br><a href="{e(url.strip())}">{e(url.strip())}</a></li>' for nome, url in (f.split("|") for f in c["fonte"]))

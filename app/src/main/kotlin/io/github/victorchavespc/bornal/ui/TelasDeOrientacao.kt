@@ -39,7 +39,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -70,8 +72,10 @@ import java.util.Date
 import java.util.TimeZone
 import kotlin.math.cos
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.emptyFlow
@@ -384,7 +388,7 @@ private fun Abobada(carta: CartaDoCeu, instante: Long, lugar: Lugar, rumo: Doubl
     // Na luz vermelha, qualquer outra cor estragaria a visão no escuro.
     val vermelha = LocalLuzVermelha.current
     fun cor(normal: Long) = if (vermelha) cores.onSurface else Color(normal)
-    val clara = cor(0xFFFFFFFF); val destaque = cor(0xFFFFB4A9); val ambar = cor(0xFFE8B25E); val solar = cor(0xFFFFD54F); val lunar = cor(0xFFE0E0E0)
+    val clara = cor(0xFFFFFFFF); val cinza = if (vermelha) cores.onSurface.copy(alpha = 0.6f) else Color(0xFF9FA3A8); val destaque = cor(0xFFFFB4A9); val ambar = cor(0xFFE8B25E); val solar = cor(0xFFFFD54F); val lunar = cor(0xFFE0E0E0)
     Canvas(Modifier.fillMaxWidth().aspectRatio(1f).semantics { contentDescription = descricao }) {
         val raio = size.minDimension / 2 * 0.93f
         // Centro é o alto da cabeça e a borda é o horizonte; embaixo fica a direção para onde a pessoa olha.
@@ -394,16 +398,23 @@ private fun Abobada(carta: CartaDoCeu, instante: Long, lugar: Lugar, rumo: Doubl
             return center + Offset((r * sin(a)).toFloat(), (r * cos(a)).toFloat())
         }
         fun fixa(a: Double, d: Double) = ponto(Ceu.estrela(a, d, instante, lugar.latitude, lugar.longitude))
+        val ceu = if (vermelha) Color.Black else Color(0xFF05070F)
         val ocupado = mutableListOf<Rect>()
-        // Quem chama primeiro tem preferência: nome que cairia sobre outro não é escrito.
-        fun nomear(texto: String, cor: Color, centro: Offset) {
+        /** Quem chama primeiro tem preferência: nome que cairia sobre outro não é escrito. Fica do lado de dentro do horizonte, e o contorno da cor do céu o separa das estrelas de trás. */
+        fun nomear(texto: String, cor: Color, astro: Offset, distancia: Float, acima: Boolean = astro.y > center.y + raio * 0.6f) {
             val medida = medidor.measure(texto, pequena.copy(color = cor))
-            val caixa = Rect(centro - Offset(medida.size.width / 2f, medida.size.height / 2f), Size(medida.size.width.toFloat(), medida.size.height.toFloat()))
+            val (largura, altura) = medida.size.width.toFloat() to medida.size.height.toFloat()
+            val y = astro.y + (if (acima) -distancia else distancia)
+            // Até onde o horizonte vai nesta altura da tela.
+            val meia = sqrt((raio * raio - (y - center.y).pow(2)).coerceAtLeast(0f)) - largura / 2 - 6f
+            val x = if (meia > 0) astro.x.coerceIn(center.x - meia, center.x + meia) else center.x
+            val caixa = Rect(Offset(x - largura / 2, y - altura / 2), Size(largura, altura))
             if (ocupado.any { it.overlaps(caixa) }) return
             ocupado += caixa
-            drawText(medida, topLeft = caixa.topLeft)
+            drawText(medida, ceu, caixa.topLeft, drawStyle = Stroke(10f, join = StrokeJoin.Round))
+            drawText(medida, topLeft = caixa.topLeft, drawStyle = Fill)
         }
-        drawCircle(if (vermelha) Color.Black else Color(0xFF05070F), raio)
+        drawCircle(ceu, raio)
         drawCircle(cores.outline, raio, style = Stroke(2f))
         val meios = carta.constelacoes.mapNotNull { constelacao ->
             val cruzeiro = constelacao.nome == CRUZEIRO
@@ -420,20 +431,20 @@ private fun Abobada(carta: CartaDoCeu, instante: Long, lugar: Lugar, rumo: Doubl
             drawCircle(clara, (6.5f - estrela.grandeza.toFloat() * 1.15f).coerceAtLeast(1.2f), p)
             if (estrela.nome != null && estrela.grandeza < 1.3) estrela to p else null
         }
-        ponto(Ceu.sol(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(solar, 22f, it); nomear(nomeSol, solar, it + Offset(0f, 44f)) }
-        ponto(Ceu.lua(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(lunar, 18f, it); nomear(nomeLua, lunar, it + Offset(0f, 40f)) }
-        meios.firstOrNull { it.first == CRUZEIRO }?.let { (nome, p) -> nomear(nome, destaque, p + Offset(0f, 38f)) }
+        ponto(Ceu.sol(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(solar, 22f, it); nomear(nomeSol, solar, it, 44f) }
+        ponto(Ceu.lua(instante, lugar.latitude, lugar.longitude))?.let { drawCircle(lunar, 18f, it); nomear(nomeLua, lunar, it, 40f) }
+        meios.firstOrNull { it.first == CRUZEIRO }?.let { (nome, p) -> nomear(nome, destaque, p, 44f) }
         if (lugar.latitude < -3) ponto(Posicao(180.0, -lugar.latitude))?.let {
             drawLine(destaque, it - Offset(14f, 0f), it + Offset(14f, 0f), 3f); drawLine(destaque, it - Offset(0f, 14f), it + Offset(0f, 14f), 3f)
-            nomear(nomePolo, destaque, it + Offset(0f, 34f))
+            nomear(nomePolo, destaque, it, 34f)
         }
         Planeta.entries.forEach { planeta ->
             val p = ponto(Ceu.planeta(planeta, instante, lugar.latitude, lugar.longitude)) ?: return@forEach
             drawCircle(ambar, 9f, p)
-            nomear(nomesDosPlanetas.getValue(planeta), ambar, p + Offset(0f, 30f))
+            nomear(nomesDosPlanetas.getValue(planeta), ambar, p, 30f)
         }
-        brilhantes.sortedBy { it.first.grandeza }.forEach { (estrela, p) -> nomear(estrela.nome!!, clara, p + Offset(0f, -26f)) }
-        meios.filter { it.first != CRUZEIRO }.forEach { (nome, p) -> nomear(nome, clara.copy(alpha = 0.6f), p + Offset(0f, 34f)) }
+        brilhantes.sortedBy { it.first.grandeza }.forEach { (estrela, p) -> nomear(estrela.nome!!, clara, p, 28f, acima = p.y > center.y - raio * 0.8f) }
+        meios.filter { it.first != CRUZEIRO }.forEach { (nome, p) -> nomear(nome, cinza, p, 34f) }
         listOf("N" to 0.0, "L" to 90.0, "S" to 180.0, "O" to 270.0).forEach { (nome, graus) ->
             val a = Math.toRadians(graus - rumo); val r = min(size.width, size.height) / 2 * 0.97
             escrever(medidor, nome, pequena.copy(color = cores.primary, fontWeight = FontWeight.Black), center + Offset((sin(a) * r).toFloat(), (cos(a) * r).toFloat()))

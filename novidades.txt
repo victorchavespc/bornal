@@ -4,6 +4,12 @@ Widget novo para a tela inicial, com SOCORRO, lanterna e ficha médica. Ele fica
 O mapa que você baixar já abre no seu estado, e reaparece na hora quando você volta para a aba dele.
 Na navegação, a seta fica no lugar certo da rua, sem atraso, e o mapa desliza por baixo dela, com mais caminho à frente.
 Com o celular deitado, os botões vão para o lado, e a RCP e os passos cabem inteiros.
+Os livros abrem com a letra e as cores do Bornal, de dia e à noite, sem figura nem tabela saindo da tela.
+O PDF ocupa a largura da tela, fica nítido de perto, reabre na página em que você parou e marca a palavra procurada.
+O zoom dos livros em PDF, das fotos e do mapa funciona com uma mão só: dê dois toques, segure o segundo e deslize o polegar.
+Em Frases de emergência e em Traduzir, o botão Mostrar enche a tela com a frase, para a outra pessoa ler.
 Em Perguntar, os trechos dos guias vêm com passos numerados, e o que não fazer vem em vermelho.
+Desistir de um download pergunta antes de apagar o que já chegou.
+As fotos do cofre abrem do lado em que foram tiradas.
 O Teste de velocidade, em Ajustes, diz em quais telas houve atraso.
 Daqui em diante, o Bornal pede Android 15 ou mais novo.

@@ -114,6 +114,17 @@ class TelasTest {
         TelaInicio(inicio.copy(novidades = listOf("Primeira novidade.", "Segunda novidade."), haCopia = true, senhaErrada = true, atualizacao = EstadoAtualizacao.Pronta("0.2.0")), AcoesInicio())
     }
 
+    /** Lista comprida não empurra o Início para baixo: abre com três, e o resto só se a pessoa pedir. */
+    @Test fun novidadesMuitas() {
+        val novidades = File("../novidades.txt").readLines().filter(String::isNotBlank).ifEmpty { listOf("") }.let { reais -> List(12) { reais[it % reais.size] + " $it" } }
+        var fechou = false
+        mostrar("inicio-novidades", escuro = false) { TelaInicio(inicio.copy(novidades = novidades), AcoesInicio(fecharNovidades = { fechou = true })) }
+        regra.onNodeWithText(novidades[2]).assertExists(); regra.onNodeWithText(novidades[3]).assertDoesNotExist()
+        regra.onNodeWithText("Ver mais 9").performScrollTo().performClick()
+        regra.onNodeWithText(novidades.last()).assertExists(); regra.onNodeWithText("Ver mais", substring = true).assertDoesNotExist()
+        regra.onNodeWithText("Fechar").performScrollTo().performClick(); assertTrue(fechou)
+    }
+
     @Test fun inicioSemPastaEComFalha() = mostrar("inicio-falha") {
         TelaInicio(inicio.copy(pasta = pasta.copy(unica = false), atualizacao = EstadoAtualizacao.Falhou(Falha.BLOQUEADA)), AcoesInicio())
     }

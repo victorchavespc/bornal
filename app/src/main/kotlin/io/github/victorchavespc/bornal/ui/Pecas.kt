@@ -1,6 +1,8 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.content.Context
+import android.icu.text.BreakIterator
+import android.icu.util.ULocale
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
@@ -19,6 +21,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
@@ -131,13 +134,16 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.victorchavespc.bornal.R
 import java.text.DecimalFormatSymbols
 import kotlin.math.ceil
@@ -767,6 +773,37 @@ private fun semMoldura(fundo: Color = Color.Transparent) = MaterialTheme.colorSc
         unfocusedPlaceholderColor = dica, focusedPlaceholderColor = dica,
     )
 }
+
+/**
+ * O maior tamanho em que o texto cabe inteiro no espaço, sem partir palavra. Não segue a letra do celular: já é a maior possível.
+ * Texto que nem na menor cabe, rola. [idioma] escolhe a forma certa das letras: chinês e japonês desenham o mesmo sinal de jeitos diferentes.
+ */
+@Composable
+fun TextoEnorme(texto: String, idioma: String, modifier: Modifier = Modifier) = BoxWithConstraints(modifier, contentAlignment = Alignment.CenterStart) {
+    val medidor = rememberTextMeasurer(0)
+    val densidade = LocalDensity.current
+    val base = MaterialTheme.typography.displayLarge.deQualquerLado(idioma)
+    val largura = constraints.maxWidth; val altura = constraints.maxHeight
+    val estilo = remember(texto, base, largura, altura, densidade) {
+        fun de(tamanho: Int) = with(densidade) { tamanho.dp.toSp() }.let { base.copy(fontSize = it, lineHeight = it * 1.25f, letterSpacing = 0.sp) }
+        val maior = texto.inseparaveis(idioma).maxOfOrNull { medidor.measure(it, de(100), softWrap = false).size.width } ?: 0
+        (152 downTo 24 step 4).firstOrNull { maior * it / 100 < largura * 98 / 100 && medidor.measure(texto, de(it), constraints = Constraints(maxWidth = largura)).size.height <= altura }.let { de(it ?: 24) }
+    }
+    Text(texto, Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), style = estilo)
+}
+
+/** Árabe e hebraico começam pela direita, seja qual for o idioma do celular. */
+fun TextStyle.deQualquerLado(idioma: String) = copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start, localeList = LocaleList(idioma))
+
+/** O que não pode mudar de linha no meio: as palavras e o que o Android mantém junto, como "secours !" em francês, com espaço e tudo. */
+private fun String.inseparaveis(idioma: String): List<String> {
+    val corte = BreakIterator.getLineInstance(ULocale.forLanguageTag(idioma)).also { it.setText(this) }
+    val juntos = generateSequence(corte.first()) { corte.next().takeIf { fim -> fim != BreakIterator.DONE } }.zipWithNext { inicio, fim -> substring(inicio, fim).trim() }.toList()
+    return if (idioma.substringBefore('-') in SEM_ESPACOS) juntos else juntos + split(' ')
+}
+
+/** Chinês, japonês e tailandês não põem espaço entre as palavras: lá, a linha muda no meio da frase. */
+private val SEM_ESPACOS = setOf("zh", "ja", "th")
 
 /** Item solto de uma lista de texto, com um ponto de costura na frente. */
 @Composable

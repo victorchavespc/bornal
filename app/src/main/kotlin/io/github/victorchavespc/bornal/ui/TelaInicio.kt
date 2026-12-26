@@ -262,10 +262,7 @@ private class AchadosNaBiblioteca(val livros: List<AchadosNoLivro>, val document
 @Composable
 private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
     CartaoDaPane(dados.pane, acoes)
-    if (dados.novidades.isNotEmpty()) Cartao(stringResource(R.string.inicio_novidades, dados.versao), Tom.AVISO) {
-        dados.novidades.forEach { Marcado(it) }
-        BotaoContorno(stringResource(R.string.fechar), aoTocar = acoes.fecharNovidades)
-    }
+    if (dados.novidades.isNotEmpty()) CartaoDeNovidades(dados.versao, dados.novidades, acoes.fecharNovidades)
     if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, dados.abrindoCopia, acoes)
     if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes)
     // Em dia ou sem internet não é notícia: só aparece aqui o que pede atenção.
@@ -282,6 +279,19 @@ private fun Kit(dados: DadosInicio, acoes: AcoesInicio) {
     Folhetos(dados.guias, acoes.abrirTema)
     if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)
 }
+
+/** Só as primeiras: quem abriu o app por outro motivo não precisa rolar por cima de todas. */
+@Composable
+private fun CartaoDeNovidades(versao: String, novidades: List<String>, aoFechar: () -> Unit) = Cartao(stringResource(R.string.inicio_novidades, versao), Tom.AVISO) {
+    var todas by rememberSaveable { mutableStateOf(novidades.size <= PRIMEIRAS_NOVIDADES + 1) }
+    (if (todas) novidades else novidades.take(PRIMEIRAS_NOVIDADES)).forEach { Marcado(it) }
+    LadoALado(
+        if (todas) null else ({ BotaoContorno(stringResource(R.string.inicio_novidades_mais, novidades.size - PRIMEIRAS_NOVIDADES)) { todas = true } }),
+        { BotaoContorno(stringResource(R.string.fechar), aoTocar = aoFechar) },
+    )
+}
+
+private const val PRIMEIRAS_NOVIDADES = 3
 
 @Composable
 private fun CartaoDaPane(pane: ModoPane.Estado, acoes: AcoesInicio) {

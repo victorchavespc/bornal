@@ -1,11 +1,14 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.telephony.TelephonyManager
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -26,9 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Idioma
@@ -63,7 +63,7 @@ fun TelaFrases(idiomas: List<Idioma>, escolhido: String, aoVoltar: () -> Unit, a
             NaLargura { Surface({ aoMostrar(idioma, deles) }, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
                 Column(Modifier.padding(start = 18.dp, top = 14.dp, end = 10.dp, bottom = 4.dp)) {
                     Text(nossa, Modifier.padding(end = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(deles, Modifier.fillMaxWidth().padding(top = 2.dp, end = 8.dp), style = MaterialTheme.typography.titleLarge.deQualquerLado())
+                    Text(deles, Modifier.fillMaxWidth().padding(top = 2.dp, end = 8.dp), style = MaterialTheme.typography.titleLarge.deQualquerLado(idioma.codigo))
                     PeDoCartao {
                         BotaoLeve(stringResource(R.string.frases_falar), icone = R.drawable.ic_voz) { semVoz = !aoFalar(idioma, deles) }
                         BotaoLeve(stringResource(R.string.frases_mostrar), icone = R.drawable.ic_letra) { aoMostrar(idioma, deles) }
@@ -75,30 +75,34 @@ fun TelaFrases(idiomas: List<Idioma>, escolhido: String, aoVoltar: () -> Unit, a
     }
 }
 
-/** Árabe e hebraico começam pela direita, seja qual for o idioma do celular. */
-private fun TextStyle.deQualquerLado() = copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start)
-
-/** A frase sozinha, enorme, para virar o celular para a outra pessoa. */
+/** A frase ocupa a tela, para virar o celular para a outra pessoa. No alto, pequena, fica a nossa: quem mostra confere o que está dizendo. */
 @Composable
-fun TelaFraseGrande(frase: String, aoVoltar: () -> Unit) = Tela(titulo = stringResource(R.string.frases_titulo), aoVoltar = aoVoltar) {
-    Text(frase, Modifier.fillMaxWidth().padding(vertical = 24.dp), style = MaterialTheme.typography.displayMedium.deQualquerLado())
-}
+fun TelaFraseGrande(nossa: String, deles: String, idioma: String, aviso: String?, aoVoltar: () -> Unit, tomDoAviso: Tom = Tom.AVISO, aoFalar: () -> Unit) =
+    Moldura(nossa, aoVoltar, acoes = { BotaoRedondo(R.drawable.ic_voz, stringResource(R.string.frases_falar), aoTocar = aoFalar) }) {
+        Column(Modifier.fillMaxSize().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
+            TextoEnorme(deles, idioma, Modifier.weight(1f).fillMaxWidth())
+            if (aviso != null) Resultado(aviso, tomDoAviso)
+        }
+    }
 
 @Composable
 fun UsarFrases(aoVoltar: () -> Unit) {
     val servicos = LocalContext.current.servicos
     val idiomas = lerDosAssets("frases.txt", Idioma::ler) ?: return
     var escolhido by remember { mutableStateOf(servicos.ajustes.idiomaDasFrases ?: "es") }
-    var grande by rememberSaveable { mutableStateOf<String?>(null) }
+    var grande by rememberSaveable { mutableStateOf<Int?>(null) }
     LaunchedEffect(Unit) { servicos.fala.preparar() }
-    val frase = grande
-    if (frase != null) {
-        androidx.activity.compose.BackHandler { grande = null }
+    fun falar(idioma: Idioma, texto: String) = servicos.fala.falarEm(Locale.forLanguageTag(idioma.codigo), texto)
+    val qual = grande
+    val idioma = idiomas.firstOrNull { it.codigo == escolhido }
+    if (qual != null && idioma != null) {
+        var semVoz by remember { mutableStateOf(false) }
+        BackHandler { grande = null }
         TelaAcesa()
-        TelaFraseGrande(frase) { grande = null }
+        TelaFraseGrande(idiomas.first { it.codigo == Idioma.PORTUGUES }.frases[qual], idioma.frases[qual], idioma.codigo, if (semVoz) stringResource(R.string.frases_sem_voz, idioma.nome) else null, { grande = null }) { semVoz = !falar(idioma, idioma.frases[qual]) }
     } else TelaFrases(
         idiomas, escolhido, aoVoltar, aoEscolher = { escolhido = it; servicos.ajustes.idiomaDasFrases = it },
-        aoFalar = { idioma, texto -> servicos.fala.falarEm(Locale.forLanguageTag(idioma.codigo), texto) }, aoMostrar = { _, texto -> grande = texto },
+        aoFalar = ::falar, aoMostrar = { la, texto -> grande = la.frases.indexOf(texto) },
     )
 }
 

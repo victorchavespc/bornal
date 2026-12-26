@@ -367,7 +367,7 @@ data class DadosTradutor(
 
 class AcoesTradutor(
     val voltar: () -> Unit = {}, val escolherDe: (Tradutor.Idioma) -> Unit = {}, val escolherPara: (Tradutor.Idioma) -> Unit = {}, val trocar: () -> Unit = {}, val escrever: (String) -> Unit = {},
-    val falar: () -> Unit = {}, val traduzir: () -> Unit = {}, val ouvir: () -> Unit = {}, val frases: () -> Unit = {}, val modelos: () -> Unit = {},
+    val falar: () -> Unit = {}, val traduzir: () -> Unit = {}, val ouvir: () -> Unit = {}, val mostrar: () -> Unit = {}, val frases: () -> Unit = {}, val modelos: () -> Unit = {},
 )
 
 @Composable
@@ -390,9 +390,12 @@ fun TelaTradutor(dados: DadosTradutor, acoes: AcoesTradutor) = Tela(titulo = str
     dados.avisoDaVoz?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
     BotaoCheio(stringResource(R.string.tradutor_botao), habilitado = !dados.traduzindo && dados.texto.any(Char::isLetterOrDigit), icone = R.drawable.ic_traduzir, aoTocar = acoes.traduzir)
     if (dados.traducao.isNotEmpty()) Cartao(tom = Tom.AVISO) {
-        SelectionContainer { Text(dados.traducao, style = MaterialTheme.typography.headlineSmall) }
+        SelectionContainer { Text(dados.traducao, Modifier.fillMaxWidth(), style = MaterialTheme.typography.headlineSmall.deQualquerLado(dados.para.etiqueta)) }
         if (dados.semVoz) Text(stringResource(R.string.tradutor_sem_voz))
-        if (!dados.traduzindo) PeDoCartao { BotaoLeve(stringResource(R.string.tradutor_ouvir), icone = R.drawable.ic_voz, aoTocar = acoes.ouvir) }
+        if (!dados.traduzindo) PeDoCartao {
+            BotaoLeve(stringResource(R.string.tradutor_ouvir), icone = R.drawable.ic_voz, aoTocar = acoes.ouvir)
+            BotaoLeve(stringResource(R.string.frases_mostrar), icone = R.drawable.ic_letra, aoTocar = acoes.mostrar)
+        }
     }
     if (dados.numerosDiferentes) Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.tradutor_numeros), style = MaterialTheme.typography.titleMedium) }
     if (dados.traduzindo && dados.traducao.isEmpty()) Costurando()

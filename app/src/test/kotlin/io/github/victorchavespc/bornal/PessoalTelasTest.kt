@@ -1,20 +1,34 @@
 package io.github.victorchavespc.bornal
 
 import android.content.Context
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -34,7 +48,6 @@ import io.github.victorchavespc.bornal.ui.Credito
 import io.github.victorchavespc.bornal.ui.Ferramenta
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.TelaCreditos
-import io.github.victorchavespc.bornal.ui.TelaPrivacidade
 import io.github.victorchavespc.bornal.ui.TelaFerramentas
 import io.github.victorchavespc.bornal.ui.TelaFraseGrande
 import io.github.victorchavespc.bornal.ui.TelaFrases
@@ -42,8 +55,12 @@ import io.github.victorchavespc.bornal.ui.TelaMantimento
 import io.github.victorchavespc.bornal.ui.TelaMantimentos
 import io.github.victorchavespc.bornal.ui.TelaMudarFicha
 import io.github.victorchavespc.bornal.ui.TelaPlano
+import io.github.victorchavespc.bornal.ui.TelaPrivacidade
 import io.github.victorchavespc.bornal.ui.TelaTelefones
+import io.github.victorchavespc.bornal.ui.TemaBornal
+import io.github.victorchavespc.bornal.ui.TextoEnorme
 import io.github.victorchavespc.bornal.ui.nomeDoPais
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -51,7 +68,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h1300dp-450dpi")
@@ -155,9 +171,33 @@ class PessoalTelasTest {
     }
 
     @Test fun fraseGrande() {
-        mostrar(Aparencia.SOL_FORTE) { TelaFraseGrande("最近的医院在哪里？", {}) }
+        var pedidos = 0
+        var semVoz by mutableStateOf<String?>(null)
+        mostrar(Aparencia.SOL_FORTE) { TelaFraseGrande("Onde fica o hospital mais próximo?", "最近的医院在哪里？", "zh", semVoz, {}) { pedidos++; semVoz = "Sem voz" } }
         fotografar("frase-grande")
+        assertTrue("a frase ficou pequena", regra.onNodeWithText("最近的医院在哪里？").desenho().layoutInput.style.fontSize.value > 90)
+        regra.onNodeWithContentDescription("Falar").performClick()
+        assertEquals(1, pedidos); regra.onNodeWithText("Sem voz").assertIsDisplayed()
     }
+
+    /** Toda frase de todo idioma: inteira à vista, sem rolar e sem palavra partida, nem deitado. */
+    @Test fun fraseGrandeCabeEmTodoIdioma() {
+        val frases = Idioma.ler(asset("frases.txt")).flatMap { idioma -> idioma.frases.map { idioma.codigo to it } }
+        var qual by mutableStateOf(frases.first()); var deitado by mutableStateOf(false)
+        regra.setContent { TemaBornal(Aparencia.ESCURA) { Box(if (deitado) Modifier.size(780.dp, 300.dp) else Modifier.size(344.dp, 700.dp)) { TextoEnorme(qual.second, qual.first, Modifier.fillMaxSize()) } } }
+        val falhas = mutableListOf<String>()
+        for (lado in listOf(false, true)) for (frase in frases) {
+            regra.runOnUiThread { qual = frase; deitado = lado }; regra.waitForIdle()
+            val no = regra.onNodeWithText(frase.second); val desenho = no.desenho()
+            val rola = no.fetchSemanticsNode().config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.maxValue?.invoke() ?: 0f
+            // Chinês, japonês e tailandês não põem espaço entre as palavras: lá, a linha muda no meio da frase.
+            val partida = frase.first !in setOf("zh", "ja", "th") && (0 until desenho.lineCount - 1).any { val fim = desenho.getLineEnd(it); frase.second[fim - 1].isLetter() && frase.second[fim].isLetter() }
+            if (rola > 0f || partida || desenho.layoutInput.style.fontSize.value < 30) falhas += "${frase.first}, deitado $lado, letra ${desenho.layoutInput.style.fontSize}: ${(0 until desenho.lineCount).joinToString("|") { frase.second.substring(desenho.getLineStart(it), desenho.getLineEnd(it)) }}"
+        }
+        assertEquals("", falhas.joinToString("\n"))
+    }
+
+    private fun SemanticsNodeInteraction.desenho() = mutableListOf<TextLayoutResult>().also { fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!.invoke(it) }.first()
 
     @Test fun telefonesDeOutroPais() {
         var numero = ""

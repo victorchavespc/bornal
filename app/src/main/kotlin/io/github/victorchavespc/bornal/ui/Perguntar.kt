@@ -1,13 +1,13 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
 import android.util.Log
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,7 +40,6 @@ import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
-import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.TipoItem
@@ -48,15 +48,15 @@ import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Ditado
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.som.podeEscutarSemInternet
+import java.io.ByteArrayOutputStream
+import java.io.File
+import java.io.IOException
+import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayOutputStream
-import java.io.File
-import java.io.IOException
-import java.util.Locale
 
 fun NavGraphBuilder.telasDaIa(voltar: () -> Unit, abrir: (String) -> Unit) {
     aba(Aba.PERGUNTAR) { UsarPerguntar(abrir) }
@@ -228,10 +228,11 @@ private fun UsarTradutor(inicial: String, voltar: () -> Unit, abrir: (String) ->
     var numeros by rememberSaveable { mutableStateOf(false) }
     var falhou by remember { mutableStateOf(false) }
     var semVoz by remember { mutableStateOf(false) }
+    var grande by rememberSaveable { mutableStateOf(false) }
     var trabalho by remember { mutableStateOf<Job?>(null) }
     ComIa(servicos)
     LifecycleStartEffect(Unit) { fala.preparar(); onStopOrDispose { fala.calar() } }
-    if (trabalho != null) TelaAcesa()
+    if (trabalho != null || grande) TelaAcesa()
 
     fun limpar() { trabalho?.cancel(); trabalho = null; traducao = ""; numeros = false; falhou = false; semVoz = false }
     fun escolher(novoDe: Tradutor.Idioma, novoPara: Tradutor.Idioma) {
@@ -263,13 +264,18 @@ private fun UsarTradutor(inicial: String, voltar: () -> Unit, abrir: (String) ->
         }
     }
     val microfone = lembrarMicrofone(de.etiqueta) { ouvido, pronto -> texto = ouvido; if (pronto) traduzir(porVoz = true) }
-    TelaTradutor(
+    if (grande) {
+        BackHandler { grande = false }
+        // Número trocado é o erro mais perigoso: o aviso vai junto com a tradução.
+        val aviso = if (numeros) stringResource(R.string.tradutor_numeros) else if (semVoz) stringResource(R.string.tradutor_sem_voz) else null
+        TelaFraseGrande(texto.trim(), traducao, para.etiqueta, aviso, { grande = false }, if (numeros) Tom.ERRO else Tom.AVISO, ::falarTraducao)
+    } else TelaTradutor(
         DadosTradutor(ia, de, para, texto, traducao, trabalho != null, falhou, microfone.ouvindo, microfone.aviso, semVoz, numeros),
         AcoesTradutor(
             voltar = voltar, escolherDe = { escolher(it, if (it == para) de else para) }, escolherPara = { escolher(if (it == de) para else de, it) },
             // Trocar serve para a conversa: o que foi dito vira o ponto de partida da resposta.
             trocar = { val novo = traducao.ifEmpty { texto }; escolher(para, de); texto = novo },
-            escrever = { limpar(); texto = it.take(Tradutor.MAIOR_TEXTO) }, falar = microfone.alternar, traduzir = { traduzir(porVoz = false) }, ouvir = ::falarTraducao,
+            escrever = { limpar(); texto = it.take(Tradutor.MAIOR_TEXTO) }, falar = microfone.alternar, traduzir = { traduzir(porVoz = false) }, ouvir = ::falarTraducao, mostrar = { grande = true },
             frases = { abrir(Ferramenta.FRASES.rota) }, modelos = { abrir(Rota.MODELOS) },
         ),
     )

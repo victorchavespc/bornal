@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Nenhuma 0.2.x saiu ainda: a publicada é a 0.1.2. O nome 0.2.2 segue livre e leva tudo de uma vez: visual novo, fluidez, widget, livros e PDF. A última rodada inteira dela reprovou nos dois emuladores: quase tudo por pressa do robô, e uma por defeito nosso (o livro aberto por apelido, ver Decisões). Está tudo corrigido, com teste. Falta: a rodada curta passar nos dois, juntar as novidades em `novidades.txt` e enviar sem `[so …]`, para a rodada inteira publicar. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
+1. A 0.2.2 leva tudo de uma vez: visual novo, fluidez, widget, livros, PDF, frase em letra que enche a tela e as novidades já juntas em `novidades.txt`. Ela sai sozinha quando a rodada inteira do Actions passar nos dois emuladores; confira em Releases se já saiu. Se reprovar, ver o registro da rodada, corrigir e enviar de novo com o mesmo nome. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -167,6 +167,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - No emulador, o Wi-Fi que não volta com o aparelho dormindo pede `deviceidle disable` até achar a rede, com a tela sempre apagada: sem carregador, `unforce` não o acorda.
 - PDF, texto, figura e página de wiki vão até o pé da tela, por trás da barra de gestos, e a folga fica no fim do que rola. Livro com código próprio pode ter botões embaixo: esse para acima da barra.
 - Há dois livros de prova: um com código, que tenta sair para a rede, e um de wiki, sem código nenhum, como quase todos os do catálogo.
+- Frase e tradução para mostrar a outra pessoa enchem a tela, na maior letra em que cabem sem partir palavra. Quem decide o que não se separa é a regra de quebra do Android, idioma por idioma, mais os espaços: em francês o ponto anda junto da palavra, e em coreano a regra do sistema partiria palavras. O teste mede todas as frases, nos 23 idiomas, em pé e deitado.
+- Nomes no mapa do céu têm contorno da cor do céu, ficam dentro do horizonte, e Alfa e Beta do Centauro vêm em português.
+- As novidades abrem com três linhas e "Ver mais": a lista desta versão é longa e empurraria os guias para fora da tela.
 
 ## Fase 0: base
 | Função | Situação |

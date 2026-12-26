@@ -187,12 +187,13 @@ class IaTelasTest {
     }
 
     @Test fun tradutor() {
-        var trocou = false
+        var trocou = false; var mostrou = false
         val dados = DadosTradutor(pronta, Tradutor.Idioma.PORTUGUES, Tradutor.Idioma.ESPANHOL, "Tome 2 comprimidos às 8 horas.", "Tome 3 comprimidos a las 8.", ouvindo = false, numerosDiferentes = true, semVoz = true)
-        mostrar { TelaTradutor(dados, AcoesTradutor(trocar = { trocou = true })) }
+        mostrar { TelaTradutor(dados, AcoesTradutor(trocar = { trocou = true }, mostrar = { mostrou = true })) }
         fotografar("tradutor")
         aparece("Confira os números"); aparece("não tem voz sem internet neste idioma"); aparece("pode errar")
         regra.onNodeWithContentDescription("Trocar os idiomas").performScrollTo().performClick(); assertTrue(trocou)
+        regra.onNodeWithText("Mostrar").performScrollTo().performClick(); assertTrue(mostrou)
     }
 
     @Test fun tradutorSemModeloLevaAsFrasesProntas() {

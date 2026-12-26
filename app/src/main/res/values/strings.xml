@@ -32,6 +32,7 @@
     <string name="inicio_pasta_desativada_texto">Os arquivos estão na área interna do app. Se você desinstalar, eles somem, e não dá para copiar a pasta.</string>
     <string name="inicio_ativar">Ativar a pasta</string>
     <string name="inicio_novidades">Novidades da versão %1$s</string>
+    <string name="inicio_novidades_mais">Ver mais %1$d</string>
 
     <string name="tipo_app">Instalador</string>
     <string name="tipo_biblioteca">Biblioteca</string>

@@ -275,8 +275,8 @@ class LeBiblioteca {
     }
 
     /**
-     * A página inicial é um apelido em quase todo livro. Aberta em duas voltas, no Android 15 ela chegava sem texto para o leitor de tela uma vez em cada quatro:
-     * só repetindo se vê, com o app recém-aberto e com ele já quente.
+     * No Android 15, a página às vezes chegava sem texto para o leitor de tela: uma vez em cada quatro quando ela vinha por um apelido, uma em cada dez quando vinha direto.
+     * Só repetindo muito se vê, com o app recém-aberto e com ele já quente.
      */
     @Test fun paginaInicialSempreChega() = Robo().run {
         repeat(3) {
@@ -285,7 +285,7 @@ class LeBiblioteca {
             ver("Arquivos conferidos")
             tocar("Biblioteca")
             tocar("Livro de prova")
-            repeat(4) {
+            repeat(12) {
                 tocar("Abrir a página inicial")
                 ver("Ferva a água.")
                 voltar()

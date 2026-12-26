@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
@@ -10,6 +11,8 @@ import android.util.Log
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeProvider
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
 import android.webkit.ServiceWorkerController
@@ -212,6 +215,34 @@ private object SemSaida {
     }
 }
 
+/**
+ * A página só se mostra ao leitor de tela depois de pronta. O navegador que vem com o Android 15 guarda cópia de cada pedaço que lhe perguntam:
+ * o parágrafo consultado antes de as palavras chegarem ficava mudo para sempre, com a página perfeita na tela.
+ */
+private class Folha(contexto: Context) : WebView(contexto) {
+    private var pronta = false
+    private val mostrar = Runnable { pronta = true; parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) }
+
+    fun chegando() { pronta = false; mostrarEm(PRAZO) }
+
+    /** Chegou, mas falta desenhar, e a lista do que há na página vai atrás do desenho. */
+    fun chegou() = postVisualStateCallback(0, object : VisualStateCallback() {
+        override fun onComplete(pedido: Long) { if (!pronta) mostrarEm(FOLGA) }
+    })
+
+    private fun mostrarEm(prazo: Long) { removeCallbacks(mostrar); postDelayed(mostrar, prazo) }
+
+    override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? = if (pronta) super.getAccessibilityNodeProvider() else null
+
+    override fun destroy() { removeCallbacks(mostrar); super.destroy() }
+
+    private companion object {
+        const val FOLGA = 500L
+        /** Página que nunca termina de chegar é lida do jeito que estiver. */
+        const val PRAZO = 6_000L
+    }
+}
+
 private var ligado = false
 
 /**
@@ -235,7 +266,7 @@ private fun criarTela(
 ): WebView? {
     val tela = try {
         // Tema claro sempre: livro que tem modo escuro próprio o ligaria sozinho, e RoupaDoLivro o deixaria claro de novo.
-        WebView(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
+        Folha(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
     } catch (_: RuntimeException) {
         return null
     }
@@ -284,6 +315,8 @@ private fun criarTela(
             return true
         }
 
+        override fun onPageStarted(vista: WebView, url: String, figura: Bitmap?) = tela.chegando()
+
         override fun doUpdateVisitedHistory(vista: WebView, url: String, recarga: Boolean) {
             aoAndar(vista.canGoBack())
         }
@@ -293,6 +326,7 @@ private fun criarTela(
             val titulo = runCatching { abrirLivro().tituloDe(caminho) }.getOrNull() ?: vista.title.orEmpty().takeUnless { it.startsWith(SERVIDOR) }.orEmpty()
             aoMudarPagina(caminho, titulo)
             aoAndar(vista.canGoBack())
+            tela.chegou()
         }
 
         override fun onRenderProcessGone(vista: WebView, detalhe: RenderProcessGoneDetail): Boolean {

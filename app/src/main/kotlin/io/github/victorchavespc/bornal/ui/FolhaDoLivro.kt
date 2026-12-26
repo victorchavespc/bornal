@@ -19,6 +19,7 @@ import java.io.SequenceInputStream
  * O navegador embutido anota quais pedaços da página se leem de uma vez, sem olhar as partes. Anota pelo lugar de cada um na memória, e a anotação fica lá quando a página morre.
  * O pedaço que nasce no lugar de um antigo herda o que estava escrito: um parágrafo com link, tido por inteiriço, fica perfeito na tela e mudo para quem ouve.
  * As anotações só são apagadas quando muda alguma coisa numa lista já montada. É o que [FimDaPagina] provoca. O aviso dessa mudança passa por [CapaDoLivro], e é a prova de que ela aconteceu.
+ * O navegador só avisa quando há um leitor de tela instalado e ligado. O robô dos testes não conta como um: com ele, a página se mostra ao fim do prazo [SEM_PROVA].
  */
 @SuppressLint("ViewConstructor")
 internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {

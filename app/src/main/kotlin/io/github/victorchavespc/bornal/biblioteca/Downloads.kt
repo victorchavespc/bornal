@@ -10,6 +10,7 @@ import io.github.victorchavespc.bornal.nucleo.DownloadRecusado
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.LivroInvalido
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.Zip
@@ -49,9 +50,22 @@ class Downloads(
     private var agendado: Pair<Boolean, Boolean>? = null
 
     /** O app pode ter sido aberto pelo próprio download, que o Android recomeçou: nesse caso não há o que agendar. */
-    fun aoAbrir() {
+    suspend fun aoAbrir() {
+        trocarModelos()
         if (parada() && !SegundoPlano.pendente(contexto, Transferencia.BIBLIOTECA)) agendar()
     }
+
+    /** A versão nova do app trocou o modelo que estava na fila: baixa o que ela usa, e o pedaço do antigo não serve. */
+    private suspend fun trocarModelos() = withContext(Dispatchers.IO) {
+        for ((antigo) in _fila.value) {
+            val novo = ModelosDeIa.atual(antigo.id)?.takeIf { it.sha256 != antigo.sha256 } ?: continue
+            runCatching { armazenamento.pasta().arquivos.apagarParcial(antigo.caminho) }
+            mudar { fila -> fila.map { if (it.pacote.id == antigo.id) it.copy(pacote = novo, feito = 0, total = novo.tamanho) else it }.distinctBy { it.pacote.id } }
+        }
+    }
+
+    /** Onde vão ficar os arquivos que ainda estão na fila. */
+    fun esperados(): Set<String> = _fila.value.map { it.pacote.caminho }.toSet()
 
     /** Com a pessoa ali, o que esperava para tentar de novo começa já, e segue com o app fechado. */
     fun aoEntrarNaTela() {

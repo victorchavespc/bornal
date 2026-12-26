@@ -38,6 +38,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Publicar: mude `nome` em `versao.properties` e as linhas de `novidades.txt`, e envie. O Actions testa, assina e publica.
 - Releases são criadas dentro do Actions. Pacotes de mapa usam `make_latest=false`: "latest" é sempre o app.
 - Textos de tela em `res/values/strings.xml` (português é o padrão), para permitir outros idiomas.
+- Tirou ou trocou um pacote, formato, pasta interna ou preferência? O antigo vai para a limpeza na mesma entrega: `Pacote.substitui`, `Faxina.APOSENTADOS` ou `Limpeza.APOSENTADOS`. Os testes `FaxinaTest` e `LimpezaTest` cobram.
 - Commits pequenos, com a compilação passando. A publicação funciona a partir da `main` e da branch de trabalho da sessão.
 
 ## Módulos

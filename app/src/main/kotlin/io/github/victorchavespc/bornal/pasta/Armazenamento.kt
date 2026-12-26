@@ -8,8 +8,10 @@ import android.util.Log
 import androidx.core.net.toUri
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.nucleo.Faxina
 import io.github.victorchavespc.bornal.nucleo.Indice
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import kotlinx.coroutines.Dispatchers
@@ -139,9 +141,31 @@ class Armazenamento(private val contexto: Context) {
             val atual = estado.value ?: return@withLock
             val pasta = atual.pasta
             val antigos = pasta.lerIndice().itens.filter { item.pacote.isNotEmpty() && it.pacote == item.pacote && it.caminho != item.caminho }
-            pasta.gravarIndice(antigos.fold(pasta.lerIndice().com(item)) { indice, antigo -> indice.sem(antigo.caminho) })
-            antigos.forEach { pasta.arquivos.apagar(it.caminho) }
+            // O antigo só sai do índice depois de apagado: se o celular desligar no meio, a limpeza da próxima abertura termina.
+            pasta.gravarIndice(pasta.lerIndice().com(item))
+            tirar(pasta, antigos)
             publicar(pasta, atual.pastaUnica)
+        }
+    }
+
+    private fun tirar(pasta: PastaBornal, itens: List<ItemIndice>) {
+        if (itens.isEmpty()) return
+        itens.forEach { pasta.arquivos.apagar(it.caminho) }
+        pasta.gravarIndice(itens.fold(pasta.lerIndice()) { indice, item -> indice.sem(item.caminho) })
+    }
+
+    /** Apaga o que [Faxina] aponta e devolve quantos bytes voltaram. [naFila]: caminhos que um download ainda espera. */
+    suspend fun limpar(conhecidos: List<Pacote>, naFila: () -> Set<String>, agora: Long): Long = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = estado.value ?: return@withLock 0
+            val arquivos = atual.pasta.arquivos
+            val sobras = Faxina.sobras(atual.pasta, conhecidos, naFila(), agora)
+            if (sobras.itens.isEmpty() && sobras.pedacos.isEmpty()) return@withLock 0
+            val liberado = (sobras.itens.map { it.caminho } + sobras.pedacos).sumOf(arquivos::tamanho)
+            tirar(atual.pasta, sobras.itens)
+            sobras.pedacos.forEach(arquivos::apagar)
+            publicar(atual.pasta, atual.pastaUnica)
+            liberado
         }
     }
 

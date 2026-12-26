@@ -127,6 +127,14 @@ class AutonomiaTest {
         assertTrue(Guarda.paraAtualizar(indice, emptyList(), hoje).none { it.tipo != TipoItem.CODIGO })
     }
 
+    @Test fun quemTemOAntigoRecebeOSubstituto() {
+        val indice = Indice(itens = listOf(item("ia/velho.litertlm", TipoItem.IA, "9", "ia/velho"), item("ia/outro.litertlm", TipoItem.IA, "1", "ia/outro")))
+        val novo = pacote("ia/novo", "1", TipoItem.IA).copy(substitui = listOf("ia/velho"))
+        assertEquals(listOf("ia/novo"), Guarda.paraAtualizar(indice, listOf(novo), 0).map { it.id })
+        assertTrue("Já tem o novo", Guarda.paraAtualizar(indice.com(item("ia/novo.litertlm", TipoItem.IA, "1", "ia/novo")), listOf(novo), 0).isEmpty())
+        assertTrue("Quem nunca teve o antigo não recebe nada", Guarda.paraAtualizar(Indice(), listOf(novo), 0).isEmpty())
+    }
+
     @Test fun guardiaoRepoeOQueTemDeOnde() {
         val problemas = listOf(Problema(item("biblioteca/medicina.zim", TipoItem.BIBLIOTECA, "2026-08", "medicina"), Defeito.CONTEUDO), Problema(item("biblioteca/meu.pdf", TipoItem.DOCUMENTO, "2026-01-01"), Defeito.AUSENTE))
         assertEquals(listOf("medicina"), Guarda.paraRepor(problemas, listOf(pacote("medicina", "2026-08"))).map { it.id })

@@ -21,6 +21,9 @@ object ModelosDeIa {
     /** Vendido com 6 GB. Abaixo disso o E2B pode não abrir. */
     private const val MEMORIA_DO_E2B = 5L shl 30
 
+    /** O que hoje ocupa o lugar deste modelo: ele mesmo, a versão nova dele ou o que veio substituí-lo. */
+    fun atual(id: String): Pacote? = TODOS.firstOrNull { it.id == id } ?: TODOS.firstOrNull { id in it.substitui }
+
     fun para(memoria: Long): Pacote = if (memoria >= MEMORIA_DO_E4B) E4B else E2B
     fun apertado(memoria: Long) = memoria < MEMORIA_DO_E2B
 

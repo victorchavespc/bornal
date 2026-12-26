@@ -98,7 +98,7 @@ class Lupa(private val lista: ScrollableState? = null, private val proporcao: Fl
     /** Dois toques aumentam onde a pessoa tocou. Mais dois, e volta a caber na tela. */
     internal suspend fun alternar(onde: Offset) {
         val alvo = if (escala > 1f) 1f else maxOf(DOIS_TOQUES, ateALargura)
-        animate(escala, alvo, animationSpec = tween(260, easing = CHEGAR)) { valor, _ -> mexer(valor, onde) }
+        animate(escala, alvo, animationSpec = tween(300, easing = DESLIZAR)) { valor, _ -> mexer(valor, onde) }
     }
 
     internal fun GraphicsLayerScope.esticar() {

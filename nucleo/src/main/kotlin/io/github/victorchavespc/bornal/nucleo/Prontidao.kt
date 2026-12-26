@@ -47,12 +47,14 @@ object Guarda {
      */
     fun paraAtualizar(indice: Indice, disponiveis: List<Pacote>, hoje: Long): List<Pacote> {
         val porId = disponiveis.groupBy { it.id }.mapValues { (_, versoes) -> versoes.maxBy { it.versao } }
+        val porAntigo = porId.values.flatMap { novo -> novo.substitui.map { it to novo } }.toMap()
         return indice.itens.filter { it.pacote.isNotEmpty() }.mapNotNull { item ->
-            val novo = porId[item.pacote]
+            val novo = porId[item.pacote] ?: porAntigo[item.pacote]?.takeIf { substituto -> indice.itens.none { it.pacote == substituto.id } }
             when {
                 item.tipo == TipoItem.CODIGO -> runCatching { java.time.LocalDate.parse(item.versao).toEpochDay() }.getOrNull()?.takeIf { hoje - it >= CODIGO_VELHO }
                     ?.let { Projeto.pacote(item.nome, java.time.LocalDate.ofEpochDay(hoje).toString()) }
                 novo == null -> null
+                novo.id != item.pacote -> novo
                 // A versão de um modelo de IA é um código, sem ordem: vale a que o app foi testado para usar.
                 item.tipo == TipoItem.IA -> novo.takeIf { it.versao != item.versao }
                 else -> novo.takeIf { it.versao > item.versao }

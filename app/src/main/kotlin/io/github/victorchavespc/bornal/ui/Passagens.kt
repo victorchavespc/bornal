@@ -60,11 +60,13 @@ import kotlin.math.abs
 /** O endereço de um assunto, como o Navigation o conhece. */
 const val ROTA_DO_TEMA = "${Rota.TEMA}/{tema}"
 
-/** Quem chega começa depressa e pousa devagar; quem sai só acelera. */
-internal val CHEGAR = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+/** Para o que vai embora: só acelera. */
 internal val SAIR = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
 
-/** Para uma tela inteira: arranca macio e demora a pousar, como uma folha empurrada com a mão. */
+/**
+ * Para o que anda na tela: arranca macio e demora a pousar, como uma folha empurrada com a mão. A curva que chega mais depressa
+ * do Material anda metade do caminho no primeiro quadro, e o que era grande parecia saltar.
+ */
 internal val DESLIZAR = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
 
 private typealias Troca = AnimatedContentTransitionScope<NavBackStackEntry>
@@ -108,8 +110,8 @@ class Passagem {
     internal val gestoEntrando: Troca.(Int) -> EnterTransition = { beira -> anotar(voltando = true, beira); EnterTransition.None }
 
     // O folheto fica inteiro até a outra tela cobrir: se sumisse junto, o cartão piscaria. Nas outras passagens, quem sai espera a que chega pousar.
-    internal val sair: Troca.() -> ExitTransition = { if (jeito == Jeito.FOLHETO) fadeOut(tween(90, delayMillis = 200)) else ExitTransition.KeepUntilTransitionsFinished }
-    internal val voltarSaindo: Troca.() -> ExitTransition = { if (jeito == Jeito.FOLHETO) fadeOut(tween(100, delayMillis = 200)) else ExitTransition.KeepUntilTransitionsFinished }
+    internal val sair: Troca.() -> ExitTransition = { if (jeito == Jeito.FOLHETO) fadeOut(tween(90, delayMillis = 310)) else ExitTransition.KeepUntilTransitionsFinished }
+    internal val voltarSaindo: Troca.() -> ExitTransition = { if (jeito == Jeito.FOLHETO) fadeOut(tween(100, delayMillis = 300)) else ExitTransition.KeepUntilTransitionsFinished }
     internal val gestoSaindo: Troca.(Int) -> ExitTransition = { voltarSaindo(this) }
 
     /** Em larguras de tela: 0 é o lugar dela. */
@@ -122,8 +124,8 @@ class Passagem {
     internal fun ritmo(): FiniteAnimationSpec<Float> = when {
         // O dedo já dá o ritmo. Solto, a tela segue na mesma toada até o fim.
         comDedo -> tween(300, easing = LinearEasing)
-        jeito == Jeito.URGENTE -> tween(200, easing = CHEGAR)
-        jeito == Jeito.FOLHETO -> tween(300)
+        jeito == Jeito.URGENTE -> tween(240, easing = DESLIZAR)
+        jeito == Jeito.FOLHETO -> tween(CAPA)
         jeito == Jeito.ABAS -> tween(360, easing = DESLIZAR)
         else -> tween(420, easing = DESLIZAR)
     }
@@ -284,13 +286,16 @@ fun AnimatedVisibilityScope.CapaQueCresce(tema: Tema, navegacao: NavController, 
     val nascendo = remember { (veioDeCartao && origem.recemTocado).also { origem.recemTocado = false } }
     val comDedo = remember(transition.targetState) { transition.targetState == EnterExitState.PostExit && navegacao.currentDestination?.route == ROTA_DO_TEMA }
     // Com o dedo, a capa anda no passo dele; sem ele, sai depressa e pousa devagar.
-    val parte = transition.animateFloat({ tween(300, easing = if (comDedo) LinearOutSlowInEasing else CHEGAR) }, "capa") { navegacao.quantoDaCapa(it, nascendo) }
+    val parte = transition.animateFloat({ tween(CAPA, easing = if (comDedo) LinearOutSlowInEasing else DESLIZAR) }, "capa") { navegacao.quantoDaCapa(it, nascendo) }
     val fundo = transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(110, delayMillis = 75, easing = LinearEasing) else tween(80, easing = LinearEasing) }, "fundo") { navegacao.quantoDaCapa(it, nascendo) }
-    val chegada = transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(70, easing = LinearEasing) else tween(210, delayMillis = 70, easing = CHEGAR) }, "chegada") { navegacao.quantoDaCapa(it, nascendo) }
+    val chegada = transition.animateFloat({ if (targetState == EnterExitState.PostExit) tween(70, easing = LinearEasing) else tween(310, delayMillis = 70, easing = DESLIZAR) }, "chegada") { navegacao.quantoDaCapa(it, nascendo) }
     val passagem = remember { if (veioDeCartao) PassagemDaCapa(origem, parte, fundo, chegada) else null }
     DisposableEffect(passagem) { origem.passagem = passagem; onDispose { if (origem.passagem === passagem) origem.passagem = null } }
     CompositionLocalProvider(LocalPassagemDaCapa provides passagem, content = conteudo)
 }
+
+/** Quanto dura o cartão que cresce e vira a tela, em milissegundos. */
+private const val CAPA = 400
 
 /** 0 no cartão, 1 na tela. */
 private fun NavController.quantoDaCapa(situacao: EnterExitState, nascendo: Boolean): Float = when (situacao) {

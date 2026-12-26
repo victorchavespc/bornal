@@ -197,6 +197,7 @@ class Guardiao(
             val tudo = inputData.getBoolean(TUDO, false)
             // Em pane, a bateria e o carregador valem mais que a conferência, a não ser que a pessoa peça.
             if (tudo || !servicos.pane.estado.value.ligado) servicos.guardiao.ronda(tudo) { isStopped }
+            if (!isStopped) servicos.limpeza.fazer()
             return Result.success()
         }
     }

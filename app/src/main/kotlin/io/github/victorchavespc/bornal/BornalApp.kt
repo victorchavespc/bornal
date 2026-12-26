@@ -43,6 +43,7 @@ import io.github.victorchavespc.bornal.mapa.Navegador
 import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
+import io.github.victorchavespc.bornal.pasta.Limpeza
 import io.github.victorchavespc.bornal.pessoas.Conversas
 import io.github.victorchavespc.bornal.pessoas.PedidoPorRadio
 import io.github.victorchavespc.bornal.pessoas.RadioBluetooth
@@ -128,6 +129,7 @@ class Servicos(app: Application) {
     val radio by lazy { RadioBluetooth(app) }
     val pane by lazy { ModoPane(app, ajustes, presenca) }
     val guardiao by lazy { Guardiao(app, armazenamento, downloads, catalogo, mapas) }
+    val limpeza by lazy { Limpeza(app, armazenamento, { mapas.oferecidos() }, downloads::esperados) }
     val ensaio by lazy { Ensaio(app, this) }
     val cofreDeDocumentos by lazy { CofreDoApp(app, escopo, armazenamento, presenca) }
     val conversas by lazy { Conversas(app, escopo, ajustes, presenca, localizacao, cofre, radio) { pessoais } }
@@ -158,6 +160,7 @@ class Servicos(app: Application) {
             atualizador.aoAbrir()
             downloads.aoAbrir()
             guardiao.aoAbrir()
+            limpeza.fazer()
             documentos.acompanhar(escopo)
             copiaPessoal.acompanhar(escopo)
         }

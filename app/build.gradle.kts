@@ -40,6 +40,8 @@ android {
         // Na publicação, o Actions passa um número maior que o da última versão.
         versionCode = (findProperty("bornal.versionCode") as String?)?.toInt() ?: 1
         versionName = versao.getProperty("nome")
+        // O que a IA deixa preparado para a placa de vídeo só serve à versão do motor que o fez.
+        buildConfigField("String", "MOTOR_DA_IA", "\"${libs.versions.litertlm.get()}\"")
         ndk { abiFilters += "arm64-v8a" }
     }
 

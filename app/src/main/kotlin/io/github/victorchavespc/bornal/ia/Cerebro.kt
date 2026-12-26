@@ -13,7 +13,9 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingMode
 import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
+import io.github.victorchavespc.bornal.BuildConfig
 import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -69,7 +71,7 @@ class CerebroLiteRt private constructor(private val motor: Engine) : Cerebro {
     companion object {
         /** Os rascunhos da compilação para a placa de vídeo ficam na área interna, que o Android limpa quando precisa. */
         fun ligador(contexto: Context) = LigaCerebro { modelo, modo, comFoto ->
-            val memoria = File(contexto.cacheDir, "ia").apply { mkdirs() }
+            val memoria = File(RascunhosDaIa.pasta(contexto), RascunhosDaIa.nome(modelo)).apply { mkdirs() }
             fun motor() = if (modo == Modo.PROCESSADOR) Backend.CPU() else Backend.GPU()
             val config = EngineConfig(
                 modelPath = modelo.path, backend = motor(), visionBackend = if (comFoto) motor() else null, maxNumTokens = PedidoDaIa.TOKENS, cacheDir = memoria.path,
@@ -78,6 +80,15 @@ class CerebroLiteRt private constructor(private val motor: Engine) : Cerebro {
             CerebroLiteRt(Engine(config).apply { initialize() })
         }
     }
+}
+
+/**
+ * O que o motor prepara de cada modelo para a placa de vídeo. Cada um tem a própria pasta, com nome tirado do arquivo e da versão
+ * do motor: trocado qualquer um dos dois, o preparo antigo não serve mais, e a limpeza o apaga.
+ */
+object RascunhosDaIa {
+    fun pasta(contexto: Context) = File(contexto.cacheDir, "ia")
+    fun nome(modelo: File) = UUID.nameUUIDFromBytes("${modelo.name}|${modelo.length()}|${modelo.lastModified()}|${BuildConfig.MOTOR_DA_IA}".toByteArray()).toString()
 }
 
 class FalhaDaIa(causa: Throwable) : java.io.IOException("A IA parou", causa)

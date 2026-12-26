@@ -144,6 +144,10 @@
     <string name="espaco_titulo">Espaço e discos</string>
     <string name="espaco_resumo">%1$s usados, %2$s livres</string>
     <string name="espaco_vazio">Ainda não há livros, mapas nem outros pacotes na pasta.</string>
+    <string name="espaco_limpeza">O Bornal apaga sozinho versões antigas, pedaços de download e o que deixou de usar. O que você pôs na pasta fica.</string>
+    <string name="espaco_limpeza_ultima">Última limpeza em %1$s: %2$s liberados.</string>
+    <string name="espaco_outro_modelo">A IA está usando outro modelo. Este pode ser apagado.</string>
+    <string name="espaco_saiu_da_lista">Saiu da lista de mapas. Continua abrindo, mas não recebe mais versão nova.</string>
     <string name="espaco_apagar">Apagar</string>
     <string name="espaco_mover">Mover para o disco</string>
     <string name="espaco_trazer">Trazer para o celular</string>

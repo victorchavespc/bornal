@@ -29,6 +29,8 @@ data class Pacote(
     val urlDoSha256: String? = null,
     /** Só nos mapas: "base", "rotas" ou "satelite". */
     val parte: String = "",
+    /** Ids dos pacotes antigos que este veio substituir: quem tem um deles recebe este, e o antigo sai quando este chegar. */
+    val substitui: List<String> = emptyList(),
 )
 
 /** Lê o catálogo público do Kiwix (formato OPDS). */

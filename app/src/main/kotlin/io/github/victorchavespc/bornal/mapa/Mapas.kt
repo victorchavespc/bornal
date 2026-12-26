@@ -10,6 +10,7 @@ import io.github.victorchavespc.bornal.nucleo.FonteDeMapa
 import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.NomesDeRua
+import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.Pmtiles
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
@@ -120,6 +121,9 @@ class Mapas(contexto: Context, armazenamento: Armazenamento, escopo: CoroutineSc
     suspend fun lembrar() = withContext(Dispatchers.IO) {
         if (_lista.value !is EstadoDaLista.Pronta) guardada()?.let { _lista.value = EstadoDaLista.Pronta(it) }
     }
+
+    /** Os pacotes da última lista guardada; vazio se nunca houve uma. */
+    suspend fun oferecidos(): List<Pacote> { lembrar(); return (_lista.value as? EstadoDaLista.Pronta)?.lista?.pacotes.orEmpty() }
 
     private fun semLista(guardada: ListaDeMapas?, erro: Exception) {
         Log.i(MARCA, "Sem a lista de mapas", erro)

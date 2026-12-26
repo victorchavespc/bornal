@@ -45,7 +45,7 @@ fun Modifier.acomoda(): Modifier = animateContentSize(tween(340, easing = DESLIZ
 @Composable
 fun Modifier.chega(chave: Any? = Unit): Modifier {
     val parte = remember(chave) { Animatable(0f) }
-    LaunchedEffect(parte) { parte.animateTo(1f, tween(300, easing = CHEGAR)) }
+    LaunchedEffect(parte) { parte.animateTo(1f, tween(340, easing = DESLIZAR)) }
     return graphicsLayer { alpha = parte.value; translationY = (1f - parte.value) * 18.dp.toPx() }
 }
 

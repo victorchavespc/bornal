@@ -381,12 +381,34 @@ criar_dados_na_antiga() {
   [ -n "$pronta" ] || anotar "Falhou no aparelho: CriaDados na versão anterior, três vezes"
   adb shell "echo teste > $PASTA/mapas/arquivo-da-pessoa.txt"
   adb shell am force-stop $PACOTE
+  por_restos
   instalar "$APKS/nova/testes.apk"
+}
+# O que uma versão antiga deixaria para trás: um download largado há meses e duas versões do mesmo pacote.
+por_restos() {
+  local indice
+  indice="$(mktemp)"
+  adb shell "echo parte > $PASTA/mapas/largado.pmtiles.parcial; touch -t 202601020304 $PASTA/mapas/largado.pmtiles.parcial; printf velha > $PASTA/ia/prova-velha.bin; printf nova > $PASTA/ia/prova-nova.bin"
+  adb pull "$PASTA/indice.json" "$indice" >/dev/null
+  python3 - "$indice" <<'PY'
+import hashlib, json, sys
+indice = json.load(open(sys.argv[1], encoding="utf-8"))
+for versao, nome, texto in (("1", "prova-velha", b"velha"), ("2", "prova-nova", b"nova")):
+    indice["itens"].append({"caminho": f"ia/{nome}.bin", "tipo": "IA", "versao": versao, "nome": nome, "tamanho": len(texto), "sha256": hashlib.sha256(texto).hexdigest(), "pacote": "prova/limpeza"})
+json.dump(indice, open(sys.argv[1], "w", encoding="utf-8"))
+PY
+  adb push "$indice" "$PASTA/indice.json" >/dev/null
+  for resto in mapas/largado.pmtiles.parcial ia/prova-velha.bin ia/prova-nova.bin; do chegou $resto || falha "Não deu para pôr $resto na pasta: a limpeza não seria provada"; done
 }
 conferir_depois() {
   testar ConfereDados
   conferir_pasta "$APKS/nova/app.apk"
   adb shell "[ -s $PASTA/mapas/arquivo-da-pessoa.txt ] && [ -s $PASTA/pessoal/copia-pessoal.bornal ]" || falha "A atualização mexeu nos arquivos da pasta"
+  if quer_prova ConfereDados; then
+    for resto in mapas/largado.pmtiles.parcial ia/prova-velha.bin; do if chegou $resto; then falha "A versão nova não limpou $resto"; fi; done
+    chegou ia/prova-nova.bin || falha "A limpeza levou o que está em uso"
+    echo "passou: a versão nova limpou o que a antiga deixou e guardou o que é da pessoa"
+  fi
 }
 
 # As duas versões na mesma máquina, com a mesma pasta: três partidas do zero e o mesmo passeio, com as animações ligadas.

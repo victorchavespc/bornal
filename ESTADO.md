@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.2 (versionCode 4) saiu em 26/12/2026 às 20:27 UTC, com visual novo, fluidez, widget, livros e PDF, aprovada nos emuladores do Android 15 e do 17 e conferida de fora (assinatura, tamanho e SHA-256). Falta o usuário instalar no S26 e mandar o resultado do Teste de velocidade. Quando ele confirmar, publicar a 0.2.3, pequena e visível, para ver no S26 a atualização entrar sozinha: a mudança já está no código (seguir um link num livro fecha a procura da página); falta trocar `nome` e `novidades.txt` e enviar.
+1. A 0.2.2 (versionCode 4) está no S26 do usuário, que mandou o Teste de velocidade (medidas na Fase 7) e um vídeo: as animações não agradaram, porque as duas telas apareciam misturadas. A 0.2.3 refaz as animações, limpa sozinha o que versões antigas deixaram e serve para ver no S26 a atualização entrar sozinha. Depois de publicada, perguntar se ela entrou sozinha e se as animações ficaram boas.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -179,6 +179,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A gravura é uma linha do próprio guia (`> nome: descrição`), logo abaixo do passo: SOCORRO, guia inteiro, RCP, Farol e o PDF de revisão mostram a mesma. O leitor de tela lê a descrição. O teste reprova desenho sem uso, sem descrição ou citado sem existir.
 - A gravura é pintada fora da linha da tela e aparece quando fica pronta: um guia pode ter cinco, de alguns milissegundos cada, e a abertura engasgaria. Na RCP, o título fica pequeno para o desenho e a instrução caberem sem rolar.
 - Bebê engasgado ou em RCP: o texto segue o MedlinePlus de 2026, com a base de uma mão no peito no engasgo e, na RCP, quando os dois polegares não afundam o bastante.
+- Animações (0.2.3): a tela nova vem inteira por cima da antiga, que só recua e escurece. Nada esmaece uma na outra: no vídeo do S26, os textos das duas apareciam embolados. As abas andam lado a lado, a barra de baixo vai junto com a tela dela, e SOCORRO já aparece inteiro no primeiro quadro.
+- Trocar a aparência fotografa a tela e abre as cores novas em roda, por baixo da foto: refazer a tela com as duas aparências ao mesmo tempo custaria o dobro.
+- Limpeza (`Faxina`, no núcleo, e `Limpeza`, no app): roda a cada abertura e na ronda do Guardião, e não só quando a versão muda, porque a pasta também chega de outro celular. Só apaga o que o próprio app baixou (item com pacote, nos lugares de download): versão repetida, pacote substituído ou aposentado, pedaço de download fora da fila há mais de 2 dias e preparo de IA de modelo que saiu. Nunca toca em `pessoal`, `exportados` nem no que a pessoa pôs na pasta.
+- Substituído só sai com o novo inteiro na pasta. O que ainda funciona, mas talvez sobre (modelo de IA parado, mapa fora da lista), só ganha um aviso em Espaço e discos: quem apaga é a pessoa. Livro que sai do catálogo continua servindo e não é tocado.
+- O preparo da IA para a placa de vídeo fica numa pasta por modelo e por versão do motor: trocado um dos dois, o antigo não serve e pode passar de 1 GB.
+- Na troca de versão, o antigo só sai do índice depois de apagado: se o celular desligar no meio, a limpeza da próxima abertura termina.
 
 ## Fase 0: base
 | Função | Situação |
@@ -198,11 +204,12 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Reconhecer pasta copiada de outro aparelho | pronto: desinstalar, instalar de novo e abrir com a senha passou nos dois emuladores |
 | Copiar tudo (com aviso de FAT32) | parcial: lógica testada; aviso de FAT32 testado no Actions com disco real; falta testar no S26 com disco USB-C |
 | Remover tudo | em andamento: escrito; confirmar no S26 |
-| Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, e a velocidade da IA em Modelos de IA; falta conferir no S26 |
+| Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, conferido no S26 (pasta única tão rápida quanto a área interna na busca e no mapa, e 80% dela na IA); falta lá a velocidade da IA |
 | Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
 | Atualização separada de livros, mapas, rotas e IA | parcial: o Guardião troca livros, mapas, rotas, IA e código sozinho, em Wi-Fi e na tomada, e as telas mostram "Atualizar"; o antigo só sai depois de conferido o novo; testado sem aparelho; falta ver no S26 |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
-| Primeiro APK e segunda versão entrando sozinha | não iniciado |
+| Primeiro APK e segunda versão entrando sozinha | em andamento: a 0.2.2 está instalada no S26; a 0.2.3 mostra se a troca acontece sozinha |
+| Limpeza do que versões antigas deixaram | parcial: sem aparelho, passou com índice adulterado, atalho e queda no meio; o emulador confere na atualização; falta ver no S26 |
 
 ## Fase 1: kit sem baixar nada
 | Função | Situação |
@@ -303,7 +310,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
-| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa, em quais telas o atraso aconteceu e gasto de bateria; no emulador, cada quadro de rolagem custa menos de 1 ms ao app, igual à 0.1.2; faltam as medidas no S26 |
+| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa, em quais telas o atraso aconteceu e gasto de bateria; no emulador, cada quadro de rolagem custa menos de 1 ms ao app, igual à 0.1.2. No S26, com a 0.2.2: abre em 145 ms; 4.445 quadros a 120 Hz, 1,7% atrasados, o pior com 71 ms; mapa inteiro em 83 ms e 2,5% dos quadros atrasados. Faltam lá a bateria e a opinião do usuário sobre as animações novas |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | pronto: 26 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |

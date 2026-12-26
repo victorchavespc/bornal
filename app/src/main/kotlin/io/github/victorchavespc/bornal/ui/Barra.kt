@@ -108,7 +108,7 @@ fun BarraDeAbas(atual: Aba?, passagem: Passagem, controle: ControleDaBarra, modi
     SideEffect { memoria[0] = recolhida }
     AnimatedVisibility(
         aVista != null && !recolhida, modifier.cobertaComA(ultima, passagem),
-        enter = if (sozinha) slideInVertically(tween(300, easing = CHEGAR)) { it } else EnterTransition.None,
+        enter = if (sozinha) slideInVertically(tween(340, easing = DESLIZAR)) { it } else EnterTransition.None,
         exit = if (sozinha) slideOutVertically(tween(200, easing = SAIR)) { it } else ExitTransition.None,
     ) {
         val fundo = MaterialTheme.colorScheme.background

@@ -24,22 +24,29 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Guardando
+import io.github.victorchavespc.bornal.nucleo.Faxina
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.Mudanca
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
 import io.github.victorchavespc.bornal.pasta.Disco
+import io.github.victorchavespc.bornal.pasta.UltimaLimpeza
 import io.github.victorchavespc.bornal.servicos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.text.DateFormat
+import java.util.Date
 
 data class NoDisco(val disco: Disco, val itens: List<ItemIndice>)
 
-data class DadosEspaco(val usado: Long, val livre: Long, val itens: List<ItemIndice>, val discos: List<NoDisco> = emptyList(), val copiando: Guardando? = null)
+data class DadosEspaco(val usado: Long, val livre: Long, val itens: List<ItemIndice>, val discos: List<NoDisco> = emptyList(), val copiando: Guardando? = null,
+    /** Por caminho: o que funciona, mas talvez não faça falta. */
+    val parados: Map<String, Faxina.Parado> = emptyMap(), val limpeza: UltimaLimpeza? = null,
+)
 
 /** Ver o que ocupa espaço, apagar, e mover pacotes entre o celular e um disco USB-C. */
 @Composable
@@ -52,6 +59,8 @@ fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) 
             NaLargura {
                 Cartao(stringResource(R.string.espaco_resumo, contexto.tamanhoLegivel(dados.usado), contexto.tamanhoLegivel(dados.livre))) {
                     if (dados.itens.isEmpty()) Text(stringResource(R.string.espaco_vazio)) else Ocupado(dados.itens.groupBy { it.tipo }.mapValues { (_, itens) -> itens.sumOf { it.tamanho } })
+                    Miudo(stringResource(R.string.espaco_limpeza), R.drawable.ic_certo, Modifier.padding(top = 14.dp))
+                    dados.limpeza?.let { Miudo(stringResource(R.string.espaco_limpeza_ultima, DateFormat.getDateInstance(DateFormat.LONG).format(Date(it.em)), contexto.tamanhoLegivel(it.liberado)), R.drawable.ic_historico, Modifier.padding(top = 8.dp)) }
                 }
             }
         }
@@ -59,7 +68,7 @@ fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) 
             parte(tipo.nome())
             itemsIndexed(itens.sortedByDescending { it.tamanho }, key = { _, item -> item.caminho }, contentType = { _, _ -> "item" }) { i, item ->
                 NaLargura(Modifier.animateItem()) {
-                    ItemGuardado(item, formaNaLista(i, itens.size), dados.copiando, aoParar) {
+                    ItemGuardado(item, formaNaLista(i, itens.size), dados.copiando, aoParar, dados.parados[item.caminho]) {
                         if (livre) {
                             dados.discos.forEach { (disco) -> BotaoLeve(stringResource(R.string.espaco_mover), icone = R.drawable.ic_usb) { aoLevar(item, disco) } }
                             BotaoLeve(stringResource(R.string.espaco_apagar), perigo = true, icone = R.drawable.ic_apagar) { apagando = item }
@@ -88,10 +97,11 @@ fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) 
 }
 
 @Composable
-private fun ItemGuardado(item: ItemIndice, forma: Shape, copiando: Guardando?, aoParar: () -> Unit, acoes: @Composable () -> Unit) = Surface(Modifier.fillMaxWidth(), forma, MaterialTheme.colorScheme.surfaceContainer) {
+private fun ItemGuardado(item: ItemIndice, forma: Shape, copiando: Guardando?, aoParar: () -> Unit, parado: Faxina.Parado? = null, acoes: @Composable () -> Unit) = Surface(Modifier.fillMaxWidth(), forma, MaterialTheme.colorScheme.surfaceContainer) {
     Column(Modifier.padding(start = 18.dp, end = 8.dp, top = 12.dp, bottom = 2.dp)) {
         Text(item.nome, Modifier.padding(end = 10.dp), style = MaterialTheme.typography.titleMedium)
         Text(LocalContext.current.tamanhoLegivel(item.tamanho), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        parado?.let { Miudo(stringResource(if (it == Faxina.Parado.SAIU_DA_LISTA) R.string.espaco_saiu_da_lista else R.string.espaco_outro_modelo), modifier = Modifier.padding(top = 8.dp, end = 10.dp)) }
         if (copiando?.chave == item.caminho) {
             copiando.parte?.let { parte ->
                 Andamento(parte, Modifier.padding(top = 10.dp, end = 10.dp))
@@ -110,7 +120,9 @@ fun UsarEspaco(voltar: () -> Unit) {
     val estado by servicos.armazenamento.estado.collectAsStateWithLifecycle()
     val acervo by servicos.biblioteca.acervo.collectAsStateWithLifecycle()
     val copiando by servicos.guardador.estado.collectAsStateWithLifecycle()
-    val dados by produceState<DadosEspaco?>(null, estado, acervo, copiando?.parte == null) {
+    val modelos by servicos.modelos.naPasta.collectAsStateWithLifecycle()
+    val limpeza by servicos.limpeza.ultima.collectAsStateWithLifecycle()
+    val dados by produceState<DadosEspaco?>(null, estado, acervo, modelos, copiando?.parte == null) {
         val pasta = estado ?: return@produceState
         while (isActive) {
             value = withContext(Dispatchers.IO) {
@@ -119,14 +131,14 @@ fun UsarEspaco(voltar: () -> Unit) {
                 val avulsos = pasta.pasta.arquivos.listar().filter { caminho -> '/' in caminho && !PastaBornal.ehPessoal(caminho) && !caminho.endsWith(".parcial") && !caminho.startsWith("exportados/") && indice.none { it.caminho == caminho } }
                     .map { ItemIndice(it, Mudanca.tipoPeloCaminho(it), "", acervo?.firstOrNull { livro -> livro.caminho == it }?.nome ?: it.substringAfterLast('/'), pasta.pasta.arquivos.tamanho(it), "") }
                 val discos = CopiarTudo.discos(contexto).map { NoDisco(it, servicos.guardador.noDisco(it).filter { item -> item.tipo != TipoItem.APP }) }
-                DadosEspaco(pasta.tamanhoTotal, pasta.pasta.arquivos.raiz.usableSpace, indice + avulsos, discos)
+                DadosEspaco(pasta.tamanhoTotal, pasta.pasta.arquivos.raiz.usableSpace, indice + avulsos, discos, parados = Faxina.parados(pasta.indice, modelos?.emUso?.caminho, servicos.mapas.oferecidos()))
             }
             // O disco pode ser ligado ou tirado com a tela aberta.
             delay(3_000)
         }
     }
     TelaEspaco(
-        dados?.copy(copiando = copiando) ?: return, voltar,
+        dados?.copy(copiando = copiando, limpeza = limpeza) ?: return, voltar,
         aoApagar = { servicos.escopo.launch { servicos.armazenamento.apagar(it.caminho) } },
         aoLevar = { item, disco -> servicos.guardador.levar(item.caminho, disco) }, aoTrazer = { item, disco -> servicos.guardador.trazer(item.caminho, disco) }, aoParar = servicos.guardador::parar,
     )

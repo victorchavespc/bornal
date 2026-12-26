@@ -23,6 +23,7 @@ import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Situacao
 import io.github.victorchavespc.bornal.nucleo.EstadoNoMapa
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
+import io.github.victorchavespc.bornal.nucleo.Faxina
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
@@ -32,6 +33,7 @@ import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.pasta.Disco
+import io.github.victorchavespc.bornal.pasta.UltimaLimpeza
 import io.github.victorchavespc.bornal.ui.AcoesBiblioteca
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.DadosBiblioteca
@@ -187,11 +189,14 @@ class BibliotecaTelasTest {
         fun item(nome: String, tipo: TipoItem, tamanho: Long) = ItemIndice("biblioteca/$nome", tipo, "2026-05", nome, tamanho, "")
         mostrar("espaco") {
             TelaEspaco(
-                DadosEspaco(7_400_000_000, 200_000_000_000, listOf(item("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000), item("Manual.pdf", TipoItem.DOCUMENTO, 3_000_000)), listOf(NoDisco(disco, listOf(item("Clássicos", TipoItem.BIBLIOTECA, 532_000_000)))), Guardando("biblioteca/Wikipédia", erro = R.string.espaco_fat32)),
+                DadosEspaco(7_400_000_000, 200_000_000_000, listOf(item("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000), item("Manual.pdf", TipoItem.DOCUMENTO, 3_000_000)), listOf(NoDisco(disco, listOf(item("Clássicos", TipoItem.BIBLIOTECA, 532_000_000)))), Guardando("biblioteca/Wikipédia", erro = R.string.espaco_fat32), mapOf("biblioteca/Wikipédia" to Faxina.Parado.SAIU_DA_LISTA), UltimaLimpeza(1_800_000_000_000, 1_270_000_000)),
                 {}, { pedidos += "apagar ${it.nome}" }, { i, d -> pedidos += "levar ${i.nome} ${d.nome}" }, { i, d -> pedidos += "trazer ${i.nome} ${d.nome}" }, {},
             )
         }
-        regra.onNodeWithText("Trazer para o celular").performScrollTo().performClick()
+        regra.onNodeWithText("Última limpeza em 15 de janeiro de 2027", substring = true).assertExists()
+        regra.onNodeWithText("Saiu da lista de mapas", substring = true).assertExists()
+        regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Trazer para o celular"))
+        regra.onNodeWithText("Trazer para o celular").performClick()
         assertEquals(listOf("trazer Clássicos Pendrive"), pedidos)
     }
 }

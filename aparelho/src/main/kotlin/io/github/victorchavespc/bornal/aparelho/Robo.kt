@@ -300,7 +300,8 @@ class Robo {
 
     /** Aceita o pedido de pôr o widget, que é da tela inicial do Android, e vai até a página em que ela o pôs. */
     fun porOWidget() {
-        val botao = aparelho.wait(Until.findObject(By.pkg(LANCADOR).clickable(true).text(Pattern.compile("(?i)add\\b.*"))), 3 * ESPERA)
+        // Conforme a versão do Android, o texto é o próprio botão ou está dentro dele.
+        val botao = aparelho.wait(Until.findObject(By.pkg(LANCADOR).text(Pattern.compile("(?i)add\\b.*"))), 3 * ESPERA)
         if (botao == null) { fotografar("falhou-pedido-do-widget"); error("O Android não perguntou se pode pôr o widget") }
         fotografar("25-pedido-do-widget")
         botao.click()
@@ -313,6 +314,11 @@ class Robo {
         }
         fotografar("falhou-widget")
         error("O widget não apareceu na tela inicial")
+    }
+
+    /** Espera o widget estar desenhado, sem rolar: na tela inicial, rolar abriria a lista de apps. */
+    fun verNoWidget(nome: String) {
+        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc(nome)), 3 * ESPERA)) { fotografar("falhou-widget"); error("O widget sumiu da tela inicial") }
     }
 
     fun noEscuro(acao: () -> Unit) {
@@ -477,7 +483,7 @@ class Robo {
         error("O caminho não aparece inteiro, com a bandeira na chegada: azul em $azul, $verde pontos verdes, livre de $alto a $baixo")
     }
 
-    private fun Int.parece(cor: Int) = abs(Color.red(this) - Color.red(cor)) < 14 && abs(Color.green(this) - Color.green(cor)) < 14 && abs(Color.blue(this) - Color.blue(cor)) < 14
+    fun Int.parece(cor: Int) = abs(Color.red(this) - Color.red(cor)) < 14 && abs(Color.green(this) - Color.green(cor)) < 14 && abs(Color.blue(this) - Color.blue(cor)) < 14
 
     /** Tira fotos até a área pedida, em porcentagem da tela, ter as cores que se espera. */
     private fun verNaFoto(nome: String, altura: IntRange, largura: IntRange, certo: (Map<Int, Int>) -> Boolean) {
@@ -564,6 +570,7 @@ class Robo {
         // Fora da área visível: rola até o fim e depois volta ao começo.
         for (paraBaixo in listOf(true, false)) repeat(12) {
             rolar(paraBaixo)
+            esquecerATela()
             esperar(500, paraTocar, seletores)?.let { return it }
         }
         val nome = "falhou-" + texto.lowercase().replace(Regex("[^a-z0-9]+"), "-").take(40)
@@ -575,6 +582,7 @@ class Robo {
 
     private fun esperar(prazo: Long, paraTocar: Boolean, seletores: Array<out BySelector>): UiObject2? {
         val fim = SystemClock.uptimeMillis() + prazo
+        var lerDeNovo = SystemClock.uptimeMillis() + 1_000
         do {
             val achados = seletores.flatMap { aparelho.findObjects(it) }
             if (!paraTocar) achados.firstOrNull()?.let { return it } else {
@@ -584,10 +592,14 @@ class Robo {
                 // Está ali, mas o toque cairia na barra: esperar não adianta, só rolar.
                 if (servem.isNotEmpty()) return null
             }
+            // O Android guarda uma cópia do que há na tela, e o leitor de páginas nem sempre avisa que ela mudou: o texto está à vista e a cópia segue sem ele.
+            if (SystemClock.uptimeMillis() > lerDeNovo) { lerDeNovo += 1_000; esquecerATela() }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < fim)
         return null
     }
+
+    private fun esquecerATela() = InstrumentationRegistry.getInstrumentation().uiAutomation.clearCache()
 
     /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */
     private fun altoDaBarra(): Int = try {

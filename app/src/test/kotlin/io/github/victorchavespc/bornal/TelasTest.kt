@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -133,9 +134,22 @@ class TelasTest {
 
     @Test fun copiarComDisco() = mostrar("copiar") { TelaCopiar(listOf(Disco("Pendrive", "/x", 64_000_000_000)), EstadoCopia.DiscoFat32, {}, {}, {}, {}) }
 
-    @Test fun velocidade() = mostrar("velocidade") { 
-        TelaVelocidade(EstadoVelocidade.Pronto("IA (MB/s): pasta 1800, área interna 1900 (95%)\nTela a 120 Hz: 12.300 quadros, 0,4% atrasados, o pior com 21 ms\nMapa: 5 de 62 ao abrir, o pior com 21 ms; 3 de 840 depois, o pior com 12 ms"), {}, {}, {})
-     }
+    @Test fun velocidade() = mostrar("velocidade") { TelaVelocidade(EstadoVelocidade.Parado, {}, {}, {}) }
+
+    /** O resultado de verdade é comprido: mandar e medir de novo continuam à vista, sem rolar. */
+    @Test fun velocidadeMedida() {
+        val medida = listOf(
+            "Bornal 0.2.2, samsung SM-S948B, Android 17", "Pasta única ativa", "IA (MB/s): pasta 1800, área interna 1900 (95%)", "Busca (leituras de 4 KB/s): pasta 21000, área interna 22000 (95%)",
+            "Mapa (leituras de 64 KB/s): pasta 9000, área interna 9400 (96%)", "Leitura direta do armazenamento", "Abriu em 780 ms", "Tela a 120 Hz: 12.300 quadros, 0,4% atrasados, o pior com 21 ms",
+            "Mapa: 5 de 62 ao abrir, o pior com 21 ms; 3 de 840 depois, o pior com 12 ms", "Kit: 4 de 60 ao abrir, o pior com 18 ms; 2 de 900 depois, o pior com 14 ms",
+            "Biblioteca: 3 de 61 ao abrir, o pior com 19 ms; 0 de 700 depois, o pior com 9 ms", "Bateria: 35 mAh em 22 minutos",
+        ).joinToString("\n")
+        var enviado = ""; var medidas = 0
+        mostrar("velocidade-medida") { TelaVelocidade(EstadoVelocidade.Pronto(medida), {}, { medidas++ }, { enviado = it }) }
+        regra.onNodeWithText("Enviar resultado").assertIsDisplayed().performClick()
+        regra.onNodeWithText("Medir de novo").assertIsDisplayed().performClick()
+        assertEquals(medida to 1, enviado to medidas)
+    }
 
     @Test fun salvarNotaEntregaOTexto() {
         var salvo = ""

@@ -115,6 +115,7 @@
     <string name="fluidez_espera">Mapa inteiro em %1$d ms, na pior vez %2$d ms</string>
     <string name="fluidez_bateria">Bateria do celular: %1$d mAh em %2$d min fora da tomada</string>
     <string name="velocidade_botao">Começar</string>
+    <string name="velocidade_de_novo">Medir de novo</string>
     <string name="velocidade_compartilhar">Enviar resultado</string>
     <string name="velocidade_falhou">O teste não terminou: %1$s</string>
 

@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -249,18 +250,25 @@ sealed interface EstadoVelocidade {
 
 @Composable
 fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: () -> Unit, aoEnviar: (String) -> Unit, aoVerIa: () -> Unit = {}) {
-    Tela(titulo = stringResource(R.string.velocidade_titulo), aoVoltar = aoVoltar) {
+    // No pé, para o resultado, que é comprido, não empurrar os botões para fora da vista.
+    val pe: (@Composable ColumnScope.() -> Unit)? = when (estado) {
+        is EstadoVelocidade.Medindo -> null
+        is EstadoVelocidade.Pronto -> ({
+            LadoALado(
+                { BotaoContorno(stringResource(R.string.velocidade_de_novo), icone = R.drawable.ic_velocidade, aoTocar = aoComecar) },
+                { BotaoCheio(stringResource(R.string.velocidade_compartilhar), icone = R.drawable.ic_enviar) { aoEnviar(estado.texto) } },
+            )
+        })
+        is EstadoVelocidade.Falhou, EstadoVelocidade.Parado -> ({ BotaoCheio(stringResource(R.string.velocidade_botao), icone = R.drawable.ic_velocidade, aoTocar = aoComecar) })
+    }
+    Tela(titulo = stringResource(R.string.velocidade_titulo), aoVoltar = aoVoltar, rodape = pe) {
         Text(stringResource(R.string.velocidade_texto))
         when (estado) {
             is EstadoVelocidade.Medindo -> Andamento(estado.parte)
-            is EstadoVelocidade.Pronto -> {
-                Cartao { estado.texto.lines().forEach { Text(it) } }
-                BotaoCheio(stringResource(R.string.velocidade_compartilhar), icone = R.drawable.ic_enviar) { aoEnviar(estado.texto) }
-            }
+            is EstadoVelocidade.Pronto -> Cartao { estado.texto.lines().forEach { Text(it) } }
             is EstadoVelocidade.Falhou -> Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.velocidade_falhou, estado.motivo)) }
             EstadoVelocidade.Parado -> Unit
         }
-        if (estado !is EstadoVelocidade.Medindo) BotaoContorno(stringResource(R.string.velocidade_botao), icone = R.drawable.ic_velocidade, aoTocar = aoComecar)
         Linha(stringResource(R.string.velocidade_da_ia), stringResource(R.string.velocidade_da_ia_texto), R.drawable.ic_ia, aoTocar = aoVerIa)
     }
 }

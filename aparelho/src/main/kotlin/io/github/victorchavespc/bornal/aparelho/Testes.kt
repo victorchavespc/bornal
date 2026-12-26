@@ -79,8 +79,9 @@ class PercorreTelas {
         tocar("Teste de velocidade")
         tocar("Começar")
         assertTrue("o teste de velocidade não terminou", aparelho.wait(Until.hasObject(By.pkg(PACOTE).text("Enviar resultado")), 120_000))
-        assertTrue("o teste de velocidade não contou os quadros", aparelho.hasObject(By.pkg(PACOTE).textContains("Tela a ")))
         fotografar("08-velocidade")
+        // O resultado contou os quadros da tela.
+        ver("Tela a ")
         voltar()
         tocar("Remover tudo")
         ver("Não dá para desfazer")
@@ -166,7 +167,9 @@ class AbreAssunto {
         verTela("Dormir no frio")
         voltar()
         verInicio()
-        assertEquals("o cartão não voltou ao lugar", papel, corAoLado("Abrigo e fogo"))
+        // Perto do alto da tela o cartão clareia um pouco, e um fio de rolagem já muda a leitura: vale a mesma cor com folga, longe da do fundo.
+        val depois = corAoLado("Abrigo e fogo")
+        assertTrue("o cartão não voltou ao lugar: era ${Integer.toHexString(papel)}, veio ${Integer.toHexString(depois)}", depois.parece(papel))
         fotografar("24-de-volta")
     }
 }
@@ -180,13 +183,16 @@ class PoeWidget {
         tocar("Pôr o widget na tela inicial")
         porOWidget()
         fotografar("26-widget")
-        noEscuro { ver("Lanterna"); fotografar("27-widget-escuro") }
+        noEscuro { verNoWidget("Lanterna"); fotografar("27-widget-escuro") }
+        verNoWidget("Socorro")
         tocarNoIcone("Socorro")
         ver("RCP: não respira")
         fotografar("28-socorro-pelo-widget")
         voltar()
+        verNoWidget("Bornal")
         tocarNoIcone("Bornal")
-        ver("Arquivos conferidos")
+        // Como no ícone do app: volta para onde a pessoa estava.
+        ver("Pôr o widget na tela inicial")
         Unit
     }
 }

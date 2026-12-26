@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.2 (visual novo, fluidez e widget) foi enviada: o Actions a publica sozinho se os dois emuladores passarem. A 0.2.0 e a 0.2.1 não saíram, porque o emulador achou um defeito do cofre. Ver as fotos e as medidas e corrigir o que aparecer. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
+1. A 0.2.2 (visual novo, fluidez e widget) foi enviada: o Actions a publica sozinho se os dois emuladores passarem. A 0.2.0 e a 0.2.1 não saíram, porque o emulador achou um defeito do cofre; o primeiro envio da 0.2.2 também não, por provas do robô que não acompanharam as telas novas. Ver as fotos e as medidas e corrigir o que aparecer. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).

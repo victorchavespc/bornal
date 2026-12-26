@@ -315,6 +315,8 @@ class Robo {
     fun voltar() {
         esperarOFoco()
         aparelho.pressBack()
+        // Se a tela não voltar, isto diz se o Android entregou a tecla, e a quem.
+        aparelho.executeShellCommand("dumpsys input").lines().filter { "KeyEvent" in it || "FocusedWindows" in it || "displayId=0, name=" in it }.takeLast(6).forEach { Log.i("RoboTeclas", it.trim().take(300)) }
         aparelho.waitForIdle()
     }
 

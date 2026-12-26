@@ -866,3 +866,23 @@ class UsaIa {
         Unit
     }
 }
+
+/** Não reprova nada: deixa folhas de fotos para quem mexeu nas passagens olhar. Só roda quando pedida, com `[so telas mapas camera_lenta]`. */
+@RunWith(AndroidJUnit4::class)
+class FilmaPassagens {
+    @Test fun emCameraLenta() = Robo().run {
+        abrir()
+        filmar("90-kit-mapa") { tocarJa("Mapa") }
+        filmar("91-mapa-baixar") { tocarJa("Baixar mapas") }
+        filmar("92-baixar-mapa") { voltarJa() }
+        filmar("93-mapa-ferramentas") { tocarJa("Ferramentas") }
+        filmar("94-ferramentas-mapa") { tocarJa("Mapa") }
+        filmar("95-mapa-kit") { tocarJa("Kit") }
+        filmar("96-kit-ajustes") { tocarJa("Ajustes") }
+        filmar("97-aparencia") { tocarJa("Escura") }
+        filmar("98-ajustes-kit") { voltarJa() }
+        filmar("99-kit-socorro") { tocarJa("SOCORRO") }
+        filmar("99-socorro-kit") { voltarJa() }
+        Unit
+    }
+}

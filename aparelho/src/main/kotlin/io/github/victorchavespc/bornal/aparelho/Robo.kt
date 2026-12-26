@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Point
 import android.graphics.Rect
@@ -738,6 +739,31 @@ class Robo {
         SystemClock.sleep(700)
         aparelho.takeScreenshot(File(contexto.getExternalFilesDir(null), "$nome.png"))
     }
+
+    /**
+     * Fotos de uma passagem no meio do caminho, uma ao lado da outra. Só faz sentido com as animações do Android dez vezes mais
+     * lentas: assim se vê o que no uso é rápido demais, inclusive o mapa, que é pintado em outra camada.
+     */
+    fun filmar(nome: String, gesto: () -> Unit) {
+        val quadros = mutableListOf<Bitmap>()
+        gesto()
+        repeat(8) {
+            SystemClock.sleep(300)
+            automacao.takeScreenshot()?.let { foto -> quadros += Bitmap.createScaledBitmap(foto.copy(Bitmap.Config.ARGB_8888, false), foto.width / 4, foto.height / 4, true) }
+        }
+        check(quadros.isNotEmpty()) { "Nenhuma foto de $nome" }
+        val folha = Bitmap.createBitmap(quadros.sumOf { it.width + 8 }, quadros.maxOf { it.height }, Bitmap.Config.ARGB_8888)
+        val papel = Canvas(folha).apply { drawColor(Color.MAGENTA) }
+        quadros.forEachIndexed { i, quadro -> papel.drawBitmap(quadro, i * (quadro.width + 8f), 0f, null) }
+        File(contexto.getExternalFilesDir(null), "$nome.png").outputStream().use { folha.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        // O fim da passagem, antes do próximo gesto.
+        SystemClock.sleep(3_000)
+    }
+
+    /** Toca e não espera a tela parar: é no caminho que se olha. */
+    fun tocarJa(texto: String) = achar(texto, true, By.pkg(PACOTE).text(texto), By.pkg(PACOTE).desc(texto)).click()
+
+    fun voltarJa() { aparelho.pressBack() }
 
     /** Com [paraTocar], um título de mesmo texto não serve: continua rolando até achar o que responde ao toque. */
     private fun achar(texto: String, paraTocar: Boolean, vararg seletores: BySelector): UiObject2 {

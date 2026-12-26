@@ -215,6 +215,14 @@ PY
   adb logcat -d -v raw -s Medida:I | tr -d '\r' | grep -E '^(navegando|de volta)' | tail -3 | sed 's/^/medida /' || true
 }
 
+# Para olhar, não para reprovar: só quando pedida pelo nome.
+camera_lenta() {
+  adb shell am force-stop $PACOTE
+  adb shell settings put global animator_duration_scale 10
+  testar FilmaPassagens
+  adb shell settings put global animator_duration_scale 0
+}
+
 inteligencia() {
   # Modelo minúsculo e livre (Apache 2.0), só para provar o motor: os de verdade não cabem no emulador.
   local modelo soma
@@ -357,6 +365,7 @@ sumir; adb shell rm -rf $PASTA
 passo "1. Primeira abertura e todas as telas" telas
 passo "Biblioteca" biblioteca
 passo "Mapa e caminhos" mapas
+if curta; then passo "Passagens em câmera lenta" camera_lenta; fi
 passo "IA sem internet" inteligencia
 passo "Farol, visitado de fora com a tela apagada" farol
 passo "Conversa com outra pessoa" conversa

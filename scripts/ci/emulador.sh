@@ -113,12 +113,13 @@ liberar() {
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
+rodar() { PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
+deu_certo() { grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$1"; }
 testar() { # classe, com uma ou mais provas
   local texto
   quer_prova "$1" || return 0
-  texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
-Passou do prazo de 10 minutos."
-  if grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
+  texto="$(rodar "$1")"
+  if deu_certo "$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
   # "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.
   if adb logcat -d -b crash | grep "Process: $PACOTE\b[^.]\|>>> $PACOTE <<<" >/dev/null; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
 }
@@ -342,12 +343,21 @@ adb forward --remove-all; adb shell svc wifi disable; adb shell input keyevent K
 passo "Pane, ensaio, guardião e cofre" preparo
 passo "Nada fora da pasta" arquivos
 
+# Aqui nada da versão nova está em prova: o robô e o app são os da versão já publicada, que não dá mais para corrigir.
+# O robô da 0.1.2 às vezes toca em "Guardar senha" antes de o botão acender. Se ele tropeça, a preparação recomeça do zero.
 criar_dados_na_antiga() {
-  sumir; adb shell rm -rf $PASTA
-  instalar "$APKS/antiga/testes.apk"
-  instalar "$APKS/antiga/app.apk"
-  liberar
-  testar CriaDados
+  local vez texto pronta=
+  for vez in 1 2 3; do
+    sumir; adb shell rm -rf $PASTA
+    instalar "$APKS/antiga/testes.apk"
+    instalar "$APKS/antiga/app.apk"
+    liberar
+    quer_prova CriaDados || { pronta=sim; break; }
+    texto="$(rodar CriaDados)"
+    if deu_certo "$texto"; then echo "passou: CriaDados na versão anterior (vez $vez, aos $((SECONDS / 60)) min)"; pronta=sim; break; fi
+    echo "$texto" | head -20; echo "A preparação na versão anterior não chegou ao fim (vez $vez)."
+  done
+  [ -n "$pronta" ] || anotar "Falhou no aparelho: CriaDados na versão anterior, três vezes"
   adb shell "echo teste > $PASTA/mapas/arquivo-da-pessoa.txt"
   adb shell am force-stop $PACOTE
   instalar "$APKS/nova/testes.apk"

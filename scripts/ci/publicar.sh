@@ -32,7 +32,12 @@ SDK="$(sed -n 's/^sdk.dir=//p' local.properties)"
 # O número sempre cresce: o da última versão publicada mais um. O 1 saiu na 0.1.0, entregue direto, sem Release.
 CODIGO=2
 if gh release download --repo "$REPO" --pattern versao.json --dir "$temp/anterior" 2>/dev/null; then
-  CODIGO=$(($(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["versionCode"])' "$temp/anterior/versao.json") + 1))
+  read -r CODIGO ANTERIOR < <(python3 -c 'import json,sys;v=json.load(open(sys.argv[1]));print(v["versionCode"]+1,v["versionName"])' "$temp/anterior/versao.json")
+  # Rodada atrasada, de uma versão mais velha, não sai por cima da que já está nos celulares.
+  if [ "$(printf '%s\n' "$NOME" "$ANTERIOR" | sort -V | tail -1)" != "$NOME" ]; then
+    echo "::notice::A versão $ANTERIOR já saiu e é mais nova que a $NOME: não publico."
+    exit 0
+  fi
 elif [ "$(gh api "repos/$REPO/releases?per_page=100" --jq '[.[]|select(.tag_name|test("^v[0-9]"))]|length')" != 0 ]; then
   falha "Há versão publicada, mas não consegui ler o número dela. Publicar assim poderia quebrar a atualização."
 fi

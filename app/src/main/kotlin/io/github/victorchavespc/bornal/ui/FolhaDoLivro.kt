@@ -2,6 +2,8 @@ package io.github.victorchavespc.bornal.ui
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityManager
@@ -10,8 +12,6 @@ import android.webkit.WebView
 import android.widget.FrameLayout
 import java.io.InputStream
 import java.io.SequenceInputStream
-import java.util.concurrent.CountDownLatch
-import java.util.concurrent.TimeUnit
 
 /**
  * A página do livro, que só se mostra ao leitor de tela depois de pronta e com a lista do que há nela conferida.
@@ -24,30 +24,38 @@ import java.util.concurrent.TimeUnit
 internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {
     private val acessibilidade = contexto.getSystemService(AccessibilityManager::class.java)
     private var pronta = false
+    private var provada = false
+    private var comecou = 0L
     /** A página que está na tela foi entregue com o fim que confere a lista. */
-    @Volatile private var conferida = false
-    @Volatile private var mudou = CountDownLatch(0)
-    private val mostrar = Runnable { pronta = true; parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) }
+    @Volatile private var temFim = false
+    private val mostrar = Runnable {
+        pronta = true
+        if (temFim) Log.i("BornalLeitor", "Página mostrada ao leitor de tela em ${SystemClock.uptimeMillis() - comecou} ms, lista conferida: $provada")
+        parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE)
+    }
 
     /** Chamado fora da linha da tela, quando o navegador pede a página. Sem leitor de tela ligado, ela segue como veio. */
     fun comFim(pagina: InputStream): InputStream {
-        conferida = acessibilidade.isEnabled
-        if (!conferida) return pagina
-        mudou = CountDownLatch(1)
-        return SequenceInputStream(pagina, FimDaPagina(mudou))
+        temFim = acessibilidade.isEnabled
+        return if (temFim) SequenceInputStream(pagina, FimDaPagina.CODIGO.byteInputStream()) else pagina
     }
 
-    /** O navegador só começa a montar a lista quando alguém a pede: aqui ela é pedida cedo, para já existir quando o fim da página chegar. */
-    fun chegando() { pronta = false; if (acessibilidade.isEnabled) super.getAccessibilityNodeProvider(); mostrarEm(PRAZO) }
+    /** O navegador só começa a montar a lista quando alguém a pede: aqui ela é pedida cedo, para já existir quando o fim da página se mexer. */
+    fun chegando() {
+        pronta = false; provada = false; comecou = SystemClock.uptimeMillis()
+        if (acessibilidade.isEnabled) super.getAccessibilityNodeProvider()
+        mostrarEm(PRAZO)
+    }
 
     fun chegou() = postVisualStateCallback(0, object : VisualStateCallback() {
-        override fun onComplete(pedido: Long) { if (!pronta) mostrarEm(FOLGA) }
+        override fun onComplete(pedido: Long) { if (!pronta && !provada) mostrarEm(if (temFim) SEM_PROVA else FOLGA) }
     })
 
-    /** Falso enquanto não é hora de o leitor de tela ouvir falar da página. */
+    /** Falso para o que o leitor de tela não precisa ouvir: a página que ainda não está pronta e o vaivém do fim dela. */
     fun avisou(aviso: AccessibilityEvent): Boolean {
-        if (aviso.className == FimDaPagina.GRUPO) mudou.countDown()
-        return pronta
+        val doFim = temFim && aviso.className == FimDaPagina.GRUPO && SystemClock.uptimeMillis() - comecou < FimDaPagina.VIDA + PRAZO
+        if (doFim && !pronta && !provada) { provada = true; mostrarEm(FOLGA) }
+        return pronta && !doFim
     }
 
     private fun mostrarEm(prazo: Long) { removeCallbacks(mostrar); postDelayed(mostrar, prazo) }
@@ -55,15 +63,17 @@ internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {
     override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? {
         val lista = super.getAccessibilityNodeProvider()
         // Leitor de tela ligado com a página já aberta: ela é pedida de novo, agora com o fim que confere.
-        if (pronta && !conferida && acessibilidade.isEnabled) { conferida = true; pronta = false; mostrarEm(PRAZO); post { reload() } }
+        if (pronta && !temFim && acessibilidade.isEnabled) { temFim = true; pronta = false; mostrarEm(PRAZO); post { reload() } }
         return lista.takeIf { pronta }
     }
 
-    override fun destroy() { mudou.countDown(); removeCallbacks(mostrar); super.destroy() }
+    override fun destroy() { removeCallbacks(mostrar); super.destroy() }
 
     private companion object {
-        const val FOLGA = 300L
-        /** Página que nunca termina de chegar é lida do jeito que estiver. */
+        const val FOLGA = 150L
+        /** Página que chegou inteira e cuja lista não deu sinal é lida do jeito que estiver. */
+        const val SEM_PROVA = 3_000L
+        /** Página que nunca termina de chegar também. */
         const val PRAZO = 6_000L
     }
 }
@@ -77,29 +87,16 @@ internal class CapaDoLivro(val folha: FolhaDoLivro) : FrameLayout(folha.context)
 }
 
 /**
- * O fim que a página ganha para quem usa leitor de tela: um grupo vazio, que recebe pedaços vazios, um de cada vez, até a lista acusar a chegada de um deles.
- * Aí ele some, sem deixar nada para ser lido. A página não muda na tela.
+ * O fim que a página ganha para quem usa leitor de tela: um grupo com um traço que entra e sai da lista por alguns segundos, e depois some.
+ * Não aparece na tela, não ocupa lugar e não tem nada para ser lido. É só estilo, porque o código da maioria dos livros fica desligado.
+ * O item é um traço porque parágrafo vazio nem entra na lista.
  */
-internal class FimDaPagina(private val mudou: CountDownLatch, private val pausa: Long = 250) : InputStream() {
-    private val pedacos = iterator {
-        yield("""<div role="radiogroup" id="bornal-fim" style="position:absolute;top:0;left:0">""")
-        repeat(VEZES) { if (!mudou.await(pausa, TimeUnit.MILLISECONDS)) yield("<p></p>") }
-        yield("</div><style>#bornal-fim{display:none}</style>")
-    }
-    private var pedaco = "".byteInputStream()
-
-    /** Um pedaço por leitura: juntos, eles chegariam à página de uma vez só, no fim da espera. */
-    override fun read(destino: ByteArray, inicio: Int, quantos: Int): Int {
-        while (pedaco.available() == 0) pedaco = if (pedacos.hasNext()) pedacos.next().byteInputStream() else return -1
-        return pedaco.read(destino, inicio, quantos)
-    }
-
-    override fun read(): Int = ByteArray(1).let { if (read(it, 0, 1) < 0) -1 else it[0].toInt() and 0xFF }
-
-    companion object {
-        /** O nome que o Android dá a esse tipo de grupo. Página de livro quase nenhuma tem um. */
-        const val GRUPO = "android.widget.RadioGroup"
-        /** Quatro segundos ao todo. */
-        const val VEZES = 16
-    }
+internal object FimDaPagina {
+    /** O nome que o Android dá a esse tipo de grupo. Página de livro quase nenhuma tem um. */
+    const val GRUPO = "android.widget.RadioGroup"
+    const val VIDA = 10_000L
+    const val CODIGO = "<style>@keyframes bornal-fim{0%,to{visibility:visible}}@keyframes bornal-pisca{0%{visibility:visible}50%{visibility:hidden}}" +
+        "#bornal-fim{position:absolute;top:0;left:0;opacity:0;pointer-events:none;visibility:hidden;animation:bornal-fim ${VIDA}ms!important}" +
+        "#bornal-fim>hr{margin:0;border:0;visibility:hidden;animation:bornal-pisca .5s step-end 20!important}</style>" +
+        """<div role="radiogroup" id="bornal-fim"><hr></div>"""
 }

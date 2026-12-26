@@ -11,12 +11,8 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.victorchavespc.bornal.ui.CapaDoLivro
 import io.github.victorchavespc.bornal.ui.FimDaPagina
 import io.github.victorchavespc.bornal.ui.FolhaDoLivro
-import java.io.InputStream
-import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
-import kotlin.concurrent.thread
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -32,27 +28,9 @@ import org.robolectric.shadows.ShadowLooper
 class FolhaDoLivroTest {
     private val contexto = ApplicationProvider.getApplicationContext<Context>()
 
-    /** Lê como o navegador: pede muito e recebe o que houver. */
-    private fun InputStream.pedacos() = generateSequence { ByteArray(65_536).let { b -> read(b, 0, b.size).takeIf { it >= 0 }?.let { String(b, 0, it) } } }
-
     private fun leitorDeTela(ligado: Boolean) = shadowOf(contexto.getSystemService(AccessibilityManager::class.java)).setEnabled(ligado)
 
     private fun aviso(classe: String) = AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED).apply { className = classe }
-
-    @Test fun semRespostaOFimDesiste() {
-        val pedacos = FimDaPagina(CountDownLatch(1), pausa = 1).pedacos().toList()
-        assertEquals(FimDaPagina.VEZES + 2, pedacos.size)
-        assertTrue(pedacos.first(), pedacos.first().startsWith("<div role=\"radiogroup\"")); assertTrue(pedacos.drop(1).dropLast(1).all { it == "<p></p>" })
-        // Nada fica para ser lido nem para ser visto.
-        assertEquals("</div><style>#bornal-fim{display:none}</style>", pedacos.last())
-    }
-
-    @Test fun oFimParaAssimQueALIstaAcusa() {
-        val mudou = CountDownLatch(1); val vindos = mutableListOf<String>()
-        for (pedaco in FimDaPagina(mudou, pausa = 5).pedacos()) { vindos += pedaco; if (vindos.size == 4) mudou.countDown() }
-        assertEquals(5, vindos.size); assertTrue(vindos.last().endsWith("</style>"))
-        assertEquals(vindos.joinToString("").length, FimDaPagina(CountDownLatch(0)).readBytes().size + 3 * "<p></p>".length)
-    }
 
     @Test fun semLeitorDeTelaAPaginaSegueComoVeio() {
         leitorDeTela(false)
@@ -60,28 +38,48 @@ class FolhaDoLivroTest {
         assertSame(pagina, FolhaDoLivro(contexto).comFim(pagina))
     }
 
-    /** O leitor de tela não ouve nada da página que chega, e a mudança no grupo do fim solta o resto dela. */
+    /** O fim entra e sai da lista, mas não se vê, não ocupa lugar e não tem nada para ser lido. */
+    @Test fun oFimNaoSeVeNemSeLe() {
+        leitorDeTela(true)
+        val pagina = FolhaDoLivro(contexto).comFim("<p>Ferva a água.</p>".byteInputStream()).reader().readText()
+        assertEquals("<p>Ferva a água.</p>" + FimDaPagina.CODIGO, pagina)
+        assertEquals("", FimDaPagina.CODIGO.replace(Regex("<style>.*?</style>|<[^>]+>"), ""))
+        assertTrue(FimDaPagina.CODIGO, "position:absolute" in FimDaPagina.CODIGO && "opacity:0" in FimDaPagina.CODIGO && "animation:bornal-fim ${FimDaPagina.VIDA}ms" in FimDaPagina.CODIGO)
+    }
+
+    /** O leitor de tela não ouve nada da página que chega; a mudança no grupo do fim é a senha para ela se mostrar, e esse vaivém ele nunca ouve. */
     @Test fun aPaginaSoSeMostraDepoisDeConferida() {
         leitorDeTela(true)
-        val folha = FolhaDoLivro(contexto); val capa = CapaDoLivro(folha)
-        val ouvidos = mutableListOf<CharSequence>()
+        val (folha, capa, ouvidos) = naJanela()
+        folha.comFim("<p>Ferva a água.</p>".byteInputStream()); folha.chegando()
+        capa.requestSendAccessibilityEvent(folha, aviso("android.view.View")); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        assertEquals("mostrou antes da prova", emptyList<CharSequence>(), ouvidos)
+        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO)); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        assertEquals(listOf<CharSequence>("android.webkit.WebView"), ouvidos)
+        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO)); capa.requestSendAccessibilityEvent(folha, aviso("android.view.View"))
+        assertEquals(listOf<CharSequence>("android.webkit.WebView", "android.view.View"), ouvidos)
+        // Passado o tempo do fim, um grupo de opções é do próprio livro.
+        ShadowLooper.idleMainLooper(20, TimeUnit.SECONDS)
+        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO))
+        assertEquals(FimDaPagina.GRUPO, ouvidos.last())
+    }
+
+    /** Página que nunca termina de chegar também é lida, do jeito que estiver. */
+    @Test fun semProvaAPaginaTambemSeMostra() {
+        leitorDeTela(true)
+        val (folha, _, ouvidos) = naJanela()
+        folha.comFim("<p>Ferva a água.</p>".byteInputStream()); folha.chegando()
+        ShadowLooper.idleMainLooper(7, TimeUnit.SECONDS)
+        assertEquals(listOf<CharSequence>("android.webkit.WebView"), ouvidos)
+    }
+
+    /** A página dentro da moldura, numa janela, e o que passa da moldura para fora. */
+    private fun naJanela(): Triple<FolhaDoLivro, CapaDoLivro, List<CharSequence>> {
+        val folha = FolhaDoLivro(contexto); val capa = CapaDoLivro(folha); val ouvidos = mutableListOf<CharSequence>()
         val fora = object : FrameLayout(contexto) { override fun onRequestSendAccessibilityEvent(filha: View, aviso: AccessibilityEvent): Boolean { if (filha === capa) ouvidos += aviso.className!!; return false } }
         fora.addView(capa)
         Robolectric.buildActivity(Activity::class.java).setup().get().setContentView(fora)
         ouvidos.clear()
-        val chegou = CountDownLatch(1); var inteira = ""
-        val pagina = folha.comFim("<p>Ferva a <a href=\"Fogo\">água</a>.</p>".byteInputStream())
-        thread { inteira = pagina.pedacos().joinToString(""); chegou.countDown() }
-        folha.chegando()
-        capa.requestSendAccessibilityEvent(folha, aviso("android.view.View"))
-        assertFalse("a página acabou antes de a lista mudar", chegou.await(400, TimeUnit.MILLISECONDS))
-        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO))
-        assertTrue(chegou.await(2, TimeUnit.SECONDS)); assertTrue(inteira, inteira.startsWith("<p>Ferva a <a") && inteira.endsWith("{display:none}</style>"))
-        assertEquals(emptyList<CharSequence>(), ouvidos)
-        // Página que nunca termina de chegar também é lida, do jeito que estiver: ela avisa que está pronta, e o que vier dela depois passa.
-        ShadowLooper.idleMainLooper(7, TimeUnit.SECONDS)
-        assertEquals(listOf<CharSequence>("android.webkit.WebView"), ouvidos)
-        capa.requestSendAccessibilityEvent(folha, aviso("android.view.View"))
-        assertEquals(listOf<CharSequence>("android.webkit.WebView", "android.view.View"), ouvidos)
+        return Triple(folha, capa, ouvidos)
     }
 }

@@ -509,6 +509,8 @@ class UsaConversa {
         voltar()
 
         tocar("Ler código de alguém")
+        // A tela de onde se vem também tem um campo, o do nome.
+        ver("Ou cole o código aqui")
         escrever(0, bia.cartao.paraQr("Bia"))
         tocar("Usar este código")
         ver("Nenhuma mensagem ainda.")

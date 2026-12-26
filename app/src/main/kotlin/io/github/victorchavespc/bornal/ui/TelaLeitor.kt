@@ -11,9 +11,6 @@ import android.util.Log
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
-import android.view.accessibility.AccessibilityEvent
-import android.view.accessibility.AccessibilityManager
-import android.view.accessibility.AccessibilityNodeProvider
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.ServiceWorkerClient
 import android.webkit.ServiceWorkerController
@@ -140,17 +137,16 @@ fun TelaLeitor(
                             nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
                             tela = nova; ateOFim = !nova.settings.javaScriptEnabled
                             SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(runCatching { abrirLivro().destino(pagina.caminho) }.getOrDefault(pagina.caminho))) }
-                        } ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
+                        }?.let(::CapaDoLivro) ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
                     },
-                    update = { vista ->
-                        (vista as? WebView)?.settings?.textZoom = letra
+                    update = { capa ->
+                        val vista = (capa as? CapaDoLivro)?.folha?.also { it.settings.textZoom = letra } ?: capa
                         // Sem isto a tela pisca em branco antes de a página chegar. É também o papel da página que não diz a cor do seu.
                         vista.setBackgroundColor(fundo)
                         vista.setLayerType(if (vermelha) View.LAYER_TYPE_HARDWARE else View.LAYER_TYPE_NONE, if (vermelha) SO_VERMELHO else null)
                     },
-                    onRelease = { vista ->
-                        if (tela === vista) tela = null
-                        (vista as? WebView)?.run { if (tag != CAIU) saveState(memoria); destroy() }
+                    onRelease = { capa ->
+                        (capa as? CapaDoLivro)?.folha?.run { if (tela === this) tela = null; if (tag != CAIU) saveState(memoria); destroy() }
                     },
                 )
             }
@@ -216,42 +212,6 @@ private object SemSaida {
     }
 }
 
-/**
- * A página só se mostra ao leitor de tela depois de pronta. O navegador embutido só monta a lista do que há nela quando alguém a pede,
- * e o que vem com o Android 15 guarda cópia de cada pedaço que entrega: quem perguntava no meio da montagem recebia a página sem as palavras,
- * e assim ela ficava, perfeita na tela e muda. Aqui a lista é pedida assim que a página começa a chegar, e entregue só no fim.
- */
-private class Folha(contexto: Context) : WebView(contexto) {
-    private val acessibilidade = contexto.getSystemService(AccessibilityManager::class.java)
-    private var pedida = false
-    private var pronta = false
-    private val mostrar = Runnable { pronta = true; parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) }
-
-    fun chegando() { pronta = false; if (acessibilidade.isEnabled) getAccessibilityNodeProvider(); mostrarEm(PRAZO) }
-
-    /** Chegou, mas falta desenhar, e a lista vai atrás do desenho. */
-    fun chegou() = postVisualStateCallback(0, object : VisualStateCallback() {
-        override fun onComplete(pedido: Long) { if (!pronta) mostrarEm(FOLGA) }
-    })
-
-    private fun mostrarEm(prazo: Long) { removeCallbacks(mostrar); postDelayed(mostrar, prazo) }
-
-    override fun getAccessibilityNodeProvider(): AccessibilityNodeProvider? {
-        val lista = super.getAccessibilityNodeProvider()
-        // Leitor de tela ligado com a página já aberta: a montagem começa só agora.
-        if (!pedida) { pedida = true; if (pronta) { pronta = false; mostrarEm(FOLGA) } }
-        return lista.takeIf { pronta }
-    }
-
-    override fun destroy() { removeCallbacks(mostrar); super.destroy() }
-
-    private companion object {
-        const val FOLGA = 500L
-        /** Página que nunca termina de chegar é lida do jeito que estiver. */
-        const val PRAZO = 6_000L
-    }
-}
-
 private var ligado = false
 
 /**
@@ -272,10 +232,10 @@ fun ligarLeitor(contexto: Context) {
 private fun criarTela(
     contexto: Context, abrirLivro: () -> Paginas, roupa: () -> String, aoMudarPagina: (String, String) -> Unit,
     aoSairDoLivro: (String) -> Unit, aoAbrirArquivo: (String) -> Unit, aoAndar: (Boolean) -> Unit, aoCair: () -> Unit,
-): WebView? {
+): FolhaDoLivro? {
     val tela = try {
         // Tema claro sempre: livro que tem modo escuro próprio o ligaria sozinho, e RoupaDoLivro o deixaria claro de novo.
-        Folha(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
+        FolhaDoLivro(ContextThemeWrapper(contexto, android.R.style.Theme_Material_Light_NoActionBar))
     } catch (_: RuntimeException) {
         return null
     }
@@ -305,7 +265,8 @@ private fun criarTela(
         })
     }
     tela.webViewClient = object : WebViewClient() {
-        override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest): WebResourceResponse = responder(contexto, pedido, abrirLivro, roupa())
+        override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest): WebResourceResponse =
+            responder(contexto, pedido, abrirLivro, roupa()).apply { if (pedido.isForMainFrame && mimeType == "text/html") data = tela.comFim(data) }
 
         override fun shouldOverrideUrlLoading(vista: WebView, pedido: WebResourceRequest): Boolean {
             val link = pedido.url
@@ -326,16 +287,16 @@ private fun criarTela(
 
         override fun onPageStarted(vista: WebView, url: String, figura: Bitmap?) = tela.chegando()
 
-        override fun doUpdateVisitedHistory(vista: WebView, url: String, recarga: Boolean) {
-            aoAndar(vista.canGoBack())
-        }
+        override fun doUpdateVisitedHistory(vista: WebView, url: String, recarga: Boolean) = dizer(vista, url, acabou = false)
 
-        override fun onPageFinished(vista: WebView, url: String) {
-            val caminho = Endereco.decodificar(android.net.Uri.parse(url).encodedPath.orEmpty())
-            val titulo = runCatching { abrirLivro().tituloDe(caminho) }.getOrNull() ?: vista.title.orEmpty().takeUnless { it.startsWith(SERVIDOR) }.orEmpty()
-            aoMudarPagina(caminho, titulo)
+        override fun onPageFinished(vista: WebView, url: String) { dizer(vista, url, acabou = true); tela.chegou() }
+
+        /** O livro sabe o nome da página antes de ela chegar inteira. Quando não sabe, vale o que ela mesma diz, e isso só se tem no fim. */
+        private fun dizer(vista: WebView, url: String, acabou: Boolean) {
             aoAndar(vista.canGoBack())
-            tela.chegou()
+            val caminho = Endereco.decodificar(android.net.Uri.parse(url).encodedPath.orEmpty())
+            val titulo = runCatching { abrirLivro().tituloDe(caminho) }.getOrNull() ?: if (acabou) vista.title.orEmpty().takeUnless { it.startsWith(SERVIDOR) }.orEmpty() else return
+            aoMudarPagina(caminho, titulo)
         }
 
         override fun onRenderProcessGone(vista: WebView, detalhe: RenderProcessGoneDetail): Boolean {

@@ -255,13 +255,21 @@ class Robo {
     /** [ordem] conta só os campos à vista. Se a tela foi rolada, volta ao começo dela. */
     fun escrever(ordem: Int, texto: String) {
         val campos = By.pkg(PACOTE).clazz("android.widget.EditText")
-        var voltas = 0
-        while (!aparelho.wait(Until.hasObject(campos), if (voltas == 0) ESPERA else 500)) {
-            if (voltas++ == 12) { fotografar("falhou-escrevendo"); error("Não há campo para escrever") }
-            rolar(paraBaixo = false)
+        repeat(5) {
+            var voltas = 0
+            while (!aparelho.wait(Until.hasObject(campos), if (voltas == 0) ESPERA else 500)) {
+                if (voltas++ == 12) { fotografar("falhou-escrevendo"); error("Não há campo para escrever") }
+                rolar(paraBaixo = false)
+            }
+            try {
+                aparelho.findObjects(campos)[ordem].text = texto
+                aparelho.waitForIdle()
+                return
+            } catch (_: StaleObjectException) {
+                // A tela se redesenhou entre achar o campo e escrever nele.
+            }
         }
-        aparelho.findObjects(campos)[ordem].text = texto
-        aparelho.waitForIdle()
+        error("A tela não parou de mudar: campo $ordem")
     }
 
     fun rolar(paraBaixo: Boolean) {

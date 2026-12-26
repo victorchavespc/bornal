@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.2 (versionCode 4) está no S26 do usuário, que mandou o Teste de velocidade (medidas na Fase 7) e um vídeo: as animações não agradaram, porque as duas telas apareciam misturadas. A 0.2.3 refaz as animações, limpa sozinha o que versões antigas deixaram e serve para ver no S26 a atualização entrar sozinha. Depois de publicada, perguntar se ela entrou sozinha e se as animações ficaram boas.
+1. A 0.2.3 (versionCode 5) saiu em 26/12/2026 às 23:35 UTC, com as animações refeitas (conferidas em câmera lenta nos dois emuladores) e a limpeza do que versões antigas deixam. O S26 do usuário tinha a 0.2.2: falta ele dizer se a 0.2.3 entrou sozinha e se as animações ficaram boas. Já está na `main`, para a próxima versão: só um acerto de teste.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -209,7 +209,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
 | Atualização separada de livros, mapas, rotas e IA | parcial: o Guardião troca livros, mapas, rotas, IA e código sozinho, em Wi-Fi e na tomada, e as telas mostram "Atualizar"; o antigo só sai depois de conferido o novo; testado sem aparelho; falta ver no S26 |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
-| Primeiro APK e segunda versão entrando sozinha | em andamento: a 0.2.2 está instalada no S26; a 0.2.3 mostra se a troca acontece sozinha |
+| Primeiro APK e segunda versão entrando sozinha | em andamento: a 0.2.2 está instalada no S26 e a 0.2.3 foi publicada; nos emuladores ela entrou sozinha, falta o S26 confirmar |
 | Limpeza do que versões antigas deixaram | parcial: sem aparelho, passou com índice adulterado, atalho e queda no meio; o emulador confere na atualização; falta ver no S26 |
 
 ## Fase 1: kit sem baixar nada

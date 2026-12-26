@@ -279,6 +279,7 @@ class UsaMapa {
         // O mapa que acabou de chegar já aparece, sem procurar no Brasil inteiro.
         verMapaDesenhado()
         fotografar("82-mapa-no-estado")
+        Log.i("Medida", "de volta à aba, o mapa reapareceu em ${sairEVoltarAoMapa("Kit", "82-mapa-de-volta")} ms")
         escrever(0, "Itaberaba")
         ver("Cidade")
         fotografar("82-busca-de-lugar")
@@ -319,6 +320,9 @@ class UsaMapa {
             }
             tocar("Parar")
         }
+        // Sem guia, o mapa volta a ficar deitado e com o norte para cima.
+        verMapaDesenhado()
+        fotografar("86-depois-de-parar")
     }
 
     private companion object {

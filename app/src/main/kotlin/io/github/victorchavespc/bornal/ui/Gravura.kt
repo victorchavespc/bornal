@@ -110,7 +110,7 @@ fun Tema.gravura() = when (this) {
  * Os desenhos já pintados, cada um uma vez por tamanho, guardados com o app aberto. O jeito comum pinta tudo do zero a cada volta à tela,
  * antes do primeiro quadro: só a paisagem do Início custava mais que um quadro inteiro a 120 Hz.
  */
-private object Prontos {
+internal object Prontos {
     private val guardados = object : LruCache<List<Any>, ImageBitmap>(24 * 1024) {
         override fun sizeOf(chave: List<Any>, figura: ImageBitmap) = figura.width * figura.height / if (figura.config == ImageBitmapConfig.Alpha8) 1024 else 256
     }
@@ -121,6 +121,9 @@ private object Prontos {
             it.prepareToDraw(); guardados.put(inteira, it)
         }
     }
+
+    /** O que está na tela continua nela; o resto é pintado de novo quando fizer falta. */
+    fun largar() = guardados.evictAll()
 
     /** Só a forma: a cor entra na hora de mostrar. */
     fun silhueta(recursos: Resources, @DrawableRes desenho: Int, tamanho: IntSize) = pegar(listOf(desenho), tamanho, ImageBitmapConfig.Alpha8) { desenhar(recursos, desenho, Color.Black) }

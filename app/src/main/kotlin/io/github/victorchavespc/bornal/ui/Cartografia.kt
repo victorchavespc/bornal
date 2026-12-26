@@ -16,10 +16,13 @@ import android.view.SurfaceView
 import android.widget.FrameLayout
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +43,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.mapa.MesaDoMapa
 import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
@@ -49,6 +53,7 @@ import kotlin.math.cos
 import kotlin.math.hypot
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.camera.CameraUpdate
 import org.maplibre.android.camera.CameraUpdateFactory
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
@@ -97,13 +102,17 @@ class ControleDoMapa(private val densidade: Float) {
     var pessoa by mutableStateOf<IntOffset?>(null)
         private set
     internal var mapa: MapLibreMap? = null
-        set(valor) { field = valor; if (valor == null) soltar() else { pendente?.invoke(valor); pendente = null } }
+        set(valor) { field = valor; if (valor == null) soltar() else { nascendo = true; pendente?.invoke(valor); pendente = null; nascendo = false } }
     private var pendente: ((MapLibreMap) -> Unit)? = null
+    /** O que foi pedido antes de o mapa existir vale de uma vez: não há de onde sair andando. */
+    private var nascendo = false
     private var quadro = IntSize.Zero
     private var ultima = 0L
     private var ida: Any? = null
 
     private fun fazer(acao: (MapLibreMap) -> Unit) { mapa?.let(acao) ?: run { pendente = acao } }
+
+    private fun levar(m: MapLibreMap, movimento: CameraUpdate, tempo: Int) = if (nascendo) m.moveCamera(movimento) else m.easeCamera(movimento, tempo)
 
     /**
      * Mantém a pessoa à vista. Primeiro leva o mapa até ela; depois ele corre em velocidade constante até a leitura seguinte do GPS,
@@ -118,10 +127,11 @@ class ControleDoMapa(private val densidade: Float) {
         val presa = pessoa == ponto && quadro == tamanho
         val tempo = if (presa) ((agora - ultima) * 11 / 10).coerceIn(1_100, 2_500).toInt() else TEMPO_DA_IDA
         ultima = agora
-        val (lugar, rumo) = onde(tempo / 1_000.0)
+        val (lugar, rumo) = onde(if (nascendo) 0.0 else tempo / 1_000.0)
         val posicao = CameraPosition.Builder(m.cameraPosition).target(LatLng(lugar.latitude, lugar.longitude)).zoom(zoom).tilt(inclinacao).padding(folgaPara(ponto, tamanho.width, tamanho.height))
         rumo?.let { posicao.bearing(it) }
         val movimento = CameraUpdateFactory.newCameraPosition(posicao.build())
+        if (nascendo) { quadro = tamanho; m.moveCamera(movimento); pessoa = ponto; return@fazer }
         if (presa) return@fazer m.easeCamera(movimento, tempo, false)
         val esta = Any(); ida = esta; pessoa = null; quadro = tamanho
         m.easeCamera(movimento, tempo, true, object : MapLibreMap.CancelableCallback {
@@ -140,17 +150,26 @@ class ControleDoMapa(private val densidade: Float) {
         val folga = folgas(m.height.toInt(), coberto ?: Coberto(0, 0), densidade)
         if (pontos.distinct().size < 2) return@fazer centrar(m, pontos.first(), 15.0, folga)
         val caixa = LatLngBounds.Builder().apply { pontos.forEach { include(LatLng(it.latitude, it.longitude)) } }
-        runCatching { m.easeCamera(CameraUpdateFactory.newLatLngBounds(caixa.build(), 0.0, 0.0, folga[0], folga[1], folga[2], folga[3]), 700) }.onFailure { centrar(m, pontos.last(), 13.0, folga) }
+        runCatching { levar(m, CameraUpdateFactory.newLatLngBounds(caixa.build(), 0.0, 0.0, folga[0], folga[1], folga[2], folga[3]), 700) }.onFailure { centrar(m, pontos.last(), 13.0, folga) }
     }
 
     /** O lugar fica no meio da parte livre, e não atrás do cartão que fala dele. */
-    private fun centrar(m: MapLibreMap, lugar: Lugar, zoom: Double, folga: IntArray) = m.easeCamera(
-        CameraUpdateFactory.newCameraPosition(
+    private fun centrar(m: MapLibreMap, lugar: Lugar, zoom: Double, folga: IntArray) = levar(
+        m, CameraUpdateFactory.newCameraPosition(
             CameraPosition.Builder().target(LatLng(lugar.latitude, lugar.longitude)).zoom(zoom).bearing(0.0).tilt(0.0).padding(folga[0].toDouble(), folga[1].toDouble(), folga[2].toDouble(), folga[3].toDouble()).build(),
         ), 500,
     )
 
     fun norte() = fazer { m -> soltar(); m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(0.0).tilt(0.0).build()), 400) }
+
+    /** Quem parou de guiar acha o mapa como antes: deitado e com o norte para cima. */
+    fun endireitar() { if ((mapa?.cameraPosition?.tilt ?: 0.0) > 0) norte() }
+
+    /** O meio do que a pessoa vê do mapa, entre os cartões. */
+    fun meio(): Lugar? = mapa?.let { m ->
+        val ponto = pontoDaPessoa(m.width.toInt(), m.height.toInt(), coberto ?: Coberto(0, 0), densidade, andando = false)
+        runCatching { m.lugarEm(ponto.x.toFloat(), ponto.y.toFloat()) }.getOrNull()
+    }
 
     private companion object { const val TEMPO_DA_IDA = 700 }
 }
@@ -246,29 +265,41 @@ class ModoDeDesenho(val ligado: Boolean = false, val comDedo: Boolean = false, v
 
 /**
  * O mapa. [estilo] é o desenho em JSON; [conteudo] traz o GeoJSON de cada fonte do aplicativo; [icones], as figuras que ele usa.
- * O MapLibre fica proibido de ir à rede: tudo vem do APK e da pasta.
+ * Abre onde a [mesa] diz que ele estava; inclinado, só se ainda estiver [guiando]. O MapLibre fica proibido de ir à rede: tudo vem do APK e da pasta.
  */
 @Composable
 fun MapaDesenhado(
-    estilo: String, icones: Map<String, Bitmap>, conteudo: Map<String, String>, inicio: Vista, controle: ControleDoMapa, modifier: Modifier = Modifier,
+    estilo: String, icones: Map<String, Bitmap>, conteudo: Map<String, String>, mesa: MesaDoMapa, controle: ControleDoMapa, modifier: Modifier = Modifier, guiando: Boolean = false,
     desenho: ModoDeDesenho = ModoDeDesenho(), aoTocar: (Lugar, String?) -> Unit = { _, _ -> }, aoSegurar: (Lugar) -> Unit = {}, aoParar: (Vista) -> Unit = {}, aoArrastar: () -> Unit = {},
 ) {
     val contexto = LocalContext.current
     // Enquanto o desenho não chega, a cor da terra: a troca quase não se nota.
     val fundo = LocalCoresDoMapa.current.terra.toColorInt()
     val falado = stringResource(R.string.mapa_falado)
+    val aberto = remember { mesa.retrato?.takeIf { it.estilo == estilo.hashCode() && (guiando || it.camera.tilt == 0.0) } }
     val moldura = remember {
         MapLibre.getInstance(contexto.applicationContext)
         MapLibre.setConnected(false)
         val opcoes = MapLibreMapOptions.createFromAttributes(contexto).logoEnabled(false).attributionEnabled(false).compassEnabled(false).foregroundLoadColor(fundo)
-            .camera(CameraPosition.Builder().target(LatLng(inicio.centro.latitude, inicio.centro.longitude)).zoom(inicio.zoom).build())
-        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null); contentDescription = falado }).also(QuadroQueFalhou::vigiar).also { nova ->
+            .camera(aberto?.camera ?: mesa.vista.run { CameraPosition.Builder().target(LatLng(centro.latitude, centro.longitude)).zoom(zoom).bearing(rumo).build() })
+        Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null); contentDescription = falado }).also(QuadroQueFalhou::vigiar)
+    }
+    val cortina = remember {
+        CortinaDoMapa(mesa, aberto, { moldura.mapa?.cameraPosition }) { (moldura.visao.renderView as? SurfaceView)?.fotografar(it) }.also { nova ->
             val fluidez = contexto.servicos.fluidez
-            val criado = SystemClock.elapsedRealtime(); var inteiro = false
-            nova.visao.addOnDidFinishRenderingMapListener { completo -> if (completo && !inteiro) { inteiro = true; fluidez.mapaInteiro(SystemClock.elapsedRealtime() - criado) } }
-            nova.visao.addOnDidFinishRenderingFrameListener { _: Boolean, montar: Double, desenhar: Double -> fluidez.quadroDoMapa(montar + desenhar) }
+            val criado = SystemClock.elapsedRealtime(); var contado = false
+            moldura.visao.addOnDidFinishRenderingFrameListener { completo: Boolean, montar: Double, desenhar: Double ->
+                fluidez.quadroDoMapa(montar + desenhar)
+                nova.pintou(completo)
+                // Com o retrato à vista, a pessoa não esperou nada.
+                if (completo && !contado) { contado = true; if (aberto == null) fluidez.mapaInteiro(SystemClock.elapsedRealtime() - criado) }
+            }
+            moldura.visao.addOnDidBecomeIdleListener(nova::descansou)
         }
     }
+    val marca = remember(conteudo) { conteudo.filterKeys { it != EstiloDoMapa.POSICAO && it != EstiloDoMapa.ANDADO }.hashCode() }
+    SideEffect { cortina.estilo = estilo.hashCode(); cortina.conteudo = marca }
+    var nativo by remember { mutableStateOf<MapLibreMap?>(null) }
     var pronto by remember { mutableStateOf<Style?>(null) }
     val tocar by rememberUpdatedState(aoTocar); val segurar by rememberUpdatedState(aoSegurar); val parar by rememberUpdatedState(aoParar); val arrastar by rememberUpdatedState(aoArrastar)
     val enviados = remember { HashMap<String, String>() }
@@ -277,6 +308,7 @@ fun MapaDesenhado(
         moldura.visao.getMapAsync { mapa ->
             moldura.mapa = mapa
             controle.mapa = mapa
+            nativo = mapa
             mapa.uiSettings.isDisableRotateWhenScaling = true
             mapa.setMaxZoomPreference(19.5)
             mapa.addOnMapClickListener { ponto ->
@@ -286,17 +318,17 @@ fun MapaDesenhado(
                 true
             }
             mapa.addOnMapLongClickListener { ponto -> segurar(Lugar(ponto.latitude.coerceIn(-90.0, 90.0), ponto.longitude.noMundo())); true }
-            mapa.addOnCameraMoveStartedListener { motivo -> if (motivo == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) arrastar() }
+            mapa.addOnCameraMoveStartedListener { motivo -> cortina.andou(); if (motivo == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) { cortina.arrastou(); arrastar() } }
             mapa.addOnCameraIdleListener { mapa.vista()?.let { parar(it) } }
         }
     }
-    LaunchedEffect(estilo, icones, moldura.mapa, controle.mapa) {
-        moldura.visao.getMapAsync { mapa ->
-            pronto = null
-            val receita = Style.Builder().fromJson(estilo)
-            icones.forEach { (nome, figura) -> receita.withImage(nome, figura) }
-            mapa.setStyle(receita) { enviados.clear(); pronto = it; mapa.vista()?.let { vista -> parar(vista) } }
-        }
+    LaunchedEffect(estilo, icones, nativo) {
+        val mapa = nativo ?: return@LaunchedEffect
+        cortina.esperarChegada()
+        pronto = null
+        val receita = Style.Builder().fromJson(estilo)
+        icones.forEach { (nome, figura) -> receita.withImage(nome, figura) }
+        mapa.setStyle(receita) { enviados.clear(); pronto = it; mapa.vista()?.let { vista -> parar(vista) } }
     }
     LaunchedEffect(pronto, conteudo) {
         val aberto = pronto?.takeIf { it.isFullyLoaded || it.sources.isNotEmpty() } ?: return@LaunchedEffect
@@ -312,9 +344,9 @@ fun MapaDesenhado(
         val ouvinte = LifecycleEventObserver { _, evento ->
             when (evento) {
                 Lifecycle.Event.ON_START -> { visao.onStart(); iniciado = true }
-                Lifecycle.Event.ON_RESUME -> { visao.onResume(); ativo = true }
-                Lifecycle.Event.ON_PAUSE -> { visao.onPause(); ativo = false }
-                Lifecycle.Event.ON_STOP -> { visao.onStop(); iniciado = false }
+                Lifecycle.Event.ON_RESUME -> { visao.onResume(); ativo = true; cortina.chegou() }
+                Lifecycle.Event.ON_PAUSE -> { if (cortina.saiu()) moldura.mapa?.vista()?.let { parar(it) }; visao.onPause(); ativo = false }
+                Lifecycle.Event.ON_STOP -> { cortina.sumiu(); visao.onStop(); iniciado = false }
                 else -> Unit
             }
         }
@@ -333,16 +365,22 @@ fun MapaDesenhado(
         val folha = (moldura.visao.renderView as? SurfaceView)?.holder?.surface?.takeIf { it.isValid } ?: return@LaunchedEffect
         if (controle.pessoa != null) folha.setFrameRate(60f, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT) else folha.clearFrameRate()
     }
-    AndroidView({ moldura }, modifier) {
-        it.desenhando = desenho.ligado; it.comDedo = desenho.comDedo; it.aoRiscar = desenho.aoRiscar
+    Box(modifier) {
+        AndroidView({ moldura }, Modifier.fillMaxSize()) {
+            it.desenhando = desenho.ligado; it.comDedo = desenho.comDedo; it.aoRiscar = desenho.aoRiscar
+        }
+        Cortina(cortina, Modifier.fillMaxSize())
     }
 }
 
 private fun Double.noMundo() = (this + 540).mod(360.0) - 180
 
+private fun MapLibreMap.lugarEm(x: Float, y: Float) = projection.fromScreenLocation(PointF(x, y)).let { Lugar(it.latitude, it.longitude.noMundo()) }
+
+/** Vale o meio da tela, e não o alvo da câmera: a folga dos cartões tira o alvo do meio, e o mapa reabriria deslocado. */
 private fun MapLibreMap.vista(): Vista? = runCatching {
     val c = cameraPosition; val b = projection.visibleRegion.latLngBounds
-    Vista(Lugar(c.target!!.latitude, c.target!!.longitude.noMundo()), c.zoom, c.bearing, listOf(b.longitudeWest, b.latitudeSouth, b.longitudeEast, b.latitudeNorth))
+    Vista(lugarEm(width / 2, height / 2), c.zoom, c.bearing, listOf(b.longitudeWest, b.latitudeSouth, b.longitudeEast, b.latitudeNorth))
 }.getOrNull()
 
 /** As figuras do mapa, desenhadas a partir dos ícones do app. */

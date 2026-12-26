@@ -5,9 +5,6 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
-import io.github.victorchavespc.bornal.ia.Ia
-import io.github.victorchavespc.bornal.ia.Modelos
-import io.github.victorchavespc.bornal.ia.Perguntador
 import io.github.victorchavespc.bornal.atualizacao.Atualizador
 import io.github.victorchavespc.bornal.atualizacao.Avisos
 import io.github.victorchavespc.bornal.autonomia.CofreDoApp
@@ -35,6 +32,9 @@ import io.github.victorchavespc.bornal.ferramentas.Sensores
 import io.github.victorchavespc.bornal.ferramentas.Sirene
 import io.github.victorchavespc.bornal.ferramentas.VigiaDoTempo
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.ia.Ia
+import io.github.victorchavespc.bornal.ia.Modelos
+import io.github.victorchavespc.bornal.ia.Perguntador
 import io.github.victorchavespc.bornal.mapa.Gravador
 import io.github.victorchavespc.bornal.mapa.Lugares
 import io.github.victorchavespc.bornal.mapa.Mapas
@@ -48,6 +48,7 @@ import io.github.victorchavespc.bornal.pessoas.PedidoPorRadio
 import io.github.victorchavespc.bornal.pessoas.RadioBluetooth
 import io.github.victorchavespc.bornal.socorro.SessaoRcp
 import io.github.victorchavespc.bornal.som.Fala
+import io.github.victorchavespc.bornal.ui.Prontos
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -68,6 +69,12 @@ open class BornalApp : Application() {
     override fun onConfigurationChanged(nova: Configuration) {
         super.onConfigurationChanged(nova)
         Idioma.fixar()
+    }
+
+    /** Atrás de outros apps, o que dá para refazer vai embora: ocupando menos, o Android demora mais a fechar o Bornal. */
+    override fun onTrimMemory(nivel: Int) {
+        super.onTrimMemory(nivel)
+        if (nivel >= TRIM_MEMORY_BACKGROUND) { Prontos.largar(); servicos.mesaDoMapa.retrato = null }
     }
 
     override fun onCreate() {

@@ -194,6 +194,7 @@ private fun UsarMapa(abrir: (String) -> Unit) {
             guiado == null && posicao != null -> controle.acompanhar(maxOf(vista.zoom, 14.0)) { posicao.daquiA(it) to null }
         }
     }
+    LaunchedEffect(guiado != null) { if (guiado == null) controle.endireitar() }
     if (guiado != null) TelaAcesa()
     val barra = LocalControleDaBarra.current
     DisposableEffect(guiado != null) { barra.recolhida = guiado != null; onDispose { barra.recolhida = false } }
@@ -268,7 +269,7 @@ private fun UsarMapa(abrir: (String) -> Unit) {
             mudarSatelite = { satelite = !satelite; servicos.ajustes.vistaDeSatelite = satelite },
             baixar = { abrir(Rota.BAIXAR_MAPAS) },
             ir = mesa::irAte,
-            irDoCentro = { destino?.let { planejar(vista.centro, it) } },
+            irDoCentro = { destino?.let { planejar(controle.meio() ?: vista.centro, it) } },
             transporte = { novo -> servicos.ajustes.transporte = novo.name; viagem?.let { v -> partida?.let { planejar(it, LugarNoMapa(v.nome, TipoDeLugar.OUTRO, v.destino), novo) } } },
             comecar = { if (local.permitida && local.ligada) { pedirAvisos(); seguindo = true; navegador.comecar() } else pedirLocal() },
             parar = { seguindo = false; navegador.parar() },
@@ -290,7 +291,7 @@ private fun UsarMapa(abrir: (String) -> Unit) {
         if (estilo == null) Box(modifier) else MapaDesenhado(
             estilo, figuras,
             fixos + mapOf(EstiloDoMapa.RISCOS to desenhos, EstiloDoMapa.TRILHA to caminhada, EstiloDoMapa.ROTA to rota, EstiloDoMapa.ANDADO to andado, EstiloDoMapa.ESCOLHIDO to alvo, EstiloDoMapa.POSICAO to pessoa),
-            mesa.vista, controle, modifier,
+            mesa, controle, modifier, guiado != null,
             ModoDeDesenho(desenhando, comDedo) { pontos, terminou ->
                 emTraco = if (terminou) emptyList() else pontos
                 if (terminou && pontos.size > 1) escopo.launch { servicos.pessoais.gravar(Tipo.RISCO, Risco(cor, Trilha(listOf(pontos.map { PontoDeTrilha(it) })).compactar())) }

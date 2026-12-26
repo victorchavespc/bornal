@@ -176,7 +176,7 @@ PY
   adb emu geo fix -40.3070 -12.5276 >/dev/null
   adb shell am force-stop $PACOTE
   testar UsaMapa
-  adb logcat -d -v raw -s Medida:I | tr -d '\r' | grep '^navegando' | tail -2 | sed 's/^/medida /' || true
+  adb logcat -d -v raw -s Medida:I | tr -d '\r' | grep -E '^(navegando|de volta)' | tail -3 | sed 's/^/medida /' || true
 }
 
 inteligencia() {

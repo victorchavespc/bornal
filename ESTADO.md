@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. Versão 0.2.0 (visual novo e fluidez) enviada: o Actions a publica sozinho se os dois emuladores passarem. Ver as fotos e as medidas deles e corrigir o que aparecer (se ela já tiver saído, numa 0.2.1). Ela também serve para ver no S26 a atualização entrar sozinha.
+1. Versões 0.2.0 (visual novo e fluidez) e 0.2.1 (o mapa reaparece na hora) enviadas: o Actions publica cada uma sozinho se os dois emuladores passarem. Ver as fotos e as medidas deles e corrigir o que aparecer. Elas também servem para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -139,6 +139,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O robô caminha: na navegação ele põe no lugar do GPS um que anda pelas ruas de Itaberaba, e confere que a instrução muda na esquina e que a seta não sai do lugar.
 - Tocar no botão principal fecha o teclado: depois de escrever o nome e ligar a conversa, ele cobria a lista. O robô também o fecha antes de rolar.
 - Pedido de permissão só recebe o toque do robô quando está com o foco de entrada (`dumpsys input`): o foco das janelas muda antes, e o toque caía no app, embaixo.
+- O mapa é pintado atrás da janela e sumia ao sair da aba, para voltar vazio. Agora um retrato dele, só na memória, cobre a saída e a volta até o mapa vivo ficar pronto; quem pede outro lugar não vê o de há pouco.
+- O desenho do mapa era montado duas vezes a cada abertura, porque a tela se refazia quando ele nascia. É montado uma vez e, com o retrato à vista, só depois que a passagem entre telas acaba.
+- O que a tela pede antes de o mapa existir vale de uma vez, sem viagem a partir do lugar antigo. Quem para de guiar acha o mapa deitado e com o norte para cima.
+- Atrás de outros apps, o Bornal larga da memória as figuras que sabe refazer: ocupando menos, o Android demora mais a fechá-lo.
 
 ## Fase 0: base
 | Função | Situação |

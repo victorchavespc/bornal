@@ -349,14 +349,55 @@ class Robo {
         var antes: Int? = null
         var passos = 0
         while (SystemClock.uptimeMillis() < fim) {
-            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: continue
-            // Entre a faixa da manobra e a seta, e longe dos botões da direita: ali só há mapa.
-            val largura = foto.width * 3 / 4; val altura = foto.height / 5
-            val agora = IntArray(largura * altura).also { foto.getPixels(it, 0, largura, 0, foto.height * 3 / 10, largura, altura) }.contentHashCode()
+            val agora = pedacoDoMapa().contentHashCode()
             if (antes != null && agora != antes) passos++
             antes = agora
         }
         return passos
+    }
+
+    /** Entre a faixa da manobra e a seta, e longe dos botões da direita: ali só há mapa. */
+    private fun pedacoDoMapa(): IntArray {
+        val foto = generateSequence { InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() }.first().copy(Bitmap.Config.ARGB_8888, false)
+        val largura = foto.width * 3 / 4; val altura = foto.height / 5
+        return IntArray(largura * altura).also { foto.getPixels(it, 0, largura, 0, foto.height * 3 / 10, largura, altura) }
+    }
+
+    /**
+     * Vai a [outra] aba e volta ao mapa, que tem de reaparecer onde estava e continuar ali depois que o mapa vivo se pinta de novo.
+     * Devolve quantos milissegundos se passaram do toque na aba até ele reaparecer.
+     */
+    fun sairEVoltarAoMapa(outra: String, foto: String): Long {
+        // Inteiro, com nomes e estradas: quem ainda se pinta não fica igual por tanto tempo.
+        var antes = pedacoDoMapa(); var iguais = 0
+        val fim = SystemClock.uptimeMillis() + 60_000
+        while (iguais < 3) {
+            check(SystemClock.uptimeMillis() < fim) { "O mapa não para quieto" }
+            SystemClock.sleep(1_500)
+            val agora = pedacoDoMapa()
+            iguais = if (agora.contentEquals(antes)) iguais + 1 else 0
+            antes = agora
+        }
+        // O chão liso tem a cor do fundo do app: só valem as linhas, as águas e os nomes.
+        val chao = antes.toList().groupingBy { it }.eachCount().maxBy { it.value }.key
+        val tracos = antes.indices.filter { !antes[it].parece(chao) }
+        check(tracos.size > antes.size / 100) { "Mapa quase vazio: a prova não vale" }
+        fun igual(): Double { val agora = pedacoDoMapa(); return tracos.count { agora[it].parece(antes[it]) }.toDouble() / tracos.size }
+        tocar(outra)
+        val aba = achar("Mapa", true, By.pkg(PACOTE).text("Mapa"))
+        igual().let { check(it < 0.7) { "A outra aba parece o mapa, e a prova não vale: $it" } }
+        val toque = SystemClock.uptimeMillis()
+        aba.click()
+        var parecido: Double
+        do { parecido = igual() } while (parecido < 0.9 && SystemClock.uptimeMillis() - toque < 10_000)
+        val demora = SystemClock.uptimeMillis() - toque
+        fotografar(if (parecido < 0.9) "falhou-$foto" else foto)
+        check(parecido >= 0.9) { "O mapa não voltou como estava: $parecido" }
+        SystemClock.sleep(6_000)
+        parecido = igual()
+        if (parecido < 0.9) fotografar("falhou-$foto-depois")
+        check(parecido >= 0.9) { "O mapa vivo reabriu diferente: $parecido" }
+        return demora
     }
 
     /** Escolhe o meio de transporte e espera o caminho dele, e não o do meio anterior. */

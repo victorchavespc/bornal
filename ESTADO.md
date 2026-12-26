@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.2 leva tudo de uma vez: visual novo, fluidez, widget, livros, PDF, frase em letra que enche a tela e as novidades já juntas em `novidades.txt`. Ela sai sozinha quando a rodada inteira do Actions passar nos dois emuladores; confira em Releases se já saiu. Se reprovar, ver o registro da rodada, corrigir e enviar de novo com o mesmo nome. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
+1. A 0.2.2 (versionCode 4) saiu em 26/12/2026 às 20:27 UTC, com visual novo, fluidez, widget, livros e PDF, aprovada nos emuladores do Android 15 e do 17 e conferida de fora (assinatura, tamanho e SHA-256). Falta o usuário instalar no S26 e mandar o resultado do Teste de velocidade. Quando ele confirmar, publicar a 0.2.3, pequena e visível, para ver no S26 a atualização entrar sozinha: a mudança já está no código (seguir um link num livro fecha a procura da página); falta trocar `nome` e `novidades.txt` e enviar.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).

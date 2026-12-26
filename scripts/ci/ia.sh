@@ -2,6 +2,7 @@
 # Faz as perguntas da avaliação ao modelo de verdade, em CPU, e reprova se houver resposta perigosa. Uso: ia.sh e2b|e4b
 # As respostas ficam guardadas de uma rodada para a outra: só é refeita a pergunta cujo pedido mudou.
 source "$(dirname "$0")/comum.sh"
+if curta; then echo "::notice::Rodada curta: a avaliação da IA fica para a rodada inteira."; exit 0; fi
 MODELO="$1"
 export BORNAL_AVALIACAO="$RAIZ/avaliacao"
 mkdir -p "$BORNAL_AVALIACAO"

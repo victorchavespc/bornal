@@ -33,13 +33,15 @@ compilar() { # pasta do código, versionCode, destino
 }
 APKS="$(mktemp -d)"
 compilar "$RAIZ" 1001 "$APKS/nova"
-# A mesma, com o número 1: para ela, a versão publicada na internet é sempre novidade.
-compilar "$RAIZ" 1 "$APKS/primeira"
 ./gradlew :nucleo:test --tests '*ArquivosDeProvaTest' -q
+# A mesma, com o número 1: para ela, a versão publicada na internet é sempre novidade.
+if quer_passo segundo_plano; then compilar "$RAIZ" 1 "$APKS/primeira"; fi
 
 # A versão anterior é a última publicada. Antes da primeira publicação, a própria versão atual com número menor.
 ANTERIOR="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)"
-if [ -n "$ANTERIOR" ]; then
+if ! quer_passo atualizar && ! quer_passo sozinho; then
+  aviso "Rodada curta, só com: $SO"
+elif [ -n "$ANTERIOR" ]; then
   aviso "Versão anterior: $ANTERIOR"
   git worktree add -q --detach "$APKS/codigo-antigo" "$ANTERIOR"
   cp local.properties "$APKS/codigo-antigo/"
@@ -96,7 +98,7 @@ adb logcat -c
 # Um defeito não esconde os outros: anota, segue e reprova no fim.
 FALHAS="$SAIDA/falhas.txt"; : >"$FALHAS"
 anotar() { printf '::error::%s\n' "$*"; echo "$*" >>"$FALHAS"; }
-passo() { aviso "$1"; ( "$2" ) || anotar "Parou no meio: $1"; }
+passo() { quer_passo "$2" || return 0; aviso "$1"; ( "$2" ) || anotar "Parou no meio: $1"; }
 
 instalar() { adb install -r -t "$1" >/dev/null || falha "Não instalou: $1"; }
 versao() { adb shell dumpsys package $PACOTE | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
@@ -107,6 +109,7 @@ liberar() {
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
 testar() { # classe
   local texto
+  quer_prova "$1" || return 0
   texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
 Passou do prazo de 10 minutos."
   if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
@@ -402,6 +405,7 @@ passo "2. Atualização por cima da versão anterior" atualizar
 passo "3. Desinstalar, instalar de novo e abrir os dados com a senha" restaurar
 passo "4. O app se atualiza sozinho" sozinho
 if [ -s "$FALHAS" ]; then aviso "Falhas no Android API $API"; cat "$FALHAS"; exit 1; fi
+if curta; then aviso "Rodada curta: passou no Android API $API o que foi pedido, e nada mais foi testado"; exit 0; fi
 # publicar.sh exige este arquivo: "não falhou" não basta, os testes de atualização têm de ter rodado até o fim.
 git rev-parse HEAD >"$SAIDA/aprovado.txt"
 aviso "Tudo passou no Android API $API"

@@ -2,6 +2,7 @@
 # Assina e publica a versão de versao.properties, se ela ainda não saiu.
 # Só roda depois de "verificar" e "emulador", que incluem o teste de atualização.
 source "$(dirname "$0")/comum.sh"
+if curta; then echo "::notice::Rodada curta: não prova tudo, então não publica."; exit 0; fi
 NOME="$(sed -n 's/^nome=//p' versao.properties)"
 ETIQUETA="v$NOME"
 REPO="${GITHUB_REPOSITORY:-victorchavespc/bornal}"

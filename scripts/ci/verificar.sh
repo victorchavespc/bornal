@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Testes de unidade e de tela. As imagens das telas ficam em saida/telas.
 source "$(dirname "$0")/comum.sh"
+if curta; then echo "::notice::Rodada curta: os testes de unidade e de tela ficam para a rodada inteira."; exit 0; fi
 aviso "Nenhum arquivo proibido no repositório"
 # Os .pbf de assets/fontes são só as letras do mapa (Noto, licença livre).
 proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf)$' | grep -v '^app/src/main/assets/fontes/' || true)

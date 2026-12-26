@@ -9,6 +9,7 @@ fonte: NHS (Reino Unido), Mordidas | https://www.nhs.uk/conditions/animal-and-hu
 # Faça agora
 1. Lave a ferida imediatamente com muita água e sabão. Depois, passe um antisséptico.
 2. Se sangra muito, aperte com pano limpo.
+> pressao: A mão aperta com força o pano dobrado sobre o ferimento.
 3. Cubra com curativo limpo.
 4. Vá ao serviço de saúde o mais rápido possível, mesmo em ferida pequena. Lá decidem sobre vacina e soro.
 5. Cão ou gato conhecido: observe por 10 dias. Se adoecer, morrer ou sumir, avise o serviço de saúde.

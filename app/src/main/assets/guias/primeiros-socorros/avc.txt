@@ -8,6 +8,7 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 ---
 # Faça agora
 1. Peça para sorrir, levantar os dois braços e repetir uma frase. Boca torta, braço que cai ou fala enrolada: suspeite de AVC.
+> avc: Três sinais: a boca torta para um lado, um braço que não fica levantado e a fala enrolada.
 2. Ligue 192 ou 193, ou leve imediatamente a um hospital. Cada minuto conta.
 3. Anote a hora em que os sinais começaram: o tratamento depende disso.
 4. Deite com a cabeça e os ombros um pouco elevados. Se vomitar ou desmaiar respirando, vire de lado.

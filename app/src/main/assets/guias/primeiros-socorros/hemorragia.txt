@@ -10,13 +10,16 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Sangramento | https
 # Faça agora
 1. Se puder, proteja as mãos com luva ou plástico. Peça para alguém ligar 192.
 2. Aperte o ferimento com pano limpo, com força e sem parar.
+> pressao: A mão aperta com força o pano dobrado sobre o ferimento.
 3. Se o pano encharcar, não tire: ponha outro por cima e continue apertando.
 4. Parou de sangrar? Amarre uma faixa firme sobre o pano, sem cortar a circulação.
 5. Braço ou perna jorrando, ou sangramento que não para com a pressão: use torniquete.
+> torniquete: Faixa em volta do braço, torcida com um bastão, de 5 a 7 cm acima do ferimento, entre ele e o corpo.
 6. Deite a pessoa, cubra para manter aquecida e não dê nada para comer ou beber.
 # Torniquete
 - Serve só em braço ou perna, com sangramento que ameaça a vida.
 - Coloque de 5 a 7 cm acima do ferimento, entre ele e o corpo. Nunca sobre o ferimento, cotovelo ou joelho.
+> torniquete: Faixa em volta do braço, torcida com um bastão, de 5 a 7 cm acima do ferimento, entre ele e o corpo.
 - Tire o que estiver no bolso, embaixo dele. Aperte até o sangue parar.
 - Não parou? Ponha um segundo torniquete encostado no primeiro.
 - Anote a hora em que apertou, no torniquete ou na pele da pessoa.

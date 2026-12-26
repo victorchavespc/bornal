@@ -35,6 +35,7 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Secao
 import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.nucleo.semRepetir
 
 @StringRes
 fun Tema.nome() = when (this) {
@@ -96,7 +97,7 @@ fun TelaGuia(
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
     if (guia.revisor == null) Miudo(stringResource(R.string.guia_nao_revisado))
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-    guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao) } else UmaSecao(secao) }
+    guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) }
     Cartao(stringResource(R.string.guia_fontes)) {
         guia.revisor?.let { Text(stringResource(R.string.guia_revisado, it), style = MaterialTheme.typography.titleSmall) }
         Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -106,13 +107,13 @@ fun TelaGuia(
 
 /** O que não fazer vem num cartão de alerta: quem lê correndo não pode confundir com um passo. */
 @Composable
-private fun UmaSecao(secao: Secao) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun UmaSecao(secao: Secao, papel: Papel) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     val corpo: @Composable () -> Unit = {
         secao.texto.forEach { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge) }
-        secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo) }
+        secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo); secao.dosPassos.semRepetir(i)?.let { Quadro(it, papel) } }
     }
     if (secao.titulo.proibe()) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
-    else { Parte(secao.titulo); corpo(); secao.itens.forEach { Marcado(it) } }
+    else { Parte(secao.titulo); corpo(); secao.itens.forEachIndexed { i, item -> Marcado(item); secao.dosItens.semRepetir(i)?.let { Quadro(it, papel) } } }
 }
 
 internal fun String.proibe() = startsWith("Não ") || startsWith("Nunca")

@@ -1,4 +1,5 @@
 Visual novo: gravuras de cordel, letra maior e botões ao alcance do polegar.
+Em SOCORRO, os passos de RCP, engasgo, torniquete e outros têm um desenho que mostra como fazer.
 As telas trocam em menos da metade do tempo. As de SOCORRO abrem na hora, também com o celular bloqueado.
 Widget novo para a tela inicial, com SOCORRO, lanterna e ficha médica. Ele fica claro ou escuro como o celular.
 O mapa que você baixar já abre no seu estado, e reaparece na hora quando você volta para a aba dele.

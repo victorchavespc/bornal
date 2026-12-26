@@ -1,13 +1,19 @@
 package io.github.victorchavespc.bornal
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -31,6 +37,9 @@ import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.DadosInicio
 import io.github.victorchavespc.bornal.ui.EstadoPassos
 import io.github.victorchavespc.bornal.ui.EstadoRcp
+import io.github.victorchavespc.bornal.ui.Paleta
+import io.github.victorchavespc.bornal.ui.Papel
+import io.github.victorchavespc.bornal.ui.Quadro
 import io.github.victorchavespc.bornal.ui.TelaGuia
 import io.github.victorchavespc.bornal.ui.TelaInicio
 import io.github.victorchavespc.bornal.ui.TelaOpcoes
@@ -38,7 +47,9 @@ import io.github.victorchavespc.bornal.ui.TelaPassos
 import io.github.victorchavespc.bornal.ui.TelaRcp
 import io.github.victorchavespc.bornal.ui.TelaSocorro
 import io.github.victorchavespc.bornal.ui.TelaTema
+import io.github.victorchavespc.bornal.ui.TemaBornal
 import io.github.victorchavespc.bornal.ui.comTelefoneInteiro
+import io.github.victorchavespc.bornal.ui.desenho
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -81,6 +92,35 @@ class SocorroTelasTest {
         regra.onNodeWithText("192 SAMU").performClick()
         assertEquals("192", numero)
     }
+
+    /** Cada figura citada num guia abre o desenho de mesmo nome. */
+    @Test fun figurasDosGuias() {
+        val recursos = ApplicationProvider.getApplicationContext<Context>().resources
+        val figuras = guias.todos.flatMap { guia -> guia.secoes.flatMap { it.dosPassos.values + it.dosItens.values } }.distinctBy { it.nome }
+        assertTrue("${figuras.size}", figuras.size >= 19)
+        assertEquals(figuras.map { "figura_${it.nome}" }, figuras.map { it.desenho()?.let(recursos::getResourceEntryName) })
+    }
+
+    /** O passo de RCP mais comprido: texto, gravura e o botão do ritmo aparecem inteiros, sem rolar. */
+    @Test fun gravuraNaoEscondeORitmo() {
+        val passo = rcp.passos.indices.filter { rcp.figura(it) != null }.maxBy { rcp.passos[it].length }
+        mostrar(Aparencia.AUTOMATICA) { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = false), AcoesPassos(rcp = {})) }
+        fotografar("passos-gravura")
+        regra.onNodeWithContentDescription(rcp.figura(passo)!!.descricao).assertInteiro()
+        regra.onNodeWithText("Ritmo da RCP").assertInteiro()
+    }
+
+    /** No app a gravura é pintada ao lado, sem segurar a tela, e aparece sozinha quando fica pronta. */
+    @Test fun gravuraChegaSozinha() {
+        regra.setContent { TemaBornal(Aparencia.ESCURA) { Quadro(R.drawable.figura_rcp, "RCP", Papel.BARRO) } }
+        val tinta = Papel.BARRO.cores(Paleta.ESCURA).tinta.toArgb()
+        regra.waitUntil(10_000) {
+            fotografar("gravura-sozinha")
+            BitmapFactory.decodeFile("build/telas/gravura-sozinha.png").run { (0 until height step 9).any { y -> (0 until width step 9).any { x -> getPixel(x, y) == tinta } } }
+        }
+    }
+
+    private fun SemanticsNodeInteraction.assertInteiro() = fetchSemanticsNode().run { assertTrue("em $boundsInRoot, de $size", boundsInRoot.height >= size.height - 1) }
 
     /** Letra no máximo da One UI: o passo mais comprido rola, e os botões continuam na tela. */
     @Test fun passoComLetraEnorme() {
@@ -140,6 +180,16 @@ class SocorroTelasTest {
         regra.onNodeWithText("Conteúdo ainda não revisado por profissional.").assertIsDisplayed()
         regra.onNodeWithText("Fontes").performScrollTo()
         fotografar("guia-fontes")
+    }
+
+    /** Dois passos seguidos com a mesma gravura: no guia inteiro ela aparece uma vez só. */
+    @Test fun guiaComGravuras() {
+        val engasgo = guias.guia("engasgo")!!
+        mostrar(Aparencia.AUTOMATICA) { TelaGuia(engasgo, false, {}, {}, {}, {}, {}) }
+        regra.onNodeWithText(engasgo.passos[1]).performScrollTo()
+        fotografar("guia-gravuras")
+        assertEquals(engasgo.figura(3), engasgo.figura(4))
+        regra.onAllNodesWithContentDescription(engasgo.figura(3)!!.descricao).assertCountEquals(1)
     }
 
     @Test fun guiaNaLuzVermelha() {

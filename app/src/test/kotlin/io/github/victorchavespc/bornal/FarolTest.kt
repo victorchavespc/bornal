@@ -10,6 +10,7 @@ import io.github.victorchavespc.bornal.farol.Farol
 import io.github.victorchavespc.bornal.farol.RedePropria
 import io.github.victorchavespc.bornal.farol.Visita
 import io.github.victorchavespc.bornal.farol.Vizinho
+import io.github.victorchavespc.bornal.farol.html
 import io.github.victorchavespc.bornal.farol.paraQr
 import io.github.victorchavespc.bornal.nucleo.Mural
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
@@ -91,7 +92,7 @@ class FarolTest {
     /** As páginas ficam em build/telas/farol, para olhar num navegador. */
     @Test fun paginasVestemORoupaDoApp() {
         pegar("/mural", "quem=Ana&texto=" + URLEncoder.encode("Água na praça às 17h.\nTragam galão.", "UTF-8")); pegar("/mural", "texto=" + URLEncoder.encode("A ponte do rio está fechada.", "UTF-8"))
-        val paginas = listOf("/", "/mural", "/escrever", "/instalar", "/nada", "/busca?q=cobra", "/busca?q=xyzw", "/guia/hemorragia") + Tema.entries.map { "/tema/${it.pasta}" }
+        val paginas = listOf("/", "/mural", "/escrever", "/instalar", "/nada", "/busca?q=cobra", "/busca?q=xyzw", "/guia/hemorragia", "/guia/parada-cardiaca") + Tema.entries.map { "/tema/${it.pasta}" }
         val destino = File("build/telas/farol").apply { deleteRecursively(); mkdirs() }
         for (caminho in paginas) {
             val (codigo, texto) = pegar(caminho)
@@ -102,6 +103,11 @@ class FarolTest {
             assertTrue(caminho, "<svg" in texto && "<title>" in texto && Regex("<h1>[^<]+</h1>").findAll(texto).count() == 1)
             File(destino, caminho.replace(Regex("[^a-z0-9-]"), "_") + ".html").writeText(texto)
         }
+        // As mesmas gravuras do app, com a descrição para quem não vê a tela.
+        val rcp = servicos.guias.value!!.guia("parada-cardiaca")!!
+        val figuras = rcp.secoes.flatMap { it.dosPassos.values + it.dosItens.values }
+        assertEquals(5, figuras.size)
+        pegar("/guia/${rcp.id}").second.let { pagina -> figuras.forEach { assertTrue(it.nome, "<div class='quadro barro' role='img' aria-label='${it.descricao.html()}'><svg" in pagina) } }
         // O cartão do início e a capa do assunto têm o mesmo nome: é o que faz um crescer até virar o outro.
         val inicio = pegar("/").second
         Tema.entries.forEach { tema -> "view-transition-name:${tema.pasta}'".let { nome -> assertEquals(1, inicio.split(nome).size - 1); assertTrue(nome in pegar("/tema/${tema.pasta}").second) } }

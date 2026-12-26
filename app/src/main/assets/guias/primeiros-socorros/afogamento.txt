@@ -12,7 +12,9 @@ fonte: OMS, Afogamento | https://www.who.int/news-room/fact-sheets/detail/drowni
 2. Estenda uma vara ou galho, ou jogue algo que boie preso a uma corda, e puxe para a margem.
 3. Fora da água, deite a pessoa de costas em lugar firme e veja se responde e respira.
 4. Não respira: incline a cabeça para trás, levante o queixo e sopre 2 vezes. Depois, 30 compressões e 2 sopros, sem parar.
+> cabeca_para_tras: Uma mão na testa inclina a cabeça para trás. Os dedos da outra levantam o queixo.
 5. Respira, mas não responde: vire de lado.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 6. Tire a roupa molhada, seque e aqueça.
 7. Leve ao hospital quem tossiu, teve espuma na boca ou ficou com falta de ar, mesmo que melhore.
 # Como reconhecer

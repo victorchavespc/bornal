@@ -20,8 +20,10 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.LocalPintor
 import io.github.victorchavespc.bornal.ui.TemaBornal
 import java.lang.Character.isIdeographic
+import kotlin.coroutines.EmptyCoroutineContext
 import org.junit.Assert.assertEquals
 import org.junit.rules.RuleChain
 import org.junit.rules.TestRule
@@ -39,7 +41,7 @@ class Vitrine(private val regra: ComposeContentTestRule) : TestRule {
 
     fun mostrar(aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f, tela: @Composable () -> Unit) {
         this.fonte = fonte; mostrou = true
-        regra.setContent { CompositionLocalProvider(LocalDensity provides densidade(this.fonte)) { TemaBornal(aparencia, tela) } }
+        regra.setContent { CompositionLocalProvider(LocalDensity provides densidade(this.fonte), LocalPintor provides EmptyCoroutineContext) { TemaBornal(aparencia, tela) } }
     }
 
     /** A do Android, que desde a versão 14 aumenta menos o que já é grande. */

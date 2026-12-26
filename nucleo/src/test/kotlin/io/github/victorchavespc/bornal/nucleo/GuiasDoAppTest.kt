@@ -38,7 +38,7 @@ class GuiasDoAppTest {
 
     @Test fun cabeNaTelaDoCelular() {
         val falhas = guias.flatMap { guia ->
-            val linhas = guia.secoes.flatMap { it.passos + it.itens + it.texto }
+            val linhas = guia.secoes.flatMap { it.passos + it.itens + it.texto + it.figuras().map(Figura::descricao) }
             listOfNotNull(
                 "resumo longo (${guia.resumo.length})".takeIf { guia.resumo.length > 125 },
                 "título longo".takeIf { guia.titulo.length > 45 },
@@ -48,6 +48,14 @@ class GuiasDoAppTest {
             ).map { "${guia.id}: $it" } + linhas.filter { it.length > 190 }.map { "${guia.id}: linha longa: $it" }
         }
         assertTrue(falhas.joinToString("\n"), falhas.isEmpty())
+    }
+
+    private fun Secao.figuras() = dosPassos.values + dosItens.values
+
+    /** Toda figura citada existe, e todo desenho de passo é usado. */
+    @Test fun figurasExistem() {
+        val desenhos = File(pasta, "../../res/drawable").list().orEmpty().filter { it.startsWith("figura_") }.map { it.removePrefix("figura_").removeSuffix(".xml") }.toSet()
+        assertEquals(desenhos, guias.flatMap { guia -> guia.secoes.flatMap { it.figuras() } }.map { it.nome }.toSet())
     }
 
     /** Só telefones já conferidos em fonte oficial podem virar botão de ligar ou aparecer no texto. */

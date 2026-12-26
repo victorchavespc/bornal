@@ -2,7 +2,7 @@ titulo: Engasgo
 resumo: Se não consegue falar, tossir ou respirar: 5 tapas nas costas e 5 compressões na barriga, até sair.
 palavras: engasgado, sufocado, asfixia, comida presa, Heimlich, bebê engasgado, objeto na garganta
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-26
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Engasgo em adulto e criança | https://medlineplus.gov/ency/article/000049.htm
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Engasgo em bebê | https://medlineplus.gov/ency/article/000048.htm
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
@@ -11,16 +11,21 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 1. Pergunte: "Está engasgado?" Se fala ou tosse com força, não mexa: incentive a tossir.
 2. Se não fala ou mal respira, peça para alguém ligar 192 e fique atrás da pessoa, com um braço apoiando o peito.
 3. Incline o tronco dela bem para a frente e dê 5 tapas fortes entre as escápulas, com a base da mão.
+> engasgo_tapas: A pessoa está curvada para a frente. Quem ajuda apoia o peito dela com um braço e bate com a outra mão entre as escápulas.
 4. Se não saiu, abrace a cintura por trás. Feche um punho logo acima do umbigo, abaixo do osso do peito, e segure com a outra mão.
+> engasgo_barriga: Por trás da pessoa, os braços dão a volta na cintura. O punho fica acima do umbigo e puxa para dentro e para cima.
 5. Puxe para dentro e para cima, 5 vezes, com força.
+> engasgo_barriga: Por trás da pessoa, os braços dão a volta na cintura. O punho fica acima do umbigo e puxa para dentro e para cima.
 6. Repita 5 tapas e 5 compressões até sair ou a pessoa desmaiar.
 7. Se desmaiar, deite-a no chão e comece a RCP. Antes de soprar, olhe a boca e tire o objeto só se estiver visível e solto.
 # Grávida ou pessoa muito obesa
 - No lugar da barriga, comprima o meio do peito: braços por baixo das axilas, punho no centro do osso do peito, 5 puxões para trás.
 # Bebê com menos de 1 ano
 - Se tosse forte ou chora forte, não mexa. Fique de olho.
-- De bruços sobre o seu antebraço, cabeça mais baixa que o corpo, mandíbula apoiada: 5 tapas firmes entre as escápulas.
-- Não saiu: vire de frente, apoie a cabeça e faça 5 compressões rápidas no meio do peito, logo abaixo dos mamilos.
+- De bruços sobre o seu antebraço, cabeça mais baixa que o corpo, mandíbula apoiada: 5 tapas firmes entre as escápulas, com a palma da mão.
+> engasgo_bebe_costas: Bebê de bruços sobre o antebraço, com a cabeça mais baixa que o corpo. A palma da outra mão bate entre as escápulas.
+- Não saiu: vire de frente e apoie a cabeça. Com a base de uma mão, faça 5 compressões rápidas no meio do peito, logo abaixo dos mamilos.
+> engasgo_bebe_peito: Bebê de frente sobre o antebraço, com a cabeça apoiada. A base da outra mão empurra o meio do peito, abaixo dos mamilos.
 - Alterne 5 tapas e 5 compressões até sair ou o bebê ficar mole. Se ficar mole, comece a RCP de bebê.
 # Não faça
 - Não enfie o dedo às cegas na boca: empurra o objeto para dentro.

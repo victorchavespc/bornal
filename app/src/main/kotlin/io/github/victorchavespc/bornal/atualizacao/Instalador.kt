@@ -137,13 +137,16 @@ class RecebeAtualizado : BroadcastReceiver() {
             try {
                 servicos.atualizador.concluir(EstadoAtualizacao.EmDia)
                 servicos.armazenamento.reavaliar()
-                Avisos.novidades(contexto, BuildConfig.VERSION_NAME, contexto.novidades())
+                Avisos.novidades(contexto, BuildConfig.VERSION_NAME, contexto.novidades().take(PRIMEIRAS_NOVIDADES))
             } finally {
                 pendente.finish()
             }
         }
     }
 }
+
+/** As que aparecem no aviso e, no Início, antes de "Ver mais": vão primeiro em `novidades.txt`. */
+const val PRIMEIRAS_NOVIDADES = 3
 
 fun Context.novidades(): List<String> =
     assets.open("novidades.txt").bufferedReader().useLines { linhas -> linhas.map(String::trim).filter(String::isNotEmpty).toList() }

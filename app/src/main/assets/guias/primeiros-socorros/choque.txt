@@ -9,10 +9,13 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 # Faça agora
 1. Ligue 192.
 2. Se houver sangramento, aperte com força para parar.
+> pressao: A mão aperta com força o pano dobrado sobre o ferimento.
 3. Deite a pessoa de costas. Sem lesão na cabeça, pescoço, coluna ou perna, eleve as pernas cerca de 30 cm.
+> pernas_elevadas: Pessoa deitada de costas, com as pernas apoiadas uns 30 cm acima do chão.
 4. Se levantar as pernas doer, deixe-a deitada e reta.
 5. Afrouxe roupa apertada e cubra com cobertor ou casaco.
 6. Se vomitar ou babar, vire de lado. Com suspeita de lesão na coluna, vire cabeça, pescoço e corpo juntos, em bloco.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 7. Olhe a respiração a cada 5 minutos. Se parar, comece a RCP.
 # Sinais
 - Pele pálida, fria e úmida, lábios ou unhas arroxeados.

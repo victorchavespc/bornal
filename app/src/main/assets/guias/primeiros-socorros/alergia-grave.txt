@@ -11,6 +11,7 @@ fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/p
 2. Se a pessoa tem caneta de adrenalina, ajude a aplicar na hora, conforme a instrução do aparelho.
 3. Se foi abelha, raspe o ferrão com um cartão ou a unha. Não use pinça.
 4. Deite a pessoa, eleve os pés uns 30 cm e cubra. Se ela respira mal ou se sente pior deitada, deixe sentar.
+> pernas_elevadas: Pessoa deitada de costas, com as pernas apoiadas uns 30 cm acima do chão.
 5. Se parar de responder e de respirar normalmente, comece a RCP.
 # Sinais, em segundos ou minutos
 - Falta de ar, chiado, tosse, voz rouca ou sussurrada.

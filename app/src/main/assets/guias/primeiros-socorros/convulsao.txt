@@ -9,8 +9,10 @@ fonte: CDC, Primeiros socorros em convulsões | https://www.cdc.gov/epilepsy/fir
 # Faça agora
 1. Marque a hora. A maioria das crises passa em poucos minutos.
 2. Afaste móveis e objetos duros. Ponha algo macio sob a cabeça.
+> convulsao: Pessoa no chão, com algo macio sob a cabeça. Uma cadeira é afastada de perto dela.
 3. Afrouxe o que aperta o pescoço e tire os óculos.
 4. Vire a pessoa de lado com cuidado, para a saliva sair.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 5. Fique ao lado até ela acordar por completo. Fale com calma e não deixe levantar antes disso.
 # Ligue 192 se
 - Durar mais de 5 minutos ou vier outra crise em seguida.

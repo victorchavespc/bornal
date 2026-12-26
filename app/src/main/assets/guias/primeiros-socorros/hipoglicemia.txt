@@ -11,6 +11,7 @@ fonte: NHS (Reino Unido), Açúcar baixo no sangue | https://www.nhs.uk/conditio
 3. Espere 10 a 15 minutos. Se não melhorou, repita.
 4. Quando melhorar, dê um lanche, como pão ou biscoito.
 5. Desacordado: não dê nada pela boca, vire de lado e ligue 192.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 # Sinais
 - Fome, tremor, suor, tontura, coração acelerado.
 - Irritação, confusão, visão embaçada, fraqueza.

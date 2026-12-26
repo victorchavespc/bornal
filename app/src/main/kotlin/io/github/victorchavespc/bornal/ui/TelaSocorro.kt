@@ -151,6 +151,7 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
             Column(Modifier.fillMaxSize().veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text(guia.passos[i].comTelefoneInteiro(), Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.headlineLarge)
+                    guia.figura(i)?.let { Quadro(it, guia.tema.papel) }
                     acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
                     acoes.soro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
                     Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), R.drawable.ic_voz)

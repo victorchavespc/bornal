@@ -35,6 +35,14 @@ class GuiaTest {
         assertTrue(guia.textoCorrido().contains("2. Segundo."))
     }
 
+    @Test fun figuraFicaNoPassoOuNoItemDeCima() {
+        val guia = ler(modelo.replace("2. Segundo.", "2. Segundo.\n> rcp_maos: Uma mão sobre a outra.").replace("- Item.", "- Item.\n> de_lado: De lado."))
+        assertEquals(listOf(null, Figura("rcp_maos", "Uma mão sobre a outra.")), guia.passos.indices.map(guia::figura))
+        assertEquals(mapOf(0 to Figura("de_lado", "De lado.")), guia.secoes[1].dosItens)
+        assertEquals("busca, voz e IA leem o mesmo de antes", ler(modelo).textoCorrido(), guia.textoCorrido())
+        assertEquals(ler(modelo).secoes.map { it.emTexto() }, guia.secoes.map { it.emTexto() })
+    }
+
     @Test fun recusaGuiaMalformado() {
         listOf(
             modelo.lines().filterNot { it.startsWith("fonte") }.joinToString("\n"),
@@ -44,6 +52,11 @@ class GuiaTest {
             modelo.replace("---", ""),
             modelo.replace("- Item.", ""),
             modelo.replace("resumo", "sumario"),
+            modelo.replace("2. Segundo.", "2. Segundo.\n> rcp"),
+            modelo.replace("2. Segundo.", "2. Segundo.\n>rcp: Sem espaço."),
+            modelo.replace("1. Primeiro.", "> rcp: Antes do passo.\n1. Primeiro."),
+            modelo.replace("2. Segundo.", "2. Segundo.\n> rcp: Uma.\n> rcp: Outra."),
+            modelo.replace("Texto.", "Texto.\n> rcp: Num parágrafo."),
         ).forEachIndexed { i, ruim -> assertThrows("caso $i", IllegalArgumentException::class.java) { ler(ruim) } }
     }
 

@@ -41,7 +41,7 @@ data class AcoesRcp(
 
 @Composable
 fun TelaRcp(estado: EstadoRcp, acoes: AcoesRcp) = Tela(
-    titulo = stringResource(R.string.rcp_titulo), aoVoltar = acoes.voltar,
+    titulo = stringResource(R.string.rcp_titulo), aoVoltar = acoes.voltar, comTituloGrande = false,
     rodape = {
         BotaoSocorro(ligarPara("192"), aoTocar = acoes.ligar)
         if (estado.momento == null) GrandeBotao(stringResource(R.string.rcp_comecar), icone = R.drawable.ic_comecar, aoTocar = acoes.comecar)
@@ -53,6 +53,8 @@ fun TelaRcp(estado: EstadoRcp, acoes: AcoesRcp) = Tela(
         estado.vitima.ordinal,
     ) { acoes.escolherVitima(Vitima.entries[it]) }
     if (estado.momento != null) Batida(estado.momento, estado.segundos)
+    // Só enfeite para o leitor de tela: o texto logo abaixo diz o mesmo.
+    else Quadro(when (estado.vitima) { Vitima.ADULTO -> R.drawable.figura_rcp; Vitima.CRIANCA -> R.drawable.figura_rcp_crianca; Vitima.BEBE -> R.drawable.figura_rcp_bebe }, null, Papel.BARRO)
     Text(
         stringResource(when (estado.vitima) { Vitima.ADULTO -> R.string.rcp_como_adulto; Vitima.CRIANCA -> R.string.rcp_como_crianca; Vitima.BEBE -> R.string.rcp_como_bebe }),
         Modifier.padding(top = 4.dp), style = MaterialTheme.typography.headlineSmall,

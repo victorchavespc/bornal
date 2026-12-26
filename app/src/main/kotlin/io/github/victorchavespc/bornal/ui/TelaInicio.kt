@@ -74,6 +74,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.atualizacao.PRIMEIRAS_NOVIDADES
 import io.github.victorchavespc.bornal.autonomia.ModoPane
 import io.github.victorchavespc.bornal.biblioteca.AchadoNoDocumento
 import io.github.victorchavespc.bornal.biblioteca.AchadosNoLivro
@@ -291,7 +292,6 @@ private fun CartaoDeNovidades(versao: String, novidades: List<String>, aoFechar:
     )
 }
 
-private const val PRIMEIRAS_NOVIDADES = 3
 
 @Composable
 private fun CartaoDaPane(pane: ModoPane.Estado, acoes: AcoesInicio) {

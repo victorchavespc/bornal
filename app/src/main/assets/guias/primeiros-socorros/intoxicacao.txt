@@ -13,6 +13,7 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | htt
 4. Caiu na roupa ou na pele: tire a roupa e lave com muita água.
 5. Gás ou fumaça: abra portas e janelas e leve para o ar livre, sem se arriscar. Não acenda fogo.
 6. Desacordado, mas respirando: vire de lado. Sem respirar: RCP.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 # Não faça
 - Não provoque vômito, a não ser que o Disque-Intoxicação ou um médico mande.
 - Não dê leite, limão, vinagre nem outra coisa para cortar o veneno.

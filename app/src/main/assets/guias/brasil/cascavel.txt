@@ -13,6 +13,7 @@ fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-
 1. Afaste-se da cobra. Não tente matar nem capturar.
 2. Ligue 192 ou 193 e vá para o hospital que tem soro. O soro, dado no hospital, é o único tratamento.
 3. Fique em repouso, com o braço ou a perna picada elevada. Beba água, se estiver bem acordado.
+> perna_picada: Pessoa deitada, em repouso, com a perna picada apoiada mais alto que a outra.
 4. Tire anéis, pulseiras, meias e sapato apertado antes de inchar.
 5. Lave com água e sabão, se não atrasar a saída.
 6. Anote a hora da picada. Se tiver foto da cobra tirada de longe, mostre à equipe. Senão, descreva cor e tamanho.

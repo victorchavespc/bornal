@@ -178,6 +178,8 @@ fun Tela(
     botoesAoLado: Boolean = true,
     /** O que há de novo no alto. Quando muda, a tela sobe: quem tocou num botão lá embaixo vê o que aconteceu. */
     novidade: Any? = null,
+    /** Falso quando a altura faz falta: o título fica só na barra. */
+    comTituloGrande: Boolean = true,
     conteudo: @Composable ColumnScope.() -> Unit,
 ) {
     val rolagem = rememberScrollState()
@@ -185,7 +187,7 @@ fun Tela(
     val vista = remember { arrayOf(novidade) }
     LaunchedEffect(novidade) { if (novidade != vista[0]) { vista[0] = novidade; if (novidade != null) rolagem.animateScrollTo(0) } }
     // Deitado, a altura é toda do conteúdo: o título fica só na barra.
-    val grande = aoVoltar != null && !telaBaixa()
+    val grande = comTituloGrande && aoVoltar != null && !telaBaixa()
     Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape, botoesAoLado, grande) {
         Column(Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta) else Modifier).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

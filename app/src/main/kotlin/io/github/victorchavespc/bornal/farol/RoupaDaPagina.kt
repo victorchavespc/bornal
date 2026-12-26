@@ -6,12 +6,14 @@ import androidx.annotation.DrawableRes
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Entrega
+import io.github.victorchavespc.bornal.nucleo.Figura
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.ui.LETRAS_DO_APP
 import io.github.victorchavespc.bornal.ui.Paleta
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.coresDaCena
 import io.github.victorchavespc.bornal.ui.css
+import io.github.victorchavespc.bornal.ui.desenho
 import io.github.victorchavespc.bornal.ui.gravura
 import io.github.victorchavespc.bornal.ui.papel
 import java.util.concurrent.ConcurrentHashMap
@@ -45,6 +47,9 @@ internal class RoupaDaPagina(private val contexto: Context) {
 
     /** Um desenho do app escrito dentro da página, na cor da letra em volta. Só enfeite: o leitor de tela passa direto. */
     fun desenho(@DrawableRes desenho: Int): String = ler(desenho).run { "<svg viewBox='$quadro' aria-hidden='true'>$tracos</svg>" }
+
+    /** O desenho de um passo, no papel do assunto, com a descrição para o leitor de tela. */
+    fun quadro(figura: Figura, tema: Tema): String = figura.desenho()?.let { "<div class='quadro ${tema.classe}' role='img' aria-label='${figura.descricao.html()}'>${desenho(it)}</div>" }.orEmpty()
 
     /** O desenho do bornal na aba do navegador. */
     val marca: Entrega get() = ler(R.drawable.gravura_bornal).let {
@@ -136,6 +141,7 @@ internal class RoupaDaPagina(private val contexto: Context) {
             ol,ul{list-style:none;margin:0 4px;padding:0}li{position:relative;margin:0 0 14px}ol{counter-reset:passo}ol li{counter-increment:passo;min-height:2.1em;padding:.25em 0 0 3em}
             ol li::before{content:counter(passo);position:absolute;left:0;top:0;width:2.1em;height:2.1em;border-radius:.6em;background:var(--selo);color:var(--no-selo);font-weight:600;text-align:center;line-height:2.1em}
             ul li{padding-left:24px}ul li::before{content:'';position:absolute;left:0;top:calc(.75em - 2px);width:12px;height:4px;border-radius:2px;background:var(--costura)}
+            .quadro{max-width:25rem;margin:12px 0 4px;overflow:hidden;border-radius:22px;background:var(--papel);color:var(--tinta)}.quadro svg{width:100%;height:auto}
             .recado{margin:0 0 10px;padding:14px 18px 16px;border-radius:26px 26px 26px 6px;background:var(--cartao)}.recado small{color:var(--fraca);font-size:.95rem}.recado p{margin:4px 0 0}
             .alto{display:grid;gap:16px}label{display:block;margin:0 4px;font-weight:600}.alto input,textarea{display:block;width:100%;min-height:56px;margin-top:6px;padding:14px 18px;border:1.5px solid var(--traco);border-radius:20px;background:var(--cartao);color:inherit;font:inherit;font-weight:400}
             .vazio{display:grid;justify-items:center;gap:16px;padding:28px 12px;color:var(--fraca);text-align:center}.vazio svg{width:128px;height:128px;color:var(--costura)}

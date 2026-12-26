@@ -7,6 +7,7 @@ import io.github.victorchavespc.bornal.biblioteca.Biblioteca
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Entrega
+import io.github.victorchavespc.bornal.nucleo.Figura
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.Mural
@@ -17,6 +18,7 @@ import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
 import io.github.victorchavespc.bornal.nucleo.noCelular
+import io.github.victorchavespc.bornal.nucleo.semRepetir
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.nome
 import io.github.victorchavespc.bornal.ui.tamanhoLegivel
@@ -117,13 +119,16 @@ class PaginasDoFarol(
         guia.secoes.forEach { secao ->
             append("<h2>${secao.titulo.html()}</h2>")
             secao.texto.forEach { append("<p>${it.html()}</p>") }
-            if (secao.passos.isNotEmpty()) append(secao.passos.joinToString("", "<ol>", "</ol>") { "<li>${it.html()}</li>" })
-            if (secao.itens.isNotEmpty()) append(secao.itens.joinToString("", "<ul>", "</ul>") { "<li>${it.html()}</li>" })
+            if (secao.passos.isNotEmpty()) append(linhas("ol", secao.passos, secao.dosPassos, guia.tema))
+            if (secao.itens.isNotEmpty()) append(linhas("ul", secao.itens, secao.dosItens, guia.tema))
         }
         append("<h2>${t(R.string.guia_fontes)}</h2><ul>")
         guia.fontes.forEach { append("<li><a href='${it.endereco.html()}'>${it.nome.html()}</a></li>") }
         append("</ul>")
     })
+
+    private fun linhas(marca: String, textos: List<String>, figuras: Map<Int, Figura>, tema: Tema) =
+        textos.withIndex().joinToString("", "<$marca>", "</$marca>") { (i, texto) -> "<li>${texto.html()}${figuras.semRepetir(i)?.let { roupa.quadro(it, tema) }.orEmpty()}</li>" }
 
     private fun campoDeBusca(consulta: String) =
         "<form class='busca' action='/busca' role='search'>${roupa.desenho(R.drawable.ic_buscar)}<input name='q' type='search' value='${consulta.html()}' placeholder='${t(R.string.pagina_busca_dica)}' aria-label='${t(R.string.pagina_buscar)}'><button>${t(R.string.pagina_buscar)}</button></form>"

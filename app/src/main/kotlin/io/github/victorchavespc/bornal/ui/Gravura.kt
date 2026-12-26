@@ -11,17 +11,25 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
@@ -41,9 +49,14 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.toPath
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -51,9 +64,13 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.nucleo.Figura
 import io.github.victorchavespc.bornal.nucleo.Tema
 import java.time.LocalTime
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** O papel, a tinta do desenho e a cor do texto comum de uma capa de folheto de cordel. */
 class CoresDoPapel(val papel: Color, val tinta: Color, val texto: Color)
@@ -106,6 +123,31 @@ fun Tema.gravura() = when (this) {
     Tema.PESSOAS -> R.drawable.gravura_pessoas
 }
 
+/** O desenho de um passo, pelo nome escrito no guia. O teste confere que nenhum falta. */
+@DrawableRes
+fun Figura.desenho(): Int? = when (nome) {
+    "rcp" -> R.drawable.figura_rcp
+    "rcp_maos" -> R.drawable.figura_rcp_maos
+    "rcp_crianca" -> R.drawable.figura_rcp_crianca
+    "rcp_bebe" -> R.drawable.figura_rcp_bebe
+    "cabeca_para_tras" -> R.drawable.figura_cabeca_para_tras
+    "engasgo_tapas" -> R.drawable.figura_engasgo_tapas
+    "engasgo_barriga" -> R.drawable.figura_engasgo_barriga
+    "engasgo_bebe_costas" -> R.drawable.figura_engasgo_bebe_costas
+    "engasgo_bebe_peito" -> R.drawable.figura_engasgo_bebe_peito
+    "de_lado" -> R.drawable.figura_de_lado
+    "pernas_elevadas" -> R.drawable.figura_pernas_elevadas
+    "perna_picada" -> R.drawable.figura_perna_picada
+    "pressao" -> R.drawable.figura_pressao
+    "torniquete" -> R.drawable.figura_torniquete
+    "queimadura" -> R.drawable.figura_queimadura
+    "avc" -> R.drawable.figura_avc
+    "convulsao" -> R.drawable.figura_convulsao
+    "tala" -> R.drawable.figura_tala
+    "tipoia" -> R.drawable.figura_tipoia
+    else -> null
+}
+
 /**
  * Os desenhos já pintados, cada um uma vez por tamanho, guardados com o app aberto. O jeito comum pinta tudo do zero a cada volta à tela,
  * antes do primeiro quadro: só a paisagem do Início custava mais que um quadro inteiro a 120 Hz.
@@ -124,6 +166,9 @@ internal object Prontos {
 
     /** O que está na tela continua nela; o resto é pintado de novo quando fizer falta. */
     fun largar() = guardados.evictAll()
+
+    /** Nulo se ainda não foi pintada. */
+    fun guardada(@DrawableRes desenho: Int, tamanho: IntSize): ImageBitmap? = guardados[listOf(desenho, tamanho)]
 
     /** Só a forma: a cor entra na hora de mostrar. */
     fun silhueta(recursos: Resources, @DrawableRes desenho: Int, tamanho: IntSize) = pegar(listOf(desenho), tamanho, ImageBitmapConfig.Alpha8) { desenhar(recursos, desenho, Color.Black) }
@@ -148,6 +193,30 @@ fun Gravura(@DrawableRes desenho: Int, cor: Color, tamanho: Dp, modifier: Modifi
         onDrawBehind { drawImage(figura, colorFilter = ColorFilter.tint(cor)) }
     })
 }
+
+/** Onde se pintam os desenhos grandes: ao lado, para a tela não esperar. Os testes pintam na hora. */
+val LocalPintor = staticCompositionLocalOf<CoroutineContext> { Dispatchers.Default }
+
+/**
+ * O desenho que mostra como se faz, no papel do assunto. Tinta cheia: quem ajuda. Tinta clara: quem é socorrido.
+ * Um guia pode ter cinco destes, de alguns milissegundos cada: pintados todos antes do primeiro quadro, a passagem de tela engasgaria.
+ */
+@Composable
+fun Quadro(@DrawableRes desenho: Int, descricao: String?, papel: Papel, modifier: Modifier = Modifier) {
+    val cores = papel.cores; val recursos = LocalResources.current; val pintor = LocalPintor.current
+    var tamanho by remember { mutableStateOf(IntSize.Zero) }
+    val figura by produceState<ImageBitmap?>(null, desenho, tamanho) {
+        if (tamanho != IntSize.Zero) value = Prontos.guardada(desenho, tamanho) ?: withContext(pintor) { Prontos.silhueta(recursos, desenho, tamanho) }
+    }
+    val lido = if (descricao == null) Modifier else Modifier.semantics { contentDescription = descricao; role = Role.Image }
+    Spacer(
+        modifier.widthIn(max = 400.dp).fillMaxWidth().aspectRatio(PROPORCAO_DO_QUADRO).clip(MaterialTheme.shapes.large).background(cores.papel).then(lido)
+            .onSizeChanged { tamanho = it }.drawBehind { figura?.let { drawImage(it, colorFilter = ColorFilter.tint(cores.tinta)) } },
+    )
+}
+
+@Composable
+fun Quadro(figura: Figura, papel: Papel, modifier: Modifier = Modifier) = figura.desenho()?.let { Quadro(it, figura.descricao, papel, modifier) } ?: Unit
 
 /** Ícone no quadradinho de papel da cor do assunto. */
 @Composable
@@ -205,6 +274,9 @@ fun BoxScope.Cena(cheia: Dp, modifier: Modifier = Modifier, rolado: () -> Float)
 
 /** Altura do desenho dividida pela largura. */
 private const val PROPORCAO = 176f / 412f
+
+/** Largura do desenho de um passo dividida pela altura. */
+private const val PROPORCAO_DO_QUADRO = 168f / 100f
 
 private var jaNasceu = false
 

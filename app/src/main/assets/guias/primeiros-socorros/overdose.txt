@@ -11,6 +11,7 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | htt
 1. Ligue 192 e diga o que a pessoa usou, se souber.
 2. Tente mantê-la acordada e respirando.
 3. Vire de lado, para não engasgar.
+> de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 4. Se houver naloxona, use. Espere 2 a 3 minutos e dê outra dose se a respiração não voltar ao normal.
 5. Se não respira, faça RCP.
 6. Fique junto até o socorro chegar.

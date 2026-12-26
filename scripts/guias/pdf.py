@@ -4,12 +4,14 @@
 Uso: pdf.py saida.pdf [tema...]
 Sem tema, vão todos. Ex.: pdf.py saude.pdf primeiros-socorros brasil agua comida
 
-O número de cada linha (12.3) serve para apontar a correção. Usa o Chromium da máquina para montar as páginas.
+O número de cada linha e de cada desenho (12.3) serve para apontar a correção. Usa o Chromium da máquina para montar as páginas.
 """
 import datetime, html, os, pathlib, re, shutil, subprocess, sys, tempfile
+import xml.etree.ElementTree as xml
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 GUIAS = RAIZ / "app/src/main/assets/guias"
+DESENHOS = RAIZ / "app/src/main/res/drawable"
 # Na mesma ordem do aplicativo, com o tipo de profissional que faz sentido para cada um.
 TEMAS = [
     ("primeiros-socorros", "Primeiros socorros", "medicina de emergência, enfermagem ou bombeiro militar"),
@@ -45,8 +47,19 @@ def ler(arquivo):
     return {"id": f"{arquivo.parent.name}/{arquivo.stem}", "campos": campos, "secoes": secoes}
 
 
+def desenho(nome):
+    """O mesmo desenho do aplicativo, em preto e cinza, para sair bem em qualquer impressora."""
+    android = "{http://schemas.android.com/apk/res/android}"
+    vetor = xml.parse(DESENHOS / f"figura_{nome}.xml").getroot()
+    tracos = "".join(f'<path d="{e(t.get(android + "pathData"))}" fill-opacity="{t.get(android + "fillAlpha", "1")}" fill-rule="evenodd"/>' for t in vetor.iter("path"))
+    return f'<svg viewBox="0 0 {vetor.get(android + "viewportWidth")} {vetor.get(android + "viewportHeight")}">{tracos}</svg>'
+
+
 def linha_do_guia(numero, texto):
     passo = re.match(r"(\d+)\. (.+)", texto)
+    figura = re.match(r"> ([a-z_]+): (.+)", texto)
+    if figura:
+        return f'<div class="linha"><span class="n">{numero}</span><span class="desenho">{desenho(figura[1])}<i>Desenho: {e(figura[2])}</i></span></div>'
     if passo:
         corpo = f"<b>{passo[1]}.</b> {e(passo[2])}"
     elif texto.startswith("- "):
@@ -79,6 +92,8 @@ h1 { font-size: 24pt; margin: 0 0 4mm; color: #1d5a40 } h2 { font-size: 17pt; ma
 h3 { font-size: 13.5pt; margin: 0 0 1mm; break-after: avoid } h4 { font-size: 10.5pt; margin: 3mm 0 1mm; color: #1d5a40; break-after: avoid }
 article { margin: 0 0 9mm; padding-top: 4mm; border-top: 1.2pt solid #1d5a40 } .resumo { margin: 0 0 1mm; color: #444; break-after: avoid }
 .linha { display: flex; gap: 3mm; margin: .7mm 0; break-inside: avoid } .n { flex: 0 0 13mm; font-size: 8pt; line-height: 15pt; color: #777 }
+.linha:has(+ .linha .desenho) { break-after: avoid }
+.desenho { display: flex; gap: 4mm; align-items: center; font-size: 9pt; color: #444 } .desenho svg { flex: 0 0 62mm; height: 36.9mm; border: .6pt solid #999; border-radius: 2mm }
 .ligar { font-size: 9pt; background: #b3261e; color: #fff; padding: .6mm 2mm; border-radius: 1mm; white-space: nowrap }
 .fontes { font-size: 8pt; color: #444; margin-top: 3mm; break-inside: avoid } .fontes ol { margin: 1mm 0 0; padding-left: 5mm } a { color: #1d5a40; text-decoration: none; overflow-wrap: anywhere }
 .parecer { font-size: 9pt; border: .8pt solid #999; border-radius: 1mm; padding: 2mm 3mm 4mm; margin-top: 3mm; break-inside: avoid } .risco { border-bottom: .6pt solid #aaa; height: 7mm }
@@ -105,8 +120,8 @@ def montar(temas):
     hoje = datetime.date.today().strftime("%d/%m/%Y")
     capa = f'''<h1>Bornal: guias para revisão</h1><p>Bornal é um aplicativo gratuito de emergência e sobrevivência que funciona sem internet. Este documento traz os {numero} guias dele, como aparecem na tela.</p>
 <p class="aviso"><b>Conteúdo ainda não revisado por profissional.</b> Os textos foram escritos a partir das fontes citadas em cada guia, sem revisão técnica. Não use para treinar nem para atender ninguém antes da revisão.</p>
-<h4>Como revisar</h4><p>Cada linha tem um número, como 12.3. Para corrigir, basta mandar o número e o texto certo, por mensagem mesmo. Não é preciso revisar tudo: pode ser um guia só ou uma parte.</p>
-<p>O que mais ajuda saber: passo errado ou perigoso; ordem errada; algo que falta e pode custar uma vida; frase que um leigo assustado entenderia mal; fonte vencida ou diretriz mais nova.</p>
+<h4>Como revisar</h4><p>Cada linha e cada desenho têm um número, como 12.3. Para corrigir, basta mandar o número e o que mudar, por mensagem mesmo. Não é preciso revisar tudo: pode ser um guia só ou uma parte.</p>
+<p>O que mais ajuda saber: passo errado ou perigoso; ordem errada; algo que falta e pode custar uma vida; frase que um leigo assustado entenderia mal; desenho que ensina errado; fonte vencida ou diretriz mais nova.</p>
 <p>O nome e o registro de quem revisou aparecem no guia, dentro do aplicativo, só com autorização.</p>
 <div class="campo">Nome <i></i></div><div class="campo">Profissão e registro (CRM, Coren, outro) <i></i></div><div class="campo">Guias revisados <i></i></div><div class="campo">Data <i></i> Assinatura <i></i></div><p style="margin-top:6mm">☐ Autorizo mostrar meu nome e registro no aplicativo.</p>
 <h2>Lista dos guias</h2><div class="sumario">{"".join(sumario)}</div>'''

@@ -171,6 +171,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Frase e tradução para mostrar a outra pessoa enchem a tela, na maior letra em que cabem sem partir palavra. Quem decide o que não se separa é a regra de quebra do Android, idioma por idioma, mais os espaços: em francês o ponto anda junto da palavra, e em coreano a regra do sistema partiria palavras. O teste mede todas as frases, nos 23 idiomas, em pé e deitado.
 - Nomes no mapa do céu têm contorno da cor do céu, ficam dentro do horizonte, e Alfa e Beta do Centauro vêm em português.
 - As novidades abrem com três linhas e "Ver mais": a lista desta versão é longa e empurraria os guias para fora da tela.
+- Os passos que se fazem com as mãos trazem uma gravura: 19 desenhos próprios, feitos em `scripts/desenhos/passos.py`. Tinta cheia é quem ajuda; tinta clara, quem é socorrido. Cada desenho segue a mesma fonte do passo e foi conferido com ela.
+- A gravura é uma linha do próprio guia (`> nome: descrição`), logo abaixo do passo: SOCORRO, guia inteiro, RCP, Farol e o PDF de revisão mostram a mesma. O leitor de tela lê a descrição. O teste reprova desenho sem uso, sem descrição ou citado sem existir.
+- A gravura é pintada fora da linha da tela e aparece quando fica pronta: um guia pode ter cinco, de alguns milissegundos cada, e a abertura engasgaria. Na RCP, o título fica pequeno para o desenho e a instrução caberem sem rolar.
+- Bebê engasgado ou em RCP: o texto segue o MedlinePlus de 2026, com a base de uma mão no peito no engasgo e, na RCP, quando os dois polegares não afundam o bastante.
 
 ## Fase 0: base
 | Função | Situação |
@@ -201,6 +205,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Início, abas, busca única, atalhos e espaço por tipo | parcial: testado sem aparelho; falta conferir no S26 |
 | SOCORRO: triagem, passo a passo, voz, botão de volume, ligações | parcial: testado sem aparelho; falta conferir voz, volume e ligação no S26 |
+| Gravuras dos passos (RCP, engasgo, torniquete e outras) | parcial: 19 desenhos em 19 guias, testados sem aparelho; faltam ver no S26 e a revisão por profissional |
 | Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
 | Guias: primeiros socorros | parcial: 31 guias na tela, com fontes e busca; falta a revisão por profissional |

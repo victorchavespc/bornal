@@ -38,6 +38,7 @@ import io.github.victorchavespc.bornal.ui.TelaPassos
 import io.github.victorchavespc.bornal.ui.TelaRcp
 import io.github.victorchavespc.bornal.ui.TelaSocorro
 import io.github.victorchavespc.bornal.ui.TelaTema
+import io.github.victorchavespc.bornal.ui.comTelefoneInteiro
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -102,6 +103,29 @@ class SocorroTelasTest {
     @Test fun rcpAndando() {
         mostrar { TelaRcp(EstadoRcp(Vitima.CRIANCA, true, RitmoRcp.Momento.Comprimir(17), 75), AcoesRcp()) }
         fotografar("rcp-andando")
+    }
+
+    /** Celular deitado no chão, ao lado da pessoa: o ritmo, o tempo e os botões aparecem inteiros, sem rolar. */
+    @Test @Config(qualifiers = "w832dp-h384dp-land-450dpi") fun rcpComOCelularDeitado() {
+        mostrar { TelaRcp(EstadoRcp(Vitima.ADULTO, false, RitmoRcp.Momento.Comprimir(17), 75), AcoesRcp()) }
+        fotografar("rcp-deitada")
+        val tela = regra.onRoot().fetchSemanticsNode().boundsInRoot
+        for (texto in listOf("Adulto", "Tempo de RCP: 1:15", "192 SAMU", "Parar")) regra.onNodeWithText(texto).fetchSemanticsNode().run { assertTrue("$texto em $boundsInRoot", positionInRoot.y + size.height <= tela.bottom && boundsInRoot.height >= size.height - 1) }
+    }
+
+    @Test @Config(qualifiers = "w832dp-h384dp-land-450dpi") fun passoComOCelularDeitado() {
+        var destino = -1
+        mostrar { TelaPassos(rcp, EstadoPassos(1, voz = true, escuta = true), AcoesPassos(irPara = { destino = it }, rcp = {})) }
+        fotografar("passo-deitado")
+        regra.onNodeWithText(rcp.passos[1].comTelefoneInteiro()).fetchSemanticsNode().run { assertTrue("passo em $boundsInRoot, de ${size.height}", boundsInRoot.height >= size.height - 1) }
+        regra.onNodeWithText("Próximo").assertIsDisplayed().performClick()
+        assertEquals(2, destino)
+    }
+
+    @Test @Config(qualifiers = "w832dp-h384dp-land-450dpi") fun guiaComOCelularDeitado() {
+        mostrar { TelaGuia(guias.guia("hemorragia")!!, false, {}, {}, {}, {}, {}) }
+        fotografar("guia-deitado")
+        regra.onNodeWithText("Seguir passo a passo").assertIsDisplayed()
     }
 
     @Test fun rcpHoraDeSoprarETrocar() {

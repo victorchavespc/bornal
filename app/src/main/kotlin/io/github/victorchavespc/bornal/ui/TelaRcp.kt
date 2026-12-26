@@ -71,7 +71,7 @@ private fun Batida(momento: RitmoRcp.Momento, segundos: Int) = Column(Modifier.f
     LaunchedEffect(momento) { escala.snapTo(0.82f); escala.animateTo(1f, tween(if (comprimindo != null) 420 else 900)) }
     val cores = LocalCorDeSocorro.current
     // Cresce com a letra, para a palavra caber dentro.
-    val circulo = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.fontSize.toDp() * 8 }.coerceAtLeast(210.dp)
+    val circulo = with(LocalDensity.current) { MaterialTheme.typography.titleLarge.fontSize.toDp() * 8 }.coerceAtLeast(if (telaBaixa()) 160.dp else 210.dp)
     // Um leitor de tela falaria por cima do ritmo a cada batida; o som já faz esse papel.
     AroDeCostura(if (comprimindo != null) numero / 30f else 1f, circulo + 34.dp, Modifier.padding(vertical = 6.dp).clearAndSetSemantics { }, pontos = 30) {
         Box(Modifier.padding(17.dp).fillMaxSize().graphicsLayer { scaleX = escala.value; scaleY = escala.value }.background(if (comprimindo != null) cores.fundo else MaterialTheme.colorScheme.secondaryContainer, CircleShape), contentAlignment = Alignment.Center) {

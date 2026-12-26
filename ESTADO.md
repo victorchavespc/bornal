@@ -124,7 +124,17 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - As trocas de tela moram num lugar só (`Palco`, em `Passagens.kt`), usado pelo app e pela tela de bloqueio: sem isso, o SOCORRO com o celular bloqueado esmaecia por 0,7 segundo, que é o padrão do Android.
 - O texto que passa para trás dos botões de baixo some aos poucos (`veuNoPe`), em vez de aparecer cortado ao meio.
 - O leitor de páginas do Android liga quando a lista de um livro aparece ou quando a busca acha algo nos livros, e não na hora de abrir a página: ligado ali, travava a passagem.
-- `emulador.sh` mede abertura e quadros da versão publicada e da nova na mesma máquina, com o mesmo passeio: só assim dá para comparar.
+- `emulador.sh` mede abertura e quadros da versão publicada e da nova na mesma máquina, com o mesmo passeio: só assim dá para comparar. Mede também cada tela em separado, para achar a pesada.
+- O fundo é pintado num lugar só, em `Janela`, e o da janela do Android sai depois da abertura: eram três pinturas da tela inteira por quadro. Toda janela nova tem de herdar de `Janela`.
+- Gravuras e paisagem são pintadas uma vez por tamanho e ficam prontas (`Prontos`, em `Gravura.kt`): antes, cada volta ao Início repintava tudo, e só a paisagem levava 9,5 ms na máquina de teste, mais que um quadro a 120 Hz. Cada camada da serra tapa com papel o que passa por trás dela.
+- O tamanho dos arquivos é escrito por conta própria (`tamanhoLegivel`), igual ao do Android: o formatador dele era 12% do tempo de montar o Início e se repetia em cada linha de livro e de mapa.
+- No Início rolado, um véu da cor do fundo deixa ler a hora e a bateria quando um cartão passa por trás delas.
+- Na navegação, a seta fica parada perto do pé da tela e o mapa corre por baixo, em velocidade constante entre uma leitura do GPS e outra: antes, ele parava e andava a cada segundo. O zoom de carro muda aos poucos com a velocidade, sem degraus.
+- A folga da câmera do mapa é dita em cada movimento: o MapLibre guarda a última, e a pessoa aparecia fora do lugar.
+- Acompanhando a pessoa, o mapa pede 60 quadros por segundo, para poupar bateria em viagem longa.
+- Com o celular deitado, os botões vão para uma coluna ao lado, e no mapa os cartões também: falta altura e sobra largura.
+- As páginas do Farol usam as mesmas gravuras, letras e cores do app (`RoupaDaPagina.kt`), servidas pelo próprio celular, sem buscar nada fora.
+- O robô só toca em botão aceso e fora da faixa de gestos do Android: ali, o toque é do sistema.
 
 ## Fase 0: base
 | Função | Situação |
@@ -212,7 +222,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; falta conferir com voz e em movimento no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; a seta parada com o mapa deslizando foi testada sem aparelho; falta conferir com voz e em movimento no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar

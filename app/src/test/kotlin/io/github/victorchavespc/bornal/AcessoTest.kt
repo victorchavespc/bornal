@@ -2,6 +2,9 @@ package io.github.victorchavespc.bornal
 
 import android.app.Application
 import android.appwidget.AppWidgetManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
 import android.view.View
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -16,6 +19,7 @@ import io.github.victorchavespc.bornal.acesso.Atalhos
 import io.github.victorchavespc.bornal.acesso.SemDesbloquear
 import io.github.victorchavespc.bornal.ui.nomeDoPais
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -60,6 +64,21 @@ class AcessoTest {
             java.util.Locale.setDefault(java.util.Locale.US)
             app.onConfigurationChanged(android.content.res.Configuration(app.resources.configuration))
             assertEquals("25/12/2026", java.text.SimpleDateFormat.getDateInstance(java.text.DateFormat.SHORT).format(java.util.GregorianCalendar(2026, 11, 25).time))
+        }
+    }
+
+    /** A janela não tem fundo próprio: o que o app não pintasse sairia com lixo da memória, também antes de os dados chegarem. */
+    @Test fun aJanelaSaiPintadaInteira() = SemDesbloquear.Destino.entries.forEach { destino ->
+        ActivityScenario.launch<SemDesbloquear>(SemDesbloquear.tela(app, destino)).use { cena ->
+            regra.waitForIdle()
+            cena.onActivity { janela ->
+                val vista = janela.window.decorView
+                assertNull(vista.background)
+                val foto = Bitmap.createBitmap(vista.width, vista.height, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.MAGENTA) }
+                vista.draw(Canvas(foto))
+                val furos = (0 until foto.height step 7).sumOf { y -> (0 until foto.width step 7).count { x -> foto.getPixel(x, y) == Color.MAGENTA } }
+                assertEquals("$destino: pontos sem pintura", 0, furos)
+            }
         }
     }
 

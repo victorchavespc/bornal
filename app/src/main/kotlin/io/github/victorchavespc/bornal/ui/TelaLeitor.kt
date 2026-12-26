@@ -121,6 +121,7 @@ fun TelaLeitor(
             mudandoLetra -> ({ ReguaDaLetra(letra, aoMudarLetra) })
             else -> null
         },
+        botoesAoLado = false,
     ) {
         Box(if (procurando || mudandoLetra) Modifier.fillMaxSize() else Modifier.fillMaxSize().navigationBarsPadding()) {
             key(quedas) {

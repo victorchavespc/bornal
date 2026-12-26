@@ -18,6 +18,7 @@ import io.github.victorchavespc.bornal.nucleo.PortaDeConversa
 import io.github.victorchavespc.bornal.nucleo.Recebida
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -139,12 +140,13 @@ class Passeia {
         repeat(2) {
             for (aba in listOf("Ferramentas", "Biblioteca", "Kit")) {
                 tocar(aba)
-                for (paraBaixo in listOf(true, true, false, false)) rolar(paraBaixo)
+                medirQuadros(aba) { for (paraBaixo in listOf(true, true, false, false)) rolar(paraBaixo) }
             }
             tocar("SOCORRO")
             ver("Engasgou")
             voltar()
         }
+        dizerMedidas()
     }
 }
 
@@ -301,6 +303,8 @@ class UsaMapa {
         permitir()
         ver("Chegada às")
         verMapaDesenhado()
+        // A seta fica parada na tela, e o mapa corre por baixo dela.
+        assertNotNull("o mapa não prendeu a pessoa na tela", aparelho.wait(Until.findObject(By.pkg(PACOTE).desc("Você está aqui")), 30_000))
         fotografar("85-navegando")
         tocar("Parar")
         Unit

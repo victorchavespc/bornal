@@ -7,10 +7,8 @@ import android.content.Intent
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -138,7 +136,7 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val entrada by navegacao.currentBackStackEntryAsState()
     val barra = remember { ControleDaBarra() }
     val origem = remember { CartaoDeOrigem() }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
         val aba = Aba.de(entrada?.destination?.route)
         BarraDeAbas(aba, barra.recolhida && aba == Aba.MAPA, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }

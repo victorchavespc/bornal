@@ -298,7 +298,7 @@ fun TelaLivro(dados: DadosLivro, consulta: String, aoVoltar: () -> Unit, aoProcu
         titulo = livro.nome, aoVoltar = aoVoltar, entre = 3.dp,
         acoes = {
             acoes()
-            if (aoApagar != null) BotaoRedondo(R.drawable.ic_apagar, stringResource(R.string.livro_apagar), Modifier.padding(start = 8.dp)) { apagando = true }
+            if (aoApagar != null) BotaoRedondo(R.drawable.ic_apagar, stringResource(R.string.livro_apagar)) { apagando = true }
         },
     ) {
         if (dados.estragado) {

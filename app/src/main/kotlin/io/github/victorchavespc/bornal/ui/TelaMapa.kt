@@ -16,11 +16,13 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowColumn
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
@@ -31,6 +33,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -58,6 +61,7 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -136,47 +140,59 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) ->
     BackHandler(enabled = dados.consulta.isNotEmpty() || dados.escolhido != null || dados.viagem != null || dados.desenho != null) {
         if (dados.consulta.isNotEmpty()) acoes.procurar("") else if (dados.desenho != null) acoes.terminarDesenho() else acoes.fechar()
     }
+    val procurando = dados.consulta.isNotEmpty() && !andando
+    // Com o celular deitado, os cartões ficam numa coluna à esquerda, e o mapa, livre do alto ao pé, à direita.
+    val deitado = telaBaixa() && !procurando && dados.desenho == null
     val quadro = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // A parte do mapa sem cartão por cima: é nela que o caminho tem de caber.
     val medir = Modifier.onGloballyPositioned { livre ->
-        quadro[0]?.takeIf { it.isAttached }?.let { inteiro -> inteiro.localBoundingBoxOf(livre, clipBounds = false).let { acoes.aoCobrir(Coberto(it.top.roundToInt(), inteiro.size.height - it.bottom.roundToInt())) } }
+        quadro[0]?.takeIf { it.isAttached }?.let { inteiro ->
+            inteiro.localBoundingBoxOf(livre, clipBounds = false).let { acoes.aoCobrir(if (deitado) Coberto(0, 0, it.left.roundToInt()) else Coberto(it.top.roundToInt(), inteiro.size.height - it.bottom.roundToInt())) }
+        }
     }
-    val procurando = dados.consulta.isNotEmpty() && !andando
+    val coluna = if (LocalDensity.current.fontScale > 1.3f) 500.dp else 392.dp
+    val largura = if (deitado) Modifier.width(coluna) else Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth()
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).onPlaced { quadro[0] = it }) {
         mapa(Modifier.fillMaxSize())
         AnimatedVisibility(procurando, enter = fadeIn(tween(140)), exit = fadeOut(tween(140))) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) }
         // Guiando, a barra de abas sai e o pé da tela é todo do caminho.
         val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = if (andando) 0.dp else LocalEspacoDaBarra.current)))
-        Column(
-            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).then(if (procurando) Modifier.imePadding() else Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom))),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = MARGEM, end = MARGEM, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val bordas = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).then(if (procurando) Modifier.imePadding() else Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)))
+        if (deitado) Box(bordas.padding(start = coluna).then(medir)) {
+            Credito(dados, Modifier.align(Alignment.BottomStart).padding(end = 72.dp))
+            Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd))
+        }
+        Column(bordas, horizontalAlignment = if (deitado) Alignment.Start else Alignment.CenterHorizontally) {
+            Column(largura.padding(start = MARGEM, end = MARGEM, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when {
                     andando -> FaixaDaManobra(dados.viagem)
                     dados.desenho != null -> BarraDeDesenho(dados.desenho, acoes)
                     else -> {
                         Surface(shape = CircleShape, shadowElevation = if (procurando) 0.dp else 4.dp) { CampoDeBusca(dados.consulta, stringResource(R.string.mapa_busca), aoMudar = acoes.procurar) }
-                        if (!procurando && !dados.semMapa) Filtros(dados, acoes)
+                        // Deitado, quem já escolheu um lugar precisa mais da altura do que de outros filtros.
+                        if (!procurando && !dados.semMapa && !(deitado && (dados.escolhido != null || dados.viagem != null))) Filtros(dados, acoes)
                     }
                 }
             }
             if (procurando) Achados(dados, acoes, Modifier.weight(1f)) else {
-                if (dados.desenho == null) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
+                if (dados.desenho == null && !deitado) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
                 else Box(Modifier.weight(1f))
-                Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
-                // O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa.
-                Text(
-                    stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos),
-                    Modifier.align(Alignment.Start).padding(start = MARGEM, top = 4.dp, bottom = 2.dp).background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f), RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
-                    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
-                )
+                Column(largura.padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
+                if (deitado) Spacer(Modifier.height(10.dp)) else Credito(dados, Modifier.align(Alignment.Start))
             }
         }
     }
 }
 
 private val MARGEM = 12.dp
+
+/** O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa. */
+@Composable
+private fun Credito(dados: DadosMapa, modifier: Modifier) = Text(
+    stringResource(if (dados.satelite == true) R.string.mapa_creditos_satelite else R.string.mapa_creditos),
+    modifier.padding(start = MARGEM, top = 4.dp, bottom = 2.dp).background(MaterialTheme.colorScheme.background.copy(alpha = 0.8f), RoundedCornerShape(5.dp)).padding(horizontal = 6.dp, vertical = 1.dp),
+    style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
+)
 
 @Composable
 private fun Filtros(dados: DadosMapa, acoes: AcoesMapa) = FichasQueCorrem(margem = MARGEM) {
@@ -255,8 +271,13 @@ private fun Folha(titulo: String?, tom: Tom = Tom.NEUTRO, aoFechar: (() -> Unit)
                 if (aoFechar != null) IconButton(onClick = aoFechar, Modifier.offset(x = 10.dp)) { Icon(painterResource(R.drawable.ic_fechar), stringResource(fechar)) }
             }
             val rolagem = rememberScrollState()
-            Column(Modifier.weight(1f, fill = false).then(if (botoes != null) Modifier.veuNoPe(fundo, rolagem::resta) else Modifier).verticalScroll(rolagem).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp), content = conteudo)
-            if (botoes != null) Column(lados, content = botoes)
+            // Deitado e com letra grande, só os botões já não caberiam: aí eles rolam junto.
+            val soltos = telaBaixa() && LocalDensity.current.fontScale > 1.3f
+            Column(Modifier.weight(1f, fill = false).then(if (botoes != null) Modifier.veuNoPe(fundo, rolagem::resta) else Modifier).verticalScroll(rolagem).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                conteudo()
+                if (soltos) botoes?.invoke(this)
+            }
+            if (botoes != null && !soltos) Column(lados, content = botoes)
         }
     }
 }

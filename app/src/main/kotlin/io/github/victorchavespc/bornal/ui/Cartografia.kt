@@ -11,8 +11,12 @@ import android.graphics.RectF
 import android.os.SystemClock
 import android.util.Log
 import android.view.MotionEvent
+import android.view.Surface
+import android.view.SurfaceView
 import android.widget.FrameLayout
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -22,8 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
@@ -37,8 +45,8 @@ import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.servicos
+import kotlin.math.cos
 import kotlin.math.hypot
-import kotlin.math.pow
 import org.maplibre.android.MapLibre
 import org.maplibre.android.camera.CameraPosition
 import org.maplibre.android.camera.CameraUpdateFactory
@@ -52,8 +60,8 @@ import org.maplibre.android.maps.MapView
 import org.maplibre.android.maps.Style
 import org.maplibre.android.style.sources.GeoJsonSource
 
-/** Quanto os cartões cobrem do mapa no alto e embaixo, em pixels. */
-data class Coberto(val alto: Int, val baixo: Int)
+/** Quanto os cartões cobrem do mapa no alto, embaixo e, com o celular deitado, à esquerda, em pixels. */
+data class Coberto(val alto: Int, val baixo: Int, val esquerda: Int = 0)
 
 /** Folga à esquerda, no alto, à direita e embaixo para um caminho caber inteiro na parte livre do mapa, com espaço para as figuras das pontas e o nome embaixo delas. */
 internal fun folgas(altura: Int, coberto: Coberto, densidade: Float): IntArray {
@@ -62,27 +70,71 @@ internal fun folgas(altura: Int, coberto: Coberto, densidade: Float): IntArray {
     val botoes = (76 * densidade).toInt()
     val livre = altura - coberto.alto - coberto.baixo - beira - nome
     // Com letra muito grande os cartões tomam quase tudo: aí o caminho passa por baixo deles, mas não vira um risco.
-    return if (livre < 72 * densidade) intArrayOf(nome, beira, botoes, nome) else intArrayOf(nome, coberto.alto + beira, botoes, coberto.baixo + nome)
+    val lado = coberto.esquerda + nome
+    return if (livre < 72 * densidade) intArrayOf(lado, beira, botoes, nome) else intArrayOf(lado, coberto.alto + beira, botoes, coberto.baixo + nome)
 }
 
-/** Comanda o mapa de fora dele: a tela pede, o mapa anda. */
+/**
+ * Onde a pessoa aparece enquanto o mapa a acompanha: no meio da parte livre ou, [andando], perto do pé, para sobrar caminho à frente.
+ * Guiando, só o cartão de baixo conta: a faixa do alto muda de altura a cada manobra, e a pessoa não pode balançar com ela.
+ */
+internal fun pontoDaPessoa(largura: Int, altura: Int, coberto: Coberto, densidade: Float, andando: Boolean): IntOffset {
+    val pe = altura - coberto.baixo; val meio = (coberto.alto + pe) / 2
+    return IntOffset((coberto.esquerda + largura) / 2, if (andando) maxOf(meio, pe - (96 * densidade).toInt()) else meio)
+}
+
+/** A folga à esquerda, no alto, à direita e embaixo que põe o alvo da câmera neste ponto da tela. */
+internal fun folgaPara(ponto: IntOffset, largura: Int, altura: Int): DoubleArray {
+    val x = 2.0 * ponto.x - largura; val y = 2.0 * ponto.y - altura
+    return doubleArrayOf(maxOf(x, 0.0), maxOf(y, 0.0), maxOf(-x, 0.0), maxOf(-y, 0.0))
+}
+
+/** Comanda o mapa de fora dele: a tela pede, o mapa anda. A câmera guarda a folga do último movimento: por isso cada um diz a sua. */
 class ControleDoMapa(private val densidade: Float) {
     var coberto by mutableStateOf<Coberto?>(null)
+
+    /** Onde a tela desenha a pessoa, parada, enquanto o mapa corre por baixo dela. Nulo: quem a desenha é o mapa. */
+    var pessoa by mutableStateOf<IntOffset?>(null)
+        private set
     internal var mapa: MapLibreMap? = null
-        set(valor) { field = valor; if (valor != null) { pendente?.invoke(valor); pendente = null } }
+        set(valor) { field = valor; if (valor == null) soltar() else { pendente?.invoke(valor); pendente = null } }
     private var pendente: ((MapLibreMap) -> Unit)? = null
+    private var quadro = IntSize.Zero
+    private var ultima = 0L
+    private var ida: Any? = null
 
     private fun fazer(acao: (MapLibreMap) -> Unit) { mapa?.let(acao) ?: run { pendente = acao } }
 
-    fun irPara(lugar: Lugar, zoom: Double? = null, rumo: Double? = null, inclinacao: Double? = null, rapido: Boolean = false) = fazer { m ->
-        val posicao = CameraPosition.Builder(m.cameraPosition).target(LatLng(lugar.latitude, lugar.longitude))
-        zoom?.let { posicao.zoom(it) }; rumo?.let { posicao.bearing(it) }; inclinacao?.let { posicao.tilt(it) }
-        m.easeCamera(CameraUpdateFactory.newCameraPosition(posicao.build()), if (rapido) 900 else 500)
+    /**
+     * Mantém a pessoa à vista. Primeiro leva o mapa até ela; depois ele corre em velocidade constante até a leitura seguinte do GPS,
+     * um pouco além do tempo entre duas, para não parar no meio. A seta fica parada na tela e parece deslizar pela rua.
+     */
+    fun acompanhar(lugar: Lugar, zoom: Double, rumo: Double? = null, inclinacao: Double = 0.0, andando: Boolean = false) = fazer { m ->
+        val agora = SystemClock.elapsedRealtime()
+        if (ida != null && agora - ultima < 3 * TEMPO_DA_IDA) return@fazer
+        val tamanho = IntSize(m.width.toInt(), m.height.toInt())
+        val ponto = pontoDaPessoa(tamanho.width, tamanho.height, coberto ?: Coberto(0, 0), densidade, andando)
+        val presa = pessoa == ponto && quadro == tamanho
+        val tempo = if (presa) ((agora - ultima) * 11 / 10).coerceIn(1_100, 2_500).toInt() else TEMPO_DA_IDA
+        ultima = agora
+        val posicao = CameraPosition.Builder(m.cameraPosition).target(LatLng(lugar.latitude, lugar.longitude)).zoom(zoom).tilt(inclinacao).padding(folgaPara(ponto, tamanho.width, tamanho.height))
+        rumo?.let { posicao.bearing(it) }
+        val movimento = CameraUpdateFactory.newCameraPosition(posicao.build())
+        if (presa) return@fazer m.easeCamera(movimento, tempo, false)
+        val esta = Any(); ida = esta; pessoa = null; quadro = tamanho
+        m.easeCamera(movimento, tempo, true, object : MapLibreMap.CancelableCallback {
+            override fun onCancel() { if (ida === esta) ida = null }
+            override fun onFinish() { if (ida === esta) { ida = null; pessoa = ponto } }
+        })
     }
+
+    /** O mapa vai mostrar outra coisa, ou a pessoa mexeu nele: quem a desenha volta a ser o mapa. */
+    fun soltar() { ida = null; pessoa = null }
 
     /** Mostra todos os pontos na parte do mapa que os cartões deixam livre, com o norte para cima. */
     fun enquadrar(pontos: List<Lugar>) = fazer { m ->
         if (pontos.isEmpty()) return@fazer
+        soltar()
         val folga = folgas(m.height.toInt(), coberto ?: Coberto(0, 0), densidade)
         if (pontos.distinct().size < 2) return@fazer centrar(m, pontos.first(), 15.0, folga)
         val caixa = LatLngBounds.Builder().apply { pontos.forEach { include(LatLng(it.latitude, it.longitude)) } }
@@ -90,16 +142,23 @@ class ControleDoMapa(private val densidade: Float) {
     }
 
     /** O lugar fica no meio da parte livre, e não atrás do cartão que fala dele. */
-    private fun centrar(m: MapLibreMap, lugar: Lugar, zoom: Double, folga: IntArray) {
-        val metrosPorPixel = m.projection.getMetersPerPixelAtLatitude(lugar.latitude) * 2.0.pow(m.cameraPosition.zoom - zoom)
-        val desvio = (folga[3] - folga[1]) / 2 * metrosPorPixel / METROS_POR_GRAU
-        m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder().target(LatLng((lugar.latitude - desvio).coerceIn(-85.0, 85.0), lugar.longitude)).zoom(zoom).bearing(0.0).tilt(0.0).build()), 500)
-    }
+    private fun centrar(m: MapLibreMap, lugar: Lugar, zoom: Double, folga: IntArray) = m.easeCamera(
+        CameraUpdateFactory.newCameraPosition(
+            CameraPosition.Builder().target(LatLng(lugar.latitude, lugar.longitude)).zoom(zoom).bearing(0.0).tilt(0.0).padding(folga[0].toDouble(), folga[1].toDouble(), folga[2].toDouble(), folga[3].toDouble()).build(),
+        ), 500,
+    )
 
-    fun norte() = fazer { m -> m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(0.0).tilt(0.0).build()), 400) }
+    fun norte() = fazer { m -> soltar(); m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(0.0).tilt(0.0).build()), 400) }
 
-    private companion object { const val METROS_POR_GRAU = 111_320.0 }
+    private companion object { const val TEMPO_DA_IDA = 700 }
 }
+
+/** A pessoa por cima do mapa, no [ponto] que ele deixa parado. [rumo] é em relação ao alto da tela; deitada no chão como o mapa quando ele está inclinado. */
+@Composable
+internal fun PessoaParada(figura: Bitmap, ponto: IntOffset, rumo: Float = 0f, inclinacao: Double = 0.0) = Image(
+    remember(figura) { figura.asImageBitmap() }, stringResource(R.string.mapa_voce),
+    Modifier.offset { ponto - IntOffset(figura.width / 2, figura.height / 2) }.graphicsLayer { scaleY = cos(Math.toRadians(inclinacao)).toFloat() }.graphicsLayer { rotationZ = rumo },
+)
 
 /** O traço em andamento: [terminou] quando a caneta sai da tela. */
 fun interface AoRiscar { operator fun invoke(pontos: List<Lugar>, terminou: Boolean) }
@@ -266,6 +325,11 @@ fun MapaDesenhado(
             if (iniciado) visao.onStop()
             visao.onDestroy()
         }
+    }
+    // Acompanhando a pessoa, o mapa corre sem parar: 60 quadros por segundo bastam e poupam bateria. No toque, o Android volta sozinho ao máximo.
+    LaunchedEffect(controle.pessoa != null) {
+        val folha = (moldura.visao.renderView as? SurfaceView)?.holder?.surface?.takeIf { it.isValid } ?: return@LaunchedEffect
+        if (controle.pessoa != null) folha.setFrameRate(60f, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT) else folha.clearFrameRate()
     }
     AndroidView({ moldura }, modifier) {
         it.desenhando = desenho.ligado; it.comDedo = desenho.comDedo; it.aoRiscar = desenho.aoRiscar

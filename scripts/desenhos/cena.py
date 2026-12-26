@@ -167,14 +167,16 @@ def montar():
                  (366, 152, 62, 12.5, [(-1, 0.40, 0.38, 17.5, 0.78), (1, 0.56, 0.26, 15.5, 0.74)]), (331, 156, 27, 8.0, []), (152, 156, 21, 7.0, [])):
         c, f = mandacaru(*args)
         corpos.append(c); flores += f
-    halo = unary_union([c.buffer(2.4, join_style='mitre') for c in corpos])
-    ceu = unary_union([Polygon(MORROS).buffer(2.2), halo])
+    # As camadas andam em passos diferentes, e a serra e o chão esticam em tela larga. Por isso nenhuma é recortada pela da frente:
+    # cada uma leva por baixo a própria silhueta, um pouco maior, na cor do papel, que tapa o que ficou atrás e deixa a linha clara em volta.
+    chapado = unary_union([Polygon(g.exterior) for g in getattr(perto, 'geoms', [perto])])
     camadas = dict(
-        sol=sol(262, 74, 24).difference(ceu), lua=lua(262, 60, 20).difference(ceu),
+        sol=sol(262, 74, 24), lua=lua(262, 60, 20),
         aves=unary_union([ave(176, 58, 0.82), ave(198, 72, 0.6), ave(150, 76, 0.5, -1)]),
-        # A serra acaba atrás do chão: abaixo dele, só papel.
-        longe=longe.difference(halo).difference(perto.buffer(1.8)).difference(box(-10, 160, L + 10, A + 20)),
-        chao=perto.difference(unary_union([c.buffer(1.6) for c in corpos])),
+        papel_longe=Polygon(MORROS).buffer(2.2), longe=longe,
+        # Do chão para baixo, só papel: a serra que desce ao rolar acaba atrás dele.
+        papel_chao=unary_union([chapado.buffer(1.8), box(-10, 160, L + 10, A + 20)]), chao=perto,
+        papel_mandacarus=unary_union([unary_union([c.buffer(2.4, join_style='mitre') for c in corpos]).difference(chapado), *[c.buffer(1.6) for c in corpos]]),
         mandacarus=unary_union(corpos), flores=unary_union([flor(x, y, max(3.6, g * 0.42)) for x, y, g in flores]),
     )
     return {k: v.intersection(limite) for k, v in camadas.items()}

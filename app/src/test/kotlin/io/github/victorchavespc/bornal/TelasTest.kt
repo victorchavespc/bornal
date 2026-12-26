@@ -1,13 +1,20 @@
 package io.github.victorchavespc.bornal
 
+import android.graphics.Insets
+import android.view.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,6 +44,9 @@ import io.github.victorchavespc.bornal.ui.TelaNotas
 import io.github.victorchavespc.bornal.ui.TelaPreparar
 import io.github.victorchavespc.bornal.ui.TelaVelocidade
 import io.github.victorchavespc.bornal.ui.comTelefoneInteiro
+import java.io.File
+import javax.imageio.ImageIO
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -74,6 +84,30 @@ class TelasTest {
     @Test fun prepararMeioFeito() = mostrar("preparar-meio") { TelaPreparar(true, false, {}, {}, {}) }
 
     @Test fun inicioEmDia() = mostrar("inicio") { TelaInicio(inicio, AcoesInicio()) }
+
+    /** Ao rolar, a serra anda por trás dos mandacarus: o recorte deles na serra não pode aparecer fora do lugar. */
+    @Test fun inicioRolado() {
+        vitrine.mostrar(Aparencia.AUTOMATICA) { TelaInicio(inicio, AcoesInicio()) }
+        regra.onAllNodes(hasScrollAction()).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 230f) }
+        regra.onRoot().captureRoboImage("build/telas/inicio-rolado.png")
+    }
+
+    /** Com o cartão vermelho por trás da hora e da bateria, o véu devolve a cor do fundo a elas. */
+    @Test fun inicioRoladoDeixaLerAHora() {
+        vitrine.mostrar(Aparencia.AUTOMATICA) { TelaInicio(inicio, AcoesInicio()) }
+        val vista = (regra.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
+        regra.runOnUiThread { vista.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.statusBars(), Insets.of(0, 110, 0, 0)).build()) }
+        regra.onAllNodes(hasScrollAction()).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 700f) }
+        val arquivo = File("build/telas/inicio-com-hora.png")
+        regra.onRoot().captureRoboImage(arquivo.path)
+        val foto = ImageIO.read(arquivo)
+        /** A maior diferença entre a cor daquela altura e a do fundo, de 0 a 255. */
+        fun longeDoFundo(y: Int) = foto.getRGB(foto.width / 2, y).let { cor -> listOf(16, 8, 0).maxOf { abs((cor shr it and 255) - (0xF6F0E3 shr it and 255)) } }
+        assertTrue("fundo atrás da hora", (0..70).all { longeDoFundo(it) <= 12 })
+        assertTrue("o cartão precisa estar passando por ali", longeDoFundo(195) > 40)
+    }
+
+    @Test @Config(qualifiers = "w832dp-h384dp-land-450dpi") fun inicioDeitado() = mostrar("inicio-deitado", escuro = false) { TelaInicio(inicio, AcoesInicio()) }
 
     @Test fun inicioClaroComTudo() = mostrar("inicio-claro", escuro = false) {
         TelaInicio(inicio.copy(novidades = listOf("Primeira novidade.", "Segunda novidade."), haCopia = true, senhaErrada = true, atualizacao = EstadoAtualizacao.Pronta("0.2.0")), AcoesInicio())

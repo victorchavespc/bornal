@@ -157,6 +157,7 @@
     <string name="mapa_aproxime">Aproxime o mapa para ver os lugares</string>
     <string name="mapa_norte">Voltar o norte para cima</string>
     <string name="mapa_posicao">Minha posição</string>
+    <string name="mapa_voce">Você está aqui</string>
     <string name="mapa_satelite">Ver foto de satélite</string>
     <string name="mapa_sem_satelite">Tirar a foto de satélite</string>
     <string name="mapa_ponto">Ponto no mapa</string>

@@ -82,7 +82,7 @@ import kotlinx.coroutines.withContext
 /** Moldura das telas que cuidam da própria rolagem. */
 @Composable
 fun TelaLivre(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}, rodape: (@Composable ColumnScope.() -> Unit)? = null, conteudo: @Composable () -> Unit) =
-    Moldura(titulo, aoVoltar, acoes, rodape = rodape) { Box(if (rodape == null) Modifier.fillMaxSize().navigationBarsPadding() else Modifier.fillMaxSize()) { conteudo() } }
+    Moldura(titulo, aoVoltar, acoes, rodape = rodape, botoesAoLado = false) { Box(if (rodape == null) Modifier.fillMaxSize().navigationBarsPadding() else Modifier.fillMaxSize()) { conteudo() } }
 
 /** Procurar dentro do que está aberto: embaixo, logo acima do teclado. [achados] já escrito; nulo enquanto não há busca. */
 @Composable

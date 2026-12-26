@@ -1,7 +1,6 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.content.Context
-import android.text.format.Formatter
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
@@ -106,10 +105,12 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -135,13 +136,25 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
+import java.text.DecimalFormatSymbols
 import kotlin.math.ceil
+import kotlin.math.roundToLong
 
 /** Quanto a barra de abas cobre do pé da tela. Zero nas telas de dentro, que não têm barra. */
 val LocalEspacoDaBarra = compositionLocalOf { 0.dp }
 
 /** Em tela larga ou deitada, a linha de leitura para aqui. */
 val LARGURA_MAXIMA = 640.dp
+
+/** A coluna dos botões com o celular deitado. */
+private val LARGURA_DO_LADO = 296.dp
+
+/** Celular deitado: sobra largura e falta altura. */
+@Composable
+fun telaBaixa(): Boolean = LocalWindowInfo.current.containerDpSize.let { it.height < 480.dp && it.width >= 600.dp }
+
+/** Verdadeiro para os botões que estão na coluna do lado, onde dois não cabem um junto do outro. */
+val LocalNaColuna = compositionLocalOf { false }
 
 /**
  * Moldura comum. Tela de aba: título grande parado no alto. Tela de dentro: o botão de voltar em cima e o título grande junto do conteúdo;
@@ -153,13 +166,16 @@ fun Tela(
     aoVoltar: (() -> Unit)? = null,
     acoes: @Composable RowScope.() -> Unit = {},
     rodape: (@Composable ColumnScope.() -> Unit)? = null,
+    botoesAoLado: Boolean = true,
     conteudo: @Composable ColumnScope.() -> Unit,
 ) {
     val rolagem = rememberScrollState()
-    Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape) {
+    // Deitado, a altura é toda do conteúdo: o título fica só na barra.
+    val grande = aoVoltar != null && !telaBaixa()
+    Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape, botoesAoLado, grande) {
         Column(Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta) else Modifier).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (aoVoltar != null) TituloGrande(titulo)
+                if (grande) TituloGrande(titulo)
                 conteudo()
             }
             FimDaTela(rodape == null)
@@ -179,14 +195,17 @@ fun TelaLista(
     /** Falso quando a própria lista já começa com um título maior. */
     grande: Boolean = true,
     conteudo: LazyListScope.() -> Unit,
-) = Moldura(titulo, aoVoltar, acoes, { if (estado.firstVisibleItemIndex > 0) Float.MAX_VALUE else estado.firstVisibleItemScrollOffset.toFloat() }, rodape) {
-    LazyColumn(
-        Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, estado::resta) else Modifier), estado, horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(entre),
-    ) {
-        if (aoVoltar != null && grande) item(contentType = "titulo") { NaLargura(Modifier.padding(bottom = (12.dp - entre).coerceAtLeast(0.dp))) { TituloGrande(titulo) } }
-        conteudo()
-        item(contentType = "fim") { FimDaTela(rodape == null) }
+) {
+    val comTitulo = aoVoltar != null && grande && !telaBaixa()
+    Moldura(titulo, aoVoltar, acoes, { if (estado.firstVisibleItemIndex > 0) Float.MAX_VALUE else estado.firstVisibleItemScrollOffset.toFloat() }, rodape, comTitulo = comTitulo || !grande) {
+        LazyColumn(
+            Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, estado::resta) else Modifier), estado, horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(entre),
+        ) {
+            if (comTitulo) item(contentType = "titulo") { NaLargura(Modifier.padding(bottom = (12.dp - entre).coerceAtLeast(0.dp))) { TituloGrande(titulo) } }
+            conteudo()
+            item(contentType = "fim") { FimDaTela(rodape == null) }
+        }
     }
 }
 
@@ -212,11 +231,14 @@ fun LazyListScope.parte(@StringRes titulo: Int) = item(contentType = "parte") { 
 fun NaLargura(modifier: Modifier = Modifier, conteudo: @Composable ColumnScope.() -> Unit) =
     Column(modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), content = conteudo)
 
-/** Só a moldura: cada tela decide como o miolo rola. Sem [rolado], o título fica pequeno e sempre no alto. */
+/**
+ * Só a moldura: cada tela decide como o miolo rola. [comTitulo] diz que o miolo já traz um título grande: o do alto só aparece quando aquele sai de vista.
+ * Com o celular deitado, os botões do [rodape] vão para o lado; com [botoesAoLado] falso ficam embaixo, como todo campo de escrever.
+ */
 @Composable
 fun Moldura(
     titulo: String, aoVoltar: (() -> Unit)?, acoes: @Composable RowScope.() -> Unit = {}, rolado: (() -> Float)? = null,
-    rodape: (@Composable ColumnScope.() -> Unit)? = null, corpo: @Composable () -> Unit,
+    rodape: (@Composable ColumnScope.() -> Unit)? = null, botoesAoLado: Boolean = true, comTitulo: Boolean = rolado != null, corpo: @Composable () -> Unit,
 ) {
     val barra = LocalEspacoDaBarra.current
     val fundo = MaterialTheme.colorScheme.background
@@ -224,23 +246,39 @@ fun Moldura(
     val passagem = LocalPassagemDaCapa.current
     Surface(Modifier.fillMaxSize().then(passagem?.fundo(fundo) ?: Modifier), color = if (passagem == null) fundo else Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
-            Alto(titulo, aoVoltar, passagem?.resto() ?: Modifier, rolado, acoes)
+            Alto(titulo, aoVoltar, passagem?.resto() ?: Modifier, rolado, comTitulo, acoes)
             // O teclado empurra o rodapé; sem teclado, ele fica acima da barra de abas.
             val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = barra)))
-            Column(Modifier.weight(1f).fillMaxWidth().then(if (rodape != null) Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)) else Modifier.imePadding()), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.weight(1f).fillMaxWidth()) { corpo() }
-                if (rodape != null) Column(
-                    Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp), content = rodape,
-                )
-            }
+            CorpoEBotoes(Modifier.weight(1f).fillMaxWidth().then(if (rodape != null) Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)) else Modifier.imePadding()), botoesAoLado && telaBaixa(), rodape, corpo)
         }
+    }
+}
+
+/** Uma peça só, com os botões embaixo ou ao lado: girar o celular muda o lugar das coisas, mas não refaz a tela nem perde o que estava em curso. */
+@Composable
+private fun CorpoEBotoes(modifier: Modifier, aoLado: Boolean, botoes: (@Composable ColumnScope.() -> Unit)?, corpo: @Composable () -> Unit) = Layout(
+    {
+        Box(propagateMinConstraints = true) { corpo() }
+        if (botoes != null) Column(
+            (if (aoLado) Modifier.verticalScroll(rememberScrollState()).padding(end = 16.dp) else Modifier.padding(horizontal = 16.dp)).padding(top = 10.dp, bottom = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) { CompositionLocalProvider(LocalNaColuna provides aoLado) { botoes() } }
+    }, modifier,
+) { pecas, limites ->
+    val (largura, altura) = limites.maxWidth to limites.maxHeight
+    val doLado = aoLado && pecas.size > 1
+    val larguraDosBotoes = if (doLado) LARGURA_DO_LADO.roundToPx() else minOf(largura, LARGURA_MAXIMA.roundToPx())
+    val pe = pecas.getOrNull(1)?.measure(Constraints(larguraDosBotoes, larguraDosBotoes, 0, altura))
+    val miolo = pecas[0].measure(Constraints.fixed(if (doLado) largura - larguraDosBotoes else largura, if (doLado || pe == null) altura else (altura - pe.height).coerceAtLeast(0)))
+    layout(largura, altura) {
+        miolo.place(0, 0)
+        pe?.place(if (doLado) largura - larguraDosBotoes else (largura - larguraDosBotoes) / 2, altura - pe.height)
     }
 }
 
 /** O alto de toda tela. [rolado] é lido só na hora de desenhar: rolar não refaz nada. */
 @Composable
-fun Alto(titulo: String, aoVoltar: (() -> Unit)?, modifier: Modifier = Modifier, rolado: (() -> Float)? = null, acoes: @Composable RowScope.() -> Unit = {}) {
+fun Alto(titulo: String, aoVoltar: (() -> Unit)?, modifier: Modifier = Modifier, rolado: (() -> Float)? = null, comTitulo: Boolean = rolado != null, acoes: @Composable RowScope.() -> Unit = {}) {
     val quanto = rolado ?: { Float.MAX_VALUE }
     val linha = MaterialTheme.colorScheme.outlineVariant
     Row(
@@ -257,13 +295,13 @@ fun Alto(titulo: String, aoVoltar: (() -> Unit)?, modifier: Modifier = Modifier,
             // Quando há título grande no conteúdo, este é só para os olhos: o leitor de tela já anuncia o outro.
             Text(
                 titulo, style = (if (enorme) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge).run { copy(lineHeight = fontSize * 1.12f) }, maxLines = if (enorme) 3 else 2, overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f).padding(horizontal = 12.dp).then(if (rolado == null) Modifier.semantics { heading() } else Modifier.clearAndSetSemantics { }).graphicsLayer {
-                    val parte = ((quanto() - 30.dp.toPx()) / 30.dp.toPx()).coerceIn(0f, 1f)
+                modifier = Modifier.weight(1f).padding(horizontal = 12.dp).then(if (comTitulo) Modifier.clearAndSetSemantics { } else Modifier.semantics { heading() }).graphicsLayer {
+                    val parte = if (comTitulo) ((quanto() - 30.dp.toPx()) / 30.dp.toPx()).coerceIn(0f, 1f) else 1f
                     alpha = parte; translationY = (1f - parte) * 10.dp.toPx()
                 },
             )
         }
-        acoes()
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), content = acoes)
     }
 }
 
@@ -434,10 +472,10 @@ fun BotaoContorno(texto: String, perigo: Boolean = false, @DrawableRes icone: In
     ) { ComIcone(texto, icone) }
 }
 
-/** Botões lado a lado, todos da altura do maior. Com letra muito grande, um embaixo do outro: palavra comprida não caberia em meia tela. */
+/** Botões lado a lado, todos da altura do maior. Com letra muito grande ou na coluna estreita, um embaixo do outro: palavra comprida não caberia na metade. */
 @Composable
 fun LadoALado(vararg botoes: (@Composable () -> Unit)?) {
-    if (LocalDensity.current.fontScale >= 1.6f) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { botoes.filterNotNull().forEach { it() } }
+    if (LocalNaColuna.current || LocalDensity.current.fontScale >= 1.6f) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { botoes.filterNotNull().forEach { it() } }
     else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         botoes.filterNotNull().forEach { botao -> Box(Modifier.weight(1f).fillMaxHeight(), propagateMinConstraints = true) { botao() } }
     }
@@ -794,4 +832,15 @@ fun Campo(
 fun CampoSenha(valor: String, rotulo: String, erro: String? = null, naPergunta: Boolean = false, aoMudar: (String) -> Unit) =
     Campo(valor, aoMudar, rotulo = rotulo, apoio = erro, erro = erro != null, teclas = KeyboardOptions(keyboardType = KeyboardType.Password), escondido = true, naPergunta = naPergunta)
 
-fun Context.tamanhoLegivel(bytes: Long): String = Formatter.formatShortFileSize(this, bytes)
+private val UNIDADES = listOf("B", "kB", "MB", "GB", "TB")
+
+/** Tamanho curto de arquivo, como "5,4 MB". Sai igual ao do Android, que monta um formatador novo a cada chamada e pesava em cada linha de lista. */
+fun Context.tamanhoLegivel(bytes: Long): String {
+    var valor = bytes.toDouble(); var unidade = 0
+    while (valor > 900 && unidade < UNIDADES.lastIndex) { valor /= 1000; unidade++ }
+    val casas = if (unidade == 0 || valor >= 10) 0 else if (valor < 1) 2 else 1
+    var inteiro = valor; repeat(casas) { inteiro *= 10 }
+    val numero = inteiro.roundToLong().toString()
+    val virgula = DecimalFormatSymbols.getInstance(resources.configuration.locales[0]).decimalSeparator
+    return (if (casas == 0) numero else numero.padStart(casas + 1, '0').let { it.dropLast(casas) + virgula + it.takeLast(casas) }) + " " + UNIDADES[unidade]
+}

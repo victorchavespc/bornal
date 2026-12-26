@@ -20,6 +20,7 @@ import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import java.io.File
 import java.io.OutputStream
+import java.util.Locale
 import java.util.regex.Pattern
 import kotlin.math.abs
 
@@ -239,6 +240,26 @@ class Robo {
         aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
     }
 
+    private val custos = linkedMapOf<String, MutableList<Pair<Long, Long>>>()
+
+    /** Faz o gesto e guarda quanto cada quadro dele custou: primeiro o trabalho do app, depois o de pintar, pela tabela do próprio Android. */
+    fun medirQuadros(nome: String, gesto: () -> Unit) {
+        val comeco = System.nanoTime()
+        gesto()
+        val tabela = aparelho.executeShellCommand("dumpsys gfxinfo $PACOTE framestats").lines().map { it.trim().split(',') }
+        val titulo = tabela.firstOrNull { it.first() == "Flags" } ?: return
+        val (marcado, entrada, naFila, comecou, acabou) = listOf("IntendedVsync", "HandleInputStart", "SyncQueued", "SyncStart", "FrameCompleted").map(titulo::indexOf)
+        if (minOf(marcado, entrada, naFila, comecou) < 0 || acabou < 0) return
+        custos.getOrPut(nome) { mutableListOf() } += tabela.filter { it.size > acabou && it.first().toLongOrNull() != null }.map { linha -> linha.map { it.toLongOrNull() ?: 0 } }
+            .filter { it[marcado] in comeco..Long.MAX_VALUE / 2 && it[acabou] > it[comecou] }.map { it[naFila] - it[entrada] to it[acabou] - it[comecou] }
+    }
+
+    /** No fim, para o registro ainda estar lá quando emulador.sh o ler. */
+    fun dizerMedidas() = custos.filterValues { it.isNotEmpty() }.forEach { (nome, quadros) ->
+        fun meio(valores: List<Long>) = "%.1f ms".format(Locale.ROOT, valores.sorted()[valores.size / 2] / 1e6)
+        Log.i("Medida", "$nome, ${quadros.size} quadros: app ${meio(quadros.map { it.first })}, pintura ${meio(quadros.map { it.second })}")
+    }
+
     fun voltar() {
         esperarOFoco()
         aparelho.pressBack()
@@ -425,12 +446,12 @@ class Robo {
         return null
     }
 
-    /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o pé da tela. */
+    /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */
     private fun altoDaBarra(): Int = try {
         aparelho.findObjects(By.pkg(PACOTE).text(ABAS.last())).map { it.visibleBounds.top }.filter { it > aparelho.displayHeight * 3 / 4 }.maxOrNull()
     } catch (_: StaleObjectException) {
         null
-    } ?: aparelho.displayHeight
+    } ?: (aparelho.displayHeight - FAIXA_DE_GESTOS * contexto.resources.displayMetrics.density).toInt()
 
     private fun UiObject2.atrasDe(barra: Int): Boolean = try {
         visibleCenter.y >= barra && text !in ABAS
@@ -438,14 +459,17 @@ class Robo {
         true
     }
 
+    /** O botão apagado também conta como "clicável" para o Android, mas o toque nele se perde: espera acender. */
     private fun UiObject2.aceitaToque(): Boolean = try {
-        generateSequence(this) { it.parent }.any { it.isClickable }
+        generateSequence(this) { it.parent }.firstOrNull { it.isClickable }?.isEnabled == true
     } catch (_: StaleObjectException) {
         false
     }
 
     private companion object {
         const val ESPERA = 5_000L
+        /** Em dp, com folga. */
+        const val FAIXA_DE_GESTOS = 32
         val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */
         val DO_APP = Regex(Regex.escape(PACOTE) + "(?![.\\w])")

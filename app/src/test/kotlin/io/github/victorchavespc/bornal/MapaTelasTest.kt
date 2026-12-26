@@ -2,11 +2,14 @@ package io.github.victorchavespc.bornal
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
@@ -23,6 +26,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -31,6 +35,7 @@ import io.github.victorchavespc.bornal.biblioteca.Situacao
 import io.github.victorchavespc.bornal.dados.Guardado
 import io.github.victorchavespc.bornal.dados.Marcador
 import io.github.victorchavespc.bornal.dados.TrilhaGuardada
+import io.github.victorchavespc.bornal.ferramentas.Localizacao
 import io.github.victorchavespc.bornal.mapa.DadosDosLugares
 import io.github.victorchavespc.bornal.mapa.EstadoDaLista
 import io.github.victorchavespc.bornal.mapa.LugarNoMapa
@@ -48,6 +53,7 @@ import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.Manobra
+import io.github.victorchavespc.bornal.nucleo.Navegacao
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PontoDeTrilha
 import io.github.victorchavespc.bornal.nucleo.RotaImpossivel
@@ -67,11 +73,16 @@ import io.github.victorchavespc.bornal.ui.DadosMapa
 import io.github.victorchavespc.bornal.ui.DadosPerto
 import io.github.victorchavespc.bornal.ui.Desenho
 import io.github.victorchavespc.bornal.ui.Partida
+import io.github.victorchavespc.bornal.ui.PessoaParada
 import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
 import io.github.victorchavespc.bornal.ui.TelaMapa
 import io.github.victorchavespc.bornal.ui.TelaMeusLugares
 import io.github.victorchavespc.bornal.ui.TelaPerto
+import io.github.victorchavespc.bornal.ui.folgaPara
 import io.github.victorchavespc.bornal.ui.folgas
+import io.github.victorchavespc.bornal.ui.lembrarFiguras
+import io.github.victorchavespc.bornal.ui.pontoDaPessoa
+import io.github.victorchavespc.bornal.ui.zoomAndando
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -144,6 +155,66 @@ class MapaTelasTest {
         listOf("Baixar mapas", "Desenhar no mapa", "Marcadores e trilhas", "Minha posição").forEach {
             regra.onNodeWithContentDescription(it).assertIsDisplayed().assertHeightIsAtLeast(24.dp)
         }
+    }
+
+    @Test @Config(qualifiers = "pt-rBR-w832dp-h384dp-land-450dpi") fun lugarComOCelularDeitado() = mapa("deitado-lugar", DadosMapa(escolhido = hospital, posicao = aqui))
+
+    /** Guiando: a pessoa parada na tela, a manobra e o painel. Devolve onde a pessoa ficou e o que os cartões cobrem. */
+    private fun guiando(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA): Pair<Rect, Coberto> {
+        var coberto by mutableStateOf<Coberto?>(null)
+        val passo = Navegacao(rota).andar(pontos[0], 5.0)
+        mostrar(nome, aparencia) {
+            BoxWithConstraints {
+                TelaMapa(DadosMapa(viagem = viagem.copy(andando = true, andamento = passo), satelite = false), AcoesMapa(aoCobrir = { coberto = it })) { modifier ->
+                    Box(modifier.background(if (aparencia == Aparencia.AUTOMATICA) Color(0xFFE3EAD2) else Color(0xFF1B211B)))
+                    coberto?.let { PessoaParada(lembrarFiguras().getValue("pessoa-seta"), pontoDaPessoa(constraints.maxWidth, constraints.maxHeight, it, LocalDensity.current.density, true), inclinacao = 45.0) }
+                }
+            }
+        }
+        return regra.onNodeWithContentDescription("Você está aqui").fetchSemanticsNode().boundsInRoot to coberto!!
+    }
+
+    /** A seta fica perto do pé da tela, com o caminho pela frente, e nenhum cartão a tapa. */
+    @Test fun aPessoaFicaPertoDoPeComOCaminhoPelaFrente() {
+        val (pessoa, coberto) = guiando("guiando")
+        val tela = regra.onRoot().fetchSemanticsNode().boundsInRoot
+        val painel = regra.onNodeWithText("Parar").fetchSemanticsNode().boundsInRoot
+        assertTrue("pessoa em $pessoa, painel em $painel, $coberto", pessoa.center.y > tela.height * 0.6f && pessoa.bottom < tela.height - coberto.baixo && pessoa.top > coberto.alto)
+        assertEquals(tela.center.x, pessoa.center.x, 2f)
+    }
+
+    /** No suporte do carro: a manobra e a chegada à esquerda, e o mapa livre do alto ao pé à direita, com a pessoa no meio dele. */
+    @Test @Config(qualifiers = "pt-rBR-w832dp-h384dp-land-450dpi") fun navegandoComOCelularDeitado() {
+        val (pessoa, coberto) = guiando("deitado-navegando")
+        val tela = regra.onRoot().fetchSemanticsNode().boundsInRoot
+        val painel = regra.onNodeWithText("Parar").fetchSemanticsNode().boundsInRoot
+        assertTrue("$coberto, painel até ${painel.right}", coberto.alto == 0 && coberto.baixo == 0 && coberto.esquerda in painel.right.toInt()..painel.right.toInt() + 120)
+        assertEquals((coberto.esquerda + tela.width) / 2, pessoa.center.x, 2f)
+        assertTrue("pessoa em $pessoa", pessoa.center.y > tela.height * 0.6f && pessoa.bottom < tela.height)
+    }
+
+    /** A folga pedida à câmera põe o alvo dela exatamente no ponto em que a tela desenha a pessoa: um desencontro faria a seta andar fora da rua. */
+    @Test fun aCameraMiraNoMesmoPontoEmQueAPessoaEDesenhada() {
+        for (tamanho in listOf(IntSize(1080, 2340), IntSize(2340, 1080))) for (coberto in listOf(Coberto(0, 0), Coberto(420, 380), Coberto(900, 1100), Coberto(0, 0, 1100))) for (andando in listOf(false, true)) {
+            val ponto = pontoDaPessoa(tamanho.width, tamanho.height, coberto, 2.8125f, andando)
+            val (esquerda, alto, direita, baixo) = folgaPara(ponto, tamanho.width, tamanho.height).toList()
+            assertEquals("$tamanho $coberto", ponto.x.toDouble(), (esquerda + tamanho.width - direita) / 2, 0.01)
+            assertEquals("$tamanho $coberto", ponto.y.toDouble(), (alto + tamanho.height - baixo) / 2, 0.01)
+            assertTrue("$tamanho $coberto", listOf(esquerda, alto, direita, baixo).all { it >= 0 })
+        }
+        // A faixa do alto muda de altura a cada manobra, e a pessoa não balança com ela.
+        assertEquals(pontoDaPessoa(1080, 2340, Coberto(300, 380), 2.8f, true), pontoDaPessoa(1080, 2340, Coberto(520, 380), 2.8f, true))
+        // Deitado, o caminho inteiro cabe à direita dos cartões.
+        assertArrayEquals(intArrayOf(1100 + 182, 126, 266, 182), folgas(1080, Coberto(0, 0, 1100), 3.5f))
+    }
+
+    /** O mapa se afasta aos poucos com a velocidade, sem degraus que o fariam ir e voltar. */
+    @Test fun oMapaSeAfastaAosPoucosComAVelocidade() {
+        fun zoom(velocidade: Float) = zoomAndando(viagem, Localizacao.Posicao(aqui, null, 5f, 0, velocidade))
+        val zooms = (0..40).map { zoom(it.toFloat()) }
+        zooms.zipWithNext { a, b -> assertTrue("$a e $b", b <= a && a - b < 0.1) }
+        assertTrue("${zooms.first()} a ${zooms.last()}", zooms.first() > 16.5 && zooms.last() in 14.0..15.0)
+        assertEquals(17.0, zoomAndando(viagem.copy(transporte = Transporte.PE), null), 0.0)
     }
 
     @Test fun buscaSemResultadoOfereceOutrosMapas() {

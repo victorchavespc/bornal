@@ -43,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -52,10 +53,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -141,7 +146,7 @@ fun TelaInicio(dados: DadosInicio, acoes: AcoesInicio) {
     LaunchedEffect(teclado) { if (!teclado && consulta.isEmpty()) foco.clearFocus() }
     LaunchedEffect(procurando) { if (procurando) rolagem.animateScrollTo(0) }
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background, contentColor = MaterialTheme.colorScheme.onBackground) {
-        Column(Modifier.fillMaxSize().imePadding().verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().veuNoAlto(MaterialTheme.colorScheme.background) { rolagem.value.toFloat() }.imePadding().verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Paisagem(procurando, acoes.abrirAjustes) { rolagem.value.toFloat() }
             Column(
                 Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp),
@@ -156,13 +161,29 @@ fun TelaInicio(dados: DadosInicio, acoes: AcoesInicio) {
     }
 }
 
+/** A hora e a bateria continuam legíveis quando um cartão passa por trás delas. No alto da rolagem, o céu vai até a beira. */
+@Composable
+private fun Modifier.veuNoAlto(fundo: Color, rolado: () -> Float): Modifier {
+    val faixa = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    return drawWithCache {
+        val alto = faixa.toPx() * 1.5f
+        val veu = Brush.verticalGradient(0f to fundo, 0.6f to fundo.copy(alpha = 0.92f), 1f to fundo.copy(alpha = 0f), endY = alto)
+        onDrawWithContent { drawContent(); val parte = ((rolado() - 40.dp.toPx()) / 60.dp.toPx()).coerceIn(0f, 1f); if (parte > 0f && alto > 0f) drawRect(veu, Offset.Zero, Size(size.width, alto), alpha = parte) }
+    }
+}
+
 /** O alto do Início: o nome do app no céu do sertão. Durante a busca, só o nome, para sobrar tela. */
 @Composable
 private fun Paisagem(recolhida: Boolean, aoAjustes: () -> Unit, rolado: () -> Float) {
-    val altura by animateDpAsState(if (recolhida) 68.dp else 172.dp, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "paisagem")
+    val altura = animateDpAsState(if (recolhida) 68.dp else 172.dp, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "paisagem")
+    val aparece by remember { derivedStateOf { altura.value > 72.dp } }
     val alto = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    Box(Modifier.fillMaxWidth().padding(bottom = 10.dp).height(alto + altura.coerceAtLeast(60.dp))) {
-        if (altura > 72.dp) Cena(Modifier.graphicsLayer { alpha = ((altura - 72.dp) / 60.dp).coerceIn(0f, 1f) }, rolado)
+    // A altura é lida só na hora de medir: recolher a paisagem não refaz o que está nela.
+    Box(Modifier.fillMaxWidth().padding(bottom = 10.dp).layout { peca, limites ->
+        val agora = (alto + altura.value.coerceAtLeast(60.dp)).roundToPx()
+        peca.measure(limites.copy(minHeight = agora, maxHeight = agora)).run { layout(width, agora) { place(0, 0) } }
+    }) {
+        if (aparece) Cena(alto + 172.dp, Modifier.graphicsLayer { alpha = ((altura.value - 72.dp) / 60.dp).coerceIn(0f, 1f) }, rolado)
         Row(
             Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,

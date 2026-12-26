@@ -51,7 +51,7 @@
 
     <string name="pagina_bem_vindo">Você está lendo do celular de quem ligou o Farol, sem internet.</string>
     <string name="pagina_buscar">Buscar</string>
-    <string name="pagina_busca_dica">Busque: cobra, queimadura, água</string>
+    <string name="pagina_busca_dica">Cobra, queimadura…</string>
     <string name="pagina_nada">Nada encontrado para “%1$s”. Tente uma palavra só.</string>
     <string name="pagina_guias">Guias</string>
     <string name="pagina_livros">Livros</string>

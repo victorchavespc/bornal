@@ -11,12 +11,17 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.AppBornal
@@ -77,7 +82,10 @@ abstract class Janela : ComponentActivity() {
             val aparencia by servicos.ajustes.aparencia.collectAsStateWithLifecycle()
             val pane by servicos.pane.estado.collectAsStateWithLifecycle()
             LaunchedEffect(aparencia, pane.ligado, isSystemInDarkTheme()) { aplicar(aparencia, pane.ligado) }
-            CompositionLocalProvider(LocalBotoesDeVolume provides volume) { TemaBornal(aparencia) { Conteudo() } }
+            CompositionLocalProvider(LocalBotoesDeVolume provides volume) {
+                // O único fundo garantido da janela: o que nenhuma tela pinta, durante uma passagem ou antes de os dados chegarem, sai na cor certa.
+                TemaBornal(aparencia) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { Conteudo() } }
+            }
         }
     }
 
@@ -98,7 +106,8 @@ abstract class Janela : ComponentActivity() {
                 else -> UiModeManager.MODE_NIGHT_YES
             },
         )
-        window.setBackgroundDrawableResource(R.color.fundo_abertura)
+        // O fundo da janela só serve até o app pintar o dele. Depois, seria a tela inteira pintada à toa a cada quadro.
+        window.setBackgroundDrawable(null)
         window.attributes = window.attributes.apply {
             screenBrightness = when (aparencia) {
                 Aparencia.SOL_FORTE -> 1f

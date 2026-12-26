@@ -97,6 +97,7 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
             BotaoRedondo(R.drawable.ic_mandar, stringResource(R.string.perguntar_botao), habilitado = vale, cheio = true) { acoes.perguntar(dados.texto) }
         }
     },
+    botoesAoLado = false,
 ) {
     val conversa = dados.conversa
     if (conversa != null) { Respondida(conversa, dados, acoes); return@Tela }

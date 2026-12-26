@@ -1,16 +1,16 @@
 package io.github.victorchavespc.bornal.ui
 
+import android.content.res.Resources
+import android.util.LruCache
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,18 +24,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.VectorPath
+import androidx.compose.ui.graphics.vector.toPath
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Tema
 import java.time.LocalTime
@@ -92,10 +106,45 @@ fun Tema.gravura() = when (this) {
     Tema.PESSOAS -> R.drawable.gravura_pessoas
 }
 
+/**
+ * Os desenhos já pintados, cada um uma vez por tamanho, guardados com o app aberto. O jeito comum pinta tudo do zero a cada volta à tela,
+ * antes do primeiro quadro: só a paisagem do Início custava mais que um quadro inteiro a 120 Hz.
+ */
+private object Prontos {
+    private val guardados = object : LruCache<List<Any>, ImageBitmap>(24 * 1024) {
+        override fun sizeOf(chave: List<Any>, figura: ImageBitmap) = figura.width * figura.height / if (figura.config == ImageBitmapConfig.Alpha8) 1024 else 256
+    }
+
+    fun pegar(chave: List<Any>, tamanho: IntSize, tipo: ImageBitmapConfig, pintar: DrawScope.() -> Unit): ImageBitmap = (chave + tamanho).let { inteira ->
+        guardados[inteira] ?: ImageBitmap(tamanho.width.coerceAtLeast(1), tamanho.height.coerceAtLeast(1), tipo).also {
+            CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(it), tamanho.toSize(), pintar)
+            it.prepareToDraw(); guardados.put(inteira, it)
+        }
+    }
+
+    /** Só a forma: a cor entra na hora de mostrar. */
+    fun silhueta(recursos: Resources, @DrawableRes desenho: Int, tamanho: IntSize) = pegar(listOf(desenho), tamanho, ImageBitmapConfig.Alpha8) { desenhar(recursos, desenho, Color.Black) }
+}
+
+/** Pinta um desenho nosso, que é sempre feito de caminhos cheios. Sem [estica], ele guarda a proporção e encosta no canto direito de baixo. */
+private fun DrawScope.desenhar(recursos: Resources, @DrawableRes desenho: Int, cor: Color, estica: Boolean = false) {
+    val vetor = ImageVector.vectorResource(null, recursos, desenho)
+    val justa = minOf(size.width / vetor.viewportWidth, size.height / vetor.viewportHeight)
+    val (deLado, deAlto) = if (estica) size.width / vetor.viewportWidth to size.height / vetor.viewportHeight else justa to justa
+    withTransform({ translate(size.width - vetor.viewportWidth * deLado, size.height - vetor.viewportHeight * deAlto); scale(deLado, deAlto, Offset.Zero) }) {
+        for (forma in vetor.root) if (forma is VectorPath) drawPath(forma.pathData.toPath().apply { fillType = forma.pathFillType }, cor, forma.fillAlpha)
+    }
+}
+
 /** Uma gravura de cordel, só enfeite: o leitor de tela passa direto. */
 @Composable
-fun Gravura(@DrawableRes desenho: Int, cor: Color, tamanho: Dp, modifier: Modifier = Modifier) =
-    Image(painterResource(desenho), null, modifier.size(tamanho), colorFilter = ColorFilter.tint(cor))
+fun Gravura(@DrawableRes desenho: Int, cor: Color, tamanho: Dp, modifier: Modifier = Modifier) {
+    val recursos = LocalResources.current
+    Spacer(modifier.size(tamanho).drawWithCache {
+        val figura = Prontos.silhueta(recursos, desenho, size.toIntSize())
+        onDrawBehind { drawImage(figura, colorFilter = ColorFilter.tint(cor)) }
+    })
+}
 
 /** Ícone no quadradinho de papel da cor do assunto. */
 @Composable
@@ -106,9 +155,9 @@ fun Selo(@DrawableRes icone: Int, papel: Papel, lado: Dp = 44.dp) {
     }
 }
 
-private class CoresDaCena(val sol: Color, val lua: Color, val aves: Color, val longe: Color, val chao: Color, val mandacaru: Color, val flor: Color)
+internal class CoresDaCena(val sol: Color, val lua: Color, val aves: Color, val longe: Color, val chao: Color, val mandacaru: Color, val flor: Color)
 
-private fun coresDaCena(paleta: Paleta) = when (paleta) {
+internal fun coresDaCena(paleta: Paleta) = when (paleta) {
     Paleta.CLARA -> CoresDaCena(Color(0xFFC9862B), Color(0xFF17372A), Color(0xFF17372A), Color(0xFFA9C8B1), Color(0xFF1B5A41), Color(0xFF17372A), Color(0xFFC9862B))
     Paleta.ESCURA -> CoresDaCena(Color(0xFFE9B765), Color(0xFFF3E2B8), Color(0xFFF3EEDF), Color(0xFF1F4F3A), Color(0xFF2F7354), Color(0xFF93D8AC), Color(0xFFE9B765))
     Paleta.SOL -> CoresDaCena(Color.Black, Color.Black, Color.Black, Color(0xFFBDBDBD), Color.Black, Color.Black, Color.Black)
@@ -116,30 +165,39 @@ private fun coresDaCena(paleta: Paleta) = when (paleta) {
 }
 
 /**
- * O sertão do alto do Início: sol de dia, lua e estrelas de noite, pela hora do celular. Ao rolar, cada camada anda num passo, como paisagem vista da estrada.
+ * O sertão do alto do Início: sol de dia, lua e estrelas de noite, pela hora do celular. Ao rolar, cada figura anda num passo, como paisagem vista da estrada.
  * O astro nasce atrás da serra uma vez, quando o app abre; depois nada se mexe sozinho, para não gastar bateria. [rolado] é lido só na hora de desenhar.
+ * [cheia] é a altura com a paisagem toda aberta: enquanto ela se recolhe, as figuras são só cortadas, sem se pintarem de novo.
  */
 @Composable
-fun BoxScope.Cena(modifier: Modifier = Modifier, rolado: () -> Float) {
-    val cores = coresDaCena(LocalPaleta.current)
+fun BoxScope.Cena(cheia: Dp, modifier: Modifier = Modifier, rolado: () -> Float) {
+    val cores = coresDaCena(LocalPaleta.current); val papel = MaterialTheme.colorScheme.background
     val noite = remember { LocalTime.now().hour }.let { it < 6 || it >= 18 }
     val subida = remember { Animatable(if (jaNasceu) 0f else 1f) }
     LaunchedEffect(Unit) { jaNasceu = true; if (subida.value > 0f) subida.animateTo(0f, tween(1100, delayMillis = 150, easing = LinearOutSlowInEasing)) }
-    BoxWithConstraints(modifier.matchParentSize().clipToBounds(), contentAlignment = Alignment.BottomCenter) {
+    val recursos = LocalResources.current
+    Spacer(modifier.matchParentSize().clipToBounds().drawWithCache {
         // Em tela larga ou deitada, a serra estica e o resto fica no canto direito, do tamanho de sempre.
-        val altura = minOf(maxHeight, maxWidth * PROPORCAO)
-        val descida = with(LocalDensity.current) { altura.toPx() }
-        val astro = Modifier.graphicsLayer { translationY = rolado() * 0.62f + subida.value * descida * 0.7f; alpha = 1f - subida.value }
-        val quadro = Modifier.fillMaxWidth().height(altura)
-        if (noite) Camada(R.drawable.cena_lua, cores.lua, quadro.then(astro)) else {
-            Camada(R.drawable.cena_sol, cores.sol, quadro.then(astro))
-            Camada(R.drawable.cena_aves, cores.aves, quadro.graphicsLayer { translationY = rolado() * 0.5f })
+        val quadro = IntSize(size.width.roundToInt(), minOf(cheia.toPx(), size.width * PROPORCAO).roundToInt())
+        val astro = Prontos.silhueta(recursos, if (noite) R.drawable.cena_lua else R.drawable.cena_sol, quadro)
+        val aves = if (noite) null else Prontos.silhueta(recursos, R.drawable.cena_aves, quadro)
+        // Cada camada tapa com papel o que passa por trás dela: ao rolar, nada aparece furado.
+        val serra = Prontos.pegar(listOf("serra", papel, cores.longe), quadro, ImageBitmapConfig.Argb8888) {
+            desenhar(recursos, R.drawable.cena_papel_longe, papel, estica = true); desenhar(recursos, R.drawable.cena_longe, cores.longe, estica = true)
         }
-        Camada(R.drawable.cena_longe, cores.longe, quadro.graphicsLayer { translationY = rolado() * 0.3f }, estica = true)
-        Camada(R.drawable.cena_chao, cores.chao, quadro, estica = true)
-        Camada(R.drawable.cena_mandacarus, cores.mandacaru, quadro)
-        Camada(R.drawable.cena_flores, cores.flor, quadro)
-    }
+        val chao = Prontos.pegar(listOf("chão", papel, cores.chao, cores.mandacaru, cores.flor), quadro, ImageBitmapConfig.Argb8888) {
+            desenhar(recursos, R.drawable.cena_papel_chao, papel, estica = true); desenhar(recursos, R.drawable.cena_chao, cores.chao, estica = true)
+            desenhar(recursos, R.drawable.cena_papel_mandacarus, papel); desenhar(recursos, R.drawable.cena_mandacarus, cores.mandacaru); desenhar(recursos, R.drawable.cena_flores, cores.flor)
+        }
+        onDrawBehind {
+            val andou = rolado(); val falta = subida.value
+            translate(top = size.height - quadro.height) {
+                drawImage(astro, Offset(0f, andou * 0.62f + falta * quadro.height * 0.7f), alpha = 1f - falta, colorFilter = ColorFilter.tint(if (noite) cores.lua else cores.sol))
+                if (aves != null) drawImage(aves, Offset(0f, andou * 0.5f), colorFilter = ColorFilter.tint(cores.aves))
+                drawImage(serra, Offset(0f, andou * 0.3f)); drawImage(chao)
+            }
+        }
+    })
 }
 
 /** Altura do desenho dividida pela largura. */
@@ -147,10 +205,7 @@ private const val PROPORCAO = 176f / 412f
 
 private var jaNasceu = false
 
-@Composable
-private fun Camada(@DrawableRes desenho: Int, cor: Color, modifier: Modifier, estica: Boolean = false) = Image(
-    painterResource(desenho), null, modifier, alignment = Alignment.BottomEnd, contentScale = if (estica) ContentScale.FillBounds else ContentScale.Fit, colorFilter = ColorFilter.tint(cor),
-)
+private fun Size.toIntSize() = IntSize(width.roundToInt(), height.roundToInt())
 
 /** Um aro de pontos de costura em volta de um desenho: os pontos feitos ficam acesos. */
 @Composable

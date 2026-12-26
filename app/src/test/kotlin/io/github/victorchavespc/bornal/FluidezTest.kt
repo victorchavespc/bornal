@@ -4,16 +4,18 @@ import android.app.Application
 import android.content.Intent
 import android.os.BatteryManager
 import android.os.Looper
+import android.text.format.Formatter
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.victorchavespc.bornal.desempenho.Fluidez
+import io.github.victorchavespc.bornal.ui.tamanhoLegivel
+import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
-import java.time.Duration
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = Application::class, qualifiers = "pt-rBR")
@@ -22,6 +24,10 @@ class FluidezTest {
     private val bateria = shadowOf(app.getSystemService(BatteryManager::class.java))
 
     private fun carga(microampere: Int) = bateria.setIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER, microampere)
+
+    @Test fun tamanhoDeArquivoSaiComoOAndroidEscreve() =
+        listOf(0L, 1, 900, 901, 950, 999, 1_000, 1_049, 5_400, 9_940, 10_000, 99_400, 99_600, 900_000, 950_000, 5_400_000, 12_345_678, 294_000_000, 7_430_000_000, 25_000_000_000, 1_500_000_000_000)
+            .forEach { assertEquals(Formatter.formatShortFileSize(app, it), app.tamanhoLegivel(it)) }
 
     @Test fun semUsoNaoInventaMedida() = assertEquals("", Fluidez(app).texto())
 

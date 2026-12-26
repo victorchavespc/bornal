@@ -85,7 +85,7 @@ fun TelaGuia(
     // Em emergência, ligar e seguir os passos ficam no polegar, por mais que a pessoa role.
     rodape = guia.ligar?.let { numero ->
         {
-            if (LocalDensity.current.fontScale > 1.3f) { BotaoSocorro(ligarPara(numero)) { aoLigar(numero) }; BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos) }
+            if (LocalNaColuna.current || LocalDensity.current.fontScale > 1.3f) { BotaoSocorro(ligarPara(numero)) { aoLigar(numero) }; BotaoCheio(stringResource(R.string.guia_seguir), icone = R.drawable.ic_comecar, aoTocar = aoSeguirPassos) }
             else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 BotaoSocorro(ligarPara(numero), Modifier.weight(1f)) { aoLigar(numero) }
                 Box(Modifier.weight(1f)) { BotaoCheio(stringResource(R.string.guia_seguir), altura = 60.dp, aoTocar = aoSeguirPassos) }

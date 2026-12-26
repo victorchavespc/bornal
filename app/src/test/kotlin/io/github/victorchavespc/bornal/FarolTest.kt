@@ -14,7 +14,13 @@ import io.github.victorchavespc.bornal.farol.paraQr
 import io.github.victorchavespc.bornal.nucleo.Mural
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
+import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import java.io.File
+import java.io.FileNotFoundException
+import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URLEncoder
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -29,10 +35,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.annotation.Config
-import java.io.FileNotFoundException
-import java.net.HttpURLConnection
-import java.net.URI
-import java.net.URLEncoder
 
 /** O Farol inteiro, com pasta e guias de verdade, visitado pela rede do próprio computador. */
 @RunWith(AndroidJUnit4::class)
@@ -86,6 +88,32 @@ class FarolTest {
         assertEquals(404, pegar("/nada").first); assertEquals(404, pegar("/guia/../../pessoal").first)
     }
 
+    /** As páginas ficam em build/telas/farol, para olhar num navegador. */
+    @Test fun paginasVestemORoupaDoApp() {
+        pegar("/mural", "quem=Ana&texto=" + URLEncoder.encode("Água na praça às 17h.\nTragam galão.", "UTF-8")); pegar("/mural", "texto=" + URLEncoder.encode("A ponte do rio está fechada.", "UTF-8"))
+        val paginas = listOf("/", "/mural", "/escrever", "/instalar", "/nada", "/busca?q=cobra", "/busca?q=xyzw", "/guia/hemorragia") + Tema.entries.map { "/tema/${it.pasta}" }
+        val destino = File("build/telas/farol").apply { deleteRecursively(); mkdirs() }
+        for (caminho in paginas) {
+            val (codigo, texto) = pegar(caminho)
+            assertEquals(caminho, if (caminho == "/nada") 404 else 200, codigo)
+            assertFalse(caminho, "<script" in texto || "javascript:" in texto || Regex(" on[a-z]+=").containsMatchIn(texto))
+            // Todo desenho tem traço, e nenhum fica sem nome na folha de estilo nem com número quebrado.
+            assertFalse(caminho, "<path d='null'" in texto || "viewBox=''" in texto || "--papel:var(--)" in texto)
+            assertTrue(caminho, "<svg" in texto && "<title>" in texto && Regex("<h1>[^<]+</h1>").findAll(texto).count() == 1)
+            File(destino, caminho.replace(Regex("[^a-z0-9-]"), "_") + ".html").writeText(texto)
+        }
+        // O cartão do início e a capa do assunto têm o mesmo nome: é o que faz um crescer até virar o outro.
+        val inicio = pegar("/").second
+        Tema.entries.forEach { tema -> "view-transition-name:${tema.pasta}'".let { nome -> assertEquals(1, inicio.split(nome).size - 1); assertTrue(nome in pegar("/tema/${tema.pasta}").second) } }
+        for (letra in Regex("url\\((/letras/[^)]+)\\)").findAll(inicio).map { it.groupValues[1] }.toList().also { assertEquals(3, it.size) }) (URI("$raiz$letra").toURL().openConnection() as HttpURLConnection).run {
+            assertEquals("font/ttf", contentType); assertTrue("immutable" in getHeaderField("Cache-Control"))
+            val dados = inputStream.use { it.readBytes() }
+            assertEquals(0x00010000, java.nio.ByteBuffer.wrap(dados).int); File(destino, letra.substringAfterLast('/').substringBefore('?')).writeBytes(dados)
+        }
+        assertEquals(404, pegar("/letras/../indice.json").first); assertTrue("<path" in pegar("/marca.svg").second)
+        File(destino, "marca.svg").writeText(pegar("/marca.svg").second)
+    }
+
     @Test fun nadaPessoalSai() {
         assertFalse("recibo" in pegar("/").second); assertFalse("recibo" in pegar("/bornal.json").second); assertFalse("copia-pessoal" in pegar("/bornal.json").second)
         for (caminho in listOf("biblioteca/documentos/recibo.txt", "pessoal/copia-pessoal.bornal", "biblioteca/../pessoal/copia-pessoal.bornal", "biblioteca%2F..%2Fpessoal%2Fcopia-pessoal.bornal", "PESSOAL/copia-pessoal.bornal", "indice.json", "%2e%2e/%2e%2e/etc/passwd")) {
@@ -105,7 +133,7 @@ class FarolTest {
         assertEquals(429, pegar("/mural", "texto=mais").first)
         // Continua lá depois de reabrir o app, e no disco não há texto aberto.
         assertEquals(farol.mural.todos(), novoFarol().mural.todos()); assertTrue(farol.mural.todos().isNotEmpty())
-        val guardado = java.io.File(app.noBackupFilesDir, "farol/mural").readBytes().toString(Charsets.UTF_8)
+        val guardado = File(app.noBackupFilesDir, "farol/mural").readBytes().toString(Charsets.UTF_8)
         assertFalse("Ana" in guardado || "praça" in guardado)
     }
 
@@ -154,5 +182,4 @@ class FarolTest {
         for (ruim in listOf("pessoal/copia-pessoal.bornal", "../pessoal/copia-pessoal.bornal", "indice.json", "")) assertTrue(ruim, runCatching { entregador.openFile(Entregador.endereco(app, ruim), "r") }.exceptionOrNull() is FileNotFoundException)
         assertTrue(runCatching { entregador.openFile(uri, "rw") }.exceptionOrNull() is FileNotFoundException)
     }
-
 }

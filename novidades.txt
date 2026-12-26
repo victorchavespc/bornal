@@ -2,5 +2,8 @@ Visual novo: gravuras de cordel, letra maior e botões ao alcance do polegar.
 As telas trocam em menos da metade do tempo. As de SOCORRO abrem na hora, também com o celular bloqueado.
 No início, o cartão do assunto cresce e vira a tela. No gesto de voltar, ele acompanha o dedo.
 O mapa que você baixar já aparece aberto no seu estado.
+Na navegação, a seta fica parada e o mapa desliza por baixo dela, com mais caminho à frente.
+Com o celular deitado, os botões vão para o lado, e a RCP e os passos cabem inteiros.
+As páginas do Farol têm o mesmo visual do app.
 Livro que tem modo escuro próprio não troca mais as cores.
 Daqui em diante, o Bornal pede Android 15 ou mais novo.

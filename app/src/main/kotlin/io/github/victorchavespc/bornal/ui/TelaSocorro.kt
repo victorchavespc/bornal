@@ -35,6 +35,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -126,17 +127,18 @@ data class AcoesPassos(
 fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
     titulo = guia.titulo, aoVoltar = acoes.voltar,
     acoes = {
-        if (estado.escuta != null) BotaoRedondo(R.drawable.ic_microfone, stringResource(if (estado.escuta) R.string.passos_escuta_desligar else R.string.passos_escuta_ligar), Modifier.padding(end = 8.dp), ligado = estado.escuta, aoTocar = acoes.mudarEscuta)
+        if (estado.escuta != null) BotaoRedondo(R.drawable.ic_microfone, stringResource(if (estado.escuta) R.string.passos_escuta_desligar else R.string.passos_escuta_ligar), ligado = estado.escuta, aoTocar = acoes.mudarEscuta)
         if (estado.voz != null) BotaoRedondo(if (estado.voz) R.drawable.ic_voz else R.drawable.ic_voz_desligada, stringResource(if (estado.voz) R.string.passos_calar else R.string.ler_em_voz_alta), ligado = estado.voz, aoTocar = acoes.mudarVoz)
     },
     rodape = {
         val ultimo = estado.passo == guia.passos.lastIndex
         guia.ligar?.let { numero -> BotaoSocorro(ligarPara(numero)) { acoes.ligar(numero) } }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            GrandeBotao(stringResource(R.string.passos_anterior), Modifier.weight(1f), estado.passo > 0, cheio = false) { acoes.irPara(estado.passo - 1) }
-            if (ultimo) GrandeBotao(stringResource(R.string.passos_guia), Modifier.weight(1f), aoTocar = acoes.guia)
-            else GrandeBotao(stringResource(R.string.passos_proximo), Modifier.weight(1f)) { acoes.irPara(estado.passo + 1) }
+        val seguir: @Composable (Modifier) -> Unit = {
+            if (ultimo) GrandeBotao(stringResource(R.string.passos_guia), it, aoTocar = acoes.guia) else GrandeBotao(stringResource(R.string.passos_proximo), it) { acoes.irPara(estado.passo + 1) }
         }
+        val anterior: @Composable (Modifier) -> Unit = { GrandeBotao(stringResource(R.string.passos_anterior), it, estado.passo > 0, cheio = false) { acoes.irPara(estado.passo - 1) } }
+        if (LocalNaColuna.current && LocalDensity.current.fontScale > 1.3f) { seguir(Modifier.fillMaxWidth()); anterior(Modifier.fillMaxWidth()) }
+        else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { anterior(Modifier.weight(1f)); seguir(Modifier.weight(1f)) }
     },
 ) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {

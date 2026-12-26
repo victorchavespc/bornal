@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.ui
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.SystemClock
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,7 +42,6 @@ import io.github.victorchavespc.bornal.mapa.LugarNoMapa
 import io.github.victorchavespc.bornal.mapa.TipoDeLugar
 import io.github.victorchavespc.bornal.mapa.TipoDeSoro
 import io.github.victorchavespc.bornal.mapa.Viagem
-import io.github.victorchavespc.bornal.mapa.Vista
 import io.github.victorchavespc.bornal.mapa.guardada
 import io.github.victorchavespc.bornal.nucleo.EstiloDoMapa
 import io.github.victorchavespc.bornal.nucleo.GeoJson
@@ -57,6 +57,10 @@ import io.github.victorchavespc.bornal.nucleo.comoRota
 import io.github.victorchavespc.bornal.nucleo.metrosAte
 import io.github.victorchavespc.bornal.nucleo.semAcento
 import io.github.victorchavespc.bornal.servicos
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
@@ -66,10 +70,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonObject
-import java.io.IOException
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /** Endereço da lista dos mais perto: hospitais com soro, para um acidente ou para todos, ou os tipos de lugar escolhidos. */
 fun rotaDoSoro(tipo: TipoDeSoro? = null) = "${Rota.PERTO}?soro=${tipo?.nome ?: "todos"}&tipos="
@@ -89,7 +89,7 @@ fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abr
 
 /** As figuras do mapa nas cores da aparência atual. */
 @Composable
-private fun lembrarFiguras(): Map<String, Bitmap> {
+internal fun lembrarFiguras(): Map<String, Bitmap> {
     val contexto = LocalContext.current
     val c = MaterialTheme.colorScheme
     val socorro = LocalCorDeSocorro.current
@@ -184,12 +184,12 @@ private fun UsarMapa(abrir: (String) -> Unit) {
         mesa.olhar.value = emptyList()
     }
     val guiado = viagem?.takeIf { it.andando }
-    LaunchedEffect(posicao, guiado?.andamento, seguindo) {
-        if (!seguindo) return@LaunchedEffect
-        val passo = guiado?.andamento
+    val passo = guiado?.andamento
+    LaunchedEffect(passo ?: posicao, guiado != null, seguindo, controle.coberto) {
         when {
-            guiado != null && passo != null -> controle.irPara(passo.lugar, zoomAndando(guiado, posicao), passo.rumo, 45.0, rapido = true)
-            posicao != null -> controle.irPara(posicao.lugar, maxOf(vista.zoom, 14.0))
+            !seguindo -> controle.soltar()
+            passo != null -> controle.acompanhar(passo.lugar, zoomAndando(guiado, posicao), passo.rumo, INCLINACAO, andando = true)
+            guiado == null && posicao != null -> controle.acompanhar(posicao.lugar, maxOf(vista.zoom, 14.0))
         }
     }
     if (guiado != null) TelaAcesa()
@@ -236,11 +236,14 @@ private fun UsarMapa(abrir: (String) -> Unit) {
     }
     val caminhada = remember(trilha, gravando) { GeoJson.colecao(listOfNotNull(trilha, gravando?.trilha).flatMap { it.partes }.filter { it.size > 1 }.map { parte -> GeoJson.linha(parte.map { it.lugar }) }) }
     val rota = remember(viagem?.rota) { GeoJson.colecao(listOfNotNull(viagem?.rota?.let { GeoJson.linha(it.pontos) })) }
-    val andado = remember(guiado?.andamento) { GeoJson.colecao(listOfNotNull(guiado?.andamento?.let { feito(guiado.rota!!, it.faltam, it.lugar) })) }
+    val andado = remember(passo) { GeoJson.colecao(listOfNotNull(passo?.let { feito(guiado.rota!!, it.faltam, it.lugar) })) }
     val alvo = remember(escolhido, viagem?.destino) {
         GeoJson.colecao(listOfNotNull(escolhido?.let { GeoJson.ponto(it.lugar, mapOf("icone" to "escolhido", "nome" to it.nome)) }, viagem?.let { GeoJson.ponto(it.destino, mapOf("icone" to "chegada", "nome" to it.nome)) }))
     }
-    val pessoa = remember(posicao, guiado?.andamento) { GeoJson.colecao(posicao?.let { desenhoDaPessoa(it, guiado) }.orEmpty()) }
+    val rumoDaPessoa = passo?.rumo ?: posicao?.rumo?.takeIf { posicao.velocidade > 0.7f }?.toDouble()
+    val noMapa = controle.pessoa == null
+    val pessoa = remember(posicao, passo, noMapa) { GeoJson.colecao(posicao?.let { desenhoDaPessoa(it, passo?.lugar ?: it.lugar, rumoDaPessoa, noMapa) }.orEmpty()) }
+    val olhadaEm = remember { longArrayOf(0) }
 
     val pedirAvisos = lembrarPedidoDeAvisos()
     TelaMapa(
@@ -292,9 +295,17 @@ private fun UsarMapa(abrir: (String) -> Unit) {
             },
             aoTocar = { _, id -> if (viagem == null && !desenhando) mesa.escolhido.value = id?.let(porId::get) },
             aoSegurar = { lugar -> if (viagem == null && !desenhando) mesa.escolhido.value = LugarNoMapa(pontoNoMapa, TipoDeLugar.OUTRO, lugar) },
-            aoParar = { nova -> vista = nova; mesa.vista = nova; servicos.ajustes.ultimaVista = nova.paraTexto() },
-            aoArrastar = { seguindo = false; emFoco = emptyList() },
+            aoParar = { nova ->
+                // Acompanhando a pessoa, o mapa "para" a cada leitura do GPS: olhar em volta de vez em quando basta.
+                val agora = SystemClock.elapsedRealtime()
+                if (controle.pessoa == null || agora - olhadaEm[0] > ENTRE_OLHADAS) { olhadaEm[0] = agora; vista = nova; mesa.vista = nova; servicos.ajustes.ultimaVista = nova.paraTexto() }
+            },
+            aoArrastar = { seguindo = false; emFoco = emptyList(); controle.soltar() },
         )
+        controle.pessoa?.let { ponto ->
+            // Guiando, o mapa gira com a pessoa, e a frente dela é sempre o alto da tela.
+            PessoaParada(figuras.getValue(if (rumoDaPessoa == null) "pessoa" else "pessoa-seta"), ponto, if (passo != null || rumoDaPessoa == null) 0f else (rumoDaPessoa - vista.rumo).toFloat(), if (passo != null) INCLINACAO else 0.0)
+        }
     }
     marcando?.let { lugar ->
         PedirNome(
@@ -320,22 +331,19 @@ private fun Servicos.transporteAte(metros: Double) = Transporte.entries.firstOrN
 /** Listas trazem "(75) 3251-0000 / 3251-0001": o discador recebe só o primeiro. */
 internal fun String.primeiroTelefone() = split('/', ';', ',').first().filter { it.isDigit() || it == '+' }
 
-/** Quanto mais rápido, mais longe a pessoa precisa enxergar. */
-private fun zoomAndando(viagem: Viagem, posicao: Localizacao.Posicao?): Double = when {
-    viagem.transporte != Transporte.CARRO -> 17.0
-    (posicao?.velocidade ?: 0f) > 20 -> 14.5
-    (posicao?.velocidade ?: 0f) > 11 -> 15.5
-    else -> 16.5
-}
+/** Quanto mais rápido, mais longe a pessoa precisa enxergar. Muda aos poucos: por degraus, o mapa ficaria indo e voltando perto de cada um. */
+internal fun zoomAndando(viagem: Viagem, posicao: Localizacao.Posicao?): Double =
+    if (viagem.transporte != Transporte.CARRO) 17.0 else 16.7 - 2.2 * ((posicao?.velocidade ?: 0f) / 28.0).coerceIn(0.0, 1.0)
 
-private fun desenhoDaPessoa(p: Localizacao.Posicao, guiado: Viagem?): List<JsonObject> {
-    val passo = guiado?.andamento
-    val rumo = passo?.rumo ?: p.rumo?.takeIf { p.velocidade > 0.7f }?.toDouble()
-    return listOfNotNull(
-        if (p.erro > 10) GeoJson.circulo(p.lugar, p.erro.toDouble()) else null,
-        GeoJson.ponto(passo?.lugar ?: p.lugar, mapOf("icone" to if (rumo == null) "pessoa" else "pessoa-seta", "rumo" to rumo)),
-    )
-}
+/** Graus de inclinação do mapa enquanto guia. */
+private const val INCLINACAO = 45.0
+private const val ENTRE_OLHADAS = 4_000L
+
+/** O círculo da precisão e, se não é a tela que a desenha, a pessoa. */
+private fun desenhoDaPessoa(p: Localizacao.Posicao, lugar: Lugar, rumo: Double?, comPessoa: Boolean): List<JsonObject> = listOfNotNull(
+    if (p.erro > 10) GeoJson.circulo(p.lugar, p.erro.toDouble()) else null,
+    if (comPessoa) GeoJson.ponto(lugar, mapOf("icone" to if (rumo == null) "pessoa" else "pessoa-seta", "rumo" to rumo)) else null,
+)
 
 /** A parte da rota que já ficou para trás. */
 private fun feito(rota: RotaPronta, faltam: Double, ate: Lugar): JsonObject? {

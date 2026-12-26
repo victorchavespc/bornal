@@ -254,13 +254,16 @@ chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
 # O pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
 adormecer() { adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; }
 com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
-# No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar: liga de novo até a rede voltar mesmo.
+# No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar.
+# Da segunda tentativa em diante, sai do sono só até achar a rede, com a tela sempre apagada, e volta a dormir na hora.
 religar_a_rede() {
   local vez t
   for vez in 1 2 3 4 5 6; do
+    [ "$vez" = 1 ] || adb shell dumpsys deviceidle unforce >/dev/null
     adb shell svc wifi enable
     for t in $(seq 1 15); do
-      if com_rede; then echo "a rede voltou na tentativa $vez"; return; fi
+      if com_rede; then adb shell dumpsys deviceidle force-idle deep; echo "a rede voltou na tentativa $vez"; return; fi
+      [ "$vez" = 1 ] || [ $((t % 4)) != 2 ] || adb shell cmd wifi start-scan >/dev/null 2>&1 || true
       sleep 2
     done
     adb shell svc wifi disable; sleep 3
@@ -349,6 +352,7 @@ medir() { # nome
   done
   adb shell settings put global animator_duration_scale 1
   testar Passeia
+  adb logcat -d -v raw -s Medida:I | tr -d '\r' | grep -v '^-' | tail -3 | sed "s/^/medida $1 por tela: /" || true
   adb shell settings put global animator_duration_scale 0
   adb shell dumpsys gfxinfo $PACOTE | tr -d '\r' >"$SAIDA/quadros-$1.txt"
   sed -n "/^Total frames/,/^HISTOGRAM/{/^HISTOGRAM/!s/^/medida $1: /p}" "$SAIDA/quadros-$1.txt" | head -20

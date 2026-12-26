@@ -107,11 +107,19 @@ class Robo {
         }
     }
 
-    /**
-     * Fecha a barra de procura e confere que ela fechou, pelo botão [botao], que só volta quando a barra sai.
-     * A barra sobe junto com o teclado, que no emulador chega segundos depois: tocado no meio da subida, o "Fechar" já não está no lugar, a procura fica aberta e o próximo "voltar" só fecha a procura.
-     */
+    /** Fecha a barra de procura e confere que ela fechou, pelo botão [botao], que só volta quando a barra sai. */
     fun fecharProcura(botao: String) {
+        esperarABarraSubir()
+        tocar("Fechar")
+        verProcuraFechada(botao)
+    }
+
+    fun verProcuraFechada(botao: String) {
+        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc(botao)), ESPERA)) { fotografar("falhou-fechar-procura"); error("A barra de procura não fechou") }
+    }
+
+    /** A barra sobe junto com o teclado, que no emulador chega segundos depois: tocado no meio da subida, o "Fechar" já não está no lugar, a procura fica aberta e o próximo "voltar" só fecha a procura. */
+    fun esperarABarraSubir() {
         val fechar = By.pkg(PACOTE).desc("Fechar")
         fun altura() = try { aparelho.findObject(fechar)?.visibleCenter?.y } catch (_: StaleObjectException) { null }
         val fim = SystemClock.uptimeMillis() + 2 * ESPERA
@@ -124,8 +132,6 @@ class Robo {
             antes = agora
             SystemClock.sleep(200)
         }
-        tocar("Fechar")
-        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc(botao)), ESPERA)) { fotografar("falhou-fechar-procura"); error("A barra de procura não fechou") }
     }
 
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */

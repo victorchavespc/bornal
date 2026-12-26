@@ -133,7 +133,11 @@ fun TelaLeitor(
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { contexto ->
-                        criarTela(contexto, abrirLivro, { roupaDeAgora }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
+                        criarTela(contexto, abrirLivro, { roupaDeAgora }, { caminho, titulo ->
+                            // A procura é da página: aberta na seguinte, só diria "Nenhum" e gastaria um "voltar".
+                            if (caminho != pagina.caminho) fecharBusca()
+                            pagina = PaginaAberta(caminho, titulo)
+                        }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
                             nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
                             tela = nova; ateOFim = !nova.settings.javaScriptEnabled
                             SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(runCatching { abrirLivro().destino(pagina.caminho) }.getOrDefault(pagina.caminho))) }

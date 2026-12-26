@@ -159,6 +159,7 @@ biblioteca() {
   adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
   adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
   testar LeBiblioteca
+  testar LivroNoLeitorDeTela
 }
 
 mapas() {

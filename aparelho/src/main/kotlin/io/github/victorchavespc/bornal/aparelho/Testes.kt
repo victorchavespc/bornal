@@ -198,6 +198,35 @@ class PoeWidget {
     }
 }
 
+/** Os livros com um leitor de tela ligado, como quem não enxerga usa: cada página tem de se mostrar por ter sido conferida, e não porque o prazo acabou. */
+@RunWith(AndroidJUnit4::class)
+class LivroNoLeitorDeTela {
+    @Test fun todaPaginaChegaConferida() = LeitorDeProva.comEleLigado {
+        Robo().run {
+            val antes = registro().size
+            repeat(2) {
+                encerrar()
+                abrir()
+                ver("Arquivos conferidos")
+                tocar("Biblioteca")
+                tocar("Livro de prova")
+                repeat(ABERTURAS) {
+                    tocar("Abrir a página inicial")
+                    LeitorDeProva.ouvir("Ferva a água.")
+                    voltar()
+                }
+            }
+            val paginas = registro().drop(antes)
+            assertTrue("Só ${paginas.size} páginas no registro", paginas.size >= 2 * ABERTURAS)
+            assertEquals("Páginas mostradas sem conferir", emptyList<String>(), paginas.filterNot { it.endsWith("lista conferida: true") })
+        }
+    }
+
+    private fun Robo.registro() = aparelho.executeShellCommand("logcat -d -v raw -s BornalLeitor:I").lines().filter { it.startsWith("Página mostrada") }
+
+    private companion object { const val ABERTURAS = 12 }
+}
+
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {

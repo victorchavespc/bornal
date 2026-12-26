@@ -19,6 +19,7 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
+import androidx.test.uiautomator.Configurator
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
@@ -43,6 +44,8 @@ const val SENHA = "senha-da-familia"
 class Robo {
     private val contexto: Context = InstrumentationRegistry.getInstrumentation().context
     val aparelho: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    /** Pedida sempre do mesmo jeito que o UiAutomator pede: com outro, o Android desligaria o leitor de tela no meio da prova. */
+    private val automacao get() = InstrumentationRegistry.getInstrumentation().getUiAutomation(Configurator.getInstance().uiAutomationFlags)
 
     fun abrir() {
         aparelho.wakeUp()
@@ -247,7 +250,7 @@ class Robo {
         // Livre da barra de abas: por trás dela, a cor seria a da barra.
         val lugar = achar(botao, true, By.pkg(PACOTE).text(botao)).visibleBounds
         aparelho.waitForIdle()
-        return InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()!!.copy(Bitmap.Config.ARGB_8888, false).getPixel(lugar.left - 6, lugar.centerY())
+        return automacao.takeScreenshot()!!.copy(Bitmap.Config.ARGB_8888, false).getPixel(lugar.left - 6, lugar.centerY())
     }
 
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
@@ -281,7 +284,7 @@ class Robo {
 
     /** Aberto, ele cobre metade da tela, e o dedo que rola cairia nas teclas: a pessoa o fecharia antes. */
     private fun fecharTeclado() {
-        fun aberto() = InstrumentationRegistry.getInstrumentation().uiAutomation.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+        fun aberto() = automacao.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
         if (!aberto()) return
         aparelho.pressBack()
         val fim = SystemClock.uptimeMillis() + ESPERA
@@ -363,7 +366,7 @@ class Robo {
     /** Na foto, o vermelho do SOCORRO, igual de dia e à noite, cobre o botão dele. */
     private fun widgetDesenhado(): Boolean {
         val lugar = try { aparelho.findObject(By.pkg(PACOTE).desc("Socorro"))?.visibleBounds } catch (_: StaleObjectException) { null } ?: return false
-        val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return false
+        val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return false
         val cores = (lugar.left until lugar.right step 8).flatMap { x -> (lugar.top until lugar.bottom step 8).map { y -> foto.getPixel(x, y) } }
         return cores.count { it.parece(COR_DO_SOCORRO) } > cores.size / 2
     }
@@ -424,7 +427,7 @@ class Robo {
         var erro = "nenhuma foto"
         do {
             SystemClock.sleep(500)
-            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: continue
+            val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: continue
             val largura = foto.width; val pontos = IntArray(largura * foto.height).also { foto.getPixels(it, 0, largura, 0, 0, largura, foto.height) }
             val marca = Rect()
             pontos.forEachIndexed { i, ponto -> if (ponto.parece(COR_DA_MARCA)) (i % largura to i / largura).let { (x, y) -> if (marca.isEmpty) marca.set(x, y, x + 1, y + 1) else marca.union(x, y) } }
@@ -445,7 +448,7 @@ class Robo {
     fun verLetrasNoPe(tinta: Int) {
         val fim = SystemClock.uptimeMillis() + 30_000
         do {
-            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
+            val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
             if (foto != null && (foto.height - pontos(ALTURA_DOS_GESTOS) until foto.height).any { y -> (0 until foto.width * 3 / 10).any { x -> foto.getPixel(x, y).parece(tinta) } }) return
             SystemClock.sleep(500)
         } while (SystemClock.uptimeMillis() < fim)
@@ -508,7 +511,7 @@ class Robo {
 
     /** Entre a faixa da manobra e a seta, e longe dos botões da direita: ali só há mapa. */
     private fun pedacoDoMapa(): IntArray {
-        val foto = generateSequence { InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() }.first().copy(Bitmap.Config.ARGB_8888, false)
+        val foto = generateSequence { automacao.takeScreenshot() }.first().copy(Bitmap.Config.ARGB_8888, false)
         val largura = foto.width * 3 / 4; val altura = foto.height / 5
         return IntArray(largura * altura).also { foto.getPixels(it, 0, largura, 0, foto.height * 3 / 10, largura, altura) }
     }
@@ -577,7 +580,7 @@ class Robo {
         do {
             aparelho.waitForIdle()
             azul = null; verde = 0
-            InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)?.let { foto ->
+            automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)?.let { foto ->
                 for (y in alto until baixo step 2) for (x in 0 until foto.width step 2) when {
                     foto.getPixel(x, y).parece(COR_DA_ROTA) -> azul = azul?.apply { union(x, y) } ?: Rect(x, y, x, y)
                     // Os botões redondos ficam à direita: aqui só interessa a bandeira da chegada.
@@ -601,7 +604,7 @@ class Robo {
         var cores = emptyMap<Int, Int>()
         do {
             aparelho.waitForIdle()
-            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
+            val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
             if (foto != null) cores = buildMap {
                 for (y in foto.height * altura.first / 100..foto.height * altura.last / 100 step 4) for (x in foto.width * largura.first / 100..foto.width * largura.last / 100 step 4) merge(foto.getPixel(x, y), 1, Int::plus)
             }
@@ -616,7 +619,7 @@ class Robo {
     fun verEscondida(nome: String) {
         aparelho.waitForIdle()
         fotografar(nome)
-        val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return
+        val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return
         val cores = buildSet { for (y in foto.height * 20 / 100..foto.height * 80 / 100 step 4) for (x in foto.width / 10..foto.width * 9 / 10 step 4) add(foto.getPixel(x, y)) }
         check(cores.size == 1) { "A tela do cofre saiu na foto, com ${cores.size} cores" }
     }
@@ -709,7 +712,7 @@ class Robo {
         return null
     }
 
-    private fun esquecerATela() = InstrumentationRegistry.getInstrumentation().uiAutomation.clearCache()
+    private fun esquecerATela() = automacao.clearCache()
 
     /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */
     private fun altoDaBarra(): Int = try {

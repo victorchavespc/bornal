@@ -99,6 +99,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Páginas de wiki (Wikipédia, Wikivoyage, Wikilivros, Vikidia) abrem com a letra, o papel e as cores do app (`ui/RoupaDoLivro`), sem código na página. A folha entra no fim do cabeçalho: no fim da página, artigo longo piscava branco à noite. Livro de outro tipo mantém o desenho dele e, à noite, só troca as cores.
 - À noite a página passa por um filtro que troca as cores e desfaz a si mesmo: a cor do app vai trocada antes, para sair certa depois dele. Figura transparente de traço preto ganha papel por trás.
 - Rodada curta: uma linha `[so telas biblioteca LeBiblioteca]` na mensagem do commit roda só isso nos emuladores, em uns 15 minutos, e nunca publica (`scripts/ci/comum.sh`).
+- Mexeu em passagem entre telas? `[so telas mapas camera_lenta SemPermissao AbreMapa FilmaPassagens]` traz em uns 6 minutos folhas de fotos (`90` a `99`) do caminho dez vezes mais lento, mapa incluído. A primeira mostrou a barra piscando sobre a tela nova, que nenhuma foto de tela parada mostrava; `PassagensTest.barraNuncaFicaPorCimaDaTelaNova` agora cobra isso.
 - O caminho é enquadrado na parte do mapa que os cartões deixam livre, medida na tela: folga fixa em pixels escondia a linha em tela densa.
 - UWB pela função do próprio Android (`android.ranging`, Android 16 em diante), sem biblioteca extra. Sem ela dos dois lados, vale a força do Bluetooth.
 - Só acha você quem você permitir na hora ou marcou para receber sua posição sempre.

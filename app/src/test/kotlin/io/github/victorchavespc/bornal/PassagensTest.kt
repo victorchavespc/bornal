@@ -10,6 +10,7 @@ import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -178,7 +179,7 @@ class PassagensTest {
         voltar = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
         val passagem = remember { Passagem() }; val controle = remember { ControleDaBarra() }
         val entrada by navegacao.currentBackStackEntryAsState()
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             Palco(navegacao, inicio, passagem) {
                 aba(Aba.KIT) { Box(Modifier.fillMaxSize().background(VERMELHO)) }
                 aba(Aba.FERRAMENTAS) { Box(Modifier.fillMaxSize().background(AZUL)) }
@@ -242,6 +243,30 @@ class PassagensTest {
         conferirSemMistura("socorro", ida)
         val primeira = ida.first { it.nova > 0 }
         assertTrue("faltou tela: ${primeira.nova} de ${primeira.total}", primeira.nova > primeira.total * 0.93)
+    }
+
+    /** Olha o pé da tela, onde mora a barra. Devolve os quadros em que ela passa por cima da folha da frente e os em que algo de trás aparece por baixo dela. */
+    private fun peDaTela(nome: String, quadros: Int, ir: () -> Unit): Pair<List<Int>, List<Int>> {
+        val porCima = mutableListOf<Int>(); val vazando = mutableListOf<Int>()
+        andar(nome, quadros, ir).forEachIndexed { i, q ->
+            val foto = BitmapFactory.decodeFile("build/telas/passagem/$nome-%02d.png".format(i))
+            val pe = foto.height * 7 / 8 until foto.height - 40
+            if (q.comecoDaNova >= 0 && pe.any { y -> (q.comecoDaNova + 4 until foto.width - 4).any { x -> foto.getPixel(x, y) != AZUL.toArgb() } }) porCima += i
+            // No último ponto da tela o véu da barra já fechou: vermelho ali é a lista de trás a descoberto, fora a coluna da emenda.
+            if ((0 until foto.width).count { x -> AndroidColor.red(foto.getPixel(x, foto.height - 2)) > 60 } > 1) vazando += i
+        }
+        return porCima to vazando
+    }
+
+    /** A barra é da tela de trás: nem por um quadro aparece sobre a que chega, e nada fica a descoberto no canto da folha. */
+    @Test fun barraNuncaFicaPorCimaDaTelaNova() {
+        mostrarCores()
+        val nada = emptyList<Int>() to emptyList<Int>()
+        assertEquals("ida", nada, peDaTela("pe-ida", 32) { navegacao.navigate(Rota.AJUSTES) })
+        assertEquals("volta", nada, peDaTela("pe-volta", 32) { navegacao.popBackStack() })
+        assertEquals("socorro", nada, peDaTela("pe-socorro", 20) { navegacao.navigate(Rota.SOCORRO) })
+        assertEquals("volta do socorro", nada, peDaTela("pe-fim", 32) { navegacao.popBackStack() })
+        regra.onNodeWithText("Biblioteca").assertIsDisplayed()
     }
 
     /** No gesto, a beira da tela da frente está onde o dedo está. */

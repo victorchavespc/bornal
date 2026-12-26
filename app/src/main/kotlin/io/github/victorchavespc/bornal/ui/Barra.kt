@@ -46,12 +46,15 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -107,7 +110,7 @@ fun BarraDeAbas(atual: Aba?, passagem: Passagem, controle: ControleDaBarra, modi
     val sozinha = recolhida || memoria[0] || passagem.jeito == Jeito.FOLHETO
     SideEffect { memoria[0] = recolhida }
     AnimatedVisibility(
-        aVista != null && !recolhida, modifier.cobertaComA(ultima, passagem),
+        aVista != null && !recolhida, modifier.cobertaComA(ultima, atual != null, passagem),
         enter = if (sozinha) slideInVertically(tween(340, easing = DESLIZAR)) { it } else EnterTransition.None,
         exit = if (sozinha) slideOutVertically(tween(200, easing = SAIR)) { it } else ExitTransition.None,
     ) {
@@ -122,20 +125,28 @@ fun BarraDeAbas(atual: Aba?, passagem: Passagem, controle: ControleDaBarra, modi
     }
 }
 
-/** Anda e escurece com a [aba], e some por baixo da tela que a cobre. */
+/** Anda e escurece com a [aba], e some por baixo da folha que a cobre, cantos incluídos. */
 @Composable
-private fun Modifier.cobertaComA(aba: Aba, passagem: Passagem): Modifier {
+private fun Modifier.cobertaComA(aba: Aba, emAba: Boolean, passagem: Passagem): Modifier {
     val sombra = LocalPaleta.current.sombra
+    val folha = remember { Path() }
     fun lugar() = if (passagem.jeito == Jeito.ABAS) 0f else passagem.abas[aba]?.value ?: 0f
+    // A troca de tela e o aviso dela chegam em quadros diferentes: sem nenhuma aba em cena, ou com SOCORRO já aberto, não há barra a mostrar.
+    fun coberta() = if (passagem.abas.isEmpty() || !emAba && passagem.jeito == Jeito.URGENTE) 1f else passagem.coberta(lugar())
     return drawWithContent {
-        val coberta = passagem.coberta(lugar()); val livre = size.width * (1f - coberta)
-        if (coberta < 1f) clipRect(if (passagem.lado > 0) 0f else size.width - livre, -size.height, if (passagem.lado > 0) livre else size.width, size.height) { this@drawWithContent.drawContent() }
+        val coberta = coberta()
+        if (coberta == 0f) drawContent()
+        else if (coberta < 1f) {
+            val canto = CornerRadius(raio(1f - coberta, size.width)); val beira = size.width * (1f - coberta) * passagem.lado
+            folha.rewind(); folha.addRoundRect(RoundRect(beira, -size.height * 4, beira + size.width, size.height, canto))
+            clipPath(folha, ClipOp.Difference) { this@drawWithContent.drawContent() }
+        }
     }.graphicsLayer {
         translationX = lugar() * size.width
-        if (passagem.coberta(lugar()) > 0f) compositingStrategy = CompositingStrategy.Offscreen
+        if (coberta() > 0f) compositingStrategy = CompositingStrategy.Offscreen
     }.drawWithContent {
         drawContent()
-        val coberta = passagem.coberta(lugar())
+        val coberta = coberta()
         if (coberta > 0f) drawRect(Color.Black, alpha = coberta * sombra, blendMode = BlendMode.SrcAtop)
     }
 }

@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
@@ -179,19 +180,19 @@ private fun AnimatedVisibilityScope.Folha(lugar: State<Float>, conteudo: @Compos
         Modifier.fillMaxSize().graphicsLayer {
             val onde = lugar.value
             translationX = onde * size.width; translationY = subida.value * SUBIDA.toPx()
-            if (passagem.naFrente(onde)) { clip = true; shape = RoundedCornerShape(raio(onde)) }
+            if (passagem.naFrente(onde)) { clip = true; shape = RoundedCornerShape(raio(onde, size.width)) }
         }.drawWithContent {
             drawContent()
             val onde = lugar.value; val coberta = passagem.coberta(onde)
             if (coberta > 0f) drawRect(Color.Black, alpha = coberta * sombra)
             // No preto puro, a folha da frente só se distingue da de trás por esta linha.
-            else if (passagem.naFrente(onde)) drawRoundRect(beira, cornerRadius = CornerRadius(raio(onde).toPx()), style = Stroke(1.5.dp.toPx()))
+            else if (passagem.naFrente(onde)) drawRoundRect(beira, cornerRadius = CornerRadius(raio(onde, size.width)), style = Stroke(1.5.dp.toPx()))
         },
     ) { conteudo() }
 }
 
-/** Cantos de folha solta enquanto anda; ao pousar, eles somem na borda da tela. */
-private fun raio(lugar: Float) = CANTO * (abs(lugar) / 0.05f).coerceAtMost(1f)
+/** Cantos de folha solta enquanto anda. Nunca maiores do que falta para pousar: assim os do outro lado ficam sempre fora da tela. */
+internal fun Density.raio(lugar: Float, largura: Float) = minOf(CANTO.toPx(), abs(lugar) * largura)
 
 private val CANTO = 34.dp
 private val SUBIDA = 22.dp

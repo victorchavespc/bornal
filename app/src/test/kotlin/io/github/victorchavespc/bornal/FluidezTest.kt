@@ -41,6 +41,24 @@ class FluidezTest {
         assertEquals("Tela a 120 Hz: 1 quadros, 0,0% atrasados, o pior com 20 ms\nMapa a 120 Hz: 1.000 quadros, 0,2% atrasados, o pior com 30 ms", fluidez.texto())
     }
 
+    /** Sem computador por perto, é este texto que diz onde o app engasga: a tela certa, e se foi ao abrir ou depois. */
+    @Test fun dizEmQueTelaAtrasou() {
+        val fluidez = Fluidez(app)
+        fun quadro(ms: Long, em: Long) = fluidez.quadroDaTela(ms * 1_000_000, 8_000_000, em * 1_000_000)
+        fluidez.foiPara("inicio", 0)
+        repeat(10) { quadro(4, 600L + it) }
+        fluidez.foiPara("guia/{id}?parte={parte}", 1_000_000_000)
+        quadro(30, 995); quadro(12, 1_016); quadro(5, 1_499); quadro(9, 1_500); quadro(7, 1_900)
+        fluidez.foiPara("mapa", 2_000_000_000)
+        quadro(45, 2_008); quadro(4, 2_600)
+        assertEquals(
+            "Tela a 60 Hz: 17 quadros, 23,5% atrasados, o pior com 45 ms\n" +
+                "Guia: 2 de 3 ao abrir, o pior com 30 ms; 1 de 2 depois, o pior com 9 ms\n" +
+                "Mapa: 1 de 1 ao abrir, o pior com 45 ms; 0 de 1 depois, o pior com 4 ms",
+            fluidez.texto(),
+        )
+    }
+
     @Test fun esperaDoMapaMostraAComumEAPior() {
         val fluidez = Fluidez(app)
         listOf(900L, 210, 180, 250, 200).forEach(fluidez::mapaInteiro)

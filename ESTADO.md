@@ -268,7 +268,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 7: acabamento
 | Função | Situação |
 |---|---|
-| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa e gasto de bateria; faltam as medidas no S26 |
+| Desempenho e bateria no S26 Ultra | parcial: perfil de compilação com todo o código do app, usado já na instalação, R8, listas que só montam o que aparece, e o Teste de velocidade mostra abertura, quadros atrasados da tela e do mapa, em quais telas o atraso aconteceu e gasto de bateria; faltam as medidas no S26 |
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | pronto: 26 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |

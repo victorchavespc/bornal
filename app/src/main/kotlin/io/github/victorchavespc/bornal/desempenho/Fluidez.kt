@@ -14,6 +14,7 @@ import android.view.FrameMetrics
 import android.view.Window
 import io.github.victorchavespc.bornal.R
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 
 /** Conta quadros desenhados e os que passaram do prazo. Tempos em nanossegundos. */
@@ -41,6 +42,12 @@ class Fluidez(private val contexto: Context) {
     @Volatile private var periodo = SEGUNDO / 60
     private val esperas = mutableListOf<Long>()
 
+    /** Os quadros que trouxeram a tela e os de depois, com ela parada ou rolando. */
+    private class DaTela { val abrindo = Quadros(); val depois = Quadros(); fun atrasados() = abrindo.copia().atrasados + depois.copia().atrasados }
+    private val telas = ConcurrentHashMap<String, DaTela>()
+    @Volatile private var onde: DaTela? = null
+    @Volatile private var mudou = 0L
+
     init {
         // Entrou ou saiu da tomada: a conta da bateria recomeça.
         val tomada = object : BroadcastReceiver() { override fun onReceive(c: Context, aviso: Intent) { desde = SystemClock.elapsedRealtime(); carga = contador() } }
@@ -53,8 +60,16 @@ class Fluidez(private val contexto: Context) {
         janela.window.addOnFrameMetricsAvailableListener(Window.OnFrameMetricsAvailableListener { _, medida, _ ->
             val primeiro = medida.getMetric(FrameMetrics.FIRST_DRAW_FRAME) == 1L
             if (primeiro) { if (abrindo && abertura == null) abertura = SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime() }
-            else tela.contar(medida.getMetric(FrameMetrics.TOTAL_DURATION), medida.getMetric(FrameMetrics.DEADLINE))
+            else quadroDaTela(medida.getMetric(FrameMetrics.TOTAL_DURATION), medida.getMetric(FrameMetrics.DEADLINE), medida.getMetric(FrameMetrics.INTENDED_VSYNC_TIMESTAMP))
         }, linha)
+    }
+
+    /** A tela que acabou de ser pedida. Da [rota] fica só o nome dela: o que a pessoa abriu ali não entra na conta. */
+    fun foiPara(rota: String, agora: Long = System.nanoTime()) { mudou = agora; onde = telas.getOrPut(rota.substringBefore('/').substringBefore('?')) { DaTela() } }
+
+    internal fun quadroDaTela(tempo: Long, prazo: Long, quando: Long) {
+        tela.contar(tempo, prazo)
+        onde?.run { if (quando - mudou < ABRINDO) abrindo else depois }?.contar(tempo, prazo)
     }
 
     /** O mapa desenha por conta própria, fora dos quadros da tela. [segundos] é o tempo que ele levou neste. */
@@ -69,6 +84,7 @@ class Fluidez(private val contexto: Context) {
     fun texto(): String = listOfNotNull(
         abertura?.let { contexto.getString(R.string.fluidez_abertura, it.toInt()) },
         quadros(R.string.fluidez_tela, tela.copia()),
+        telasLentas(),
         quadros(R.string.fluidez_mapa, mapa.copia()),
         synchronized(esperas) { esperas.sorted() }.takeIf { it.isNotEmpty() }?.let { contexto.getString(R.string.fluidez_espera, it[it.size / 2].toInt(), it.last().toInt()) },
         bateria(),
@@ -79,6 +95,12 @@ class Fluidez(private val contexto: Context) {
         val parte = String.format(PORTUGUES, "%.1f%%", q.atrasados * 100.0 / q.total)
         return contexto.getString(frase, (SEGUNDO.toDouble() / periodo).roundToInt(), String.format(PORTUGUES, "%,d", q.total), parte, (q.pior / 1_000_000).toInt())
     }
+
+    /** Diz onde procurar: atraso só ao abrir é uma tela pesada de montar, e atraso depois é a rolagem ou uma animação dela. */
+    private fun telasLentas(): String? = telas.entries.filter { it.value.atrasados() > 0 }.sortedByDescending { it.value.atrasados() }.take(5).joinToString("\n") { (nome, tela) ->
+        val a = tela.abrindo.copia(); val d = tela.depois.copia()
+        contexto.getString(R.string.fluidez_da_tela, nome.replaceFirstChar { it.uppercase(PORTUGUES) }, a.atrasados, a.total, a.pior / 1_000_000, d.atrasados, d.total, d.pior / 1_000_000)
+    }.ifEmpty { null }
 
     /** O contador do aparelho anda aos poucos: menos de 10 minutos não diz nada. */
     private fun bateria(): String? {
@@ -92,6 +114,8 @@ class Fluidez(private val contexto: Context) {
 
     private companion object {
         const val SEGUNDO = 1_000_000_000L
+        /** Do toque até a passagem de tela acabar, com folga. */
+        const val ABRINDO = SEGUNDO / 2
         val PORTUGUES: Locale = Locale.forLanguageTag("pt-BR")
     }
 }

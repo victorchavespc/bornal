@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -25,6 +26,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -143,6 +145,11 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val barra = remember { ControleDaBarra() }
     val origem = remember { CartaoDeOrigem() }
     val paleta = LocalPaleta.current
+    DisposableEffect(navegacao) {
+        val ouvinte = NavController.OnDestinationChangedListener { _, destino, _ -> destino.route?.let { servicos.fluidez.foiPara(it) } }
+        navegacao.addOnDestinationChangedListener(ouvinte)
+        onDispose { navegacao.removeOnDestinationChangedListener(ouvinte) }
+    }
     LaunchedEffect(paleta) { delay(DEPOIS_DE_ABRIR); withContext(Dispatchers.Default) { FigurasDoMapa.de(paleta, contexto) } }
     Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }

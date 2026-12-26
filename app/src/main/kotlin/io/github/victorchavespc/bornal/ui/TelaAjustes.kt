@@ -254,7 +254,7 @@ fun TelaVelocidade(estado: EstadoVelocidade, aoVoltar: () -> Unit, aoComecar: ()
         when (estado) {
             is EstadoVelocidade.Medindo -> Andamento(estado.parte)
             is EstadoVelocidade.Pronto -> {
-                Cartao { Text(estado.texto) }
+                Cartao { estado.texto.lines().forEach { Text(it) } }
                 BotaoCheio(stringResource(R.string.velocidade_compartilhar), icone = R.drawable.ic_enviar) { aoEnviar(estado.texto) }
             }
             is EstadoVelocidade.Falhou -> Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.velocidade_falhou, estado.motivo)) }

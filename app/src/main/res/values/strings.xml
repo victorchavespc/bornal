@@ -110,6 +110,7 @@
     <string name="velocidade_texto">Compara a leitura da pasta com a da área interna, do jeito que a IA, a busca e o mapa leem. Usa 256 MB por alguns segundos e apaga no fim. Mostra também quadros atrasados, abertura e bateria desde que o app abriu: use o mapa e outras telas antes.</string>
     <string name="fluidez_abertura">Abertura: %1$d ms</string>
     <string name="fluidez_tela">Tela a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
+    <string name="fluidez_da_tela">%1$s: %2$d de %3$d ao abrir, o pior com %4$d ms; %5$d de %6$d depois, o pior com %7$d ms</string>
     <string name="fluidez_mapa">Mapa a %1$d Hz: %2$s quadros, %3$s atrasados, o pior com %4$d ms</string>
     <string name="fluidez_espera">Mapa inteiro em %1$d ms, na pior vez %2$d ms</string>
     <string name="fluidez_bateria">Bateria do celular: %1$d mAh em %2$d min fora da tomada</string>

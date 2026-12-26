@@ -170,7 +170,9 @@ class Downloads(
             return true
         } catch (erro: DownloadRecusado) {
             Log.w(MARCA, "Download recusado: ${erro.falha}")
-            mudarUm(id) { it.copy(situacao = Situacao.FALHOU, falha = erro.falha) }
+            // Quem não passa na conferência é apagado: a barra mostra o que sobrou de verdade na pasta.
+            val sobrou = runCatching { pasta.arquivos.tamanhoParcial(pacote.caminho) }.getOrDefault(0)
+            mudarUm(id) { it.copy(situacao = Situacao.FALHOU, falha = erro.falha, feito = sobrou) }
             return true
         } catch (erro: IOException) {
             Log.i(MARCA, "Rede caiu; tenta de novo", erro)

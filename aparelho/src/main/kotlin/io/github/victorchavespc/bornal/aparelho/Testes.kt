@@ -217,7 +217,7 @@ class LeBiblioteca {
         tocar("Livro de prova")
         fotografar("62-livro")
         tocar("Abrir a página inicial")
-        verNaPagina("Ferva a água.")
+        ver("Ferva a água.")
         fotografar("63-pagina")
         tocar("Marcar a página")
         tocar("Tirar a marca")
@@ -226,22 +226,22 @@ class LeBiblioteca {
         ver("1 de 1")
         tocar("Fechar")
         tocar("Ir ao abrigo")
-        verNaPagina("Folhas secas.")
+        ver("Folhas secas.")
         verPagina(PAPEL_DE_DIA, TINTA_DE_DIA)
         fotografar("64-pagina-de-dia")
         // Com o livro aberto, a noite chega: a página troca junto, e o modo escuro que ela mesma traz não se mete.
         noEscuro {
-            verNaPagina("Folhas secas.")
+            ver("Folhas secas.")
             verPagina(PAPEL_DA_NOITE, TINTA_DA_NOITE)
             fotografar("64-pagina-a-noite")
         }
-        verNaPagina("Folhas secas.")
+        ver("Folhas secas.")
         verPagina(PAPEL_DE_DIA, TINTA_DE_DIA)
         tocar("Link de fora")
         ver("https://example.com/fora")
         cancelar()
         voltar()
-        verNaPagina("Ferva a água.")
+        ver("Ferva a água.")
         voltar()
         semSairParaARede()
         voltar()
@@ -274,6 +274,44 @@ class LeBiblioteca {
         Unit
     }
 
+    /**
+     * A página inicial é um apelido em quase todo livro. Aberta em duas voltas, no Android 15 ela chegava sem texto para o leitor de tela uma vez em cada quatro:
+     * só repetindo se vê, com o app recém-aberto e com ele já quente.
+     */
+    @Test fun paginaInicialSempreChega() = Robo().run {
+        repeat(3) {
+            encerrar()
+            abrir()
+            ver("Arquivos conferidos")
+            tocar("Biblioteca")
+            tocar("Livro de prova")
+            repeat(4) {
+                tocar("Abrir a página inicial")
+                ver("Ferva a água.")
+                voltar()
+            }
+        }
+        voltar()
+        Unit
+    }
+
+    /** Sem código nenhum, como a Wikipédia e quase todo livro do catálogo: a página vai até o pé da tela, e a última linha para acima da barra de gestos. */
+    @Test fun livroDeWiki() = Robo().run {
+        abrir()
+        ver("Arquivos conferidos")
+        tocar("Biblioteca")
+        tocar("Wiki de prova")
+        tocar("Abrir a página inicial")
+        ver("Linha 1 do artigo.")
+        verLetrasNoPe(TINTA_DE_DIA)
+        fotografar("64-wiki")
+        verFimDaPagina("Fim da página.")
+        fotografar("64-wiki-no-fim")
+        voltar()
+        voltar()
+        Unit
+    }
+
     private companion object {
         // Do tema do app, em Tema.kt.
         val PAPEL_DE_DIA = Color.rgb(0xF6, 0xF0, 0xE3)
@@ -292,7 +330,7 @@ class LeBiblioteca {
             assertEquals(1, chegadas.get())
             escrever(0, "red")
             tocar("Rede")
-            verNaPagina("Tentativas feitas")
+            ver("Tentativas feitas")
             SystemClock.sleep(8_000)
             fotografar("64-tentou-sair")
             assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())

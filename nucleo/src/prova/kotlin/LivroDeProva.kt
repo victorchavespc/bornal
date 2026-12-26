@@ -25,16 +25,17 @@ object LivroDeProva {
     private fun pagina(nome: String, texto: String) =
         "<!DOCTYPE html><html><head><title>$nome</title><link rel=\"stylesheet\" href=\"estilo.css\"></head><body class=\"mediawiki\"><h1 class=\"firstHeading\">$nome</h1><div class=\"mw-parser-output\"><p>$texto</p></div></body></html>"
 
-    /** O Zstandard do app só roda em Android: os testes dele na máquina usam [zstd] falso. */
-    fun montar(artigos: Map<String, String>, indice: ByteArray? = null, zstd: Boolean = true): ByteArray {
+    /** O Zstandard do app só roda em Android: os testes dele na máquina usam [zstd] falso. Livro [deWiki] abre sem código nenhum. */
+    fun montar(artigos: Map<String, String>, indice: ByteArray? = null, zstd: Boolean = true, nome: String = "Livro de prova", deWiki: Boolean = false): ByteArray {
         val itens = mutableListOf(
             Item("C/estilo.css", "", "text/css", "body{}".toByteArray(), grupo = 1),
             Item("C/desvio", "Um desvio", null, para = "C/" + artigos.keys.first()),
             Item("M/Language", "", "text/plain", "por".toByteArray(), grupo = 2),
-            Item("M/Title", "", "text/plain", "Livro de prova".toByteArray(), grupo = 2),
+            Item("M/Title", "", "text/plain", nome.toByteArray(), grupo = 2),
             Item("W/mainPage", "", null, para = "C/" + artigos.keys.first()),
         )
-        artigos.entries.forEachIndexed { i, (nome, texto) -> itens += Item("C/$nome", nome.replace('_', ' '), "text/html", pagina(nome, texto).toByteArray(), grupo = i % 2) }
+        artigos.entries.forEachIndexed { i, (artigo, texto) -> itens += Item("C/$artigo", artigo.replace('_', ' '), "text/html", pagina(artigo, texto).toByteArray(), grupo = i % 2) }
+        if (deWiki) itens += Item("M/Scraper", "", "text/plain", "mwoffliner 1.17.5".toByteArray(), grupo = 2)
         if (indice != null) itens += Item("X/fulltext/xapian", "", "application/octet-stream+xapian", indice, grupo = 2)
         itens += Item("X/listing/titleOrdered/v1", "", "application/octet-stream+zimlisting", grupo = 3)
         itens.sortWith { a, b -> ordem(a.caminho.toByteArray(), b.caminho.toByteArray()) }

@@ -67,15 +67,16 @@ internal object RoupaDoLivro {
      * As páginas de wiki trazem as cores em nomes (`--color-base` e outros), e basta trocar o valor deles.
      * O resto vence as regras do livro por ser mais específico. As edições sem figuras guardam o lugar delas em branco: ele sai.
      * `#content` e `#titleHeading` são do modelo antigo de página, que alguns livros ainda usam.
+     * A folga do fim é maior que qualquer barra de navegação do Android: a página passa por trás dela.
      */
     private const val WIKI = """
         html:root:root:root{--color-base:var(--b-tinta);--color-emphasized:var(--b-tinta);--color-subtle:var(--b-fraca);--color-progressive:var(--b-marca);--color-progressive--hover:var(--b-marca);
         --color-progressive--active:var(--b-marca);--color-visited:var(--b-marca);--background-color-base:var(--b-papel);--background-color-neutral-subtle:var(--b-cartao);--background-color-neutral:var(--b-campo);
         --background-color-interactive-subtle:var(--b-cartao);--border-color-base:var(--b-traco);--border-color-subtle:var(--b-traco);--border-color-muted:var(--b-traco)}
         html body.mediawiki{margin:0;border:0;background:var(--b-papel);color:var(--b-tinta);font-family:BornalTexto,sans-serif;overflow-wrap:break-word}
-        body.mediawiki:not(:has(.mw-page-container,#content)){padding:4px 16px 40px}
-        body.mediawiki #content{border:0;background:none!important}
-        body.mediawiki .mw-page-container{max-width:46rem;padding:4px 16px 40px;background:none}
+        body.mediawiki:not(:has(.mw-page-container,#content)){padding:4px 16px 72px}
+        body.mediawiki #content{border:0;padding-bottom:64px!important;background:none!important}
+        body.mediawiki .mw-page-container{max-width:46rem;padding:4px 16px 72px;background:none}
         body.mediawiki .mw-body-header::after{display:none}
         body.mediawiki .vector-body{font-size:1.0625rem;line-height:1.55}
         body.mediawiki :is(h1.firstHeading,#titleHeading){margin:12px 0 14px!important;padding:0;border:0;background:none!important;font:800 2.1rem/1.08 BornalCartaz,sans-serif;text-wrap:balance}
@@ -88,6 +89,8 @@ internal object RoupaDoLivro {
         body.mediawiki .mw-parser-output p{margin:0 0 .9em}
         body.mediawiki :is(.mw-parser-output,.catlinks,.zim-footer) a:not(.new){color:var(--b-marca);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
         body.mediawiki .mw-parser-output .reference a{text-decoration:none}
+        body.mediawiki a.external.external{padding-right:0!important;background-image:none!important}
+        body.mediawiki a.external:not(.plainlinks a,:has(img))::after{content:"\2060\2197";font-size:.85em}
         body.mediawiki .mw-parser-output pre{overflow-x:auto;margin:0 0 1em;padding:14px 16px;border:0;border-radius:18px;background:var(--b-cartao)}
         body.mediawiki .mw-parser-output .mwe-math-element{display:inline-block;max-width:100%;overflow:auto hidden;vertical-align:middle}
         body.mediawiki .mw-parser-output img{border-radius:12px}

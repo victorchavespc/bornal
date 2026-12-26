@@ -59,21 +59,13 @@ class Robo {
         error("O Bornal não abriu")
     }
 
-    fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
+    /** Como o Android faz quando precisa de memória: na próxima vez, o app começa do zero. */
+    fun encerrar() { aparelho.executeShellCommand("am force-stop $PACOTE") }
 
-    /**
-     * Espera a página do livro acabar de chegar, e só então lê a tela. No navegador embutido do Android 15, quem pergunta no meio
-     * da chegada recebe uma árvore sem parte do texto, que fica guardada assim: o texto está à vista, e o robô não o acha mais.
-     */
-    fun verNaPagina(texto: String): UiObject2 {
-        aparelho.waitForIdle()
-        SystemClock.sleep(3_000)
-        return ver(texto)
-    }
+    fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
 
     /** Página feita para computador não pode aparecer encolhida, com a letra pequena demais para ler. */
     fun verLegivel(texto: String) {
-        verNaPagina(texto)
         val minimo = 12 * contexto.resources.displayMetrics.density
         val fim = SystemClock.uptimeMillis() + ESPERA
         var altura = ver(texto).visibleBounds.height()
@@ -203,24 +195,27 @@ class Robo {
 
     private fun aceitarPedido(espera: Long): Boolean {
         val sim = Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button")))
+        var tocou = false
         repeat(5) {
             // Com a máquina ocupada, passam segundos entre o Android abrir o pedido e deixar que ele seja lido.
-            val botao = aparelho.wait(sim, espera) ?: if (pedidoAberto()) aparelho.wait(sim, 30_000) else return false
+            val botao = aparelho.wait(sim, espera) ?: if (pedidoAberto()) aparelho.wait(sim, 30_000) else return tocou
             if (botao == null) { fotografar("falhou-permissao"); error("O pedido de permissão abriu, mas sem o botão de aceitar") }
-            // Enquanto a janela entra, ela já pode ser lida mas ainda não recebe toque: ele cairia na tela do app, embaixo.
+            // Enquanto a janela entra ou sai, ela pode ser lida mas não recebe toque: ele cairia na tela do app, embaixo.
             val limite = SystemClock.uptimeMillis() + 10_000
-            while (!pedidoRecebeToque() && SystemClock.uptimeMillis() < limite) SystemClock.sleep(200)
+            while (!(pedidoAberto() && pedidoRecebeToque()) && SystemClock.uptimeMillis() < limite) SystemClock.sleep(200)
+            if (!pedidoAberto()) return tocou
             val pergunta = perguntaDoPedido()
             try {
                 botao.click()
+                tocou = true
                 aparelho.waitForIdle()
             } catch (_: StaleObjectException) {
                 // O pedido entra deslizando: o botão achado no meio do caminho já não vale na hora do toque.
                 return@repeat
             }
-            // Só vale se a janela fechou ou passou para o pedido seguinte.
+            // Só vale se o pedido se encerrou ou passou para o seguinte. A janela dele ainda pode levar segundos para sumir da árvore.
             val fim = SystemClock.uptimeMillis() + 5_000
-            while (SystemClock.uptimeMillis() < fim) { if (perguntaDoPedido().let { it == null || it != pergunta }) return true; SystemClock.sleep(200) }
+            while (SystemClock.uptimeMillis() < fim) { if (!pedidoAberto() || perguntaDoPedido().let { it == null || it != pergunta }) return true; SystemClock.sleep(200) }
         }
         fotografar("falhou-permissao")
         error("O pedido de permissão não aceitou o toque")
@@ -232,6 +227,7 @@ class Robo {
     /** Vale quem entrega os toques, e não quem organiza as janelas: este já aponta para o pedido enquanto o toque ainda cai no app. */
     private fun pedidoRecebeToque() = "GrantPermissionsActivity" in comOFoco().orEmpty()
 
+    /** Vale quem está em primeiro plano: a janela do pedido já respondido ainda aparece, mas ele não. */
     private fun pedidoAberto() = aparelho.executeShellCommand("dumpsys activity activities").lineSequence().any { "ResumedActivity" in it && "GrantPermissionsActivity" in it }
 
     /** Só as telas de dentro têm a seta de voltar: sem ela, o nome achado ainda é o do botão que as abre. */
@@ -320,6 +316,12 @@ class Robo {
         botao.click()
         aparelho.waitForIdle()
         aparelho.pressHome()
+        irAteOWidget()
+        verNoWidget("Socorro")
+    }
+
+    /** Passa as páginas da tela inicial até a do widget. */
+    private fun irAteOWidget() {
         repeat(4) {
             if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc("Ficha médica")), 2 * ESPERA)) return
             val meio = aparelho.displayHeight / 2
@@ -329,9 +331,33 @@ class Robo {
         error("O widget não apareceu na tela inicial")
     }
 
-    /** Espera o widget estar desenhado, sem rolar: na tela inicial, rolar abriria a lista de apps. */
+    /**
+     * Espera o widget estar desenhado, sem rolar: na tela inicial, rolar abriria a lista de apps. Não basta estar na árvore: a tela inicial do
+     * Android 17 às vezes volta em branco, sem ícone nenhum, e os toques se perdem. O defeito é dela e passa quando ela reabre; se continuar, reprova.
+     */
     fun verNoWidget(nome: String) {
-        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc(nome)), 3 * ESPERA)) { fotografar("falhou-widget"); error("O widget sumiu da tela inicial") }
+        repeat(2) { vez ->
+            if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).desc(nome)), 3 * ESPERA)) { fotografar("falhou-widget"); error("O widget sumiu da tela inicial") }
+            val fim = SystemClock.uptimeMillis() + 2 * ESPERA
+            do { if (widgetDesenhado()) return; SystemClock.sleep(500) } while (SystemClock.uptimeMillis() < fim)
+            fotografar("widget-em-branco-${vez + 1}")
+            val lancador = aparelho.findObject(By.pkg(LANCADOR))?.applicationPackage
+            if (vez == 0 && lancador != null) {
+                Log.w("Robo", "A tela inicial do Android voltou em branco: reabrindo $lancador")
+                aparelho.executeShellCommand("am force-stop $lancador")
+                aparelho.pressHome()
+                irAteOWidget()
+            }
+        }
+        error("O widget está na tela inicial, mas não foi desenhado")
+    }
+
+    /** Na foto, o vermelho do SOCORRO, igual de dia e à noite, cobre o botão dele. */
+    private fun widgetDesenhado(): Boolean {
+        val lugar = try { aparelho.findObject(By.pkg(PACOTE).desc("Socorro"))?.visibleBounds } catch (_: StaleObjectException) { null } ?: return false
+        val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return false
+        val cores = (lugar.left until lugar.right step 8).flatMap { x -> (lugar.top until lugar.bottom step 8).map { y -> foto.getPixel(x, y) } }
+        return cores.count { it.parece(COR_DO_SOCORRO) } > cores.size / 2
     }
 
     fun noEscuro(acao: () -> Unit) {
@@ -406,6 +432,29 @@ class Robo {
 
     /** A página do livro com o papel e a tinta do app, e não as que o livro traz. */
     fun verPagina(papel: Int, tinta: Int) = verNaFoto("pagina", 15..60, 5..90) { cores -> cores.filterKeys { it.parece(papel) }.values.sum() >= cores.values.sum() / 2 && cores.keys.any { it.parece(tinta) } }
+
+    /** A página segue por trás da barra de gestos, sem faixa vazia no pé. O risco da barra fica no meio: conta só o lado esquerdo. */
+    fun verLetrasNoPe(tinta: Int) {
+        val fim = SystemClock.uptimeMillis() + 30_000
+        do {
+            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
+            if (foto != null && (foto.height - pontos(ALTURA_DOS_GESTOS) until foto.height).any { y -> (0 until foto.width * 3 / 10).any { x -> foto.getPixel(x, y).parece(tinta) } }) return
+            SystemClock.sleep(500)
+        } while (SystemClock.uptimeMillis() < fim)
+        fotografar("falhou-letras-no-pe")
+        error("A página para antes do pé da tela")
+    }
+
+    /** Rolada até o fim, a última linha da página fica onde dá para ler e tocar. */
+    fun verFimDaPagina(texto: String) {
+        ver(texto)
+        repeat(3) { rolar(true) }
+        // O lugar do texto na árvore chega um pouco depois da rolagem.
+        val fim = SystemClock.uptimeMillis() + 2 * ESPERA
+        var pe = ver(texto).visibleBounds.bottom
+        while (pe >= aparelho.displayHeight - pontos(FAIXA_DE_GESTOS) && SystemClock.uptimeMillis() < fim) { SystemClock.sleep(500); pe = ver(texto).visibleBounds.bottom }
+        check(pe < aparelho.displayHeight - pontos(FAIXA_DE_GESTOS)) { "A última linha da página parou em $pe, atrás da barra de gestos" }
+    }
 
     /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. */
     fun andando(caminho: List<Lugar>, velocidade: Float, acao: () -> Unit) {
@@ -659,7 +708,9 @@ class Robo {
         aparelho.findObjects(By.pkg(PACOTE).text(ABAS.last())).map { it.visibleBounds.top }.filter { it > aparelho.displayHeight * 3 / 4 }.maxOrNull()
     } catch (_: StaleObjectException) {
         null
-    } ?: (aparelho.displayHeight - FAIXA_DE_GESTOS * contexto.resources.displayMetrics.density).toInt()
+    } ?: (aparelho.displayHeight - pontos(FAIXA_DE_GESTOS))
+
+    private fun pontos(dp: Int): Int = (dp * contexto.resources.displayMetrics.density).toInt()
 
     private fun UiObject2.atrasDe(barra: Int): Boolean = try {
         visibleCenter.y >= barra && text !in ABAS
@@ -678,6 +729,8 @@ class Robo {
         const val ESPERA = 5_000L
         /** Em dp, com folga. */
         const val FAIXA_DE_GESTOS = 32
+        /** Em dp, a barra do Android nos dois emuladores. */
+        const val ALTURA_DOS_GESTOS = 24
         val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")
         val LANCADOR: Pattern = Pattern.compile(".*launcher.*")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */
@@ -689,6 +742,8 @@ class Robo {
         val COR_DA_CHEGADA = Color.rgb(0x1B, 0x5A, 0x41)
         val COR_DOS_NOMES = Color.rgb(0x2A, 0x25, 0x1A)
         val COR_DAS_DIVISAS = Color.rgb(0x8B, 0x7F, 0x98)
+        /** O botão SOCORRO do widget: "socorro", em cores.xml. */
+        val COR_DO_SOCORRO = Color.rgb(0xC4, 0x21, 0x1A)
         /** O marca-texto da busca no PDF: Papel.MILHO, em Gravura.kt. */
         val COR_DA_MARCA = Color.rgb(0xF6, 0xE0, 0xA8)
     }

@@ -1,9 +1,11 @@
 package io.github.victorchavespc.bornal
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -89,6 +91,29 @@ class BibliotecaTelasTest {
         regra.onNodeWithText("Continuar").performScrollTo().performClick()
         regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("git/git")); regra.onNodeWithText("git/git").performClick()
         assertEquals(listOf("continuar zimgit-knots_en", "git/git"), pedidos)
+    }
+
+    @Test fun desistirDoDownloadPergunta() {
+        val pedidos = mutableListOf<String>()
+        mostrar("desistir") {
+            val fila = listOf(Baixa(wikipedia, Situacao.BAIXANDO, 2_100_000_000), Baixa(viagens), Baixa(nos, Situacao.FALHOU, falha = FalhaDeDownload.NAO_CONFERE))
+            TelaBiblioteca(DadosBiblioteca(emptyList(), fila, true), AcoesBiblioteca(desistir = { pedidos += it }))
+        }
+        val aviso = hasAnyAncestor(isDialog())
+        fun tocar(ordem: Int) = regra.onAllNodes(hasText("Desistir") and !aviso)[ordem].performScrollTo().performClick()
+        // Um toque sem querer não apaga nada: a pergunta diz o que se perde, e "Manter" deixa como estava.
+        tocar(0)
+        regra.onNodeWithText("Wikipédia: o que já chegou, 2,1 GB, será apagado.").assertExists()
+        regra.onNode(isDialog()).captureRoboImage("build/telas/b-desistir-pergunta.png")
+        regra.onNodeWithText("Manter").performClick()
+        regra.onNode(isDialog()).assertDoesNotExist(); assertEquals(emptyList<String>(), pedidos)
+        // Sem nada guardado, a pergunta não fala em apagar.
+        for ((ordem, nome) in listOf(1 to "Guia de viagem, do Wikivoyage", 2 to "Nós e amarrações (em inglês)")) {
+            tocar(ordem)
+            regra.onNodeWithText("$nome sai da lista de downloads.").assertExists(); regra.onNodeWithText("será apagado", substring = true).assertDoesNotExist()
+            regra.onNode(hasText("Desistir") and aviso).performClick()
+        }
+        regra.onNode(isDialog()).assertDoesNotExist(); assertEquals(listOf(viagens.id, nos.id), pedidos)
     }
 
     @Test fun kitMudaComOEspaco() {

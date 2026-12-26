@@ -737,12 +737,12 @@ fun CampoDeBusca(consulta: String, dica: String, modifier: Modifier = Modifier, 
     )
 }
 
-/** Pergunta antes do que não tem volta. */
+/** Pergunta antes do que não tem volta. O botão que não muda nada diz [manter] quando "Cancelar" deixaria dúvida sobre o que se cancela. */
 @Composable
-fun Confirmar(pergunta: String, botao: String, aoDesistir: () -> Unit, texto: String? = null, perigo: Boolean = true, aoConfirmar: () -> Unit) = AlertDialog(
+fun Confirmar(pergunta: String, botao: String, aoDesistir: () -> Unit, texto: String? = null, perigo: Boolean = true, manter: String = stringResource(R.string.cancelar), aoConfirmar: () -> Unit) = AlertDialog(
     onDismissRequest = aoDesistir, title = { Text(pergunta) }, text = texto?.let { { Text(it) } },
     confirmButton = { BotaoLeve(botao, perigo = perigo, aoTocar = aoConfirmar) },
-    dismissButton = { BotaoLeve(stringResource(R.string.cancelar), aoTocar = aoDesistir) },
+    dismissButton = { BotaoLeve(manter, aoTocar = aoDesistir) },
 )
 
 /** Campo de conversa: cresce até quatro linhas e leva os botões dentro, ao alcance do polegar. */

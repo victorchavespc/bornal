@@ -146,6 +146,13 @@ fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesB
     val id = baixa.pacote.id
     val feito = contexto.tamanhoLegivel(baixa.feito)
     val falhou = baixa.situacao == Situacao.FALHOU
+    var desistindo by rememberSaveable { mutableStateOf(false) }
+    // Um toque sem querer jogaria fora horas de download.
+    if (desistindo) Confirmar(
+        stringResource(R.string.baixa_desistir_pergunta), stringResource(R.string.baixa_desistir), { desistindo = false },
+        if (baixa.feito > 0) stringResource(R.string.baixa_desistir_texto, baixa.pacote.nome, feito) else stringResource(R.string.baixa_desistir_vazia, baixa.pacote.nome),
+        manter = stringResource(R.string.baixa_manter),
+    ) { desistindo = false; acoes.desistir(id) }
     Cartao(tom = if (falhou) Tom.ERRO else Tom.NEUTRO) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (falhou) Icon(painterResource(R.drawable.ic_erro), null, Modifier.size(32.dp)) else Selo(R.drawable.ic_baixar, baixa.pacote.tipo.papel)
@@ -168,7 +175,7 @@ fun CartaoDeBaixa(baixa: Baixa, haOutra: Boolean, soWifi: Boolean, acoes: AcoesB
         PeDoCartao {
             if (baixa.situacao == Situacao.BAIXANDO || baixa.situacao == Situacao.NA_FILA) BotaoLeve(stringResource(R.string.baixa_pausar), icone = R.drawable.ic_pausar) { acoes.pausar(id) }
             else BotaoLeve(stringResource(R.string.baixa_continuar), icone = R.drawable.ic_comecar) { acoes.continuar(id) }
-            BotaoLeve(stringResource(R.string.baixa_desistir), icone = R.drawable.ic_fechar) { acoes.desistir(id) }
+            BotaoLeve(stringResource(R.string.baixa_desistir), icone = R.drawable.ic_fechar) { desistindo = true }
         }
     }
 }

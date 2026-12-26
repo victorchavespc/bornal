@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.2 (visual novo, fluidez e widget) foi enviada: o Actions a publica sozinho se os dois emuladores passarem. A 0.2.0 e a 0.2.1 não saíram, porque o emulador achou um defeito do cofre; o primeiro envio da 0.2.2 também não, por provas do robô que não acompanharam as telas novas. Ver as fotos e as medidas e corrigir o que aparecer. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
+1. Nenhuma 0.2.x saiu ainda: a publicada é a 0.1.2. O nome 0.2.2 segue livre e leva tudo de uma vez: visual novo, fluidez, widget, livros e PDF. A última rodada inteira dela reprovou nos dois emuladores: quase tudo por pressa do robô, e uma por defeito nosso (o livro aberto por apelido, ver Decisões). Está tudo corrigido, com teste. Falta: a rodada curta passar nos dois, juntar as novidades em `novidades.txt` e enviar sem `[so …]`, para a rodada inteira publicar. Depois dela, publicar outra pequena, para ver no S26 a atualização entrar sozinha.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -160,6 +160,13 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Foto e figura abrem com o `ImageDecoder`, fora da linha que desenha a tela: ele vira a foto para o lado em que a câmera a tirou, o que o leitor antigo ignorava. Acima de 16 milhões de pontos, a figura é reduzida na leitura.
 - O leitor de páginas diz ao Android que ocupa a tela toda: sem isso ele informa altura zero à página, e à noite o que sobrava abaixo de um texto curto ficava branco.
 - O robô renova a cópia da tela que o Android guarda: página de livro nem sempre avisa que mudou, e ele procurava numa tela velha.
+- Endereço de livro que é só um apelido é resolvido antes de abrir: a página de verdade abre direto. Antes, uma página vazia levava a ela, e no navegador do Android 15 a segunda às vezes chegava sem texto nenhum para o leitor de tela, e assim ficava.
+- Desistir de um download pergunta antes e diz quanto será apagado: um toque sem querer jogava fora horas de espera. O arquivo reprovado na conferência zera a barra, porque é apagado.
+- O robô só toca no pedido de permissão com ele aberto e com o foco: o toque dado cedo ou repetido caía no botão do app que estava embaixo.
+- O robô confere o widget pela foto, e não só pela árvore: a tela inicial do Android 17 às vezes volta em branco no emulador, sem ícone nenhum. Ele a reabre uma vez e anota no registro; se continuar em branco, reprova.
+- No emulador, o Wi-Fi que não volta com o aparelho dormindo pede `deviceidle disable` até achar a rede, com a tela sempre apagada: sem carregador, `unforce` não o acorda.
+- PDF, texto, figura e página de wiki vão até o pé da tela, por trás da barra de gestos, e a folga fica no fim do que rola. Livro com código próprio pode ter botões embaixo: esse para acima da barra.
+- Há dois livros de prova: um com código, que tenta sair para a rede, e um de wiki, sem código nenhum, como quase todos os do catálogo.
 
 ## Fase 0: base
 | Função | Situação |

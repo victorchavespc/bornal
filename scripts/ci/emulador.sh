@@ -88,9 +88,15 @@ sleep 5
 
 aviso "Modo avião"
 adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null; }
-adb shell svc wifi disable; adb shell svc data disable
-sleep 3
-if adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; then falha "O emulador ainda tem internet"; fi
+tem_internet() { adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; }
+# Recém-ligado, o Android leva alguns segundos para desligar o Wi-Fi e a linha do celular. Só vale sem resposta duas vezes seguidas.
+cortada=
+for vez in $(seq 1 20); do
+  adb shell svc wifi disable; adb shell svc data disable
+  sleep 3
+  if ! tem_internet; then sleep 2; if ! tem_internet; then cortada=sim; break; fi; fi
+done
+[ -n "$cortada" ] || falha "O emulador ainda tem internet"
 # Com o tamanho padrão, o registro dos primeiros testes some antes do fim.
 adb logcat -G 16M || true
 adb logcat -c
@@ -107,12 +113,12 @@ liberar() {
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
-testar() { # classe
+testar() { # classe, com uma ou mais provas
   local texto
   quer_prova "$1" || return 0
   texto="$(PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner")" || texto="$texto
 Passou do prazo de 10 minutos."
-  if grep -q '^OK (1 test)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
+  if grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
   # "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.
   if adb logcat -d -b crash | grep "Process: $PACOTE\b[^.]\|>>> $PACOTE <<<" >/dev/null; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
 }
@@ -149,6 +155,7 @@ telas() {
 biblioteca() {
   adb shell mkdir -p $PASTA/biblioteca/documentos $PASTA/biblioteca/codigo
   adb push nucleo/build/prova/prova.zim $PASTA/biblioteca/prova.zim >/dev/null
+  adb push nucleo/build/prova/wiki.zim $PASTA/biblioteca/wiki.zim >/dev/null
   adb push nucleo/build/prova/manual.pdf $PASTA/biblioteca/documentos/manual.pdf >/dev/null
   adb push nucleo/build/prova/projeto.zip $PASTA/biblioteca/codigo/projeto.zip >/dev/null
   testar LeBiblioteca
@@ -205,7 +212,7 @@ farol() {
   visitar() { curl -sS --max-time 60 --path-as-is "$@"; }
   visitar -f "$FAROL/" >"$SAIDA/farol.html" || falha "O Farol não respondeu com a tela apagada"
   grep -q "Primeiros socorros" "$SAIDA/farol.html" || falha "A página do Farol veio sem os guias"
-  livro="$(grep -o "/livro/[0-9a-f]*/" "$SAIDA/farol.html" | head -1)"
+  livro="$(sed -n "s|.*\(/livro/[0-9a-f]*/\)'><span><b>Livro de prova<.*|\1|p" "$SAIDA/farol.html")"
   [ -n "$livro" ] || falha "O livro não aparece no Farol"
   visitar -fL "$FAROL$livro" | grep "Ferva a água" >/dev/null || falha "O livro não abre pelo Farol"
   soma="$(sha256sum "$APKS/nova/app.apk" | cut -c1-64)"
@@ -250,7 +257,7 @@ arquivos() {
 }
 
 acordar() {
-  adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset
+  adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset
   adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 }
 apagada() { if adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null; then falha "$1"; fi; }
@@ -261,13 +268,14 @@ adormecer() { adb shell dumpsys battery unplug; adb shell dumpsys deviceidle for
 com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
 # No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar.
 # Da segunda tentativa em diante, sai do sono só até achar a rede, com a tela sempre apagada, e volta a dormir na hora.
+# Para sair é preciso "disable": com a tela apagada e sem carregador, "unforce" retira a ordem, mas o aparelho continua dormindo.
 religar_a_rede() {
   local vez t
   for vez in 1 2 3 4 5 6; do
-    [ "$vez" = 1 ] || adb shell dumpsys deviceidle unforce >/dev/null
+    [ "$vez" = 1 ] || adb shell dumpsys deviceidle disable >/dev/null
     adb shell svc wifi enable
     for t in $(seq 1 15); do
-      if com_rede; then adb shell dumpsys deviceidle force-idle deep; echo "a rede voltou na tentativa $vez"; return; fi
+      if com_rede; then adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle force-idle deep; echo "a rede voltou na tentativa $vez"; return; fi
       [ "$vez" = 1 ] || [ $((t % 4)) != 2 ] || adb shell cmd wifi start-scan >/dev/null 2>&1 || true
       sleep 2
     done

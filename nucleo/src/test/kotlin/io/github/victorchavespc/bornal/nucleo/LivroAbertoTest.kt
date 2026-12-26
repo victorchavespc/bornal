@@ -22,6 +22,18 @@ class LivroAbertoTest {
         assertTrue(livro.precisaDeCodigo); assertFalse(livro.buscaNoTexto)
     }
 
+    @Test fun apelidoLevaDiretoAPagina() {
+        assertEquals("Jararaca", livro.destino("")); assertEquals("Jararaca", livro.destino("desvio"))
+        for (outro in listOf("Jararaca", "nada")) assertEquals(outro, livro.destino(outro))
+        // Livro defeituoso, com um apelido que leva ao outro e volta: desiste, sem prender o app.
+        val emRoda = object : Paginas {
+            override val precisaDeCodigo get() = false
+            override fun responder(caminho: String): Resposta = Resposta.Desvio(if (caminho == "a") "b" else "a")
+            override fun tituloDe(caminho: String): String? = null
+        }
+        assertTrue(emRoda.responder(emRoda.destino("a")) is Resposta.Desvio)
+    }
+
     /** O texto entregue, conferindo que o tamanho anunciado é o de verdade: o Farol depende dele para retomar. */
     private fun Resposta.Pagina.lida() = abrir().use { it.readBytes() }.also { assertEquals(tamanho, it.size.toLong()) }.toString(Charsets.UTF_8)
 

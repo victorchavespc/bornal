@@ -23,6 +23,13 @@ interface Paginas {
     fun tituloDe(caminho: String): String?
 }
 
+/** Segue os apelidos até o endereço da página de verdade. Apelido que leva a si mesmo não prende ninguém: para depois de alguns. */
+fun Paginas.destino(caminho: String): String {
+    var onde = caminho
+    repeat(4) { onde = (responder(onde) as? Resposta.Desvio ?: return onde).caminho }
+    return onde
+}
+
 private const val LARGURA_DO_CELULAR = "<meta name=\"viewport\" content=\"width=device-width\">"
 /** Dá para o cabeçalho inteiro, mesmo com os estilos que alguns livros escrevem dentro dele. */
 private const val COMECO_DA_PAGINA = 262_144L

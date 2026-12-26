@@ -43,6 +43,10 @@
     <string name="baixa_pausar">Pausar</string>
     <string name="baixa_continuar">Continuar</string>
     <string name="baixa_desistir">Desistir</string>
+    <string name="baixa_desistir_pergunta">Desistir do download?</string>
+    <string name="baixa_desistir_texto">%1$s: o que já chegou, %2$s, será apagado.</string>
+    <string name="baixa_desistir_vazia">%1$s sai da lista de downloads.</string>
+    <string name="baixa_manter">Manter</string>
     <string name="falha_baixa_espaco">Falta espaço no celular. Apague algo e toque em Continuar.</string>
     <string name="falha_baixa_confere">O arquivo não passou na conferência e foi descartado. Toque em Continuar para baixar de novo.</string>
     <string name="falha_baixa_sumiu">O servidor não tem mais este arquivo. Veja a versão nova na lista de livros.</string>

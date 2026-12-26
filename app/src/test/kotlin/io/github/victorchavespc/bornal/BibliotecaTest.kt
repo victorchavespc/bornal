@@ -117,7 +117,8 @@ class BibliotecaTest {
         val downloads = downloads()
         downloads.pedir(listOf(pacote("ruim.zip", "2026-01", null)))
         assertTrue(downloads.trabalhar({ false }))
-        assertEquals(Situacao.FALHOU to FalhaDeDownload.NAO_CONFERE, downloads.fila.value.single().let { it.situacao to it.falha })
+        // O arquivo reprovado foi apagado: a barra volta ao zero.
+        assertEquals(Triple(Situacao.FALHOU, FalhaDeDownload.NAO_CONFERE, 0L), downloads.fila.value.single().let { Triple(it.situacao, it.falha, it.feito) })
         assertTrue(app.servicos.armazenamento.pasta().lerIndice().itens.none { it.tipo == TipoItem.CODIGO })
         servidor.stop(0)
         downloads.continuar("teste")

@@ -61,6 +61,7 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Paginas
 import io.github.victorchavespc.bornal.nucleo.Resposta
+import io.github.victorchavespc.bornal.nucleo.destino
 import io.github.victorchavespc.bornal.nucleo.noCelular
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -95,6 +96,8 @@ fun TelaLeitor(
     val memoria = rememberSaveable { Bundle() }
     // Página pesada demais derruba a peça que a desenha, não o app: tenta de novo e, se insistir em cair, sai do livro.
     var quedas by remember { mutableIntStateOf(0) }
+    // A página de wiki segue por trás da barra de gestos e tem folga no fim. A dos outros livros pode ter botões no pé: para acima da barra.
+    var ateOFim by remember { mutableStateOf(false) }
     fun fecharBusca() { procurando = false; consulta = ""; contagem = null; tela?.clearMatches() }
     BackHandler(enabled = voltaNoLivro) { tela?.goBack() }
     BackHandler(enabled = procurando) { fecharBusca() }
@@ -124,15 +127,15 @@ fun TelaLeitor(
         },
         botoesAoLado = false,
     ) {
-        Box(if (procurando || mudandoLetra) Modifier.fillMaxSize() else Modifier.fillMaxSize().navigationBarsPadding()) {
+        Box(if (procurando || mudandoLetra || ateOFim) Modifier.fillMaxSize() else Modifier.fillMaxSize().navigationBarsPadding()) {
             key(quedas) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
                     factory = { contexto ->
                         criarTela(contexto, abrirLivro, { roupaDeAgora }, { caminho, titulo -> pagina = PaginaAberta(caminho, titulo) }, { fora = it }, aoAbrirArquivo, { voltaNoLivro = it }, { memoria.clear(); voltaNoLivro = false; if (quedas < 2) quedas++ else aoVoltar() })?.also { nova ->
                             nova.setFindListener { atual, total, pronto -> if (pronto) contagem = atual to total }
-                            tela = nova
-                            SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(pagina.caminho)) }
+                            tela = nova; ateOFim = !nova.settings.javaScriptEnabled
+                            SemSaida.trancar(contexto) { if (tela === nova && (memoria.isEmpty || nova.restoreState(memoria) == null)) nova.loadUrl(endereco(runCatching { abrirLivro().destino(pagina.caminho) }.getOrDefault(pagina.caminho))) }
                         } ?: android.widget.TextView(contexto).apply { setText(R.string.leitor_sem_webview); setPadding(48, 48, 48, 48) }
                     },
                     update = { vista ->
@@ -270,11 +273,15 @@ private fun criarTela(
                 if (link.scheme == "https" || link.scheme == "http") aoSairDoLivro(link.toString())
                 return true
             }
+            val pedida = Endereco.decodificar(link.encodedPath.orEmpty())
+            val caminho = runCatching { abrirLivro().destino(pedida) }.getOrDefault(pedida)
             // A tela de páginas não sabe mostrar PDF: ele abre no leitor próprio.
-            val caminho = Endereco.decodificar(link.encodedPath.orEmpty())
             val tipo = (runCatching { abrirLivro().responder(caminho) }.getOrNull() as? Resposta.Pagina)?.tipo.orEmpty()
             if (tipo.startsWith("application/pdf")) { aoAbrirArquivo(caminho); return true }
-            return false
+            if (caminho == pedida || !pedido.isForMainFrame) return false
+            // Vai direto à página do apelido. Uma página vazia só para levar à outra pisca, e no Android 15 a segunda às vezes chega muda ao leitor de tela.
+            vista.loadUrl(link.buildUpon().encodedPath("/" + Endereco.codificar(caminho)).build().toString())
+            return true
         }
 
         override fun doUpdateVisitedHistory(vista: WebView, url: String, recarga: Boolean) {
@@ -302,15 +309,16 @@ private fun criarTela(
 private fun responder(contexto: Context, pedido: WebResourceRequest, abrirLivro: () -> Paginas, roupa: String): WebResourceResponse {
     if (pedido.url.host != SERVIDOR) return semPagina(contexto, pedido, roupa)
     return try {
-        var caminho = Endereco.decodificar(pedido.url.encodedPath.orEmpty())
+        val caminho = Endereco.decodificar(pedido.url.encodedPath.orEmpty())
         RoupaDoLivro.letra(contexto, caminho)?.let { return it }
         val livro = abrirLivro()
         var resposta = livro.responder(caminho)
-        if (resposta is Resposta.Desvio && pedido.isForMainFrame) {
-            // A tela não aceita desvio na resposta; a própria página leva ao endereço certo, para os links dela funcionarem.
-            return pagina("text/html", "<meta http-equiv=\"refresh\" content=\"0;url=${endereco(resposta.caminho)}\">".toByteArray())
+        if (resposta is Resposta.Desvio) {
+            val destino = livro.destino(resposta.caminho)
+            resposta = livro.responder(destino)
+            // A tela não aceita desvio na resposta. Quem ainda chega aqui por um apelido é levado ao endereço certo, para os links da página funcionarem.
+            if (pedido.isForMainFrame && resposta is Resposta.Pagina) return pagina("text/html", "<meta http-equiv=\"refresh\" content=\"0;url=${endereco(destino)}\">".toByteArray())
         }
-        repeat(4) { (resposta as? Resposta.Desvio)?.let { caminho = it.caminho; resposta = livro.responder(caminho) } }
         // Página dentro de página já é vestida pela de fora.
         val achada = (resposta as? Resposta.Pagina ?: return semPagina(contexto, pedido, roupa)).let { if (pedido.isForMainFrame) it.noCelular(roupa) else it }
         WebResourceResponse(achada.tipo.substringBefore(';').trim(), "UTF-8", 200, "OK", CABECALHOS, achada.abrir())

@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal.nucleo
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
@@ -17,6 +18,10 @@ class ArquivosDeProvaTest {
         val livro = LivroDeProva.montar(linkedMapOf("Água_potável" to "Ferva a água. <a href=\"Abrigo\">Ir ao abrigo</a>", "Abrigo" to "$ESCURO_PROPRIO Folhas secas. <a href=\"https://example.com/fora\">Link de fora</a>", "cascavel" to "Serpente com chocalho.", "Rede" to TENTA_SAIR), guias)
         File(pasta, "prova.zim").writeBytes(livro)
         Zim(BytesNaMemoria(livro)).use { assertTrue(it.integro()) }
+
+        val wiki = LivroDeProva.montar(linkedMapOf("Umbuzeiro" to (1..40).joinToString("") { "Linha $it do artigo.</p><p>" } + "Fim da página."), nome = "Wiki de prova", deWiki = true)
+        File(pasta, "wiki.zim").writeBytes(wiki)
+        LivroAberto(BytesNaMemoria(wiki)).use { assertFalse(it.precisaDeCodigo) }
 
         File(pasta, "manual.pdf").writeBytes(pdf(listOf("Manual de prova", "Segunda folha: gerador")))
         assertEquals(TipoDeArquivo.PDF, TipoDeArquivo.de(BytesNaMemoria(File(pasta, "manual.pdf").readBytes()), "manual.pdf"))

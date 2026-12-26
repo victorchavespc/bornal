@@ -143,6 +143,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O desenho do mapa era montado duas vezes a cada abertura, porque a tela se refazia quando ele nascia. É montado uma vez e, com o retrato à vista, só depois que a passagem entre telas acaba.
 - O que a tela pede antes de o mapa existir vale de uma vez, sem viagem a partir do lugar antigo. Quem para de guiar acha o mapa deitado e com o norte para cima.
 - Atrás de outros apps, o Bornal larga da memória as figuras que sabe refazer: ocupando menos, o Android demora mais a fechá-lo.
+- Os pinos do mapa tomavam 16 ms (dois quadros a 120 Hz) a cada visita à aba, medidos sem aparelho. São desenhados uma vez, fora da linha da tela, logo depois da abertura do app.
+- Trecho de guia em Perguntar sai como no próprio guia: passos numerados e o "Não faça" em cartão de alerta. Trecho de livro continua como texto corrido.
 
 ## Fase 0: base
 | Função | Situação |

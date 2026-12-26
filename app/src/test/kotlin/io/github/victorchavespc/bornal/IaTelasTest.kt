@@ -37,6 +37,7 @@ import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RespostaConferida
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.Tradutor
+import io.github.victorchavespc.bornal.nucleo.emTexto
 import io.github.victorchavespc.bornal.ui.AcoesFoto
 import io.github.victorchavespc.bornal.ui.AcoesModelos
 import io.github.victorchavespc.bornal.ui.AcoesPerguntar
@@ -52,13 +53,13 @@ import io.github.victorchavespc.bornal.ui.TelaModelos
 import io.github.victorchavespc.bornal.ui.TelaPerguntar
 import io.github.victorchavespc.bornal.ui.TelaTradutor
 import io.github.victorchavespc.bornal.ui.rota
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h1300dp-450dpi")
@@ -135,6 +136,16 @@ class IaTelasTest {
         mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(EstadoDaIa.Descansando(EstadoDaIa.Motivo.BATERIA), respondida.copy(passo = Passo.SEM_IA, resposta = RespostaConferida(emptyList()))), AcoesPerguntar()) }
         fotografar("sem-ia")
         aparece("Bateria em 15% ou menos"); aparece("O que achei na biblioteca"); aparece("Mantenha a pessoa deitada"); aparece("Primeiro, siga o guia"); aparece("ainda não revisado")
+    }
+
+    /** O trecho de um guia sai como no guia: passo com número, e o que não fazer sem hífen e em cartão de alerta. */
+    @Test fun trechoDeGuiaSaiComoNoGuia() {
+        val partes = jararaca.secoes.withIndex().filter { (_, s) -> s.passos.isNotEmpty() || s.titulo.startsWith("Não") }.map { (i, s) -> Passagem(Procedencia.DeGuia("jararaca", i), "${jararaca.titulo}: ${s.titulo}", s.emTexto()) }
+        assertTrue("faltam os dois tipos de seção: ${partes.map { it.titulo }}", partes.any { it.texto.startsWith("1. ") } && partes.any { it.texto.startsWith("- ") })
+        mostrar { TelaPerguntar(DadosPerguntar(EstadoDaIa.Descansando(EstadoDaIa.Motivo.QUENTE), Conversa(4, "Picada de jararaca", passo = Passo.SEM_IA, trechos = partes)), AcoesPerguntar()) }
+        fotografar("trechos-do-guia")
+        naoAparece("- "); naoAparece("1. ")
+        aparece(jararaca.secoes.first { it.titulo.startsWith("Não") }.itens.first())
     }
 
     @Test fun historico() {

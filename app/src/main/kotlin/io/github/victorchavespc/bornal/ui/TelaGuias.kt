@@ -111,9 +111,25 @@ private fun UmaSecao(secao: Secao) = Column(verticalArrangement = Arrangement.sp
         secao.texto.forEach { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge) }
         secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo) }
     }
-    if (secao.titulo.startsWith("Não ") || secao.titulo.startsWith("Nunca")) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
+    if (secao.titulo.proibe()) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
     else { Parte(secao.titulo); corpo(); secao.itens.forEach { Marcado(it) } }
 }
+
+internal fun String.proibe() = startsWith("Não ") || startsWith("Nunca")
+
+/** Uma seção que a busca trouxe em texto corrido volta a sair como no guia. */
+@Composable
+internal fun SecaoEmTexto(texto: String, proibida: Boolean) = texto.lines().filter { it.isNotBlank() }.forEach { linha ->
+    val passo = PASSO.matchEntire(linha)?.destructured
+    when {
+        passo != null -> passo.let { (numero, resto) -> Numerado(numero.toInt(), resto) }
+        !linha.startsWith("- ") -> Text(linha.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge)
+        proibida -> Vetado(linha.drop(2))
+        else -> Marcado(linha.drop(2))
+    }
+}
+
+private val PASSO = Regex("""(\d{1,2})\. (.+)""")
 
 @Composable
 private fun Vetado(texto: String) = Row(Modifier.fillMaxWidth()) {

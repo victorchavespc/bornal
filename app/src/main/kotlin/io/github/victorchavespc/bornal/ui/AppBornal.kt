@@ -46,8 +46,11 @@ import io.github.victorchavespc.bornal.servicos
 import java.io.IOException
 import java.text.DateFormat
 import java.util.Date
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 object Rota {
     const val PREPARAR = "preparar"
@@ -100,6 +103,9 @@ object Rota {
     fun temAviso(rota: String) = rota in setOf(Ferramenta.SINAL_RADIO.rota, Ferramenta.PANE.rota, Ferramenta.GUARDIAO.rota) || CONVERSA_COM.matches(rota)
 }
 
+/** Milissegundos: com o Início já na tela e quieto. */
+private const val DEPOIS_DE_ABRIR = 1_500L
+
 @Composable
 fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val contexto = LocalContext.current
@@ -136,6 +142,8 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val entrada by navegacao.currentBackStackEntryAsState()
     val barra = remember { ControleDaBarra() }
     val origem = remember { CartaoDeOrigem() }
+    val paleta = LocalPaleta.current
+    LaunchedEffect(paleta) { delay(DEPOIS_DE_ABRIR); withContext(Dispatchers.Default) { FigurasDoMapa.de(paleta, contexto) } }
     Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, inicio, guias, voltar, abrir, abrirMapa) }
         val aba = Aba.de(entrada?.destination?.route)

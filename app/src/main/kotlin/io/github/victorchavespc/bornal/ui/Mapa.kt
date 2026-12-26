@@ -8,7 +8,6 @@ import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -89,16 +88,29 @@ fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abr
     composable(Rota.MEUS_LUGARES) { UsarMeusLugares(voltar, abrirMapa) }
 }
 
-/** As figuras do mapa nas cores da aparência atual. */
+/** As figuras do mapa nas cores da aparência atual. Desenhar todas toma dois quadros da tela: o app as deixa prontas antes da primeira visita, e elas ficam guardadas para as outras. */
 @Composable
 internal fun lembrarFiguras(): Map<String, Bitmap> {
     val contexto = LocalContext.current
-    val c = MaterialTheme.colorScheme
-    val socorro = LocalCorDeSocorro.current
-    return remember(c, socorro) {
+    val paleta = LocalPaleta.current
+    return remember(paleta, contexto) { FigurasDoMapa.de(paleta, contexto) }
+}
+
+internal object FigurasDoMapa {
+    private var chave: Any? = null
+    private var guardadas = emptyMap<String, Bitmap>()
+
+    @Synchronized fun de(paleta: Paleta, contexto: Context): Map<String, Bitmap> {
+        val nova = paleta to contexto.resources.displayMetrics.densityDpi
+        if (nova != chave) { guardadas = desenhar(paleta, contexto); chave = nova }
+        return guardadas
+    }
+
+    private fun desenhar(paleta: Paleta, contexto: Context): Map<String, Bitmap> {
+        val c = paleta.esquema; val socorro = paleta.socorro
         fun pino(icone: Int, fundo: Color, frente: Color, tamanho: Int = 34) =
             Pinos.circulo(contexto, icone, fundo.toArgb(), frente.toArgb(), c.background.toArgb(), tamanho)
-        buildMap {
+        return buildMap {
             TipoDeLugar.entries.forEach { tipo ->
                 val grave = tipo == TipoDeLugar.HOSPITAL || tipo == TipoDeLugar.UPA
                 put("lugar-${tipo.codigo}", if (grave) pino(tipo.icone, socorro.fundo, socorro.frente) else pino(tipo.icone, c.secondary, c.onSecondary))

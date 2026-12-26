@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -235,10 +236,14 @@ private fun Fontes(fontes: List<FonteCitada>, abrir: (Procedencia) -> Unit) {
 }
 
 @Composable
-private fun Trecho(trecho: Passagem, abrir: (Procedencia) -> Unit) = Cartao(trecho.titulo) {
-    Text(trecho.texto)
-    Text(trecho.de.tipo(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    PeDoCartao { BotaoLeve(stringResource(R.string.fonte_abrir), icone = trecho.de.icone) { abrir(trecho.de) } }
+private fun Trecho(trecho: Passagem, abrir: (Procedencia) -> Unit) {
+    val doGuia = trecho.de is Procedencia.DeGuia
+    val proibido = doGuia && trecho.titulo.substringAfterLast(": ").proibe()
+    Cartao(trecho.titulo, if (proibido) Tom.ERRO else Tom.NEUTRO) {
+        if (doGuia) SecaoEmTexto(trecho.texto, proibido) else Text(trecho.texto)
+        Text(trecho.de.tipo(), style = MaterialTheme.typography.bodySmall, color = if (proibido) LocalContentColor.current else MaterialTheme.colorScheme.onSurfaceVariant)
+        PeDoCartao { BotaoLeve(stringResource(R.string.fonte_abrir), icone = trecho.de.icone) { abrir(trecho.de) } }
+    }
 }
 
 private const val TRECHOS_SEM_IA = 5

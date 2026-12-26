@@ -205,7 +205,7 @@ class Robo {
             if (botao == null) { fotografar("falhou-permissao"); error("O pedido de permissão abriu, mas sem o botão de aceitar") }
             // Enquanto a janela entra ou sai, ela pode ser lida mas não recebe toque: ele cairia na tela do app, embaixo.
             val limite = SystemClock.uptimeMillis() + 10_000
-            while (!(pedidoAberto() && pedidoRecebeToque()) && SystemClock.uptimeMillis() < limite) SystemClock.sleep(200)
+            while (!(pedidoAberto() && pedidoRecebeToque(botao)) && SystemClock.uptimeMillis() < limite) SystemClock.sleep(200)
             if (!pedidoAberto()) return tocou
             val pergunta = perguntaDoPedido()
             try {
@@ -227,8 +227,23 @@ class Robo {
     /** O texto do pedido que está na tela; nulo se não há nenhum. */
     private fun perguntaDoPedido() = try { aparelho.findObject(By.res(Pattern.compile(".*:id/permission_message")))?.text } catch (_: StaleObjectException) { "" }
 
-    /** Vale quem entrega os toques, e não quem organiza as janelas: este já aponta para o pedido enquanto o toque ainda cai no app. */
-    private fun pedidoRecebeToque() = "GrantPermissionsActivity" in comOFoco().orEmpty()
+    /**
+     * Vale quem entrega os toques, e não quem organiza as janelas: este já aponta para o pedido enquanto o toque ainda cai no app.
+     * Receber teclas não basta: a janela ganha o foco antes de aceitar toques. Uma vez, no Android 15, o toque atravessou e apertou "Desistir" na lista de downloads.
+     */
+    private fun pedidoRecebeToque(botao: UiObject2): Boolean {
+        val lugar = try { botao.visibleCenter } catch (_: StaleObjectException) { return false }
+        val entregas = aparelho.executeShellCommand("dumpsys input")
+        if ("GrantPermissionsActivity" !in FOCO.find(entregas)?.groupValues?.get(1).orEmpty()) return false
+        val janela = entregas.lineSequence().firstOrNull { "GrantPermissionsActivity" in it && "touchableRegion=" in it }
+        if (janela == null) { Log.w("RoboTeclas", "O Android não disse onde o pedido recebe toques"); SystemClock.sleep(1_000); return true }
+        val area = RETANGULO.findAll(janela.substringAfter("touchableRegion=").substringBefore(", ")).map { r -> r.groupValues.drop(1).map(String::toInt) }
+        val recebe = "NOT_VISIBLE" !in janela && "NOT_TOUCHABLE" !in janela && area.any { (x0, y0, x1, y1) -> lugar.x in x0 until x1 && lugar.y in y0 until y1 }
+        Log.i("RoboTeclas", "Pedido recebe toque em $lugar: $recebe; $janela".take(900))
+        // O botão ainda pode estar deslizando: só vale parado.
+        SystemClock.sleep(300)
+        return recebe && try { botao.visibleCenter == lugar } catch (_: StaleObjectException) { false }
+    }
 
     /** Vale quem está em primeiro plano: a janela do pedido já respondido ainda aparece, mas ele não. */
     private fun pedidoAberto() = aparelho.executeShellCommand("dumpsys activity activities").lineSequence().any { "ResumedActivity" in it && "GrantPermissionsActivity" in it }
@@ -758,6 +773,7 @@ class Robo {
         val LANCADOR: Pattern = Pattern.compile(".*launcher.*")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */
         val DO_APP = Regex(Regex.escape(PACOTE) + "(?![.\\w])")
+        val RETANGULO = Regex("""\[(-?\d+),(-?\d+)]\[(-?\d+),(-?\d+)]""")
         val FOCO = Regex("FocusedWindows:\\s+displayId=0, name='([^']+)'")
 
         // As cores do mapa claro, de EstiloDoMapa e do tema.

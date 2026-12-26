@@ -38,9 +38,11 @@ import org.maplibre.android.camera.CameraPosition
 /**
  * Cobre o mapa vivo com o retrato dele. O mapa é pintado numa folha atrás da janela, que não acompanha as passagens entre telas e demora a nascer:
  * sem isto, ele sumia de repente ao sair da aba e voltava vazio, para se pintar de novo.
- * [aberto] é o retrato com que a tela abriu, [camera] diz para onde o mapa vivo olha e [fotografar] entrega, um instante depois, o que ele mostra.
+ * [aberto] é o retrato com que a tela abriu, [camera] diz para onde o mapa vivo olha, [coberto] se o MapLibre ainda o esconde atrás da cor lisa com que abre, e [fotografar] entrega, um instante depois, o que ele mostra.
  */
-internal class CortinaDoMapa(private val mesa: MesaDoMapa, aberto: RetratoDoMapa?, private val camera: () -> CameraPosition?, private val fotografar: ((ImageBitmap) -> Unit) -> Unit) {
+internal class CortinaDoMapa(
+    private val mesa: MesaDoMapa, aberto: RetratoDoMapa?, private val camera: () -> CameraPosition?, private val coberto: () -> Boolean, private val fotografar: ((ImageBitmap) -> Unit) -> Unit,
+) {
     /** O que o mapa vivo mostra: o retrato de outro desenho, ou sem o marcador que a pessoa acabou de pôr, não serve. */
     var estilo = 0
     var conteudo = 0
@@ -100,6 +102,8 @@ internal class CortinaDoMapa(private val mesa: MesaDoMapa, aberto: RetratoDoMapa
 
     private suspend fun abrir() {
         withTimeoutOrNull(MAPA_DEMORADO) { do { snapshotFlow { inteiro }.first { it }; delay(NOMES_APARECENDO) } while (!inteiro) }
+        // A cor lisa só sai no terceiro quadro inteiro: num celular lento, abrir antes trocaria o mapa por nada.
+        while (forca > 0f && coberto()) delay(DESCOBRINDO)
         // Uma vez aberta, ou de saída, ela não volta por causa de um quadro atrasado.
         animate(forca, 0f, animationSpec = tween(140)) { valor, _ -> if (emUso && forca > 0f) forca = valor }
     }
@@ -116,11 +120,12 @@ internal class CortinaDoMapa(private val mesa: MesaDoMapa, aberto: RetratoDoMapa
     fun DrawScope.pintar() { retrato?.figura?.takeIf { forca > 0f && it.width == size.toIntSize().width && it.height == size.toIntSize().height }?.let { drawImage(it, alpha = forca) } }
 
     private companion object {
-        /** Milissegundos: até o retrato, depois que o mapa para; entre dois do mesmo lugar; até os nomes acabarem de aparecer; e o mais que se espera o mapa vivo. */
+        /** Milissegundos: até o retrato, depois que o mapa para; entre dois do mesmo lugar; até os nomes acabarem de aparecer; e o mais que se espera o mapa vivo; e entre uma olhada e outra na cor lisa. */
         const val ANTES_DO_RETRATO = 800L
         const val ENTRE_RETRATOS = 15_000L
         const val NOMES_APARECENDO = 350L
         const val MAPA_DEMORADO = 2_500L
+        const val DESCOBRINDO = 50L
     }
 }
 

@@ -57,6 +57,7 @@ class CortinaTest {
     private var fotos = 0
     /** Nula, a foto fica pronta na hora; senão, quando o teste mandar. */
     private var revelando: MutableList<() -> Unit>? = null
+    private var coberto = false
     private lateinit var cortina: CortinaDoMapa
     private var visita by mutableIntStateOf(0)
     private var largura by mutableStateOf(300.dp)
@@ -74,7 +75,7 @@ class CortinaTest {
         regra.mainClock.autoAdvance = false
         regra.setContent {
             key(visita) {
-                cortina = remember { CortinaDoMapa(mesa, mesa.retrato, { camera }, ::fotografar) }
+                cortina = remember { CortinaDoMapa(mesa, mesa.retrato, { camera }, { coberto }, ::fotografar) }
                 Box(Modifier.size(largura, 500.dp).background(Color.Green)) { Cortina(cortina, Modifier.fillMaxSize()) }
             }
         }
@@ -127,6 +128,16 @@ class CortinaTest {
         mostra("ainda espera", Color.Red)
         passar(400)
         mostra("cansou de esperar", Color.Green)
+    }
+
+    /** Num celular lento, o MapLibre diz que terminou com o mapa ainda atrás da cor lisa: o retrato fica até ele aparecer, por mais que demore. */
+    @Test fun naoAbreParaUmMapaCoberto() {
+        cortina.chegou(); mapaPronto(); cortina.saiu()
+        coberto = true
+        outraVisita(); cortina.chegou(); cortina.pintou(true); passar(3_500)
+        mostra("nada a ver ainda", Color.Red)
+        coberto = false; passar(300)
+        mostra("o mapa vivo", Color.Green)
     }
 
     /** Quem arrasta durante a troca vê o mapa vivo, e o retrato não volta por cima do dedo. */

@@ -285,7 +285,7 @@ fun MapaDesenhado(
         Moldura(contexto, MapView(contexto, opcoes).apply { onCreate(null); contentDescription = falado }).also(QuadroQueFalhou::vigiar)
     }
     val cortina = remember {
-        CortinaDoMapa(mesa, aberto, { moldura.mapa?.cameraPosition }) { (moldura.visao.renderView as? SurfaceView)?.fotografar(it) }.also { nova ->
+        CortinaDoMapa(mesa, aberto, { moldura.mapa?.cameraPosition }, { moldura.visao.foreground != null }) { (moldura.visao.renderView as? SurfaceView)?.fotografar(it) }.also { nova ->
             val fluidez = contexto.servicos.fluidez
             val criado = SystemClock.elapsedRealtime(); var contado = false
             moldura.visao.addOnDidFinishRenderingFrameListener { completo: Boolean, montar: Double, desenhar: Double ->

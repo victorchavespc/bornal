@@ -10,6 +10,7 @@ fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.g
 1. Tenha uma lanterna de LED por pessoa. A de cabeça deixa as mãos livres.
 2. Deixe uma em cada cômodo, sempre no mesmo lugar.
 3. Para iluminar a sala, ponha uma garrafa de água sobre a lanterna virada para cima.
+> garrafa_de_luz: Garrafa de água em pé sobre uma lanterna virada para cima. A luz se espalha para os lados.
 4. Use a mais fraca que resolver.
 5. Guarde pilha fora do aparelho, em lugar seco.
 # Celular

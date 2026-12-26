@@ -13,11 +13,15 @@ fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.segura
 # De dia
 1. Vá para lugar aberto e alto.
 2. Use espelho, CD ou tela apagada para jogar o reflexo do sol na direção do avião ou barco.
+> espelho: O sol bate em um espelho na mão, e o reflexo vai na direção de um avião.
 3. Estenda roupa ou lona de cor forte.
 4. Fumaça clara aparece no mato verde: ponha folha verde na brasa. Fumaça escura, no chão claro: use borracha ou óleo.
 # Letras no chão
 - Cada traço com 1 metro de largura e 6 metros ou mais de comprimento, de cor diferente do chão.
+> letras_no_chao: No chão, um V, um X e uma seta, com traços de 6 metros de comprimento.
 - V: preciso de ajuda. X: preciso de médico. Seta: fui nesta direção.
+> letras_no_chao: No chão, um V, um X e uma seta, com traços de 6 metros de comprimento.
 # Quando o helicóptero vier
 - Braços abertos para cima, em Y: sim, preciso de ajuda. Um braço para cima e outro para baixo, em N: não preciso.
+> sinal_do_corpo: Duas pessoas em pé. A da esquerda tem os dois braços para cima, em Y. A da direita tem um para cima e outro para baixo, em N.
 - Prenda tudo que possa voar. Só chegue perto pela frente e quando a tripulação chamar.

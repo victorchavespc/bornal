@@ -11,6 +11,7 @@ fonte: Corpo de Bombeiros do Paraná, Uso de extintores | https://www.parana.pr.
 # Faça agora
 1. Grite para todos saírem.
 2. Ande abaixado, com a boca coberta: a fumaça sobe e mata antes do fogo.
+> fumaca: Pessoa engatinha com a boca coberta, abaixo da fumaça que ocupa o alto do cômodo.
 3. Encoste as costas da mão na porta. Quente? Use outra saída.
 4. Saia, feche a porta atrás de você e use a escada, nunca o elevador.
 5. De fora, ligue 193. Diga se falta alguém e onde está.
@@ -21,6 +22,7 @@ fonte: Corpo de Bombeiros do Paraná, Uso de extintores | https://www.parana.pr.
 - Pare, deite, cubra o rosto e role. Nos outros, abafe com cobertor.
 # Panela com óleo
 1. Desligue o fogo e tampe a panela. Não mexa nela até esfriar.
+> tampa: A mão desce a tampa sobre uma panela com fogo.
 2. Nunca jogue água: o fogo explode para cima.
 # Fogo pequeno
 - Só use extintor se a saída estiver às suas costas. Em fio ou aparelho, desligue a chave geral; não use água.

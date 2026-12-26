@@ -145,6 +145,30 @@ fun Figura.desenho(): Int? = when (nome) {
     "convulsao" -> R.drawable.figura_convulsao
     "tala" -> R.drawable.figura_tala
     "tipoia" -> R.drawable.figura_tipoia
+    "fogo_cone" -> R.drawable.figura_fogo_cone
+    "fogo_base" -> R.drawable.figura_fogo_base
+    "abrigo_lona" -> R.drawable.figura_abrigo_lona
+    "abrigo_mato" -> R.drawable.figura_abrigo_mato
+    "cama_de_folhas" -> R.drawable.figura_cama_de_folhas
+    "torneira" -> R.drawable.figura_torneira
+    "luz_do_dia" -> R.drawable.figura_luz_do_dia
+    "sombra" -> R.drawable.figura_sombra
+    "cruzeiro" -> R.drawable.figura_cruzeiro
+    "espelho" -> R.drawable.figura_espelho
+    "letras_no_chao" -> R.drawable.figura_letras_no_chao
+    "sinal_do_corpo" -> R.drawable.figura_sinal_do_corpo
+    "atravessar_rio" -> R.drawable.figura_atravessar_rio
+    "curvas_de_nivel" -> R.drawable.figura_curvas_de_nivel
+    "coar" -> R.drawable.figura_coar
+    "ferver" -> R.drawable.figura_ferver
+    "gotas" -> R.drawable.figura_gotas
+    "garrafa_ao_sol" -> R.drawable.figura_garrafa_ao_sol
+    "lona_de_chuva" -> R.drawable.figura_lona_de_chuva
+    "rio_seco" -> R.drawable.figura_rio_seco
+    "terremoto" -> R.drawable.figura_terremoto
+    "fumaca" -> R.drawable.figura_fumaca
+    "tampa" -> R.drawable.figura_tampa
+    "garrafa_de_luz" -> R.drawable.figura_garrafa_de_luz
     else -> null
 }
 

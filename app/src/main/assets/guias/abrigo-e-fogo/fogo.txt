@@ -12,7 +12,9 @@ fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.segura
 # Montar
 1. Mecha no centro: capim seco, casca fina, algodão, papel ou raspas de madeira.
 2. Gravetos em volta, em forma de cone, com espaço para o ar.
+> fogo_cone: Gravetos em pé, encostados em cone, com capim seco no meio. Um fósforo aceso chega por baixo, do lado de onde vem o vento.
 3. Acenda por baixo, do lado de onde vem o vento.
+> fogo_cone: Gravetos em pé, encostados em cone, com capim seco no meio. Um fósforo aceso chega por baixo, do lado de onde vem o vento.
 4. Pegou: ponha lenha aos poucos, da mais fina para a mais grossa.
 # Sem fósforo
 - Lupa ou lente de binóculo: junte o sol em um ponto da mecha até soltar fumaça e sopre de leve.

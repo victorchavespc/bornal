@@ -8,6 +8,7 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Hipotermia | https:
 ---
 # Faça assim
 1. Forre o chão com 30 cm de folhas secas, papelão, mochila vazia ou roupa.
+> cama_de_folhas: Pessoa de gorro, enrolada em cobertor, deitada sobre uma camada de folhas secas de 30 cm.
 2. Troque a roupa suada por outra seca antes de deitar.
 3. Ponha gorro, meia seca e cubra o pescoço.
 4. Coma e beba algo morno antes de dormir. Nada de álcool: ele esfria o corpo.

@@ -7,6 +7,7 @@ fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites
 ---
 # Onde procurar
 - Leito de rio seco: cave na parte de fora da curva, no ponto mais baixo. Se a areia estiver úmida, continue e espere a água juntar.
+> rio_seco: Leito de rio seco visto de cima. O buraco e a pá estão na parte de fora da curva.
 - Pé de serra e lajedos: buracos na pedra guardam chuva.
 - Verde no meio do cinza. Cocô de pássaro em volta de fenda na pedra indica água por perto.
 - Gado, cerca, cata-vento e estrada levam a água e a gente.

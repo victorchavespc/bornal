@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as gravuras do app em app/src/main/res/drawable, a partir de cena.py, temas.py e passos.py.
+"""Gera as gravuras do app em app/src/main/res/drawable, a partir de cena.py, temas.py, passos.py e campo.py.
 
 Uso: pip install shapely fonttools && python3 scripts/desenhos/gerar.py
 """
@@ -8,6 +8,7 @@ import pathlib
 from shapely.geometry import Polygon
 
 import cena
+import campo
 import passos
 import temas
 
@@ -59,6 +60,6 @@ if __name__ == "__main__":
     for nome, desenho in temas.DESENHOS.items():
         tinta, realce = desenho()
         gravar(f"gravura_{nome}", 96, 96, [(caminho(tinta), 1), (caminho(realce), 0.7)])
-    for nome, desenho in passos.DESENHOS.items():
+    for nome, desenho in (passos.DESENHOS | campo.DESENHOS).items():
         tinta, realce = desenho()
         gravar(f"figura_{nome}", passos.LARGURA, passos.ALTURA, [(caminho(realce), 0.61), (caminho(tinta), 1)])

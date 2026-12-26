@@ -11,7 +11,9 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 # Montar
 1. Escolha lugar protegido do vento e da água, ou estique uma lona alta.
 2. Faça uma base de galhos lado a lado, para sair do chão molhado.
+> fogo_base: Embaixo de uma lona alta, galhos lado a lado no chão molhado. Em cima deles, capim seco e um cone de gravetos finos.
 3. Ponha bastante mecha e raspas, e um cone de gravetos bem finos.
+> fogo_base: Embaixo de uma lona alta, galhos lado a lado no chão molhado. Em cima deles, capim seco e um cone de gravetos finos.
 4. Acenda por baixo e proteja com o corpo.
 5. Encoste a lenha úmida perto do fogo, para secar enquanto queima.
 # Ajuda a pegar

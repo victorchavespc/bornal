@@ -8,8 +8,11 @@ fonte: Serviço Nacional de Parques dos EUA, Medir com as mãos | https://www.np
 ---
 # Luz que resta
 1. Estique o braço com a mão deitada, na altura do horizonte.
+> luz_do_dia: Mão deitada na altura do horizonte. Os quatro dedos empilhados chegam à parte de baixo do sol. Cada dedo vale 15 minutos.
 2. Empilhe os dedos até a parte de baixo do sol.
+> luz_do_dia: Mão deitada na altura do horizonte. Os quatro dedos empilhados chegam à parte de baixo do sol. Cada dedo vale 15 minutos.
 3. Cada dedo são uns 15 minutos. Uma mão de 4 dedos, perto de 1 hora.
+> luz_do_dia: Mão deitada na altura do horizonte. Os quatro dedos empilhados chegam à parte de baixo do sol. Cada dedo vale 15 minutos.
 - Comece o abrigo pelo menos 2 horas antes de escurecer. Em mata fechada e vale, escurece antes.
 - Não olhe direto para o sol.
 # Distância por passos

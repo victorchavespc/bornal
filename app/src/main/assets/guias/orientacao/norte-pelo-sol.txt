@@ -7,8 +7,11 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 # Com uma vara
 1. Finque uma vara reta de 1 metro em chão plano, no sol.
 2. Marque a ponta da sombra com uma pedra. Esta marca é o oeste.
+> sombra: Vara fincada no chão. A pedra 1 marca a primeira sombra, à esquerda; a pedra 2, a segunda, à direita. Em frente fica o norte.
 3. Espere 15 minutos e marque a nova ponta. Esta é o leste.
+> sombra: Vara fincada no chão. A pedra 1 marca a primeira sombra, à esquerda; a pedra 2, a segunda, à direita. Em frente fica o norte.
 4. Fique com a primeira marca à esquerda e a segunda à direita: você está de frente para o norte.
+> sombra: Vara fincada no chão. A pedra 1 marca a primeira sombra, à esquerda; a pedra 2, a segunda, à direita. Em frente fica o norte.
 # Mais exato
 - Marque a sombra de manhã e risque um arco em volta da vara, passando pela marca. À tarde, marque onde a sombra tocar o arco de novo. A linha entre as duas marcas é oeste e leste.
 # De relance

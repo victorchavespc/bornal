@@ -11,14 +11,22 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 - Olhe para o chão: formigueiro, cobra, escorpião e marimbondo.
 # Com lona ou plástico
 1. Amarre uma corda entre duas árvores, na altura da cintura.
+> abrigo_lona: Corda amarrada entre duas árvores. A lona passa por cima dela e é presa no chão com estacas, com o lado baixo contra o vento.
 2. Jogue a lona por cima e prenda as pontas no chão com estacas.
+> abrigo_lona: Corda amarrada entre duas árvores. A lona passa por cima dela e é presa no chão com estacas, com o lado baixo contra o vento.
 3. Deixe o lado mais baixo contra o vento.
+> abrigo_lona: Corda amarrada entre duas árvores. A lona passa por cima dela e é presa no chão com estacas, com o lado baixo contra o vento.
 # Só com o mato
 1. Apoie uma vara comprida em uma árvore, na altura da cintura.
+> abrigo_mato: Vara comprida com uma ponta na árvore e a outra no chão. Varas encostadas dos dois lados e, por cima, um monte de folhas secas.
 2. Encoste varas dos dois lados, formando costelas, com espaço só para o seu corpo.
+> abrigo_mato: Vara comprida com uma ponta na árvore e a outra no chão. Varas encostadas dos dois lados e, por cima, um monte de folhas secas.
 3. Trance ramos finos por cima.
+> abrigo_mato: Vara comprida com uma ponta na árvore e a outra no chão. Varas encostadas dos dois lados e, por cima, um monte de folhas secas.
 4. Cubra com folhas secas, quanto mais grosso melhor: até 1 metro para frio forte.
+> abrigo_mato: Vara comprida com uma ponta na árvore e a outra no chão. Varas encostadas dos dois lados e, por cima, um monte de folhas secas.
 5. Forre dentro com 30 cm de folhas secas.
+> cama_de_folhas: Pessoa de gorro, enrolada em cobertor, deitada sobre uma camada de folhas secas de 30 cm.
 6. Deixe folhas na entrada, para fechar depois de entrar.
 # Em mata molhada
 - Durma acima do chão, em rede ou estrado de varas coberto com folhas.

@@ -77,7 +77,11 @@ def escrito(texto, x, y, tamanho):
             elif ordem == "curveTo":
                 (c1, c2, fim), de = args, anel[-1]
                 anel += [tuple((1 - t) ** 3 * de[j] + 3 * t * (1 - t) ** 2 * c1[j] + 3 * t * t * (1 - t) * c2[j] + t ** 3 * fim[j] for j in (0, 1)) for t in (0.2, 0.4, 0.6, 0.8, 1)]
-            elif len(anel) > 2: forma = forma.symmetric_difference(Polygon(anel).buffer(0))
+            elif len(anel) > 2:
+                # Traço que gira como o primeiro soma; o que gira ao contrário é furo.
+                pedaco, gira = Polygon(anel), Polygon(anel).exterior.is_ccw
+                if forma.is_empty: volta = gira
+                forma = forma.union(pedaco.buffer(0)) if gira == volta else forma.difference(pedaco.buffer(0))
         formas.append(affinity.translate(affinity.scale(forma, k, -k, origin=(0, 0)), andou, 0)); andou += letras[mapa[ord(letra)]].width * k
     return affinity.translate(une(formas), x - andou / 2, y)
 

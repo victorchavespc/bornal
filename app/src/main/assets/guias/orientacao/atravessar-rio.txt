@@ -16,7 +16,9 @@ fonte: Serviço Nacional de Parques dos EUA, Travessia de rios | https://www.nps
 1. Fique calçado. Tire calça comprida, que puxa. Ponha roupa e celular em saco plástico fechado.
 2. Solte a barrigueira e o peitoral da mochila, para largar se cair.
 3. Use um cajado: mantenha sempre dois apoios no fundo.
+> atravessar_rio: Pessoa dentro do rio, com água abaixo do joelho, de frente para a correnteza. As duas mãos seguram um cajado fincado adiante.
 4. Olhe para a outra margem, de frente para a correnteza, e ande de lado, arrastando os pés, um pouco rio abaixo.
+> atravessar_rio: Pessoa dentro do rio, com água abaixo do joelho, de frente para a correnteza. As duas mãos seguram um cajado fincado adiante.
 5. Em grupo, vão juntos e agarrados, com o mais forte do lado de onde vem a água.
 # Se cair
 - Largue a mochila antes que ela vire você de rosto para baixo ou prenda em galhos.

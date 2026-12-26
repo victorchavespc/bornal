@@ -7,6 +7,7 @@ fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/sa
 ---
 # Onde procurar
 - Fundo de vale, pé de morro e curva de leito seco: cave na parte de fora da curva, onde houver areia úmida.
+> rio_seco: Leito de rio seco visto de cima. O buraco e a pá estão na parte de fora da curva.
 - Mato mais verde que o resto e fila de árvores no meio do campo.
 - Abelhas ou formigas entrando em buraco de árvore podem indicar água dentro.
 - Fendas de pedra e forquilhas de árvore juntam chuva.

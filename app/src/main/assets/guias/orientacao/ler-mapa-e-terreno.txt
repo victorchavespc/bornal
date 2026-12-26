@@ -15,7 +15,9 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 - 1:100.000: 1 cm é 1 km. 1:250.000: 1 cm são 2,5 km.
 # Curvas de nível
 - Cada linha liga pontos da mesma altitude.
+> curvas_de_nivel: O mesmo morro no mapa e de lado. Onde as linhas ficam juntas, a subida é forte; onde se afastam, é suave.
 - Linhas juntas: subida forte. Linhas afastadas: terreno quase plano.
+> curvas_de_nivel: O mesmo morro no mapa e de lado. Onde as linhas ficam juntas, a subida é forte; onde se afastam, é suave.
 - Linhas em V que apontam para o alto: vale, com possível água. Que apontam para baixo: crista.
 # No terreno
 - Rio, estrada, cerca e linha de energia são bons corrimões: siga por eles.

@@ -192,6 +192,20 @@ class SocorroTelasTest {
         regra.onAllNodesWithContentDescription(engasgo.figura(3)!!.descricao).assertCountEquals(1)
     }
 
+    /** As gravuras de sobrevivência, cada uma na cor do seu assunto e junto do passo que mostra. */
+    @Test fun gravurasDaAgua() = comGravura("tornar-potavel", 0)
+    @Test fun gravurasDoAbrigo() = comGravura("abrigo", 1)
+    @Test fun gravurasDoResgate() = comGravura("sinalizar-resgate", 1)
+    @Test fun gravurasDoMapa() = comGravura("ler-mapa-e-terreno", 2)
+
+    private fun comGravura(id: String, secao: Int) {
+        val guia = guias.guia(id)!!
+        mostrar(Aparencia.AUTOMATICA) { TelaGuia(guia, false, {}, {}, {}, {}, {}) }
+        val figura = guia.secoes[secao].run { dosPassos.values + dosItens.values }.first()
+        regra.onNodeWithContentDescription(figura.descricao).performScrollTo().assertIsDisplayed()
+        fotografar("guia-$id")
+    }
+
     @Test fun guiaNaLuzVermelha() {
         mostrar(Aparencia.VERMELHA) { TelaGuia(guias.guia("sul-pelo-cruzeiro")!!, false, {}, {}, {}, {}, {}) }
         fotografar("guia-vermelha")

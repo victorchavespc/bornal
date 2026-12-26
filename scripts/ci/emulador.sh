@@ -53,12 +53,9 @@ fi
 ./gradlew --stop >/dev/null
 wait "$instalacao" || { tail -20 "$SAIDA/sdkmanager.txt"; falha "O emulador não foi instalado"; }
 
-aviso "Ligando o Android API $API"
-[ -w /dev/kvm ] || sudo chmod 666 /dev/kvm
 echo no | avdmanager create avd -n bornal -k "$IMAGEM" -d pixel_7_pro --force >/dev/null
-# A placa "swiftshader" do emulador não desenha nomes, pinos nem linhas tracejadas do mapa; esta desenha.
-emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 >"$SAIDA/emulador.txt" 2>&1 &
-EMULADOR=$!
+[ -w /dev/kvm ] || sudo chmod 666 /dev/kvm
+EMULADOR=
 encerrar() {
   local codigo=$?
   if ! PRAZO=10 adb get-state >/dev/null 2>&1; then tail -20 "$SAIDA/emulador.txt"; kill "$EMULADOR" 2>/dev/null || true; exit "$codigo"; fi
@@ -68,35 +65,60 @@ encerrar() {
   exit "$codigo"
 }
 trap encerrar EXIT
-until PRAZO=10 adb get-state >/dev/null 2>&1; do
-  kill -0 "$EMULADOR" 2>/dev/null || falha "O emulador fechou ao ligar"
-  [ $SECONDS -lt 1500 ] || falha "O emulador não apareceu"
-  sleep 2
-done
-timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
 # Logo depois de ligar, o Android derruba a conexão uma ou duas vezes. Só no preparo vale insistir.
 insistir() { local vez; for vez in 1 2 3 4 5 6 7 8 9 10; do if "$@"; then return 0; fi; sleep 3; done; falha "O preparo do emulador falhou: $*"; }
-adb root >/dev/null 2>&1 || true; sleep 3
-insistir adb wait-for-device
-timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
-for escala in window_animation_scale transition_animation_scale animator_duration_scale; do insistir adb shell settings put global $escala 0; done
-insistir adb shell input keyevent KEYCODE_WAKEUP; insistir adb shell wm dismiss-keyguard
-[ "$(adb shell id -u | tr -d '\r')" = 0 ] || insistir adb root
-# "Ligou" ainda não quer dizer pronto: espera o usuário destravado e a tela inicial no ar.
-timeout 180 bash -c 'until adb shell dumpsys activity activities 2>/dev/null | grep -i "ResumedActivity" | grep -qi launcher; do sleep 2; done' || falha "A tela inicial do Android não apareceu"
-sleep 5
-
-aviso "Modo avião"
-adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null; }
+ligar_o_android() {
+  local inicio=$SECONDS escala
+  aviso "Ligando o Android API $API"
+  # A placa "swiftshader" do emulador não desenha nomes, pinos nem linhas tracejadas do mapa; esta desenha.
+  emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 >>"$SAIDA/emulador.txt" 2>&1 &
+  EMULADOR=$!
+  until PRAZO=10 adb get-state >/dev/null 2>&1; do
+    kill -0 "$EMULADOR" 2>/dev/null || falha "O emulador fechou ao ligar"
+    [ $((SECONDS - inicio)) -lt 600 ] || falha "O emulador não apareceu"
+    sleep 2
+  done
+  timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 2; done' || falha "O Android não terminou de ligar"
+  adb root >/dev/null 2>&1 || true; sleep 3
+  insistir adb wait-for-device
+  timeout 60 bash -c 'until adb shell ls /sdcard/Android >/dev/null 2>&1; do sleep 1; done'
+  for escala in window_animation_scale transition_animation_scale animator_duration_scale; do insistir adb shell settings put global $escala 0; done
+  insistir adb shell input keyevent KEYCODE_WAKEUP; insistir adb shell wm dismiss-keyguard
+  [ "$(adb shell id -u | tr -d '\r')" = 0 ] || insistir adb root
+  # "Ligou" ainda não quer dizer pronto: espera o usuário destravado e a tela inicial no ar.
+  timeout 180 bash -c 'until adb shell dumpsys activity activities 2>/dev/null | grep -i "ResumedActivity" | grep -qi launcher; do sleep 2; done' || falha "A tela inicial do Android não apareceu"
+  sleep 5
+  aviso "Modo avião"
+  adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true >/dev/null; }
+}
+desligar_o_android() {
+  local t
+  adb emu kill >/dev/null 2>&1 || kill "$EMULADOR" 2>/dev/null || true
+  for t in $(seq 1 60); do kill -0 "$EMULADOR" 2>/dev/null || return 0; sleep 1; done
+  kill -9 "$EMULADOR" 2>/dev/null || true; sleep 2
+}
 tem_internet() { adb shell ping -c 1 -W 2 8.8.8.8 >/dev/null 2>&1; }
+com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
 # Recém-ligado, o Android leva alguns segundos para desligar o Wi-Fi e a linha do celular. Só vale sem resposta duas vezes seguidas.
-cortada=
-for vez in $(seq 1 20); do
-  adb shell svc wifi disable; adb shell svc data disable
-  sleep 3
-  if ! tem_internet; then sleep 2; if ! tem_internet; then cortada=sim; break; fi; fi
+cortar_a_rede() {
+  local vez
+  for vez in $(seq 1 20); do
+    adb shell svc wifi disable; adb shell svc data disable
+    sleep 3
+    if ! tem_internet; then sleep 2; if ! tem_internet; then return 0; fi; fi
+  done
+  falha "O emulador ainda tem internet"
+}
+wifi_funciona() { local t; adb shell svc wifi enable; for t in $(seq 1 30); do if com_rede; then return 0; fi; sleep 2; done; return 1; }
+# Uma vez, o emulador nasceu com um Wi-Fi que não enxergava rede nenhuma, e a rodada inteira se perdeu uma hora depois. Melhor saber já, e ligar outro.
+for partida in 1 2 3; do
+  ligar_o_android
+  cortar_a_rede
+  if wifi_funciona; then cortar_a_rede; break; fi
+  [ "$partida" -lt 3 ] || falha "O Wi-Fi do emulador não funcionou em três partidas"
+  echo "O Wi-Fi do emulador não achou rede (partida $partida). Ligando de novo."
+  desligar_o_android
 done
-[ -n "$cortada" ] || falha "O emulador ainda tem internet"
 # Com o tamanho padrão, o registro dos primeiros testes some antes do fim.
 adb logcat -G 16M || true
 adb logcat -c
@@ -268,7 +290,6 @@ recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão n
 chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
 # O pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
 adormecer() { adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; }
-com_rede() { [ "$(adb shell ip -4 addr show wlan0 2>/dev/null | grep -c 'inet ')" -gt 0 ]; }
 # No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar.
 # Da segunda tentativa em diante, sai do sono só até achar a rede, com a tela sempre apagada, e volta a dormir na hora.
 # Para sair é preciso "disable": com a tela apagada e sem carregador, "unforce" retira a ordem, mas o aparelho continua dormindo.

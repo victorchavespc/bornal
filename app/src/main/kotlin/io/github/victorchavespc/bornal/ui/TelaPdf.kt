@@ -17,10 +17,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -229,12 +231,13 @@ fun TelaPdf(titulo: String, pdf: Folhas, primeira: Int, aoVoltar: () -> Unit, ao
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHighest).comLupa(lupa)) {
             val largura = constraints.maxWidth.toFloat()
             LazyColumn(
-                Modifier.listaNaLupa(lupa), lista, verticalArrangement = Arrangement.spacedBy(8.dp), userScrollEnabled = !aumentada,
+                // O papel vai até o fim da tela, mas a última folha para acima da barra de gestos. O rodapé da busca já traz essa folga.
+                Modifier.listaNaLupa(lupa), lista, PaddingValues(bottom = if (procurando) 0.dp else alturaDosGestos()), verticalArrangement = Arrangement.spacedBy(8.dp), userScrollEnabled = !aumentada,
                 // As folhas vizinhas ficam prontas antes de aparecer.
                 cacheWindow = remember { LazyLayoutCacheWindow(aheadFraction = 1f, behindFraction = 0.5f) },
             ) { items(pdf.paginas, { it }) { numero -> Folha(pdf, numero, largura, dePerto[numero], achadas?.get(numero).orEmpty()) } }
             // Fica bem onde o polegar cai: o arrasto que começa nela também rola as folhas.
-            LugarNoPdf(atual, pdf.paginas, Modifier.align(Alignment.BottomCenter).padding(horizontal = 16.dp, vertical = 14.dp).scrollable(lista, Orientation.Vertical, !aumentada, reverseDirection = true)) {
+            LugarNoPdf(atual, pdf.paginas, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 14.dp).scrollable(lista, Orientation.Vertical, !aumentada, reverseDirection = true)) {
                 escopo.launch { lista.scrollToItem(it - 1) }
             }
         }

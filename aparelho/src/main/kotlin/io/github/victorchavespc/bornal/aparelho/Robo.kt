@@ -61,8 +61,19 @@ class Robo {
 
     fun ver(texto: String): UiObject2 = achar(texto, false, By.pkg(PACOTE).textContains(texto))
 
+    /**
+     * Espera a página do livro acabar de chegar, e só então lê a tela. No navegador embutido do Android 15, quem pergunta no meio
+     * da chegada recebe uma árvore sem parte do texto, que fica guardada assim: o texto está à vista, e o robô não o acha mais.
+     */
+    fun verNaPagina(texto: String): UiObject2 {
+        aparelho.waitForIdle()
+        SystemClock.sleep(3_000)
+        return ver(texto)
+    }
+
     /** Página feita para computador não pode aparecer encolhida, com a letra pequena demais para ler. */
     fun verLegivel(texto: String) {
+        verNaPagina(texto)
         val minimo = 12 * contexto.resources.displayMetrics.density
         val fim = SystemClock.uptimeMillis() + ESPERA
         var altura = ver(texto).visibleBounds.height()
@@ -364,7 +375,8 @@ class Robo {
         val antes = marcaNoPdf()
         fotografar(foto)
         val (x, y) = antes.centerX() to antes.centerY()
-        aparelho.findObject(UiSelector().packageName(PACOTE)).performTwoPointerGesture(Point(x - 100, y), Point(x + 100, y), Point(x - 200, y), Point(x + 200, y), 40)
+        // Cada passo tem de dar uma conta exata: a ferramenta corta a fração, e com 40 passos os dedos paravam em 180, e não em 200.
+        aparelho.findObject(UiSelector().packageName(PACOTE)).performTwoPointerGesture(Point(x - 100, y), Point(x + 100, y), Point(x - 200, y), Point(x + 200, y), 50)
         SystemClock.sleep(1_000)
         val depois = marcaNoPdf()
         fotografar("$foto-de-perto")

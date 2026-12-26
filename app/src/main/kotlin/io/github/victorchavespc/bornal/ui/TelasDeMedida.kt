@@ -399,25 +399,23 @@ fun TelaRespiracao(momento: Respiracao.Momento?, minutos: Int, aoVoltar: () -> U
     titulo = stringResource(R.string.respiracao_titulo), aoVoltar = aoVoltar,
     rodape = { GrandeBotao(stringResource(if (momento == null) R.string.respiracao_comecar else R.string.parar), cheio = momento == null, icone = if (momento == null) R.drawable.ic_respiracao else R.drawable.ic_parar, aoTocar = aoTocar) },
 ) {
-    if (momento == null) Text(stringResource(R.string.respiracao_como, Respiracao.CONTAGEM, Respiracao.MINUTOS), style = MaterialTheme.typography.titleLarge)
-    else {
-        val cores = MaterialTheme.colorScheme
-        val tamanho = if (momento.inspirando) momento.parte else 1 - momento.parte
-        Text(
-            stringResource(if (momento.inspirando) R.string.respiracao_puxe else R.string.respiracao_solte), Modifier.fillMaxWidth().padding(top = 16.dp).semantics { liveRegion = LiveRegionMode.Assertive },
-            style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center,
-        )
-        // No aro, quanto já foi dos minutos recomendados; dentro dele, o fôlego.
-        AroDeCostura(minutos / Respiracao.MINUTOS.toFloat(), 300.dp, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 6.dp), pontos = 6 * Respiracao.MINUTOS) {
-            Canvas(Modifier.padding(16.dp).fillMaxSize()) {
-                drawCircle(cores.surfaceContainer)
-                drawCircle(cores.primaryContainer, size.minDimension / 2 * (0.42f + 0.58f * tamanho))
-                drawCircle(cores.primary, size.minDimension / 2 * (0.30f + 0.52f * tamanho))
-            }
+    val cores = MaterialTheme.colorScheme
+    // No aro, quanto já foi dos minutos recomendados; dentro dele, o fôlego. Sempre no mesmo lugar: ao começar, só o texto embaixo troca.
+    AroDeCostura(minutos / Respiracao.MINUTOS.toFloat(), 300.dp, Modifier.align(Alignment.CenterHorizontally).padding(vertical = 6.dp), pontos = 6 * Respiracao.MINUTOS) {
+        val tamanho = when { momento == null -> 0f; momento.inspirando -> momento.parte; else -> 1 - momento.parte }
+        Canvas(Modifier.padding(16.dp).fillMaxSize()) {
+            drawCircle(cores.surfaceContainer)
+            drawCircle(cores.primaryContainer, size.minDimension / 2 * (0.42f + 0.58f * tamanho))
+            drawCircle(cores.primary, size.minDimension / 2 * (0.30f + 0.52f * tamanho))
         }
-        Text("${momento.conta}", Modifier.fillMaxWidth(), style = MaterialTheme.typography.displayLarge, textAlign = TextAlign.Center)
-        if (minutos > 0) Text(pluralStringResource(R.plurals.respiracao_minutos, minutos, minutos), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     }
+    if (momento == null) Text(stringResource(R.string.respiracao_como, Respiracao.CONTAGEM, Respiracao.MINUTOS), style = MaterialTheme.typography.titleLarge)
+    else Text(
+        stringResource(if (momento.inspirando) R.string.respiracao_puxe else R.string.respiracao_solte), Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Assertive },
+        style = MaterialTheme.typography.displaySmall, textAlign = TextAlign.Center,
+    )
+    if (momento != null) Text("${momento.conta}", Modifier.fillMaxWidth(), style = MaterialTheme.typography.displayLarge, textAlign = TextAlign.Center)
+    if (minutos > 0) Text(pluralStringResource(R.plurals.respiracao_minutos, minutos, minutos), Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
     Miudo(stringResource(R.string.respiracao_alerta), R.drawable.ic_alerta)
     Fontes(R.string.fonte_nhs)
 }

@@ -6,11 +6,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -44,6 +47,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.EntradaDoZip
@@ -53,10 +57,14 @@ import java.nio.ByteBuffer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Moldura das telas que cuidam da própria rolagem. */
+/** Moldura das telas que cuidam da própria rolagem. Sem [rodape], o conteúdo vai até o fim da tela, por trás da barra de gestos: ver [alturaDosGestos]. */
 @Composable
 fun TelaLivre(titulo: String, aoVoltar: () -> Unit, acoes: @Composable RowScope.() -> Unit = {}, rodape: (@Composable ColumnScope.() -> Unit)? = null, conteudo: @Composable () -> Unit) =
-    Moldura(titulo, aoVoltar, acoes, rodape = rodape, botoesAoLado = false) { Box(if (rodape == null) Modifier.fillMaxSize().navigationBarsPadding() else Modifier.fillMaxSize()) { conteudo() } }
+    Moldura(titulo, aoVoltar, acoes, rodape = rodape, botoesAoLado = false) { Box(Modifier.fillMaxSize()) { conteudo() } }
+
+/** A folga no fim do que rola até o pé da tela: sem ela, a última linha para atrás da barra de gestos do Android. */
+@Composable
+internal fun alturaDosGestos(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
 /** Procurar dentro do que está aberto: embaixo, logo acima do teclado. [achados] já escrito; nulo enquanto não há busca. */
 @Composable
@@ -89,7 +97,7 @@ fun TelaTexto(titulo: String, texto: String, aviso: String?, linha: Int, deCodig
     val estilo = MaterialTheme.typography.bodyLarge.let { if (deCodigo) MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace) else it }.let { it.copy(fontSize = it.fontSize * letra / 100, lineHeight = it.lineHeight * letra / 100) }
     TelaLivre(titulo, aoVoltar, acoes) {
         SelectionContainer {
-            LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), lista) {
+            LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), lista, contentPadding = PaddingValues(bottom = 16.dp + alturaDosGestos())) {
                 if (aviso != null) item { Miudo(aviso, modifier = Modifier.padding(bottom = 8.dp)) }
                 itemsIndexed(linhas) { i, uma ->
                     val achada = i + 1 == linha

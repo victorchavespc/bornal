@@ -48,6 +48,7 @@ import io.github.victorchavespc.bornal.ui.TelaRaio
 import io.github.victorchavespc.bornal.ui.TelaRespiracao
 import io.github.victorchavespc.bornal.ui.TelaSolELua
 import io.github.victorchavespc.bornal.ui.escrito
+import java.util.TimeZone
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -55,7 +56,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.util.TimeZone
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h1300dp-450dpi")
@@ -206,5 +206,11 @@ class FerramentasTelasTest {
         mostrar { TelaRespiracao(Respiracao.em(2_500), 1, {}, {}) }
         fotografar("respiracao")
         aparece("Puxe o ar"); aparece("1 minuto")
+    }
+
+    @Test fun respiracaoAntesDeComecar() {
+        mostrar { TelaRespiracao(null, 0, {}, {}) }
+        fotografar("respiracao-antes")
+        regra.onNodeWithText("Começar").assertIsDisplayed()
     }
 }

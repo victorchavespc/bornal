@@ -3,12 +3,15 @@ package io.github.victorchavespc.bornal
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Insets
 import android.graphics.Paint
+import android.view.WindowInsets
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.TouchInjectionScope
@@ -38,7 +41,9 @@ import io.github.victorchavespc.bornal.ui.TelaImagem
 import io.github.victorchavespc.bornal.ui.TelaPdf
 import io.github.victorchavespc.bornal.ui.abrirImagem
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.util.Random
+import javax.imageio.ImageIO
 import kotlin.math.roundToInt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -93,6 +98,26 @@ class FolhasTelasTest {
     @Test fun pdf() {
         mostrar("pdf") { TelaPdf("Manual do posto.pdf", manual, 0, {}) }
         folha(1).run { parecido(Offset(0f, naTela(0f, 0f).y), naTela(0f, 0f), 1f); assertEquals(telaInteira.width.toFloat(), naTela(1f, 0f).x, 1f) }
+    }
+
+    /** O papel segue por trás da barra de gestos, sem uma faixa vazia embaixo, e nada do que se lê ou se toca fica atrás dela. */
+    @Test fun oPapelVaiAteOFimDaTela() {
+        val gestos = 68
+        vitrine.mostrar(Aparencia.AUTOMATICA) { TelaPdf("Manual do posto.pdf", manual, 0, {}) }
+        val vista = (regra.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
+        regra.runOnUiThread { vista.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.navigationBars(), Insets.of(0, 0, 0, gestos)).build()) }
+        fotografar("pdf-ate-o-fim")
+        val pe = telaInteira.height
+        val foto = ImageIO.read(File("build/telas/f-pdf-ate-o-fim.png"))
+        assertEquals("papel no último ponto da tela", 0xFFFFFFFF.toInt(), foto.getRGB(foto.width / 20, foto.height - 2))
+        fun placa() = regra.onNodeWithText("Página", substring = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("${placa()}", placa().bottom < pe - gestos)
+        repeat(60) { lista().performTouchInput { swipeUp(durationMillis = 60) } }
+        fotografar("pdf-ultima-folha")
+        assertEquals((pe - gestos).toFloat(), folha(40).naTela(0f, 1f).y, 1f)
+        // Com a busca aberta, quem dá a folga é ela.
+        regra.onNodeWithContentDescription("Procurar no PDF").performClick(); regra.waitForIdle()
+        assertEquals(regra.onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot.top, placa().bottom, 90f)
     }
 
     @Test @Config(qualifiers = "pt-rBR-w832dp-h384dp-land-450dpi")

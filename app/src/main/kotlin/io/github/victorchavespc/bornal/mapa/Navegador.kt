@@ -132,7 +132,7 @@ class Navegador(
                 val atual = _viagem.value ?: return@collect
                 val rota = atual.rota ?: return@collect
                 if (rota !== navegacao.rota) navegacao = Navegacao(rota)
-                val passo = navegacao.andar(posicao.lugar, posicao.erro.toDouble(), posicao.velocidade.toDouble(), posicao.rumo?.toDouble()) ?: return@collect
+                val passo = navegacao.andar(posicao.lugar, posicao.erro.toDouble(), posicao.velocidade.toDouble(), posicao.rumo?.toDouble(), posicao.idade) ?: return@collect
                 val agora = System.nanoTime()
                 when (passo.situacao) {
                     SituacaoNaRota.CHEGOU -> {

@@ -2,12 +2,14 @@ package io.github.victorchavespc.bornal
 
 import android.graphics.BitmapFactory
 import android.nfc.NdefRecord
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -67,7 +69,10 @@ class PessoasTelasTest {
     @Test fun conversasDesligada() {
         val pedidos = mutableListOf<String>()
         mostrar("conversas-desligada") { TelaConversas(DadosConversas(EstadoDaConversa(), Situacao.SEM_PERMISSAO, "Ana", emptyList()), AcoesConversas(ligar = { pedidos += "ligar" }, meuCodigo = { pedidos += "meu" }, lerCodigo = { pedidos += "ler" })) }
-        regra.onNodeWithText("Ligar a conversa").performScrollTo().performClick(); regra.onNodeWithText("Meu código").performScrollTo().performClick(); regra.onNodeWithText("Ler código de alguém").performScrollTo().performClick()
+        // Quem escreveu o nome e tocou no botão terminou de escrever: o teclado não fica na frente da lista.
+        val nome = regra.onNode(hasSetTextAction()); nome.performScrollTo().performClick(); nome.assertIsFocused()
+        regra.onNodeWithText("Ligar a conversa").performScrollTo().performClick(); nome.assertIsNotFocused()
+        regra.onNodeWithText("Meu código").performScrollTo().performClick(); regra.onNodeWithText("Ler código de alguém").performScrollTo().performClick()
         assertEquals(listOf("ligar", "meu", "ler"), pedidos)
         regra.onNodeWithText("Desligada: nada é enviado nem recebido.").performScrollTo().assertIsDisplayed()
     }

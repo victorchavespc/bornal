@@ -24,6 +24,24 @@ class NavegacaoTest {
         assertEquals(1, fins.count { it.aviso?.metros == null && it.aviso != null })
     }
 
+    /** O mapa mira onde a pessoa vai estar quando ele chegar lá: segue a rota na esquina, para na chegada e não inventa nada fora dela. */
+    @Test fun olhaUmPoucoAFrentePelaRota() {
+        val nav = Navegacao(rota())
+        fun daqui(lugar: Lugar, velocidade: Double, rumo: Double, segundos: Double = 1.0, idade: Double = 0.0) = nav.andar(lugar, 5.0, velocidade, rumo, idade)!!.daquiA(segundos)
+        val (reto, paraONorte) = daqui(inicio.aFrente(400.0, 0.0), 20.0, 0.0)
+        assertEquals(420.0, inicio.metrosAte(reto), 1.0); assertEquals(0.0, viradaEntre(0.0, paraONorte), 0.5)
+        val (virou, paraOLeste) = daqui(inicio.aFrente(990.0, 0.0), 20.0, 0.0)
+        assertEquals(10.0, esquina.metrosAte(virou), 1.0); assertEquals(90.0, paraOLeste, 0.5)
+        // A leitura que demorou meio segundo para chegar já ficou para trás; a de um minuto atrás não diz mais nada.
+        assertEquals(430.0, inicio.metrosAte(daqui(inicio.aFrente(400.0, 0.0), 20.0, 0.0, idade = 0.5).first), 1.0)
+        assertEquals(400.0, inicio.metrosAte(daqui(inicio.aFrente(400.0, 0.0), 20.0, 0.0, idade = 60.0).first), 1.0)
+        val parado = daqui(inicio.aFrente(990.0, 0.0), 0.0, 0.0)
+        assertEquals(990.0, inicio.metrosAte(parado.first), 1.0)
+        assertEquals(0.0, fim.metrosAte(daqui(esquina.aFrente(540.0, 90.0), 20.0, 90.0, 10.0).first), 1.0)
+        val longe = esquina.aFrente(300.0, 0.0)
+        assertEquals(longe, daqui(longe, 20.0, 0.0).first)
+    }
+
     @Test fun sairDoCaminhoPedeOutraRota() {
         val nav = Navegacao(rota())
         nav.andar(inicio.aFrente(300.0, 0.0), 5.0)

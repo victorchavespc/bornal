@@ -105,11 +105,13 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -408,10 +410,14 @@ fun PeDoCartao(conteudo: @Composable FlowRowScope.() -> Unit) = FlowRow(
 val FORMA_DO_BOTAO = ButtonShapes(RoundedCornerShape(20.dp), RoundedCornerShape(11.dp))
 val FORMA_DO_BOTAO_GRANDE = ButtonShapes(RoundedCornerShape(26.dp), RoundedCornerShape(14.dp))
 
+/** A ação principal do lugar. Tocar nela termina o que se escrevia: o teclado sai da frente do resultado. */
 @Composable
 fun BotaoCheio(texto: String, habilitado: Boolean = true, @DrawableRes icone: Int? = null, altura: Dp = 56.dp, aoTocar: () -> Unit) {
+    val foco = LocalFocusManager.current
+    val entrada = LocalInputModeManager.current
     Button(
-        onClick = aoTocar, shapes = FORMA_DO_BOTAO, enabled = habilitado, modifier = Modifier.fillMaxWidth().heightIn(min = altura),
+        // Com teclado de mesa, o foco está no próprio botão, e tirá-lo faria a pessoa se perder.
+        onClick = { if (entrada.inputMode == InputMode.Touch) foco.clearFocus(); aoTocar() }, shapes = FORMA_DO_BOTAO, enabled = habilitado, modifier = Modifier.fillMaxWidth().heightIn(min = altura),
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp),
     ) { ComIcone(texto, icone) }
 }

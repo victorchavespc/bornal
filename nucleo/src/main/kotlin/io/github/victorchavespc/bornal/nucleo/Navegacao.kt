@@ -11,7 +11,13 @@ data class Aviso(val instrucao: Instrucao, val metros: Double?, val siga: Boolea
 class Andamento(
     val situacao: SituacaoNaRota, val lugar: Lugar, val rumo: Double, val proxima: Instrucao, val metrosAteProxima: Double,
     val faltam: Double, val segundos: Float, val aviso: Aviso?,
-)
+    /** Metros por segundo ao longo da rota, e segundos desde a leitura. Zero quando não dá para prever. */
+    private val passo: Double = 0.0, private val idade: Double = 0.0, private val rota: RotaPronta? = null,
+) {
+    /** Onde a pessoa deve estar daqui a tantos segundos, e virada para onde, se seguir a rota no mesmo passo. O mapa leva esse tempo para chegar: mirar onde ela está o deixaria sempre atrasado. */
+    fun daquiA(segundos: Double): Pair<Lugar, Double> =
+        rota?.takeIf { passo > 0 }?.let { it.lugarEm((it.total - faltam + passo * (idade + segundos)).coerceAtMost(it.total)) } ?: (lugar to rumo)
+}
 
 /** Acompanha a pessoa numa rota: onde ela está, a próxima manobra, quando avisar e quando refazer o caminho. */
 class Navegacao(val rota: RotaPronta) {
@@ -25,8 +31,8 @@ class Navegacao(val rota: RotaPronta) {
     private var contra = 0
     private var ultima = -1
 
-    /** [precisao] em metros, [velocidade] em m/s e [rumo] como o GPS informa. Nulo quando a leitura é ruim demais para decidir. */
-    fun andar(lugar: Lugar, precisao: Double, velocidade: Double = 0.0, rumo: Double? = null): Andamento? {
+    /** [precisao] em metros, [velocidade] em m/s e [rumo] como o GPS informa; [idade] em segundos desde a leitura. Nulo quando ela é ruim demais para decidir. */
+    fun andar(lugar: Lugar, precisao: Double, velocidade: Double = 0.0, rumo: Double? = null, idade: Double = 0.0): Andamento? {
         if (precisao > PIOR_PRECISAO) return null
         val limite = folga + precisao.coerceAtMost(40.0)
         // Procura primeiro por perto: numa rota que passa duas vezes na mesma rua, vale a passagem certa.
@@ -54,6 +60,7 @@ class Navegacao(val rota: RotaPronta) {
             situacao, if (perto) ponto.lugar else lugar, rumoDaRota, rota.instrucoes[qual], ate, faltam,
             rota.duracao - rota.segundos[trecho] - (rota.segundos[trecho + 1] - rota.segundos[trecho]) * ponto.parte.toFloat(),
             if (situacao == SituacaoNaRota.NO_CAMINHO && perto) aviso(qual, ate, velocidade) else null,
+            if (situacao == SituacaoNaRota.NO_CAMINHO && perto && contra == 0 && idade < LEITURA_VELHA) velocidade else 0.0, idade, rota,
         )
     }
 
@@ -87,5 +94,9 @@ class Navegacao(val rota: RotaPronta) {
         return melhor
     }
 
-    private companion object { const val PIOR_PRECISAO = 100.0 }
+    companion object {
+        private const val PIOR_PRECISAO = 100.0
+        /** Segundos a partir dos quais uma leitura já não diz para onde a pessoa vai. */
+        const val LEITURA_VELHA = 3.0
+    }
 }

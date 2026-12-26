@@ -48,11 +48,13 @@ import io.github.victorchavespc.bornal.nucleo.GeoJson
 import io.github.victorchavespc.bornal.nucleo.Gpx
 import io.github.victorchavespc.bornal.nucleo.LeituraDeLugar
 import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.nucleo.Navegacao
 import io.github.victorchavespc.bornal.nucleo.PontoDeTrilha
 import io.github.victorchavespc.bornal.nucleo.PontoMarcado
 import io.github.victorchavespc.bornal.nucleo.RotaPronta
 import io.github.victorchavespc.bornal.nucleo.Transporte
 import io.github.victorchavespc.bornal.nucleo.Trilha
+import io.github.victorchavespc.bornal.nucleo.aFrente
 import io.github.victorchavespc.bornal.nucleo.comoRota
 import io.github.victorchavespc.bornal.nucleo.metrosAte
 import io.github.victorchavespc.bornal.nucleo.semAcento
@@ -188,8 +190,8 @@ private fun UsarMapa(abrir: (String) -> Unit) {
     LaunchedEffect(passo ?: posicao, guiado != null, seguindo, controle.coberto) {
         when {
             !seguindo -> controle.soltar()
-            passo != null -> controle.acompanhar(passo.lugar, zoomAndando(guiado, posicao), passo.rumo, INCLINACAO, andando = true)
-            guiado == null && posicao != null -> controle.acompanhar(posicao.lugar, maxOf(vista.zoom, 14.0))
+            passo != null -> controle.acompanhar(zoomAndando(guiado, posicao), INCLINACAO, andando = true, onde = passo::daquiA)
+            guiado == null && posicao != null -> controle.acompanhar(maxOf(vista.zoom, 14.0)) { posicao.daquiA(it) to null }
         }
     }
     if (guiado != null) TelaAcesa()
@@ -334,6 +336,9 @@ internal fun String.primeiroTelefone() = split('/', ';', ',').first().filter { i
 /** Quanto mais rápido, mais longe a pessoa precisa enxergar. Muda aos poucos: por degraus, o mapa ficaria indo e voltando perto de cada um. */
 internal fun zoomAndando(viagem: Viagem, posicao: Localizacao.Posicao?): Double =
     if (viagem.transporte != Transporte.CARRO) 17.0 else 16.7 - 2.2 * ((posicao?.velocidade ?: 0f) / 28.0).coerceIn(0.0, 1.0)
+
+/** Sem rota, em frente no rumo do GPS. Devagar, o rumo dele balança demais, e leitura velha não diz para onde a pessoa vai: vale o lugar lido. */
+internal fun Localizacao.Posicao.daquiA(segundos: Double): Lugar = rumo?.takeIf { velocidade > 3 && idade < Navegacao.LEITURA_VELHA }?.let { lugar.aFrente(velocidade * (idade + segundos), it.toDouble()) } ?: lugar
 
 /** Graus de inclinação do mapa enquanto guia. */
 private const val INCLINACAO = 45.0

@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal
 
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -62,6 +63,8 @@ import io.github.victorchavespc.bornal.nucleo.SituacaoNaRota
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Transporte
 import io.github.victorchavespc.bornal.nucleo.Trilha
+import io.github.victorchavespc.bornal.nucleo.metrosAte
+import io.github.victorchavespc.bornal.nucleo.rumoAte
 import io.github.victorchavespc.bornal.ui.AcoesBiblioteca
 import io.github.victorchavespc.bornal.ui.AcoesMapa
 import io.github.victorchavespc.bornal.ui.AcoesMeusLugares
@@ -78,6 +81,7 @@ import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
 import io.github.victorchavespc.bornal.ui.TelaMapa
 import io.github.victorchavespc.bornal.ui.TelaMeusLugares
 import io.github.victorchavespc.bornal.ui.TelaPerto
+import io.github.victorchavespc.bornal.ui.daquiA
 import io.github.victorchavespc.bornal.ui.folgaPara
 import io.github.victorchavespc.bornal.ui.folgas
 import io.github.victorchavespc.bornal.ui.lembrarFiguras
@@ -215,6 +219,16 @@ class MapaTelasTest {
         zooms.zipWithNext { a, b -> assertTrue("$a e $b", b <= a && a - b < 0.1) }
         assertTrue("${zooms.first()} a ${zooms.last()}", zooms.first() > 16.5 && zooms.last() in 14.0..15.0)
         assertEquals(17.0, zoomAndando(viagem.copy(transporte = Transporte.PE), null), 0.0)
+    }
+
+    /** Sem rota, o mapa mira em frente no rumo do GPS, mas só com velocidade para o rumo valer e com leitura de agora. */
+    @Test fun semRotaOMapaMiraEmFrente() {
+        fun leitura(velocidade: Float, rumo: Float?, segundosAtras: Int = 0) = Localizacao.Posicao(aqui, null, 5f, 0, velocidade, rumo, SystemClock.elapsedRealtimeNanos() - segundosAtras * 1_000_000_000L)
+        SystemClock.setCurrentTimeMillis(600_000)
+        val adiante = leitura(20f, 90f).daquiA(1.0)
+        assertEquals(20.0, aqui.metrosAte(adiante), 0.5); assertEquals(90.0, aqui.rumoAte(adiante), 0.5)
+        assertEquals(60.0, aqui.metrosAte(leitura(20f, 90f, segundosAtras = 2).daquiA(1.0)), 0.5)
+        for (parado in listOf(leitura(1.4f, 90f), leitura(20f, null), leitura(20f, 90f, segundosAtras = 60))) assertEquals(aqui, parado.daquiA(1.0))
     }
 
     @Test fun buscaSemResultadoOfereceOutrosMapas() {

@@ -12,17 +12,18 @@ import android.hardware.display.DisplayManager
 import android.location.Location
 import android.location.LocationManager
 import android.os.Looper
+import android.os.SystemClock
 import android.view.Display
 import android.view.Surface
 import androidx.core.location.LocationListenerCompat
 import androidx.core.location.LocationManagerCompat
 import io.github.victorchavespc.bornal.nucleo.Atitude
 import io.github.victorchavespc.bornal.nucleo.Lugar
+import kotlin.math.sqrt
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
-import kotlin.math.sqrt
 
 /** Sensores do aparelho como fluxos: ligam quando a tela observa e desligam quando ela sai. */
 class Sensores(private val contexto: Context) {
@@ -83,7 +84,13 @@ class Sensores(private val contexto: Context) {
 class Localizacao(private val contexto: Context) {
     private val gerente = contexto.getSystemService(LocationManager::class.java)
 
-    data class Posicao(val lugar: Lugar, val altitude: Double?, val erro: Float, val instante: Long, /** m/s e graus, só quando em movimento. */ val velocidade: Float = 0f, val rumo: Float? = null)
+    data class Posicao(
+        val lugar: Lugar, val altitude: Double?, val erro: Float, val instante: Long, /** m/s e graus, só quando em movimento. */ val velocidade: Float = 0f, val rumo: Float? = null,
+        private val lidaEm: Long = SystemClock.elapsedRealtimeNanos(),
+    ) {
+        /** Segundos desde a leitura: ela demora um pouco para chegar ao app, e cada fonte demora um tanto. */
+        val idade get() = ((SystemClock.elapsedRealtimeNanos() - lidaEm) / 1e9).coerceAtLeast(0.0)
+    }
 
     fun permitida() = PERMISSOES.any { contexto.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
@@ -113,7 +120,7 @@ class Localizacao(private val contexto: Context) {
         awaitClose { gerente.removeUpdates(ouvinte) }
     }.conflate()
 
-    private fun Location.posicao() = Posicao(Lugar(latitude, longitude), altitude.takeIf { hasAltitude() }, accuracy, time, if (hasSpeed()) speed else 0f, bearing.takeIf { hasBearing() })
+    private fun Location.posicao() = Posicao(Lugar(latitude, longitude), altitude.takeIf { hasAltitude() }, accuracy, time, if (hasSpeed()) speed else 0f, bearing.takeIf { hasBearing() }, elapsedRealtimeNanos)
 
     companion object {
         val PERMISSOES = arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)

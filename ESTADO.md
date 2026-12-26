@@ -135,6 +135,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Com o celular deitado, os botões vão para uma coluna ao lado, e no mapa os cartões também: falta altura e sobra largura.
 - As páginas do Farol usam as mesmas gravuras, letras e cores do app (`RoupaDaPagina.kt`), servidas pelo próprio celular, sem buscar nada fora.
 - O robô só toca em botão aceso e fora da faixa de gestos do Android: ali, o toque é do sistema.
+- O mapa mira onde a pessoa estará quando ele chegar lá, contando a idade da leitura do GPS: mirando a leitura, a seta mostrava o lugar de 1 segundo atrás (17 m a 60 km/h). Fora da rota ou com leitura de mais de 3 s, vale o lugar lido.
+- O robô caminha: na navegação ele põe no lugar do GPS um que anda pelas ruas de Itaberaba, e confere que a instrução muda na esquina e que a seta não sai do lugar.
+- Tocar no botão principal fecha o teclado: depois de escrever o nome e ligar a conversa, ele cobria a lista. O robô também o fecha antes de rolar.
+- Pedido de permissão só recebe o toque do robô quando está com o foco de entrada (`dumpsys input`): o foco das janelas muda antes, e o toque caía no app, embaixo.
 
 ## Fase 0: base
 | Função | Situação |
@@ -222,7 +226,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; a seta parada com o mapa deslizando foi testada sem aparelho; falta conferir com voz e em movimento no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; a seta parada com o mapa deslizando foi testada sem aparelho; falta conferir com voz e na rua, no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar

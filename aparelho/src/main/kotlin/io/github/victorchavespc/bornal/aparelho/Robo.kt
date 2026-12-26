@@ -8,9 +8,13 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Rect
+import android.location.Location
+import android.location.LocationManager
+import android.location.provider.ProviderProperties
 import android.os.SystemClock
-import android.util.Log
 import android.provider.MediaStore
+import android.util.Log
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -18,9 +22,14 @@ import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import io.github.victorchavespc.bornal.nucleo.Lugar
+import io.github.victorchavespc.bornal.nucleo.RotaPronta
+import io.github.victorchavespc.bornal.nucleo.Transporte
 import java.io.File
 import java.io.OutputStream
 import java.util.Locale
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
 import java.util.regex.Pattern
 import kotlin.math.abs
 
@@ -196,7 +205,8 @@ class Robo {
     /** O texto do pedido que está na tela; nulo se não há nenhum. */
     private fun perguntaDoPedido() = try { aparelho.findObject(By.res(Pattern.compile(".*:id/permission_message")))?.text } catch (_: StaleObjectException) { "" }
 
-    private fun pedidoRecebeToque() = aparelho.executeShellCommand("dumpsys window").lineSequence().any { "mCurrentFocus" in it && "GrantPermissionsActivity" in it }
+    /** Vale quem entrega os toques, e não quem organiza as janelas: este já aponta para o pedido enquanto o toque ainda cai no app. */
+    private fun pedidoRecebeToque() = "GrantPermissionsActivity" in comOFoco().orEmpty()
 
     private fun pedidoAberto() = aparelho.executeShellCommand("dumpsys activity activities").lineSequence().any { "ResumedActivity" in it && "GrantPermissionsActivity" in it }
 
@@ -235,9 +245,20 @@ class Robo {
     }
 
     fun rolar(paraBaixo: Boolean) {
+        fecharTeclado()
         val meio = aparelho.displayWidth / 2
         val (de, ate) = if (paraBaixo) 0.65 to 0.35 else 0.35 to 0.65
         aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
+    }
+
+    /** Aberto, ele cobre metade da tela, e o dedo que rola cairia nas teclas: a pessoa o fecharia antes. */
+    private fun fecharTeclado() {
+        fun aberto() = InstrumentationRegistry.getInstrumentation().uiAutomation.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+        if (!aberto()) return
+        aparelho.pressBack()
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        while (aberto() && SystemClock.uptimeMillis() < fim) SystemClock.sleep(100)
+        aparelho.waitForIdle()
     }
 
     private val custos = linkedMapOf<String, MutableList<Pair<Long, Long>>>()
@@ -266,12 +287,14 @@ class Robo {
         aparelho.waitForIdle()
     }
 
+    private fun comOFoco() = FOCO.find(aparelho.executeShellCommand("dumpsys input"))?.groupValues?.get(1)
+
     /** Enquanto um aviso se fecha, nenhuma janela recebe teclas, e o Android descarta o "voltar": espera a mesma janela em duas leituras seguidas. */
     private fun esperarOFoco() {
         val fim = SystemClock.uptimeMillis() + ESPERA
         var antes: String? = null
         while (SystemClock.uptimeMillis() < fim) {
-            val agora = FOCO.find(aparelho.executeShellCommand("dumpsys input"))?.groupValues?.get(1)
+            val agora = comOFoco()
             if (agora != null && agora == antes) return
             antes = agora
             SystemClock.sleep(200)
@@ -290,6 +313,51 @@ class Robo {
 
     /** Uma folha de papel branco com letras pretas, e não o cinza de quem ainda espera. */
     fun verFolha() = verNaFoto("folha", 15..60, 5..90) { cores -> cores.getOrDefault(0xFFFFFFFF.toInt(), 0) >= cores.values.sum() / 2 && 0xFF000000.toInt() in cores }
+
+    /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. */
+    fun andando(caminho: List<Lugar>, velocidade: Float, acao: () -> Unit) {
+        aparelho.executeShellCommand("appops set ${contexto.packageName} android:mock_location allow")
+        val gerente = contexto.getSystemService(LocationManager::class.java)
+        val gps = LocationManager.GPS_PROVIDER
+        gerente.addTestProvider(gps, ProviderProperties.Builder().setHasSpeedSupport(true).setHasBearingSupport(true).setAccuracy(ProviderProperties.ACCURACY_FINE).build())
+        gerente.setTestProviderEnabled(gps, true)
+        val rota = RotaPronta(Transporte.PE, caminho, emptyList(), FloatArray(caminho.size), 0)
+        val saida = SystemClock.elapsedRealtime()
+        val relogio = Executors.newSingleThreadScheduledExecutor()
+        relogio.scheduleAtFixedRate({
+            val andado = ((SystemClock.elapsedRealtime() - saida) / 1_000.0 * velocidade).coerceAtMost(rota.total)
+            val (lugar, rumo) = rota.lugarEm(andado)!!
+            val leitura = Location(gps).apply {
+                latitude = lugar.latitude; longitude = lugar.longitude; accuracy = 3f; bearing = rumo.toFloat(); speed = if (andado < rota.total) velocidade else 0f
+                time = System.currentTimeMillis(); elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
+            }
+            // O relógio engole o erro e para de bater: sem isto, só se veria que a pessoa não andou.
+            runCatching { gerente.setTestProviderLocation(gps, leitura) }.onFailure { Log.e("Robo", "O GPS de prova não aceitou a leitura", it) }
+        }, 0, 1, TimeUnit.SECONDS)
+        try {
+            acao()
+        } finally {
+            relogio.shutdownNow()
+            relogio.awaitTermination(5, TimeUnit.SECONDS)
+            gerente.removeTestProvider(gps)
+        }
+    }
+
+    /** Quantas vezes o desenho do mapa mudou neste prazo. Mudar só uma vez por leitura do GPS seria andar aos pulos. */
+    fun contarPassosDoMapa(prazo: Long): Int {
+        val fim = SystemClock.uptimeMillis() + prazo
+        var antes: Int? = null
+        var passos = 0
+        while (SystemClock.uptimeMillis() < fim) {
+            val foto = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: continue
+            // Entre a faixa da manobra e a seta, e longe dos botões da direita: ali só há mapa.
+            val largura = foto.width * 3 / 4; val altura = foto.height / 5
+            val agora = IntArray(largura * altura).also { foto.getPixels(it, 0, largura, 0, foto.height * 3 / 10, largura, altura) }.contentHashCode()
+            if (antes != null && agora != antes) passos++
+            antes = agora
+        }
+        return passos
+    }
 
     /** Escolhe o meio de transporte e espera o caminho dele, e não o do meio anterior. */
     fun irDe(meio: String) {

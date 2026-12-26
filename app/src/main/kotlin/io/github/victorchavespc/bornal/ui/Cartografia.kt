@@ -108,8 +108,9 @@ class ControleDoMapa(private val densidade: Float) {
     /**
      * Mantém a pessoa à vista. Primeiro leva o mapa até ela; depois ele corre em velocidade constante até a leitura seguinte do GPS,
      * um pouco além do tempo entre duas, para não parar no meio. A seta fica parada na tela e parece deslizar pela rua.
+     * [onde] diz o lugar, e o rumo se o mapa gira, em que a pessoa estará daqui a tantos segundos: o mapa mira ali, para não andar atrasado.
      */
-    fun acompanhar(lugar: Lugar, zoom: Double, rumo: Double? = null, inclinacao: Double = 0.0, andando: Boolean = false) = fazer { m ->
+    fun acompanhar(zoom: Double, inclinacao: Double = 0.0, andando: Boolean = false, onde: (Double) -> Pair<Lugar, Double?>) = fazer { m ->
         val agora = SystemClock.elapsedRealtime()
         if (ida != null && agora - ultima < 3 * TEMPO_DA_IDA) return@fazer
         val tamanho = IntSize(m.width.toInt(), m.height.toInt())
@@ -117,6 +118,7 @@ class ControleDoMapa(private val densidade: Float) {
         val presa = pessoa == ponto && quadro == tamanho
         val tempo = if (presa) ((agora - ultima) * 11 / 10).coerceIn(1_100, 2_500).toInt() else TEMPO_DA_IDA
         ultima = agora
+        val (lugar, rumo) = onde(tempo / 1_000.0)
         val posicao = CameraPosition.Builder(m.cameraPosition).target(LatLng(lugar.latitude, lugar.longitude)).zoom(zoom).tilt(inclinacao).padding(folgaPara(ponto, tamanho.width, tamanho.height))
         rumo?.let { posicao.bearing(it) }
         val movimento = CameraUpdateFactory.newCameraPosition(posicao.build())

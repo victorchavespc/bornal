@@ -2,8 +2,8 @@ package io.github.victorchavespc.bornal.aparelho
 
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
-import android.os.Build
 import android.os.SystemClock
+import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Until
@@ -12,22 +12,23 @@ import io.github.victorchavespc.bornal.nucleo.Encontro
 import io.github.victorchavespc.bornal.nucleo.Envelope
 import io.github.victorchavespc.bornal.nucleo.Especie
 import io.github.victorchavespc.bornal.nucleo.Identidade
+import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.Malote
 import io.github.victorchavespc.bornal.nucleo.Ponto
 import io.github.victorchavespc.bornal.nucleo.PortaDeConversa
 import io.github.victorchavespc.bornal.nucleo.Recebida
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
-import org.junit.Test
-import org.junit.runner.RunWith
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
 
 /** Cada classe é chamada separadamente por scripts/ci/emulador.sh, na ordem certa e com as permissões certas. */
 
@@ -306,8 +307,23 @@ class UsaMapa {
         // A seta fica parada na tela, e o mapa corre por baixo dela.
         assertNotNull("o mapa não prendeu a pessoa na tela", aparelho.wait(Until.findObject(By.pkg(PACOTE).desc("Você está aqui")), 30_000))
         fotografar("85-navegando")
-        tocar("Parar")
-        Unit
+        andando(CAMINHO, 5f) {
+            fun seta() = aparelho.findObject(By.pkg(PACOTE).desc("Você está aqui"))?.visibleBounds
+            val parada = checkNotNull(seta()) { "a seta sumiu do mapa" }
+            // As ruas são as de verdade: depois de cada esquina, a instrução é a da próxima.
+            for ((rua, foto) in listOf("Rua Itacira" to "85-na-avenida", "Avenida Brigadeiro Eduardo Gomes" to "85-na-rua-itacira")) {
+                assertTrue("não passou da esquina: falta $rua", aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(rua)), 60_000))
+                Log.i("Medida", "navegando: o mapa mudou ${contarPassosDoMapa(4_000)} vezes em 4 segundos, com 4 leituras do GPS")
+                fotografar(foto)
+                assertEquals("a seta saiu do lugar", parada, seta())
+            }
+            tocar("Parar")
+        }
+    }
+
+    private companion object {
+        /** Do centro de Itaberaba, pela BA-046 e pela Avenida Lençóis Barbosa, até o meio da Rua Itacira. */
+        val CAMINHO = listOf(Lugar(-12.527600, -40.307004), Lugar(-12.528217, -40.307222), Lugar(-12.528109, -40.307588), Lugar(-12.529372, -40.308813))
     }
 }
 

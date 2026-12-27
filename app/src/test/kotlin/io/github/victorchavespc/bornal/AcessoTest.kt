@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.os.Looper
 import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
@@ -24,6 +25,7 @@ import io.github.victorchavespc.bornal.acesso.Atalhos
 import io.github.victorchavespc.bornal.acesso.SemDesbloquear
 import io.github.victorchavespc.bornal.ui.nomeDoPais
 import java.io.File
+import kotlinx.coroutines.job
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -37,6 +39,19 @@ import org.robolectric.annotation.Config
 /** O app inteiro. No Android o WorkManager já está pronto antes dele; aqui é preciso dizer como criá-lo. */
 class AppDeTeste : BornalApp(), Configuration.Provider {
     override val workManagerConfiguration: Configuration get() = Configuration.Builder().build()
+
+    /** O Robolectric chama isto no fim de cada teste, antes de desmontar o Android. O que o app faz ao fundo termina aqui: solto, um erro dele cairia no teste seguinte. */
+    override fun onTerminate() {
+        val fundo = servicos.escopo.coroutineContext.job
+        fundo.cancel()
+        val fim = System.nanoTime() + 5_000_000_000
+        while (!fundo.isCompleted) {
+            check(System.nanoTime() < fim) { "Tarefa do app não termina quando mandada: ${fundo.children.toList()}" }
+            shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(1)
+        }
+        super.onTerminate()
+    }
 }
 
 @RunWith(AndroidJUnit4::class)

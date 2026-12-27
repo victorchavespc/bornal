@@ -111,8 +111,8 @@
     <string name="voz_mais">Baixar mais vozes</string>
     <string name="voz_mais_texto">Abre os ajustes de voz do Android. As vozes baixadas lá aparecem aqui.</string>
     <string name="voz_natural">Voz natural</string>
-    <string name="voz_natural_nome">Voz do Bornal</string>
-    <string name="voz_natural_texto">Os guias e os passos de SOCORRO já gravados, numa voz de computador bem mais natural. Rota e respostas da IA continuam na voz do celular.</string>
+    <string name="voz_natural_nome">Companheira</string>
+    <string name="voz_natural_texto">Companheira é a voz do Bornal, criada no computador. Lê os guias e os passos de SOCORRO de um jeito bem mais natural. A rota e as respostas da IA continuam na voz do celular.</string>
     <string name="voz_natural_apagar">Apagar (%1$s)</string>
     <string name="voz_natural_apagar_pergunta">Apagar a voz natural?</string>
 </resources>

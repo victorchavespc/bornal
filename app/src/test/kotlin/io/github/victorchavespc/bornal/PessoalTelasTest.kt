@@ -259,7 +259,7 @@ class PessoalTelasTest {
         dados = dados.copy(natural = NaturalNaTela(pacote, false, cabe = false)); regra.waitForIdle(); aparece("Falta espaço")
         dados = dados.copy(natural = NaturalNaTela(pacote, true), escolhida = "natural"); regra.waitForIdle()
         fotografar("voz-natural-em-uso")
-        regra.onNodeWithText("Voz do Bornal").performScrollTo().performClick(); assertTrue(usou)
+        regra.onNodeWithText("Companheira").performScrollTo().performClick(); assertTrue(usou)
         regra.onNodeWithText("Apagar (", substring = true).performScrollTo().performClick(); assertFalse(apagou)
         regra.onNodeWithText("Apagar").performClick(); assertTrue(apagou)
     }

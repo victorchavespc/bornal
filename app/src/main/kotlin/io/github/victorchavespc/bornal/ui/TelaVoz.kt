@@ -82,7 +82,8 @@ fun UsarVoz(voltar: () -> Unit) {
             voltar,
             escolher = { voz -> if (falando && voz.codigo == usando) fala.calar() else { escolhida = voz.codigo; servicos.ajustes.vozEscolhida = voz.codigo; provar() } },
             mudarRitmo = { ritmo = it; servicos.ajustes.ritmoDaVoz = it; provar() },
-            baixar = { avisos(); natural?.let { servicos.downloads.pedir(listOf(it.pacote)) } },
+            // Quem baixa quer ouvi-la: a voz do celular que estava escolhida deixa de valer.
+            baixar = { avisos(); escolhida = null; servicos.ajustes.vozEscolhida = null; natural?.let { servicos.downloads.pedir(listOf(it.pacote)) } },
             usarNatural = { if (falando && usando == NATURAL) fala.calar() else { escolhida = null; servicos.ajustes.vozEscolhida = null; provar() } },
             apagarNatural = { fala.calar(); servicos.escopo.launch { servicos.armazenamento.apagar(VozGravada.CAMINHO) } },
             baixas = servicos.acoesDeBaixa(),

@@ -388,8 +388,17 @@ segundo_plano() {
   echo "passou: fechado com $((parte / 1024)) MB na pasta de mapas, o download seguiu até o fim, com $(($(adb shell du -s $PASTA/mapas | cut -f1) / 1024)) MB"
 }
 
+# O pacote de voz vem da Release de verdade, com o endereço e a soma que este app traz.
+voz_gravada() {
+  acordar; sumir; adb shell rm -rf $PASTA
+  instalar "$APKS/nova/app.apk"; instalar "$APKS/nova/testes.apk"; liberar
+  adb shell dumpsys deviceidle disable >/dev/null; adb shell svc wifi enable
+  testar BaixaVoz
+}
+
 # Vem primeiro: sem arquivos na pasta nem versão instalada, só o download pode ter trazido o que aparecer nela.
 passo "Download com o app fechado e a tela apagada" segundo_plano
+passo "Voz gravada, baixada da internet" voz_gravada
 # Mesmo se falhou: os passos seguintes começam de um aparelho aceso, sem internet e sem o Bornal.
 acordar; adb shell svc wifi disable
 sumir; adb shell rm -rf $PASTA

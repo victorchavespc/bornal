@@ -36,6 +36,10 @@ class PacotesTest {
         assertEquals(listOf("ruas", "quadro"), Kit.montar(tudo, giga * 3, mapas).map { it.id }.subList(1, 3))
         assertTrue(Kit.montar(tudo, giga * 3, mapas).sumOf { it.tamanho } <= giga * 3)
         assertTrue(Kit.montar(tudo, giga / 5, mapas).none { it in mapas })
+        // A voz vem primeiro e também respeita o espaço.
+        val voz = Pacote("ia/voz-natural", "Voz natural", TipoItem.IA, "1", "https://exemplo.invalid/v", giga / 20, "ia/v")
+        assertEquals(voz, Kit.montar(tudo, giga * 3, mapas, voz).first()); assertTrue(voz !in Kit.montar(tudo, giga / 50, mapas, voz))
+        for (espaco in listOf(0L, giga / 20, giga / 5, giga * 3)) assertTrue(Kit.montar(tudo, espaco, mapas, voz).sumOf { it.tamanho } <= espaco)
     }
 
     @Test fun projetosDoGitHub() {

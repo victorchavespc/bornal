@@ -40,6 +40,7 @@ import io.github.victorchavespc.bornal.nucleo.Projeto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoDeArquivo
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.nucleo.VozGravada
 import io.github.victorchavespc.bornal.nucleo.Zip
 import io.github.victorchavespc.bornal.servicos
 import java.io.IOException
@@ -118,7 +119,7 @@ private fun UsarKit(voltar: () -> Unit) {
     LaunchedEffect(Unit) { servicos.mapas.consultar() }
     val avisos = lembrarPedidoDeAvisos()
     val jaTem = acervo.orEmpty().map { it.pacote }.toSet() + pasta?.indice?.itens.orEmpty().mapNotNull { it.pacote } + fila.map { it.pacote.id }
-    if (livre > 0) TelaKit(catalogo, livre, jaTem, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }, (mapas as? EstadoDaLista.Pronta)?.lista, local.posicao?.lugar) { servicos.downloads.pedir(it); avisos(); voltar() }
+    if (livre > 0) TelaKit(catalogo, livre, jaTem, voltar, { escopo.launch { servicos.catalogo.consultar(obrigar = true) } }, (mapas as? EstadoDaLista.Pronta)?.lista, local.posicao?.lugar, VozGravada.ATUAL) { servicos.downloads.pedir(it); avisos(); voltar() }
 }
 
 @Composable

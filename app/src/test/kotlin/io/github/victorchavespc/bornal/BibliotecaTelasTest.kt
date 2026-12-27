@@ -135,13 +135,14 @@ class BibliotecaTelasTest {
         fun pacote(id: String, parte: String, tamanho: Long) = Pacote(id, id, TipoItem.MAPA, "2026-12", "https://exemplo.invalid/$id", tamanho, "mapas/$id", parte = parte)
         val mapas = ListaDeMapas(1, listOf(EstadoNoMapa("BA", "Bahia", listOf(-46.7, -18.5, -37.2, -8.4), listOf("ruas-ba", "quadro")), EstadoNoMapa("SE", "Sergipe", listOf(-38.4, -11.7, -36.2, -9.4), listOf("ruas-se", "quadro"))), listOf(pacote("ruas-ba", "base", 156_000_000), pacote("ruas-se", "base", 16_000_000), pacote("quadro", "rotas", 34_000_000)))
         var pedido = emptyList<Pacote>()
+        val voz = Pacote("ia/voz-natural", "Voz natural", TipoItem.IA, "1", "https://exemplo.invalid/v", 49_000_000, "ia/voz-natural.voz")
         // A posição já liberada sugere a Bahia; a pessoa acrescenta Sergipe, e o quadro de caminhos dos dois entra uma vez só.
-        mostrar("kit-mapas") { TelaKit(catalogo, 300_000_000_000, emptySet(), {}, {}, mapas, Lugar(-12.5, -40.3)) { pedido = it } }
-        regra.onNodeWithText("Mapas: Bahia").assertExists()
+        mostrar("kit-mapas") { TelaKit(catalogo, 300_000_000_000, emptySet(), {}, {}, mapas, Lugar(-12.5, -40.3), voz) { pedido = it } }
+        regra.onNodeWithText("Mapas: Bahia").assertExists(); regra.onNodeWithText("Companheira, a voz que lê os guias").assertExists()
         regra.onNodeWithContentDescription("Sergipe").performScrollTo().performClick()
         regra.onNodeWithText("Mapas: Bahia, Sergipe").assertExists()
         regra.onNodeWithText("Baixar", substring = true).performClick()
-        assertEquals(listOf(medicina.id, "ruas-ba", "quadro", "ruas-se"), pedido.map { it.id }.take(4))
+        assertEquals(listOf(voz.id, medicina.id, "ruas-ba", "quadro", "ruas-se"), pedido.map { it.id }.take(5))
     }
 
     @Test fun kitSemInternet() {

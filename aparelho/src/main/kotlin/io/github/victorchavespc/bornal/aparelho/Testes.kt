@@ -872,6 +872,34 @@ class FechaBaixando {
     }
 }
 
+/** O pacote de verdade, da Release "voz": baixa, passa a ser a voz em uso, dá a amostra e lê um passo de SOCORRO. */
+@RunWith(AndroidJUnit4::class)
+class BaixaVoz {
+    @Test fun eOuveUmPasso() = Robo().run {
+        abrir()
+        tocar("Ajustes")
+        tocar("Voz")
+        ver("Companheira é a voz do Bornal")
+        fotografar("96-voz-antes")
+        comecarABaixar("Baixar (", "voz-natural", "ia", pequeno = true)
+        permitir()
+        verEm("Apagar (", 300_000)
+        ver("Em uso")
+        fotografar("96-voz-em-uso")
+        tocar("Companheira")
+        ouvirGravacao()
+        voltar()
+        voltar()
+        tocar("SOCORRO")
+        tocar("Engasgou")
+        ver("Passo 1 de")
+        tocar("Próximo")
+        ouvirGravacao()
+        ver("Passo 2 de")
+        fotografar("96-voz-no-passo")
+    }
+}
+
 /** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
 @RunWith(AndroidJUnit4::class)
 class UsaIa {

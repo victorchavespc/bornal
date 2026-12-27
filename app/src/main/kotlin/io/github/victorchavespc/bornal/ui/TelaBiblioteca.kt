@@ -190,7 +190,7 @@ private fun SemCatalogo(estado: EstadoCatalogo, aoTentar: () -> Unit) {
 private const val GIGA = 1_000_000_000L
 
 @Composable
-fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, aoBaixar: (List<Pacote>) -> Unit) {
+fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, voz: Pacote? = null, aoBaixar: (List<Pacote>) -> Unit) {
     val contexto = LocalContext.current
     val opcoes = remember(livre) { listOf(1L, 3L, 10L, 20L).map { it * GIGA }.filter { it < livre }.ifEmpty { listOf(GIGA) } }
     // Começa pelo kit padrão: 10 GB levam a Wikipédia inteira em texto.
@@ -201,7 +201,7 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
     val siglas = escolhidos ?: listOfNotNull(sugerido)
     val doMapa = mapas?.estados.orEmpty().filter { it.sigla in siglas }.flatMap { mapas!!.essencial(it) }.distinctBy { it.id }
     val pronto = estado as? EstadoCatalogo.Pronto
-    val cabe = remember(pronto, espaco, doMapa) { pronto?.let { Kit.montar(it.pacotes, espaco, doMapa) }.orEmpty() }
+    val cabe = remember(pronto, espaco, doMapa) { pronto?.let { Kit.montar(it.pacotes, espaco, doMapa, voz) }.orEmpty() }
     val faltam = cabe.filter { it.id !in jaTem }
     Tela(
         titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar,
@@ -223,7 +223,9 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
             }
         }
         if (cabe.isEmpty()) Text(stringResource(R.string.kit_nada)) else Cartao(stringResource(R.string.kit_leva)) {
-            val (mapasQueCabem, livros) = cabe.partition { it in doMapa }
+            val (mapasQueCabem, outros) = cabe.partition { it in doMapa }
+            val (falas, livros) = outros.partition { it == voz }
+            falas.forEach { ItemDoKit(stringResource(R.string.kit_voz), contexto.tamanhoLegivel(it.tamanho), R.drawable.ic_voz, TipoItem.IA.papel, it.id in jaTem) }
             if (mapasQueCabem.isNotEmpty()) ItemDoKit(stringResource(R.string.kit_mapas_nome, mapas!!.estados.filter { it.sigla in siglas }.joinToString(", ") { it.nome }), contexto.tamanhoLegivel(mapasQueCabem.sumOf { it.tamanho }), R.drawable.ic_mapa, TipoItem.MAPA.papel, mapasQueCabem.all { it.id in jaTem })
             livros.forEach { ItemDoKit(it.nome, it.detalhe(), R.drawable.ic_biblioteca, TipoItem.BIBLIOTECA.papel, it.id in jaTem) }
         }

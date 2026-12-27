@@ -201,10 +201,11 @@ class Robo {
     /**
      * Toca no botão que começa com [botao] e volta assim que o arquivo [nome] começa a chegar.
      * Olha a pasta, e não a tela: com a barra andando a tela nunca fica quieta, e o robô só a leria depois do download inteiro.
+     * [pequeno]: pode já ter chegado inteiro quando o robô olhar.
      */
-    fun comecarABaixar(botao: String, nome: String) {
+    fun comecarABaixar(botao: String, nome: String, pasta: String = "mapas", pequeno: Boolean = false) {
         achar(botao, true, By.pkg(PACOTE).textStartsWith(botao)).click()
-        esperarAte(90_000, "O download não começou: $nome", "ls /storage/emulated/0/Bornal/mapas") { nome in it && it.trim().endsWith(".parcial") }
+        esperarAte(90_000, "O download não começou: $nome", "ls /storage/emulated/0/Bornal/$pasta") { nome in it && (pequeno || it.trim().endsWith(".parcial")) }
     }
 
     fun cortarAInternet() { aparelho.executeShellCommand("svc wifi disable") }
@@ -216,6 +217,9 @@ class Robo {
             SystemClock.sleep(200)
         }
     }
+
+    /** O som sai do tocador do próprio app, e não do motor de voz do Android, que é outro programa. */
+    fun ouvirGravacao() = esperarAte(20_000, "A voz gravada não tocou", "dumpsys audio") { "android.media.MediaPlayer" in it && "state:started" in it && "CONTENT_TYPE_SPEECH" in it }
 
     /** Sai do app, tira-o da lista de recentes e apaga a tela, como quem guarda o celular no bolso. */
     fun fecharEApagarATela() {

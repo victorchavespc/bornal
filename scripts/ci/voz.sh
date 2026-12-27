@@ -81,7 +81,9 @@ case "$1" in
     hoje="$(date -u +%Y%m%d%H%M)"; pacote="$SAIDA/bornal-$VOZ-$EFEITO-$hoje.voz"; gravacoes="$SAIDA/gravacoes-$VOZ-$hoje.voz"
     montar "$SONS" "$gravacoes"; montar "$PRONTOS" "$pacote"
     faltam="$(python3 -I "$FERRAMENTAS/pacote.py" falta "$pacote" "$RAIZ/todas.tsv" "$SAIDA/faltam.tsv")"
-    resumo="$(basename "$pacote") $(stat -c %s "$pacote") $(sha256sum "$pacote" | cut -c1-64), faltam $faltam frases"
+    BORNAL_CONFERE="$pacote" BORNAL_COBERTURA="$SAIDA/cobertura.txt" ./gradlew :nucleo:test --tests '*VozGravadaTest' --rerun --no-configuration-cache -q
+    aviso "O que a voz lê inteiro"; cat "$SAIDA/cobertura.txt"
+    resumo="$(basename "$pacote") $(stat -c %s "$pacote") $(sha256sum "$pacote" | cut -c1-64), faltam $faltam frases; $(head -1 "$SAIDA/cobertura.txt")"
     if [ -n "${QUANTAS:-}" ]; then echo "::notice::Gravação de teste, nada publicado: $resumo"; exit 0; fi
     gh release view "$ETIQUETA" --repo "$REPO" >/dev/null 2>&1 || gh release create "$ETIQUETA" --repo "$REPO" --target "${GITHUB_SHA:-main}" --latest=false --title "Voz do Bornal" --notes "A leitura em voz alta que o Bornal baixa sozinho. Não é preciso baixar nada daqui.
 

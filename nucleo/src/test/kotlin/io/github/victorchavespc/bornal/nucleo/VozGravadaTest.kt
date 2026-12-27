@@ -64,6 +64,13 @@ class VozGravadaTest {
             val aberta = VozGravada.abrir(bytes(pronto))
             sons.forEach { (f, som) -> val onde = aberta.som(f)!!; assertTrue(f, som.contentEquals(pronto.copyOfRange(onde.comeco.toInt(), onde.comeco.toInt() + onde.tamanho))) }
         }
+        // O que a pessoa ouve inteiro na voz gravada: BORNAL_CONFERE é um pacote pronto, e BORNAL_COBERTURA recebe as leituras que ainda saem pela voz do aparelho.
+        System.getenv("BORNAL_CONFERE")?.let { pronto ->
+            val voz = VozGravada.abrir(bytes(File(pronto).readBytes()))
+            val leituras = guias.flatMap { g -> listOf("guia ${g.id}" to g.textoCorrido()) + g.passos.mapIndexed { i, passo -> "passo ${g.id} ${i + 1}" to "${i + 1}. $passo" } }
+            val sem = leituras.filter { (_, texto) -> voz.sons(Locucao.de(texto)) == null }.map { it.first }
+            File(System.getenv("BORNAL_COBERTURA")).writeText("guias ${guias.size - sem.count { it.startsWith("guia") }} de ${guias.size}, passos ${leituras.size - guias.size - sem.count { it.startsWith("passo") }} de ${leituras.size - guias.size}\n" + sem.joinToString("\n"))
+        }
         println("frases ${frases.size} letras ${frases.sumOf { it.length }} maior ${frases.maxOf { it.length }}")
     }
 }

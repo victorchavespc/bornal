@@ -16,7 +16,7 @@ Se você criar uma senha de cópia, seus dados vão cifrados para a pasta Bornal
 Trilhas, imagens e textos que você exporta ficam na pasta exportados, sem senha. Outros aplicativos com acesso aos arquivos conseguem ler.
 
 ## Quando o Bornal usa a internet
-- Para procurar versão nova e baixar mapas ou código: GitHub.
+- Para procurar versão nova e baixar mapas, a voz ou código: GitHub.
 - Para baixar livros: biblioteca Kiwix e os espelhos dela.
 - Para baixar a inteligência artificial: Hugging Face.
 O pedido leva só o nome do arquivo e a palavra "Bornal". Como em qualquer página da internet, esses serviços veem o endereço de rede (IP) do aparelho e seguem as regras de privacidade deles.
@@ -24,7 +24,7 @@ A procura por versão nova é automática. Para desligar, vá em Ajustes, Atuali
 
 ## O que você pede à IA
 A pergunta, a voz, a foto e a resposta são tratadas dentro do celular. A foto é apagada logo depois da leitura.
-A voz vira texto na IA do Bornal ou no reconhecimento de fala do próprio aparelho. O som passa só pela memória e some em seguida. A leitura em voz alta usa a melhor voz sem internet que o aparelho tiver.
+A voz vira texto na IA do Bornal ou no reconhecimento de fala do próprio aparelho. O som passa só pela memória e some em seguida. A leitura em voz alta é feita no celular, com a voz Companheira, se você a baixou, ou com a melhor voz sem internet que o aparelho tiver.
 
 ## O que sai do celular quando você manda
 - Conversas por perto: vão por Bluetooth, de celular em celular. As particulares são cifradas. Na sala aberta, qualquer pessoa por perto com o Bornal lê.

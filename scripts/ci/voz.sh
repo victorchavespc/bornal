@@ -45,8 +45,8 @@ case "$1" in
     faltam="$(python3 -I "$FERRAMENTAS/pacote.py" falta "$base" "$FRASES/todas.tsv" "$FRASES/faltam.tsv")"
     if [ -n "${QUANTAS:-}" ]; then shuf -n "$QUANTAS" --random-source=<(yes) "$FRASES/faltam.tsv" >"$FRASES/poucas.tsv"; mv "$FRASES/poucas.tsv" "$FRASES/faltam.tsv"; faltam="$(wc -l <"$FRASES/faltam.tsv")"; fi
     rm -f "$FRASES/base.voz"
-    # Perto de 250 frases por máquina; no máximo 14 das 20 que a conta tem ao mesmo tempo, para as rodadas do app não ficarem na fila.
-    partes=$(((faltam + 249) / 250)); [ "$partes" -le 14 ] || partes=14; [ "$partes" -ge 1 ] || partes=1
+    # Perto de 60 frases por máquina, porque a mais lenta faz 40 por hora; no máximo 14 das 20 que a conta tem ao mesmo tempo, para as rodadas do app não ficarem na fila.
+    partes=$(((faltam + 59) / 60)); [ "$partes" -le 14 ] || partes=14; [ "$partes" -ge 1 ] || partes=1
     echo "::notice::Voz $VOZ: $faltam frases para gravar, em $partes partes"
     echo "partes=$(python3 -c "import json;print(json.dumps([f'{i}/$partes' for i in range(1,$partes+1)]))")" >>"${GITHUB_OUTPUT:-/dev/stdout}" ;;
   gravar)

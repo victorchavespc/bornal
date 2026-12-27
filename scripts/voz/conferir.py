@@ -38,6 +38,7 @@ def em_palavras(numero, um_a_um):
 
 def palavras(texto, um_a_um=()):
     """[um_a_um] diz, para cada número do texto, se ele foi dito algarismo por algarismo, como o 188 do CVV."""
+    texto = re.sub(r"(\d+)\s?%(?= (?:a|e|ou) \d+\s?%)", r"\1", texto)  # "60% a 80%" é o jeito escrito de "sessenta a oitenta por cento"
     t = re.sub(r"(\d+)\s?[ºª]", lambda m: num2words(int(m[1]), lang="pt_BR", to="ordinal"), texto).replace("%", " por cento ")
     t = re.sub(r"(\d)\s?(km|cm|mm|mg|ml|kg|g|l|m|h|min|mcg|kcal|v|w|mah)\b", lambda m: f"{m[1]} {MEDIDAS[m[2].lower()]}", t, flags=re.I)
     t = re.sub(r"(?<=\d)(?=[A-Za-z])|(?<=[A-Za-z])(?=\d)", " ", t)
@@ -80,7 +81,7 @@ if __name__ == "__main__":
               ("Hipoclorito a dois vírgula cinco por cento para mil litros", "Hipoclorito a 2,5% para 1.000 litros."), ("Faça a erre cê pê.", "Faça a RCP."), ("Passo três. Dê duzentas gramas.", "Passo 3, dê 200 gramas."),
               ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml"), ("Ou amoxicilina, de oito em oito horas.", "O amoxicilina, de 8 em 8 horas."),
               ("Ligue um oito oito, o cê vê vê, de graça e vinte e quatro horas.", "Ligue 188-UCVV, de graça e 24 horas."), ("Sacuda e ponha ao sol.", "Sacuda e ponha o sol."), ("O que vale quando dinheiro não vale", "O que vale quando o dinheiro não vale?"),
-              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh.")]
+              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh."), ("De sessenta a oitenta por cento.", "De 60% a 80%.")]
     errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar."), ("Lave ou seque.", "Lave e seque."),
                ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água."), ("Lave a casa.", "Lave a calça."), ("Ferva a água.", "Beba a água."), ("Água sanitária também vence", "Água sanitária também vem.")]
     for d, o in certos: assert confere(d, o)[0], (d, o, confere(d, o))

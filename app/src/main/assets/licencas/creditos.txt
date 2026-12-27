@@ -83,6 +83,11 @@ licença: litert-lm
 Gemma 4 E4B e E2B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. O modelo não vem no app: é baixado só se você pedir.
 licença: apache
 
+# Voz do Bornal
+Voz original, criada por computador para o Bornal com o VoxCPM2, da OpenBMB. Licença Apache 2.0. Não é a voz de nenhuma pessoa.
+https://huggingface.co/openbmb/VoxCPM2
+licença: apache
+
 # Conversa cifrada
 Tink, do Google. Licença Apache 2.0. Traz dentro a Protocol Buffers, também do Google.
 licença: tink

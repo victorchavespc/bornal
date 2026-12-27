@@ -41,7 +41,8 @@ sealed interface EstadoDaIa {
     data object Desligada : EstadoDaIa
     data object SemModelo : EstadoDaIa
     data object Ligando : EstadoDaIa
-    data class Pronta(val modelo: Modelo, val modo: Modo) : EstadoDaIa
+    /** [ouve]: também escreve o que a pessoa fala. */
+    data class Pronta(val modelo: Modelo, val modo: Modo, val ouve: Boolean = false) : EstadoDaIa
     /** Desligada para poupar o aparelho; volta sozinha quando ele melhora e a tela está aberta. */
     data class Descansando(val motivo: Motivo) : EstadoDaIa
     /** O modelo não abriu de jeito nenhum neste aparelho. */
@@ -172,7 +173,7 @@ class Ia(
             currentCoroutineContext().ensureActive()
             try {
                 // Quem sai da tela no meio do carregamento não pode deixar o modelo perdido na memória.
-                withContext(NonCancellable) { marcado(modo) { cerebro = ligador.ligar(arquivo, modo, comFoto) }; _estado.value = EstadoDaIa.Pronta(modelo, modo) }
+                withContext(NonCancellable) { marcado(modo.name) { cerebro = ligador.ligar(arquivo, modo, comFoto, !ajustes.iaSurda) }; _estado.value = EstadoDaIa.Pronta(modelo, modo, cerebro?.ouve == true) }
                 Log.i(MARCA, "Modelo pronto: ${modelo.nome}, $modo")
                 return
             } catch (erro: CancellationException) {
@@ -187,15 +188,18 @@ class Ia(
     }
 
     /** Um defeito no programa da placa de vídeo derruba o app inteiro: a marca fica gravada durante o trabalho, para a próxima abertura saber. */
-    private inline fun <T> marcado(modo: Modo, tarefa: () -> T): T {
-        ajustes.iaTentando = modo.name
+    private inline fun <T> marcado(marca: String, tarefa: () -> T): T {
+        ajustes.iaTentando = marca
         try { return tarefa() } finally { ajustes.iaTentando = null }
     }
 
     /** Se o app caiu no meio do trabalho da IA, daqui em diante começa pelo jeito seguinte, mais garantido. */
     private fun aprenderComQueda() {
-        val tentava = Modo.entries.firstOrNull { it.name == ajustes.iaTentando }
+        val marca = ajustes.iaTentando
         ajustes.iaTentando = null
+        // Foi escrevendo a fala: a IA continua do mesmo jeito, e quem escreve a fala passa a ser o aparelho.
+        if (marca == SOM) { if (caiu()) { Log.w(MARCA, "O app caiu ao escrever a fala"); ajustes.iaSurda = true }; return }
+        val tentava = Modo.entries.firstOrNull { it.name == marca }
         if (tentava != null && tentava != Modo.PROCESSADOR && caiu()) { Log.w(MARCA, "O app caiu em $tentava"); ajustes.iaPrimeiroModo = tentava.ordinal + 1L }
     }
 
@@ -213,7 +217,7 @@ class Ia(
             val ligado = cerebro ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
             val modo = (_estado.value as? EstadoDaIa.Pronta)?.modo ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
             respondendo = currentCoroutineContext().job
-            try { marcado(modo) { emitAll(ligado.responder(tarefa)) } } finally { respondendo = null }
+            try { marcado(if (tarefa.som != null) SOM else modo.name) { emitAll(ligado.responder(tarefa)) } } finally { respondendo = null }
         }
     }
 
@@ -238,6 +242,7 @@ class Ia(
 
     private companion object {
         const val MARCA = "BornalIa"
+        const val SOM = "SOM"
         const val ESPERA_AO_SAIR = 30_000L
         const val BATERIA_MINIMA = 15
     }

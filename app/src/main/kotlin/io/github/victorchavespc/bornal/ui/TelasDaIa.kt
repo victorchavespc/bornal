@@ -84,10 +84,11 @@ import java.util.Date
 import java.util.Locale
 
 enum class EstadoDoMicrofone(@param:StringRes val aviso: Int) {
-    FECHADO(0), PREPARANDO(R.string.microfone_preparando), OUVINDO(R.string.microfone_ouvindo), TERMINANDO(R.string.microfone_terminando);
+    FECHADO(0), PREPARANDO(R.string.microfone_preparando), OUVINDO(R.string.microfone_ouvindo), OUVINDO_PELA_IA(R.string.microfone_ouvindo_ia), TERMINANDO(R.string.microfone_terminando);
 
     companion object {
-        fun de(estado: Ditado.Estado) = when (estado) { Ditado.Estado.PREPARANDO -> PREPARANDO; Ditado.Estado.OUVINDO -> OUVINDO; Ditado.Estado.TERMINANDO -> TERMINANDO }
+        /** [pelaIa]: o texto não sai enquanto a pessoa fala, e sim a cada pausa. */
+        fun de(estado: Ditado.Estado, pelaIa: Boolean = false) = when (estado) { Ditado.Estado.PREPARANDO -> PREPARANDO; Ditado.Estado.OUVINDO -> if (pelaIa) OUVINDO_PELA_IA else OUVINDO; Ditado.Estado.TERMINANDO -> TERMINANDO }
     }
 }
 
@@ -145,7 +146,7 @@ private fun BotaoDeFala(estado: EstadoDoMicrofone, @StringRes falar: Int, aoToca
 @Composable
 private fun AvisoDoMicrofone(estado: EstadoDoMicrofone?, forca: () -> Float) {
     if (estado == null || estado == EstadoDoMicrofone.FECHADO) return
-    val ouvindo = estado == EstadoDoMicrofone.OUVINDO
+    val ouvindo = estado == EstadoDoMicrofone.OUVINDO || estado == EstadoDoMicrofone.OUVINDO_PELA_IA
     val cor by animateColorAsState(if (ouvindo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, label = "microfone")
     val altura by animateFloatAsState(if (ouvindo) forca() else 0f, label = "som")
     Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
@@ -209,7 +210,7 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         Passo.BUSCANDO -> Trabalhando(stringResource(R.string.resposta_buscando))
         Passo.LIGANDO -> Trabalhando(stringResource(R.string.ia_ligando))
         Passo.PENSANDO -> Trabalhando(pluralStringResource(R.plurals.resposta_lendo, conversa.trechos.size, conversa.trechos.size))
-        Passo.PRONTA -> if (!resposta.achou) Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_nada) + "\n" + stringResource(R.string.resposta_nada_dica))
+        Passo.PRONTA -> if (!resposta.achou && conversa.pedeInternet) Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_muda_todo_dia)) else if (!resposta.achou) Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_nada) + "\n" + stringResource(R.string.resposta_nada_dica))
         Passo.PAROU -> Text(stringResource(if (resposta.achou) R.string.resposta_parou else R.string.resposta_parou_vazia), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Passo.SEM_IA -> SituacaoDaIa(dados, acoes)
     }
@@ -328,11 +329,13 @@ fun TelaHistorico(perguntas: List<Guardado<PerguntaFeita>>?, aoVoltar: () -> Uni
 data class DadosModelos(
     val naPasta: List<Modelo>, val emUso: Modelo?, val memoria: Long, val recomendado: Pacote, val livre: Long, val ia: EstadoDaIa, val fila: List<Baixa> = emptyList(), val soWifi: Boolean = true,
     val trazendo: Float? = null, @param:StringRes val erro: Int? = null, val medindo: Boolean = false, val medida: Medida? = null, val medicaoFalhou: Boolean = false, val semPlaca: Boolean = false,
+    /** Quem escreve o que a pessoa fala: a IA ou o aparelho. Nulo quando não há escolha. */
+    val ditadoPelaIa: Boolean? = null,
 )
 
 class AcoesModelos(
     val voltar: () -> Unit = {}, val baixar: (Pacote) -> Unit = {}, val usar: (Modelo) -> Unit = {}, val apagar: (Modelo) -> Unit = {}, val trazer: () -> Unit = {}, val medir: () -> Unit = {},
-    val tentarPlaca: () -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca(),
+    val tentarPlaca: () -> Unit = {}, val ditarPelaIa: (Boolean) -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca(),
 )
 
 @Composable
@@ -375,6 +378,7 @@ fun TelaModelos(dados: DadosModelos, acoes: AcoesModelos) = Tela(titulo = string
         }
         if (dados.semPlaca) BotaoContorno(stringResource(R.string.modo_tentar_placa), icone = R.drawable.ic_atualizar, aoTocar = acoes.tentarPlaca)
     }
+    dados.ditadoPelaIa?.let { Cartao { Chave(stringResource(R.string.ditado_pela_ia), stringResource(R.string.ditado_pela_ia_texto), it, acoes.ditarPelaIa) } }
     Miudo(stringResource(R.string.modelos_origem))
     apagando?.let { modelo -> Confirmar(stringResource(R.string.modelo_apagar_confirma, modelo.nome), stringResource(R.string.modelo_apagar), { apagando = null }) { apagando = null; acoes.apagar(modelo) } }
 }

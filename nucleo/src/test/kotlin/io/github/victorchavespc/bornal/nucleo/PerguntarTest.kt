@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal.nucleo
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -25,6 +26,18 @@ class PerguntarTest {
     }
 
     /** O socorro que não vem completa o guia de emergência: nunca o tira do alto da resposta. */
+    /** O tempo de hoje não está em guia nenhum: melhor dizer isso que mostrar um guia de calor. */
+    @Test fun oQueSoAInternetSabe() {
+        listOf(
+            "Qual a temperatura de Uberlândia hoje?", "Vai chover amanhã em Salvador?", "previsão do tempo", "Como está o tempo agora", "cotação do dólar", "Quanto está o dólar", "últimas notícias", "Quem ganhou o jogo ontem", "placar do jogo",
+        ).forEach { assertTrue(it, BuscaDeTrechos.mudaTodoDia(it)) }
+        listOf(
+            "Meu bebê está com temperatura de 39 graus hoje", "Febre de 40 graus agora", "Quanto tempo ferver a água", "Qual a temperatura para matar bactéria na carne", "O que fazer se vai chover forte e moro na encosta",
+            "Quanto tempo dura a comida na geladeira sem luz", "Como prever o tempo pelas nuvens", "Quanto tempo o corpo aguenta sem água", "Como guardar água da chuva", "Agora o rio está subindo com a chuva, e a casa é baixa", "Chuva forte hoje, o rio subiu",
+        ).forEach { assertFalse(it, BuscaDeTrechos.mudaTodoDia(it)) }
+        casos.filterNot { it.nada }.forEach { assertFalse(it.pergunta, BuscaDeTrechos.mudaTodoDia(it.pergunta)) }
+    }
+
     @Test fun guiaDeEmergenciaContinuaNoAlto() {
         val soOsDeSempre = BuscaDeTrechos(guias.filter { it.tema != Tema.SEM_SOCORRO })
         val sozinhos = guias.filter { it.tema == Tema.SEM_SOCORRO }.map { it.id }.toSet()

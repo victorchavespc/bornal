@@ -149,6 +149,18 @@ class IaTelasTest {
         fotografar("nada")
     }
 
+    @Test fun oQueSoAInternetSabeEhDitoAssim() {
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(1, "Qual a temperatura de Uberlândia hoje?", passo = Passo.PRONTA)), AcoesPerguntar()) }
+        aparece("só a internet sabe"); naoAparece("Não encontrei isso")
+        fotografar("muda-todo-dia")
+    }
+
+    @Test fun ditandoPelaIa() {
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, null, microfone = EstadoDoMicrofone.OUVINDO_PELA_IA, forca = { 0.6f }), AcoesPerguntar()) }
+        fotografar("ditado-pela-ia")
+        regra.onNodeWithText("O texto aparece quando você faz uma pausa", substring = true).assertIsDisplayed(); regra.onNodeWithContentDescription("Parar de ouvir").assertIsDisplayed()
+    }
+
     @Test fun semIaMostraOsTrechos() {
         mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(EstadoDaIa.Descansando(EstadoDaIa.Motivo.BATERIA), respondida.copy(passo = Passo.SEM_IA, resposta = RespostaConferida(emptyList()))), AcoesPerguntar()) }
         fotografar("sem-ia")
@@ -182,17 +194,18 @@ class IaTelasTest {
 
     @Test fun modelos() {
         val deFora = Modelo("ia/outro.litertlm", "outro.litertlm", 900_000_000, "")
-        var usado = ""; var baixado = ""
+        var usado = ""; var baixado = ""; var pelaIa = true
         mostrar {
             TelaModelos(
-                DadosModelos(listOf(e4b, deFora), e4b, 11_900_000_000, ModelosDeIa.E4B, 90_000_000_000, pronta, medida = Medida(1.84, 14.2), semPlaca = true),
-                AcoesModelos(usar = { usado = it.caminho }, baixar = { baixado = it.id }),
+                DadosModelos(listOf(e4b, deFora), e4b, 11_900_000_000, ModelosDeIa.E4B, 90_000_000_000, pronta, medida = Medida(1.84, 14.2), semPlaca = true, ditadoPelaIa = true),
+                AcoesModelos(usar = { usado = it.caminho }, baixar = { baixado = it.id }, ditarPelaIa = { pelaIa = it }),
             )
         }
         fotografar("modelos")
         aparece("Recomendado para este celular"); aparece("Primeira palavra em 1,8 segundos. Depois, 14,2 palavras por segundo."); aparece("Não passou pelos testes do Bornal"); aparece("Tentar a placa de vídeo de novo")
         regra.onNodeWithText("Usar este", substring = true).performScrollTo().performClick(); assertEquals("ia/outro.litertlm", usado)
         regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertEquals(ModelosDeIa.E2B.id, baixado)
+        regra.onNodeWithText("A IA escreve o que você fala").performScrollTo().performClick(); assertEquals(false, pelaIa)
         regra.onAllNodesWithText("Apagar").onFirst().performScrollTo().performClick()
         regra.onNodeWithText("Apagar Gemma 4 E4B do celular?", substring = true).assertIsDisplayed()
     }

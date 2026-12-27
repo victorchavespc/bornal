@@ -4,7 +4,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 1. A 0.3.1 (versionCode 7) responde ao que o usuário viu na 0.3.0: volume, ditado, apresentação, aviso de riscos em mais lugares e o perfil dele no X. Ouvir dele se o ditado parou de perder palavras e se o toque nos lados ficou bom.
-1. A seguir, 0.4.0: voz natural como pacote opcional, porque a do Android ainda soa artificial. Escolha e licenças em Decisões. Se o ditado ainda falhar, um reconhecedor próprio, também opcional.
+1. A seguir, 0.4.0. Pronto no código e testado sem aparelho: ditado escrito pela IA que já está no celular, com escolha em Modelos de IA, e a resposta para o que só a internet sabe. Falta a voz natural, como pacote opcional: o usuário recebeu amostras de cinco vozes livres (Canora beatriz e rafael, Paradee dora e alex, Rápido) para escolher de ouvido. Escolha e licenças em Decisões.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -213,6 +213,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O botão de volume só muda o volume, a pedido do usuário (27/12/2026). O passo muda tocando no lado da tela (terço esquerdo volta, o resto avança), arrastando, no botão ou pela voz.
 - Som: se a pessoa mexe no volume, o app não sobe de novo; depois de 10 minutos sem som, volta ao volume de socorro.
 - Ditado (`Ditado`, `Transcricao`): sessão em trechos, recomeço sozinho nas pausas, fim só depois de dois silêncios. O texto fica no campo para a pessoa conferir, e não vai mais sozinho.
+- Ditado pela IA (`DitadoDaIa`, `CorteDeFala`, `FalaEscrita`): o Gemma já baixado transcreve som, então não há download novo. O microfone não fecha nas pausas; a cada pausa a IA reescreve o bloco inteiro; o som fica só na memória. Meio segundo de silêncio antes da fala fez a IA parar de errar a primeira palavra. Silêncio puro não vai para a IA, que inventaria. Modelo sem a parte de som, falha ou queda do app: o reconhecedor do aparelho assume.
+- Pergunta sobre tempo de hoje, cotação, notícia ou placar (`BuscaDeTrechos.mudaTodoDia`) não procura nos guias: o app diz que só a internet sabe. Antes trazia guias sem relação.
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
 - Voz natural, licenças vistas em 27/12/2026: Supertonic 3 e a fala do ML Kit proíbem orientação de saúde; Piper dii e miro proíbem uso comercial. Servem Canora Portuguese (Apache 2.0), Paradee, Rápido e Piper faber e cadu.
 - Apresentação só para quem chega; quem já usava a encontra em Ajustes. O que ela promete é conferido em teste: a resposta do exemplo está no guia citado. A primeira folha é sempre escura: é a falta de luz.
@@ -325,7 +327,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
-| Pergunta e resposta por voz | parcial: ditado refeito na 0.3.1 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; falta conferir a fala no S26 |
+| Pergunta e resposta por voz | parcial: ditado refeito na 0.3.1 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; ditado pela IA entra na 0.4.0, com a transcrição provada fora do aparelho; falta conferir a fala e o tempo de espera no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
 | Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |

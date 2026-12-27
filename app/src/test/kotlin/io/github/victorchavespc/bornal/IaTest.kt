@@ -1,5 +1,7 @@
 package io.github.victorchavespc.bornal
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Intent
 import android.net.Uri
 import android.os.BatteryManager
@@ -10,6 +12,7 @@ import io.github.victorchavespc.bornal.dados.Banco
 import io.github.victorchavespc.bornal.dados.DadosPessoais
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ia.Cerebro
+import io.github.victorchavespc.bornal.ia.CerebroLiteRt
 import io.github.victorchavespc.bornal.ia.Conversa
 import io.github.victorchavespc.bornal.ia.EstadoDaIa
 import io.github.victorchavespc.bornal.ia.FalhaDaIa
@@ -23,6 +26,8 @@ import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
 import io.github.victorchavespc.bornal.nucleo.LivroDeProva
 import io.github.victorchavespc.bornal.nucleo.Procedencia
+import java.io.File
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,9 +49,8 @@ import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import java.io.File
-import java.util.concurrent.CopyOnWriteArrayList
 
 /** O caminho inteiro da pergunta, com os guias e a pasta de verdade. Só o modelo é de mentira: ele diz o que o teste mandar. */
 @RunWith(AndroidJUnit4::class)
@@ -65,7 +69,7 @@ class IaTest {
     private lateinit var perguntador: Perguntador
     private lateinit var banco: Banco
 
-    private val ligador = LigaCerebro { arquivo, modo, _ ->
+    private val ligador = LigaCerebro { arquivo, modo, _, _ ->
         assertTrue(arquivo.isFile)
         ligados += modo
         if (modo in naoLiga) throw FalhaDaIa(IllegalStateException("sem placa"))
@@ -102,6 +106,22 @@ class IaTest {
 
     private suspend fun estado(qual: (EstadoDaIa) -> Boolean) = withTimeout(PRAZO) { ia.estado.first(qual) }
     private suspend fun perguntar(texto: String): Conversa { perguntador.perguntar(texto); return withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.pergunta == texto && it.terminou } } }
+
+    /** O app caiu com a IA escrevendo a fala: ela continua respondendo do mesmo jeito, e só o ditado passa para o aparelho. */
+    @Test fun quedaNoDitadoNaoTiraAPlacaDeVideo() = runBlocking<Unit> {
+        porModelo()
+        app.getSystemService(ActivityManager::class.java).let { shadowOf(it).addApplicationExitInfo(app.packageName, 1, ApplicationExitInfo.REASON_CRASH_NATIVE, 0) }
+        servicos.ajustes.iaTentando = "SOM"
+        ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        assertTrue(servicos.ajustes.iaSurda); assertEquals(0L, servicos.ajustes.iaPrimeiroModo); assertEquals(Modo.entries.first(), ligados.first())
+    }
+
+    @Test fun soTemOuvidoOModeloQueTrazAParteDoSom() {
+        val pasta = app.cacheDir
+        val com = File(pasta, "com.litertlm").apply { writeBytes(ByteArray(1_400) + "tf_lite_audio_encoder_hw".toByteArray() + ByteArray(200_000)) }
+        val sem = File(pasta, "sem.litertlm").apply { writeBytes("LITERTLM tf_lite_prefill_decode".toByteArray()) }
+        assertTrue(CerebroLiteRt.temOuvido(com)); assertFalse(CerebroLiteRt.temOuvido(sem))
+    }
 
     @Test fun soPassaOQueEstaNosGuiasEVaiParaOHistorico() = runBlocking<Unit> {
         porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }

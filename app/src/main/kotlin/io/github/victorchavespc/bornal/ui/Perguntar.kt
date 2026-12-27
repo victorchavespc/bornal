@@ -37,10 +37,12 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.Servicos
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ia.Conversa
+import io.github.victorchavespc.bornal.ia.EstadoDaIa
 import io.github.victorchavespc.bornal.ia.Medida
 import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
+import io.github.victorchavespc.bornal.nucleo.FalaEscrita
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
@@ -48,6 +50,7 @@ import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Tradutor
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Ditado
+import io.github.victorchavespc.bornal.som.DitadoDaIa
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.som.podeEscutarSemInternet
 import java.io.ByteArrayOutputStream
@@ -84,24 +87,34 @@ private fun ComIa(servicos: Servicos, foto: Boolean = false) = LifecycleStartEff
 
 /** [estado] nulo com o microfone fechado. */
 private class Microfone(
-    val existe: Boolean, val estado: Ditado.Estado?, val forca: () -> Float, @param:StringRes val aviso: Int?,
+    val existe: Boolean, val estado: Ditado.Estado?, val pelaIa: Boolean, val forca: () -> Float, @param:StringRes val aviso: Int?,
     val alternar: (antes: String) -> Unit, val terminar: () -> Unit, val largar: () -> Unit,
 )
 
-private fun Microfone.paraATela() = estado.takeIf { existe }?.let { EstadoDoMicrofone.de(it) } ?: EstadoDoMicrofone.FECHADO.takeIf { existe }
+private fun Microfone.paraATela() = estado.takeIf { existe }?.let { EstadoDoMicrofone.de(it, pelaIa) } ?: EstadoDoMicrofone.FECHADO.takeIf { existe }
 
-/** [aoTerminar] recebe tudo o que foi dito e se foi a pessoa que encerrou. */
+/**
+ * A IA do Bornal escreve melhor que o reconhecimento do aparelho, e só ela não perde palavra nas pausas: é a primeira escolha quando está ligada.
+ * [aoTerminar] recebe tudo o que foi dito e se foi a pessoa que encerrou.
+ */
 @Composable
 private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTerminar: (texto: String, pelaPessoa: Boolean) -> Unit): Microfone {
     val contexto = LocalContext.current
-    if (!remember { podeEscutarSemInternet(contexto) }) return Microfone(false, null, { 0f }, null, {}, {}, {})
+    val servicos = contexto.servicos
+    val doAparelho = remember { podeEscutarSemInternet(contexto) }
+    val ia by servicos.ia.estado.collectAsStateWithLifecycle()
+    var iaFalhou by remember { mutableStateOf(false) }
+    val pelaIa = (ia as? EstadoDaIa.Pronta)?.ouve == true && FalaEscrita.atende(idioma) && !iaFalhou && !(doAparelho && servicos.ajustes.ditadoDoAparelho)
+    if (!doAparelho && !pelaIa) return Microfone(false, null, false, { 0f }, null, {}, {}, {})
+    var usandoIa by remember { mutableStateOf(false) }
     var estado by remember { mutableStateOf<Ditado.Estado?>(null) }
     val forca = remember { mutableFloatStateOf(0f) }
     var aviso by remember { mutableStateOf<Int?>(null) }
     val ouvir by rememberUpdatedState(aoOuvir); val terminar by rememberUpdatedState(aoTerminar)
     val toque = LocalHapticFeedback.current
-    val ditado = remember {
-        Ditado(contexto, object : Ditado.Ouvinte {
+    val escopo = rememberCoroutineScope()
+    val (peloAparelho, daIa) = remember {
+        val ouvinte = object : Ditado.Ouvinte {
             // O tremor curto diz "pode falar" a quem não está olhando a tela. Só na primeira vez: nas pausas o microfone reabre quieto.
             override fun mudou(novo: Ditado.Estado) { if (novo == Ditado.Estado.OUVINDO && estado == Ditado.Estado.PREPARANDO) toque.performHapticFeedback(HapticFeedbackType.Confirm); estado = novo }
             override fun ouviu(texto: String) = ouvir(texto)
@@ -109,18 +122,22 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
             override fun terminou(texto: String, pelaPessoa: Boolean) { estado = null; ouvir(texto); terminar(texto, pelaPessoa) }
             override fun falhou(motivo: Ditado.Motivo) {
                 estado = null
+                // Da próxima vez, quem escreve é o aparelho.
+                if (usandoIa && motivo == Ditado.Motivo.FALHOU) iaFalhou = true
                 aviso = when (motivo) { Ditado.Motivo.NAO_OUVI -> R.string.perguntar_nao_ouvi; Ditado.Motivo.SEM_IDIOMA -> R.string.perguntar_sem_idioma; Ditado.Motivo.FALHOU -> R.string.perguntar_voz_falhou }
             }
-        })
+        }
+        Ditado(contexto, ouvinte) to DitadoDaIa(escopo, ouvinte, servicos.ia::responder)
     }
-    val largar = { ditado.desligar(); estado = null }
+    val ditado = if (usandoIa) daIa else peloAparelho
+    val largar = { peloAparelho.desligar(); daIa.desligar(); estado = null }
     LifecycleStartEffect(Unit) { onStopOrDispose { largar() } }
     if (estado != null) TelaAcesa()
     var aContinuar by remember { mutableStateOf("") }
-    val comecar = { antes: String -> contexto.servicos.fala.calar(); aviso = null; forca.floatValue = 0f; ditado.comecar(idioma, antes) }
+    val comecar = { antes: String -> contexto.servicos.fala.calar(); aviso = null; forca.floatValue = 0f; usandoIa = pelaIa; (if (pelaIa) daIa else peloAparelho).comecar(idioma, antes) }
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) comecar(aContinuar) }
     return Microfone(
-        true, estado, { forca.floatValue }, aviso,
+        true, estado, usandoIa, { forca.floatValue }, aviso,
         alternar = { antes ->
             when {
                 estado != null -> ditado.parar()
@@ -139,7 +156,7 @@ private fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
 /** O que a voz lê: primeiro o guia de emergência, depois as linhas já conferidas. */
 private fun Conversa.emVoz(contexto: Context) = buildList {
     emergencia?.let { add(contexto.getString(R.string.resposta_primeiro) + ": " + it.titulo); add(it.resumo) }
-    if (resposta.achou) resposta.linhas.forEach { add(it.texto) } else if (passo == Passo.PRONTA && emergencia == null) add(contexto.getString(R.string.resposta_nada))
+    if (resposta.achou) resposta.linhas.forEach { add(it.texto) } else if (passo == Passo.PRONTA && emergencia == null) add(contexto.getString(if (pedeInternet) R.string.resposta_muda_todo_dia else R.string.resposta_nada))
 }.joinToString("\n")
 
 @Composable
@@ -215,10 +232,15 @@ private fun UsarModelos(voltar: () -> Unit) {
     if (medindo) TelaAcesa()
     val escolher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) { trazido = uri.toString(); servicos.guardador.trazerModelo(uri.toString()) } }
     val desta = copia?.takeIf { it.chave == trazido }
+    val contexto = LocalContext.current
+    val doAparelho = remember { podeEscutarSemInternet(contexto) }
+    var peloAparelho by remember { mutableStateOf(servicos.ajustes.ditadoDoAparelho || servicos.ajustes.iaSurda) }
+    // Só há escolha quando os dois sabem escrever a fala.
+    val ditadoPelaIa = if (doAparelho && ((ia as? EstadoDaIa.Pronta)?.ouve == true || servicos.ajustes.iaSurda)) !peloAparelho else null
     TelaModelos(
         DadosModelos(
             naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { it.pacote.tipo == TipoItem.IA }, soWifi,
-            desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0,
+            desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0, ditadoPelaIa,
         ),
         AcoesModelos(
             voltar = voltar, baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, usar = { medida = null; servicos.modelos.escolher(it) },
@@ -229,7 +251,9 @@ private fun UsarModelos(voltar: () -> Unit) {
                     try { medida = servicos.ia.medir() } catch (erro: IOException) { Log.w(MARCA, "Medição interrompida", erro); falhou = true } catch (erro: CancellationException) { falhou = true; throw erro } finally { medindo = false }
                 }
             },
-            tentarPlaca = { medida = null; servicos.ia.tentarPlaca() }, baixas = servicos.acoesDeBaixa(),
+            tentarPlaca = { medida = null; servicos.ia.tentarPlaca() },
+            ditarPelaIa = { sim -> peloAparelho = !sim; servicos.ajustes.ditadoDoAparelho = !sim; if (sim && servicos.ajustes.iaSurda) { servicos.ajustes.iaSurda = false; servicos.ia.recomecar() } },
+            baixas = servicos.acoesDeBaixa(),
         ),
     )
 }

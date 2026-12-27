@@ -11,11 +11,21 @@ import android.speech.SpeechRecognizer
 import android.util.Log
 import io.github.victorchavespc.bornal.nucleo.Transcricao
 
+/** Quem escreve o que a pessoa fala: o reconhecimento do aparelho ou a IA do Bornal. */
+interface QuemEscreve {
+    /** [antes]: o que já está escrito, para continuar dali. */
+    fun comecar(idioma: String = "pt-BR", antes: String = "")
+    /** A pessoa acabou de falar: escreve o que falta e termina. */
+    fun parar()
+    /** Larga tudo, sem entregar nada. */
+    fun desligar()
+}
+
 /**
  * Escreve o que a pessoa fala, com o reconhecimento do próprio aparelho. Nada sai do celular.
  * Pausa para pensar não encerra: o reconhecimento recomeça sozinho e os pedaços se juntam, até a pessoa parar ou ficar calada por muito tempo.
  */
-class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) {
+class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) : QuemEscreve {
     enum class Estado { PREPARANDO, OUVINDO, TERMINANDO }
     enum class Motivo { NAO_OUVI, SEM_IDIOMA, FALHOU }
 
@@ -38,8 +48,7 @@ class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) {
     private var caladas = 0
     private var falhas = 0
 
-    /** [antes]: o que já está escrito, para continuar dali. */
-    fun comecar(idioma: String = "pt-BR", antes: String = "") {
+    override fun comecar(idioma: String, antes: String) {
         desligar()
         this.idioma = idioma
         fala = Transcricao(antes)
@@ -49,7 +58,7 @@ class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) {
     }
 
     /** Acabou de falar. O fim da última palavra ainda está sendo escrito: espera por ele, mas não para sempre. */
-    fun parar() {
+    override fun parar() {
         val atual = motor ?: return
         if (parando) return
         parando = true
@@ -59,7 +68,7 @@ class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) {
         relogio.postDelayed(::encerrar, ESPERA_DO_FIM)
     }
 
-    fun desligar() {
+    override fun desligar() {
         relogio.removeCallbacksAndMessages(null)
         motor?.destroy()
         motor = null

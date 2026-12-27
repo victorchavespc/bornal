@@ -58,6 +58,12 @@ class Ajustes(contexto: Context) {
     /** Os jeitos anteriores a este derrubaram o app neste aparelho. Zero: nenhum. */
     var iaPrimeiroModo by Numero("ia_primeiro_modo")
 
+    /** O ditado pela IA já derrubou o app neste aparelho: dali em diante, só o reconhecimento do próprio aparelho. */
+    var iaSurda by Logico("ia_surda")
+
+    /** A pessoa prefere que o aparelho, e não a IA, escreva o que ela fala. */
+    var ditadoDoAparelho by Logico("ditado_do_aparelho")
+
     /** Idiomas do tradutor, como "de,para". */
     var idiomasDoTradutor by Texto("idiomas_do_tradutor")
 

@@ -47,6 +47,8 @@ data class Conversa(
     val trechos: List<Passagem> = emptyList(), val resposta: RespostaConferida = RespostaConferida(emptyList()),
 ) {
     val fontes: List<FonteCitada> get() = resposta.linhas.flatMap { it.fontes }.distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
+    /** Pergunta que nenhuma biblioteca guardada responde. */
+    val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
     val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.PAROU
 }
 
@@ -93,6 +95,7 @@ class Perguntador(
     private suspend fun responder(pergunta: String, mudar: ((Conversa) -> Conversa) -> Unit) {
         val busca = guias.filterNotNull().first().trechos
         val emergencia = busca.emergencia(pergunta)
+        if (emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)) { mudar { it.copy(passo = Passo.PRONTA) }; return }
         val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }
         mudar { it.copy(emergencia = emergencia, trechos = dosGuias) }
         // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia fica de fora.

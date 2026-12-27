@@ -153,6 +153,19 @@ class BuscaDeTrechos(guias: List<Guia>) {
         /** A pergunta conta que não há socorro? */
         fun dizQueEstaSo(pergunta: String): Boolean = SEM_AJUDA.containsMatchIn(pergunta.semAcento())
 
+        private const val HOJE = "(hoje|agora|amanha|ontem|(esta|essa|desta|dessa|nesta|nessa) (semana|noite|tarde|manha)|fim de semana|neste momento)"
+        /** Só a pergunta sobre o céu: "o rio está subindo agora com a chuva" é pedido de ajuda. */
+        private val DO_DIA = Regex(
+            "\\bprevisao (do tempo|de chuva|para)\\b|\\b(vai|deve) (chover|esfriar|esquentar|gear|fazer (sol|frio|calor))\\b.{0,40}\\b$HOJE\\b|\\bcomo (esta|ta|vai estar|fica) o (tempo|clima)\\b|" +
+                "\\btemperatura\\b.{0,60}\\b$HOJE\\b|\\b$HOJE\\b.{0,30}\\btemperatura\\b|" +
+                "\\b(cotacao|noticias?|placar|manchetes?)\\b|\\b(dolar|euro|bitcoin|jogo|partida)\\b.{0,40}\\b$HOJE\\b|\\bquem (ganhou|venceu)\\b|\\bquanto (esta|ta) o (dolar|euro|bitcoin)\\b",
+        )
+        /** Temperatura do corpo não é previsão do tempo. */
+        private val DE_GENTE = Regex("\\b(febre|corpo|bebe|crianca|filh[oa]|paciente|doente|idos[oa]|minha|meu|sinto|geladeira|comida|agua|ferid[oa]|tomar|tomei|dor)\\b")
+
+        /** Só a internet sabe: tempo de hoje, cotação, notícia, placar. Procurar nos guias traria resposta sem nada a ver. */
+        fun mudaTodoDia(pergunta: String): Boolean = pergunta.semAcento().let { DO_DIA.containsMatchIn(it) && !DE_GENTE.containsMatchIn(it) }
+
         const val LETRAS_DOS_GUIAS = 6_500
         private const val LETRAS_DO_PEDACO = 700
 

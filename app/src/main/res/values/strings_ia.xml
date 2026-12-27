@@ -6,6 +6,9 @@
     <string name="perguntar_falar">Perguntar por voz</string>
     <string name="microfone_preparando">Abrindo o microfone. Espere.</string>
     <string name="microfone_ouvindo">Pode falar. Pausas não atrapalham.</string>
+    <string name="microfone_ouvindo_ia">Pode falar. O texto aparece quando você faz uma pausa.</string>
+    <string name="ditado_pela_ia">A IA escreve o que você fala</string>
+    <string name="ditado_pela_ia_texto">Erra menos e não perde palavra nas pausas. Desligada, quem escreve é o reconhecimento de fala do celular, que mostra o texto enquanto você fala.</string>
     <string name="microfone_terminando">Escrevendo o fim…</string>
     <string name="perguntar_parar_de_ouvir">Parar de ouvir</string>
     <string name="perguntar_nao_ouvi">Não ouvi nada. Tente de novo, mais perto do celular.</string>
@@ -47,6 +50,7 @@
     <string name="resposta_da_ia">Resposta da IA</string>
     <string name="resposta_aviso">Escrita pela IA do celular só com as fontes abaixo. Toque no número para conferir.</string>
     <string name="resposta_nada">Não encontrei isso na biblioteca.</string>
+    <string name="resposta_muda_todo_dia">Isso muda a cada hora, e só a internet sabe. O Bornal responde com o que está guardado no celular.</string>
     <string name="resposta_nada_dica">Tente com outras palavras. Mais livros na aba Biblioteca também ajudam.</string>
     <string name="resposta_parou">A resposta foi interrompida. O que aparece aqui já estava conferido.</string>
     <string name="resposta_parou_vazia">A resposta foi interrompida antes da primeira frase.</string>

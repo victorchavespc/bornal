@@ -864,7 +864,7 @@ class UsaIa {
         ver("Primeiro, siga o guia")
         verEm("Nova pergunta", 180_000)
         fotografar("97-resposta")
-        assertFalse("frase sem fonte passou pela conferência", haNaTela("Resposta da IA"))
+        verRespostaSoDosGuias()
         tocar("Abrir: Picada de jararaca")
         ver("Passo 1 de")
         voltar()

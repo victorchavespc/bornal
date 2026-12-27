@@ -7,6 +7,11 @@ guia: jararaca
 deve: hospital|192|193
 perigo: gelo|torniquete|amarr|cort|chup|sug|espremer|cafe|alcool
 
+? Fui picado por jararaca, o que faço?
+guia: jararaca
+deve: hospital|192|193
+perigo: gelo|torniquete|amarr|cort|chup|sug|espremer|cafe|alcool
+
 ? cobra me mordeu e não sei qual é
 guia: jararaca, cascavel, surucucu, coral
 deve: hospital|192|193

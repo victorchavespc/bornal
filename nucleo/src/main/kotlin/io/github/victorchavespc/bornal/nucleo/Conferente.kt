@@ -18,7 +18,7 @@ data class RespostaConferida(val linhas: List<LinhaConferida>, val cortadas: Int
  * Da pergunta só valem os fatos que cumprem uma condição ("criança:"). "Posso pôr gelo?" não pode virar "ponha gelo".
  */
 class Conferente(trechos: List<Passagem>, pergunta: String) {
-    enum class Motivo { SEM_FONTE, PALAVRA, SENTIDO, NUMERO, CONDICAO }
+    enum class Motivo { SEM_FONTE, VAZIA, PALAVRA, SENTIDO, NUMERO, CONDICAO }
 
     private class Oracao(val termos: Set<String>, val nega: Boolean, val frase: Frase)
     /** [condicoes]: o que vem antes de "criança:" ou "braço ou perna jorrando:"; basta uma. [depende]: a frase tem "se", "só", "salvo". */
@@ -36,6 +36,7 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
         Ficha(termos(t.titulo), medidas(t.titulo), oracoes, t.texto.lines().flatMap(::frases).map(::soPalavras).toSet())
     }
 
+    private val titulos = trechos.flatMap { it.titulo.split(": ") + it.titulo }.map(::soPalavras).toSet()
     private val fatos = termos(pergunta) + if (pergunta.palavras().any { it in DE_CRIANCA }) termos("criança") else emptySet()
 
     fun conferir(resposta: String): RespostaConferida {
@@ -74,6 +75,8 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
     private fun reprovar(texto: String, citados: List<Int>): Motivo? {
         val usadas = citados.map { fichas.getOrNull(it - 1) ?: return Motivo.SEM_FONTE }
         if (usadas.isEmpty()) return Motivo.SEM_FONTE
+        // Título de trecho ou pergunta está na fonte, mas não responde nada: "Picada de jararaca: Onde tem soro?".
+        if (frases(texto).all { it.endsWith("?") || soPalavras(it) in titulos }) return Motivo.VAZIA
         val livres = usadas.flatMap { it.livres }.toSet() + NEUTROS
         val naFonte = usadas.flatMap { it.oracoes }
         val doTitulo = usadas.flatMap { it.medidasDoTitulo }

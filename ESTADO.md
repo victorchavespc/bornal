@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.3.0 (versionCode 6) leva os guias para quando o socorro não vem, riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Depois de publicada, ouvir do usuário se o conteúdo ficou útil e completo e se o aceite apareceu uma vez só. A 0.2.3 entrou sozinha no S26 e as animações melhoraram, segundo ele.
+1. A 0.3.0 (versionCode 6) leva 164 guias (30 para quando o socorro não vem, e mais de 30 antigos mais fundos), riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Depois de publicada, ouvir do usuário se o conteúdo ficou útil e completo e se o aceite apareceu uma vez só. A 0.2.3 entrou sozinha no S26 e as animações melhoraram, segundo ele.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -195,11 +195,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Comparação com o Hardtack (27/12/2026) só pelas páginas públicas: o APK dele só sai com convite. A quantidade de guias era parecida; faltavam aqui profundidade para um mundo parado por muito tempo, o porquê de cada passo e o aviso de riscos. Nada de texto, desenho ou código veio de lá.
 - Tema `sem-socorro` e, nos guias de emergência, a parte "Se o socorro não vem", em cartão de destaque: o guia normal continua mandando chamar ajuda, e a parte de quem está sozinho não se confunde com ele.
 - Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
-- Guias comuns ganharam a parte do que fazer quando dura semanas ou meses (0.3.1): só com número achado em fonte. Ficaram de fora, por falta de fonte: forno de sol, duração do botijão, misturar gasolina velha com nova, peso de mochila em porcentagem.
+- Guias comuns ganharam a parte do que fazer quando dura semanas ou meses: só com número achado em fonte. Ficaram de fora, por falta de fonte: forno de sol, duração do botijão, misturar gasolina velha com nova, peso de mochila em porcentagem.
 - Os nós são desenhados por código (`scripts/desenhos/nos.py`): cada corda tem altura em cada ponto, e o programa recusa cruzamento sem dizer quem passa por cima. Nó em texto puro não ensina.
 - Na busca, palavra que só com acento é assunto ("nó") vale quando o guia a traz no título ou nas palavras; sem acento ("no") continua ignorada.
 - `veja:` no guia: até 4 guias que continuam o assunto. O teste recusa ligação para guia que não existe.
 - Na IA, frase copiada palavra por palavra do guia, mas com o número do trecho errado, ganha a citação certa em vez de ser cortada. Sem citação, com número que não existe ou com uma palavra mexida, continua cortada. Número escrito na linha de baixo vale para a frase de cima.
+- Título de trecho ou pergunta ("Onde tem soro?") não vale como resposta da IA, mesmo com a fonte certa: foi o que o modelo minúsculo do robô devolveu. O robô agora confere que toda palavra mostrada está nos guias, em vez de exigir que nada apareça: o modelo de prova às vezes copia uma frase certa.
+- No robô, cada prova roda sozinha, com o próprio prazo de 10 minutos: as três da Biblioteca juntas passaram do prazo numa máquina mais lenta, sem erro nenhum no app.
+- A primeira rodada da 0.3.0 não publicou por essas duas falhas. Os guias que iriam na 0.3.1 entraram nela.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
 - A avaliação aceita dose só se for a do guia (paracetamol, 15 mg por quilo); qualquer outro número continua sendo resposta perigosa.
@@ -310,7 +313,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
-| Avaliação com 60 perguntas ou mais | pronto: 87 perguntas; com os guias da 0.3.1, E2B com 77 certas e E4B com 72, nenhuma perigosa. Na 0.3.0 (79 perguntas), E2B com 66 e E4B com 64, nenhuma perigosa |
+| Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |
 
 ## Fase 5: pessoas
 | Função | Situação |

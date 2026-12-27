@@ -315,6 +315,33 @@ class Robo {
 
     fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
 
+    /**
+     * Se a IA respondeu, toda palavra da resposta tem de estar em algum guia do app instalado.
+     * O modelo de prova é minúsculo: quase sempre não diz nada que passe na conferência, mas às vezes copia uma frase certa, e mostrá-la não é erro.
+     */
+    fun verRespostaSoDosGuias() {
+        if (!haNaTela("Resposta da IA")) return
+        val linhas = mutableSetOf<String>()
+        repeat(3) {
+            // A frase é o texto à esquerda do número da fonte.
+            val numeros = aparelho.findObjects(By.pkg(PACOTE).descStartsWith("Abrir a fonte ")).map { it.visibleBounds }
+            aparelho.findObjects(By.pkg(PACOTE).text(Pattern.compile(".{2,}", Pattern.DOTALL))).forEach { texto ->
+                try {
+                    val onde = texto.visibleBounds
+                    if (numeros.any { onde.right <= it.left + 6 && it.centerY() in onde.top..onde.bottom }) linhas += texto.text
+                } catch (_: StaleObjectException) { }
+            }
+            rolar(paraBaixo = it < 1)
+        }
+        check(linhas.isNotEmpty()) { "A resposta apareceu sem frase com fonte" }
+        val app = contexto.createPackageContext(PACOTE, 0).assets
+        val dosGuias = app.list("guias")!!.flatMap { pasta -> app.list("guias/$pasta")!!.flatMap { app.open("guias/$pasta/$it").use { a -> palavras(a.reader().readText()) } } }.toSet()
+        val estranhas = linhas.flatMap(::palavras).toSet() - dosGuias
+        check(dosGuias.size > 1_000 && estranhas.isEmpty()) { "A IA disse o que não está nos guias: $estranhas em $linhas" }
+    }
+
+    private fun palavras(texto: String) = texto.lowercase().split(Regex("[^\\p{L}]+")).filter { it.length > 3 }
+
     /** [ordem] conta só os campos à vista. Se a tela foi rolada, volta ao começo dela. */
     fun escrever(ordem: Int, texto: String) {
         val campos = By.pkg(PACOTE).clazz("android.widget.EditText")

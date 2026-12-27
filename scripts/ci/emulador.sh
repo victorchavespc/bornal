@@ -137,9 +137,19 @@ liberar() {
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
 rodar() { PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
 deu_certo() { grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$1"; }
-testar() { # classe, com uma ou mais provas
-  local texto
+provas() { # nomes das provas de uma classe
+  awk -v classe="^class $1 " '$0 ~ classe { dentro = 1; next } dentro && /^}/ { exit } dentro && match($0, /@Test fun [A-Za-z0-9_]+/) { print substr($0, RSTART + 10, RLENGTH - 10) }' \
+    aparelho/src/main/kotlin/io/github/victorchavespc/bornal/aparelho/Testes.kt
+}
+testar() { # classe; cada prova dela roda sozinha, com o próprio prazo
+  local nomes nome
   quer_prova "$1" || return 0
+  mapfile -t nomes < <(provas "$1")
+  [ ${#nomes[@]} -gt 0 ] || { anotar "Nenhuma prova em $1"; return 0; }
+  for nome in "${nomes[@]}"; do testar_uma "$1#$nome"; done
+}
+testar_uma() { # Classe#prova
+  local texto
   texto="$(rodar "$1")"
   if deu_certo "$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
   # "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.

@@ -55,6 +55,12 @@ class ConferenteTest {
         assertFalse(bicho.conferir("Tente matar ou capturar a cobra. [2]").achou)
     }
 
+    /** Foi o que o modelo minúsculo do robô devolveu: o título do trecho, com interrogação. */
+    @Test fun tituloEPerguntaNaoSaoResposta() {
+        listOf("Picada de jararaca: Faça agora? [1]", "Picada de jararaca: Faça agora [1]", "Picada de jararaca [1]", "Faça agora: [1]", "Ligue 192 ou 193? [1]").forEach { corta(Conferente.Motivo.VAZIA, it) }
+        passa("Lave com água e sabão. Faça agora. [1]")
+    }
+
     /** "Frase" em uma linha e "[1]" na de baixo: é a mesma linha. O número não vale para a frase de antes que já tem o seu. */
     @Test fun juntaONumeroDaLinhaDeBaixo() {
         val r = conferente.conferir("Lave com água e sabão\n[1]\nPonha gelo no local\n[1]\nNão use torniquete. [2]\n[1]")

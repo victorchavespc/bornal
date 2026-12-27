@@ -842,9 +842,9 @@ class Robo {
             val achados = seletores.flatMap { aparelho.findObjects(it) }
             if (!paraTocar) achados.firstOrNull()?.let { return it } else {
                 val servem = achados.filter { it.aceitaToque() }
-                val barra = altoDaBarra()
-                servem.firstOrNull { !it.atrasDe(barra) }?.let { return it }
-                // Está ali, mas o toque cairia na barra: esperar não adianta, só rolar.
+                val barra = altoDaBarra(); val relogio = peDoRelogio()
+                servem.firstOrNull { !it.atrasDe(barra) && !it.sobORelogio(relogio) }?.let { return it }
+                // Está ali, mas o toque cairia na barra de abas ou na do Android: esperar não adianta, só rolar.
                 if (servem.isNotEmpty()) return null
             }
             // O Android guarda uma cópia do que há na tela, e o leitor de páginas nem sempre avisa que ela mudou: o texto está à vista e a cópia segue sem ele.
@@ -862,6 +862,14 @@ class Robo {
     } catch (_: StaleObjectException) {
         null
     } ?: (aparelho.displayHeight - pontos(FAIXA_DE_GESTOS))
+
+    /** A barra do relógio cobre o alto das telas que rolam por baixo dela. O toque ali é do Android: um botão que parou no meio do caminho não o recebe. */
+    private fun peDoRelogio(): Int = automacao.windows.filter { it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
+        .map { janela -> Rect().also(janela::getBoundsInScreen) }
+        .filter { it.top == 0 && it.height() < aparelho.displayHeight / 10 && it.width() > aparelho.displayWidth / 2 }
+        .maxOfOrNull { it.bottom } ?: pontos(ALTURA_DO_RELOGIO)
+
+    private fun UiObject2.sobORelogio(pe: Int): Boolean = try { visibleCenter.y < pe } catch (_: StaleObjectException) { true }
 
     private fun pontos(dp: Int): Int = (dp * contexto.resources.displayMetrics.density).toInt()
 
@@ -886,6 +894,8 @@ class Robo {
         const val FAIXA_DE_GESTOS = 32
         /** Em dp, a barra do Android nos dois emuladores. */
         const val ALTURA_DOS_GESTOS = 24
+        /** Em dp, a menor barra do relógio que o Android usa. */
+        const val ALTURA_DO_RELOGIO = 24
         val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")
         val LANCADOR: Pattern = Pattern.compile(".*launcher.*")
         /** Sem confundir com o próprio robô, cujo pacote começa igual. */

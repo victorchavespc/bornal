@@ -45,7 +45,7 @@ fonte: Rede de Nutrição em Emergências, Guia de alimentação do bebê | http
 # Com o tempo
 - Leite de vaca causa falta de ferro. Depois dos 6 meses, carne, miúdo, gema bem cozida e feijão amassado.
 - Vitamina C a partir do segundo mês: 30 mg por dia, em gotas.
-+ Sem gotas, suco de laranja coado: 60 ml têm perto disso.
++ Não achou as gotas? Dê suco de laranja coado: 60 ml têm perto disso.
 # Perigo
 - Menos de 6 fraldas molhadas por dia, moleira funda, muito sono, choro fraco ou não ganha peso.
 - Diarreia: siga dando leite e use soro caseiro.

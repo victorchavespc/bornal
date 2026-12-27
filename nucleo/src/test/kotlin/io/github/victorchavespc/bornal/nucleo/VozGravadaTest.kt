@@ -43,6 +43,13 @@ class VozGravadaTest {
         casos.forEachIndexed { i, dados -> assertThrows("caso $i", IOException::class.java) { VozGravada.abrir(bytes(dados)) } }
     }
 
+    /** "Sem gotas" soa como "cem gotas": quem só ouve entende uma dose. Antes de coisa que se conta, o guia diz de outro jeito. */
+    @Test fun semNaoSeConfundeComCem() {
+        val naoSeConta = setOf("elas", "eles", "gases", "pus", "mais", "antes")
+        val duvidosas = VozGravada.frasesDe(Caso.guias()).filter { f -> Regex("(?<!\\p{L})sem (\\p{L}+s)(?!\\p{L})", RegexOption.IGNORE_CASE).findAll(f).any { it.groupValues[1].lowercase() !in naoSeConta } }
+        assertTrue(duvidosas.joinToString("\n"), duvidosas.isEmpty())
+    }
+
     /** Tudo o que a tela lê tem de estar na lista do que se grava. */
     @Test fun aListaCobreGuiasEPassos() {
         val guias = Caso.guias()

@@ -222,6 +222,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O usuário não disse se prefere a voz limpa ou com efeito de holograma: fica limpa, mais clara numa emergência. O efeito mora em `scripts/voz/tratamento.txt` e é aplicado no fim, então mudar de ideia não pede gravar de novo.
 - Gravação no Actions, repartida em até 14 máquinas, e só do que mudou: o pacote no ar serve de base, e a frase é reconhecida pela chave. Mudou texto de guia? Rode o fluxo Voz e atualize `VozGravada.ATUAL`.
 - Cada frase gravada é ouvida de volta por um transcritor. Número, negação ou palavra trocada reprova, e a frase é gravada de novo: voz bonita com dose errada mata. O modelo recebe os números por extenso (`PorExtenso`), para não adivinhar "2 horas" nem "500/125".
+- "Sem gotas" soa igual a "cem gotas": o conferidor da voz achou essa no guia do bebê. O texto mudou, e um teste agora recusa "sem" antes de coisa que se conta.
 - Apresentação só para quem chega; quem já usava a encontra em Ajustes. O que ela promete é conferido em teste: a resposta do exemplo está no guia citado. A primeira folha é sempre escura: é a falta de luz.
 - Quem acabou de chegar e liberou a pasta cai em Montar meu kit depois da apresentação: é a hora em que ainda há internet.
 - O lembrete de riscos fica onde a pessoa vai agir (alto do guia, IA, rota) e não nos passos do SOCORRO: ali cada segundo conta.

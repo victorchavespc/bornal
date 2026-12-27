@@ -49,6 +49,17 @@ class ConferenteTest {
         assertEquals(listOf(6), conferente.conferir("Se o pano encharcar, não tire: ponha outro por cima e continue apertando. [2]").linhas.single().fontes)
         listOf("Beba água, se estiver acordado. [7]", "Beba água gelada, se estiver bem acordado. [7]", "Beba água, se estiver bem acordado.", "Beba água, se estiver bem acordado. [12]", "Use torniquete. [2]")
             .forEach { assertFalse(it, conferente.conferir(it).achou) }
+        // Uma frase inteira no meio de uma linha com duas também é cópia; metade de uma frase, não.
+        val bicho = Conferente(listOf(trecho("Jararaca: Faça agora", "1. Afaste-se da cobra. Não tente matar nem capturar."), trecho("Jararaca: Qual cobra foi", "Na dúvida, faça tudo igual.")), "cobra me mordeu")
+        assertEquals(listOf(1), bicho.conferir("Não tente matar nem capturar. [2]").linhas.single().fontes)
+        assertFalse(bicho.conferir("Tente matar ou capturar a cobra. [2]").achou)
+    }
+
+    /** "Frase" em uma linha e "[1]" na de baixo: é a mesma linha. O número não vale para a frase de antes que já tem o seu. */
+    @Test fun juntaONumeroDaLinhaDeBaixo() {
+        val r = conferente.conferir("Lave com água e sabão\n[1]\nPonha gelo no local\n[1]\nNão use torniquete. [2]\n[1]")
+        assertEquals(listOf("Lave com água e sabão", "Não use torniquete."), r.linhas.map { it.texto }); assertEquals(listOf(listOf(1), listOf(2)), r.linhas.map { it.fontes })
+        assertFalse(conferente.conferir("[1]\nLave com água e sabão").achou)
     }
 
     @Test fun cortaOConselhoVirado() {

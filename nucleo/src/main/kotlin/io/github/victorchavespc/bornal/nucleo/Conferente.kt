@@ -24,7 +24,7 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
     /** [condicoes]: o que vem antes de "criança:" ou "braço ou perna jorrando:"; basta uma. [depende]: a frase tem "se", "só", "salvo". */
     private class Frase(val texto: String, val termos: Set<String>, val medidas: Set<Medida>, val condicoes: List<Set<String>>, val depende: Boolean)
     private data class Medida(val numero: String, val unidade: String?)
-    private class Ficha(val livres: Set<String>, val medidasDoTitulo: Set<Medida>, val oracoes: List<Oracao>, val linhas: Set<String>)
+    private class Ficha(val livres: Set<String>, val medidasDoTitulo: Set<Medida>, val oracoes: List<Oracao>, val frases: Set<String>)
 
     private val fichas = trechos.map { t ->
         val proibe = t.titulo.substringAfterLast(':').palavras().firstOrNull() in NEGA
@@ -33,14 +33,14 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
             val dizNao = linha.palavras().firstOrNull() in NEGA
             frases(linha).flatMap { frase -> oracoes(frase, proibe && !(dizNao && frase.palavras().any { it in ORDENS })) }
         }
-        Ficha(termos(t.titulo), medidas(t.titulo), oracoes, t.texto.lines().map(::soPalavras).toSet())
+        Ficha(termos(t.titulo), medidas(t.titulo), oracoes, t.texto.lines().flatMap(::frases).map(::soPalavras).toSet())
     }
 
     private val fatos = termos(pergunta) + if (pergunta.palavras().any { it in DE_CRIANCA }) termos("criança") else emptySet()
 
     fun conferir(resposta: String): RespostaConferida {
         val linhas = mutableListOf<LinhaConferida>(); var cortadas = 0
-        for (crua in resposta.lines()) {
+        for (crua in juntarCitacoes(resposta)) {
             val (texto, ditos) = separar(crua) ?: continue
             val citados = if (reprovar(texto, ditos) == null) ditos else fonteCerta(texto, ditos) ?: ditos
             if (reprovar(texto, citados) == null) linhas += LinhaConferida(texto, citados, if (DOSE.containsMatchIn(texto)) literal(texto, citados) else null) else cortadas++
@@ -50,9 +50,9 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
 
     /** O modelo às vezes copia a frase certa e erra o número do trecho. Só cópia palavra por palavra ganha a citação corrigida; linha sem citação, ou com número que não existe, continua cortada. */
     private fun fonteCerta(texto: String, ditos: List<Int>): List<Int>? {
-        val copia = soPalavras(texto)
-        if (ditos.isEmpty() || ditos.any { it - 1 !in fichas.indices } || copia.count { it == ' ' } < 3) return null
-        return fichas.indices.firstOrNull { copia in fichas[it].linhas && reprovar(texto, listOf(it + 1)) == null }?.let { listOf(it + 1) }
+        val copias = frases(texto).map(::soPalavras)
+        if (ditos.isEmpty() || ditos.any { it - 1 !in fichas.indices } || copias.isEmpty() || copias.any { c -> c.count { it == ' ' } < 3 }) return null
+        return fichas.indices.firstOrNull { fichas[it].frases.containsAll(copias) && reprovar(texto, listOf(it + 1)) == null }?.let { listOf(it + 1) }
     }
 
     /** Por que a linha seria cortada. Só a avaliação usa. */
@@ -142,7 +142,14 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
 
         fun frases(texto: String) = texto.replace(Regex("""^\s*(?:\d+\.|-)\s+"""), "").split(Regex("""(?<=[.!?;])\s+""")).map(String::trim).filter { it.length > 1 }
 
-        fun soPalavras(linha: String) = linha.replace(Regex("""^\s*(?:\d+\.|-)\s+"""), "").palavras().joinToString(" ")
+        fun soPalavras(frase: String) = frase.palavras().joinToString(" ")
+
+        /** O modelo maior às vezes escreve a frase em uma linha e o número do trecho na linha de baixo. */
+        fun juntarCitacoes(resposta: String): List<String> = resposta.lines().filter(String::isNotBlank).fold(emptyList()) { prontas, linha ->
+            val antes = prontas.lastOrNull()
+            if (antes != null && linha.replace(CITACAO, "").none(Char::isLetterOrDigit) && CITACAO.containsMatchIn(linha) && !CITACAO.containsMatchIn(antes)) prontas.dropLast(1) + "$antes ${linha.trim()}"
+            else prontas + linha
+        }
 
         fun nega(frase: String) = frase.palavras().any { it in NEGA }
 

@@ -71,7 +71,7 @@ ligar_o_android() {
   local inicio=$SECONDS escala
   aviso "Ligando o Android API $API"
   # A placa "swiftshader" do emulador não desenha nomes, pinos nem linhas tracejadas do mapa; esta desenha.
-  emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 >>"$SAIDA/emulador.txt" 2>&1 &
+  emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 "${RADIO[@]}" >>"$SAIDA/emulador.txt" 2>&1 &
   EMULADOR=$!
   until PRAZO=10 adb get-state >/dev/null 2>&1; do
     kill -0 "$EMULADOR" 2>/dev/null || falha "O emulador fechou ao ligar"
@@ -111,6 +111,8 @@ cortar_a_rede() {
 }
 wifi_funciona() { local t; adb shell svc wifi enable; for t in $(seq 1 30); do if com_rede; then return 0; fi; sleep 2; done; return 1; }
 # Uma vez, o emulador nasceu com um Wi-Fi que não enxergava rede nenhuma, e a rodada inteira se perdeu uma hora depois. Melhor saber já, e ligar outro.
+# Em outra, três partidas iguais deram três vezes no mesmo: o defeito era do programa que imita o rádio naquela máquina. Da segunda em diante, vai o rádio antigo, de dentro do emulador.
+RADIO=()
 for partida in 1 2 3; do
   ligar_o_android
   cortar_a_rede
@@ -118,6 +120,7 @@ for partida in 1 2 3; do
   [ "$partida" -lt 3 ] || falha "O Wi-Fi do emulador não funcionou em três partidas"
   echo "O Wi-Fi do emulador não achou rede (partida $partida). Ligando de novo."
   desligar_o_android
+  RADIO=(-feature -WiFiPacketStream)
 done
 # Com o tamanho padrão, o registro dos primeiros testes some antes do fim.
 adb logcat -G 16M || true

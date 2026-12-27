@@ -1,8 +1,8 @@
 titulo: Usar gerador
 resumo: Só ao ar livre, a 6 metros de porta e janela. Dentro de casa, mata sem cheiro.
 palavras: gerador, gasolina, monóxido de carbono, extensão, luz
-veja: monoxido-de-carbono
-consulta: 2026-12-24
+veja: monoxido-de-carbono combustivel energia-solar
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 ---
@@ -18,5 +18,12 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 - Com a mão molhada.
 # Combustível
 - Guarde em galão próprio, fora de casa, longe de chama e de crianças.
+# Fazer o combustível render
+1. Ligue 2 vezes por dia, 1 ou 2 horas, e não direto.
+2. Nessa hora faça tudo junto: geladeira, bomba de água, celulares, lanternas e baterias.
+3. Geladeira cheia de garrafas de água gelada segura o frio entre uma vez e outra.
+4. Anote quantos litros gasta por hora e quantos sobram. Divida pelos dias.
+5. Ligue uma vez por mês, mesmo sem precisar. Troque o óleo como manda o manual.
+- O barulho chama gente de longe. De noite, avalie se vale.
 # Dor de cabeça, tontura, enjoo ou sono
 - Saiam todos para o ar livre e liguem 192 ou 193. Veja o guia de monóxido de carbono.

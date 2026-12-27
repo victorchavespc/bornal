@@ -1,8 +1,8 @@
 titulo: Falta de energia
 resumo: Tire tudo da tomada, não abra a geladeira e nunca ligue gerador dentro de casa.
 palavras: apagão, blecaute, sem luz, queda de luz, geladeira, vela
-veja: primeiro-dia-ao-primeiro-ano sem-geladeira
-consulta: 2026-12-24
+veja: primeiro-dia-ao-primeiro-ano sem-geladeira cozinhar-sem-energia energia-solar
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 ---
@@ -18,6 +18,18 @@ fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/fo
 # Se passar de um dia
 - Jogue fora o que ficou sem frio. Remédio de geladeira: pergunte antes de usar.
 - Elevador: não use, mesmo que a luz volte por instantes.
+# O que cai junto, e quando
+- Em horas: sinal de celular, elevador, portão, bomba de prédio, posto de gasolina, caixa eletrônico e cartão.
+- Em 1 a 3 dias: água da rua, mercado, farmácia, comida de geladeira.
+- Em 1 semana: esgoto que volta, lixo na rua, hospital só com o mais grave.
++ Cada antena, bomba e hospital tem bateria ou gerador próprio. Quando o combustível deles acaba, param todos.
+# Se passar de 3 dias
+1. Água: ache e trate. É a primeira que falta e a que mata mais rápido.
+2. Banheiro: sem água, faça latrina ou balde com saco. Não dê descarga se o esgoto volta.
+3. Comida: conte tudo e divida pelos dias.
+4. Gente: fale com os vizinhos, dividam vigia, água e notícia.
+5. Dinheiro em nota pequena. Cartão e Pix não funcionam.
+6. Decida, com calma e de dia, se é melhor ficar ou sair.
 # Fio caído
 - Fique longe, avise os outros e ligue 193 e a companhia de luz.
 # Nunca

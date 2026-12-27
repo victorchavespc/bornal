@@ -1,10 +1,12 @@
 titulo: Luz
 resumo: Lanterna de LED e pilhas. Garrafa com água em cima da lanterna ilumina a sala.
 palavras: lanterna, vela, lampião, pilha, escuro, apagão
-consulta: 2026-12-24
+veja: energia-solar bateria-por-dias
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
 fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.gov/home-fires
+fonte: Defesa Civil de Utah (EUA), Velas e lampiões | https://beready.utah.gov/?p=4436
 ---
 # Faça assim
 1. Tenha uma lanterna de LED por pessoa. A de cabeça deixa as mãos livres.
@@ -16,6 +18,19 @@ fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.g
 # Celular
 - A lanterna gasta muito. Use a tela com brilho baixo para tarefas perto.
 - Luz vermelha não estraga a vista acostumada ao escuro: está nas ferramentas do Bornal.
+# Semanas sem luz
+- Mude o horário: acorde com o sol e deixe comida, banho e curativo para o dia.
+- Um cômodo só com luz, todos juntos nele. O resto da casa fica no escuro.
+- Espelho ou papel-alumínio atrás da luz dobra a claridade.
+- Luminária de jardim com placa solar: sol de dia, dentro de casa à noite.
+- Marque degraus e quinas com fita clara. Penico no quarto evita queda de madrugada.
+- Luz na janela se vê de longe. Se não quer ser visto, cubra com cobertor escuro.
+# Lampião
+1. Encha até três quartos, com ele apagado e frio. Enxugue o que caiu.
+2. Espere 1 hora para o pavio molhar.
+3. Acenda e abaixe até sobrar meio centímetro de pavio. Fumaça preta: abaixe mais.
+4. Janela aberta um palmo. Apague antes de dormir.
+- Só óleo próprio para lampião. Gasolina e álcool explodem. Lampião a gás, só do lado de fora.
 # Vela só em último caso
 - Dentro de pote de vidro ou lata, longe de cortina, cama, criança e animal.
 - Apague antes de dormir e ao sair do cômodo.

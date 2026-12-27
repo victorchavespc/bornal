@@ -1,9 +1,13 @@
 titulo: Cozinhar sem energia
 resumo: Fogareiro e churrasqueira só do lado de fora. Use pouca água e pouco fogo.
 palavras: fogareiro, churrasqueira, fogão a lenha, álcool, gás, sem luz
-consulta: 2026-12-24
+veja: fogao-de-tijolo fogo sem-geladeira racionar
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder's-manual-2011.pdf
+fonte: Practical Action, Cozinhar sem fogo | https://infohub.practicalaction.org/server/api/core/bitstreams/b435bc57-498a-4ead-b151-a7d8cd2f8d78/content
 ---
 # Faça assim
 1. Fogão a gás: acenda com fósforo, com a janela aberta.
@@ -12,7 +16,21 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 4. Tampe a panela.
 # Gastar menos
 - Deixe feijão e grãos de molho na véspera e jogue essa água fora.
-- Ferveu? Enrole a panela tampada em toalhas ou ponha em caixa com panos: continua cozinhando fora do fogo.
+- Corte tudo miúdo e tampe. Prepare antes de acender.
+# Caixa quente: cozinhar sem fogo
+1. Forre um cesto ou caixa com um palmo de pano velho, capim seco, serragem ou palha de arroz, no fundo e dos lados.
+2. Ponha no fundo um tijolo seco, bem quente do fogo.
+3. Ferva a panela tampada: comida mole por 3 minutos, feijão de molho e carne por 20 a 25 minutos.
+4. Panela sobre o tijolo, mais um palmo de pano por cima, tampa. Não abra.
+5. Espere: comida mole, 25 minutos. Feijão e carne, de 2 horas a 2 horas e meia.
+6. Ferva de novo antes de comer. Não deixe a panela lá o dia todo: morna, cria bactéria.
++ O calor que ia embora fica preso e termina o serviço. Economiza perto de 40% do combustível.
+# Quando o gás acabar
+- Escreva no botijão o dia em que começou: você passa a saber quanto ele dura na sua casa e quando trocar de plano.
+- Depois dele: lenha seca, num fogão de tijolo. Junte lenha antes de precisar e guarde no seco.
+# Comer sem cozinhar
+- Aveia, farinha de milho flocada, leite em pó e macarrão instantâneo amolecem só com água tratada.
+- Feijão nunca: cru ou mal cozido, envenena.
 # Comida em lata
 - Pode comer fria. Para aquecer: tire o rótulo, lave, abra a lata e só então ponha no fogo.
 # Nunca

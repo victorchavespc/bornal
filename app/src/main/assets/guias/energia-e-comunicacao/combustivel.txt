@@ -1,0 +1,42 @@
+titulo: Combustível
+resumo: Gasolina estraga em meses e pega fogo à toa. Guarde pouco, fora de casa, na sombra e ventilado.
+palavras: gasolina, diesel, etanol, álcool, tanque, galão, posto, sifão, mangueira, carro, moto, validade
+veja: gerador carregar-sem-rede ficar-ou-sair queimadura
+consulta: 2026-12-27
+fonte: Programa Mundial de Alimentos (ONU), Armazenar combustível | https://log.logcluster.org/sites/default/files/pages/232/pt-pt/armazenamento-de-combustivel.pdf
+fonte: Instituto de Segurança no Trabalho dos EUA, Encher galão | https://stacks.cdc.gov/view/cdc/11557
+fonte: MedlinePlus (governo dos EUA), Envenenamento por gasolina | https://medlineplus.gov/ency/article/002806.htm
+fonte: Departamento de Energia dos EUA, Dirigir gastando menos | https://afdc.energy.gov/conserve/behavior_techniques.html
+fonte: Ready.gov (Defesa Civil dos EUA), Sair de casa | https://www.ready.gov/evacuation
+---
+# Antes
+- Nunca deixe o tanque baixar da metade. É a reserva mais segura que existe.
+- Sinal de crise: encha o tanque antes de o posto fechar. Sem luz, a bomba não funciona.
+# Guardar
+1. Galão próprio para combustível, com selo do Inmetro. Balde e garrafa derretem e vazam.
+2. Fora de casa, na sombra, com ar passando, a 10 metros de fogo e de onde se dorme.
+3. Não encha até a boca: o calor faz crescer.
+4. Escreva o que é e a data. Gaste o mais velho e reponha.
++ O vapor é mais pesado que o ar, corre pelo chão e acha a chama longe do galão.
+# Quanto dura
+- Gasolina e etanol: use em poucos meses. Velha, escurece, cheira a verniz e entope o motor.
+- Diesel: até 6 meses, bem tampado e sem água.
+# Encher o galão
+1. Desligue o motor, apague o cigarro e afaste criança.
+2. Ponha o galão no chão, nunca dentro do carro nem na caçamba.
+3. Encoste o bico no galão antes de abrir e não desencoste até o fim.
++ Dentro do carro, a eletricidade parada não tem por onde sair. Uma faísca basta.
+# Tirar do tanque
+1. Use bomba manual ou mangueira com pera de borracha. O galão fica mais baixo que o tanque.
+2. Nunca puxe com a boca: um gole que vai para o pulmão pode matar.
+3. Mangueira que não desce é trava no bocal. Não fure o tanque: derrama tudo e pega fogo.
++ Peça ao dono. Sem dono, veja o guia da lei na crise.
+# Qual serve em qual
+- Carro flex: gasolina, etanol ou os dois. Gerador e motosserra comuns: só gasolina.
+- Diesel em motor a gasolina, ou o contrário, quebra o motor.
+# Fazer render
+- Uma viagem só, planejada, com o carro cheio de gente e de tarefa.
+- Pneu cheio, sem arrancar nem frear forte, sem peso à toa. Parado, desligue o motor. Acima de 80 por hora gasta bem mais.
+# Derramou
+- Areia, terra ou serragem por cima. Roupa molhada: tire já, longe do fogo, e lave a pele com sabão.
+- Bebeu: não faça vomitar. Ligue 0800 722 6001.

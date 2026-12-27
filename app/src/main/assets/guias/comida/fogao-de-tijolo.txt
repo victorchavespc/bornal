@@ -1,0 +1,33 @@
+titulo: Fogão de tijolo que gasta pouca lenha
+resumo: Câmara estreita de 12 cm, ar por baixo e lenha fina: ferve com menos lenha e pouca fumaça.
+palavras: fogão a lenha, fogão foguete, tijolo, barro, lenha, cozinhar, fogareiro, fumaça
+veja: cozinhar-sem-energia fogo monoxido-de-carbono
+consulta: 2026-12-27
+fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder's-manual-2011.pdf
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+---
+# Rápido, sem barro
+1. Escolha chão firme, ao ar livre e sem vento.
+2. Empilhe tijolos maciços em volta de um vão quadrado de 12 por 12 cm, como uma chaminé de 4 ou 5 tijolos de altura.
+3. Na fiada de baixo, deixe uma boca de 12 cm na frente.
+4. Ponha 3 cacos de tijolo no alto, para a panela ficar uns 2 cm acima da boca.
+5. A lenha entra pela boca deitada sobre uma grade ou lata aberta, com ar passando por baixo.
++ O vão estreito puxa o ar para cima e queima a fumaça. Fogo aberto esquenta mais o vento do que a panela.
+# Fixo, com barro
+1. Marque um quadrado de 60 por 60 cm, cave 6 cm e encha com barro socado.
+2. No meio, faça a câmara de 12 por 12 cm, com a boca da lenha na frente e a entrada de ar embaixo.
+3. Levante a parede de fora. Encha o vão entre ela e a câmara com cinza, cascalho ou barro.
+4. Ponha 3 apoios de tijolo e assente sua maior panela, nivelada com água dentro.
+5. Suba a borda em volta da panela, com 2,5 cm de folga por toda a volta.
+6. Deixe secar 3 semanas, coberto da chuva. Molhado, ele racha.
+- Barro: terra de barranco ou de cupinzeiro, amassada com palha.
+# Usar pouca lenha
+1. Lenha seca e rachada fina, da grossura de um dedo. Só 2 ou 3 de cada vez.
+2. Empurre para dentro conforme queima.
+3. Corte a comida miúda e deixe o feijão de molho por 5 horas ou mais.
+4. Tenha tudo pronto antes de acender. Panela sempre tampada.
+5. Tire a cinza antes do próximo fogo.
+# Perigo
+- Ao ar livre ou em cozinha aberta dos lados. A fumaça mata, mesmo pouca e sem cheiro.
+- Não use pedra de rio nem concreto molhado: estouram no calor.
+- Criança longe do fogo, cabo da panela para dentro.

@@ -1,9 +1,12 @@
 titulo: Guardar água com segurança
 resumo: Vasilha própria para alimento, lavada e desinfetada, tampada, longe do sol. Troque a cada 6 meses.
 palavras: galão, garrafa, tambor, caixa d'água, bombona, validade
-consulta: 2026-12-24
+veja: quanto-guardar tornar-potavel chuva
+consulta: 2026-12-27
 fonte: CDC, Guardar água para emergências | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+fonte: Agência Ambiental dos EUA (EPA), Desinfetar água | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
 ---
 # Faça assim
 1. Use vasilha própria para alimento, com tampa e boca estreita. Nunca uma que teve produto químico.
@@ -16,5 +19,20 @@ fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/sa
 # Na hora de usar
 - Despeje. Se precisar tirar com caneca, use uma limpa e não ponha a mão na água.
 - Água mineral lacrada é a mais segura. Respeite a validade.
+# Onde achar vasilha
+- Garrafa PET de água ou refrigerante, lavada. A de leite e a de suco não: o resto não sai e cria bactéria.
+- Tambor azul de azeitona ou xarope serve. De óleo, tinta, cloro ou veneno, nunca.
+- Na véspera da crise: banheira, tanque, panelas, sacos de lixo novos dentro de caixas.
+# Cada litro pesa 1 quilo
+- 200 litros são 200 quilos: no térreo, sobre base firme, longe da parede rachada.
+- Espalhe em várias vasilhas e em dois lugares. Um vazamento não leva tudo.
+# Água sanitária também vence
+- Depois de 1 ano, não confie nela. Compre a sem perfume e sem detergente.
+# Cloro de piscina, para meses
+Só o hipoclorito de cálcio puro, sem algicida. Guarde seco, tampado, longe de óleo, ácido e sol. Rende muito mais e dura mais que a água sanitária.
+1. Solução forte: 1 colher de chá bem cheia (7 gramas) em 8 litros de água, num lugar aberto, de óculos.
+2. Para beber: 1 parte dessa solução em 100 partes de água. Um copo de 200 ml para 20 litros.
+3. Mexa e espere 30 minutos. Tem de ficar um cheiro leve de cloro.
++ Ponha o pó na água, nunca a água no pó. Não misture com água sanitária nem com cloro de outro tipo: pega fogo.
 # Contra a dengue
 - Mantenha tudo bem tampado.

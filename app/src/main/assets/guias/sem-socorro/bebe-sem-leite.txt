@@ -1,0 +1,51 @@
+titulo: Bebê sem leite
+resumo: Primeiro o peito, da mãe ou de outra. Sem peito nem fórmula, a receita do Ministério da Saúde.
+palavras: fórmula, mamadeira, leite de vaca, leite em pó, relactação, amamentar, mãe morreu, ama de leite, lata de leite
+veja: recem-nascido tornar-potavel diarreia-e-desidratacao
+consulta: 2026-12-27
+fonte: Ministério da Saúde, Caderno 33, Saúde da criança | https://www.gov.br/saude/pt-br/acesso-a-informacao/acoes-e-programas/rami/testes-rapidos-de-hiv-e-sifilis-na-atencao-basica/diagnostico/caderno_33.pdf
+fonte: Ministério da Saúde, Caderno 23, Aleitamento materno | https://www.sbp.com.br/fileadmin/user_upload/pdfs/Aleitamento_Materno_Complementar_%20Brasil%20%20Min_Saude.pdf
+fonte: Biblioteca Virtual em Saúde, Alimentação do bebê em desastres | https://docs.bvsalud.org/biblioref/2024/11/1578185/31_rr_alimentacao_infantil_desastres.pdf
+fonte: Rede de Nutrição em Emergências, Guia de alimentação do bebê | https://ennonline.net/sites/default/files/Ops-Guidance-on-IFE-v3-Portuguese.pdf
+---
+# Tente nesta ordem
+1. O peito da mãe, mesmo que o leite tenha secado: ele pode voltar.
+2. Leite tirado do peito, dado no copo.
+3. Outra mulher sadia que amamenta.
++ O HIV passa pelo leite. Pergunte e pese o risco.
+4. Fórmula de lata, como manda o rótulo. Não dilua mais para render: o bebê passa fome de barriga cheia.
+5. Leite de vaca, só se não houver mais nada.
+# Fazer o leite voltar
+1. Bebê no colo o dia todo, pele com pele.
+2. Ponha no peito de 8 a 12 vezes por dia, também de noite, as duas mamas em cada vez.
+3. Esvazie com a mão o que ele não mamou.
+4. Enquanto o leite não vem, dê o outro leite no copo, depois do peito.
+5. Deixe a mãe comer, beber e descansar primeiro.
++ É a boca do bebê que manda o corpo fazer leite. Quanto mais mama, mais leite.
+# Leite de vaca até 4 meses
+1. Ferva a água e o leite.
+2. Leite líquido integral: 70 ml de leite e 30 ml de água. Para 200 ml, 130 de leite e 70 de água.
+3. Leite em pó integral: 1 colher de sobremesa rasa em 100 ml de água fervida. Para 200 ml, 2 colheres.
+4. Junte 1 colher de chá de óleo de cozinha para cada 100 ml.
++ A água alivia o rim do bebê. O óleo devolve a força que a água tirou.
+5. Não ponha açúcar, farinha nem mel.
+# Depois de 4 meses
+- Leite puro, sem água e sem óleo, junto com papas amassadas.
+# Quanto e quantas vezes
+- Até 30 dias: de 60 a 120 ml, de 6 a 8 vezes por dia.
+- De 1 a 2 meses: de 120 a 150 ml, de 6 a 8 vezes.
+- De 2 a 4 meses: de 150 a 180 ml, 5 ou 6 vezes.
+- De 4 a 8 meses: de 180 a 200 ml, 2 ou 3 vezes, mais as papas.
+- Dê água fervida, já fria, entre as refeições. Quem mama no peito não precisa.
+# Dar no copo
+1. Bebê acordado, quase sentado no colo.
+2. Encoste a borda do copo no lábio de baixo, com o leite tocando o lábio. Ele lambe e engole.
+3. Não despeje na boca.
++ Mamadeira é difícil de limpar e, sem água boa, dá diarreia. Copo se lava com água e sabão.
+# Com o tempo
+- Leite de vaca causa falta de ferro. Depois dos 6 meses, carne, miúdo, gema bem cozida e feijão amassado.
+- Vitamina C a partir do segundo mês: 30 mg por dia, em gotas.
++ Sem gotas, suco de laranja coado: 60 ml têm perto disso.
+# Perigo
+- Menos de 6 fraldas molhadas por dia, moleira funda, muito sono, choro fraco ou não ganha peso.
+- Diarreia: siga dando leite e use soro caseiro.

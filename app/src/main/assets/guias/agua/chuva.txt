@@ -1,9 +1,12 @@
 titulo: Aproveitar a água da chuva
 resumo: Jogue fora a primeira água do telhado, guarde o resto tampado e trate antes de beber.
 palavras: calha, telhado, cisterna, captação, balde, lona
-consulta: 2026-12-24
+veja: tornar-potavel armazenar poco-e-cisterna
+consulta: 2026-12-27
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Governo Federal, Cisterna de placas de 16 mil litros | https://www.gov.br/mds/pt-br/acoes-e-programas/acesso-a-alimentos-e-a-agua/programa-cisternas/tecnologias-sociais/modelo_01/copy_of_AnexoUnicoIN70_2026Cisternadeplacasde16millitros.pdf
+fonte: Embrapa, Manejo da água em cisterna | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/160785/1/INT85.pdf
 ---
 # Pelo telhado
 1. Limpe telhado e calhas antes da chuva.
@@ -13,6 +16,24 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 # A conta
 - 1 milímetro de chuva em 1 metro quadrado dá 1 litro.
 - Telhado de 40 metros quadrados com chuva de 10 milímetros: até 400 litros.
+# Descarte que funciona sozinho
+1. Na descida da calha, ponha um T de cano e, embaixo dele, um pedaço de cano em pé, tampado no fundo.
+2. A primeira água enche esse cano. Cheio, a chuva passa direto para o tambor.
+3. Um cano de 100 mm guarda perto de 8 litros por metro: telhado de 40 metros quadrados pede 5 metros, em pedaços.
+4. Esvazie o cano depois de cada chuva. Chovendo dias seguidos, a cada 2 dias.
+5. Tela fina na boca do tambor: segura folha, rato e mosquito da dengue.
+# Quanto dá para viver
+- Beber e cozinhar: conte 14 litros por pessoa por dia.
+- 5 pessoas por 8 meses sem chuva: 16 mil litros. É a conta da cisterna do sertão.
+- Sem cisterna: tambor, caixa d'água, piscina limpa coberta, bacias debaixo de cada goteira.
+# Cuidar da cisterna
+- Longe de fossa, curral e lixo. Tampada, com cerca se houver bicho e criança.
+- Tire com bomba ou torneira. Balde que encosta no chão suja tudo.
+- Lave uma vez por ano, antes das chuvas, e não deixe secar: racha.
+- Trate só a água dos próximos dias, não a cisterna inteira.
+# Telhado que não serve
+- Amianto quebrado, tinta velha descascando, veneno de pombo ou chaminé em cima: use só para limpeza.
+- Depois de queimada, acidente químico ou nuclear: não colha a chuva dos primeiros dias.
 # No mato
 - Estique lona ou plástico limpo com um lado mais baixo e ponha a vasilha embaixo.
 > lona_de_chuva: Lona esticada com um lado mais baixo. A chuva escorre por ela e cai em um balde.

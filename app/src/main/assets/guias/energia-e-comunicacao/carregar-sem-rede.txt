@@ -1,7 +1,8 @@
 titulo: Carregar sem tomada
 resumo: Carregador portátil, carro e painel solar. O calor é o inimigo: carregue na sombra.
 palavras: solar, carro, powerbank, USB, painel, manivela, notebook
-consulta: 2026-12-24
+veja: energia-solar bateria-por-dias combustivel
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 ---
@@ -14,6 +15,11 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 # Painel solar
 - Vire para o sol e mude a posição a cada hora.
 - Carregue primeiro o carregador portátil. Passe para o celular depois, na sombra.
+# Se a luz não volta
+1. Um aparelho por casa fica ligado. Os outros, desligados com a carga pela metade, no fresco.
+2. Junte os vizinhos: um painel ou um gerador carrega a rua inteira em 2 horas por dia.
+3. Faça a fila por necessidade: aparelho de saúde, rádio, luz, celular.
+4. Baixe no papel o que não pode perder: telefone, endereço, receita e mapa.
 # Cuidado
 - Motor ligado em garagem mata por monóxido de carbono, mesmo com a porta aberta.
 - Bateria estufada, quente ou molhada: pare de usar e deixe longe de coisas que queimam.

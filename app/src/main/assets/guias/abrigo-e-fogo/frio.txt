@@ -1,11 +1,12 @@
 titulo: Enfrentar o frio
 resumo: Fique seco, use camadas, cubra a cabeça e coma. Molhado, há perigo mesmo sem frio forte.
 palavras: agasalho, camadas, geada, frente fria, cobertor, sem aquecedor
-veja: hipotermia
-consulta: 2026-12-24
+veja: hipotermia dormir-no-frio fogo vedar-comodo
+consulta: 2026-12-27
 fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
 fonte: Ready.gov (Defesa Civil dos EUA), Frio intenso | https://www.ready.gov/winter-weather
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 ---
 # Faça assim
 1. Troque logo a roupa molhada, de chuva ou de suor.
@@ -14,6 +15,26 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 4. Junte todos em um só cômodo, o menor. Feche as frestas com pano.
 5. Forre o chão: papelão, colchão ou tapete.
 6. Beba algo morno e doce, sem álcool.
+# Quatro regras da roupa
+1. Limpa: suor e gordura fecham os poros do pano, e ele para de aquecer.
+2. Sem suar: abriu o calor do trabalho? Tire uma camada antes de molhar por dentro.
+3. Solta e em camadas: é o ar preso entre elas que aquece. Meia apertada esfria o pé.
+4. Seca: sacuda a chuva e o sereno antes de entrar. Seque a de hoje para amanhã.
+- Por ordem: lã, fleece e sintético aquecem mesmo úmidos. Algodão e jeans molhados roubam calor.
+# Sem agasalho
+- Recheie a roupa: jornal amassado, folha seca, capim, plástico-bolha entre duas camisas.
+- Saco de lixo com furo para a cabeça e os braços, por cima de tudo: corta vento e chuva.
+- Meia serve de luva. Camiseta dobrada serve de gorro.
+# Aquecer a casa sem luz
+1. Um cômodo só, o que pega sol à tarde. Barraca, ou lençol sobre a mesa, dentro dele: o corpo de vocês aquece o vão.
+2. Tijolo ou pedra seca aquecidos perto do fogo, lá fora, e enrolados em pano, embaixo do cobertor.
+3. Garrafa bem fechada com água quente, dentro de uma meia, entre as pernas ou nos pés.
+4. Coma antes de dormir, algo com gordura, e urine: bexiga cheia gasta calor.
++ O chão rouba mais calor que o ar. Ponha mais coisa embaixo do que em cima.
+# Trabalhar fora
+- Vento derruba a sensação: com 10 graus negativos e vento de 28 km por hora, a pele sente 23 negativos.
+- Em dupla: um olha o rosto e as mãos do outro. Mancha branca e sem sensação é começo de congelamento.
+- Beba água como no calor: no frio a sede some, mas o corpo seca igual.
 # Quem olhar mais vezes
 - Bebês, idosos, doentes e quem dorme na rua.
 # Sinais de hipotermia

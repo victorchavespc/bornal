@@ -1,7 +1,7 @@
 titulo: Recém-nascido sem hospital
 resumo: Secar, aquecer, fazer respirar, dar o peito na primeira hora. O que fazer se não chora.
 palavras: bebê, não respira, não chora, umbigo, amamentar, leite, prematuro, reanimar, nasceu
-veja: parto-sem-hospital criancas
+veja: bebe-sem-leite parto-sem-hospital criancas
 consulta: 2026-12-27
 fonte: Médicos Sem Fronteiras, Cuidados com o recém-nascido | https://medicalguidelines.msf.org/en/viewport/ONC/english/10-1-routine-care-and-examination-51418306.html
 fonte: Médicos Sem Fronteiras, Reanimar o recém-nascido | https://medicalguidelines.msf.org/en/viewport/ONC/english/10-2-neonatal-resuscitation-51418320.html

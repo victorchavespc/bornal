@@ -2,18 +2,27 @@ titulo: Kit de primeiros socorros
 resumo: O que ter em casa, no carro e na mochila. Confira a validade a cada 6 meses.
 palavras: caixa de primeiros socorros, farmácia, curativo, gaze, luvas, torniquete
 veja: remedio-vencido curativo-improvisado antibiotico-sem-medico
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Kit de primeiros socorros | https://medlineplus.gov/ency/article/001958.htm
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+fonte: Cruz Vermelha dos EUA, Kit de primeiros socorros | https://www.redcross.org/get-help/how-to-prepare-for-emergencies/anatomy-of-a-first-aid-kit.html
 ---
-# Curativos
-- Gaze esterilizada, ataduras, esparadrapo e curativos prontos de vários tamanhos.
-- Bandagem triangular, que serve de tipoia.
+# Curativos, para 4 pessoas
+- 10 gazes esterilizadas: 5 de 7,5 cm e 5 de 10 cm. Mais 2 compressas grandes, para sangramento.
+- 2 ataduras, de 7,5 e de 10 cm. 25 curativos prontos. 1 rolo de esparadrapo de pano.
+- 2 bandagens triangulares, que servem de tipoia.
 - Soro fisiológico e sabão.
 - Torniquete comercial, se você treinou como usar.
 # Instrumentos
 - Luvas descartáveis, máscara, tesoura e pinça.
 - Termômetro, lanterna, manta térmica e saco plástico limpo.
+# Para meses sem farmácia
+- Multiplique por 5 a gaze, a atadura, o esparadrapo e a luva. É o que acaba primeiro.
+- Pano de algodão limpo, fervido e seco ao sol substitui gaze para cobrir. Guarde lençol velho para isso.
+- Sabão em barra, muito: limpa ferida e mão melhor que álcool e não vence.
+- Sal e açúcar guardados à parte, para soro caseiro. Seringa grande sem agulha, para lavar ferida.
+- Mosquiteiro, repelente, absorvente, camisinha, óculos reserva, escova de dente.
+- Um caderno: quem tomou o quê, quanto e a que horas.
 # Remédios
 - Os de uso contínuo da família, com receita, e para vários dias.
 - Sais de reidratação, remédio para dor e febre e antialérgico que a família já usa.

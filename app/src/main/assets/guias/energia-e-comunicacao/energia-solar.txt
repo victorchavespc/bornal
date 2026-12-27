@@ -1,0 +1,44 @@
+titulo: Energia solar simples
+resumo: Um painel, um controlador e uma bateria dão luz, rádio e celular para a casa toda.
+palavras: painel solar, placa solar, bateria, controlador de carga, inversor, 12 volts, luz, off-grid, sem rede
+veja: carregar-sem-rede luz lei-na-crise
+consulta: 2026-12-27
+fonte: CRESESB/CEPEL (Eletrobras), Energia solar, princípios e aplicações | https://cresesb.cepel.br/download/tutorial/tutorial_solar_2006.pdf
+fonte: Centro Canadense de Saúde no Trabalho, Carregar bateria | https://www.ccohs.ca/oshanswers/safety_haz/battery-charging.html
+fonte: Bombeiros de Goiás, Segurança em sistemas fotovoltaicos | https://www.bombeiros.go.gov.br/wp-content/uploads/2025/02/NT-44-2025_-_Seguranca_em_sistemas_fotovoltaicos.pdf
+---
+# O que precisa
+- Painel de 50 watts ou mais.
+- Controlador de carga de 12 volts, do tamanho do painel.
+- Bateria de 12 volts. A estacionária dura mais que a de carro.
+- Fio grosso, fusível, lâmpada de LED de 12 volts e tomada USB de 12 volts.
++ Um kit assim, com painel de 53 watts e bateria de 105 ampères-hora, iluminou 492 casas do sertão do Ceará.
+# Ligar
+1. Ligue a bateria ao controlador: vermelho no mais, preto no menos. Ponha um fusível perto da bateria.
+2. Depois ligue o painel ao controlador.
+3. Por último, lâmpada, rádio e USB na saída do controlador.
+4. Para desligar, faça ao contrário: o painel sai primeiro.
++ O controlador evita que a bateria encha demais ou esvazie até estragar. Não ligue painel direto na bateria.
+# Virar o painel
+- Para o norte, um pouco inclinado: é por onde o sol passa ao meio-dia em quase todo o Brasil.
+- Sem sombra nenhuma das 9 às 15 horas. Um galho ou um varal derruba a força do painel inteiro.
+- Deixe um vão embaixo para o ar passar: painel quente rende menos. Limpe com pano úmido.
+# A conta
+1. Painel de 50 watts com 5 horas de sol forte: 250 no papel, perto de 150 na prática.
+2. Encher um celular: de 15 a 20. Dá uns 7 por dia.
+3. Lâmpada de LED de 9 watts por 5 horas: 45.
+4. Some o que quer usar. Passou de 150, corte ou ponha outro painel.
++ A unidade é watt-hora: os watts do aparelho vezes as horas ligado.
+# O que não dá
+- Chuveiro, ferro, micro-ondas e panela elétrica: nem com 10 painéis pequenos.
+- Geladeira só com painéis e baterias grandes.
+# Fazer a bateria durar
+- Use só a metade de cima da carga. Luz do controlador amarela: pare.
+- Nunca a guarde vazia. Lugar fresco, sem sol.
+# Cuidado
+- Bateria de chumbo solta gás que explode: lugar aberto, sem fogo e sem faísca.
+- Ferramenta que encosta nos dois polos queima a mão. Tire anel e relógio.
+- O líquido é ácido: na pele ou no olho, água corrente por 30 minutos.
+# De onde tirar
+- Do que é seu ou combinado com o dono: placa de cerca elétrica, de poço e de telhado; bateria de carro, moto, alarme e nobreak.
+- Não mexa nos fios de telhado com muitas placas: com sol, eles dão choque que mata, mesmo com a chave desligada.

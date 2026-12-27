@@ -1,10 +1,13 @@
 titulo: Rádio
 resumo: O rádio a pilha funciona quando tudo cai. AM vai longe à noite; FM serve para a cidade.
 palavras: AM, FM, PX, radioamador, walkie-talkie, pilha, notícias
-consulta: 2026-12-24
+veja: contato-sem-rede sos-por-satelite bateria-por-dias
+consulta: 2026-12-27
 fonte: Anatel, Rádio do Cidadão | https://www.gov.br/pt-br/servicos/obter-servico-radio-do-cidadao
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
+fonte: Anatel, Resolução 444/2006, canais do Rádio do Cidadão | https://www.normasbrasil.com.br/norma/resolucao-444-2006_103412.html
+fonte: Marinha do Brasil, Socorro no mar | https://www.marinha.mil.br/com5dn/renec
 ---
 # Para ouvir
 - Tenha rádio AM e FM a pilha ou manivela, com pilhas de reserva.
@@ -15,6 +18,16 @@ fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.
 - Rádio portátil de brinquedo ou de passeio: de algumas centenas de metros a poucos quilômetros. Prefira o alto do morro.
 - Rádio do Cidadão, o PX: não paga taxa, mas exige um cadastro simples na Anatel.
 - Radioamador: exige prova e licença. Alcança o mundo e ajuda em desastres.
+# Canais para tentar
+- PX, canal 9: emergência no Brasil inteiro. Canal 19: caminhoneiros na estrada. Canal 11: chamada.
+- Barco, VHF marítimo: canal 16. A Marinha também atende pelo telefone 185.
+- Ninguém respondeu? Tente de novo de outro lugar alto e em outra hora. De noite, o PX vai mais longe.
+# Se a crise durar
+1. Escolha uma pessoa para ouvir em 3 horários fixos: manhã, meio-dia e noite.
+2. Anote num caderno: hora, estação, notícia. Boato só vira notícia quando duas estações dizem o mesmo.
+3. Antena melhor: ligue um fio de alguns metros na antena do rádio e estique no alto, longe da rede elétrica.
+4. Trovoada: solte o fio e fique longe dele.
+5. Pilha rende mais em rádio do que em lanterna. Guarde as melhores para ele.
 # Combine antes
 1. Um canal e um canal reserva.
 2. Horários fixos, como de hora em hora.

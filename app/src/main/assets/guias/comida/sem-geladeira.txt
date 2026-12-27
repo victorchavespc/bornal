@@ -1,10 +1,13 @@
 titulo: Comida sem geladeira
 resumo: Porta fechada: 4 horas na geladeira, 48 no congelador cheio, 24 no meio cheio.
 palavras: faltou luz, freezer, estragou, carne, leite, validade, queda de energia
-veja: charque conservar
-consulta: 2026-12-24
+veja: charque conservar cozinhar-sem-energia galinhas
+consulta: 2026-12-27
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+fonte: Governo dos EUA (FoodSafety.gov), O que salvar e o que jogar fora | https://www.in.gov/localhealth/portercounty/files/Food-Safety-During-Power-Outage-_-FoodSafety.gov.pdf
+fonte: Embrapa, Compra e armazenamento de alimentos | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1122781/1/P-Recomendacoes-para-compras-armazenamento-e-consumo-....pdf
+fonte: Embrapa, Qualidade e segurança no consumo de ovos | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1163736/1/Qualidade-e-seguranca-no-consumo-de-ovos.pdf
 ---
 # Quanto dura com a porta fechada
 - Geladeira: 4 horas.
@@ -14,6 +17,20 @@ fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 2. Coma primeiro o que está na geladeira, depois o do congelador, por fim o seco e enlatado.
 3. Passou de 4 horas: ponha carne, leite e sobras em caixa térmica com gelo.
 4. Congelado que ainda tem cristais de gelo pode voltar ao congelador ou ser cozido.
+# Pode ficar sem frio
+- Manteiga e margarina, queijo duro inteiro, como parmesão e provolone.
+- Pão, bolo sem recheio, fruta e verdura inteiras, fruta seca.
+- Mostarda, ketchup, molho de soja, vinagre, azeitona, picles, geleia e pasta de amendoim.
+# Se a luz não volta
+1. No primeiro dia, cozinhe a carne e coma. O que sobrar vira charque ou conserva com sal.
+2. Compre e cozinhe só o que se come no mesmo dia. Sobra não se guarda: vai para quem está perto.
+3. Mude a base da comida: arroz, feijão, farinha, enlatado, raiz, ovo e verdura da horta.
+4. Troque leite fresco por leite em pó, e prepare só o copo que vai beber.
+# Dura fora da geladeira
+- Muito: batata, cebola, alho e abóbora inteira. Lugar fresco, escuro e com ar passando.
+- Alguns dias ou mais: cenoura, mandioca, batata-doce, cará, repolho, chuchu.
+- Ovo cru com casca: lugar fresco. Não lave antes de guardar: a água abre os poros da casca.
+- Ovo na dúvida: ponha num copo de água. Fresco afunda e deita; velho boia. Boiou, jogue fora.
 # Jogue fora
 - Carne, peixe, ovo, leite, sobras e fruta cortada que ficaram mais de 4 horas sem frio, ou 2 horas fora da geladeira.
 - O que tem cheiro, cor ou textura estranha.

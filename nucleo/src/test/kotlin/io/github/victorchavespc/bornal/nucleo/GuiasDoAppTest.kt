@@ -20,18 +20,18 @@ class GuiasDoAppTest {
         Tema.SEM_SOCORRO to "primeiro-dia-ao-primeiro-ano ficar-ou-sair viajar-a-pe nao-chamar-atencao vigia-e-defesa encontro-com-estranhos " +
             "grupo-e-regras troca buscar-recursos predio-danificado lei-na-crise cabeca-no-lugar ferida-infectada antibiotico-sem-medico " +
             "remedio-vencido remedio-continuo insulina osso-quebrado tiro-e-facada parto-sem-hospital recem-nascido febre-e-tosse " +
-            "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado",
+            "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado bebe-sem-leite parar-de-beber evitar-gravidez",
         Tema.BRASIL to "jararaca cascavel surucucu coral escorpiao aranha lonomia abelhas agua-viva leptospirose dengue chagas barragem enchente " +
             "deslizamento seca-e-calor",
         Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco",
         Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida " +
             "plantar-para-viver guardar-sementes graos-por-meses galinhas caca-e-armadilha abater-e-limpar charque mandioca-brava " +
-            "plantas-do-quintal adubo-de-resto fome-longa",
-        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza",
+            "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo",
+        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
             "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar",
         Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia",
-        Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos",
+        Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel",
         Tema.PESSOAS to "plano-de-familia mochila-de-emergencia criancas idosos-e-pcd animais panico vizinhos seguranca-em-casa boatos-e-golpes " +
             "evacuacao cuidar-de-doente obito-sem-socorro",
     ).mapValues { (_, nomes) -> nomes.split(" ").toSet() }

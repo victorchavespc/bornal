@@ -1,0 +1,37 @@
+titulo: Quando falta a bebida
+resumo: Quem bebe todo dia não pode parar de uma vez: pode convulsionar e morrer. Diminua aos poucos.
+palavras: abstinência, alcoolismo, álcool, tremedeira, cachaça, cerveja, delírio, convulsão, parar de beber, vício
+veja: convulsao cabeca-no-lugar remedio-continuo
+ligar: 192
+consulta: 2026-12-27
+fonte: Hospitais de Sussex (saúde pública britânica), Diminuir a bebida | https://www.uhsussex.nhs.uk/wp-content/uploads/2023/09/How-to-reduce-alcohol-intake.pdf
+fonte: Saúde pública da Escócia, Conselhos para quem bebe muito | https://nhsborders.scot.nhs.uk/media/1002313/Advice-for-heavy-drinkers-.pdf
+fonte: MedlinePlus (governo dos EUA), Abstinência de álcool | https://medlineplus.gov/ency/article/000764.htm
+fonte: Governo britânico, Tratamento do álcool | https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/8-harm-reduction
+---
+# Quem corre risco
+- Bebe todo dia meia garrafa de destilado, uma garrafa e meia de vinho, 3 litros de cerveja ou mais.
+- Bebe logo ao acordar para parar a tremedeira.
+- Já passou mal, viu coisas ou convulsionou ao parar.
+# Quando aparece
+- Começa de 6 a 12 horas depois do último gole. O pior é entre 1 e 3 dias.
+- Tremor, suor, enjoo, dor de cabeça, coração disparado, medo, insônia.
+# Se ainda há bebida
+1. Conte quanto a pessoa bebe por dia. Meça sempre no mesmo copo.
+2. Mantenha essa quantia por 1 semana, espalhada em horas certas.
+3. Corte 10% a cada 4 dias. Comece pelos goles do meio do dia.
+4. Tremeu ou suou: volte à quantia anterior, fique nela 1 semana e corte 10% por semana.
+5. Outra pessoa guarda a garrafa e serve.
++ O corpo se acostumou ao álcool como freio. Sem ele de repente, o cérebro dispara.
+# Se a bebida acabou
+1. Não deixe a pessoa só por 3 dias. Quarto calmo, com luz fraca acesa à noite.
+2. Água, caldo e comida em pouca quantidade, muitas vezes.
+3. Tire do alcance arma, faca, fogo e chave.
+4. Dê vitamina B1 (tiamina), se tiver. Arroz integral, feijão e carne também têm.
+5. Convulsão: deite de lado, afaste o que machuca, nada na boca.
+# Nunca
+- Não troque por álcool de limpeza, de posto ou perfume: cegam e matam.
+- Não dê calmante com bebida: juntos param a respiração.
+# É emergência
+- Convulsão, confusão, febre, vê ou ouve o que não existe, não fica em pé. Ligue 192.
+- Sem socorro e com a pessoa acordada e engolindo bem: volte a dar bebida em goles medidos. A falta total é mais perigosa.

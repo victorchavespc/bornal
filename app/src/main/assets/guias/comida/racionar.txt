@@ -1,11 +1,14 @@
 titulo: Racionar a comida
 resumo: Corte a comida, nunca a água. Uma refeição quente por dia já sustenta.
 palavras: pouca comida, fome, economizar, dividir, calorias
-veja: fome-longa graos-por-meses
-consulta: 2026-12-24
+veja: fome-longa graos-por-meses cozinhar-sem-energia
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: Unicamp, Tabela Brasileira de Composição de Alimentos (TACO) | https://www.nescon.medicina.ufmg.br/biblioteca/imagem/1549.pdf
+fonte: Defesa Civil dos EUA (FEMA) e Cruz Vermelha, Comida e água na emergência | https://henrycounty.in.gov/DocumentCenter/View/295/Food-and-Water-in-an-Emergency-PDF
 ---
 # Faça assim
 1. Conte tudo e divida pelos dias que podem faltar.
@@ -16,6 +19,21 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 # Não corte
 - Bebê, criança, grávida, quem amamenta, idoso e doente.
 - Quem tem diabetes: precisa comer nas horas certas.
+# Uma ração que sustenta
+- Por adulto, por dia, pesado cru: 300 g de arroz, 100 g de feijão, 100 g de farinha, 2 colheres de sopa de óleo e 1 de açúcar.
++ Dá perto de 2.100 calorias, a conta que a ajuda humanitária faz para uma pessoa por dia.
+- Para 4 pessoas por 30 dias: 36 kg de arroz, 12 de feijão, 12 de farinha, 4 litros de óleo, 2 kg de açúcar e 1 pacote de sal.
+- Junte todo dia um verde, uma fruta ou um broto. Só com o seco, a falta de vitamina aparece em semanas.
+# Quanto cortar
+1. Faltam poucos dias: mantenha a ração inteira.
+2. Não vai dar: corte primeiro a porção dos adultos sadios que podem ficar parados.
+3. Adulto sadio e em repouso aguenta bastante tempo com metade da comida de sempre. Trabalhando pesado, não.
+4. Meça sempre com o mesmo copo e anote o que saiu. Reconte toda semana.
+5. Procure comida desde o primeiro dia, e não quando o estoque acabar.
+# O que enche mais por quilo
+- Óleo: 8.840 calorias. Castanha e amendoim: de 5.400 a 6.400. Leite em pó: 4.970.
+- Açúcar, arroz, macarrão, farinha e feijão: de 3.300 a 3.900. Milho em lata: só 980.
++ Se só dá para carregar pouco, leve gordura e grão. Lata é água pesada.
 # Água
 - Beba o que precisa. Se a água for muito pouca, coma menos: a digestão gasta água.
 # Não faça

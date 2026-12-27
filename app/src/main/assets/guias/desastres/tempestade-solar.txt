@@ -1,9 +1,12 @@
 titulo: Tempestade solar
 resumo: Não machuca você no chão, mas pode derrubar luz, GPS e rádio. Aja como em apagão.
 palavras: sol, erupção solar, GPS falhou, satélite, apagão, aurora
-consulta: 2026-12-24
+veja: falta-de-energia primeiro-dia-ao-primeiro-ano norte-pelo-sol
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+fonte: Agência de Oceanos e Atmosfera dos EUA (NOAA), Escala de tempestade solar | https://www.swpc.noaa.gov/noaa-scales-explanation
+fonte: Departamento de Energia dos EUA, Transformadores de grande porte | https://www.energy.gov/sites/prod/files/Large%20Power%20Transformer%20Study%20-%20June%202012_0.pdf
 ---
 # O que pode falhar
 - Energia elétrica, GPS, satélite, internet, rádio e celular, por horas ou dias.
@@ -18,5 +21,13 @@ fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.go
 2. Ligue só em emergência.
 3. Não confie no GPS: compare com o mapa, a bússola e o que você vê.
 4. Ouça o rádio.
+# Escala de aviso
+- Vai de G1 a G5. Até G3, quase ninguém percebe em casa.
+- G5: redes elétricas inteiras podem cair e transformadores podem queimar. GPS ruim por dias, rádio de longa distância mudo por 1 ou 2 dias.
+# Se a luz não volta em dias
+1. Trate como crise longa desde o terceiro dia: água, latrina, comida contada, vizinhos.
++ Transformador grande é feito sob encomenda: fabricar um leva mais de 6 meses e pode passar de 20.
+2. Use o que não depende da rede: rádio a pilha, lanterna, carro, placa solar com bateria.
+3. Anote em papel o que sabe só pelo celular.
 # Não precisa
 - Não é preciso se esconder: o ar e o campo da Terra protegem quem está no chão.

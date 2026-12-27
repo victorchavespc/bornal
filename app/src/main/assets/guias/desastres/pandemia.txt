@@ -1,11 +1,12 @@
 titulo: Pandemia
 resumo: Doente fica em casa e separado. Máscara, mão lavada, janela aberta e vacina.
 palavras: vírus, covid, gripe, epidemia, quarentena, isolamento, máscara
-veja: surto-e-isolamento cuidar-de-doente
-consulta: 2026-12-24
+veja: surto-e-isolamento cuidar-de-doente febre-e-tosse obito-sem-socorro
+consulta: 2026-12-27
 fonte: Defesa Civil Nacional, Doenças infecciosas virais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/doenas_infecciosas_virais.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Pandemia | https://www.ready.gov/pandemic
 fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Faça assim
 1. Lave as mãos com água e sabão por 20 segundos.
@@ -19,6 +20,16 @@ fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-vi
 3. Nos 5 dias seguintes, use máscara perto dos outros.
 # Procure ajuda: 192
 - Falta de ar, dor no peito, lábio roxo, confusão ou sonolência forte.
+# Se o hospital não atende
+1. Um cômodo do doente, janela aberta para fora e porta fechada. Um cuidador só, de máscara.
+2. Conte a respiração 2 vezes por dia, por 1 minuto, e anote com a temperatura.
+3. Água e comida aos poucos, muitas vezes. Quem não bebe piora rápido.
+4. Falta de ar: sentado ou de bruços, e não deitado de costas.
+5. O que sai dele vai em saco fechado. Louça e roupa: água quente e sabão.
+# Quem sai de casa
+- Uma pessoa por família, sempre a mesma, uma vez por semana, com lista.
+- Na volta: sapato na porta, mão lavada, roupa no sabão, compra limpa.
+- Encontro só ao ar livre, com 1 a 2 metros entre um e outro.
 # Em casa
 - Tenha 2 semanas de comida, água, remédio de uso contínuo e sabão. Compre aos poucos.
 - Combine quem cuida das crianças e dos idosos se você adoecer.

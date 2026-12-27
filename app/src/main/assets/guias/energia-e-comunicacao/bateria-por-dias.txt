@@ -1,7 +1,8 @@
 titulo: Bateria por dias
 resumo: Modo avião, tela escura e apagada, e ligue o sinal só de hora em hora.
 palavras: celular, economizar, carga, powerbank, descarregando, modo economia
-consulta: 2026-12-24
+veja: carregar-sem-rede energia-solar contato-sem-rede
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 ---
@@ -11,6 +12,12 @@ fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.g
 3. Baixe o brilho ao mínimo e deixe a tela apagar em 15 segundos.
 4. Ligue a economia de energia máxima do aparelho.
 5. Combine horários: ligue o sinal 5 minutos por hora e mande mensagem de texto.
+# Para durar uma semana
+1. Um celular por família ligado. Os outros desligados de verdade, com metade da carga, no fresco.
+2. Desligado, ele perde pouco em semanas. Em modo avião, perde um tanto todo dia.
+3. Marque três usos por dia, de 5 minutos: notícia, mensagem, guia.
+4. Copie em papel o que consulta sempre: dose, receita, mapa do bairro.
+5. Lanterna, rádio e relógio separados do celular. Ele fica para o que só ele faz.
 # O que mais gasta
 - Tela acesa, procurar sinal onde não há, GPS contínuo, lanterna, vídeo e câmera.
 # Cuide da bateria

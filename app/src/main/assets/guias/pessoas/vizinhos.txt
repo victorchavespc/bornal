@@ -1,11 +1,12 @@
 titulo: Vizinhos
 resumo: Quem chega primeiro é o vizinho. Conheça 5 casas e saiba quem precisa de ajuda.
 palavras: rua, prédio, condomínio, comunidade, ajuda, grupo, mutirão
-veja: grupo-e-regras
-consulta: 2026-12-24
+veja: grupo-e-regras vigia-e-defesa troca surto-e-isolamento
+consulta: 2026-12-27
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Pessoas com deficiência | https://www.ready.gov/people-disabilities
 fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.pr.gov.br/sites/conseg/arquivos_restritos/files/migrados/File/CARTILHA_SEGURANCA_RESIDENCIAL.pdf
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Prepare
 1. Conheça as 5 casas mais perto: nome e telefone.
@@ -18,6 +19,18 @@ fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.
 2. Dividam: feridos, água, comida, crianças, vigia e notícia.
 3. Uma pessoa só liga para o socorro e conta tudo de uma vez.
 4. Juntem comida que vai estragar e cozinhem juntos.
+# Primeira reunião
+1. No primeiro dia, na rua, meia hora, um representante por casa.
+2. Cada um diz o que tem para emprestar e o que falta, sem contar quanto comida guarda.
+3. Façam a lista de quem não aguenta sem ajuda: insulina, oxigênio, bebê, acamado, gestante.
+4. Escolham quem cuida de água, saúde, vigia, criança e notícia.
+5. Marquem a próxima: mesma hora, todo dia.
+# Se durar semanas
+- Cozinha única: gasta menos lenha e mostra que todos comem igual.
+- Um poço, uma latrina boa e um canto de isolamento para a rua, em vez de um por casa.
+- Escola de 2 horas por dia: criança ocupada acalma os adultos.
+- Troca de serviço: conserto por comida, costura por lenha. Anotem.
+- Quem chega de fora: água e comida no portão, 2 semanas dormindo separado antes de entrar.
 # Notícia
 - Um quadro na entrada, com data e hora, vale mais que boato.
 # Cuidado

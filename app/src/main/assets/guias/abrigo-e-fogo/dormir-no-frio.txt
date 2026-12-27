@@ -1,7 +1,8 @@
 titulo: Dormir no frio
 resumo: O chão rouba mais calor que o ar. Forre bem embaixo, vista roupa seca e cubra a cabeça.
 palavras: saco de dormir, cobertor, manta térmica, noite, acampar
-consulta: 2026-12-24
+veja: frio hipotermia fogo abrigo
+consulta: 2026-12-27
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Hipotermia | https://medlineplus.gov/ency/article/000038.htm
@@ -14,6 +15,20 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Hipotermia | https:
 4. Coma e beba algo morno antes de dormir. Nada de álcool: ele esfria o corpo.
 5. Durmam juntos, um encostado no outro.
 6. Fique em espaço pequeno, que esquenta com o corpo.
+# Cama por camadas
+1. Embaixo: papelão, porta, palete ou galhos, para sair do chão molhado.
+2. Folha, capim ou jornal solto por cima, com 30 cm já amassado.
+3. Plástico só embaixo de tudo ou por cima de tudo. Encostado no corpo, molha de suor.
+4. Cobertor dobrado em envelope, com os pés para dentro.
+5. Roupa de amanhã dentro do cobertor, para vestir morna.
+# Aquecer sem fogo por perto
+- Garrafa bem fechada com água quente, dentro de meia, na virilha ou debaixo do braço.
+- Tijolo seco aquecido, enrolado em pano grosso.
+- Acordou com frio: coma algo, mexa braços e pernas deitado, sem suar.
+# Turno do fogo
+- Fogo aceso pede alguém acordado. Troquem de 2 em 2 horas e confiram pés, mãos e fala dos outros.
+# Criança, idoso e doente
+- No meio do grupo, nunca na ponta. Bebê pele com pele, com o rosto livre.
 # Nunca
 - Não durma com fogareiro, carvão ou motor ligado em barraca, carro ou quarto fechado.
 # Se alguém parar de tremer e ficar confuso

@@ -1,10 +1,12 @@
 titulo: Água escondida em casa
 resumo: Aquecedor, canos, gelo e caixa d'água guardam litros. Feche o registro antes que suje.
 palavras: faltou água, boiler, aquecedor, cano, gelo, caixa acoplada, piscina
-consulta: 2026-12-24
+veja: tornar-potavel quanto-guardar chuva
+consulta: 2026-12-27
 fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html
 fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
 fonte: EPA (Agência Ambiental dos EUA), Água em emergências | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+fonte: Defesa Civil dos EUA (FEMA) e Cruz Vermelha, Comida e água na emergência | https://henrycounty.in.gov/DocumentCenter/View/295/Food-and-Water-in-an-Emergency-PDF
 ---
 # Faça assim
 1. Se a rede pode estar contaminada, feche o registro da rua para proteger a água que já está na casa.
@@ -13,5 +15,16 @@ fonte: EPA (Agência Ambiental dos EUA), Água em emergências | https://www.epa
 4. Aquecedor com reservatório: desligue a energia ou o gás, espere esfriar e tire pela torneira de baixo.
 5. Gelo do congelador: derreta em vasilha limpa.
 6. Trate antes de beber, em caso de dúvida.
+# Quanto tem em cada lugar
+- Caixa d'água: olhe dentro e marque o nível com fita. É a sua reserva principal.
+- Prédio: a cisterna fica no térreo ou subsolo. Combine com o síndico tirar com balde, em horário e com lista.
+- Caixa acoplada da privada, nunca o vaso: último caso, sem pedra nem produto dentro, e só depois de ferver.
+- Lata de legume, fruta em calda e água de coco contam como água de beber.
+# Só para limpeza e descarga
+- Piscina, água de chuva suja, aquário, água do ar-condicionado e do degelo da geladeira.
+# Para durar
+1. Uma pessoa cuida do registro e da caixa. Os outros pedem.
+2. Não use máquina de lavar, chuveiro nem descarga. Banho de caneca gasta de 2 a 6 litros.
+3. Marque o gasto do dia na fita. Passou do combinado, corte a limpeza, nunca a bebida.
 # Nunca beba
 - Água do vaso, de radiador de carro ou de sistema de aquecimento.

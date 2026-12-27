@@ -2,7 +2,7 @@ titulo: Pane de internet
 resumo: Sem rede, valem dinheiro vivo, rádio, papel e o que já está no celular.
 palavras: sem sinal, sem rede, pix fora, cartão, ataque, telefone mudo
 veja: primeiro-dia-ao-primeiro-ano contato-sem-rede
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
@@ -19,5 +19,12 @@ fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.go
 - Os guias do Bornal funcionam sem rede.
 - Desligue Wi-Fi e dados para poupar bateria e tente de hora em hora.
 - Desconfie de quem aparecer oferecendo conserto ou pedindo senha.
+# Se durar semanas
+1. Compra: leve dinheiro em nota pequena ou algo para trocar. Anote fiado em caderno, dos dois lados.
+2. Notícia: rádio em 3 horários por dia. Quadro na rua com data, hora e quem disse.
+3. Recado: caderno na igreja, na escola ou no posto de saúde, com nome e para onde foi.
+4. Remédio: leve a caixa e a receita em papel. A farmácia pode não ter o sistema.
+5. Mensageiro: duas pessoas, de dia, caminho combinado e hora de voltar.
++ Sem telefone, a polícia não sabe que você precisa. Combine sinal de apito ou sino com os vizinhos.
 # Antes que aconteça
 - Baixe o mapa da região. Anote em papel os telefones importantes.

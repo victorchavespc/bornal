@@ -1,0 +1,76 @@
+# Arquivo mínimo de propósito: tudo acontece em scripts/ci. Mude os scripts, não este arquivo.
+name: Voz
+on:
+  workflow_dispatch:
+    inputs:
+      quantas:
+        description: 'Quantas frases, para teste (vazio: todas as que faltam, e publica)'
+        required: false
+        default: ''
+      do_zero:
+        description: 'sim: grava tudo de novo'
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: voz
+  cancel-in-progress: false
+env:
+  QUANTAS: ${{ inputs.quantas }}
+  DO_ZERO: ${{ inputs.do_zero }}
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      partes: ${{ steps.dividir.outputs.partes }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - run: scripts/ci/voz.sh preparar
+        id: dividir
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v7
+        with: { name: frases, path: voz-frases/ }
+  gravar:
+    needs: preparar
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: ${{ fromJSON(needs.preparar.outputs.partes) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: frases, path: voz-frases/ }
+      - run: scripts/ci/voz.sh gravar ${{ matrix.parte }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'sons-${{ strategy.job-index }}', path: voz-sons/, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'registro-${{ strategy.job-index }}', path: saida/, if-no-files-found: ignore }
+  montar:
+    needs: [preparar, gravar]
+    # Uma parte que caiu não joga fora as outras: a rodada seguinte grava só o que faltou.
+    if: ${{ !cancelled() && needs.preparar.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'sons-*', path: voz-sons/, merge-multiple: true }
+      - run: scripts/ci/voz.sh montar
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: pacote, path: saida/, if-no-files-found: ignore }

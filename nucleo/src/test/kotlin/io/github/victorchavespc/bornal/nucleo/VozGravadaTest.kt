@@ -54,7 +54,16 @@ class VozGravadaTest {
             g.passos.forEachIndexed { i, passo -> assertTrue("${g.id} $i", Locucao.de("${i + 1}. $passo").all { it.texto in lista }) }
         }
         assertTrue("${frases.maxOf { it.length }}", frases.all { it.isNotBlank() && it.length < 600 })
-        System.getenv("BORNAL_FRASES")?.let { File(it).writeText(frases.joinToString("\n")) }
+        System.getenv("BORNAL_FRASES")?.let { File(it).writeText(frases.joinToString("\n") { f -> "%016x\t%s\t%s".format(VozGravada.chave(f), f, PorExtenso.de(f)) }) }
+        // Quem grava é scripts/voz/gravar.py. Aqui os sons viram o pacote, e o pacote é aberto de volta com todas as frases.
+        System.getenv("BORNAL_SONS")?.let { pasta ->
+            // Frase que nenhuma tentativa acertou fica de fora: o texto dela segue na voz do aparelho.
+            val sons = frases.associateWith { File(pasta, "%016x.ogg".format(VozGravada.chave(it))) }.filterValues { it.exists() }.mapValues { it.value.readBytes() }
+            sons.forEach { (f, som) -> assertTrue(f, som.size > 200 && String(som, 0, 4) == "OggS") }
+            val pronto = File(System.getenv("BORNAL_VOZ")).apply { writeBytes(VozGravada.montar(sons)) }.readBytes()
+            val aberta = VozGravada.abrir(bytes(pronto))
+            sons.forEach { (f, som) -> val onde = aberta.som(f)!!; assertTrue(f, som.contentEquals(pronto.copyOfRange(onde.comeco.toInt(), onde.comeco.toInt() + onde.tamanho))) }
+        }
         println("frases ${frases.size} letras ${frases.sumOf { it.length }} maior ${frases.maxOf { it.length }}")
     }
 }

@@ -1,0 +1,12 @@
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd config.json -
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd special_tokens_map.json -
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd tokenization_voxcpm2.py -
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd tokenizer.json -
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd tokenizer_config.json -
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd audiovae.pth 94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1
+voz openbmb/VoxCPM2 7936080b41163874f38610f46f438e2c0757f9fd model.safetensors f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d
+ouvinte dropbox-dash/faster-whisper-large-v3-turbo 0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf config.json -
+ouvinte dropbox-dash/faster-whisper-large-v3-turbo 0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf preprocessor_config.json -
+ouvinte dropbox-dash/faster-whisper-large-v3-turbo 0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf tokenizer.json -
+ouvinte dropbox-dash/faster-whisper-large-v3-turbo 0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf vocabulary.json -
+ouvinte dropbox-dash/faster-whisper-large-v3-turbo 0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf model.bin e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da

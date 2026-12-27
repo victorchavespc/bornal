@@ -1,0 +1,1 @@
+highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2:attack=8:release=120,asplit=2[a][b];[b]highpass=f=350,chorus=0.8:0.9:14|21|28:0.35|0.3|0.25:0.45|0.7|0.3:0.8|0.6|0.9,aecho=0.9:0.6:23|37:0.25|0.15,volume=0.42[c];[a][c]amix=inputs=2:normalize=0

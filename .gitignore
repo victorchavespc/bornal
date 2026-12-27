@@ -5,6 +5,7 @@ local.properties
 captures/
 .cxx/
 .kotlin/
+__pycache__/
 # editores
 .idea/
 *.iml

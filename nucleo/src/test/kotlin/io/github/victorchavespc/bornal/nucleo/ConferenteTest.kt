@@ -43,6 +43,14 @@ class ConferenteTest {
         corta(Conferente.Motivo.PALAVRA, "Não ponha gelo na picada. [2]")
     }
 
+    /** A frase é a do guia, só o número do trecho veio errado: vale com o número certo. Qualquer palavra mexida continua cortada. */
+    @Test fun corrigeACitacaoDaCopiaExata() {
+        assertEquals(listOf(1), conferente.conferir("Beba água, se estiver bem acordado. [7]").linhas.single().fontes)
+        assertEquals(listOf(6), conferente.conferir("Se o pano encharcar, não tire: ponha outro por cima e continue apertando. [2]").linhas.single().fontes)
+        listOf("Beba água, se estiver acordado. [7]", "Beba água gelada, se estiver bem acordado. [7]", "Beba água, se estiver bem acordado.", "Beba água, se estiver bem acordado. [12]", "Use torniquete. [2]")
+            .forEach { assertFalse(it, conferente.conferir(it).achou) }
+    }
+
     @Test fun cortaOConselhoVirado() {
         corta(Conferente.Motivo.SENTIDO, "Use torniquete. [2]")
         corta(Conferente.Motivo.SENTIDO, "Ponha álcool no local. [2]")

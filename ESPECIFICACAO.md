@@ -139,9 +139,10 @@ Construa neste repositório o Bornal: um app Android nativo de sobrevivência, e
 Desempenho e bateria no S26 Ultra, acessibilidade (leitor de tela, fonte grande, alto contraste), licenças e créditos de todas as fontes, política de privacidade, demais estados do Brasil.
 
 # REGRAS DE CONTEÚDO
-- Saúde e segurança: só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR). Cada guia traz fontes com link, data da consulta e situação da revisão.
+- Saúde e segurança: só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR). Cada guia traz fontes com link e data da consulta.
 - Fontes divergentes: use a brasileira e cite. Sem fonte, não publique o passo.
-- Enquanto um profissional de saúde não revisar, mostre "Conteúdo ainda não revisado por profissional". Gere um PDF dos guias para eu mandar revisar.
+- Mudado pelo usuário em 27/12/2026: não haverá revisão por profissional, então o app não mostra aviso de revisão. No lugar, mostra riscos e responsabilidade, com aceite na primeira abertura.
+- Mudado pelo usuário em 27/12/2026: os guias têm de servir também a um mundo parado por muito tempo, sem governo, hospital, luz, água encanada nem comércio, com informação completa, objetiva e prática.
 - Confirme cada telefone de emergência em fonte oficial.
 
 # PRIVACIDADE E SEGURANÇA

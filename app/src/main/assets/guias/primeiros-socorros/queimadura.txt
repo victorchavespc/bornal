@@ -33,7 +33,7 @@ fonte: Médicos Sem Fronteiras, Queimaduras | https://medicalguidelines.msf.org/
 - Não estoure as bolhas.
 - Não use algodão nem curativo que grude.
 # Se o socorro não vem
-- Meça: a palma da mão da própria pessoa, com os dedos, é 1% do corpo. Passou de 10% na criança ou 15% no adulto, é grave.
+Meça: a palma da mão da própria pessoa, com os dedos, é 1% do corpo. Passou de 10% na criança ou 15% no adulto, é grave.
 1. Dê de beber em goles, o dia todo: água e soro. Queimadura grande seca o corpo por dentro.
 2. Lave com água limpa. Cubra com gaze com vaselina ou folha de bananeira bem lavada, e faixa frouxa.
 3. Mão ou pé: dentro de um saco plástico limpo, mexendo os dedos.

@@ -55,7 +55,9 @@ import io.github.victorchavespc.bornal.ui.TelaMantimento
 import io.github.victorchavespc.bornal.ui.TelaMantimentos
 import io.github.victorchavespc.bornal.ui.TelaMudarFicha
 import io.github.victorchavespc.bornal.ui.TelaPlano
+import io.github.victorchavespc.bornal.ui.TelaAceite
 import io.github.victorchavespc.bornal.ui.TelaPrivacidade
+import io.github.victorchavespc.bornal.ui.TelaRiscos
 import io.github.victorchavespc.bornal.ui.TelaTelefones
 import io.github.victorchavespc.bornal.ui.TemaBornal
 import io.github.victorchavespc.bornal.ui.TextoEnorme
@@ -230,6 +232,32 @@ class PessoalTelasTest {
         mostrar { TelaPrivacidade(partes) {} }
         fotografar("privacidade")
         listOf("GitHub", "Kiwix", "Hugging Face", "Quando o Bornal usa a internet").forEach { aparece(it) }
+    }
+
+    @Test fun riscosEAceite() {
+        val partes = ParteDaPolitica.ler(asset("riscos.md"))
+        var aceitou = false; var socorro = false
+        mostrar { TelaAceite(partes, { aceitou = true }, { socorro = true }) }
+        fotografar("aceite")
+        regra.onNodeWithText("Garantia e responsabilidade").assertDoesNotExist()
+        regra.onNodeWithText("É emergência agora").assertIsDisplayed().performClick(); assertTrue(socorro)
+        regra.onNodeWithText("Ler tudo").performScrollTo().performClick()
+        aparece("Garantia e responsabilidade")
+        regra.onNodeWithText("Entendi e aceito").assertIsDisplayed().performClick(); assertTrue(aceitou)
+    }
+
+    /** Com a letra enorme os dois botões continuam na tela, e o texto rola por trás deles. */
+    @Test fun aceiteComLetraEnorme() {
+        mostrar(Aparencia.SOL_FORTE, fonte = 2f) { TelaAceite(ParteDaPolitica.ler(asset("riscos.md")), {}, {}) }
+        fotografar("aceite-letra-enorme")
+        regra.onNodeWithText("Entendi e aceito").assertIsDisplayed(); regra.onNodeWithText("É emergência agora").assertIsDisplayed()
+        aparece("Quem decide o que fazer é você")
+    }
+
+    @Test fun riscosInteiros() {
+        mostrar { TelaRiscos(ParteDaPolitica.ler(asset("riscos.md"))) {} }
+        fotografar("riscos")
+        listOf("Em resumo", "Garantia e responsabilidade", "Inteligência artificial").forEach { aparece(it) }
     }
 
     @Test fun ferramentas() {

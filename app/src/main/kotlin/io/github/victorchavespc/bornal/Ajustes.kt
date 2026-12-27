@@ -102,6 +102,13 @@ class Ajustes(contexto: Context) {
 
     var idiomaDasFrases by Texto("idioma_das_frases")
 
+    private var guiasGuardados by Texto("guias_salvos")
+
+    /** Os guias que a pessoa salvou, do mais novo ao mais antigo. */
+    var guiasSalvos: List<String>
+        get() = guiasGuardados?.split(' ').orEmpty().filter(String::isNotEmpty)
+        set(valor) { guiasGuardados = valor.joinToString(" ") }
+
     /** Qual texto de riscos a pessoa aceitou; zero se nenhum. */
     var riscosAceitos by Numero("riscos_aceitos")
 

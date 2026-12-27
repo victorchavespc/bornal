@@ -38,6 +38,11 @@
     <string name="parar_leitura">Parar a leitura</string>
     <string name="guia_seguir">Seguir passo a passo</string>
     <string name="guia_veja">Veja também</string>
+    <string name="guia_salvar">Salvar no Início</string>
+    <string name="guia_dessalvar">Tirar do Início</string>
+    <string name="guia_enviar">Enviar este guia</string>
+    <string name="guia_assinatura">Do Bornal, app de sobrevivência sem internet. Fontes:</string>
+    <string name="inicio_salvos">Guias salvos</string>
     <string name="guia_fontes">Fontes</string>
     <string name="guia_consulta">Fontes consultadas em %1$s. Toque para abrir, com internet.</string>
 

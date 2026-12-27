@@ -2,17 +2,34 @@
 <resources>
     <string name="aba_biblioteca">Biblioteca</string>
 
-    <string name="livro_wikipedia">Wikipédia</string>
-    <string name="livro_medicina">Medicina, da Wikipédia</string>
-    <string name="livro_dicionario">Dicionário, do Wikcionário</string>
-    <string name="livro_viagens">Guia de viagem, do Wikivoyage</string>
-    <string name="livro_wikilivros">Wikilivros</string>
-    <string name="livro_consertos">Consertos, do iFixit</string>
-    <string name="livro_classicos">Livros clássicos, do Gutenberg</string>
-    <string name="livro_agua">Água (em inglês)</string>
-    <string name="livro_campo">Medicina de campo (em inglês)</string>
-    <string name="livro_nos">Nós e amarrações (em inglês)</string>
-    <string name="livro_desastre">Depois do desastre (em inglês)</string>
+    <!-- Os livros que o app indica: começo do id | nome | resumo. O do catálogo vem em inglês. -->
+    <string-array name="livros_indicados">
+        <item>wikipedia_pt_all|Wikipédia|A enciclopédia inteira em português.</item>
+        <item>wikipedia_pt_medicine|Medicina, da Wikipédia|Doenças, sintomas, remédios e o corpo humano.</item>
+        <item>wiktionary_pt_all|Dicionário, do Wikcionário|O que as palavras querem dizer, e como se diz em outras línguas.</item>
+        <item>wikivoyage_pt_all|Guia de viagem, do Wikivoyage|Cidades e regiões: como chegar, clima e cuidados.</item>
+        <item>wikibooks_pt_all|Wikilivros|Livros didáticos e manuais escritos em conjunto.</item>
+        <item>ifixit_pt_all|Consertos, do iFixit|Passo a passo, com fotos, para abrir e consertar aparelhos.</item>
+        <item>gutenberg_pt_all|Livros clássicos, do Gutenberg|Romances, poesia e história em domínio público.</item>
+        <item>zimgit-post-disaster_en|Depois do desastre|Biblioteca de manuais para recomeçar depois de um desastre.</item>
+        <item>zimgit-water_en|Água|Manuais de captação e tratamento de água.</item>
+        <item>zimgit-medicine_en|Medicina de campo|Livros de medicina de campo e de emergência.</item>
+        <item>irp.fas.org_en_military-medicine|Medicina militar|Manuais de atendimento longe do hospital, das Forças Armadas dos Estados Unidos.</item>
+        <item>mdwiki_en_all|Enciclopédia médica|Artigos de saúde da MDWiki, com imagens.</item>
+        <item>nhs.uk_en_medicines|Remédios de A a Z|Como cada remédio age, como e quando tomar. Do serviço de saúde britânico.</item>
+        <item>zimgit-food-preparation_en|Comida para reservas|Receitas e modos de preparar e guardar comida.</item>
+        <item>usda-2015_en|Conservas em casa|Guia do governo dos Estados Unidos para fazer conserva em vidro sem risco.</item>
+        <item>gardenology.org_en_all|Horta e plantas|Enciclopédia de plantas e de cultivo.</item>
+        <item>wikivet.net_en_all|Veterinária|Enciclopédia de saúde dos animais.</item>
+        <item>cd3wdproject.org_en_all|900 manuais de vida no campo|Mais de 900 documentos técnicos para viver com pouco.</item>
+        <item>appropedia_en_all|Tecnologia simples|Soluções de baixo custo para água, energia, comida e moradia, da Appropedia.</item>
+        <item>energypedia_en_all|Energia|Energia do sol, do vento, da água e do lixo, da Energypedia.</item>
+        <item>ham.stackexchange.com_en_all|Rádio amador|Perguntas e respostas sobre rádio, antena e alcance.</item>
+        <item>outdoors.stackexchange.com_en_all|Vida ao ar livre|Perguntas e respostas sobre acampar, andar e se virar no mato.</item>
+        <item>zimgit-knots_en|Nós e amarrações|Nós, escadas de corda e pontos, com desenhos.</item>
+        <item>woodworking.stackexchange.com_en_all|Marcenaria|Perguntas e respostas sobre trabalhar a madeira.</item>
+        <item>wikiciv_en_all|Reconstruir do zero|Como refazer as técnicas de uma civilização, uma depois da outra. Da WikiCiv.</item>
+    </string-array>
 
     <string name="variante_completa">Com imagens</string>
     <string name="variante_texto">Só texto</string>
@@ -69,7 +86,9 @@
     <string name="catalogo_sem_internet">Sem internet para ler a lista de livros.</string>
     <string name="catalogo_tentar">Tentar de novo</string>
     <string name="catalogo_procurar">Nome ou assunto</string>
-    <string name="catalogo_ingles">Em inglês</string>
+    <string name="catalogo_essencial">Para sobreviver</string>
+    <string name="catalogo_todos">Todos</string>
+    <string name="catalogo_ingles">Manuais em inglês</string>
     <string name="catalogo_ingles_aviso">Não há versão em português destes.</string>
     <string name="catalogo_portugues">Em português</string>
     <string name="catalogo_nada">Nenhum livro com esse nome.</string>

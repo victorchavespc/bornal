@@ -1,5 +1,7 @@
-Animações refeitas: a tela nova vem inteira por cima da antiga, sem misturar os textos, e acompanha o dedo no gesto de voltar.
-O Bornal limpa sozinho o que deixou de usar: versões antigas de livros, mapas e IA, pedaços de download largados e outros restos. O que você pôs na pasta fica.
-Em Espaço e discos, veja quanto a última limpeza liberou e qual modelo de IA ou mapa talvez já não faça falta.
-Trocar a aparência, em Ajustes, espalha as cores novas a partir do seu toque.
-Seguir um link dentro de um livro fecha a procura da página.
+Assunto novo, "Quando o socorro não vem": 27 guias para viver semanas e meses sem hospital, luz, mercado nem polícia. Ferida infectada, antibiótico, parto, osso quebrado, grupo, vigia, troca, viagem a pé.
+Mais 15 guias de comida, água e abrigo: plantar para viver, guardar semente e grão, galinha, caça, charque, mandioca-brava, poço, filtro de areia, latrina, sabão.
+Em 22 emergências, como infarto, sangramento e picada de cobra, uma parte diz o que fazer se o socorro não vier.
+Embaixo de muitos passos vem o porquê, em letra menor. No fim do guia, os outros guias ligados a ele.
+Riscos e responsabilidade: aparece uma vez, antes de tudo, e fica em Ajustes.
+Salve um guia para ele ficar no Início, ou envie o texto dele a alguém.
+Livros para baixar abre em "Para sobreviver", com manuais práticos de água, medicina de campo, remédios, horta, animais, conserva, energia e rádio.

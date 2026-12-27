@@ -20,6 +20,7 @@ import io.github.victorchavespc.bornal.nucleo.Vitrine
 import io.github.victorchavespc.bornal.nucleo.noCelular
 import io.github.victorchavespc.bornal.nucleo.semRepetir
 import io.github.victorchavespc.bornal.ui.NA_FRENTE
+import io.github.victorchavespc.bornal.ui.PONTO
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.RISCOS
@@ -136,7 +137,9 @@ class PaginasDoFarol(
     private fun riscos() = pagina(contexto.getString(R.string.riscos_titulo), buildString {
         ParteDaPolitica.ler(contexto.assets.open(RISCOS).bufferedReader().use { it.readText() }).forEach { parte ->
             if (parte.titulo.isNotEmpty()) append("<h2>${parte.titulo.html()}</h2>")
-            parte.linhas.forEach { append("<p>${it.html()}</p>") }
+            val (itens, texto) = parte.linhas.partition { it.startsWith(PONTO) }
+            if (itens.isNotEmpty()) append(itens.joinToString("", "<ul>", "</ul>") { "<li>${it.removePrefix(PONTO).html()}</li>" })
+            texto.forEach { append("<p>${it.html()}</p>") }
         }
     })
 

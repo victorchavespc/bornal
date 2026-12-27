@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.2.3 (versionCode 5) saiu em 26/12/2026 às 23:35 UTC, com as animações refeitas (conferidas em câmera lenta nos dois emuladores) e a limpeza do que versões antigas deixam. O S26 do usuário tinha a 0.2.2: falta ele dizer se a 0.2.3 entrou sozinha e se as animações ficaram boas. Já está na `main`, para a próxima versão: só um acerto de teste.
+1. A 0.3.0 (versionCode 6) leva os guias para quando o socorro não vem, riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Depois de publicada, ouvir do usuário se o conteúdo ficou útil e completo e se o aceite apareceu uma vez só. A 0.2.3 entrou sozinha no S26 e as animações melhoraram, segundo ele.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -27,15 +27,15 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Especificação guardada sem o contexto particular da conversa, porque o repositório é público.
 
 - Fontes divergentes nos guias, sempre com a brasileira:
-  - Torniquete não se afrouxa depois de posto (Ministério da Justiça, 2025), contra o manual de Goiás.
-  - Intoxicação: não provocar vômito. AAS no infarto só com ordem do SAMU ou de médico.
+  - Torniquete não se afrouxa depois de posto (Ministério da Justiça, 2025), contra o manual de Goiás. Só na parte "Se o socorro não vem" o guia ensina a trocar por curativo apertado em até 2 horas (Forças Armadas britânicas, 2026).
+  - Intoxicação: não provocar vômito. AAS no infarto só com ordem do SAMU ou de médico; sem ninguém para orientar, 300 mg (NHS).
   - Ferver a água por 5 minutos (Ministério da Saúde e Funasa), contra 1 minuto do CDC.
   - Soro caseiro só com a colher-medida: as receitas de 1 litro divergem entre si.
   - Escorpião com compressa morna e água-viva com compressa fria (Ministério da Saúde), contra água quente.
 - Busca nos guias: primeiros socorros vêm no topo quando o assunto é o do guia, não quando a palavra só aparece solta no texto.
 - Fora dos guias por falta de fonte oficial: como proteger o peito no aperto de multidão, e ligar gerador na tomada (só diz para não ligar).
 - SOCORRO e ficha médica com o celular bloqueado ficam em janela própria (`acesso/SemDesbloquear`), sem caminho para o resto do app. Só aparece a ficha que a pessoa liberou.
-- Telefones de outros países vêm das páginas do governo britânico, que cobre 221 países num só formato. Traduções das frases são próprias e a tela avisa que não foram revisadas.
+- Telefones de outros países vêm das páginas do governo britânico, que cobre 221 países num só formato. Traduções das frases são feitas com IA, e a tela avisa que podem ter erro.
 - Dias de comida: 2.000 kcal por pessoa (Anvisa, IN 75/2020) e energia da tabela TACO (Unicamp). Dias de água: 4 litros por pessoa (CDC e Ready.gov).
 - Barômetro avisa de tempestade com queda de 3,6 hPa ou mais em 3 horas (Met Office), conferida a cada 15 minutos, o mínimo do Android.
 - Créditos e textos das licenças ficam em `app/src/main/assets/licencas`; a tela lê de lá.
@@ -177,7 +177,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Nomes no mapa do céu têm contorno da cor do céu, ficam dentro do horizonte, e Alfa e Beta do Centauro vêm em português.
 - As novidades abrem com três linhas e "Ver mais": a lista desta versão é longa e empurraria os guias para fora da tela.
 - Os passos que se fazem com as mãos trazem uma gravura: 43 desenhos próprios, feitos em `scripts/desenhos/passos.py` (SOCORRO) e `campo.py` (fogo, abrigo, água, orientação e desastres). Tinta cheia é quem ajuda ou o que se faz; tinta clara, quem é socorrido ou o que está em volta. Cada desenho segue a mesma fonte do passo e foi conferido com ela.
-- A gravura é uma linha do próprio guia (`> nome: descrição`), logo abaixo do passo: SOCORRO, guia inteiro, RCP, Farol e o PDF de revisão mostram a mesma. O leitor de tela lê a descrição. O teste reprova desenho sem uso, sem descrição ou citado sem existir.
+- A gravura é uma linha do próprio guia (`> nome: descrição`), logo abaixo do passo: SOCORRO, guia inteiro, RCP, Farol e o PDF mostram a mesma. O leitor de tela lê a descrição. O teste reprova desenho sem uso, sem descrição ou citado sem existir.
 - A gravura é pintada fora da linha da tela e aparece quando fica pronta: um guia pode ter cinco, de alguns milissegundos cada, e a abertura engasgaria. Na RCP, o título fica pequeno para o desenho e a instrução caberem sem rolar.
 - Bebê engasgado ou em RCP: o texto segue o MedlinePlus de 2026, com a base de uma mão no peito no engasgo e, na RCP, quando os dois polegares não afundam o bastante.
 - Animações (0.2.3): a tela nova vem inteira por cima da antiga, que só recua e escurece. Nada esmaece uma na outra: no vídeo do S26, os textos das duas apareciam embolados. As abas andam lado a lado, a barra de baixo vai junto com a tela dela, e SOCORRO já aparece inteiro no primeiro quadro.
@@ -186,6 +186,19 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Substituído só sai com o novo inteiro na pasta. O que ainda funciona, mas talvez sobre (modelo de IA parado, mapa fora da lista), só ganha um aviso em Espaço e discos: quem apaga é a pessoa. Livro que sai do catálogo continua servindo e não é tocado.
 - O preparo da IA para a placa de vídeo fica numa pasta por modelo e por versão do motor: trocado um dos dois, o antigo não serve e pode passar de 1 GB.
 - Na troca de versão, o antigo só sai do índice depois de apagado: se o celular desligar no meio, a limpeza da próxima abertura termina.
+
+- Os 18 manuais em inglês foram escolhidos no catálogo do Kiwix pelo uso sem governo nem mercado, e conferidos em 27/12/2026: 7 com o arquivo baixado e sem internet, 8 na página pública do Kiwix. Os outros 3 (desastre, medicina de campo, nós) são da mesma série do de água. A biblioteca Survivor Library ficou fora: 220 GB.
+- A lista de livros em inglês vem numa consulta só (1,6 MB, a cada 12 horas no máximo) e o app guarda só os indicados: 18 consultas, uma por livro, demoravam mais.
+- Nas telas, os passos vêm antes dos itens. Por isso, o que precisa ser lido antes dos passos é parágrafo, e `Guia.ler` recusa item antes de passo.
+- Sem revisão por profissional, por decisão do usuário (27/12/2026): os revisores são ele e a IA. Saiu o aviso de cada guia, e o app não diz em lugar nenhum que houve revisão.
+- Riscos e responsabilidade em `assets/riscos.md`, texto próprio: aceite na primeira abertura, guardado com a versão do texto (`Ajustes.RISCOS`). SOCORRO, RCP e ficha com o celular bloqueado abrem sem o aceite: ninguém lê contrato com alguém sangrando.
+- Comparação com o Hardtack (27/12/2026) só pelas páginas públicas: o APK dele só sai com convite. A quantidade de guias era parecida; faltavam aqui profundidade para um mundo parado por muito tempo, o porquê de cada passo e o aviso de riscos. Nada de texto, desenho ou código veio de lá.
+- Tema `sem-socorro` e, nos guias de emergência, a parte "Se o socorro não vem", em cartão de destaque: o guia normal continua mandando chamar ajuda, e a parte de quem está sozinho não se confunde com ele.
+- Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
+- `veja:` no guia: até 4 guias que continuam o assunto. O teste recusa ligação para guia que não existe.
+- Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
+- Fontes novas onde as brasileiras param: Cruz Vermelha, Médicos Sem Fronteiras, livro de antibióticos da OMS, Projeto Esfera, Embrapa, FAO, NHS, FDA, FEMA e manuais militares públicos.
+- Fora dos guias por falta de fonte ou por perigo: soltar perna esmagada há horas, armadilha para bicho grande, plantas medicinais, conserto de arma.
 
 ## Fase 0: base
 | Função | Situação |
@@ -206,10 +219,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Copiar tudo (com aviso de FAT32) | parcial: lógica testada; aviso de FAT32 testado no Actions com disco real; falta testar no S26 com disco USB-C |
 | Remover tudo | em andamento: escrito; confirmar no S26 |
 | Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, conferido no S26 (pasta única tão rápida quanto a área interna na busca e no mapa, e 80% dela na IA); falta lá a velocidade da IA |
-| Atualização automática do app | parcial: a troca sozinha passou nos dois emuladores; falta baixar de uma Release de verdade, no S26 |
+| Atualização automática do app | pronto: passou nos dois emuladores, e no S26 a 0.2.3 entrou sozinha a partir da Release |
 | Atualização separada de livros, mapas, rotas e IA | parcial: o Guardião troca livros, mapas, rotas, IA e código sozinho, em Wi-Fi e na tomada, e as telas mostram "Atualizar"; o antigo só sai depois de conferido o novo; testado sem aparelho; falta ver no S26 |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
-| Primeiro APK e segunda versão entrando sozinha | em andamento: a 0.2.2 está instalada no S26 e a 0.2.3 foi publicada; nos emuladores ela entrou sozinha, falta o S26 confirmar |
+| Primeiro APK e segunda versão entrando sozinha | pronto: no S26, a 0.2.3 entrou sozinha por cima da 0.2.2 (dito pelo usuário em 27/12/2026) |
 | Limpeza do que versões antigas deixaram | parcial: sem aparelho, passou com índice adulterado, atalho e queda no meio; o emulador confere na atualização; falta ver no S26 |
 
 ## Fase 1: kit sem baixar nada
@@ -217,18 +230,20 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Início, abas, busca única, atalhos e espaço por tipo | parcial: testado sem aparelho; falta conferir no S26 |
 | SOCORRO: triagem, passo a passo, voz, botão de volume, ligações | parcial: testado sem aparelho; falta conferir voz, volume e ligação no S26 |
-| Gravuras dos passos (RCP, engasgo, torniquete, fogo, abrigo, água e outras) | parcial: 43 desenhos em 37 guias, testados sem aparelho; faltam ver no S26 e a revisão por profissional |
+| Gravuras dos passos (RCP, engasgo, torniquete, fogo, abrigo, água e outras) | parcial: 43 desenhos em 37 guias, testados sem aparelho; falta ver no S26 |
 | Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
-| Guias: primeiros socorros | parcial: 31 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: Brasil | parcial: 16 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: água | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: comida | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: abrigo e fogo | parcial: 9 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: desastres | parcial: 16 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: orientação | parcial: 7 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: energia e comunicação | parcial: 8 guias na tela, com fontes e busca; falta a revisão por profissional |
-| Guias: pessoas | parcial: 12 guias na tela, com fontes e busca; falta a revisão por profissional |
+| Guias: primeiros socorros | pronto: 31 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: quando o socorro não vem | pronto: 27 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
+| Riscos e responsabilidade | parcial: aceite na primeira abertura e texto em Ajustes, no Farol e no projeto; testado sem aparelho; falta ver no S26 |
+| Guias: Brasil | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: água | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: comida | pronto: 19 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: abrigo e fogo | pronto: 11 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: desastres | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: orientação | pronto: 7 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: energia e comunicação | pronto: 8 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: pessoas | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
 | Lanterna, SOS, estrobo e tela como lâmpada | parcial: testado sem aparelho; falta conferir no S26 |
 | Apito | parcial: testado sem aparelho; falta conferir no S26 |
 | Morse por luz, som e leitura por toque | parcial: testado sem aparelho; falta conferir no S26 |
@@ -241,7 +256,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Barômetro, alerta de tempestade e altitude | parcial: testado sem aparelho; falta conferir o sensor e o alerta no S26 |
 | Nível, altura e inclinação | parcial: testado sem aparelho; falta conferir no S26 |
 | Conversor de unidades | parcial: testado sem aparelho; falta conferir no S26 |
-| Frases de emergência em 22 idiomas | parcial: testado sem aparelho; faltam a revisão das traduções e conferir as vozes no S26 |
+| Frases de emergência em 22 idiomas | parcial: testado sem aparelho; falta conferir as vozes no S26 |
 | Ficha médica | parcial: testado sem aparelho; falta conferir no S26 |
 | Plano de família | parcial: testado sem aparelho; falta conferir no S26 |
 | Mantimentos com validade | parcial: testado sem aparelho; falta conferir no S26 |
@@ -256,7 +271,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
 | Download com pausa, retomada e SHA-256 | parcial: testado com servidor de verdade; falta conferir no S26 |
 | Download com o app fechado e a tela apagada | parcial: passou nos dois emuladores, com o app fora dos recentes, a tela apagada e a rede caindo no meio (no Android 17, também em sono profundo); falta conferir no S26 |
-| Catálogo do Kiwix | parcial: testado sem aparelho com o catálogo real; falta conferir no S26 |
+| Catálogo do Kiwix | parcial: abre em "Para sobreviver" (7 livros em português e 18 manuais em inglês, com nome e resumo nossos) e guarda o resto em "Todos"; testado sem aparelho com o catálogo real; falta conferir no S26 |
+| Guia salvo no Início e enviado como texto | parcial: testado sem aparelho e pelo robô; falta conferir no S26 |
 | Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |
 | Busca única em guias, livros, documentos, lugares e código | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
@@ -315,5 +331,5 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Acessibilidade | parcial: toda tela é refeita com a maior letra do Android e conferida (nada cortado, botão sem nome ou palavra quebrada), e o contraste segue a WCAG nas quatro aparências (7 para 1 em Sol forte); falta usar com o TalkBack no S26 |
 | Licenças e créditos | pronto: 26 créditos, a começar pelo próprio Bornal (GPLv3), com as licenças dentro do app; rever a cada fonte ou biblioteca nova |
 | Política de privacidade | pronto: em Ajustes, Privacidade, e na página do projeto; conferida com o que o código guarda e pede à rede |
-| PDF dos guias para revisão profissional | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada; entregue ao usuário, falta a revisão |
+| PDF dos guias para ler e imprimir | pronto: `python3 scripts/guias/pdf.py saida.pdf [tema...]`, com cada linha numerada |
 | Demais estados do Brasil | parcial: ruas, lugares e caminhos dos 27 estados publicados (3,3 GB), com 2266 hospitais com soro conferidos no CNES; 80 ficam no centro da cidade, com aviso na tela; falta conferir no S26 |

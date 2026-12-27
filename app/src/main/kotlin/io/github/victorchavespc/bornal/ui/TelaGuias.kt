@@ -84,9 +84,14 @@ fun TelaGuia(
     guia: Guia, lendo: Boolean?, aoVoltar: () -> Unit, aoLer: () -> Unit, aoLigar: (String) -> Unit,
     aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null, parte: Int? = null,
     veja: List<Guia> = emptyList(), aoAbrirGuia: (Guia) -> Unit = {},
+    /** Nulo onde não se salva nem se envia: com o celular bloqueado. */
+    salvo: Boolean? = null, aoSalvar: () -> Unit = {}, aoEnviar: () -> Unit = {},
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar,
-    acoes = { if (lendo != null) BotaoRedondo(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz, stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta), aoTocar = aoLer) },
+    acoes = {
+        if (salvo != null) BotaoRedondo(if (salvo) R.drawable.ic_marcado else R.drawable.ic_marcador, stringResource(if (salvo) R.string.guia_dessalvar else R.string.guia_salvar), ligado = salvo, aoTocar = aoSalvar)
+        if (lendo != null) BotaoRedondo(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz, stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta), aoTocar = aoLer)
+    },
     // Em emergência, ligar e seguir os passos ficam no polegar, por mais que a pessoa role.
     rodape = guia.ligar?.let { numero ->
         {
@@ -111,6 +116,7 @@ fun TelaGuia(
         Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }
+    if (salvo != null) BotaoContorno(stringResource(R.string.guia_enviar), icone = R.drawable.ic_enviar, aoTocar = aoEnviar)
 }
 
 /** O que não fazer vem num cartão de alerta, e o que fazer sem socorro, num de destaque: quem lê correndo não pode confundir com um passo. */

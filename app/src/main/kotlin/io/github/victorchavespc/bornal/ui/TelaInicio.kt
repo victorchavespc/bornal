@@ -110,6 +110,7 @@ data class DadosInicio(
     val prontidao: Prontidao? = null,
     /** Muda quando livro, documento, código ou mapa entra ou sai: a busca que está na tela se refaz. */
     val oQueHa: Any? = null,
+    val salvos: List<Guia> = emptyList(),
 )
 
 data class AcoesInicio(
@@ -300,6 +301,10 @@ private fun RestoDoKit(dados: DadosInicio, acoes: AcoesInicio) {
     }
     Atalhos(acoes.abrirFerramenta)
     dados.prontidao?.let { CartaoDaProntidao(it) { acoes.abrirFerramenta(Ferramenta.GUARDIAO) } }
+    if (dados.salvos.isNotEmpty()) {
+        Parte(stringResource(R.string.inicio_salvos))
+        Grupo { dados.salvos.forEach { guia -> LinhaDeGuia(guia) { acoes.abrirGuia(guia) } } }
+    }
     Parte(stringResource(R.string.inicio_guias))
     Folhetos(dados.guias, acoes.abrirTema)
     if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)

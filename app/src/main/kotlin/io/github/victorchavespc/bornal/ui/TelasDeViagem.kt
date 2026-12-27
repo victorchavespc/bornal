@@ -71,7 +71,7 @@ fun TelaFrases(idiomas: List<Idioma>, escolhido: String, aoVoltar: () -> Unit, a
                 }
             } }
         }
-        item { NaLargura { Miudo(stringResource(R.string.frases_nao_revisadas)) } }
+        item { NaLargura { Miudo(stringResource(R.string.frases_podem_errar)) } }
     }
 }
 

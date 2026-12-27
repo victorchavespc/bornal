@@ -22,10 +22,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalView
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.LocalBotoesDeVolume
 import io.github.victorchavespc.bornal.nucleo.Comando
 import androidx.navigation.NavGraphBuilder
@@ -76,7 +78,7 @@ fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit,
     tela(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
     tela("${Rota.GUIA}/{guia}?parte={parte}") { entrada ->
         val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@tela
-        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull(), guias()?.ligados(guia).orEmpty(), { abrir(rotaDoGuia(it.id)) }) { abrir("${Rota.PASSOS}/${guia.id}") }
+        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull(), guias()?.ligados(guia).orEmpty(), { abrir(rotaDoGuia(it.id)) }, podeSalvar = sinal) { abrir("${Rota.PASSOS}/${guia.id}") }
     }
 }
 
@@ -212,12 +214,16 @@ fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {
 
 @Composable
 fun LerGuia(
-    guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, seguirPassos: () -> Unit,
+    guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, podeSalvar: Boolean = true,
+    seguirPassos: () -> Unit,
 ) {
     val contexto = LocalContext.current
     val fala = contexto.servicos.fala
     val estado by fala.estado.collectAsStateWithLifecycle()
     val falando by fala.falando.collectAsStateWithLifecycle()
+    val ajustes = contexto.servicos.ajustes
+    val assinatura = stringResource(R.string.guia_assinatura)
+    var salvo by remember(guia.id) { mutableStateOf(guia.id in ajustes.guiasSalvos) }
     DisposableEffect(guia.id) {
         fala.preparar()
         onDispose { fala.calar() }
@@ -227,5 +233,8 @@ fun LerGuia(
         aoLer = { if (falando) fala.calar() else fala.falar(guia.textoCorrido()) },
         aoLigar = contexto::discar, aoSeguirPassos = seguirPassos, aoVerSoro = verSoro,
         aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) }, parte = parte, veja = veja, aoAbrirGuia = abrirGuia,
+        salvo = salvo.takeIf { podeSalvar },
+        aoSalvar = { salvo = !salvo; ajustes.guiasSalvos = (if (salvo) listOf(guia.id) else emptyList()) + (ajustes.guiasSalvos - guia.id) },
+        aoEnviar = { contexto.enviarTexto(guia.paraEnviar(assinatura)) },
     )
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Junta os guias num PDF para a revisão de um profissional.
+"""Junta os guias num PDF para ler, imprimir e corrigir com calma.
 
 Uso: pdf.py saida.pdf [tema...]
 Sem tema, vão todos. Ex.: pdf.py saude.pdf primeiros-socorros brasil agua comida
@@ -12,17 +12,11 @@ import xml.etree.ElementTree as xml
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 GUIAS = RAIZ / "app/src/main/assets/guias"
 DESENHOS = RAIZ / "app/src/main/res/drawable"
-# Na mesma ordem do aplicativo, com o tipo de profissional que faz sentido para cada um.
+# Na mesma ordem do aplicativo.
 TEMAS = [
-    ("primeiros-socorros", "Primeiros socorros", "medicina de emergência, enfermagem ou bombeiro militar"),
-    ("brasil", "Brasil: bichos, doenças e enchentes", "medicina, enfermagem ou vigilância em saúde"),
-    ("agua", "Água", "vigilância sanitária ou saúde pública"),
-    ("comida", "Comida", "nutrição, segurança de alimentos ou vigilância sanitária"),
-    ("abrigo-e-fogo", "Abrigo e fogo", "bombeiro militar ou instrução de sobrevivência"),
-    ("desastres", "Desastres", "defesa civil ou bombeiro militar"),
-    ("orientacao", "Orientação", "instrução de sobrevivência ou busca e salvamento"),
-    ("energia-e-comunicacao", "Energia e comunicação", "eletricista, radioamador ou defesa civil"),
-    ("pessoas", "Pessoas", "psicologia, serviço social ou defesa civil"),
+    ("primeiros-socorros", "Primeiros socorros"), ("sem-socorro", "Quando o socorro não vem"), ("brasil", "Brasil: bichos, doenças e enchentes"),
+    ("agua", "Água"), ("comida", "Comida"), ("abrigo-e-fogo", "Abrigo e fogo"), ("desastres", "Desastres"), ("orientacao", "Orientação"),
+    ("energia-e-comunicacao", "Energia e comunicação"), ("pessoas", "Pessoas"),
 ]
 CROMOS = ["/opt/pw-browsers/chromium", "chromium", "chromium-browser", "google-chrome"]
 e = html.escape
@@ -64,6 +58,8 @@ def linha_do_guia(numero, texto):
         corpo = f"<b>{passo[1]}.</b> {e(passo[2])}"
     elif texto.startswith("- "):
         corpo = f"• {e(texto[2:])}"
+    elif texto.startswith("+ "):
+        corpo = f'<i class="porque">{e(texto[2:])}</i>'
     else:
         corpo = e(texto)
     return f'<div class="linha"><span class="n">{numero}</span><span>{corpo}</span></div>'
@@ -81,15 +77,12 @@ def guia_em_html(numero, guia):
             conta += 1
             partes.append(linha_do_guia(f"{numero}.{conta}", texto))
     fontes = "".join(f'<li>{e(nome.strip())}<br><a href="{e(url.strip())}">{e(url.strip())}</a></li>' for nome, url in (f.split("|") for f in c["fonte"]))
-    revisor = c.get("revisor", [""])[0]
-    situacao = f"Revisado por {e(revisor)}" if revisor else "Ainda não revisado por profissional"
     return f'''<article id="g{numero}"><h3>{numero}. {e(c["titulo"][0])} {ligar}</h3><p class="resumo">{e(c["resumo"][0])}</p>{"".join(partes)}
-<div class="fontes"><b>Fontes, consultadas em {data(c["consulta"][0])}</b><ol>{fontes}</ol></div>
-<div class="parecer"><div>{situacao}. &nbsp; <b>Parecer:</b> &nbsp; ☐ Correto &nbsp;&nbsp; ☐ Corrigir as linhas abaixo &nbsp;&nbsp; ☐ Não publicar</div><div class="risco"></div><div class="risco"></div></div></article>'''
+<div class="fontes"><b>Fontes, consultadas em {data(c["consulta"][0])}</b><ol>{fontes}</ol></div></article>'''
 
 
 ESTILO = '''
-@page { size: A4; margin: 17mm 16mm 18mm; @bottom-left { content: "Bornal, guias para revisão, DATA"; font: 8pt "Liberation Sans"; color: #666 } @bottom-right { content: counter(page) " de " counter(pages); font: 8pt "Liberation Sans"; color: #666 } }
+@page { size: A4; margin: 17mm 16mm 18mm; @bottom-left { content: "Bornal, guias, DATA"; font: 8pt "Liberation Sans"; color: #666 } @bottom-right { content: counter(page) " de " counter(pages); font: 8pt "Liberation Sans"; color: #666 } }
 * { box-sizing: border-box } body { font: 10.5pt/1.42 "Liberation Sans", "DejaVu Sans", sans-serif; color: #1b1b1b; margin: 0 }
 h1 { font-size: 24pt; margin: 0 0 4mm; color: #1d5a40 } h2 { font-size: 17pt; margin: 0 0 1mm; color: #1d5a40; break-before: page }
 h3 { font-size: 13.5pt; margin: 0 0 1mm; break-after: avoid } h4 { font-size: 10.5pt; margin: 3mm 0 1mm; color: #1d5a40; break-after: avoid }
@@ -99,8 +92,7 @@ article { margin: 0 0 9mm; padding-top: 4mm; border-top: 1.2pt solid #1d5a40 } .
 .desenho { display: flex; gap: 4mm; align-items: center; font-size: 9pt; color: #444 } .desenho svg { flex: 0 0 62mm; height: 36.9mm; border: .6pt solid #999; border-radius: 2mm }
 .ligar { font-size: 9pt; background: #b3261e; color: #fff; padding: .6mm 2mm; border-radius: 1mm; white-space: nowrap }
 .fontes { font-size: 8pt; color: #444; margin-top: 3mm; break-inside: avoid } .fontes ol { margin: 1mm 0 0; padding-left: 5mm } a { color: #1d5a40; text-decoration: none; overflow-wrap: anywhere }
-.parecer { font-size: 9pt; border: .8pt solid #999; border-radius: 1mm; padding: 2mm 3mm 4mm; margin-top: 3mm; break-inside: avoid } .risco { border-bottom: .6pt solid #aaa; height: 7mm }
-.quem { color: #555; margin: 0 0 6mm } .campo { display: flex; gap: 3mm; margin: 5mm 0 0; align-items: end } .campo i { flex: 1; border-bottom: .6pt solid #888; height: 5mm }
+.porque { color: #555 }
 .sumario { columns: 3; column-gap: 6mm; font-size: 8.5pt } .sumario div { break-inside: avoid; margin: .4mm 0 } .sumario b { display: block; margin-top: 2.5mm; break-after: avoid; color: #1d5a40 }
 .aviso { border-left: 1.2mm solid #b3261e; padding: 1mm 0 1mm 4mm } table { border-collapse: collapse } td, th { border: .6pt solid #aaa; padding: 1mm 3mm; text-align: left; font-size: 9.5pt }
 '''
@@ -108,10 +100,10 @@ article { margin: 0 0 9mm; padding-top: 4mm; border-top: 1.2pt solid #1d5a40 } .
 
 def montar(temas):
     numero, corpo, sumario, total = 0, [], [], 0
-    for pasta, nome, quem in TEMAS:
+    for pasta, nome in TEMAS:
         if pasta not in temas:
             continue
-        corpo.append(f'<h2>{e(nome)}</h2><p class="quem">Quem pode revisar: {e(quem)}.</p>')
+        corpo.append(f"<h2>{e(nome)}</h2>")
         sumario.append(f"<b>{e(nome)}</b>")
         for arquivo in sorted((GUIAS / pasta).glob("*.txt"), key=lambda a: ler(a)["campos"]["titulo"][0]):
             numero += 1
@@ -120,15 +112,15 @@ def montar(temas):
             sumario.append(f'<div><a href="#g{numero}">{numero}. {e(guia["campos"]["titulo"][0])}</a></div>')
     if "primeiros-socorros" in temas:
         corpo.append(triagem())
+    # O mesmo aviso que abre o aplicativo.
+    resumo = (GUIAS.parent / "riscos.md").read_text(encoding="utf-8").split("## Em resumo\n")[1].split("\n\n")[0]
+    riscos = "<br>".join(e(linha.removeprefix("- ")) for linha in resumo.split("\n"))
     hoje = datetime.date.today().strftime("%d/%m/%Y")
-    capa = f'''<h1>Bornal: guias para revisão</h1><p>Bornal é um aplicativo gratuito de emergência e sobrevivência que funciona sem internet. Este documento traz os {numero} guias dele, como aparecem na tela.</p>
-<p class="aviso"><b>Conteúdo ainda não revisado por profissional.</b> Os textos foram escritos a partir das fontes citadas em cada guia, sem revisão técnica. Não use para treinar nem para atender ninguém antes da revisão.</p>
-<h4>Como revisar</h4><p>Cada linha e cada desenho têm um número, como 12.3. Para corrigir, basta mandar o número e o que mudar, por mensagem mesmo. Não é preciso revisar tudo: pode ser um guia só ou uma parte.</p>
-<p>O que mais ajuda saber: passo errado ou perigoso; ordem errada; algo que falta e pode custar uma vida; frase que um leigo assustado entenderia mal; desenho que ensina errado; fonte vencida ou diretriz mais nova.</p>
-<p>O nome e o registro de quem revisou aparecem no guia, dentro do aplicativo, só com autorização.</p>
-<div class="campo">Nome <i></i></div><div class="campo">Profissão e registro (CRM, Coren, outro) <i></i></div><div class="campo">Guias revisados <i></i></div><div class="campo">Data <i></i> Assinatura <i></i></div><p style="margin-top:6mm">☐ Autorizo mostrar meu nome e registro no aplicativo.</p>
+    capa = f'''<h1>Bornal: guias de emergência e sobrevivência</h1><p>Os {numero} guias do aplicativo Bornal, como aparecem na tela. Papel não precisa de bateria.</p>
+<p class="aviso">{riscos}</p>
+<p>Cada linha e cada desenho têm um número, como 12.3. Para corrigir, basta o número e o que mudar.</p>
 <h2>Lista dos guias</h2><div class="sumario">{"".join(sumario)}</div>'''
-    return f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Bornal: guias para revisão</title><style>{ESTILO.replace("DATA", hoje)}</style><body>{capa}{"".join(corpo)}</body></html>', numero
+    return f'<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Bornal: guias</title><style>{ESTILO.replace("DATA", hoje)}</style><body>{capa}{"".join(corpo)}</body></html>', numero
 
 
 def triagem():

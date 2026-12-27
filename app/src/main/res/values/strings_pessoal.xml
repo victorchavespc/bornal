@@ -93,7 +93,7 @@
     <string name="frases_curto">Frases</string>
     <string name="frases_palavras">tradução idioma inglês espanhol viagem falar estrangeiro</string>
     <string name="frases_idioma">Idioma: %1$s</string>
-    <string name="frases_nao_revisadas">Traduções ainda não revisadas por quem fala cada idioma.</string>
+    <string name="frases_podem_errar">Traduções feitas com inteligência artificial: podem ter erro.</string>
     <string name="frases_sem_voz">Este celular não tem voz de %1$s sem internet. Mostre a frase na tela.</string>
     <string name="frases_falar">Falar</string>
     <string name="frases_mostrar">Mostrar</string>

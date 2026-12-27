@@ -82,7 +82,7 @@ class FarolTest {
         val links = Regex("href='(/[^']*)'").findAll(inicio).map { it.groupValues[1] }.toSet()
         assertTrue(links.size > 10)
         links.forEach { assertEquals(it, 200, pegar(it).first) }
-        servicos.guias.value!!.todos.forEach { guia -> pegar("/guia/${guia.id}").let { (c, texto) -> assertEquals(200, c); assertTrue("não revisado" in texto && guia.fontes.first().endereco.substringBefore('&') in texto) } }
+        servicos.guias.value!!.todos.forEach { guia -> pegar("/guia/${guia.id}").let { (c, texto) -> assertEquals(200, c); assertTrue(guia.id, guia.veja.all { "href='/guia/$it'" in texto } && guia.fontes.first().endereco.substringBefore('&') in texto) } }
         val (_, busca) = pegar("/busca?q=" + URLEncoder.encode("picada de cobra", "UTF-8"))
         assertTrue(busca.indexOf("/guia/") > 0)
         assertTrue("&lt;script&gt;alert(1)" in pegar("/busca?q=" + URLEncoder.encode("<script>alert(1)", "UTF-8")).second)
@@ -92,7 +92,7 @@ class FarolTest {
     /** As páginas ficam em build/telas/farol, para olhar num navegador. */
     @Test fun paginasVestemORoupaDoApp() {
         pegar("/mural", "quem=Ana&texto=" + URLEncoder.encode("Água na praça às 17h.\nTragam galão.", "UTF-8")); pegar("/mural", "texto=" + URLEncoder.encode("A ponte do rio está fechada.", "UTF-8"))
-        val paginas = listOf("/", "/mural", "/escrever", "/instalar", "/nada", "/busca?q=cobra", "/busca?q=xyzw", "/guia/hemorragia", "/guia/parada-cardiaca") + Tema.entries.map { "/tema/${it.pasta}" }
+        val paginas = listOf("/", "/mural", "/escrever", "/instalar", "/nada", "/busca?q=cobra", "/busca?q=xyzw", "/guia/hemorragia", "/guia/parada-cardiaca", "/guia/insulina", "/riscos") + Tema.entries.map { "/tema/${it.pasta}" }
         val destino = File("build/telas/farol").apply { deleteRecursively(); mkdirs() }
         for (caminho in paginas) {
             val (codigo, texto) = pegar(caminho)
@@ -103,6 +103,9 @@ class FarolTest {
             assertTrue(caminho, "<svg" in texto && "<title>" in texto && Regex("<h1>[^<]+</h1>").findAll(texto).count() == 1)
             File(destino, caminho.replace(Regex("[^a-z0-9-]"), "_") + ".html").writeText(texto)
         }
+        // O que fazer sem socorro vem à parte, e o porquê de cada passo, em letra menor.
+        assertTrue(Regex("<section class='sozinho'><h2>Se o socorro não vem</h2>.+</section>").containsMatchIn(pegar("/guia/hemorragia").second)); assertTrue("<small class='porque'>" in pegar("/guia/insulina").second)
+        assertTrue("href='/riscos'" in pegar("/").second)
         // As mesmas gravuras do app, com a descrição para quem não vê a tela.
         val rcp = servicos.guias.value!!.guia("parada-cardiaca")!!
         val figuras = rcp.secoes.flatMap { it.dosPassos.values + it.dosItens.values }

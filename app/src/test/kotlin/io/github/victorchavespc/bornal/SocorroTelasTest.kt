@@ -175,11 +175,33 @@ class SocorroTelasTest {
     }
 
     @Test fun guiaInteiro() {
-        mostrar { TelaGuia(guias.guia("hemorragia")!!, false, {}, {}, {}, {}, {}) }
+        val hemorragia = guias.guia("hemorragia")!!
+        var aberto = ""; var salvou = false; var enviou = false
+        mostrar { TelaGuia(hemorragia, false, {}, {}, {}, {}, {}, veja = guias.ligados(hemorragia), aoAbrirGuia = { aberto = it.id }, salvo = false, aoSalvar = { salvou = true }, aoEnviar = { enviou = true }) }
         fotografar("guia")
-        regra.onNodeWithText("Conteúdo ainda não revisado por profissional.").assertIsDisplayed()
+        regra.onNodeWithContentDescription("Salvar no Início").performClick(); assertTrue(salvou)
+        val sozinho = hemorragia.secoes.single { it.sozinho }
+        regra.onNodeWithText("Se o socorro não vem").performScrollTo()
+        regra.onNodeWithText((sozinho.passos + sozinho.itens).last().comTelefoneInteiro()).performScrollTo().assertIsDisplayed()
+        fotografar("guia-sozinho")
+        regra.onNodeWithText("Veja também").performScrollTo(); regra.onNodeWithText("Ferida infectada", substring = true).performScrollTo().performClick()
+        assertEquals("ferida-infectada", aberto)
+        regra.onNodeWithText("Enviar este guia").performScrollTo().performClick(); assertTrue(enviou)
         regra.onNodeWithText("Fontes").performScrollTo()
         fotografar("guia-fontes")
+    }
+
+    /** Um guia do tema novo, com o porquê embaixo dos passos, nas quatro aparências. */
+    @Test fun guiaSemSocorro() = comExplicacao(Aparencia.AUTOMATICA)
+    @Test fun guiaSemSocorroEscuro() = comExplicacao(Aparencia.ESCURA)
+    @Test fun guiaSemSocorroNoSol() = comExplicacao(Aparencia.SOL_FORTE)
+    @Test fun guiaSemSocorroVermelho() = comExplicacao(Aparencia.VERMELHA)
+
+    private fun comExplicacao(aparencia: Aparencia) {
+        val guia = guias.guia("ferida-infectada")!!
+        mostrar(aparencia) { TelaGuia(guia, false, {}, {}, {}, {}, {}) }
+        fotografar("guia-sem-socorro-${aparencia.name.lowercase()}")
+        regra.onNodeWithText(guia.secoes.flatMap { it.explicaPassos.values }.first().comTelefoneInteiro()).performScrollTo().assertIsDisplayed()
     }
 
     /** Dois passos seguidos com a mesma gravura: no guia inteiro ela aparece uma vez só. */
@@ -209,6 +231,12 @@ class SocorroTelasTest {
     @Test fun guiaNaLuzVermelha() {
         mostrar(Aparencia.VERMELHA) { TelaGuia(guias.guia("sul-pelo-cruzeiro")!!, false, {}, {}, {}, {}, {}) }
         fotografar("guia-vermelha")
+    }
+
+    @Test fun temaSemSocorro() {
+        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.SEM_SOCORRO, guias.doTema(Tema.SEM_SOCORRO), {}, {}) }
+        fotografar("tema-sem-socorro")
+        assertEquals("primeiro-dia-ao-primeiro-ano", guias.doTema(Tema.SEM_SOCORRO).first().id); assertEquals("primeiras-72-horas", guias.doTema(Tema.DESASTRES).first().id)
     }
 
     @Test fun tema() {

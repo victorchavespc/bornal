@@ -115,7 +115,7 @@ class IaTelasTest {
         regra.onNodeWithContentDescription("Abrir a fonte 3").performScrollTo().performClick()
         regra.onAllNodesWithContentDescription("Abrir a fonte 1").onFirst().performScrollTo().performClick()
         assertEquals(listOf("leitor?livro=biblioteca%2Fm.zim&pagina=Jararaca", "arquivo?arquivo=biblioteca%2Fdocumentos%2Fmanual.pdf&dentro=&lugar=12", "guia/jararaca?parte=1"), abertas)
-        aparece("a cada 6 horas"); aparece("2 frases da IA ficaram de fora"); aparece("ainda não revisado por profissional"); aparece("Documento seu, página 12")
+        aparece("a cada 6 horas"); aparece("2 frases da IA ficaram de fora"); naoAparece("revisado"); aparece("Documento seu, página 12")
     }
 
     @Test fun pensandoMostraOGuiaNaHora() {
@@ -135,7 +135,7 @@ class IaTelasTest {
     @Test fun semIaMostraOsTrechos() {
         mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(EstadoDaIa.Descansando(EstadoDaIa.Motivo.BATERIA), respondida.copy(passo = Passo.SEM_IA, resposta = RespostaConferida(emptyList()))), AcoesPerguntar()) }
         fotografar("sem-ia")
-        aparece("Bateria em 15% ou menos"); aparece("O que achei na biblioteca"); aparece("Mantenha a pessoa deitada"); aparece("Primeiro, siga o guia"); aparece("ainda não revisado")
+        aparece("Bateria em 15% ou menos"); aparece("O que achei na biblioteca"); aparece("Mantenha a pessoa deitada"); aparece("Primeiro, siga o guia"); naoAparece("revisado")
     }
 
     /** O trecho de um guia sai como no guia: passo com número, e o que não fazer sem hífen e em cartão de alerta. */

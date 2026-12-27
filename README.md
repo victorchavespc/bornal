@@ -8,5 +8,6 @@ Feito para ser útil numa pane de internet, telefonia ou energia.
 - O que já funciona: [ESTADO.md](ESTADO.md)
 - Licença: [GPLv3](LICENSE)
 - Privacidade: [política completa](app/src/main/assets/privacidade.md)
+- Riscos e responsabilidade: [leia antes de usar](app/src/main/assets/riscos.md)
 
 Sem conta, sem anúncio, sem rastreamento.

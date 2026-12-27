@@ -53,7 +53,10 @@ data class Conversa(
 /** Busca nos guias, livros e documentos, manda os melhores trechos à IA e só deixa passar o que está escrito neles. */
 class Perguntador(
     private val escopo: CoroutineScope, private val guias: StateFlow<GuiasDoApp?>, private val biblioteca: Biblioteca, private val documentos: Documentos,
-    private val ia: Ia, private val pessoais: () -> DadosPessoais,
+    private val ia: Ia,
+    /** Com o Modo Pane ligado, a IA lê também o que fazer se o socorro não vem. */
+    private val semAjuda: () -> Boolean = { false },
+    private val pessoais: () -> DadosPessoais,
 ) {
     private val _conversa = MutableStateFlow<Conversa?>(null)
     /** Continua valendo quando a pessoa sai para ler uma fonte e volta. */
@@ -90,7 +93,7 @@ class Perguntador(
     private suspend fun responder(pergunta: String, mudar: ((Conversa) -> Conversa) -> Unit) {
         val busca = guias.filterNotNull().first().trechos
         val emergencia = busca.emergencia(pergunta)
-        val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta) }
+        val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }
         mudar { it.copy(emergencia = emergencia, trechos = dosGuias) }
         // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia fica de fora.
         val trechos = if (emergencia != null) dosGuias else dosGuias + daBiblioteca(busca, pergunta, (LETRAS_AO_TODO - dosGuias.sumOf { it.inteiro.length }))

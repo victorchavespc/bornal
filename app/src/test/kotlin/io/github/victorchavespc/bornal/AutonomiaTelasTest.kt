@@ -78,7 +78,6 @@ class AutonomiaTelasTest {
         // A etapa que passou fica recolhida, com a conta do que foi feito, e se abre com um toque.
         regra.onNodeWithText("${etapas[0].passos.size} de ${etapas[0].passos.size} passos feitos").performScrollTo().performClick()
         regra.onNodeWithText(etapas[0].passos[0].texto).performScrollTo().assertIsDisplayed()
-        regra.onNodeWithText("Conteúdo ainda não revisado por profissional.").performScrollTo().assertIsDisplayed()
         tocar("Desligar o Modo Pane")
         assertEquals(listOf("${etapas[1].passos[1].texto.take(5)} true", etapas[1].passos[1].guia, "desligar"), pedidos)
     }

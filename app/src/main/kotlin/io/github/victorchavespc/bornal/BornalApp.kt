@@ -108,7 +108,7 @@ class Servicos(app: Application) {
     val documentos by lazy { Documentos(app, biblioteca, arquivos) }
     val modelos by lazy { Modelos(app, armazenamento, ajustes, escopo) }
     val ia by lazy { Ia(app, escopo, armazenamento, modelos, ajustes) }
-    val perguntador by lazy { Perguntador(escopo, guias, biblioteca, documentos, ia) { pessoais } }
+    val perguntador by lazy { Perguntador(escopo, guias, biblioteca, documentos, ia, { pane.estado.value.ligado }) { pessoais } }
     val catalogo by lazy { Catalogo(app) }
     val downloads by lazy { Downloads(app, ajustes, armazenamento) }
     val atualizador by lazy { Atualizador(app, ajustes, presenca) }

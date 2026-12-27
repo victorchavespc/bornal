@@ -27,15 +27,28 @@ class PerguntarTest {
     /** O socorro que não vem completa o guia de emergência: nunca o tira do alto da resposta. */
     @Test fun guiaDeEmergenciaContinuaNoAlto() {
         val soOsDeSempre = BuscaDeTrechos(guias.filter { it.tema != Tema.SEM_SOCORRO })
-        val sumiram = casos.filter { soOsDeSempre.emergencia(it.pergunta) != null && busca.emergencia(it.pergunta) == null }.map { it.pergunta }
+        val sozinhos = guias.filter { it.tema == Tema.SEM_SOCORRO }.map { it.id }.toSet()
+        val sumiram = casos.filter { it.guias.none(sozinhos::contains) && soOsDeSempre.emergencia(it.pergunta)?.id in it.guias && busca.emergencia(it.pergunta) == null }.map { it.pergunta }
         assertEquals(emptyList<String>(), sumiram)
         val perguntas = mapOf(
             "Levei um tiro na perna e está jorrando sangue" to "hemorragia", "Minha mulher está em trabalho de parto" to "parto",
-            "Não tem hospital e ele quebrou a perna" to "fratura", "Acabou a insulina e ele está desmaiando com suor frio" to "hipoglicemia",
+            "Não tem hospital e ele quebrou a perna" to "fratura", "Bateram na cabeça dele com um pau" to "cabeca-e-coluna", "Acabou a insulina e ele está desmaiando com suor frio" to "hipoglicemia",
         )
         perguntas.forEach { (pergunta, guia) ->
             assertEquals(pergunta, guia, busca.emergencia(pergunta)?.id)
             assertEquals("$pergunta: a IA lê primeiro o de emergência", guia, (busca.trechosDosGuias(pergunta).first().de as Procedencia.DeGuia).guia)
         }
+        assertEquals("quem bate na porta não bateu a cabeça", null, busca.emergencia("Estranhos bateram na porta pedindo ajuda, abro?"))
+    }
+
+    /** Com socorro, a resposta manda chamar. A parte de quem está só entra quando a pessoa conta que está, com o Modo Pane, ou quando só ela responde. */
+    @Test fun oQueFazerSemSocorroSoEntraQuandoNaoHaSocorro() {
+        fun leva(pergunta: String, semAjuda: Boolean? = null) =
+            (if (semAjuda == null) busca.trechosDosGuias(pergunta) else busca.trechosDosGuias(pergunta, semAjuda)).any { "Se o socorro não vem" in it.titulo }
+        assertEquals(false, leva("Dor forte no peito que vai para o braço esquerdo"))
+        assertEquals(true, leva("Dor forte no peito que vai para o braço esquerdo", semAjuda = true))
+        listOf("Dor forte no peito e não tem hospital", "Infarto sem socorro", "Queimou a perna e a ambulância não vem", "Quebrou a perna, estamos isolados").forEach { assertEquals(it, true, leva(it)) }
+        listOf("Não tenho gaze, ele cortou a mão", "Meu pai não tem dor, mas a boca entortou", "Onde fica o hospital com soro para cobra?").forEach { assertEquals(it, false, BuscaDeTrechos.dizQueEstaSo(it)) }
+        assertEquals("só ela diz quanto dura o torniquete", true, leva("Quantas horas o torniquete pode ficar apertado?"))
     }
 }

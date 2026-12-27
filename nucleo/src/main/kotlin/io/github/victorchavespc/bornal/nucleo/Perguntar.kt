@@ -98,11 +98,18 @@ class BuscaDeTrechos(guias: List<Guia>) {
     }
 
     /** O guia fixo que vem antes de qualquer resposta da IA. Os do socorro que não vem completam o de emergência, nunca tomam o lugar dele. */
-    fun emergencia(pergunta: String): Guia? =
-        guias(pergunta).firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 }?.guia
+    fun emergencia(pergunta: String): Guia? {
+        val achados = guias(pergunta)
+        val melhor = achados.firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 } ?: return null
+        // "Bateram na porta" lembra "bateu a cabeça", mas o guia de estranhos diz muito mais sobre a pergunta.
+        return melhor.guia.takeIf { achados.first().nota < melhor.nota * MUITO_MAIS }
+    }
 
-    /** O melhor guia vai inteiro, com o que fazer e o que não fazer. Dos seguintes, só as partes que tratam da pergunta. */
-    fun trechosDosGuias(pergunta: String, limite: Int = LETRAS_DOS_GUIAS): List<Passagem> {
+    /**
+     * O melhor guia vai inteiro, com o que fazer e o que não fazer. Dos seguintes, só as partes que tratam da pergunta.
+     * A parte "Se o socorro não vem" entra com [semAjuda], ou quando fala da pergunta mais que todas as outras: lida sempre, ela tirava o 192 da resposta.
+     */
+    fun trechosDosGuias(pergunta: String, semAjuda: Boolean = dizQueEstaSo(pergunta), limite: Int = LETRAS_DOS_GUIAS): List<Passagem> {
         val urgente = emergencia(pergunta)
         val achados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }
             .sortedWith(compareByDescending<Achado> { it.guia === urgente }.thenByDescending { if (it.noAssunto) it.nota * 1.5 else it.nota })
@@ -112,6 +119,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         for (achado in achados.filter { it.nota >= melhor.nota * if (it.noAssunto) 0.35 else 0.6 }.take(3)) {
             val ficha = fichas.first { it.guia === achado.guia }
             achado.guia.secoes.forEachIndexed { i, secao ->
+                if (secao.sozinho && !semAjuda && quanto(secao, termos) <= achado.guia.secoes.filter { it !== secao }.maxOf { quanto(it, termos) }) return@forEachIndexed
                 val essencial = achado.guia.emergencia && i < 2
                 if (achado !== melhor && !essencial && ficha.secoes[i].none { it in termos }) return@forEachIndexed
                 val trecho = Passagem(Procedencia.DeGuia(achado.guia.id, i), "${achado.guia.titulo}: ${secao.titulo}", secao.emTexto())
@@ -121,6 +129,8 @@ class BuscaDeTrechos(guias: List<Guia>) {
         }
         return escolhidos
     }
+
+    private fun quanto(secao: Secao, termos: Set<String>): Double = Termos.de(secao.titulo + " " + secao.emTexto()).sumOf { if (it in termos) peso(it) else 0.0 }
 
     /** Das páginas que a busca do livro trouxe, os parágrafos que tratam mesmo do que foi perguntado. */
     fun trechosDasPaginas(pergunta: String, paginas: List<Passagem>, maximo: Int): List<Passagem> {
@@ -133,6 +143,16 @@ class BuscaDeTrechos(guias: List<Guia>) {
     }
 
     companion object {
+        private const val MUITO_MAIS = 1.8
+        private val SEM_AJUDA = Regex(
+            "\\bsem (nenhum |nenhuma )?(hospital|socorro|medico|samu|ajuda|ambulancia|bombeiros?|atendimento|resgate|posto)\\b|" +
+                "\\b(nao|nem) (ha|tem|temos|existe|vem|chega|atende|funciona).{0,20}\\b(hospital|socorro|medico|samu|ajuda|ambulancia|resgate|ninguem)\\b|" +
+                "\\b(hospital|socorro|medico|samu|ajuda|ambulancia|resgate)\\b.{0,20}\\b(nao|nunca) (vem|chega|atende|funciona|existe)|\\bisolad|\\bninguem (vem|atende|chega)|\\blonge d[eoa]",
+        )
+
+        /** A pergunta conta que não há socorro? */
+        fun dizQueEstaSo(pergunta: String): Boolean = SEM_AJUDA.containsMatchIn(pergunta.semAcento())
+
         const val LETRAS_DOS_GUIAS = 6_500
         private const val LETRAS_DO_PEDACO = 700
 

@@ -37,7 +37,7 @@ data class Pacote(
 object CatalogoKiwix {
     const val ENDERECO = "https://opds.library.kiwix.org/catalog/v2/entries"
     fun emPortugues() = "$ENDERECO?lang=por&count=1000"
-    fun porNome(nome: String) = "$ENDERECO?name=$nome&count=5"
+    fun emIngles() = "$ENDERECO?lang=eng&count=5000"
 
     fun ler(entrada: InputStream): List<Pacote> {
         val fabrica = SAXParserFactory.newInstance().apply { isNamespaceAware = true }
@@ -100,8 +100,12 @@ object Kit {
         listOf("gutenberg_pt_all"),
     )
 
-    /** Em inglês: oferecidos à parte, nunca escolhidos sozinhos. */
-    val EM_INGLES = listOf("zimgit-water_en", "zimgit-medicine_en", "zimgit-knots_en", "zimgit-post-disaster_en")
+    /** Manuais práticos que não existem em português, do mais urgente ao mais demorado: oferecidos à parte, nunca escolhidos sozinhos. */
+    val MANUAIS = listOf(
+        "zimgit-post-disaster_en", "zimgit-water_en", "zimgit-medicine_en", "irp.fas.org_en_military-medicine", "mdwiki_en_all/maxi", "nhs.uk_en_medicines",
+        "zimgit-food-preparation_en", "usda-2015_en", "gardenology.org_en_all/full", "wikivet.net_en_all/maxi", "cd3wdproject.org_en_all", "appropedia_en_all/maxi",
+        "energypedia_en_all/nopic", "ham.stackexchange.com_en_all", "outdoors.stackexchange.com_en_all", "zimgit-knots_en", "woodworking.stackexchange.com_en_all", "wikiciv_en_all/maxi",
+    )
 
     /** [mapas]: o que falta dos mapas escolhidos, sempre junto. Vêm logo depois da enciclopédia de medicina: onde há água, hospital e caminho vale mais que o resto. */
     fun montar(disponiveis: List<Pacote>, espaco: Long, mapas: List<Pacote> = emptyList()): List<Pacote> {

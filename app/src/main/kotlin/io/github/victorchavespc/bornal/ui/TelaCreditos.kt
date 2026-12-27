@@ -51,7 +51,7 @@ fun UsarCreditos(aoVoltar: () -> Unit) {
     TelaLista(titulo = stringResource(R.string.creditos_licenca), aoVoltar = { licenca = null }) { items(paragrafos) { NaLargura { Text(it) } } }
 }
 
-private const val PONTO = "• "
+internal const val PONTO = "• "
 
 /** Uma parte da política de privacidade. O mesmo arquivo é lido na página do projeto, por isso está em Markdown. */
 data class ParteDaPolitica(val titulo: String, val linhas: List<String>) {

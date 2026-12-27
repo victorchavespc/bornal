@@ -58,12 +58,18 @@ class GuiaTest {
         assertEquals(listOf(false, false, true), guia.secoes.map { it.sozinho })
     }
 
+    @Test fun textoParaEnviarLevaTudoEAsFontes() {
+        val texto = ler(modelo.replace("- Item.", "- Item.\n+ Vinte minutos.")).paraEnviar("Do Bornal")
+        assertEquals("Título de prova\nResumo.\n\nFaça agora\n1. Primeiro.\n2. Segundo.\n\nNão faça\n- Item. Vinte minutos.\n\nSaiba mais\nTexto.\n\nDo Bornal\nMinistério da Saúde: https://www.gov.br/saude", texto)
+    }
+
     @Test fun recusaGuiaMalformado() {
         listOf(
             modelo.lines().filterNot { it.startsWith("fonte") }.joinToString("\n"),
             modelo.replace("https://", "http://"),
             modelo.replace("2026-12-24", "ontem"),
             modelo.replace("2. Segundo", "3. Segundo"),
+            modelo.replace("1. Primeiro.", "- Antes do passo.\n1. Primeiro."),
             modelo.replace("---", ""),
             modelo.replace("- Item.", ""),
             modelo.replace("resumo", "sumario"),

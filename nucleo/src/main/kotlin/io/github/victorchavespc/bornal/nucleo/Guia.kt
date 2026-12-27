@@ -68,6 +68,19 @@ data class Guia(
         }
     }
 
+    /** O guia inteiro para mandar por mensagem, com as fontes, para quem recebe poder conferir. */
+    fun paraEnviar(assinatura: String): String = buildString {
+        appendLine(titulo); appendLine(resumo)
+        secoes.forEach { s ->
+            appendLine(); appendLine(s.titulo)
+            s.texto.forEach(::appendLine)
+            s.passos.indices.forEach { appendLine("${it + 1}. ${s.passoInteiro(it)}") }
+            s.itens.indices.forEach { appendLine("- ${s.itemInteiro(it)}") }
+        }
+        appendLine(); appendLine(assinatura)
+        fontes.forEach { appendLine("${it.nome}: ${it.endereco}") }
+    }.trim()
+
     companion object {
         private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
 
@@ -127,6 +140,8 @@ data class Guia(
                     titulo == null -> erro("texto antes da primeira seção: $linha")
                     passo != null -> {
                         if (passo.groupValues[1].toInt() != passos.size + 1) erro("numeração errada: $linha")
+                        // As telas mostram os passos antes dos itens: o que vem antes deles é parágrafo.
+                        if (itens.isNotEmpty()) erro("item antes do passo: $linha")
                         passos += passo.groupValues[2]; vaga = Vaga(dosPassos, explicaPassos, passos.lastIndex)
                     }
                     linha.startsWith("- ") -> { itens += linha.drop(2); vaga = Vaga(dosItens, explicaItens, itens.lastIndex) }

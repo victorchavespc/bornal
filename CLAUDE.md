@@ -25,10 +25,12 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Nunca ponha rastreamento, anúncio ou conta. Rede só em download, atualização e no que o usuário ligar.
 
 ## Conteúdo de saúde e segurança
-- Só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR).
-- Cada guia traz fontes com link, data da consulta e situação da revisão. Fontes divergentes: use a brasileira e cite.
+- Só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR; onde elas param, Cruz Vermelha, Médicos Sem Fronteiras, Projeto Esfera, Embrapa, FAO e órgãos de governo de outros países).
+- Cada guia traz fontes com link e data da consulta. Fontes divergentes: use a brasileira e cite.
 - Sem fonte, não publique o passo. Confirme cada telefone de emergência em fonte oficial.
-- Enquanto um profissional não revisar: "Conteúdo ainda não revisado por profissional".
+- Não haverá revisão por profissional: os revisores são o usuário e a IA. O app não diz que houve, e o texto de `riscos.md` deixa isso claro. Mudou `riscos.md` no que importa? Aumente `Ajustes.RISCOS`: o app pede o aceite de novo.
+- Guia serve a dois mundos: com socorro (chame, faça até chegar) e sem ele (seção "Se o socorro não vem" e tema `sem-socorro`). Passo curto, com número e medida; o porquê vai na linha `+`.
+- Sem instrução de arma, explosivo ou armadilha para gente.
 
 ## Técnica
 - Versões fixas em `gradle/libs.versions.toml`. minSdk 35 (Android 15), targetSdk 37, compileSdk 37.2.

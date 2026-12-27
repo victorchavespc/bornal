@@ -73,6 +73,10 @@ class PercorreTelas {
         tocar("Ajustes")
         ver("/storage/emulated/0/Bornal")
         fotografar("06-ajustes")
+        tocar("Riscos e responsabilidade")
+        ver("Garantia e responsabilidade")
+        fotografar("06-riscos")
+        voltar()
         tocar("Copiar tudo")
         ver("Conecte o pendrive")
         fotografar("07-copiar")
@@ -172,6 +176,20 @@ class AbreAssunto {
         val depois = corAoLado("Abrigo e fogo")
         assertTrue("o cartão não voltou ao lugar: era ${Integer.toHexString(papel)}, veio ${Integer.toHexString(depois)}", depois.parece(papel))
         fotografar("24-de-volta")
+
+        // Guia salvo aparece no Início, abre dali e sai de lá quando a pessoa tira.
+        tocar("Abrigo e fogo")
+        tocar("Fazer fogo")
+        tocar("Salvar no Início")
+        voltar()
+        voltar()
+        ver("Guias salvos")
+        fotografar("25-guias-salvos")
+        tocar("Fazer fogo")
+        tocar("Tirar do Início")
+        voltar()
+        verInicio()
+        assertFalse("o guia tirado continuou no Início", haNaTela("Guias salvos"))
     }
 }
 

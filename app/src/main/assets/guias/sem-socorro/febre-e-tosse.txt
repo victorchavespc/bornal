@@ -16,12 +16,12 @@ fonte: OMS, livro AWaRe de antibióticos | https://www.who.int/publications/i/it
 - De 1 a 5 anos: mais de 40.
 - Acima de 5 anos e adulto: mais de 30.
 # Resfriado ou gripe
-- Respira normal, nariz escorre, corpo dói. Passa em dias. Antibiótico não adianta.
+Respira normal, nariz escorre, corpo dói. Passa em dias. Antibiótico não adianta.
 1. Repouso, água, comida leve, nariz lavado com água fervida e sal.
 2. Febre: tire a roupa grossa e dê paracetamol. Nada de pano molhado no corpo. Adulto, de 500 mg a 1 g a cada 6 horas, no máximo 4 g por dia.
 3. Conte a respiração de novo de manhã e à noite.
 # Parece pneumonia
-- Tosse com febre e respiração rápida, ou dor no peito ao puxar o ar.
+Tosse com febre e respiração rápida, ou dor no peito ao puxar o ar.
 1. Separe um cômodo com janela aberta.
 2. Sentado ou meio sentado. Vire de lado várias vezes por dia. Água em goles.
 3. Sem médico nenhum: veja o guia de antibiótico sem médico.

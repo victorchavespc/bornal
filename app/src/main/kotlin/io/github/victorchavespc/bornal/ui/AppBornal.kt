@@ -306,6 +306,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             pane = pane,
             prontidao = remember(preparacao) { preparacao?.nota() },
             oQueHa = listOf(acervo, lidos, mapas),
+            salvos = remember(guias) { servicos.ajustes.guiasSalvos.mapNotNull { guias?.guia(it) } },
         ),
         AcoesInicio(
             socorro = { abrir(Rota.SOCORRO) },

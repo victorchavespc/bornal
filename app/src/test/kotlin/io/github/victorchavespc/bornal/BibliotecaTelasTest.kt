@@ -14,9 +14,11 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.biblioteca.Baixa
+import io.github.victorchavespc.bornal.biblioteca.Catalogo
 import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
 import io.github.victorchavespc.bornal.biblioteca.Guardando
 import io.github.victorchavespc.bornal.biblioteca.Livro
@@ -25,6 +27,7 @@ import io.github.victorchavespc.bornal.nucleo.EstadoNoMapa
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.Faxina
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.Kit
 import io.github.victorchavespc.bornal.nucleo.LinhaAchada
 import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
 import io.github.victorchavespc.bornal.nucleo.Lugar
@@ -50,6 +53,7 @@ import io.github.victorchavespc.bornal.ui.TelaLivro
 import io.github.victorchavespc.bornal.ui.TelaTexto
 import io.github.victorchavespc.bornal.ui.TelaZip
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -73,7 +77,7 @@ class BibliotecaTelasTest {
     private val medicinaLeve = pacote("wikipedia_pt_medicine/nopic", "Medicina, da Wikipédia", 122_000_000)
     private val wikipedia = pacote("wikipedia_pt_all/nopic", "Wikipédia", 7_072_000_000)
     private val viagens = pacote("wikivoyage_pt_all/maxi", "Guia de viagem, do Wikivoyage", 56_000_000)
-    private val nos = pacote("zimgit-knots_en", "Nós e amarrações (em inglês)", 28_000_000, "eng")
+    private val nos = pacote("zimgit-knots_en", "Nós e amarrações", 28_000_000, "eng")
     private val catalogo = EstadoCatalogo.Pronto(listOf(medicina, medicinaLeve, wikipedia, viagens, nos), 1_766_600_000_000)
     private val livro = Livro("biblioteca/m.zim", "Medicina, da Wikipédia", "2026-05", 294_411_815, "wikipedia_pt_medicine/maxi")
 
@@ -110,7 +114,7 @@ class BibliotecaTelasTest {
         regra.onNodeWithText("Manter").performClick()
         regra.onNode(isDialog()).assertDoesNotExist(); assertEquals(emptyList<String>(), pedidos)
         // Sem nada guardado, a pergunta não fala em apagar.
-        for ((ordem, nome) in listOf(1 to "Guia de viagem, do Wikivoyage", 2 to "Nós e amarrações (em inglês)")) {
+        for ((ordem, nome) in listOf(1 to "Guia de viagem, do Wikivoyage", 2 to "Nós e amarrações")) {
             tocar(ordem)
             regra.onNodeWithText("$nome sai da lista de downloads.").assertExists(); regra.onNodeWithText("será apagado", substring = true).assertDoesNotExist()
             regra.onNode(hasText("Desistir") and aviso).performClick()
@@ -151,8 +155,26 @@ class BibliotecaTelasTest {
         val pedidos = mutableListOf<String>()
         mostrar("catalogo") { TelaCatalogo(catalogo, setOf(medicina.id), setOf(viagens.id), {}, {}) { pedidos += it.id } }
         regra.onNode(hasSetTextAction()).performTextInput("nos amarracoes")
-        regra.onNodeWithContentDescription("Baixar Nós e amarrações (em inglês)").performClick()
+        regra.onNodeWithContentDescription("Baixar Nós e amarrações").performClick()
         assertEquals(listOf("zimgit-knots_en"), pedidos)
+    }
+
+    /** Futebol e palestra ficam em "Todos": o que aparece primeiro é o que ajuda a sobreviver. */
+    @Test fun catalogoAbreNoQueAjudaASobreviver() {
+        val futebol = pacote("wikipedia_pt_football/maxi", "Futebol", 400_000_000)
+        mostrar("catalogo-escuro", Aparencia.ESCURA) { TelaCatalogo(catalogo.copy(pacotes = catalogo.pacotes + futebol), emptySet(), emptySet(), {}, {}) {} }
+        regra.onNodeWithText("Medicina, da Wikipédia").assertExists(); regra.onNodeWithText("Manuais em inglês").assertExists(); regra.onNodeWithText("Nós e amarrações").assertExists()
+        regra.onNodeWithText("Futebol").assertDoesNotExist()
+        regra.onNodeWithText("Todos").performClick()
+        regra.onNodeWithText("Futebol").assertExists()
+    }
+
+    /** Todo livro que o app indica tem nome e resumo em português, curtos. */
+    @Test fun livrosIndicadosTemNomeEResumo() {
+        val nomes = Catalogo.indicados(ApplicationProvider.getApplicationContext())
+        Kit.MANUAIS.forEach { id -> assertTrue(id, id.substringBefore('/') in nomes) }
+        assertEquals(Kit.MANUAIS.size + 7, nomes.size)
+        nomes.forEach { (id, livro) -> assertTrue(id, livro.first.length in 4..32 && livro.second.length in 20..90 && livro.second.endsWith(".")) }
     }
 
     @Test fun frenteDoLivro() {

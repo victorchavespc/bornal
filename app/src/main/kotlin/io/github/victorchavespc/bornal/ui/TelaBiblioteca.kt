@@ -245,14 +245,15 @@ private fun ItemDoKit(nome: String, detalhe: String, @DrawableRes icone: Int, pa
 @Composable
 fun TelaCatalogo(estado: EstadoCatalogo, naPasta: Set<String>, naFila: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, aoBaixar: (Pacote) -> Unit) {
     var consulta by rememberSaveable { mutableStateOf("") }
-    var emIngles by rememberSaveable { mutableStateOf(false) }
+    var todos by rememberSaveable { mutableStateOf(false) }
     val pronto = estado as? EstadoCatalogo.Pronto
+    // Os do kit vêm primeiro; o resto, em ordem de nome. Os manuais em inglês seguem a ordem deles.
+    val doKit = remember(pronto) { pronto?.let { Kit.montar(it.pacotes, Long.MAX_VALUE) }.orEmpty() }
     val (portugues, ingles) = remember(pronto, consulta) {
         val termos = consulta.semAcento().split(' ').filter { it.isNotBlank() }
-        // Os do kit vêm primeiro; o resto, em ordem de nome.
-        val preferidos = pronto?.let { Kit.montar(it.pacotes, Long.MAX_VALUE) }.orEmpty().withIndex().associate { it.value.id to it.index }
+        val lugar = (doKit.map { it.id } + Kit.MANUAIS).withIndex().associate { it.value to it.index }
         pronto?.pacotes.orEmpty().filter { p -> val texto = "${p.nome} ${p.resumo} ${p.id}".semAcento(); termos.all { it in texto } }
-            .sortedWith(compareBy({ preferidos[it.id] ?: Int.MAX_VALUE }, { it.nome.semAcento() }, { it.tamanho }))
+            .sortedWith(compareBy({ lugar[it.id] ?: Int.MAX_VALUE }, { it.nome.semAcento() }, { it.tamanho }))
             .partition { "por" in it.idioma }
     }
     TelaLista(titulo = stringResource(R.string.catalogo_titulo), aoVoltar = aoVoltar, entre = 3.dp) {
@@ -266,13 +267,13 @@ fun TelaCatalogo(estado: EstadoCatalogo, naPasta: Set<String>, naFila: Set<Strin
             if (ingles.isNotEmpty()) { parte(R.string.catalogo_ingles); livros(ingles) }
             if (portugues.isNotEmpty()) { parte(R.string.catalogo_portugues); livros(portugues) }
         } else {
-            if (ingles.isNotEmpty()) item(key = "idioma") {
-                NaLargura(Modifier.padding(bottom = 9.dp)) {
-                    Seletor(listOf(stringResource(R.string.catalogo_portugues), stringResource(R.string.catalogo_ingles)), if (emIngles) 1 else 0) { emIngles = it == 1 }
-                    if (emIngles) Text(stringResource(R.string.catalogo_ingles_aviso), Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+            item(key = "quais") { NaLargura(Modifier.padding(bottom = 9.dp)) { Seletor(listOf(stringResource(R.string.catalogo_essencial), stringResource(R.string.catalogo_todos)), if (todos) 1 else 0) { todos = it == 1 } } }
+            if (todos) livros(portugues) else livros(doKit)
+            if (ingles.isNotEmpty()) {
+                parte(R.string.catalogo_ingles)
+                item(key = "aviso") { NaLargura(Modifier.padding(bottom = 9.dp)) { Text(stringResource(R.string.catalogo_ingles_aviso), color = MaterialTheme.colorScheme.onSurfaceVariant) } }
+                livros(ingles)
             }
-            livros(if (emIngles && ingles.isNotEmpty()) ingles else portugues)
         }
         item(key = "data") { NaLargura(Modifier.padding(top = 14.dp)) { Miudo(stringResource(R.string.catalogo_data, DateFormat.getDateInstance(DateFormat.SHORT).format(Date(pronto.consultadoEm)))) } }
     }

@@ -86,6 +86,17 @@ class TelasTest {
 
     @Test fun inicioEmDia() = mostrar("inicio") { TelaInicio(inicio, AcoesInicio()) }
 
+    /** Os guias que a pessoa guardou ficam logo antes da banca de assuntos. */
+    @Test fun inicioComGuiasSalvos() {
+        var aberto = ""
+        val salvos = listOf("ferida-infectada", "tornar-potavel").map { GUIAS.guia(it)!! }
+        vitrine.mostrar(Aparencia.ESCURA) { TelaInicio(inicio.copy(salvos = salvos), AcoesInicio(abrirGuia = { aberto = it.id })) }
+        regra.onNodeWithText(salvos[1].titulo).performScrollTo().performClick()
+        assertEquals("tornar-potavel", aberto)
+        regra.onNodeWithText("Guias salvos").assertIsDisplayed()
+        regra.onRoot().captureRoboImage("build/telas/inicio-salvos.png")
+    }
+
     /** Ao rolar, a serra anda por trás dos mandacarus: o recorte deles na serra não pode aparecer fora do lugar. */
     @Test fun inicioRolado() {
         vitrine.mostrar(Aparencia.AUTOMATICA) { TelaInicio(inicio, AcoesInicio()) }

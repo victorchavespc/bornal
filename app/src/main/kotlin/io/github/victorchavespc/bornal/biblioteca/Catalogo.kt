@@ -28,7 +28,7 @@ sealed interface EstadoCatalogo {
 
 /** A lista de livros gratuitos do Kiwix. É consultada só quando a pessoa abre a tela de livros para baixar. */
 class Catalogo(private val contexto: Context) {
-    @Serializable private data class Guardado(val consultadoEm: Long, val pacotes: List<Pacote>)
+    @Serializable private data class Guardado(val consultadoEm: Long, val pacotes: List<Pacote>, val edicao: Int = 0)
 
     /** Cópia da última consulta, na área interna: não é livro, é só a lista. */
     private val memoria = RaizSegura(File(contexto.filesDir, "catalogo"))
@@ -43,14 +43,14 @@ class Catalogo(private val contexto: Context) {
     private fun irBuscar(obrigar: Boolean) {
         val guardado = guardado()
         if (guardado != null) _estado.value = EstadoCatalogo.Pronto(guardado.pacotes, guardado.consultadoEm)
-        if (!obrigar && guardado != null && System.currentTimeMillis() - guardado.consultadoEm < VALE) return
+        if (!obrigar && guardado?.edicao == EDICAO && System.currentTimeMillis() - guardado.consultadoEm < VALE) return
         if (guardado == null) _estado.value = EstadoCatalogo.Lendo
         try {
             val conexao = Conexao()
             fun ler(endereco: String) = conexao.baixar(endereco, LIMITE).inputStream().use(CatalogoKiwix::ler)
-            val pacotes = (ler(CatalogoKiwix.emPortugues()) + Kit.EM_INGLES.flatMap { ler(CatalogoKiwix.porNome(it)) }).distinctBy { it.id }.map(::emPortugues)
+            val pacotes = (ler(CatalogoKiwix.emPortugues()) + ler(CatalogoKiwix.emIngles()).filter { it.id in Kit.MANUAIS }).distinctBy { it.id }.map(::emPortugues)
             if (pacotes.isEmpty()) throw IOException("Lista vazia")
-            val novo = Guardado(System.currentTimeMillis(), pacotes)
+            val novo = Guardado(System.currentTimeMillis(), pacotes, EDICAO)
             _estado.value = EstadoCatalogo.Pronto(pacotes, novo.consultadoEm)
             // Não conseguir guardar não apaga o que já está na tela: só faz perguntar de novo na próxima vez.
             memoria.raiz.mkdirs()
@@ -73,18 +73,21 @@ class Catalogo(private val contexto: Context) {
         if (memoria.existe(ARQUIVO)) Json.decodeFromString(Guardado.serializer(), memoria.abrir(ARQUIVO).use { it.readBytes() }.toString(Charsets.UTF_8)) else null
     }.getOrNull()
 
-    /** O catálogo traz alguns nomes em inglês. */
-    private fun emPortugues(pacote: Pacote): Pacote = NOMES[pacote.id.substringBefore('/')]?.let { pacote.copy(nome = contexto.getString(it)) } ?: pacote
+    /** O catálogo traz nomes e resumos em inglês: os dos livros que o app indica são nossos. */
+    private fun emPortugues(pacote: Pacote): Pacote =
+        indicados[pacote.id.substringBefore('/')]?.let { (nome, resumo) -> pacote.copy(nome = nome, resumo = resumo) } ?: pacote
+
+    private val indicados by lazy { indicados(contexto) }
 
     companion object {
         private const val ARQUIVO = "kiwix.json"
         private const val LIMITE = 8 shl 20
         private const val VALE = 12 * 3_600_000L
-        val NOMES = mapOf(
-            "wikipedia_pt_all" to R.string.livro_wikipedia, "wikipedia_pt_medicine" to R.string.livro_medicina, "wiktionary_pt_all" to R.string.livro_dicionario,
-            "wikivoyage_pt_all" to R.string.livro_viagens, "wikibooks_pt_all" to R.string.livro_wikilivros, "ifixit_pt_all" to R.string.livro_consertos,
-            "gutenberg_pt_all" to R.string.livro_classicos, "zimgit-water_en" to R.string.livro_agua, "zimgit-medicine_en" to R.string.livro_campo,
-            "zimgit-knots_en" to R.string.livro_nos, "zimgit-post-disaster_en" to R.string.livro_desastre,
-        )
+        /** Sobe quando muda o que se pede ao catálogo ou os nomes: a lista guardada por uma versão antiga é refeita na hora. */
+        private const val EDICAO = 1
+
+        /** Nome e resumo de cada livro indicado, pelo começo do id. */
+        fun indicados(contexto: Context): Map<String, Pair<String, String>> =
+            contexto.resources.getStringArray(R.array.livros_indicados).associate { linha -> linha.split('|').let { (id, nome, resumo) -> id to (nome to resumo) } }
     }
 }

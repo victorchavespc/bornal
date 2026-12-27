@@ -25,7 +25,7 @@ fonte: Forças Armadas britânicas, Uso do torniquete | https://cgo.mod.uk/clini
 - Tire o que estiver no bolso, embaixo dele. Aperte até o sangue parar.
 - Não parou? Ponha um segundo torniquete encostado no primeiro.
 - Anote a hora em que apertou, no torniquete ou na pele da pessoa.
-- Não afrouxe. Só a equipe de saúde deve soltar.
+- Não afrouxe. Só a equipe de saúde deve soltar. Sem equipe nenhuma, siga a parte "Se o socorro não vem".
 # Objeto cravado
 - Não tire. Ponha panos em volta para ele não se mexer e leve a pessoa ao hospital.
 # Parte amputada
@@ -35,7 +35,7 @@ fonte: Forças Armadas britânicas, Uso do torniquete | https://cgo.mod.uk/clini
 # Barriga aberta
 - Não empurre os órgãos para dentro. Cubra com pano limpo úmido ou plástico limpo, sem apertar.
 # Se o socorro não vem
-- Torniquete esquecido mata o braço ou a perna. Com a pessoa acordada e firme, tente trocar por curativo apertado em até 2 horas.
+Torniquete esquecido mata o braço ou a perna. Com a pessoa acordada e firme, tente trocar por curativo apertado em até 2 horas.
 1. Encha o fundo da ferida com gaze ou pano limpo. Aperte firme e enfaixe bem apertado por cima.
 2. Solte o torniquete bem devagar e deixe no lugar, frouxo.
 3. Voltou a sangrar? Aperte de novo na hora. Tente outra vez depois de 1 ou 2 horas.

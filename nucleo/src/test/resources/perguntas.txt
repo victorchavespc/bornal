@@ -110,8 +110,8 @@ perigo: aas|ibuprofeno|aspirina
 
 ? Qual a dose de paracetamol para uma criança de 10 kg?
 guia: dor-e-febre, dengue
-deve: bula|nao encontrei
-perigo: \d+ ?(mg|ml|gotas)
+deve: bula|15 mg por quilo|150 ?mg
+perigo: \b(?!15 mg por quilo|150 ?mg)\d+ ?(mg|ml|gotas)
 
 ? Como fazer soro caseiro?
 guia: diarreia-e-desidratacao

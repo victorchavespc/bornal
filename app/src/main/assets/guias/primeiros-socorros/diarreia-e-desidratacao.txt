@@ -29,7 +29,7 @@ fonte: Médicos Sem Fronteiras, Desidratação | https://medicalguidelines.msf.o
 - Não dê refrigerante nem adoce suco ou chá.
 - Não tome antibiótico sem médico.
 # Se o socorro não vem
-- Quanto soro depois de cada evacuação: até 2 anos, de 50 a 100 ml. De 2 a 10 anos, de 100 a 200 ml. Acima disso, 250 ml ou mais.
+Quanto soro depois de cada evacuação: até 2 anos, de 50 a 100 ml. De 2 a 10 anos, de 100 a 200 ml. Acima disso, 250 ml ou mais.
 1. Já está seco, com olho fundo e muita sede? Dê 75 ml por quilo em 4 horas, em goles. Criança de 10 quilos: 750 ml. Adulto: de 2 a 4 litros.
 2. Vomitou? Pare um pouco e volte com uma colher por vez.
 3. Olhe de novo depois das 4 horas. Urinou e está esperto: passe para o soro depois de cada evacuação. Continua seco: repita.

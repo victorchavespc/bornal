@@ -71,7 +71,7 @@ ligar_o_android() {
   local inicio=$SECONDS escala
   aviso "Ligando o Android API $API"
   # A placa "swiftshader" do emulador não desenha nomes, pinos nem linhas tracejadas do mapa; esta desenha.
-  emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 "${RADIO[@]}" >>"$SAIDA/emulador.txt" 2>&1 &
+  emulator -avd bornal -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 4096 -cores 4 "${LIMPO[@]}" "${RADIO[@]}" >>"$SAIDA/emulador.txt" 2>&1 &
   EMULADOR=$!
   until PRAZO=10 adb get-state >/dev/null 2>&1; do
     kill -0 "$EMULADOR" 2>/dev/null || falha "O emulador fechou ao ligar"
@@ -109,18 +109,36 @@ cortar_a_rede() {
   done
   falha "O emulador ainda tem internet"
 }
-wifi_funciona() { local t; adb shell svc wifi enable; for t in $(seq 1 30); do if com_rede; then return 0; fi; sleep 2; done; return 1; }
+# Sozinho, o Android procura redes aos 4, aos 24 e só aos 64 segundos. Aqui a procura é pedida a cada 10, e aos 30 vai o pedido de entrar na rede.
+wifi_funciona() {
+  local t
+  adb shell svc wifi enable
+  for t in $(seq 1 40); do
+    if com_rede; then return 0; fi
+    [ $((t % 5)) != 0 ] || adb shell cmd wifi start-scan >/dev/null 2>&1 || true
+    [ "$t" != 15 ] || adb shell cmd wifi connect-network AndroidWifi open >/dev/null 2>&1 || true
+    sleep 2
+  done
+  return 1
+}
+guardar_o_wifi() { # partida: sem isto, só sobra o registro da última
+  { echo "== redes vistas"; adb shell cmd wifi list-scan-results; echo "== redes cadastradas"; adb shell cmd wifi list-networks; adb shell dumpsys wifi; } >"$SAIDA/wifi-$1.txt" 2>&1 || true
+  adb logcat -d >"$SAIDA/logcat-partida-$1.txt" 2>/dev/null || true
+}
 # Uma vez, o emulador nasceu com um Wi-Fi que não enxergava rede nenhuma, e a rodada inteira se perdeu uma hora depois. Melhor saber já, e ligar outro.
-# Em outra, três partidas iguais deram três vezes no mesmo: o defeito era do programa que imita o rádio naquela máquina. Da segunda em diante, vai o rádio antigo, de dentro do emulador.
-RADIO=()
+# Em outras duas, as três partidas deram no mesmo: usavam os mesmos dados, e o defeito da primeira passava para as seguintes.
+# Da segunda em diante, o Android começa do zero. Na terceira, vai também o rádio antigo, de dentro do emulador.
+LIMPO=(); RADIO=()
 for partida in 1 2 3; do
   ligar_o_android
   cortar_a_rede
   if wifi_funciona; then cortar_a_rede; break; fi
+  guardar_o_wifi "$partida"
   [ "$partida" -lt 3 ] || falha "O Wi-Fi do emulador não funcionou em três partidas"
-  echo "O Wi-Fi do emulador não achou rede (partida $partida). Ligando de novo."
+  echo "O Wi-Fi do emulador não achou rede (partida $partida). Ligando de novo, do zero."
   desligar_o_android
-  RADIO=(-feature -WiFiPacketStream)
+  LIMPO=(-wipe-data)
+  [ "$partida" -lt 2 ] || RADIO=(-feature -WiFiPacketStream)
 done
 # Com o tamanho padrão, o registro dos primeiros testes some antes do fim.
 adb logcat -G 16M || true

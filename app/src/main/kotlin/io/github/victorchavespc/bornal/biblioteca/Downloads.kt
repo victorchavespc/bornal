@@ -13,10 +13,12 @@ import io.github.victorchavespc.bornal.nucleo.LivroInvalido
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
+import io.github.victorchavespc.bornal.nucleo.VozGravada
 import io.github.victorchavespc.bornal.nucleo.Zip
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.tarefa.SegundoPlano
 import io.github.victorchavespc.bornal.tarefa.Transferencia
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,7 +29,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import java.io.IOException
 
 @Serializable enum class Situacao { NA_FILA, BAIXANDO, PAUSADO, FALHOU }
 
@@ -58,7 +59,7 @@ class Downloads(
     /** A versão nova do app trocou o modelo que estava na fila: baixa o que ela usa, e o pedaço do antigo não serve. */
     private suspend fun trocarModelos() = withContext(Dispatchers.IO) {
         for ((antigo) in _fila.value) {
-            val novo = ModelosDeIa.atual(antigo.id)?.takeIf { it.sha256 != antigo.sha256 } ?: continue
+            val novo = (ModelosDeIa.atual(antigo.id) ?: VozGravada.ATUAL?.takeIf { it.id == antigo.id })?.takeIf { it.sha256 != antigo.sha256 } ?: continue
             runCatching { armazenamento.pasta().arquivos.apagarParcial(antigo.caminho) }
             mudar { fila -> fila.map { if (it.pacote.id == antigo.id) it.copy(pacote = novo, feito = 0, total = novo.tamanho) else it }.distinctBy { it.pacote.id } }
         }

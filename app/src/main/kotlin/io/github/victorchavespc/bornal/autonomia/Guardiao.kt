@@ -29,9 +29,13 @@ import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.Problema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.nucleo.VozGravada
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.EstadoPasta
 import io.github.victorchavespc.bornal.servicos
+import java.io.IOException
+import java.time.LocalDate
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,9 +44,6 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.io.IOException
-import java.time.LocalDate
-import java.util.concurrent.TimeUnit
 
 /** Confere os arquivos do kit de tempos em tempos, busca de novo o que se estragou e troca o que envelheceu. Trabalha sozinho só em Wi-Fi e na tomada. */
 class Guardiao(
@@ -100,7 +101,7 @@ class Guardiao(
     private fun dataDe(pasta: PastaBornal, caminho: String) = pasta.arquivos.resolver(caminho).lastModified()
 
     private fun disponiveis(): List<Pacote> =
-        (catalogo.estado.value as? EstadoCatalogo.Pronto)?.pacotes.orEmpty() + (mapas.lista.value as? EstadoDaLista.Pronta)?.lista?.pacotes.orEmpty() + ModelosDeIa.TODOS
+        (catalogo.estado.value as? EstadoCatalogo.Pronto)?.pacotes.orEmpty() + (mapas.lista.value as? EstadoDaLista.Pronta)?.lista?.pacotes.orEmpty() + ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL)
 
     /** [tudo]: relê até o que foi lido há pouco. Interrompida, continua depois do ponto em que parou. */
     suspend fun ronda(tudo: Boolean, parado: () -> Boolean) = withContext(Dispatchers.IO) {

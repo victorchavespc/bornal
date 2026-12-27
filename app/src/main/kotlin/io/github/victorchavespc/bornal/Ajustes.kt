@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import io.github.victorchavespc.bornal.nucleo.Capital
+import io.github.victorchavespc.bornal.som.Ritmo
 import io.github.victorchavespc.bornal.ui.Aparencia
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -87,6 +88,13 @@ class Ajustes(contexto: Context) {
 
     /** SOCORRO lê os passos em voz alta; a pessoa pode calar, e a escolha fica. */
     var semVoz by Logico("sem_voz")
+
+    /** "motor|voz", escolhida de ouvido na tela Voz. Nula: a melhor que o app achar. */
+    var vozEscolhida by Texto("voz_escolhida")
+    private var ritmoGuardado by Texto("ritmo_da_voz")
+    var ritmoDaVoz: Ritmo
+        get() = Ritmo.entries.firstOrNull { it.name == ritmoGuardado } ?: Ritmo.NORMAL
+        set(valor) { ritmoGuardado = valor.name }
 
     /** A pessoa calou a voz da navegação. */
     var rotaSemVoz by Logico("rota_sem_voz")

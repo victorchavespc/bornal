@@ -79,6 +79,7 @@ object Rota {
     const val AJUSTES = "ajustes"
     const val COPIAR = "copiar"
     const val CREDITOS = "creditos"
+    const val VOZ = "voz"
     const val PRIVACIDADE = "privacidade"
     const val RISCOS = "riscos"
     const val APRESENTACAO = "apresentacao"
@@ -226,8 +227,9 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
         tela("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
-        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }, abrirRiscos = { abrir(Rota.RISCOS) }, abrirApresentacao = { abrir(Rota.REVER_APRESENTACAO) }) }
+        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirVoz = { abrir(Rota.VOZ) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }, abrirRiscos = { abrir(Rota.RISCOS) }, abrirApresentacao = { abrir(Rota.REVER_APRESENTACAO) }) }
         tela(Rota.CREDITOS) { UsarCreditos(voltar) }
+        tela(Rota.VOZ) { UsarVoz(voltar) }
         tela(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
         tela(Rota.RISCOS) { UsarRiscos(voltar) }
         tela(Rota.COPIAR) { Copiar(voltar) }
@@ -371,7 +373,7 @@ private fun EditarNota(id: String?, voltar: () -> Unit) {
 }
 
 @Composable
-private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit, abrirRiscos: () -> Unit, abrirApresentacao: () -> Unit) {
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVoz: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit, abrirRiscos: () -> Unit, abrirApresentacao: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
@@ -434,6 +436,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             porWidget = if (AcessoRapido.podePedirWidget(contexto)) { { AcessoRapido.pedirWidget(contexto) } } else null,
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,
+            voz = abrirVoz,
             creditos = abrirCreditos,
             privacidade = abrirPrivacidade,
             riscos = abrirRiscos,

@@ -97,4 +97,22 @@
     <string name="aparencia_sol_forte_texto">Preto no branco, com brilho no máximo.</string>
     <string name="aparencia_vermelha">Luz vermelha</string>
     <string name="aparencia_vermelha_texto">Para ler à noite sem perder a visão no escuro.</string>
+    <string name="voz_titulo">Voz</string>
+    <string name="voz_texto">É a voz que lê os passos, os guias, a rota e as respostas. Toque numa para ouvir e usar.</string>
+    <string name="voz_procurando">Procurando as vozes deste celular</string>
+    <string name="voz_nenhuma">Este celular não tem voz em português que fale sem internet. Baixe uma no botão abaixo.</string>
+    <string name="voz_numero">Voz %1$d</string>
+    <string name="voz_em_uso">Em uso</string>
+    <string name="voz_ouvir">Ouvir e usar</string>
+    <string name="voz_ritmo">Ritmo</string>
+    <string name="voz_devagar">Devagar</string>
+    <string name="voz_normal">Normal</string>
+    <string name="voz_rapido">Rápido</string>
+    <string name="voz_mais">Baixar mais vozes</string>
+    <string name="voz_mais_texto">Abre os ajustes de voz do Android. As vozes baixadas lá aparecem aqui.</string>
+    <string name="voz_natural">Voz natural</string>
+    <string name="voz_natural_nome">Voz do Bornal</string>
+    <string name="voz_natural_texto">Os guias e os passos de SOCORRO já gravados, numa voz de computador bem mais natural. Rota e respostas da IA continuam na voz do celular.</string>
+    <string name="voz_natural_apagar">Apagar (%1$s)</string>
+    <string name="voz_natural_apagar_pergunta">Apagar a voz natural?</string>
 </resources>

@@ -48,15 +48,23 @@ import io.github.victorchavespc.bornal.ferramentas.VigiaDeValidade
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Idioma
+import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PaisDeViagem
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
+import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.nucleo.VozGravada
+import io.github.victorchavespc.bornal.som.Ritmo
+import io.github.victorchavespc.bornal.som.VozDoAparelho
+import io.github.victorchavespc.bornal.ui.AcoesVoz
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.CartaoDeQuemFez
 import io.github.victorchavespc.bornal.ui.Credito
+import io.github.victorchavespc.bornal.ui.DadosVoz
 import io.github.victorchavespc.bornal.ui.ENDERECO_DO_PERFIL
 import io.github.victorchavespc.bornal.ui.Ferramenta
 import io.github.victorchavespc.bornal.ui.LembreteDeRiscos
 import io.github.victorchavespc.bornal.ui.LocalAbrirRiscos
+import io.github.victorchavespc.bornal.ui.NaturalNaTela
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.Tela
 import io.github.victorchavespc.bornal.ui.TelaAceite
@@ -72,6 +80,7 @@ import io.github.victorchavespc.bornal.ui.TelaPlano
 import io.github.victorchavespc.bornal.ui.TelaPrivacidade
 import io.github.victorchavespc.bornal.ui.TelaRiscos
 import io.github.victorchavespc.bornal.ui.TelaTelefones
+import io.github.victorchavespc.bornal.ui.TelaVoz
 import io.github.victorchavespc.bornal.ui.TemaBornal
 import io.github.victorchavespc.bornal.ui.TextoEnorme
 import io.github.victorchavespc.bornal.ui.nomeDoPais
@@ -228,6 +237,37 @@ class PessoalTelasTest {
         val nomes = PaisDeViagem.ler(asset("telefones.txt")).map { it.codigo to nomeDoPais(it.codigo, Locale.forLanguageTag("pt-BR")) }
         nomes.forEach { (codigo, nome) -> assertFalse("$codigo sem nome", nome == codigo || nome.isBlank()) }
         assertEquals("Coreia do Sul", nomes.first { it.first == "KR" }.second)
+    }
+
+    @Test fun escolherAVozDeOuvido() {
+        val vozes = listOf(VozDoAparelho("g", "Speech Services by Google", "a"), VozDoAparelho("g", "Speech Services by Google", "b"), VozDoAparelho("s", "Samsung", "a"))
+        var escolhida = ""; var ritmo = Ritmo.NORMAL
+        mostrar { TelaVoz(DadosVoz(vozes, "g|a", "g|a"), AcoesVoz(escolher = { escolhida = it.codigo }, mudarRitmo = { ritmo = it })) }
+        fotografar("voz")
+        regra.onAllNodesWithText("Voz 1")[1].performScrollTo().performClick(); assertEquals("s|a", escolhida)
+        regra.onNodeWithText("Devagar").performScrollTo().performClick(); assertEquals(Ritmo.DEVAGAR, ritmo)
+    }
+
+    @Test fun vozNaturalBaixaUsaEApaga() {
+        val pacote = Pacote("ia/voz-natural", "Voz natural", TipoItem.IA, "1", "https://exemplo/voz", 41_000_000, VozGravada.CAMINHO)
+        val vozes = listOf(VozDoAparelho("s", "Samsung", "a"))
+        var baixou = false; var usou = false; var apagou = false
+        var dados by mutableStateOf(DadosVoz(vozes, "s|a", natural = NaturalNaTela(pacote, false)))
+        mostrar { TelaVoz(dados, AcoesVoz(baixar = { baixou = true }, usarNatural = { usou = true }, apagarNatural = { apagou = true })) }
+        fotografar("voz-natural")
+        regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertTrue(baixou)
+        dados = dados.copy(natural = NaturalNaTela(pacote, false, cabe = false)); regra.waitForIdle(); aparece("Falta espaço")
+        dados = dados.copy(natural = NaturalNaTela(pacote, true), escolhida = "natural"); regra.waitForIdle()
+        fotografar("voz-natural-em-uso")
+        regra.onNodeWithText("Voz do Bornal").performScrollTo().performClick(); assertTrue(usou)
+        regra.onNodeWithText("Apagar (", substring = true).performScrollTo().performClick(); assertFalse(apagou)
+        regra.onNodeWithText("Apagar").performClick(); assertTrue(apagou)
+    }
+
+    @Test fun semVozNoCelularDizComoBaixar() {
+        mostrar(Aparencia.ESCURA) { TelaVoz(DadosVoz(emptyList(), null), AcoesVoz()) }
+        fotografar("voz-nenhuma")
+        aparece("não tem voz em português"); aparece("Baixar mais vozes")
     }
 
     @Test fun creditosTrazemTodasAsLicencas() {

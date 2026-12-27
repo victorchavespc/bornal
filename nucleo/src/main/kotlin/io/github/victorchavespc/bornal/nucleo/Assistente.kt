@@ -27,6 +27,9 @@ object ModelosDeIa {
     fun para(memoria: Long): Pacote = if (memoria >= MEMORIA_DO_E4B) E4B else E2B
     fun apertado(memoria: Long) = memoria < MEMORIA_DO_E2B
 
+    /** Na pasta ia/ também mora a voz natural, que não responde perguntas. */
+    fun ehModelo(pacote: Pacote): Boolean = pacote.tipo == TipoItem.IA && pacote.caminho.endsWith(EXTENSAO)
+
     /** Todo arquivo .litertlm começa assim. */
     fun ehModelo(dados: Bytes): Boolean = dados.tamanho > ASSINATURA.size && ByteArray(ASSINATURA.size).also { dados.ler(0, it, 0, it.size) }.contentEquals(ASSINATURA)
     private val ASSINATURA = "LITERTLM".toByteArray()

@@ -42,11 +42,11 @@ import io.github.victorchavespc.bornal.ia.Medida
 import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.FalaEscrita
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
-import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Tradutor
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Ditado
@@ -149,7 +149,7 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
     )
 }
 
-private fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
+internal fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
     pausar = downloads::pausar, continuar = downloads::continuar, desistir = { escopo.launch { downloads.cancelar(it) } }, mudarSoWifi = downloads::mudarSoWifi,
 )
 
@@ -187,7 +187,7 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
     }
     TelaPerguntar(
         DadosPerguntar(
-            ia, conversa, servicos.modelos.recomendado, fila.firstOrNull { it.pacote.tipo == TipoItem.IA }, soWifi, texto,
+            ia, conversa, servicos.modelos.recomendado, fila.firstOrNull { ModelosDeIa.ehModelo(it.pacote) }, soWifi, texto,
             microfone.paraATela(), falando.takeIf { voz != Fala.Estado.SEM_VOZ }, microfone.aviso, microfone.forca,
         ),
         AcoesPerguntar(
@@ -239,7 +239,7 @@ private fun UsarModelos(voltar: () -> Unit) {
     val ditadoPelaIa = if (doAparelho && ((ia as? EstadoDaIa.Pronta)?.ouve == true || servicos.ajustes.iaSurda)) !peloAparelho else null
     TelaModelos(
         DadosModelos(
-            naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { it.pacote.tipo == TipoItem.IA }, soWifi,
+            naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { ModelosDeIa.ehModelo(it.pacote) }, soWifi,
             desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0, ditadoPelaIa,
         ),
         AcoesModelos(

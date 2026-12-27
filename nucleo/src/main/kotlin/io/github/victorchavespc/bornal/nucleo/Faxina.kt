@@ -45,7 +45,7 @@ object Faxina {
     /** [emUso]: o modelo que responde. [mapas]: o que a lista de mapas oferece; vazia, nada se sabe. */
     fun parados(indice: Indice, emUso: String?, mapas: List<Pacote>): Map<String, Parado> = indice.itens.filter { it.pacote.isNotEmpty() }.mapNotNull { item ->
         when (item.tipo) {
-            TipoItem.IA -> Parado.OUTRO_MODELO_EM_USO.takeIf { emUso != null && emUso != item.caminho }
+            TipoItem.IA -> Parado.OUTRO_MODELO_EM_USO.takeIf { item.caminho.endsWith(ModelosDeIa.EXTENSAO) && emUso != null && emUso != item.caminho }
             TipoItem.MAPA, TipoItem.ROTA -> Parado.SAIU_DA_LISTA.takeIf { mapas.isNotEmpty() && mapas.none { it.id == item.pacote } }
             else -> null
         }?.let { item.caminho to it }

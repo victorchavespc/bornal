@@ -81,6 +81,7 @@ data class AcoesAjustes(
     val porWidget: (() -> Unit)? = null,
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
+    val voz: () -> Unit = {},
     val creditos: () -> Unit = {},
     val privacidade: () -> Unit = {},
     val riscos: () -> Unit = {},
@@ -127,8 +128,9 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             BotaoContorno(stringResource(R.string.bateria_botao), icone = R.drawable.ic_bateria, aoTocar = acoes.abrirBateria)
         }
         Grupo(Modifier.padding(top = 8.dp)) {
+            Linha(stringResource(R.string.voz_titulo), icone = R.drawable.ic_voz, aoTocar = acoes.voz)
             Linha(stringResource(R.string.velocidade_titulo), icone = R.drawable.ic_velocidade, aoTocar = acoes.velocidade)
-            Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_aviso, aoTocar = acoes.riscos)
+            Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_alerta, aoTocar = acoes.riscos)
             Linha(stringResource(R.string.privacidade_titulo), icone = R.drawable.ic_privacidade, aoTocar = acoes.privacidade)
             Linha(stringResource(R.string.creditos_titulo), icone = R.drawable.ic_info, aoTocar = acoes.creditos)
             Linha(stringResource(R.string.apresentacao_de_novo), icone = R.drawable.ic_noite, aoTocar = acoes.apresentacao)

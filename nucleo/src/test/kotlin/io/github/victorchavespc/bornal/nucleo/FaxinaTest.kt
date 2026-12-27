@@ -90,7 +90,7 @@ class FaxinaTest {
     }
 
     @Test fun paradosSaoSoSugestao() {
-        por("ia/a.litertlm", "ia/a", tipo = TipoItem.IA); por("ia/b.litertlm", "ia/b", tipo = TipoItem.IA); por("ia/meu.litertlm", tipo = TipoItem.IA)
+        por("ia/a.litertlm", "ia/a", tipo = TipoItem.IA); por("ia/b.litertlm", "ia/b", tipo = TipoItem.IA); por("ia/meu.litertlm", tipo = TipoItem.IA); por(VozGravada.CAMINHO, "ia/voz-natural", tipo = TipoItem.IA)
         por("mapas/ba.pmtiles", "ba", tipo = TipoItem.MAPA); por("mapas/velho.pmtiles", "velho", tipo = TipoItem.MAPA); por("biblioteca/w.zim", "w")
         val indice = pasta.lerIndice()
         assertEquals(mapOf("ia/b.litertlm" to Faxina.Parado.OUTRO_MODELO_EM_USO, "mapas/velho.pmtiles" to Faxina.Parado.SAIU_DA_LISTA), Faxina.parados(indice, "ia/a.litertlm", listOf(pacote("ba"))))

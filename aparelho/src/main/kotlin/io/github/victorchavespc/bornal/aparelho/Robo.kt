@@ -59,23 +59,28 @@ class Robo {
             aparelho.waitForIdle()
             contexto.startActivity(tela)
             // Logo depois do botão de início, o Android pode segurar por alguns segundos o app que tenta abrir.
-            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) { if (sozinho) { pularApresentacao(); aceitarRiscos() }; return }
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) { if (sozinho) aceitarRiscos(vemAgora = pularApresentacao()); return }
         }
         fotografar("falhou-abrir-o-app")
         error("O Bornal não abriu")
     }
 
-    private fun pularApresentacao() {
+    /** Responde se havia apresentação: depois dela, o aceite dos riscos sempre vem. */
+    private fun pularApresentacao(): Boolean {
         aparelho.wait(Until.hasObject(By.pkg(PACOTE).clazz("android.widget.TextView")), 3 * ESPERA)
-        if (!aparelho.hasObject(By.pkg(PACOTE).text(PULAR))) return
+        if (!aparelho.hasObject(By.pkg(PACOTE).text(PULAR))) return false
         tocar(PULAR)
         check(aparelho.wait(Until.gone(By.pkg(PACOTE).text(PULAR)), ESPERA)) { "A apresentação não saiu da tela" }
+        return true
     }
 
-    /** Na primeira vez, e de novo quando o texto muda, o app mostra os riscos antes de tudo. */
-    fun aceitarRiscos() {
+    /**
+     * Na primeira vez, e de novo quando o texto muda, o app mostra os riscos antes de tudo.
+     * Com [vemAgora], espera a tela chegar: no meio da passagem ela ainda não está lá, e concluir que não vem deixa o robô para trás.
+     */
+    fun aceitarRiscos(vemAgora: Boolean) {
         aparelho.wait(Until.hasObject(By.pkg(PACOTE).clazz("android.widget.TextView")), 3 * ESPERA)
-        if (!aparelho.hasObject(By.pkg(PACOTE).text(ACEITAR))) return
+        if (vemAgora) ver(ACEITAR) else if (!aparelho.hasObject(By.pkg(PACOTE).text(ACEITAR))) return
         fotografar("00-riscos")
         tocar(ACEITAR)
         check(aparelho.wait(Until.gone(By.pkg(PACOTE).text(ACEITAR)), ESPERA)) { "O aceite não saiu da tela" }

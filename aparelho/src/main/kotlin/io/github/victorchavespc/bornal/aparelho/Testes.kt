@@ -49,7 +49,7 @@ class SemPermissao {
             fotografar("00-apresentacao-${i + 2}")
         }
         tocar("Começar")
-        aceitarRiscos()
+        aceitarRiscos(vemAgora = true)
         ver("Liberar a pasta Bornal")
         fotografar("01-preparar")
         tocar("Continuar sem liberar tudo")

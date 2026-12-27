@@ -7,7 +7,7 @@ from num2words import num2words
 CRITICAS = {"nao", "nunca", "jamais", "sem", "nem", "so", "antes", "depois", "mais", "menos", "ate"}
 NUMEROS = set("zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove vinte trinta quarenta cinquenta sessenta setenta oitenta noventa "
               "cem cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos mil virgula primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo meio".split())
-IGUAIS = {"bb": "bebe", "uma": "um", "duas": "dois", "catorze": "quatorze", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
+IGUAIS = {"bb": "bebe", "honda": "ronda", "uma": "um", "duas": "dois", "catorze": "quatorze", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
           "gps": "ge pe esse", "aas": "a a esse", "usb": "u esse be", "oms": "o eme esse", "nph": "ene pe aga", "sms": "esse eme esse", "sos": "esse o esse", "fm": "efe eme", "am": "a eme", "vhf": "ve aga efe", "rg": "erre ge",
           "plb": "pe ele be", "hiv": "aga i ve", "cpf": "ce pe efe", "cd": "ce de", "px": "pe xis", "mah": "miliampere hora", "poe": "ponha", "pff": "pe efe efe", "ha": "a", "as": "a esse",
           "b": "be", "c": "ce", "d": "de", "f": "efe", "g": "ge", "h": "aga", "l": "ele", "m": "eme", "n": "ene", "p": "pe", "q": "que", "r": "erre", "s": "esse", "t": "te", "v": "ve", "x": "xis", "z": "ze"}

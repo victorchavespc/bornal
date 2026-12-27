@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.ui
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -122,7 +124,7 @@ data class AcoesPassos(
     val rcp: (() -> Unit)? = null, val soro: (() -> Unit)? = null, val mudarVoz: () -> Unit = {}, val mudarEscuta: () -> Unit = {},
 )
 
-/** Um passo por vez, com letra grande. Avança por toque, arrastando, por botão de volume ou por voz. */
+/** Um passo por vez, com letra grande. Avança tocando no lado direito, arrastando, pelo botão ou por voz; no lado esquerdo, volta. O volume continua sendo volume. */
 @Composable
 fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
     titulo = guia.titulo, aoVoltar = acoes.voltar,
@@ -141,7 +143,7 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
         else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { anterior(Modifier.weight(1f)); seguir(Modifier.weight(1f)) }
     },
 ) {
-    Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().tocarNosLados { lado -> (estado.passo + lado).takeIf { it in guia.passos.indices }?.let(acoes.irPara) }, horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Pontos(estado.passo + 1, guia.passos.size)
             Text(stringResource(R.string.passos_conta, estado.passo + 1, guia.passos.size), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -155,12 +157,22 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
                     guia.figura(i)?.let { Quadro(it, guia.tema.papel) }
                     acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
                     acoes.soro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-                    Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), R.drawable.ic_voz)
+                    Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), if (estado.escuta == true) R.drawable.ic_microfone else R.drawable.ic_info)
                     if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)
                 }
             }
         }
     }
+}
+
+/**
+ * Um toque no terço esquerdo da tela volta; no resto, avança. Botão, gravura que se toca e rolagem ficam com o toque deles.
+ * O leitor de tela não passa por aqui: usa os botões Anterior e Próximo.
+ */
+@Composable
+internal fun Modifier.tocarNosLados(aoTocar: (Int) -> Unit): Modifier {
+    val tocar by rememberUpdatedState(aoTocar)
+    return pointerInput(Unit) { detectTapGestures { onde -> tocar(if (onde.x < size.width / 3f) -1 else 1) } }
 }
 
 /** Folhas lado a lado. Quem manda é [atual]; o dedo também vira a folha, e o celular confirma com um toque leve. */

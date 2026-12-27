@@ -104,6 +104,7 @@ fun TelaGuia(
     },
 ) {
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+    LembreteDeRiscos(if (guia.tema == Tema.PRIMEIROS_SOCORROS || guia.tema == Tema.SEM_SOCORRO) R.string.riscos_guia_de_saude else R.string.riscos_guia)
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
     guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) }
     if (veja.isNotEmpty()) {

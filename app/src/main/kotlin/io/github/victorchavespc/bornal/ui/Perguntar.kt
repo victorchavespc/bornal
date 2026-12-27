@@ -15,6 +15,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -24,7 +25,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LifecycleStartEffect
@@ -79,35 +82,54 @@ private fun ComIa(servicos: Servicos, foto: Boolean = false) = LifecycleStartEff
     onStopOrDispose { servicos.ia.sair() }
 }
 
-/** [ouvindo] nulo quando o aparelho não reconhece fala sem internet. */
-private class Microfone(val ouvindo: Boolean?, @param:StringRes val aviso: Int?, val alternar: () -> Unit)
+/** [estado] nulo com o microfone fechado. */
+private class Microfone(
+    val existe: Boolean, val estado: Ditado.Estado?, val forca: () -> Float, @param:StringRes val aviso: Int?,
+    val alternar: (antes: String) -> Unit, val terminar: () -> Unit, val largar: () -> Unit,
+)
 
+private fun Microfone.paraATela() = estado.takeIf { existe }?.let { EstadoDoMicrofone.de(it) } ?: EstadoDoMicrofone.FECHADO.takeIf { existe }
+
+/** [aoTerminar] recebe tudo o que foi dito e se foi a pessoa que encerrou. */
 @Composable
-private fun lembrarMicrofone(idioma: String, aoOuvir: (texto: String, pronto: Boolean) -> Unit): Microfone {
+private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTerminar: (texto: String, pelaPessoa: Boolean) -> Unit): Microfone {
     val contexto = LocalContext.current
-    if (!remember { podeEscutarSemInternet(contexto) }) return Microfone(null, null) {}
-    var ouvindo by remember { mutableStateOf(false) }
+    if (!remember { podeEscutarSemInternet(contexto) }) return Microfone(false, null, { 0f }, null, {}, {}, {})
+    var estado by remember { mutableStateOf<Ditado.Estado?>(null) }
+    val forca = remember { mutableFloatStateOf(0f) }
     var aviso by remember { mutableStateOf<Int?>(null) }
-    val entregar by rememberUpdatedState(aoOuvir)
+    val ouvir by rememberUpdatedState(aoOuvir); val terminar by rememberUpdatedState(aoTerminar)
+    val toque = LocalHapticFeedback.current
     val ditado = remember {
-        Ditado(
-            contexto, aoOuvir = { texto, pronto -> if (pronto) ouvindo = false; entregar(texto, pronto) },
-            aoFalhar = {
-                ouvindo = false
-                aviso = when (it) { Ditado.Motivo.NAO_OUVI -> R.string.perguntar_nao_ouvi; Ditado.Motivo.SEM_IDIOMA -> R.string.perguntar_sem_idioma; Ditado.Motivo.FALHOU -> R.string.perguntar_voz_falhou }
-            },
-        )
+        Ditado(contexto, object : Ditado.Ouvinte {
+            // O tremor curto diz "pode falar" a quem não está olhando a tela. Só na primeira vez: nas pausas o microfone reabre quieto.
+            override fun mudou(novo: Ditado.Estado) { if (novo == Ditado.Estado.OUVINDO && estado == Ditado.Estado.PREPARANDO) toque.performHapticFeedback(HapticFeedbackType.Confirm); estado = novo }
+            override fun ouviu(texto: String) = ouvir(texto)
+            override fun som(valor: Float) { forca.floatValue = valor }
+            override fun terminou(texto: String, pelaPessoa: Boolean) { estado = null; ouvir(texto); terminar(texto, pelaPessoa) }
+            override fun falhou(motivo: Ditado.Motivo) {
+                estado = null
+                aviso = when (motivo) { Ditado.Motivo.NAO_OUVI -> R.string.perguntar_nao_ouvi; Ditado.Motivo.SEM_IDIOMA -> R.string.perguntar_sem_idioma; Ditado.Motivo.FALHOU -> R.string.perguntar_voz_falhou }
+            }
+        })
     }
-    val comecar = { contexto.servicos.fala.calar(); aviso = null; ouvindo = true; ditado.comecar(idioma) }
-    LifecycleStartEffect(Unit) { onStopOrDispose { ditado.desligar(); ouvindo = false } }
-    val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) comecar() }
-    return Microfone(ouvindo, aviso) {
-        when {
-            ouvindo -> ditado.parar()
-            contexto.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> comecar()
-            else -> pedir.launch(Manifest.permission.RECORD_AUDIO)
-        }
-    }
+    val largar = { ditado.desligar(); estado = null }
+    LifecycleStartEffect(Unit) { onStopOrDispose { largar() } }
+    if (estado != null) TelaAcesa()
+    var aContinuar by remember { mutableStateOf("") }
+    val comecar = { antes: String -> contexto.servicos.fala.calar(); aviso = null; forca.floatValue = 0f; ditado.comecar(idioma, antes) }
+    val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) comecar(aContinuar) }
+    return Microfone(
+        true, estado, { forca.floatValue }, aviso,
+        alternar = { antes ->
+            when {
+                estado != null -> ditado.parar()
+                contexto.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> comecar(antes)
+                else -> { aContinuar = antes; pedir.launch(Manifest.permission.RECORD_AUDIO) }
+            }
+        },
+        terminar = ditado::parar, largar = largar,
+    )
 }
 
 private fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
@@ -135,7 +157,10 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
     var jaLida by rememberSaveable { mutableIntStateOf(0) }
     val avisos = lembrarPedidoDeAvisos()
     val perguntar: (String, Boolean) -> Unit = { pergunta, porVoz -> fala.calar(); servicos.perguntador.perguntar(pergunta, porVoz); texto = "" }
-    val microfone = lembrarMicrofone("pt-BR") { ouvido, pronto -> texto = ouvido; if (pronto) perguntar(ouvido, true) }
+    // Quem falou confere o texto antes de enviar. Se tocou em enviar ainda falando, vai assim que a última palavra for escrita.
+    var ditado by rememberSaveable { mutableStateOf("") }
+    var aEnviar by remember { mutableStateOf(false) }
+    val microfone = lembrarMicrofone("pt-BR", { texto = it }) { ouvido, _ -> ditado = ouvido; if (aEnviar) { aEnviar = false; perguntar(ouvido, true) } }
     ComIa(servicos)
     if (conversa?.terminou == false) TelaAcesa()
     LifecycleStartEffect(Unit) { fala.preparar(); onStopOrDispose { fala.calar() } }
@@ -146,10 +171,12 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
     TelaPerguntar(
         DadosPerguntar(
             ia, conversa, servicos.modelos.recomendado, fila.firstOrNull { it.pacote.tipo == TipoItem.IA }, soWifi, texto,
-            microfone.ouvindo, falando.takeIf { voz != Fala.Estado.SEM_VOZ }, microfone.aviso,
+            microfone.paraATela(), falando.takeIf { voz != Fala.Estado.SEM_VOZ }, microfone.aviso, microfone.forca,
         ),
         AcoesPerguntar(
-            escrever = { texto = it }, perguntar = { perguntar(it, false) }, ouvir = microfone.alternar, parar = servicos.perguntador::parar, nova = { fala.calar(); servicos.perguntador.limpar() },
+            escrever = { microfone.largar(); texto = it },
+            perguntar = { if (microfone.estado != null && it == texto) { aEnviar = true; microfone.terminar() } else { microfone.largar(); perguntar(it, it == ditado) } },
+            ouvir = { aEnviar = false; microfone.alternar(texto) }, parar = servicos.perguntador::parar, nova = { fala.calar(); servicos.perguntador.limpar() },
             ler = { if (falando) fala.calar() else conversa?.let { fala.falar(it.emVoz(contexto)) } },
             abrirFonte = { abrir(it.rota()) }, seguirGuia = { abrir(if (it.emergencia) "${Rota.PASSOS}/${it.id}" else rotaDoGuia(it.id)) }, ligar = contexto::discar,
             baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, tentar = servicos.ia::recomecar,
@@ -262,19 +289,19 @@ private fun UsarTradutor(inicial: String, voltar: () -> Unit, abrir: (String) ->
             }
         }
     }
-    val microfone = lembrarMicrofone(de.etiqueta) { ouvido, pronto -> texto = ouvido; if (pronto) traduzir(porVoz = true) }
+    val microfone = lembrarMicrofone(de.etiqueta, { texto = it.take(Tradutor.MAIOR_TEXTO) }) { _, _ -> traduzir(porVoz = true) }
     if (grande) {
         BackHandler { grande = false }
         // Número trocado é o erro mais perigoso: o aviso vai junto com a tradução.
         val aviso = if (numeros) stringResource(R.string.tradutor_numeros) else if (semVoz) stringResource(R.string.tradutor_sem_voz) else null
         TelaFraseGrande(texto.trim(), traducao, para.etiqueta, aviso, { grande = false }, if (numeros) Tom.ERRO else Tom.AVISO, ::falarTraducao)
     } else TelaTradutor(
-        DadosTradutor(ia, de, para, texto, traducao, trabalho != null, falhou, microfone.ouvindo, microfone.aviso, semVoz, numeros),
+        DadosTradutor(ia, de, para, texto, traducao, trabalho != null, falhou, microfone.paraATela(), microfone.aviso, semVoz, numeros, microfone.forca),
         AcoesTradutor(
             voltar = voltar, escolherDe = { escolher(it, if (it == para) de else para) }, escolherPara = { escolher(if (it == de) para else de, it) },
             // Trocar serve para a conversa: o que foi dito vira o ponto de partida da resposta.
-            trocar = { val novo = traducao.ifEmpty { texto }; escolher(para, de); texto = novo },
-            escrever = { limpar(); texto = it.take(Tradutor.MAIOR_TEXTO) }, falar = microfone.alternar, traduzir = { traduzir(porVoz = false) }, ouvir = ::falarTraducao, mostrar = { grande = true },
+            trocar = { microfone.largar(); val novo = traducao.ifEmpty { texto }; escolher(para, de); texto = novo },
+            escrever = { microfone.largar(); limpar(); texto = it.take(Tradutor.MAIOR_TEXTO) }, falar = { if (microfone.estado == null) limpar(); microfone.alternar("") }, traduzir = { if (microfone.estado != null) microfone.terminar() else traduzir(porVoz = false) }, ouvir = ::falarTraducao, mostrar = { grande = true },
             frases = { abrir(Ferramenta.FRASES.rota) }, modelos = { abrir(Rota.MODELOS) },
         ),
     )

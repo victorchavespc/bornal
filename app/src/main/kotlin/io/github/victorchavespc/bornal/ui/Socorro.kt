@@ -28,7 +28,6 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.R
-import io.github.victorchavespc.bornal.LocalBotoesDeVolume
 import io.github.victorchavespc.bornal.nucleo.Comando
 import androidx.navigation.NavGraphBuilder
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
@@ -123,12 +122,6 @@ fun Passos(guia: Guia, voltar: () -> Unit, abrirGuia: () -> Unit, abrirRcp: () -
     LifecycleStartEffect(passo, voz) {
         if (voz) fala.falar("${passo + 1}. $texto") else fala.calar()
         onStopOrDispose { fala.calar() }
-    }
-
-    val botoes = LocalBotoesDeVolume.current
-    DisposableEffect(botoes) {
-        botoes.aoApertar = { aumentar -> irPara(if (aumentar) passo + 1 else passo - 1) }
-        onDispose { botoes.aoApertar = null }
     }
 
     if (podeEscutar) {

@@ -66,9 +66,9 @@
     <string name="passos_calar">Parar de ler em voz alta</string>
     <string name="passos_escuta_ligar">Avançar por voz</string>
     <string name="passos_escuta_desligar">Parar de avançar por voz</string>
-    <string name="passos_dica">Volume mais avança. Volume menos volta.</string>
-    <string name="passos_dica_voz">Diga “próximo”, “voltar” ou “repetir”. Os botões de volume também servem.</string>
-    <string name="passos_escuta_falhou">Este celular não conseguiu ouvir sem internet. Use os botões de volume.</string>
+    <string name="passos_dica">Toque no lado direito para avançar e no esquerdo para voltar. Ou arraste.</string>
+    <string name="passos_dica_voz">Diga “próximo”, “voltar” ou “repetir”. Tocar no lado da tela também serve.</string>
+    <string name="passos_escuta_falhou">Este celular não conseguiu ouvir sem internet. Toque no lado da tela para mudar de passo.</string>
 
     <string name="rcp_titulo">RCP</string>
     <string name="rcp_palavras">ritmo massagem cardíaca compressões metrônomo não respira</string>

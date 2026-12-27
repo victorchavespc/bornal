@@ -4,7 +4,9 @@
     <string name="perguntar_campo">O que você quer saber?</string>
     <string name="perguntar_botao">Perguntar</string>
     <string name="perguntar_falar">Perguntar por voz</string>
-    <string name="perguntar_ouvindo">Ouvindo. Fale a pergunta.</string>
+    <string name="microfone_preparando">Abrindo o microfone. Espere.</string>
+    <string name="microfone_ouvindo">Pode falar. Pausas não atrapalham.</string>
+    <string name="microfone_terminando">Escrevendo o fim…</string>
     <string name="perguntar_parar_de_ouvir">Parar de ouvir</string>
     <string name="perguntar_nao_ouvi">Não ouvi nada. Tente de novo, mais perto do celular.</string>
     <string name="perguntar_voz_falhou">O reconhecimento de voz do aparelho falhou. Escreva a pergunta.</string>

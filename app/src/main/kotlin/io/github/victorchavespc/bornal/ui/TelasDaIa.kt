@@ -1,6 +1,8 @@
 package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -8,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -34,6 +37,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -43,9 +50,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
@@ -69,14 +78,23 @@ import io.github.victorchavespc.bornal.nucleo.Passagem
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Tradutor
+import io.github.victorchavespc.bornal.som.Ditado
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
 
-/** [ouvindo] nulo quando o aparelho não reconhece fala sem internet; [lendo] nulo quando não tem voz em português. */
+enum class EstadoDoMicrofone(@param:StringRes val aviso: Int) {
+    FECHADO(0), PREPARANDO(R.string.microfone_preparando), OUVINDO(R.string.microfone_ouvindo), TERMINANDO(R.string.microfone_terminando);
+
+    companion object {
+        fun de(estado: Ditado.Estado) = when (estado) { Ditado.Estado.PREPARANDO -> PREPARANDO; Ditado.Estado.OUVINDO -> OUVINDO; Ditado.Estado.TERMINANDO -> TERMINANDO }
+    }
+}
+
+/** [microfone] nulo quando o aparelho não reconhece fala sem internet; [lendo] nulo quando não tem voz em português. */
 data class DadosPerguntar(
     val ia: EstadoDaIa, val conversa: Conversa? = null, val recomendado: Pacote = ModelosDeIa.E4B, val baixa: Baixa? = null, val soWifi: Boolean = true,
-    val texto: String = "", val ouvindo: Boolean? = null, val lendo: Boolean? = null, @param:StringRes val avisoDaVoz: Int? = null,
+    val texto: String = "", val microfone: EstadoDoMicrofone? = null, val lendo: Boolean? = null, @param:StringRes val avisoDaVoz: Int? = null, val forca: () -> Float = { 0f },
 )
 
 class AcoesPerguntar(
@@ -93,8 +111,9 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
     rodape = {
         dados.avisoDaVoz?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
         val vale = dados.texto.any(Char::isLetterOrDigit)
-        CampoDeConversa(dados.texto, stringResource(if (dados.ouvindo == true) R.string.perguntar_ouvindo else R.string.perguntar_campo), aoEnviar = { if (vale) acoes.perguntar(dados.texto) }, aoMudar = acoes.escrever) {
-            dados.ouvindo?.let { BotaoDeFala(it, R.string.perguntar_falar, acoes.ouvir) }
+        AvisoDoMicrofone(dados.microfone, dados.forca)
+        CampoDeConversa(dados.texto, stringResource(R.string.perguntar_campo), aoEnviar = { if (vale) acoes.perguntar(dados.texto) }, aoMudar = acoes.escrever) {
+            dados.microfone?.let { BotaoDeFala(it, R.string.perguntar_falar, acoes.ouvir) }
             BotaoRedondo(R.drawable.ic_mandar, stringResource(R.string.perguntar_botao), habilitado = vale, cheio = true) { acoes.perguntar(dados.texto) }
         }
     },
@@ -104,6 +123,7 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
     if (conversa != null) { Respondida(conversa, dados, acoes); return@Tela }
 
     Capa(stringResource(R.string.perguntar_capa), stringResource(R.string.perguntar_explica), R.drawable.gravura_lampiao, Papel.FLOR) {}
+    LembreteDeRiscos(R.string.riscos_resposta, alerta = true)
     SituacaoDaIa(dados, acoes)
     Parte(stringResource(R.string.perguntar_exemplos))
     Grupo { stringArrayResource(R.array.perguntas_de_exemplo).forEach { exemplo -> Linha(exemplo) { acoes.perguntar(exemplo) } } }
@@ -116,8 +136,31 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
 }
 
 @Composable
-private fun BotaoDeFala(ouvindo: Boolean, @StringRes falar: Int, aoTocar: () -> Unit) =
-    BotaoRedondo(if (ouvindo) R.drawable.ic_parar else R.drawable.ic_microfone, stringResource(if (ouvindo) R.string.perguntar_parar_de_ouvir else falar), ligado = ouvindo, aoTocar = aoTocar)
+private fun BotaoDeFala(estado: EstadoDoMicrofone, @StringRes falar: Int, aoTocar: () -> Unit) {
+    val aberto = estado != EstadoDoMicrofone.FECHADO
+    BotaoRedondo(if (aberto) R.drawable.ic_parar else R.drawable.ic_microfone, stringResource(if (aberto) R.string.perguntar_parar_de_ouvir else falar), ligado = aberto, aoTocar = aoTocar)
+}
+
+/** Diz a hora certa de falar: antes de o microfone abrir, o que se diz se perde. As barras mostram que o som está chegando. */
+@Composable
+private fun AvisoDoMicrofone(estado: EstadoDoMicrofone?, forca: () -> Float) {
+    if (estado == null || estado == EstadoDoMicrofone.FECHADO) return
+    val ouvindo = estado == EstadoDoMicrofone.OUVINDO
+    val cor by animateColorAsState(if (ouvindo) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, label = "microfone")
+    val altura by animateFloatAsState(if (ouvindo) forca() else 0f, label = "som")
+    Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.size(34.dp, 24.dp).drawBehind {
+            val largura = 4.dp.toPx(); val passo = (size.width - largura) / (BARRAS.size - 1)
+            BARRAS.forEachIndexed { i, parte ->
+                val alta = (size.height * (0.18f + 0.82f * altura * parte)).coerceAtLeast(largura)
+                drawRoundRect(cor, Offset(passo * i, (size.height - alta) / 2), Size(largura, alta), CornerRadius(largura / 2))
+            }
+        })
+        Text(stringResource(estado.aviso), Modifier.padding(start = 14.dp), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+private val BARRAS = floatArrayOf(0.5f, 0.85f, 1f, 0.7f, 0.45f)
 
 /** O que impede a IA de responder agora, e o que fazer. Não mostra nada quando está tudo certo. */
 @Composable
@@ -176,6 +219,7 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         if (resposta.cortadas > 0) Miudo(pluralStringResource(R.plurals.resposta_cortadas, resposta.cortadas, resposta.cortadas))
         Miudo(stringResource(R.string.resposta_aviso), R.drawable.ic_ia)
         Fontes(conversa.fontes, acoes.abrirFonte)
+        LembreteDeRiscos(R.string.riscos_resposta)
     } else if (conversa.trechos.isNotEmpty()) {
         Parte(stringResource(if (conversa.passo == Passo.SEM_IA) R.string.resposta_trechos else R.string.resposta_parecidos))
         conversa.trechos.take(if (conversa.passo == Passo.SEM_IA) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
@@ -361,7 +405,7 @@ private fun NoCelular(modelo: Modelo, emUso: Boolean, usar: () -> Unit, apagar: 
 
 data class DadosTradutor(
     val ia: EstadoDaIa, val de: Tradutor.Idioma, val para: Tradutor.Idioma, val texto: String = "", val traducao: String = "", val traduzindo: Boolean = false, val falhou: Boolean = false,
-    val ouvindo: Boolean? = null, @param:StringRes val avisoDaVoz: Int? = null, val semVoz: Boolean = false, val numerosDiferentes: Boolean = false,
+    val microfone: EstadoDoMicrofone? = null, @param:StringRes val avisoDaVoz: Int? = null, val semVoz: Boolean = false, val numerosDiferentes: Boolean = false, val forca: () -> Float = { 0f },
 )
 
 class AcoesTradutor(
@@ -383,9 +427,10 @@ fun TelaTradutor(dados: DadosTradutor, acoes: AcoesTradutor) = Tela(titulo = str
         trocar()
         EscolhaDeIdioma(R.string.tradutor_para, dados.para, Modifier.weight(1f), acoes.escolherPara)
     }
-    CampoDeConversa(dados.texto, stringResource(if (dados.ouvindo == true) R.string.perguntar_ouvindo else R.string.tradutor_campo), linhas = 8, aoMudar = acoes.escrever) {
-        dados.ouvindo?.let { BotaoDeFala(it, R.string.tradutor_falar, acoes.falar) }
+    CampoDeConversa(dados.texto, stringResource(R.string.tradutor_campo), linhas = 8, aoMudar = acoes.escrever) {
+        dados.microfone?.let { BotaoDeFala(it, R.string.tradutor_falar, acoes.falar) }
     }
+    AvisoDoMicrofone(dados.microfone, dados.forca)
     dados.avisoDaVoz?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
     BotaoCheio(stringResource(R.string.tradutor_botao), habilitado = !dados.traduzindo && dados.texto.any(Char::isLetterOrDigit), icone = R.drawable.ic_traduzir, aoTocar = acoes.traduzir)
     if (dados.traducao.isNotEmpty()) Cartao(tom = Tom.AVISO) {

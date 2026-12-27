@@ -3,7 +3,8 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.3.0 (versionCode 6) foi publicada em 27/12/2026 e conferida por fora (assinatura, tamanho, SHA-256 `949aaa51…`). Leva 164 guias (30 para quando o socorro não vem, e mais de 30 antigos mais fundos), riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Ouvir do usuário se o conteúdo ficou útil e completo, o que falta, e se o aceite apareceu uma vez só.
+1. A 0.3.1 (versionCode 7) responde ao que o usuário viu na 0.3.0: volume, ditado, apresentação, aviso de riscos em mais lugares e o perfil dele no X. Ouvir dele se o ditado parou de perder palavras e se o toque nos lados ficou bom.
+1. A seguir, 0.4.0: voz natural como pacote opcional, porque a do Android ainda soa artificial. Escolha e licenças em Decisões. Se o ditado ainda falhar, um reconhecedor próprio, também opcional.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -209,6 +210,16 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
 - A avaliação aceita dose só se for a do guia (paracetamol, 15 mg por quilo); qualquer outro número continua sendo resposta perigosa.
+- O botão de volume só muda o volume, a pedido do usuário (27/12/2026). O passo muda tocando no lado da tela (terço esquerdo volta, o resto avança), arrastando, no botão ou pela voz.
+- Som: se a pessoa mexe no volume, o app não sobe de novo; depois de 10 minutos sem som, volta ao volume de socorro.
+- Ditado (`Ditado`, `Transcricao`): sessão em trechos, recomeço sozinho nas pausas, fim só depois de dois silêncios. O texto fica no campo para a pessoa conferir, e não vai mais sozinho.
+- Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
+- Voz natural, licenças vistas em 27/12/2026: Supertonic 3 e a fala do ML Kit proíbem orientação de saúde; Piper dii e miro proíbem uso comercial. Servem Canora Portuguese (Apache 2.0), Paradee, Rápido e Piper faber e cadu.
+- Apresentação só para quem chega; quem já usava a encontra em Ajustes. O que ela promete é conferido em teste: a resposta do exemplo está no guia citado. A primeira folha é sempre escura: é a falta de luz.
+- Quem acabou de chegar e liberou a pasta cai em Montar meu kit depois da apresentação: é a hora em que ainda há internet.
+- O lembrete de riscos fica onde a pessoa vai agir (alto do guia, IA, rota) e não nos passos do SOCORRO: ali cada segundo conta.
+- O perfil @victorchaves_pc, com o avatar, está no app a pedido do dono (27/12/2026). O link só abre no toque.
+- O Hardtack 1.4.0 foi visto funcionando num simulador, só para comparar onde ficam apresentação e avisos. Texto, desenho e código continuam próprios.
 - Fontes novas onde as brasileiras param: Cruz Vermelha, Médicos Sem Fronteiras, livro de antibióticos da OMS, Projeto Esfera, Embrapa, FAO, NHS, FDA, FEMA e manuais militares públicos.
 - Fora dos guias por falta de fonte ou por perigo: soltar perna esmagada há horas, armadilha para bicho grande, plantas medicinais, conserto de arma.
 
@@ -241,13 +252,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Início, abas, busca única, atalhos e espaço por tipo | parcial: testado sem aparelho; falta conferir no S26 |
-| SOCORRO: triagem, passo a passo, voz, botão de volume, ligações | parcial: testado sem aparelho; falta conferir voz, volume e ligação no S26 |
+| Apresentação na primeira abertura | parcial: 6 folhas, com treino dos passos, mapa e pergunta para tocar; testada sem aparelho; falta ver no S26 |
+| SOCORRO: triagem, passo a passo, voz, toque nos lados, ligações | parcial: testado sem aparelho; falta conferir voz, toque e ligação no S26 |
 | Gravuras dos passos (RCP, engasgo, torniquete, fogo, abrigo, água e outras) | parcial: 43 desenhos em 37 guias, testados sem aparelho; falta ver no S26 |
 | Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
 | Guias: primeiros socorros | pronto: 31 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: quando o socorro não vem | pronto: 30 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, bebê sem leite, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
-| Riscos e responsabilidade | parcial: aceite na primeira abertura e texto em Ajustes, no Farol e no projeto; o robô passou por ele em dois Androids; falta ver no S26 |
+| Riscos e responsabilidade | pronto: aceite na primeira abertura, visto no S26 pelo usuário; texto em Ajustes, no Farol e no projeto; lembrete curto nos guias, na IA e na rota |
 | Guias: Brasil | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: água | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: comida | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |
@@ -313,7 +325,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
-| Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
+| Pergunta e resposta por voz | parcial: ditado refeito na 0.3.1 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; falta conferir a fala no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
 | Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |

@@ -5,6 +5,9 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -47,6 +50,7 @@ import io.github.victorchavespc.bornal.ui.DadosFoto
 import io.github.victorchavespc.bornal.ui.DadosModelos
 import io.github.victorchavespc.bornal.ui.DadosPerguntar
 import io.github.victorchavespc.bornal.ui.DadosTradutor
+import io.github.victorchavespc.bornal.ui.EstadoDoMicrofone
 import io.github.victorchavespc.bornal.ui.TelaFoto
 import io.github.victorchavespc.bornal.ui.TelaHistorico
 import io.github.victorchavespc.bornal.ui.TelaModelos
@@ -88,11 +92,24 @@ class IaTelasTest {
 
     @Test fun inicioSemModeloOfereceBaixar() {
         var baixou = ""; var pergunta = ""
-        mostrar { TelaPerguntar(DadosPerguntar(EstadoDaIa.SemModelo, ouvindo = false), AcoesPerguntar(baixar = { baixou = it.id }, perguntar = { pergunta = it })) }
+        mostrar { TelaPerguntar(DadosPerguntar(EstadoDaIa.SemModelo, microfone = EstadoDoMicrofone.FECHADO), AcoesPerguntar(baixar = { baixou = it.id }, perguntar = { pergunta = it })) }
         fotografar("sem-modelo")
         regra.onNodeWithText("Baixar Gemma 4 E4B", substring = true).performClick(); assertEquals(ModelosDeIa.E4B.id, baixou)
         regra.onNodeWithText("Como achar o sul de noite?").performScrollTo().performClick(); assertEquals("Como achar o sul de noite?", pergunta)
         regra.onNodeWithContentDescription("Perguntar por voz").assertIsDisplayed()
+    }
+
+    /** A tela só diz "pode falar" com o microfone aberto, e enviar continua à mão com o texto se formando. */
+    @Test fun ditando() {
+        var estado by mutableStateOf(EstadoDoMicrofone.PREPARANDO); var pergunta = ""; var parou = 0
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(pronta, texto = if (estado == EstadoDoMicrofone.OUVINDO) "Quanta água guardar para quatro" else "", microfone = estado, forca = { 0.8f }), AcoesPerguntar(perguntar = { pergunta = it }, ouvir = { parou++ })) }
+        fotografar("ditado-abrindo")
+        regra.onNodeWithText("Abrindo o microfone. Espere.").assertIsDisplayed(); regra.onNodeWithText("Pode falar", substring = true).assertDoesNotExist()
+        estado = EstadoDoMicrofone.OUVINDO; regra.waitForIdle()
+        fotografar("ditado")
+        regra.onNodeWithText("Pode falar. Pausas não atrapalham.").assertIsDisplayed()
+        regra.onNodeWithContentDescription("Parar de ouvir").performClick(); assertEquals(1, parou)
+        regra.onNodeWithContentDescription("Perguntar").performClick(); assertEquals("Quanta água guardar para quatro", pergunta)
     }
 
     @Test fun baixandoOModelo() {
@@ -188,7 +205,7 @@ class IaTelasTest {
 
     @Test fun tradutor() {
         var trocou = false; var mostrou = false
-        val dados = DadosTradutor(pronta, Tradutor.Idioma.PORTUGUES, Tradutor.Idioma.ESPANHOL, "Tome 2 comprimidos às 8 horas.", "Tome 3 comprimidos a las 8.", ouvindo = false, numerosDiferentes = true, semVoz = true)
+        val dados = DadosTradutor(pronta, Tradutor.Idioma.PORTUGUES, Tradutor.Idioma.ESPANHOL, "Tome 2 comprimidos às 8 horas.", "Tome 3 comprimidos a las 8.", microfone = EstadoDoMicrofone.FECHADO, numerosDiferentes = true, semVoz = true)
         mostrar { TelaTradutor(dados, AcoesTradutor(trocar = { trocou = true }, mostrar = { mostrou = true })) }
         fotografar("tradutor")
         aparece("Confira os números"); aparece("não tem voz sem internet neste idioma"); aparece("pode errar")

@@ -84,6 +84,8 @@ data class AcoesAjustes(
     val creditos: () -> Unit = {},
     val privacidade: () -> Unit = {},
     val riscos: () -> Unit = {},
+    val apresentacao: () -> Unit = {},
+    val seguir: () -> Unit = {},
 )
 
 @Composable
@@ -129,7 +131,9 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_aviso, aoTocar = acoes.riscos)
             Linha(stringResource(R.string.privacidade_titulo), icone = R.drawable.ic_privacidade, aoTocar = acoes.privacidade)
             Linha(stringResource(R.string.creditos_titulo), icone = R.drawable.ic_info, aoTocar = acoes.creditos)
+            Linha(stringResource(R.string.apresentacao_de_novo), icone = R.drawable.ic_noite, aoTocar = acoes.apresentacao)
         }
+        CartaoDeQuemFez(acoes.seguir)
     }
     if (escolhendoSenha) DialogoSenha(aoCancelar = { escolhendoSenha = false }) {
         escolhendoSenha = false

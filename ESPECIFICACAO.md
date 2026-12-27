@@ -76,7 +76,7 @@ Construa neste repositório o Bornal: um app Android nativo de sobrevivência, e
 
 # FASE 1: KIT QUE FUNCIONA SEM BAIXAR NADA
 - Início: botão grande SOCORRO, busca única, atalhos (lanterna, bússola, água, hospital, frases), espaço ocupado por tipo e guias. Abas: Kit, Biblioteca, Mapa, Perguntar, Ferramentas.
-- SOCORRO: triagem "O que está acontecendo?" que chega à tela certa em até 3 toques. Um passo por vez, letra grande, leitura em voz alta, avanço por voz ou botão de volume, ligação para 192, 193, 190 e 199, e telefones de emergência de outros países para viagem.
+- SOCORRO: triagem "O que está acontecendo?" que chega à tela certa em até 3 toques. Um passo por vez, letra grande, leitura em voz alta, avanço por voz, com o dedo ou tocando no lado da tela (o botão de volume só muda o volume: mudado pelo usuário em 27/12/2026), ligação para 192, 193, 190 e 199, e telefones de emergência de outros países para viagem.
 - RCP: ritmo de 110 por minuto em som, vibração e tela; adulto, criança e bebê; opção 30 por 2.
 - Guias com texto próprio, cobrindo todos estes temas:
   Primeiros socorros: parada cardíaca, engasgo, hemorragia, choque, queimadura, infarto, AVC, convulsão, alergia grave, asma, posição de recuperação, cabeça e coluna, fratura, tórax, hipotermia, congelamento, insolação, afogamento, intoxicação, overdose, monóxido de carbono, choque elétrico, ferida e infecção, mordida e raiva, diarreia e desidratação, parto de emergência, dente, olhos, hipoglicemia, dor e febre, kit de primeiros socorros.

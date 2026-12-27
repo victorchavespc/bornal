@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="apresentacao_pular">Pular</string>
+    <string name="apresentacao_continuar">Continuar</string>
+    <string name="apresentacao_comecar">Começar</string>
+    <string name="apresentacao_pronto">Pronto</string>
+    <string name="apresentacao_de_novo">Ver a apresentação de novo</string>
+    <string name="apresentacao_conta">Tela %1$d de %2$d</string>
+
+    <string name="apresentacao_escuro">Acabou a luz.\nAcabou o sinal.</string>
+    <string name="apresentacao_escuro_texto">E agora? Toque no lampião.</string>
+    <string name="apresentacao_lampiao">Acender o lampião</string>
+    <string name="apresentacao_aceso">O Bornal continua aceso.</string>
+    <string name="apresentacao_aceso_texto">Guias, mapas, livros e uma IA, tudo dentro do celular. Funciona sem internet, sem sinal e sem conta.</string>
+
+    <string name="apresentacao_passos">Um passo por vez</string>
+    <string name="apresentacao_passos_texto">Na emergência, toque no botão vermelho. Ele mostra o que fazer com letra grande e lê em voz alta.</string>
+    <string name="apresentacao_treine">Treine aqui</string>
+    <string-array name="apresentacao_treino">
+        <item>Toque no lado direito deste cartão.</item>
+        <item>Isso. No lado esquerdo, você volta. Avance mais uma vez.</item>
+        <item>Pronto. Também dá para arrastar, e o botão de volume muda só o volume da voz.</item>
+    </string-array>
+
+    <string name="apresentacao_mapa">O mapa acha o caminho</string>
+    <string name="apresentacao_mapa_texto">Baixe o seu estado uma vez. Depois, sem internet, ele mostra onde você está e leva a pé, de bicicleta ou de carro.</string>
+    <string name="apresentacao_toque_lugar">Toque no hospital, na água ou no abrigo.</string>
+    <string name="apresentacao_hospital">Hospital</string>
+    <string name="apresentacao_agua">Água</string>
+    <string name="apresentacao_abrigo">Abrigo</string>
+    <string name="apresentacao_ate_hospital">Caminho até o hospital. Tente outro lugar.</string>
+    <string name="apresentacao_ate_agua">Caminho até a água. Tente outro lugar.</string>
+    <string name="apresentacao_ate_abrigo">Caminho até o abrigo. Tente outro lugar.</string>
+    <string name="apresentacao_mapa_exemplo">Vila de exemplo. No app, o mapa é o de verdade.</string>
+
+    <string name="apresentacao_pergunte">Pergunte e veja de onde saiu</string>
+    <string name="apresentacao_pergunte_texto">A IA do celular lê os guias, os livros e os seus documentos. Ela mostra a fonte de cada resposta.</string>
+    <string name="apresentacao_toque_pergunta">Toque numa pergunta.</string>
+    <string name="apresentacao_fonte">Guia: %1$s</string>
+    <string-array name="apresentacao_perguntas">
+        <item>Quanta água guardar para 4 pessoas?</item>
+        <item>Como achar o sul de noite?</item>
+    </string-array>
+    <string-array name="apresentacao_respostas">
+        <item>Uma família de 4 pessoas precisa de 48 litros para 3 dias e de 224 litros para 2 semanas.</item>
+        <item>Estique o braço maior da cruz 4 vezes e meia na direção do pé e desça reto até o horizonte.</item>
+    </string-array>
+    <string-array name="apresentacao_fontes">
+        <item>Quanta água guardar</item>
+        <item>Achar o sul pelo Cruzeiro do Sul</item>
+    </string-array>
+
+    <string name="apresentacao_dentro">O que vai dentro</string>
+    <string name="apresentacao_dentro_texto">Os guias e as ferramentas já vieram. O resto você escolhe e baixa.</string>
+    <string name="apresentacao_guias">Mais de 150 guias, com e sem socorro</string>
+    <string name="apresentacao_livros">Livros e os seus documentos</string>
+    <string name="apresentacao_ferramentas">Lanterna, bússola, apito e mais</string>
+    <string name="apresentacao_conversa">Conversa por perto, sem internet</string>
+
+    <string name="apresentacao_antes">Encha antes de precisar</string>
+    <string name="apresentacao_antes_texto">Com Wi-Fi e na tomada, faça nesta ordem:</string>
+    <string name="apresentacao_kit">Montar meu kit</string>
+    <string name="apresentacao_kit_texto">Em Biblioteca. Você diz quanto espaço quer usar e de quais estados quer o mapa. O app escolhe os livros.</string>
+    <string name="apresentacao_baixe_ia">Baixar a IA</string>
+    <string name="apresentacao_baixe_ia_texto">Em Perguntar. É um arquivo grande, de 2 a 4 GB. Baixa mesmo com a tela apagada.</string>
+    <string name="apresentacao_fichas">Preencher as fichas</string>
+    <string name="apresentacao_fichas_texto">Em Ferramentas. Sangue, alergias e remédios de cada pessoa da família.</string>
+    <string name="apresentacao_guardiao">Depois, o Guardião do kit diz o que ainda falta.</string>
+
+    <string name="apresentacao_sem_conta">Sem conta, sem anúncio e sem rastreamento.</string>
+    <string name="apresentacao_cifrado">Notas, fichas e documentos ficam cifrados neste celular.</string>
+    <string name="apresentacao_aceite">Ao usar o Bornal, você aceita os</string>
+</resources>

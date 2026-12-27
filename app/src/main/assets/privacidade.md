@@ -1,6 +1,6 @@
 # Privacidade no Bornal
 
-Vale a partir de 26 de dezembro de 2026.
+Vale a partir de 27 de dezembro de 2026.
 
 ## Resumo
 O Bornal não tem conta, anúncio nem rastreamento. O que você escreve fica no seu celular. Quem faz o Bornal não recebe nenhum dado seu e não tem servidor para isso.
@@ -24,7 +24,7 @@ A procura por versão nova é automática. Para desligar, vá em Ajustes, Atuali
 
 ## O que você pede à IA
 A pergunta, a voz, a foto e a resposta são tratadas dentro do celular. A foto é apagada logo depois da leitura.
-A voz vira texto no reconhecimento de fala do próprio aparelho. A leitura em voz alta usa o programa de voz do Android que você escolheu.
+A voz vira texto no reconhecimento de fala do próprio aparelho. A leitura em voz alta usa a melhor voz sem internet que o aparelho tiver.
 
 ## O que sai do celular quando você manda
 - Conversas por perto: vão por Bluetooth, de celular em celular. As particulares são cifradas. Na sala aberta, qualquer pessoa por perto com o Bornal lê.
@@ -32,6 +32,7 @@ A voz vira texto no reconhecimento de fala do próprio aparelho. A leitura em vo
 - Etiqueta NFC: quem encostar o celular lê o que você gravou, sem senha.
 - Ficha na tela bloqueada: quem pegar o celular vê a ficha que você liberou.
 - Farol, Passar adiante e cópia entre aparelhos: levam o aplicativo, livros e mapas. Seus dados pessoais nunca vão junto.
+- Perfil de quem fez, no X: só abre se você tocar no botão, no navegador ou no aplicativo do X.
 - Ligação e mensagem: abrem o telefone ou o aplicativo que você escolher, e aí valem as regras dele.
 
 ## Permissões

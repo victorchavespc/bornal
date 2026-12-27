@@ -395,6 +395,7 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Folha(viagem.nom
                     if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida), style = letras.bodyLarge)
                 }
             }
+            LembreteDeRiscos(R.string.riscos_rota, comAtalho = false)
             // Enquanto calcula, o botão só guarda o lugar: o leitor de tela não o anuncia.
             Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) { BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, aoTocar = acoes.comecar) }
         }

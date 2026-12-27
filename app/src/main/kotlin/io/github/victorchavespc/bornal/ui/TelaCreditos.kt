@@ -1,18 +1,40 @@
 package io.github.victorchavespc.bornal.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 
@@ -109,3 +131,45 @@ fun UsarAceite(aoAceitar: () -> Unit, aoSocorro: () -> Unit) {
 }
 
 const val RISCOS = "riscos.md"
+
+/** Abre "Riscos e responsabilidade" de qualquer tela. Nulo com o celular bloqueado: ali só cabe o socorro. */
+val LocalAbrirRiscos = staticCompositionLocalOf<(() -> Unit)?> { null }
+
+/** O lembrete curto onde a pessoa vai agir: no alto do guia, na IA e na rota. Tocar abre o texto inteiro. */
+@Composable
+fun LembreteDeRiscos(@StringRes texto: Int, alerta: Boolean = false, comAtalho: Boolean = true) {
+    val abrir = LocalAbrirRiscos.current.takeIf { comAtalho }
+    val cor = if (alerta) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        Modifier.fillMaxWidth().then(if (abrir != null) Modifier.clip(MaterialTheme.shapes.small).clickable(onClickLabel = stringResource(R.string.riscos_titulo), onClick = abrir).heightIn(min = 48.dp) else Modifier),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(painterResource(if (alerta) R.drawable.ic_alerta else R.drawable.ic_info), null, Modifier.size(20.dp), tint = cor)
+        Text(
+            buildAnnotatedString {
+                append(stringResource(texto))
+                if (abrir != null) { append(' '); withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append(stringResource(R.string.riscos_titulo)) } }
+            },
+            Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.bodyMedium, color = cor,
+        )
+    }
+}
+
+/** Quem faz o Bornal, e onde acompanhar. [aoFechar] nulo onde o cartão fica sempre, em Ajustes. O endereço só abre se a pessoa tocar. */
+@Composable
+fun CartaoDeQuemFez(aoSeguir: () -> Unit, aoFechar: (() -> Unit)? = null) = Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.extraLarge, MaterialTheme.colorScheme.surfaceContainer) {
+    Column(Modifier.padding(start = 16.dp, end = 10.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row {
+            Image(painterResource(R.drawable.foto_de_quem_fez), null, Modifier.size(56.dp).clip(CircleShape))
+            Column(Modifier.weight(1f).padding(start = 14.dp)) {
+                Text(stringResource(R.string.quem_fez), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.quem_fez_texto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (aoFechar != null) BotaoRedondo(R.drawable.ic_fechar, stringResource(R.string.fechar), aoTocar = aoFechar)
+        }
+        Box(Modifier.padding(end = 6.dp)) { BotaoContorno(stringResource(R.string.quem_fez_seguir, PERFIL), icone = R.drawable.ic_mundo, aoTocar = aoSeguir) }
+    }
+}
+
+private const val PERFIL = "@victorchaves_pc"
+const val ENDERECO_DO_PERFIL = "https://x.com/victorchaves_pc"

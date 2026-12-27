@@ -112,6 +112,13 @@ class Ajustes(contexto: Context) {
     /** Qual texto de riscos a pessoa aceitou; zero se nenhum. */
     var riscosAceitos by Numero("riscos_aceitos")
 
+    /** A apresentação da primeira abertura, vista ou pulada. Pode ser revista em Ajustes. */
+    var viuApresentacao by Logico("viu_apresentacao")
+    val novato: Boolean get() = riscosAceitos == 0L && !viuApresentacao
+
+    /** O cartão de quem faz o app, fechado no Início. Em Ajustes ele continua. */
+    var fechouQuemFez by Logico("fechou_quem_fez")
+
     /** A pessoa preferiu seguir sem dar a permissão; não insistir a cada abertura. */
     var dispensouPasta by Logico("dispensou_pasta")
     var dispensouInstalacao by Logico("dispensou_instalacao")

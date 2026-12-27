@@ -5,15 +5,20 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -27,6 +32,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -39,14 +45,22 @@ import io.github.victorchavespc.bornal.dados.Guardado
 import io.github.victorchavespc.bornal.dados.Mantimento
 import io.github.victorchavespc.bornal.dados.Plano
 import io.github.victorchavespc.bornal.ferramentas.VigiaDeValidade
+import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Idioma
 import io.github.victorchavespc.bornal.nucleo.PaisDeViagem
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
 import io.github.victorchavespc.bornal.ui.Aparencia
+import io.github.victorchavespc.bornal.ui.CartaoDeQuemFez
 import io.github.victorchavespc.bornal.ui.Credito
+import io.github.victorchavespc.bornal.ui.ENDERECO_DO_PERFIL
 import io.github.victorchavespc.bornal.ui.Ferramenta
+import io.github.victorchavespc.bornal.ui.LembreteDeRiscos
+import io.github.victorchavespc.bornal.ui.LocalAbrirRiscos
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
+import io.github.victorchavespc.bornal.ui.Tela
+import io.github.victorchavespc.bornal.ui.TelaAceite
+import io.github.victorchavespc.bornal.ui.TelaApresentacao
 import io.github.victorchavespc.bornal.ui.TelaCreditos
 import io.github.victorchavespc.bornal.ui.TelaFerramentas
 import io.github.victorchavespc.bornal.ui.TelaFraseGrande
@@ -55,7 +69,6 @@ import io.github.victorchavespc.bornal.ui.TelaMantimento
 import io.github.victorchavespc.bornal.ui.TelaMantimentos
 import io.github.victorchavespc.bornal.ui.TelaMudarFicha
 import io.github.victorchavespc.bornal.ui.TelaPlano
-import io.github.victorchavespc.bornal.ui.TelaAceite
 import io.github.victorchavespc.bornal.ui.TelaPrivacidade
 import io.github.victorchavespc.bornal.ui.TelaRiscos
 import io.github.victorchavespc.bornal.ui.TelaTelefones
@@ -252,6 +265,84 @@ class PessoalTelasTest {
         fotografar("aceite-letra-enorme")
         regra.onNodeWithText("Entendi e aceito").assertIsDisplayed(); regra.onNodeWithText("É emergência agora").assertIsDisplayed()
         aparece("Quem decide o que fazer é você")
+    }
+
+    /** A primeira abertura inteira: acender o lampião, treinar o toque nos lados e chegar ao aceite. */
+    @Test fun apresentacao() {
+        var fim = 0; var riscos = 0; var socorro = 0
+        mostrar { TelaApresentacao({ fim++ }, { riscos++ }, { socorro++ }) }
+        fotografar("apresentacao-1-escuro")
+        regra.onNodeWithText("Acabou o sinal", substring = true).assertIsDisplayed()
+        regra.onNodeWithText("É emergência agora").performClick(); assertEquals(1, socorro)
+        regra.onNodeWithText("Acender o lampião").performClick()
+        fotografar("apresentacao-1-aceso")
+        regra.onNodeWithText("O Bornal continua aceso.").assertIsDisplayed(); regra.onNodeWithText("Acabou o sinal", substring = true).assertDoesNotExist()
+        regra.onNodeWithText("Continuar").performClick(); fotografar("apresentacao-2")
+        // O cartão responde como a tela de SOCORRO.
+        val altura = regra.onNodeWithText("Passo 1 de 3").fetchSemanticsNode().boundsInRoot.center.y
+        fun lado(parte: Float) { regra.onRoot().performTouchInput { click(Offset(width * parte, altura)) }; regra.waitForIdle() }
+        lado(0.9f); regra.onNodeWithText("No lado esquerdo, você volta", substring = true).assertIsDisplayed()
+        lado(0.15f); regra.onNodeWithText("Toque no lado direito deste cartão.").assertIsDisplayed()
+        lado(0.9f); lado(0.9f); regra.onNodeWithText("só o volume da voz", substring = true).assertIsDisplayed()
+        fotografar("apresentacao-2-treino")
+        fun seguir(titulo: String) { regra.onNodeWithText("Continuar").performClick(); regra.waitForIdle(); regra.onNodeWithText(titulo).assertIsDisplayed() }
+        seguir("O mapa acha o caminho"); fotografar("apresentacao-3")
+        regra.onNodeWithText("Toque no hospital", substring = true).assertIsDisplayed()
+        regra.onNodeWithContentDescription("Hospital").performClick(); regra.waitForIdle(); fotografar("apresentacao-3-rota")
+        regra.onNodeWithText("Caminho até o hospital", substring = true).assertIsDisplayed()
+        seguir("Pergunte e veja de onde saiu"); fotografar("apresentacao-4")
+        regra.onNodeWithText("Quanta água guardar para 4 pessoas?").performClick(); regra.waitForIdle(); fotografar("apresentacao-4-resposta")
+        regra.onNodeWithText("Guia: Quanta água guardar").assertIsDisplayed()
+        seguir("O que vai dentro"); fotografar("apresentacao-5")
+        seguir("Encha antes de precisar"); fotografar("apresentacao-6")
+        regra.onNodeWithText("você aceita os Riscos e responsabilidade", substring = true).performClick(); assertEquals(1, riscos)
+        assertEquals(0, fim); regra.onNodeWithText("Começar").performClick(); assertEquals(1, fim)
+    }
+
+    /** O lembrete curto leva ao texto inteiro com um toque. */
+    @Test fun lembreteDeRiscosAbreOTexto() {
+        var abriu = 0
+        regra.setContent { TemaBornal(Aparencia.ESCURA) { CompositionLocalProvider(LocalAbrirRiscos provides { abriu++ }) { Tela("Sangramento forte") { LembreteDeRiscos(R.string.riscos_guia_de_saude); LembreteDeRiscos(R.string.riscos_guia); LembreteDeRiscos(R.string.riscos_resposta, alerta = true) } } } }
+        fotografar("lembrete")
+        regra.onNodeWithText("Não é consulta médica", substring = true).performClick(); assertEquals(1, abriu)
+        regra.onNodeWithText("A IA erra", substring = true).performClick(); assertEquals(2, abriu)
+    }
+
+    /** O que a apresentação promete é o que o app tem: as respostas do exemplo estão nos guias citados, e o número de guias é verdadeiro. */
+    @Test fun apresentacaoNaoInventa() {
+        val recursos = ApplicationProvider.getApplicationContext<Context>().resources
+        val guias = GuiasDoApp.ler(ApplicationProvider.getApplicationContext<Context>().assets)
+        val respostas = recursos.getStringArray(R.array.apresentacao_respostas); val fontes = recursos.getStringArray(R.array.apresentacao_fontes)
+        assertEquals(recursos.getStringArray(R.array.apresentacao_perguntas).size, respostas.size); assertEquals(respostas.size, fontes.size)
+        respostas.zip(fontes).forEach { (resposta, fonte) -> assertTrue(resposta, guias.todos.single { it.titulo == fonte }.textoCorrido().contains(resposta)) }
+        assertTrue("${guias.todos.size} guias", guias.todos.size > 150)
+    }
+
+    @Test fun apresentacaoSePula() {
+        var fim = 0
+        mostrar(Aparencia.AUTOMATICA) { TelaApresentacao({ fim++ }, {}) }
+        fotografar("apresentacao-escuro-de-dia")
+        regra.onNodeWithText("É emergência agora").assertDoesNotExist()
+        regra.onNodeWithText("Pular").performClick(); assertEquals(1, fim)
+    }
+
+    /** Letra enorme: cada folha rola, e o botão de seguir continua na tela. */
+    @Test fun apresentacaoComLetraEnorme() {
+        var folha by mutableIntStateOf(0)
+        mostrar(Aparencia.AUTOMATICA, fonte = 2f) { key(folha) { TelaApresentacao({}, {}, {}, folha) } }
+        repeat(6) { i ->
+            folha = i; regra.waitForIdle(); fotografar("apresentacao-letra-enorme-${i + 1}")
+            regra.onNodeWithText(when (i) { 0 -> "Acender o lampião"; 5 -> "Começar"; else -> "Continuar" }).assertIsDisplayed()
+        }
+    }
+
+    @Test fun cartaoDeQuemFez() {
+        var seguiu = 0; var fechou = 0
+        mostrar { CartaoDeQuemFez({ seguiu++ }, { fechou++ }) }
+        fotografar("quem-fez")
+        regra.onNodeWithText("Seguir @victorchaves_pc").performClick(); assertEquals(1, seguiu)
+        regra.onNodeWithContentDescription("Fechar").performClick(); assertEquals(1, fechou)
+        assertEquals("https://x.com/victorchaves_pc", ENDERECO_DO_PERFIL)
     }
 
     @Test fun riscosInteiros() {

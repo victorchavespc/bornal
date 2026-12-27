@@ -4,12 +4,15 @@ import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -19,6 +22,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -91,6 +96,23 @@ class SocorroTelasTest {
         assertEquals(2, destino)
         regra.onNodeWithText("192 SAMU").performClick()
         assertEquals("192", numero)
+    }
+
+    /** Como nos stories: o lado direito avança, o esquerdo volta. No último passo e no primeiro, nada muda. */
+    @Test fun tocarNoLadoMudaDePasso() {
+        val idas = mutableListOf<Int>(); var passo by mutableIntStateOf(0)
+        mostrar { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = false), AcoesPassos(irPara = { idas += it; passo = it })) }
+        fun tocar(onde: Float) { regra.onRoot().performTouchInput { click(Offset(width * onde, height * 0.4f)) }; regra.waitForIdle() }
+        tocar(0.1f); assertEquals(emptyList<Int>(), idas)
+        tocar(0.9f); tocar(0.6f); assertEquals(listOf(1, 2), idas)
+        tocar(0.1f); assertEquals(listOf(1, 2, 1), idas)
+        repeat(rcp.passos.size) { tocar(0.9f) }
+        assertEquals(rcp.passos.lastIndex, passo)
+        // Arrastar a folha muda um passo só: o fim do gesto não conta também como toque.
+        passo = 1; regra.waitForIdle(); idas.clear()
+        regra.onRoot().performTouchInput { swipeLeft(startX = width * 0.9f, endX = width * 0.2f) }
+        regra.waitForIdle()
+        assertEquals(listOf(2), idas)
     }
 
     /** Cada figura citada num guia abre o desenho de mesmo nome. */

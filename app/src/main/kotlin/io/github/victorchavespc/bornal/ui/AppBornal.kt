@@ -81,6 +81,8 @@ object Rota {
     const val CREDITOS = "creditos"
     const val PRIVACIDADE = "privacidade"
     const val RISCOS = "riscos"
+    const val APRESENTACAO = "apresentacao"
+    const val REVER_APRESENTACAO = "rever-apresentacao"
     const val VELOCIDADE = "velocidade"
     const val MAPA = "mapa"
     const val PERTO = "mais-perto"
@@ -120,7 +122,8 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
             (!contexto.podeInstalar() && !servicos.ajustes.dispensouInstalacao)
         if (falta) Rota.PREPARAR else Rota.INICIO
     }
-    val inicio = remember { if (servicos.ajustes.riscosAceitos < Ajustes.RISCOS) Rota.ACEITE else depoisDoAceite }
+    // A apresentação é só de quem chega. Quem já usava o app e precisa aceitar um texto novo vai direto a ele.
+    val inicio = remember { when { servicos.ajustes.riscosAceitos >= Ajustes.RISCOS -> depoisDoAceite; servicos.ajustes.novato -> Rota.APRESENTACAO; else -> Rota.ACEITE } }
     val guias by servicos.guias.collectAsStateWithLifecycle()
     val voltar: () -> Unit = { navegacao.popBackStack() }
     // Dois toques seguidos abrem uma tela só. Com a tela já parada, uma pasta dentro da outra ou um guia ligado a outro entra por cima, e voltar passa por todos.
@@ -156,7 +159,7 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     }
     LaunchedEffect(paleta) { delay(DEPOIS_DE_ABRIR); withContext(Dispatchers.Default) { FigurasDoMapa.de(paleta, contexto) } }
     Box(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, passagem, inicio, depoisDoAceite, guias, voltar, abrir, abrirMapa) }
+        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem, LocalAbrirRiscos provides { abrir(Rota.RISCOS) }) { Telas(navegacao, passagem, inicio, depoisDoAceite, guias, voltar, abrir, abrirMapa) }
         BarraDeAbas(Aba.de(entrada?.destination?.route), passagem, barra, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
     }
 }
@@ -166,6 +169,10 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     Palco(navegacao, inicio, passagem) {
+        tela(Rota.APRESENTACAO) {
+            TelaApresentacao({ servicos.ajustes.viuApresentacao = true; navegacao.navigate(Rota.ACEITE) { popUpTo(Rota.APRESENTACAO) { inclusive = true } } }, { abrir(Rota.RISCOS) }, { abrir(Rota.SOCORRO) })
+        }
+        tela(Rota.REVER_APRESENTACAO) { TelaApresentacao(voltar, { abrir(Rota.RISCOS) }) }
         tela(Rota.ACEITE) {
             UsarAceite({
                 servicos.ajustes.riscosAceitos = Ajustes.RISCOS
@@ -173,7 +180,11 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
             }) { abrir(Rota.SOCORRO) }
         }
         tela(Rota.PREPARAR) {
-            Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
+            Preparar {
+                navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } }
+                // Quem acabou de chegar escolhe já o que baixar, enquanto tem internet. Voltar leva ao Início.
+                if (servicos.ajustes.viuApresentacao && servicos.armazenamento.permitido()) navegacao.navigate(Rota.KIT)
+            }
         }
         aba(Aba.KIT) { Inicio(guias, abrir, abrirMapa) }
         aba(Aba.FERRAMENTAS) { TelaFerramentas { abrir(it.rota) } }
@@ -215,7 +226,7 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
         tela("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
-        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }, abrirRiscos = { abrir(Rota.RISCOS) }) }
+        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }, abrirRiscos = { abrir(Rota.RISCOS) }, abrirApresentacao = { abrir(Rota.REVER_APRESENTACAO) }) }
         tela(Rota.CREDITOS) { UsarCreditos(voltar) }
         tela(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
         tela(Rota.RISCOS) { UsarRiscos(voltar) }
@@ -286,6 +297,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
     }
     var haCopia by remember { mutableStateOf(false) }
     LaunchedEffect(pasta?.pasta, abertura) { if (pasta != null) haCopia = servicos.copiaPessoal.haCopiaParaAbrir() }
+    var quemFez by remember { mutableStateOf(!servicos.ajustes.fechouQuemFez) }
     val pane by servicos.pane.estado.collectAsStateWithLifecycle()
     val preparacao = lembrarPreparacao()
     val pedirPasta = lembrarPedidoDaPasta()
@@ -304,6 +316,7 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
             senhaErrada = abertura == CopiaPessoal.Abertura.SENHA_ERRADA,
             abrindoCopia = abertura == CopiaPessoal.Abertura.ABRINDO,
             pane = pane,
+            quemFez = quemFez && novidades.isEmpty(),
             prontidao = remember(preparacao) { preparacao?.nota() },
             oQueHa = listOf(acervo, lidos, mapas),
             salvos = remember(guias) { servicos.ajustes.guiasSalvos.mapNotNull { guias?.guia(it) } },
@@ -319,6 +332,8 @@ private fun Inicio(guias: GuiasDoApp?, abrir: (String) -> Unit, abrirMapa: () ->
                 servicos.ajustes.versaoVista = BuildConfig.VERSION_CODE.toLong()
                 novidades = emptyList()
             },
+            seguir = contexto::seguirQuemFez,
+            fecharQuemFez = { servicos.ajustes.fechouQuemFez = true; quemFez = false },
             restaurar = { servicos.copiaPessoal.abrirCopia(it, servicos.escopo) },
             dispensarCopia = {
                 haCopia = false
@@ -356,7 +371,7 @@ private fun EditarNota(id: String?, voltar: () -> Unit) {
 }
 
 @Composable
-private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit, abrirRiscos: () -> Unit) {
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit, abrirRiscos: () -> Unit, abrirApresentacao: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
@@ -422,6 +437,8 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             creditos = abrirCreditos,
             privacidade = abrirPrivacidade,
             riscos = abrirRiscos,
+            apresentacao = abrirApresentacao,
+            seguir = contexto::seguirQuemFez,
         ),
     )
 }
@@ -477,6 +494,8 @@ private fun Context.telaDeInstalacao() = Intent(Settings.ACTION_MANAGE_UNKNOWN_A
 fun Context.telaDoApp() = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri())
 
 /** Tela do sistema que não existe neste aparelho não pode derrubar o app. */
+private fun Context.seguirQuemFez() = abrir(Intent(Intent.ACTION_VIEW, ENDERECO_DO_PERFIL.toUri()))
+
 fun Context.abrir(tela: Intent) {
     try {
         startActivity(tela)

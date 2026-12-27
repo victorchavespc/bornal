@@ -111,6 +111,8 @@ data class DadosInicio(
     /** Muda quando livro, documento, código ou mapa entra ou sai: a busca que está na tela se refaz. */
     val oQueHa: Any? = null,
     val salvos: List<Guia> = emptyList(),
+    /** Até a pessoa fechar, e nunca junto com as novidades: um recado por vez. */
+    val quemFez: Boolean = false,
 )
 
 data class AcoesInicio(
@@ -121,6 +123,8 @@ data class AcoesInicio(
     val ativarPasta: () -> Unit = {},
     val atualizar: () -> Unit = {},
     val fecharNovidades: () -> Unit = {},
+    val seguir: () -> Unit = {},
+    val fecharQuemFez: () -> Unit = {},
     val restaurar: (String) -> Unit = {},
     val dispensarCopia: () -> Unit = {},
     val abrirAjustes: () -> Unit = {},
@@ -301,6 +305,7 @@ private fun RestoDoKit(dados: DadosInicio, acoes: AcoesInicio) {
     }
     Atalhos(acoes.abrirFerramenta)
     dados.prontidao?.let { CartaoDaProntidao(it) { acoes.abrirFerramenta(Ferramenta.GUARDIAO) } }
+    if (dados.quemFez) CartaoDeQuemFez(acoes.seguir, acoes.fecharQuemFez)
     if (dados.salvos.isNotEmpty()) {
         Parte(stringResource(R.string.inicio_salvos))
         Grupo { dados.salvos.forEach { guia -> LinhaDeGuia(guia) { acoes.abrirGuia(guia) } } }

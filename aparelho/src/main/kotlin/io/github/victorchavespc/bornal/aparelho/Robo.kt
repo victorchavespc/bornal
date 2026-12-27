@@ -16,6 +16,7 @@ import android.location.provider.ProviderProperties
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
+import android.view.KeyEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -48,7 +49,8 @@ class Robo {
     /** Pedida sempre do mesmo jeito que o UiAutomator pede: com outro, o Android desligaria o leitor de tela no meio da prova. */
     private val automacao get() = InstrumentationRegistry.getInstrumentation().getUiAutomation(Configurator.getInstance().uiAutomationFlags)
 
-    fun abrir() {
+    /** Com [sozinho], passa pela apresentação e pelo aceite, que só aparecem na primeira vez. */
+    fun abrir(sozinho: Boolean = true) {
         aparelho.wakeUp()
         val tela = contexto.packageManager.getLaunchIntentForPackage(PACOTE)!!.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
         // Logo depois de ligar, a tela inicial do Android ainda pode passar por cima.
@@ -57,14 +59,21 @@ class Robo {
             aparelho.waitForIdle()
             contexto.startActivity(tela)
             // Logo depois do botão de início, o Android pode segurar por alguns segundos o app que tenta abrir.
-            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) { aceitarRiscos(); return }
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) { if (sozinho) { pularApresentacao(); aceitarRiscos() }; return }
         }
         fotografar("falhou-abrir-o-app")
         error("O Bornal não abriu")
     }
 
+    private fun pularApresentacao() {
+        aparelho.wait(Until.hasObject(By.pkg(PACOTE).clazz("android.widget.TextView")), 3 * ESPERA)
+        if (!aparelho.hasObject(By.pkg(PACOTE).text(PULAR))) return
+        tocar(PULAR)
+        check(aparelho.wait(Until.gone(By.pkg(PACOTE).text(PULAR)), ESPERA)) { "A apresentação não saiu da tela" }
+    }
+
     /** Na primeira vez, e de novo quando o texto muda, o app mostra os riscos antes de tudo. */
-    private fun aceitarRiscos() {
+    fun aceitarRiscos() {
         aparelho.wait(Until.hasObject(By.pkg(PACOTE).clazz("android.widget.TextView")), 3 * ESPERA)
         if (!aparelho.hasObject(By.pkg(PACOTE).text(ACEITAR))) return
         fotografar("00-riscos")
@@ -145,6 +154,15 @@ class Robo {
     }
 
     /** Toca pelo texto ou pela descrição do ícone, como a pessoa ou o leitor de tela encontraria. */
+    /** Toca num ponto da tela, em partes da largura e da altura, onde não há botão com nome. */
+    fun tocarEm(largura: Float, altura: Float) {
+        aparelho.click((aparelho.displayWidth * largura).toInt(), (aparelho.displayHeight * altura).toInt())
+        aparelho.waitForIdle()
+    }
+
+    /** O botão de volume do lado do celular. */
+    fun apertarVolume(mais: Boolean) { aparelho.pressKeyCode(if (mais) KeyEvent.KEYCODE_VOLUME_UP else KeyEvent.KEYCODE_VOLUME_DOWN); aparelho.waitForIdle() }
+
     fun tocar(texto: String) {
         repeat(5) {
             try {
@@ -863,6 +881,7 @@ class Robo {
     private companion object {
         const val ESPERA = 5_000L
         const val ACEITAR = "Entendi e aceito"
+        const val PULAR = "Pular"
         /** Em dp, com folga. */
         const val FAIXA_DE_GESTOS = 32
         /** Em dp, a barra do Android nos dois emuladores. */

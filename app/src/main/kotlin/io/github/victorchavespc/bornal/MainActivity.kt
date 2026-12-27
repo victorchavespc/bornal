@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
-import android.view.KeyEvent
+import android.media.AudioManager
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -22,7 +22,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.victorchavespc.bornal.ui.Aparencia
@@ -33,13 +32,6 @@ import io.github.victorchavespc.bornal.ui.Rota
 import io.github.victorchavespc.bornal.ui.TemaBornal
 import io.github.victorchavespc.bornal.ui.fotografar
 import kotlinx.coroutines.flow.MutableStateFlow
-
-/** Empresta os botões de volume à tela que precisar deles. Recebe verdadeiro para o botão de aumentar. */
-class BotoesDeVolume {
-    var aoApertar: ((Boolean) -> Unit)? = null
-}
-
-val LocalBotoesDeVolume = staticCompositionLocalOf { BotoesDeVolume() }
 
 class MainActivity : Janela() {
     /** Tela pedida por um aviso, até o app abri-la. */
@@ -62,11 +54,9 @@ class MainActivity : Janela() {
     }
 }
 
-/** O que toda janela do app tem em comum: aparência escolhida e botões de volume. */
+/** O que toda janela do app tem em comum: aparência escolhida e botões de volume, que mudam sempre o volume da voz e dos sons. */
 abstract class Janela : ComponentActivity() {
     @Composable protected abstract fun Conteudo()
-
-    private val volume = BotoesDeVolume()
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
@@ -81,6 +71,8 @@ abstract class Janela : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Mesmo com nada tocando, o botão muda o volume da voz do app, e não o do toque do celular.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         enableEdgeToEdge()
         servicos.fluidez.vigiar(this)
         setContent {
@@ -89,7 +81,7 @@ abstract class Janela : ComponentActivity() {
             LaunchedEffect(aparencia, pane.ligado, isSystemInDarkTheme()) { aplicar(aparencia, pane.ligado) }
             val escopo = rememberCoroutineScope()
             val roda = remember { RodaDeCores(escopo) { window.fotografar() } }
-            CompositionLocalProvider(LocalBotoesDeVolume provides volume, LocalRodaDeCores provides roda) {
+            CompositionLocalProvider(LocalRodaDeCores provides roda) {
                 // O único fundo garantido da janela: o que nenhuma tela pinta, durante uma passagem ou antes de os dados chegarem, sai na cor certa.
                 TemaBornal(aparencia) { Box(Modifier.fillMaxSize().then(roda.desenho).background(MaterialTheme.colorScheme.background)) { Conteudo() } }
             }
@@ -127,15 +119,4 @@ abstract class Janela : ComponentActivity() {
 
     /** O celular acelera a tela enquanto a pessoa mexe nela. */
     override fun onUserInteraction() { super.onUserInteraction(); window.decorView.display?.refreshRate?.let(servicos.fluidez::taxa) }
-
-    override fun onKeyDown(tecla: Int, evento: KeyEvent): Boolean {
-        val acao = volume.aoApertar?.takeIf { tecla.deVolume() } ?: return super.onKeyDown(tecla, evento)
-        if (evento.repeatCount == 0) acao(tecla == KeyEvent.KEYCODE_VOLUME_UP)
-        return true
-    }
-
-    override fun onKeyUp(tecla: Int, evento: KeyEvent): Boolean =
-        if (volume.aoApertar != null && tecla.deVolume()) true else super.onKeyUp(tecla, evento)
-
-    private fun Int.deVolume() = this == KeyEvent.KEYCODE_VOLUME_UP || this == KeyEvent.KEYCODE_VOLUME_DOWN
 }

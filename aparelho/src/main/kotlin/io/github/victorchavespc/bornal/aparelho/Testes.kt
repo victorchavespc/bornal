@@ -36,7 +36,20 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SemPermissao {
     @Test fun seguePelaAreaPropria() = Robo().run {
-        abrir()
+        abrir(sozinho = false)
+        ver("Acabou a luz.")
+        fotografar("00-apresentacao-1")
+        tocar("Acender o lampião")
+        ver("continua aceso")
+        listOf("Um passo por vez", "O mapa acha o caminho", "Pergunte e veja de onde saiu", "O que vai dentro", "Encha antes de precisar").forEachIndexed { i, folha ->
+            tocar("Continuar")
+            ver(folha)
+            if (i == 1) { tocarNoIcone("Hospital"); ver("Caminho até o hospital") }
+            if (i == 2) { tocar("Quanta água guardar para 4 pessoas?"); ver("48 litros") }
+            fotografar("00-apresentacao-${i + 2}")
+        }
+        tocar("Começar")
+        aceitarRiscos()
         ver("Liberar a pasta Bornal")
         fotografar("01-preparar")
         tocar("Continuar sem liberar tudo")
@@ -113,6 +126,14 @@ class KitSemInternet {
         ver("Passo 1 de")
         fotografar("22-passos")
         tocar("Próximo")
+        ver("Passo 2 de")
+        // Tocar no lado muda o passo; o volume, não.
+        tocarEm(0.12f, 0.5f)
+        ver("Passo 1 de")
+        tocarEm(0.88f, 0.5f)
+        ver("Passo 2 de")
+        apertarVolume(mais = true)
+        apertarVolume(mais = false)
         ver("Passo 2 de")
         voltar()
         voltar()

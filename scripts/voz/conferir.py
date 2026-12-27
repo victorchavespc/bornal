@@ -23,7 +23,7 @@ def sem_acento(t): return "".join(c for c in unicodedata.normalize("NFD", t.lowe
 def soa(t):
     """Mesmo som, mesma escrita: "mecha" e "mexa", "meça" e "messa". O transcritor escolhe qualquer uma."""
     t = t.replace(" ", "")
-    for de, para in ((r"ch", "x"), (r"sc(?=[ei])", "ss"), (r"c(?=[ei])", "ss"), (r"g(?=[ei])", "j"), (r"(?<=[aeiou])s(?=[aeiou])", "z"), (r"h", ""), (r"ss", "s"), (r"y", "i"), (r"z$", "s"), (r"(.)\1", r"\1")): t = re.sub(de, para, t)
+    for de, para in ((r"ch", "x"), (r"sc(?=[ei])", "ss"), (r"c(?=[ei])", "ss"), (r"g(?=[ei])", "j"), (r"(?<=[aeiou])s(?=[aeiou])", "z"), (r"h", ""), (r"m(?![aeiou])", "n"), (r"ss", "s"), (r"y", "i"), (r"z$", "s"), (r"(.)\1", r"\1")): t = re.sub(de, para, t)
     return t
 
 
@@ -81,7 +81,7 @@ if __name__ == "__main__":
               ("Hipoclorito a dois vírgula cinco por cento para mil litros", "Hipoclorito a 2,5% para 1.000 litros."), ("Faça a erre cê pê.", "Faça a RCP."), ("Passo três. Dê duzentas gramas.", "Passo 3, dê 200 gramas."),
               ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml"), ("Ou amoxicilina, de oito em oito horas.", "O amoxicilina, de 8 em 8 horas."),
               ("Ligue um oito oito, o cê vê vê, de graça e vinte e quatro horas.", "Ligue 188-UCVV, de graça e 24 horas."), ("Sacuda e ponha ao sol.", "Sacuda e ponha o sol."), ("O que vale quando dinheiro não vale", "O que vale quando o dinheiro não vale?"),
-              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh."), ("De sessenta a oitenta por cento.", "De 60% a 80%.")]
+              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Água sanitária também vence", "Água sanitária também vem se..."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh."), ("De sessenta a oitenta por cento.", "De 60% a 80%.")]
     errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar."), ("Lave ou seque.", "Lave e seque."),
                ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água."), ("Lave a casa.", "Lave a calça."), ("Ferva a água.", "Beba a água."), ("Água sanitária também vence", "Água sanitária também vem.")]
     for d, o in certos: assert confere(d, o)[0], (d, o, confere(d, o))

@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.3.0 (versionCode 6) leva 164 guias (30 para quando o socorro não vem, e mais de 30 antigos mais fundos), riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Depois de publicada, ouvir do usuário se o conteúdo ficou útil e completo e se o aceite apareceu uma vez só. A 0.2.3 entrou sozinha no S26 e as animações melhoraram, segundo ele.
+1. A 0.3.0 (versionCode 6) foi publicada em 27/12/2026 e conferida por fora (assinatura, tamanho, SHA-256 `949aaa51…`). Leva 164 guias (30 para quando o socorro não vem, e mais de 30 antigos mais fundos), riscos e responsabilidade, guia salvo e enviado e a lista de livros "Para sobreviver". Ouvir do usuário se o conteúdo ficou útil e completo, o que falta, e se o aceite apareceu uma vez só.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -203,7 +203,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Título de trecho ou pergunta ("Onde tem soro?") não vale como resposta da IA, mesmo com a fonte certa: foi o que o modelo minúsculo do robô devolveu. O robô agora confere que toda palavra mostrada está nos guias, em vez de exigir que nada apareça: o modelo de prova às vezes copia uma frase certa.
 - No robô, se o Wi-Fi simulado não achar rede, a partida seguinte usa o rádio antigo do emulador (`-feature -WiFiPacketStream`). Ainda não aconteceu de precisar dele: só a troca foi escrita.
 - No robô, cada prova roda sozinha, com o próprio prazo de 10 minutos: as três da Biblioteca juntas passaram do prazo numa máquina mais lenta, sem erro nenhum no app.
-- As duas primeiras rodadas da 0.3.0 não publicaram: uma por essas duas falhas, outra por um teste que deixava tarefa solta. Os guias que iriam na 0.3.1 entraram nela.
+- As duas primeiras rodadas da 0.3.0 não publicaram: uma por essas duas falhas, outra por um teste que deixava tarefa solta. Os guias que iriam na 0.3.1 entraram nela. A terceira passou inteira, em 76 minutos.
 - Nos testes, o que o app faz ao fundo é encerrado no fim de cada um (`AppDeTeste.onTerminate`): solto, um erro dele caía no teste seguinte, uma vez em muitas.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
@@ -246,7 +246,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
 | Guias: primeiros socorros | pronto: 31 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: quando o socorro não vem | pronto: 30 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, bebê sem leite, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
-| Riscos e responsabilidade | parcial: aceite na primeira abertura e texto em Ajustes, no Farol e no projeto; testado sem aparelho; falta ver no S26 |
+| Riscos e responsabilidade | parcial: aceite na primeira abertura e texto em Ajustes, no Farol e no projeto; o robô passou por ele em dois Androids; falta ver no S26 |
 | Guias: Brasil | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: água | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: comida | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |

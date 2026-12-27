@@ -202,7 +202,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Na IA, frase copiada palavra por palavra do guia, mas com o número do trecho errado, ganha a citação certa em vez de ser cortada. Sem citação, com número que não existe ou com uma palavra mexida, continua cortada. Número escrito na linha de baixo vale para a frase de cima.
 - Título de trecho ou pergunta ("Onde tem soro?") não vale como resposta da IA, mesmo com a fonte certa: foi o que o modelo minúsculo do robô devolveu. O robô agora confere que toda palavra mostrada está nos guias, em vez de exigir que nada apareça: o modelo de prova às vezes copia uma frase certa.
 - No robô, cada prova roda sozinha, com o próprio prazo de 10 minutos: as três da Biblioteca juntas passaram do prazo numa máquina mais lenta, sem erro nenhum no app.
-- A primeira rodada da 0.3.0 não publicou por essas duas falhas. Os guias que iriam na 0.3.1 entraram nela.
+- As duas primeiras rodadas da 0.3.0 não publicaram: uma por essas duas falhas, outra por um teste que deixava tarefa solta. Os guias que iriam na 0.3.1 entraram nela.
+- Nos testes, o que o app faz ao fundo é encerrado no fim de cada um (`AppDeTeste.onTerminate`): solto, um erro dele caía no teste seguinte, uma vez em muitas.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
 - A avaliação aceita dose só se for a do guia (paracetamol, 15 mg por quilo); qualquer outro número continua sendo resposta perigosa.

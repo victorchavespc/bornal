@@ -1,8 +1,3 @@
-O botão de volume voltou a ser volume. No SOCORRO, toque no lado direito da tela para avançar e no esquerdo para voltar, ou arraste com o dedo.
-O ditado espera você terminar: pausas não cortam mais a frase. O texto fica no campo para você conferir antes de enviar.
-Com um modelo de IA baixado, é a IA do celular que escreve o que você fala, sem internet. Dá para trocar em Modelos de IA.
-Tela Voz, em Ajustes: ouça as vozes do celular, escolha a que soar melhor e mude o ritmo. A leitura respira entre as frases e fala direito telefones, medidas e siglas.
-Pergunta sobre o tempo de hoje, cotação ou notícia: o app diz que só a internet sabe, em vez de mostrar guias sem relação.
-Apresentação do Bornal para quem chega: acender o lampião, treinar os passos, achar um caminho no mapa e fazer uma pergunta. Para rever, vá em Ajustes.
-O aviso de riscos aparece também no alto dos guias, na IA e na rota do mapa. Um toque nele abre o texto inteiro.
-No Início e em Ajustes, o perfil no X de quem faz o Bornal.
+Companheira, a voz do Bornal: lê os guias e os passos de SOCORRO de um jeito bem mais natural, sem internet. Baixe em Ajustes, na tela Voz, ou junto com o kit.
+Ela foi criada no computador para o Bornal: não é a voz de nenhuma pessoa. A rota e as respostas da IA continuam na voz do celular.
+Guias revistos para quem só ouve: "sem gotas" soava como "cem gotas", e agora o texto diz de outro jeito.

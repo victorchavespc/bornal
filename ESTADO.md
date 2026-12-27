@@ -193,6 +193,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Sem revisão por profissional, por decisão do usuário (27/12/2026): os revisores são ele e a IA. Saiu o aviso de cada guia, e o app não diz em lugar nenhum que houve revisão.
 - Riscos e responsabilidade em `assets/riscos.md`, texto próprio: aceite na primeira abertura, guardado com a versão do texto (`Ajustes.RISCOS`). SOCORRO, RCP e ficha com o celular bloqueado abrem sem o aceite: ninguém lê contrato com alguém sangrando.
 - Comparação com o Hardtack (27/12/2026) só pelas páginas públicas: o APK dele só sai com convite. A quantidade de guias era parecida; faltavam aqui profundidade para um mundo parado por muito tempo, o porquê de cada passo e o aviso de riscos. Nada de texto, desenho ou código veio de lá.
+- O que o Hardtack ainda tem a mais, pelas páginas dele: 82 frases traduzidas em 22 idiomas (aqui são 26 em 23), app em 16 idiomas, jogos e guardar livros, mapas e IA em cartão SD (o S26 Ultra não tem cartão). As frases são o que mais ajuda numa emergência: primeiras da fila.
 - Tema `sem-socorro` e, nos guias de emergência, a parte "Se o socorro não vem", em cartão de destaque: o guia normal continua mandando chamar ajuda, e a parte de quem está sozinho não se confunde com ele.
 - Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
 - Guias comuns ganharam a parte do que fazer quando dura semanas ou meses: só com número achado em fonte. Ficaram de fora, por falta de fonte: forno de sol, duração do botijão, misturar gasolina velha com nova, peso de mochila em porcentagem.
@@ -203,7 +204,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Título de trecho ou pergunta ("Onde tem soro?") não vale como resposta da IA, mesmo com a fonte certa: foi o que o modelo minúsculo do robô devolveu. O robô agora confere que toda palavra mostrada está nos guias, em vez de exigir que nada apareça: o modelo de prova às vezes copia uma frase certa.
 - No robô, se o Wi-Fi simulado não achar rede, a partida seguinte usa o rádio antigo do emulador (`-feature -WiFiPacketStream`). Ainda não aconteceu de precisar dele: só a troca foi escrita.
 - No robô, cada prova roda sozinha, com o próprio prazo de 10 minutos: as três da Biblioteca juntas passaram do prazo numa máquina mais lenta, sem erro nenhum no app.
-- As duas primeiras rodadas da 0.3.0 não publicaram: uma por essas duas falhas, outra por um teste que deixava tarefa solta. Os guias que iriam na 0.3.1 entraram nela. A terceira passou inteira, em 76 minutos.
+- As duas primeiras rodadas da 0.3.0 não publicaram: uma por essas duas falhas, outra por um teste que deixava tarefa solta. Os guias que iriam na 0.3.1 entraram nela. A terceira passou inteira: 74 minutos de robô no Android antigo e 66 no recente.
 - Nos testes, o que o app faz ao fundo é encerrado no fim de cada um (`AppDeTeste.onTerminate`): solto, um erro dele caía no teste seguinte, uma vez em muitas.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.

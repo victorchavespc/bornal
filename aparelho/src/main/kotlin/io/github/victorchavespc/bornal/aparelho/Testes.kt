@@ -101,6 +101,13 @@ class PercorreTelas {
         // O resultado contou os quadros da tela.
         ver("Tela a ")
         voltar()
+        // Os motores de voz de verdade respondem, com ou sem voz em português instalada.
+        tocar("Voz")
+        ver("Ritmo")
+        tocar("Devagar")
+        ver("Baixar mais vozes")
+        fotografar("08-voz")
+        voltar()
         tocar("Remover tudo")
         ver("Não dá para desfazer")
         fotografar("09-remover")

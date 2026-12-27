@@ -3,8 +3,8 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-1. A 0.3.1 (versionCode 7) responde ao que o usuário viu na 0.3.0: volume, ditado, apresentação, aviso de riscos em mais lugares e o perfil dele no X. Ouvir dele se o ditado parou de perder palavras e se o toque nos lados ficou bom.
-1. A seguir, 0.4.0. Pronto no código e testado sem aparelho: ditado escrito pela IA que já está no celular, com escolha em Modelos de IA, e a resposta para o que só a internet sabe. Pronto e testado também: tela Voz em Ajustes (ouvir e escolher entre as vozes do celular, e o ritmo) e o tocador do pacote de voz gravada (`VozGravada`, `Gravacao`, `VozNatural`), que fica escondido enquanto `VozGravada.ATUAL` for nulo. Falta gravar: das cinco vozes livres pequenas o usuário não gostou (Beatriz, da Canora, foi a menos pior) e pediu algo no clima da Cortana, de Halo. Entre quatro vozes originais criadas no VoxCPM2, escolheu a primeira, Companheira (`scripts/voz/referencia.wav`). Falta rodar o fluxo Voz no Actions (`scripts/ci/voz.sh`), preencher `VozGravada.ATUAL` e pôr o crédito em `licencas/creditos.txt`.
+1. A 0.3.1 não saiu: na rodada dela o robô tocou num botão que tinha parado embaixo do relógio do Android, onde o toque é do sistema. O robô foi corrigido, e o que era da 0.3.1 sai junto na 0.4.0: volume, ditado que espera, ditado escrito pela IA, tela Voz, apresentação, aviso de riscos em mais lugares, perfil no X e a resposta para o que só a internet sabe. Publicada a 0.4.0, ouvir do usuário se o ditado parou de perder palavras e se o toque nos lados ficou bom.
+1. Voz natural. O tocador (`VozGravada`, `Gravacao`, `VozNatural`) está pronto e testado, e fica escondido enquanto `VozGravada.ATUAL` for nulo. O usuário escolheu a voz Companheira (`scripts/voz/referencia.wav`), criada no VoxCPM2 para o Bornal, no clima da Cortana, de Halo, que ele pediu. Falta gravar pelo fluxo Voz no Actions (`scripts/ci/voz.sh`), preencher `VozGravada.ATUAL` e pôr o crédito em `licencas/creditos.txt`.
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
@@ -332,7 +332,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
-| Pergunta e resposta por voz | parcial: ditado refeito na 0.3.1 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; ditado pela IA entra na 0.4.0, com a transcrição provada fora do aparelho; falta conferir a fala e o tempo de espera no S26 |
+| Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; ditado pela IA entra na 0.4.0, com a transcrição provada fora do aparelho; falta conferir a fala e o tempo de espera no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
 | Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |

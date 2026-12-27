@@ -1,6 +1,7 @@
 titulo: Cuidar de doente em casa
 resumo: Um quarto, um cuidador, água aos poucos e anotação de hora em hora.
 palavras: acamado, febre, vômito, contágio, isolamento, enfermagem, escara
+veja: febre-e-tosse surto-e-isolamento
 consulta: 2026-12-24
 fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda

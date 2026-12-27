@@ -1,13 +1,15 @@
 titulo: Picada de jararaca
 resumo: Dói, incha e pode sangrar. Vá ao hospital com soro. Nada de torniquete nem corte.
 palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, jararacuçu, urutu, caiçaca, malha de sapo
+veja: ferida-infectada carregar-ferido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
 fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
 fonte: Ministério da Saúde, Acidentes ofídicos, perguntas frequentes | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq
 fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-bites/
+fonte: Médicos Sem Fronteiras, Picadas de animais | https://medicalguidelines.msf.org/en/viewport/CG/english/venomous-bites-and-stings-18482425.html
 ---
 # Faça agora
 1. Afaste-se da cobra. Não tente matar nem capturar.
@@ -30,3 +32,10 @@ fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-
 É a que mais pica no Brasil. Outros nomes: jararacuçu, urutu, cruzeira, caiçaca, comboia.
 # Onde tem soro
 O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.
+# Se o socorro não vem
+1. Repouso total. Prenda o braço ou a perna numa tala, sem apertar.
+2. Limpe a picada. Para dor, paracetamol. Nunca AAS nem ibuprofeno: pioram o sangramento.
+3. Vigie por 24 horas. Metade das picadas não injeta veneno: sem nenhum sinal até lá, o risco é pequeno.
+4. Inchou, escureceu ou sangra: o soro ainda ajuda, mesmo com horas de atraso. Continue tentando chegar. Sangramento pode surgir até 3 dias depois.
+5. Bolha e pele morta: limpe e troque o curativo todo dia. Não corte antes de 15 dias.
+- Antibiótico só se infeccionar, com pus e vermelho que avança.

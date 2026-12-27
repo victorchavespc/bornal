@@ -86,6 +86,7 @@ enum class Papel(private val claro: Pair<Long, Long>, private val escuro: Pair<L
     RUMO(0xFFC4E6E0 to 0xFF0B4A46, 0xFF0F3B3A to 0xFF7FD8CF),
     SOL(0xFFECE7A6 to 0xFF4C4600, 0xFF3E3A0C to 0xFFE6DC6A),
     FLOR(0xFFF4D0E0 to 0xFF74214F, 0xFF4A1D38 to 0xFFFFAFD4),
+    COURO(0xFFEAD6BC to 0xFF5A3417, 0xFF3A2A1C to 0xFFE6BE93),
     ;
 
     fun cores(paleta: Paleta): CoresDoPapel = when (paleta) {
@@ -100,6 +101,7 @@ enum class Papel(private val claro: Pair<Long, Long>, private val escuro: Pair<L
 
 val Tema.papel: Papel get() = when (this) {
     Tema.PRIMEIROS_SOCORROS -> Papel.BARRO
+    Tema.SEM_SOCORRO -> Papel.COURO
     Tema.BRASIL -> Papel.MANDACARU
     Tema.AGUA -> Papel.RIO
     Tema.COMIDA -> Papel.MILHO
@@ -113,6 +115,7 @@ val Tema.papel: Papel get() = when (this) {
 @DrawableRes
 fun Tema.gravura() = when (this) {
     Tema.PRIMEIROS_SOCORROS -> R.drawable.gravura_socorros
+    Tema.SEM_SOCORRO -> R.drawable.gravura_sozinho
     Tema.BRASIL -> R.drawable.gravura_brasil
     Tema.AGUA -> R.drawable.gravura_agua
     Tema.COMIDA -> R.drawable.gravura_comida

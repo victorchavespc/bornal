@@ -1,6 +1,7 @@
 titulo: Enfrentar o calor
 resumo: Água a cada 2 horas, sombra e ar passando. Cubra as janelas onde bate sol.
 palavras: onda de calor, sem ar-condicionado, ventilador, refrescar, verão
+veja: insolacao
 consulta: 2026-12-24
 fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Calor extremo | https://www.ready.gov/heat

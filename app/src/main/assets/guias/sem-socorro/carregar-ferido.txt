@@ -1,0 +1,31 @@
+titulo: Carregar um ferido
+resumo: Maca de cobertor, cadeira ou lona. Seis mãos, um só comanda, passo curto.
+palavras: maca, transportar, padiola, remover, arrastar, cobertor, cadeira, levar ao hospital
+veja: cabeca-e-coluna osso-quebrado
+consulta: 2026-12-27
+fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.IG_.FINAL_.508c.pdf
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+---
+# Antes de mexer
+1. Há perigo ali? Se não há, trate primeiro: sangue, respiração, tala.
+2. Pancada na cabeça, no pescoço ou queda alta: mova em bloco, sem torcer.
+3. Escolha quem comanda. Só essa pessoa conta: "um, dois, três".
+# Cobertor, com 4 a 6 pessoas
+1. Estenda o cobertor ao lado, passando da cabeça.
+2. Vire a pessoa em bloco para o lado, empurre o cobertor por baixo e volte.
++ Quem segura a cabeça manda na virada. Cabeça, tronco e perna viram juntos, como um tronco.
+3. Enrole a beirada bem perto do corpo, para ter onde segurar.
+4. Agachem com as costas retas e levantem juntos, com a força da perna.
+# Cadeira, com 2 pessoas
+- Para quem está acordado e sem suspeita na coluna. Cadeira firme, sem roda, pessoa amarrada com um pano.
+- Um pega o encosto, outro os pés da frente. Serve para escada e para quem respira melhor sentado.
+# Dois, sem nada
+1. O mais forte agacha atrás, passa os braços por baixo das axilas e segura os punhos da pessoa.
+2. O outro agacha de costas, entre os joelhos dela, e pega por fora dos joelhos.
+3. Levantem juntos.
+# Sozinho
+- Cobertor ou lona embaixo e arraste pela beirada do lado da cabeça. Só se o chão não machucar.
+# Viagem longa
+- Troque os carregadores antes de cansarem. Escolha o caminho mais liso, não o mais curto.
+- De carro: devagar. Buraco em alta velocidade faz sangrar e desloca o osso.
+- A cada parada: respira, está acordado, sangrou, dedo rosado, está coberto. Anote.

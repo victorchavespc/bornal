@@ -97,12 +97,15 @@ class BuscaDeTrechos(guias: List<Guia>) {
         }.sortedByDescending { it.nota }.take(maximo)
     }
 
-    /** O guia fixo que vem antes de qualquer resposta da IA. */
-    fun emergencia(pergunta: String): Guia? = guias(pergunta, 1).firstOrNull()?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 }?.guia
+    /** O guia fixo que vem antes de qualquer resposta da IA. Os do socorro que não vem completam o de emergência, nunca tomam o lugar dele. */
+    fun emergencia(pergunta: String): Guia? =
+        guias(pergunta).firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 }?.guia
 
     /** O melhor guia vai inteiro, com o que fazer e o que não fazer. Dos seguintes, só as partes que tratam da pergunta. */
     fun trechosDosGuias(pergunta: String, limite: Int = LETRAS_DOS_GUIAS): List<Passagem> {
-        val achados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }.sortedByDescending { if (it.noAssunto) it.nota * 1.5 else it.nota }
+        val urgente = emergencia(pergunta)
+        val achados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }
+            .sortedWith(compareByDescending<Achado> { it.guia === urgente }.thenByDescending { if (it.noAssunto) it.nota * 1.5 else it.nota })
         val melhor = achados.firstOrNull() ?: return emptyList()
         val termos = Termos.de(pergunta).toSet()
         val escolhidos = mutableListOf<Passagem>(); var letras = 0
@@ -147,7 +150,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
 }
 
 /** A seção como a IA e a conferência a leem. */
-fun Secao.emTexto(): String = (texto + passos.mapIndexed { i, p -> "${i + 1}. $p" } + itens.map { "- $it" }).joinToString("\n")
+fun Secao.emTexto(): String = (texto + passos.indices.map { "${it + 1}. ${passoInteiro(it)}" } + itens.indices.map { "- ${itemInteiro(it)}" }).joinToString("\n")
 
 /** O que se manda para a IA. */
 object PedidoDaIa {

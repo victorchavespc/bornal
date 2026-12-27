@@ -1,10 +1,12 @@
 titulo: Fratura, luxação e torção
 resumo: Não tente pôr no lugar. Imobilize do jeito que está, incluindo a articulação de cima e a de baixo.
 palavras: osso quebrado, quebrou o braço, perna quebrada, entorse, torção, tala, tipoia, deslocou
+veja: osso-quebrado carregar-ferido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Fraturas | https://medlineplus.gov/ency/article/000001.htm
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
 ---
 # Faça agora
 1. Deixe a pessoa parada. Ligue 192 se for perna, quadril, coluna, ou se o osso apareceu.
@@ -21,3 +23,6 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Fraturas | https://
 # Não faça
 - Não puxe nem teste se o osso mexe.
 - Não mova quem machucou quadril, coxa ou coluna, a não ser por perigo.
+# Se o socorro não vem
+- Veja o guia de osso quebrado sem hospital: alinhar, imobilizar por semanas, vigiar os dedos e voltar a mexer.
+- Osso para fora: lave, cubra úmido e trate como ferida grave. Veja o guia de antibiótico sem médico.

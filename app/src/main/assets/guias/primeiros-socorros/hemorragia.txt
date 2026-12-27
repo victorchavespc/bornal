@@ -1,11 +1,13 @@
 titulo: Sangramento forte
 resumo: Aperte com força, direto no ferimento, sem parar. Braço ou perna jorrando: torniquete.
 palavras: hemorragia, sangue, corte fundo, facada, tiro, torniquete, amputação, ferida sangrando
+veja: ferida-infectada tiro-e-facada choque
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Ministério da Justiça, Manual de APH Tático (2025) | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/aph-tatico/manual_aluno_aph_tatico_mjsp_13-04-2025_compressed.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Sangramento | https://medlineplus.gov/ency/article/000045.htm
+fonte: Forças Armadas britânicas, Uso do torniquete | https://cgo.mod.uk/clinical-guidelines-for-operations/resuscitation-procedures/tourniquet-use/
 ---
 # Faça agora
 1. Se puder, proteja as mãos com luva ou plástico. Peça para alguém ligar 192.
@@ -32,3 +34,11 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Sangramento | https
 - Leve junto e informe a hora do acidente.
 # Barriga aberta
 - Não empurre os órgãos para dentro. Cubra com pano limpo úmido ou plástico limpo, sem apertar.
+# Se o socorro não vem
+- Torniquete esquecido mata o braço ou a perna. Com a pessoa acordada e firme, tente trocar por curativo apertado em até 2 horas.
+1. Encha o fundo da ferida com gaze ou pano limpo. Aperte firme e enfaixe bem apertado por cima.
+2. Solte o torniquete bem devagar e deixe no lugar, frouxo.
+3. Voltou a sangrar? Aperte de novo na hora. Tente outra vez depois de 1 ou 2 horas.
+4. Passou de 6 horas apertado: não solte. Daí em diante só cirurgia.
+- Torniquete de improviso: tira de pano de 5 cm de largura e 1 metro, e um pau firme para torcer. Nunca fio, cordão ou arame.
+- Depois, cuide da ferida pelo guia de ferida infectada.

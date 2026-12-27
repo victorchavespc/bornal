@@ -1,9 +1,12 @@
 titulo: Dente quebrado ou arrancado
 resumo: Segure pela coroa, não esfregue, recoloque ou guarde no leite, e corra para o dentista.
 palavras: dentista, dente caiu, boca, dor de dente, gengiva
-consulta: 2026-12-24
+veja: antibiotico-sem-medico
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Dente quebrado ou arrancado | https://medlineplus.gov/ency/article/000058.htm
+fonte: Médicos Sem Fronteiras, Infecção de dente | https://medicalguidelines.msf.org/en/viewport/CG/english/dental-infections-18482435.html
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 ---
 # Dente permanente que saiu inteiro
 1. Ache o dente e segure pela parte branca, nunca pela raiz.
@@ -17,3 +20,9 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Dente quebrado ou a
 # Atenção
 - Dente de leite não se recoloca.
 - Pancada forte no rosto com desmaio, vômito ou mandíbula torta: trate como pancada na cabeça e ligue 192.
+# Se o socorro não vem
+- Dor de dente: escove de leve, tire a comida presa, bocheche água morna com sal e use remédio de dor.
+- Buraco aberto: limpe, seque com algodão e tampe com cera de vela morna. Dura alguns dias e protege do frio.
+- Bolinha de pus na gengiva, sem mais nada: antibiótico não resolve. O que resolve é tirar o dente ou abrir o canal.
+- Rosto inchado e quente, febre: a infecção espalhou. Aí sim, veja o guia de antibiótico sem médico.
+- Não abre a boca, não engole a saliva, inchaço no pescoço ou no olho: pode fechar a garganta. Vale qualquer viagem.

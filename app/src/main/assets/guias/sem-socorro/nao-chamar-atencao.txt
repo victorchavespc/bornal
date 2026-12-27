@@ -1,0 +1,30 @@
+titulo: Não chamar atenção
+resumo: Luz, fumaça, cheiro, barulho e lixo contam que você tem o que comer. Esconda os cinco.
+palavras: discreto, esconder, camuflar, esconderijo, luz à noite, fumaça, cheiro de comida, estoque, segredo
+veja: vigia-e-defesa encontro-com-estranhos luz
+consulta: 2026-12-27
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Cruz Vermelha (CICV), SAFE: segurança em zona de conflito | https://library.icrc.org/library/docs/DOC/icrc-4425-001.pdf
+---
+# Os cinco sinais que entregam
+1. Luz: vede a janela com pano grosso e plástico escuro, e confira de fora, à noite.
+2. Fumaça: queime lenha seca e fina. Lenha verde faz fumaça que se vê de longe.
+3. Cheiro: cozinhe de dia, com panela tampada, comida de cheiro fraco. Carne assada chama gente e bicho.
+4. Barulho: gerador, serra e música só quando todos fazem barulho. O melhor é não usar.
+5. Lixo: não ponha lata e embalagem na rua. Enterre, queime longe ou guarde.
+# Fogo escondido
+1. Cave um buraco da largura da panela.
+2. Do lado de onde vem o vento, cave outro e ligue os dois por baixo.
++ O segundo buraco puxa ar. A chama fica embaixo da terra, clareia menos e cozinha com pouca lenha.
+3. Acenda no primeiro buraco. No fim, apague com água e tape com terra.
+# Aparência
+- Seja igual aos vizinhos: roupa, casa, horário. Casa iluminada e gente bem alimentada no meio da fome chamam atenção.
+- Mude o caminho e a hora de buscar água e lenha.
+- Não conte o que tem. Criança também não conta: ensine com calma.
+# Estoque
+- Divida em três ou mais lugares. Se levarem um, sobram os outros.
+- Deixe à vista um pouco de comida comum. Quem acha algo procura menos.
+# Escolher um esconderijo
+- Que se misture ao lugar, seja baixo, pequeno, sem forma reta e afastado de caminho.
+- Com duas saídas. Sem fogo e sem comida cheirosa enquanto estiver nele.
+- Entre e saia por lugares diferentes, para não abrir trilha.

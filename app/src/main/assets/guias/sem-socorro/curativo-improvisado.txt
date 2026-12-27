@@ -1,0 +1,31 @@
+titulo: Curativo e esterilização em casa
+resumo: Lençol fervido, fralda e fita fazem quase tudo. Como fazer, ferver e guardar limpo.
+palavras: gaze, atadura, esparadrapo, esterilizar, ferver, panela de pressão, pinça, soro, reutilizar, luva
+veja: ferida-infectada
+consulta: 2026-12-27
+fonte: Revisão científica sobre limpar instrumentos em desastres (2021) | https://pmc.ncbi.nlm.nih.gov/articles/PMC8459170
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: Médicos Sem Fronteiras, Curativos | https://medicalguidelines.msf.org/en/viewport/CG/english/dressings-18482377.html
+---
+# Troque por
+- Gaze: algodão sem tinta, lençol ou fralda de pano, cortado, lavado e fervido.
+- Faixa: tira de lençol de 8 a 10 cm de largura. Meia-calça segura sem apertar.
+- Tala: papelão dobrado, galho, bambu, revista, com pano por dentro.
+- Luva: saco plástico limpo.
+- Curativo que não gruda: gaze com vaselina. Em queimadura, folha limpa de bananeira também serve.
+- Algodão solto e papel não vão direto na ferida: soltam fiapo.
+# Esterilizar
+1. Lave com sabão até tirar todo sangue. Sujeira protege o micróbio.
+2. Panela de pressão: em cima de um apoio, sem tocar na água, de 30 a 40 minutos depois que chiar.
+3. Sem ela: ferva por 20 minutos, com tudo coberto pela água, contando depois que borbulhar.
++ Fervura limpa muito, mas não mata tudo. Chega para pele, ferida aberta e umbigo. Não chega para operar.
+4. Seque ao sol, em pano limpo, e guarde em pote fervido e fechado, com a data.
+5. Usou, molhou ou abriu: repita.
+# Água para lavar ferida
+- Água fervida e já fria. Com sal, 1 colher de chá rasa por meio litro, arde menos.
+# Garrafa que lava
+- Garrafa limpa com 3 furos de agulha na tampa. Aperte: o jato tira terra e pus.
+# Não faça
+- Não queime a lâmina no fogo para usar na ferida: a fuligem suja.
+- Não ponha na ferida pó de café, pasta de dente, açúcar mofado, terra, cinza ou esterco.
+- Não reaproveite agulha e seringa entre pessoas, nem fervidas, se houver nova.

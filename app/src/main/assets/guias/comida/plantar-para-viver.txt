@@ -1,0 +1,30 @@
+titulo: Roça para viver: milho, feijão, mandioca
+resumo: Os três juntos no mesmo dia, em linhas certas. Comida de base para o ano.
+palavras: roça, plantar, milho, feijão, mandioca, maniva, enxada, chuva, consórcio, agricultura, plantio
+veja: guardar-sementes adubo-de-resto graos-por-meses mandioca-brava
+consulta: 2026-12-27
+fonte: Ministério da Agricultura, Ficha 8: milho, feijão e mandioca | https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos/fichas-agroecologicas/arquivos-producao-vegetal/8-consorcio-de-milho-feijao-e-mandioca-1.pdf
+fonte: Embrapa, Mandioca: plantio (Doc. 122) | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/988186/1/DOC2014122.pdf
+fonte: Ministério da Agricultura, Ficha 16: compostagem | https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos/fichas-agroecologicas/arquivos-fertilidade-do-solo/16-compostagem-de-residuos-domesticos-1.pdf
+---
+# Por que os três juntos
+- O feijão põe nitrogênio na terra, o milho dá grão que se guarda, a mandioca fica no chão esperando a fome.
+# Faça assim, no começo das chuvas
+1. Escolha terra que não encharca, com sol o dia todo, perto o bastante para vigiar.
+2. Limpe o mato, mas deixe a palha em cima da terra.
++ Palha segura a água, esfria o chão e abafa o mato. Não queime.
+3. Corte a rama de mandioca sadia em pedaços de 20 cm, com mais de 5 gemas, de 2 a 3 cm de grossura.
++ Corte reto: um golpe leve, gire meia volta, outro golpe. Rama lascada apodrece.
+4. Mandioca: linhas a 2 metros, uma planta a cada 1 metro. Pedaço deitado e coberto com terra.
+5. Milho: entre as linhas da mandioca, linhas a 1 metro, uma semente a cada 20 cm.
+6. Feijão: linhas a 45 cm, uma semente a cada 25 cm.
+7. Plante tudo no mesmo dia.
+8. Tire o mato nas primeiras semanas. É quando ele mais rouba.
+# Quando colhe
+- Feijão primeiro, depois milho, por último mandioca, em até 10 meses. Ela aguenta na terra: arranque só o que vai comer.
+# Extra no mesmo chão
+- Duas ou três sementes de melancia ou abóbora a cada 3 metros, na linha do feijão.
+# Guarde para o ano que vem
+- Das melhores plantas, não das que sobraram: espiga cheia, feijão são, rama grossa. Veja o guia de guardar sementes.
+# Perigo
+- Mandioca-brava envenena. Se não sabe qual é a sua, trate como brava: veja o guia.

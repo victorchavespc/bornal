@@ -1,6 +1,7 @@
 titulo: Estado de choque
 resumo: Pele pálida, fria e suada, pulso rápido e fraco, confusão: ligue 192, deite e aqueça.
 palavras: choque circulatório, pressão baixa, pálido, suor frio, queda de pressão, fraqueza
+veja: hemorragia carregar-ferido
 ligar: 192
 consulta: 2026-12-24
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Choque | https://medlineplus.gov/ency/article/000039.htm

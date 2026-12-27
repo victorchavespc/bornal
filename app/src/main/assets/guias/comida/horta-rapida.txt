@@ -1,6 +1,7 @@
 titulo: Horta rápida
 resumo: Rúcula em 25 a 30 dias, rabanete em 30 a 35. Dá em vaso, balde ou garrafa PET.
 palavras: plantar, semente, rúcula, rabanete, coentro, alface, vaso, garrafa PET
+veja: plantar-para-viver plantas-do-quintal guardar-sementes
 consulta: 2026-12-24
 fonte: Embrapa, Horta em pequenos espaços | https://www.embrapa.br/busca-de-publicacoes/-/publicacao/busca/horta%20em%20pequenos%20espacos
 ---

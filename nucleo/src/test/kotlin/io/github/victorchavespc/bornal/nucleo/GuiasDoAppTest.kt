@@ -17,11 +17,17 @@ class GuiasDoAppTest {
         Tema.PRIMEIROS_SOCORROS to "parada-cardiaca engasgo hemorragia choque queimadura infarto avc convulsao alergia-grave asma posicao-de-recuperacao " +
             "cabeca-e-coluna fratura torax hipotermia congelamento insolacao afogamento intoxicacao overdose monoxido-de-carbono choque-eletrico ferida " +
             "mordida-e-raiva diarreia-e-desidratacao parto dente olhos hipoglicemia dor-e-febre kit",
+        Tema.SEM_SOCORRO to "primeiro-dia-ao-primeiro-ano ficar-ou-sair viajar-a-pe nao-chamar-atencao vigia-e-defesa encontro-com-estranhos " +
+            "grupo-e-regras troca buscar-recursos predio-danificado lei-na-crise cabeca-no-lugar ferida-infectada antibiotico-sem-medico " +
+            "remedio-vencido remedio-continuo insulina osso-quebrado tiro-e-facada parto-sem-hospital recem-nascido febre-e-tosse " +
+            "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado",
         Tema.BRASIL to "jararaca cascavel surucucu coral escorpiao aranha lonomia abelhas agua-viva leptospirose dengue chagas barragem enchente " +
             "deslizamento seca-e-calor",
-        Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna",
-        Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida",
-        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas",
+        Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco",
+        Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida " +
+            "plantar-para-viver guardar-sementes graos-por-meses galinhas caca-e-armadilha abater-e-limpar charque mandioca-brava " +
+            "plantas-do-quintal adubo-de-resto fome-longa",
+        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
             "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar",
         Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia",
@@ -38,7 +44,7 @@ class GuiasDoAppTest {
 
     @Test fun cabeNaTelaDoCelular() {
         val falhas = guias.flatMap { guia ->
-            val linhas = guia.secoes.flatMap { it.passos + it.itens + it.texto + it.figuras().map(Figura::descricao) }
+            val linhas = guia.secoes.flatMap { it.passos + it.itens + it.texto + it.explicaPassos.values + it.explicaItens.values + it.figuras().map(Figura::descricao) }
             listOfNotNull(
                 "resumo longo (${guia.resumo.length})".takeIf { guia.resumo.length > 125 },
                 "título longo".takeIf { guia.titulo.length > 45 },
@@ -85,12 +91,32 @@ class GuiasDoAppTest {
         assertEquals("RCP é a primeira opção da primeira situação", Triagem.RCP, situacoes.first().opcoes.first().guia)
     }
 
+    /** "Veja também" leva a um guia que existe, nunca a ele mesmo, e o tema do socorro que não vem não deixa ninguém num beco. */
+    @Test fun ligacoesLevamAGuiaQueExiste() {
+        val ids = guias.map { it.id }.toSet()
+        val falhas = guias.flatMap { guia -> guia.veja.filter { it !in ids || it == guia.id || guia.veja.count(it::equals) > 1 }.map { "${guia.id}: $it" } }
+        assertTrue("$falhas", falhas.isEmpty())
+        assertTrue(guias.filter { it.veja.size > 4 }.joinToString { it.id }, guias.none { it.veja.size > 4 })
+        assertEquals(emptyList<String>(), guias.filter { it.tema == Tema.SEM_SOCORRO && it.veja.isEmpty() }.map { it.id })
+    }
+
+    /** Quem lê o guia de emergência acha, no fim, o que fazer quando não há a quem chamar. */
+    @Test fun emergenciasDizemOQueFazerSemSocorro() {
+        val comSaida = guias.filter { guia -> guia.secoes.any { it.sozinho } }.map { it.id }.toSet()
+        val esperados = ("hemorragia queimadura ferida fratura parto torax diarreia-e-desidratacao dor-e-febre dente asma convulsao infarto avc mordida-e-raiva " +
+            "alergia-grave olhos hipoglicemia jararaca cascavel escorpiao leptospirose dengue").split(" ").toSet()
+        assertEquals(esperados, comSaida)
+    }
+
     @Test fun buscaAchaOQueSePrecisa() {
         val busca = BuscaDeGuias(guias)
         mapOf(
             "convulsão" to "convulsao", "picada de cobra" to "jararaca", "botijão" to "gas", "raio" to "tempestade-e-raio", "rcp" to "parada-cardiaca",
             "sangramento" to "hemorragia", "estou perdido" to "perdido-na-mata", "sem luz" to "falta-de-energia", "água sanitária" to "tornar-potavel",
             "derrame" to "avc", "engasgado" to "engasgo", "veneno" to "intoxicacao", "bebê nascendo" to "parto",
+            "antibiótico" to "antibiotico-sem-medico", "apendicite" to "dor-de-barriga", "caçar" to "caca-e-armadilha", "galinha" to "galinhas",
+            "tiro" to "tiro-e-facada", "saque" to "vigia-e-defesa", "banheiro" to "latrina", "sabão" to "sabao-de-cinza", "insulina" to "insulina",
+            "carne seca" to "charque", "sementes" to "guardar-sementes", "febre" to "dor-e-febre", "hipertensão" to "remedio-continuo",
         ).forEach { (consulta, esperado) ->
             val achados = busca.procurar(consulta).map { it.id }
             assertTrue("$consulta: $achados", esperado in achados.take(6))

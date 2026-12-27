@@ -1,6 +1,7 @@
 titulo: Sair de casa às pressas
 resumo: Mandaram sair, saia. Gente, animais, remédio, documento e mochila. Nada mais.
 palavras: evacuação, abrigo, fugir, enchente, Defesa Civil, sirene, rota
+veja: ficar-ou-sair viajar-a-pe
 ligar: 199
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Evacuação | https://www.ready.gov/evacuation

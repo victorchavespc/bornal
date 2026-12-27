@@ -30,6 +30,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.acesso.AcessoRapido
 import io.github.victorchavespc.bornal.atualizacao.Avisos
@@ -54,6 +55,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 object Rota {
+    const val ACEITE = "aceite"
     const val PREPARAR = "preparar"
     const val INICIO = "inicio"
     const val FERRAMENTAS = "ferramentas"
@@ -78,6 +80,7 @@ object Rota {
     const val COPIAR = "copiar"
     const val CREDITOS = "creditos"
     const val PRIVACIDADE = "privacidade"
+    const val RISCOS = "riscos"
     const val VELOCIDADE = "velocidade"
     const val MAPA = "mapa"
     const val PERTO = "mais-perto"
@@ -112,11 +115,12 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val navegacao = rememberNavController()
-    val inicio = remember {
+    val depoisDoAceite = remember {
         val falta = (!servicos.armazenamento.permitido() && !servicos.ajustes.dispensouPasta) ||
             (!contexto.podeInstalar() && !servicos.ajustes.dispensouInstalacao)
         if (falta) Rota.PREPARAR else Rota.INICIO
     }
+    val inicio = remember { if (servicos.ajustes.riscosAceitos < Ajustes.RISCOS) Rota.ACEITE else depoisDoAceite }
     val guias by servicos.guias.collectAsStateWithLifecycle()
     val voltar: () -> Unit = { navegacao.popBackStack() }
     // Dois toques seguidos abrem uma tela só. Com a tela já parada, uma pasta dentro da outra ou um guia ligado a outro entra por cima, e voltar passa por todos.
@@ -152,16 +156,22 @@ fun AppBornal(pedida: MutableStateFlow<String?> = MutableStateFlow(null)) {
     }
     LaunchedEffect(paleta) { delay(DEPOIS_DE_ABRIR); withContext(Dispatchers.Default) { FigurasDoMapa.de(paleta, contexto) } }
     Box(Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, passagem, inicio, guias, voltar, abrir, abrirMapa) }
+        CompositionLocalProvider(LocalControleDaBarra provides barra, LocalCartaoDeOrigem provides origem) { Telas(navegacao, passagem, inicio, depoisDoAceite, guias, voltar, abrir, abrirMapa) }
         BarraDeAbas(Aba.de(entrada?.destination?.route), passagem, barra, Modifier.align(Alignment.BottomCenter)) { trocarAba(it.rota) }
     }
 }
 
 @Composable
-private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
+private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: String, depoisDoAceite: String, guias: GuiasDoApp?, voltar: () -> Unit, abrir: (String) -> Unit, abrirMapa: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     Palco(navegacao, inicio, passagem) {
+        tela(Rota.ACEITE) {
+            UsarAceite({
+                servicos.ajustes.riscosAceitos = Ajustes.RISCOS
+                navegacao.navigate(depoisDoAceite) { popUpTo(Rota.ACEITE) { inclusive = true } }
+            }) { abrir(Rota.SOCORRO) }
+        }
         tela(Rota.PREPARAR) {
             Preparar { navegacao.navigate(Rota.INICIO) { popUpTo(Rota.PREPARAR) { inclusive = true } } }
         }
@@ -205,9 +215,10 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
             TelaNotas(notas, voltar) { id -> abrir(if (id == null) Rota.NOTA else "${Rota.NOTA}?id=$id") }
         }
         tela("${Rota.NOTA}?id={id}") { entrada -> EditarNota(entrada.arguments?.getString("id"), voltar) }
-        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }) }
+        tela(Rota.AJUSTES) { Ajustes(voltar, abrirCopia = { abrir(Rota.COPIAR) }, abrirVelocidade = { abrir(Rota.VELOCIDADE) }, abrirCreditos = { abrir(Rota.CREDITOS) }, abrirPrivacidade = { abrir(Rota.PRIVACIDADE) }, abrirRiscos = { abrir(Rota.RISCOS) }) }
         tela(Rota.CREDITOS) { UsarCreditos(voltar) }
         tela(Rota.PRIVACIDADE) { UsarPrivacidade(voltar) }
+        tela(Rota.RISCOS) { UsarRiscos(voltar) }
         tela(Rota.COPIAR) { Copiar(voltar) }
         tela(Rota.VELOCIDADE) { Velocidade(voltar, abrirIa = { abrir(Rota.MODELOS) }) }
     }
@@ -344,7 +355,7 @@ private fun EditarNota(id: String?, voltar: () -> Unit) {
 }
 
 @Composable
-private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit) {
+private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade: () -> Unit, abrirCreditos: () -> Unit, abrirPrivacidade: () -> Unit, abrirRiscos: () -> Unit) {
     val contexto = LocalContext.current
     val servicos = contexto.servicos
     val sozinho by servicos.ajustes.atualizarSozinho.collectAsStateWithLifecycle()
@@ -409,6 +420,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVelocidade:
             velocidade = abrirVelocidade,
             creditos = abrirCreditos,
             privacidade = abrirPrivacidade,
+            riscos = abrirRiscos,
         ),
     )
 }

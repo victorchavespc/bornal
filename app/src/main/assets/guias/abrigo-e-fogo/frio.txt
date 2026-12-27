@@ -1,6 +1,7 @@
 titulo: Enfrentar o frio
 resumo: Fique seco, use camadas, cubra a cabeça e coma. Molhado, há perigo mesmo sem frio forte.
 palavras: agasalho, camadas, geada, frente fria, cobertor, sem aquecedor
+veja: hipotermia
 consulta: 2026-12-24
 fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html
 fonte: Ready.gov (Defesa Civil dos EUA), Frio intenso | https://www.ready.gov/winter-weather

@@ -1,6 +1,7 @@
 titulo: Tornar a água potável
 resumo: Coe, depois ferva 5 minutos ou ponha 2 gotas de hipoclorito por litro e espere 30 minutos.
 palavras: tratar água, ferver, cloro, hipoclorito, água sanitária, filtro, sodis, pastilha, beber
+veja: filtro-de-areia armazenar
 consulta: 2026-12-24
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf

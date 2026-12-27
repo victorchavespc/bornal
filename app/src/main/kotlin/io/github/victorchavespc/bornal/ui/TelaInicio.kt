@@ -371,12 +371,15 @@ private fun Atalhos(aoAbrir: (Ferramenta) -> Unit) = Column(verticalArrangement 
     }
 }
 
-/** Os assuntos como folhetos na banca: o de primeiros socorros na frente, os outros de dois em dois. */
+/** Vida em risco primeiro: com socorro por perto e sem socorro nenhum. */
+internal val NA_FRENTE = setOf(Tema.PRIMEIROS_SOCORROS, Tema.SEM_SOCORRO)
+
+/** Os assuntos como folhetos na banca: dois na frente, os outros de dois em dois. */
 @Composable
 private fun Folhetos(guias: GuiasDoApp?, aoAbrir: (Tema) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
     val umPorLinha = LocalDensity.current.fontScale > 1.3f
-    CapaLarga(Tema.PRIMEIROS_SOCORROS, guias?.doTema(Tema.PRIMEIROS_SOCORROS)?.size) { aoAbrir(Tema.PRIMEIROS_SOCORROS) }
-    val outros = Tema.entries - Tema.PRIMEIROS_SOCORROS
+    NA_FRENTE.forEach { tema -> CapaLarga(tema, guias?.doTema(tema)?.size) { aoAbrir(tema) } }
+    val outros = Tema.entries - NA_FRENTE
     if (umPorLinha) outros.forEach { tema -> CapaLarga(tema, guias?.doTema(tema)?.size) { aoAbrir(tema) } }
     else outros.chunked(2).forEach { par ->
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

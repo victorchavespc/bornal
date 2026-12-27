@@ -1,6 +1,7 @@
 titulo: Terremoto
 resumo: Abaixe, cubra a cabeça e segure firme. Não corra para fora durante o tremor.
 palavras: tremor de terra, sismo, abalo, desabamento, soterrado, viagem
+veja: predio-danificado
 ligar: 193
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Terremoto | https://www.ready.gov/earthquakes

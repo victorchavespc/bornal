@@ -1,11 +1,14 @@
 titulo: Queimadura
 resumo: Água corrente fresca por 20 minutos. Nada de gelo, manteiga, pasta de dente ou pomada.
 palavras: queimado, fogo, água quente, óleo quente, vapor, escaldadura, bolha, produto químico, ácido
+veja: ferida-infectada curativo-improvisado choque
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: OMS, Queimaduras | https://www.who.int/news-room/fact-sheets/detail/burns
 fonte: Serviço de saúde britânico (NHS), Queimaduras | https://www.nhs.uk/conditions/burns-and-scalds/treatment/
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: Médicos Sem Fronteiras, Queimaduras | https://medicalguidelines.msf.org/en/viewport/CG/english/burns-18482397.html
 ---
 # Faça agora
 1. Afaste a pessoa do fogo, do líquido quente ou do produto. Roupa em chamas: deitar, rolar ou abafar com cobertor.
@@ -29,3 +32,13 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 - Não use gelo, manteiga, óleo, pasta de dente, pó de café nem receita caseira.
 - Não estoure as bolhas.
 - Não use algodão nem curativo que grude.
+# Se o socorro não vem
+- Meça: a palma da mão da própria pessoa, com os dedos, é 1% do corpo. Passou de 10% na criança ou 15% no adulto, é grave.
+1. Dê de beber em goles, o dia todo: água e soro. Queimadura grande seca o corpo por dentro.
+2. Lave com água limpa. Cubra com gaze com vaselina ou folha de bananeira bem lavada, e faixa frouxa.
+3. Mão ou pé: dentro de um saco plástico limpo, mexendo os dedos.
+4. Troque a cada 2 dias. Molhe para soltar, nunca arranque.
+5. Deixe o braço ou a perna no alto e a junta esticada, para não encolher ao sarar.
+- Rasa, que dói e fica úmida: sara em 5 a 15 dias. Mais funda: de 3 a 5 semanas.
+- Seca, dura, branca ou preta, que não dói: é funda e só fecha com cirurgia.
+- Queimou em volta do braço, da perna ou do pescoço: não enfaixe dando a volta.

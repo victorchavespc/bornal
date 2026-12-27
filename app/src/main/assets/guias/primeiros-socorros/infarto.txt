@@ -1,11 +1,13 @@
 titulo: Infarto
 resumo: Dor ou aperto no peito com suor frio, falta de ar ou palidez: ligue 192 agora.
 palavras: ataque cardíaco, dor no peito, aperto no peito, coração, dor no braço esquerdo, angina
+veja: parada-cardiaca carregar-ferido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Infarto agudo do miocárdio | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/infarto
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Primeiros socorros no infarto | https://medlineplus.gov/ency/article/000063.htm
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: NHS (Reino Unido), Infarto | https://www.nhs.uk/conditions/heart-attack/
 ---
 # Faça agora
 1. Ligue 192 ou vá para a emergência mais próxima. Não espere passar.
@@ -22,3 +24,9 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 # Não faça
 - Não deixe a pessoa sozinha nem fazendo esforço.
 - Não espere para ver se passa, mesmo que ela diga que não é nada.
+# Se o socorro não vem
+1. Ninguém para orientar: 300 mg de AAS, mastigados, uma vez. São 3 comprimidos de 100 mg.
++ Não dê a quem tem alergia a AAS, sangramento ou sinal de derrame.
+2. Já usa remédio de angina embaixo da língua? Use como foi receitado.
+3. Repouso, sentado, com os joelhos dobrados e as costas apoiadas.
+4. Procure um hospital que funcione, mesmo longe, levando a pessoa sem que ela faça força.

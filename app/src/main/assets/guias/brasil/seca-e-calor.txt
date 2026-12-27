@@ -1,6 +1,7 @@
 titulo: Seca e calor no semiárido
 resumo: Água a cada 2 horas, sombra nas horas quentes e nada de queimada.
 palavras: sertão, caatinga, estiagem, carro-pipa, umidade baixa, onda de calor
+veja: insolacao achar-no-semiarido
 consulta: 2026-12-24
 fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
 fonte: Defesa Civil Nacional, Baixa umidade do ar | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/baixa_umidade_ar.pdf

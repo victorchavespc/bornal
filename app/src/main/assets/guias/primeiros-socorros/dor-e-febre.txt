@@ -1,12 +1,14 @@
 titulo: Dor e febre
 resumo: Descanso, líquidos e remédio na dose da bula. Suspeita de dengue: nada de AAS ou ibuprofeno.
 palavras: febre alta, dor de cabeça, dipirona, paracetamol, ibuprofeno, termômetro, dor no corpo
+veja: febre-e-tosse antibiotico-sem-medico dengue remedio-vencido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: NHS (Reino Unido), Febre em adultos | https://www.nhs.uk/symptoms/fever-in-adults/
 fonte: NHS (Reino Unido), Febre em crianças | https://www.nhs.uk/symptoms/fever-in-children/
 fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
 fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.html
+fonte: Médicos Sem Fronteiras, Febre | https://medicalguidelines.msf.org/en/viewport/CG/english/fever-16689066.html
 ---
 # Faça assim
 1. Meça a temperatura, se tiver termômetro. A partir de 38 graus é febre.
@@ -24,3 +26,9 @@ fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.ht
 # Não faça
 - Não dê AAS a menores de 16 anos.
 - Não tome AAS nem anti-inflamatório, como ibuprofeno, com suspeita de dengue: aumenta o risco de sangramento.
+# Se o socorro não vem
+- Paracetamol, adulto: 500 mg a 1 grama, até 4 vezes por dia. Nunca mais de 4 gramas em 24 horas. Fígado doente ou quem bebe muito: 2 gramas.
+- Paracetamol, criança: 15 mg por quilo, até 4 vezes por dia. Pese a criança e leia quantos mg há em cada gota ou ml.
+- Ibuprofeno, adulto: 200 a 400 mg, até 3 vezes por dia, com comida. Nunca com suspeita de dengue, na gravidez ou com rim doente.
+- Febre por mais de 3 dias tem causa: procure ferida, tosse, ardência ao urinar, dor de ouvido, carrapato, enchente.
+- Veja os guias de febre e tosse e de antibiótico sem médico.

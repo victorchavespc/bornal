@@ -1,10 +1,12 @@
 titulo: Crise de asma
 resumo: Sente a pessoa, use a bombinha de alívio: 1 jato por vez, até 10. Sem melhora, ligue 192.
 palavras: asma, bombinha, falta de ar, chiado, bronquite, salbutamol, espaçador
+veja: remedio-continuo
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: NHS (Reino Unido), Crise de asma | https://www.nhs.uk/conditions/asthma/asthma-attack
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Asma | https://medlineplus.gov/ency/article/000141.htm
+fonte: Médicos Sem Fronteiras, Crise de asma | https://medicalguidelines.msf.org/en/viewport/CG/english/asthma-attack-acute-asthma-16689575.html
 ---
 # Faça agora
 1. Sente a pessoa com as costas retas e mantenha a calma.
@@ -19,3 +21,9 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Asma | https://medl
 - Lábios ou rosto azulados.
 - Não consegue falar por falta de ar.
 - Sonolência ou confusão.
+# Se o socorro não vem
+1. Sem espaçador: fure o fundo de uma garrafa PET de 500 ml e encaixe a bombinha bem justa. Solte o jato e respire pela boca da garrafa.
+2. Na primeira hora: de 2 a 10 jatos a cada 20 minutos.
+3. Melhorou: de 2 a 4 jatos a cada 4 a 6 horas, por 1 ou 2 dias. Observe por 4 horas antes de deixar sozinho.
+4. Corticoide em comprimido, se já usa por receita: prednisolona, 1 mg por quilo, no máximo 50 mg, 1 vez por dia, por 5 dias.
+- Afaste de fumaça de fogão, mofo, poeira e bicho. Guarde a bombinha para a crise e conte os jatos.

@@ -1,0 +1,48 @@
+titulo: Antibiótico sem médico
+resumo: Último recurso. Qual, quanto e por quantos dias, nas infecções que mais matam sem hospital.
+palavras: amoxicilina, cefalexina, azitromicina, ciprofloxacino, doxiciclina, clavulanato, dose, remédio, infecção, bactéria
+veja: alergia-grave ferida-infectada febre-e-tosse remedio-vencido
+consulta: 2026-12-27
+fonte: OMS, livro AWaRe de antibióticos | https://www.who.int/publications/i/item/9789240062382
+fonte: Médicos Sem Fronteiras, Erisipela e celulite | https://medicalguidelines.msf.org/en/viewport/CG/english/erysipelas-and-cellulitis-16689672.html
+fonte: Médicos Sem Fronteiras, Diarreia com sangue | https://medicalguidelines.msf.org/en/viewport/CG/english/shigellosis-16689596.html
+fonte: Médicos Sem Fronteiras, Infecção de dente | https://medicalguidelines.msf.org/en/viewport/CG/english/dental-infections-18482435.html
+fonte: Médicos Sem Fronteiras, Doxiciclina: quem não pode | https://medicalguidelines.msf.org/en/viewport/CG/english/leg-ulcers-18482420.html
+---
+# Só use se
+1. Não há médico, posto, farmacêutico nem rádio para perguntar, e esperar é pior.
+2. O caso está nesta lista. Gripe, resfriado, dengue, dor de garganta comum e ferida limpa não estão.
+3. A pessoa nunca teve alergia a penicilina: placa na pele, inchaço, falta de ar.
++ Alergia a penicilina: não dê amoxicilina, ampicilina nem cefalexina.
+4. Você sabe o nome, a dose e a validade do que tem na mão.
+5. Há comprimido para o tratamento inteiro.
+# Adulto, com rim normal
+- Ferida ou pele infectada que se espalha: cefalexina 500 mg de 8 em 8 horas, 5 dias.
++ Ou amoxicilina com clavulanato 500/125 mg de 8 em 8 horas, 5 dias.
+- Mordida que infeccionou: amoxicilina com clavulanato 500/125 mg de 8 em 8 horas, 5 dias.
+- Dente com rosto inchado, febre ou boca que não abre: amoxicilina 500 mg de 8 em 8 horas, 5 dias.
+- Pneumonia: amoxicilina 1 g de 8 em 8 horas, 5 dias. Segunda opção: doxiciclina 100 mg de 12 em 12 horas.
+- Ardor para urinar, na mulher, sem febre: nitrofurantoína 100 mg de 12 em 12 horas, 5 dias.
++ Essa é a cápsula de liberação prolongada. A comum, segundo a OMS, é 50 mg de 6 em 6 horas. Confira a caixa.
+- Diarreia com sangue e febre: ciprofloxacino 500 mg de 12 em 12 horas, 3 dias.
++ Ou azitromicina 500 mg no primeiro dia e 250 mg por dia do segundo ao quarto.
+- Alergia a penicilina, com pele infectada: clindamicina 600 mg, 3 vezes por dia.
+# Criança: amoxicilina de 12 em 12 horas
+- 3 a 6 kg: 250 mg. 6 a 10 kg: 375 mg. 10 a 15 kg: 500 mg. 15 a 20 kg: 750 mg.
++ No xarope de 250 mg em 5 ml, 250 mg são 5 ml. Meça com seringa sem agulha, não com colher.
+- 20 kg ou mais: 500 mg de 8 em 8 horas.
+# Criança: cefalexina de 12 em 12 horas
+- 3 a 6 kg: 125 mg. 6 a 10 kg: 250 mg. 10 a 15 kg: 375 mg. 15 a 20 kg: 500 mg. 20 a 30 kg: 625 mg.
+- 30 kg ou mais: 500 mg de 8 em 8 horas.
+# Durante o tratamento
+1. Escreva a hora de cada dose.
+2. Vá até o último dia, mesmo melhor.
+3. Olhe em 48 horas. Se piorou, o remédio não é esse ou é preciso cirurgia.
+4. Placa na pele, inchaço no rosto, falta de ar: pare na hora. Veja o guia de alergia grave.
+# Quem não pode
+- Doxiciclina: grávida, quem amamenta e menor de 8 anos.
+- Ciprofloxacino: evite na grávida.
+- Rim doente muda a dose de quase todos.
+# Não faça
+- Não divida o tratamento entre dois doentes. Meia dose não cura e cria bactéria que resiste.
+- Não use sobra de outro remédio "parecido".

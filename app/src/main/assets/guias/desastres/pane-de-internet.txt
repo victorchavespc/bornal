@@ -1,6 +1,7 @@
 titulo: Pane de internet
 resumo: Sem rede, valem dinheiro vivo, rádio, papel e o que já está no celular.
 palavras: sem sinal, sem rede, pix fora, cartão, ataque, telefone mudo
+veja: primeiro-dia-ao-primeiro-ano contato-sem-rede
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan

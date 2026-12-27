@@ -1,0 +1,40 @@
+titulo: Osso quebrado sem hospital
+resumo: Alinhar puxando devagar, imobilizar bem e esperar de 6 a 12 semanas. Dedo rosado é o que manda.
+palavras: fratura, braço quebrado, perna quebrada, tala, tração, alinhar, luxação, ombro fora do lugar, costela, gesso
+veja: carregar-ferido antibiotico-sem-medico
+consulta: 2026-12-27
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: NHS (Reino Unido), Perna quebrada | https://www.nhs.uk/conditions/broken-leg/
+fonte: NHS (Reino Unido), Braço quebrado | https://www.nhs.uk/conditions/broken-arm-or-wrist/
+fonte: NHS (Reino Unido), Costela quebrada | https://www.nhs.uk/conditions/broken-or-bruised-ribs/
+fonte: NHS (Reino Unido), Ombro fora do lugar | https://www.nhs.uk/conditions/dislocated-shoulder/
+---
+# Só quando não há hospital a caminho
+1. Pare o sangue primeiro. Dê remédio para dor e espere fazer efeito.
+2. Veja o dedo da mão ou do pé: cor, calor, se sente e se mexe. Compare com o outro lado.
+3. Osso torto demais, ou dedo frio e sem cor: alinhe. Reto e com dedo rosado: só imobilize.
+4. Para alinhar, explique antes. Um segura firme acima da quebra; outro pega o pé ou a mão.
+5. Puxe devagar, na linha do osso, com a menor força que resolver. Não pare nem solte até a tala estar presa.
++ O músculo trava no começo e cede aos poucos. Quando o osso encaixa, a dor cai muito.
+6. Se houver ferida, lave e cubra enquanto o outro continua puxando.
+7. Ponha a tala, da junta de cima até a de baixo, forrada com pano, amarrada sem apertar.
+> tala: Perna sobre uma tala forrada com pano, presa por faixas acima e abaixo da parte machucada.
+8. Veja o dedo de novo. Ficou pálido, frio ou dormente: afrouxe.
+# Nas semanas seguintes
+- Braço, punho e perna: de 6 a 12 semanas. Tornozelo: de 6 a 8. Pode demorar mais.
+- Olhe o dedo várias vezes por dia nos 3 primeiros dias, quando mais incha. Deixe o membro no alto.
+- Mexa os dedos e as juntas livres todo dia, para não endurecer.
+- Olhe a pele embaixo da tala. Ferida ali infecciona escondida.
+- Só tire quando apertar e apoiar não doer mais. Volte ao peso aos poucos.
+# Osso para fora
+- Alto risco de infecção. Lave com muita água limpa, cubra úmido, alinhe e imobilize. Veja o guia de antibiótico sem médico.
+# Junta fora do lugar, há pouco tempo
+1. Ombro, cotovelo, dedo ou tornozelo: quanto antes, mais fácil. Se já faz dias, não tente.
+2. Segure firme acima da junta e puxe devagar abaixo dela, sem soltar, até encaixar.
++ No ombro: pessoa deitada, seu pé sem sapato na axila dela, e puxe o braço devagar.
+3. Imobilize. O ombro fica em tipoia nas primeiras semanas.
+# Costela
+- Sara sozinha em 2 a 6 semanas. Não dê a volta no peito com faixa: atrapalha respirar.
+- Respire fundo de hora em hora e tussa segurando um travesseiro no lado que dói. Respirar raso dá pneumonia.
+# Coxa e bacia
+- Pode sangrar litros por dentro. Deite, aqueça, imobilize as duas pernas juntas. Bacia: lençol largo em volta, bem justo.

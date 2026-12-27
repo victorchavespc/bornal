@@ -1,10 +1,13 @@
 titulo: Mordida e raiva
 resumo: Lave na hora com muita água e sabão e procure o posto. A raiva mata, mas a vacina evita.
 palavras: cachorro, gato, morcego, macaco, arranhão, lambida, vacina antirrábica, hidrofobia
+veja: ferida-infectada antibiotico-sem-medico
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Raiva | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva
 fonte: NHS (Reino Unido), Mordidas | https://www.nhs.uk/conditions/animal-and-human-bites/
+fonte: OMS, Raiva | https://www.who.int/news-room/fact-sheets/detail/rabies
+fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html
 ---
 # Faça agora
 1. Lave a ferida imediatamente com muita água e sabão. Depois, passe um antisséptico.
@@ -20,3 +23,9 @@ fonte: NHS (Reino Unido), Mordidas | https://www.nhs.uk/conditions/animal-and-hu
 # Não faça
 - Não toque em morcego, vivo ou morto.
 - Não mexa em animal ferido, com filhote ou comendo.
+# Se o socorro não vem
+1. Lave por 15 minutos no relógio, com água e sabão. É o que mais protege quando não há vacina.
+2. Não costure nem feche. Troque o curativo todo dia.
+3. Prenda o cão ou gato, sem tocar, por 10 dias. Continuou bem: não era raiva. Adoeceu ou morreu: trate como raiva.
+4. Continue procurando a vacina. A raiva costuma levar de 2 a 3 meses para aparecer, e a vacina só serve antes disso.
+- Mordida de gente, gato ou cachorro que incha e fica quente: veja o guia de antibiótico sem médico.

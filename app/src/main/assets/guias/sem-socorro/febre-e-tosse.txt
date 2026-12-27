@@ -1,0 +1,35 @@
+titulo: Febre e tosse sem médico
+resumo: Conte a respiração por 1 minuto. Ela separa o resfriado da pneumonia.
+palavras: pneumonia, gripe, resfriado, tosse, falta de ar, catarro, respiração rápida, criança com febre
+veja: antibiotico-sem-medico cuidar-de-doente surto-e-isolamento
+consulta: 2026-12-27
+fonte: Médicos Sem Fronteiras, Pneumonia na criança pequena | https://medicalguidelines.msf.org/en/viewport/CG/english/pneumonia-in-children-under-5-years-of-age-16689531.html
+fonte: Médicos Sem Fronteiras, Pneumonia no adulto | https://medicalguidelines.msf.org/en/viewport/CG/english/pneumonia-in-children-over-5-years-and-adults-16689537.html
+fonte: Médicos Sem Fronteiras, Febre | https://medicalguidelines.msf.org/en/viewport/CG/english/fever-16689066.html
+fonte: OMS, livro AWaRe de antibióticos | https://www.who.int/publications/i/item/9789240062382
+---
+# Conte a respiração
+1. Pessoa quieta, sem chorar. Olhe o peito subir e conte por 1 minuto inteiro.
+2. Compare:
+- Menos de 1 mês: mais de 60 é rápido.
+- De 1 a 11 meses: mais de 50.
+- De 1 a 5 anos: mais de 40.
+- Acima de 5 anos e adulto: mais de 30.
+# Resfriado ou gripe
+- Respira normal, nariz escorre, corpo dói. Passa em dias. Antibiótico não adianta.
+1. Repouso, água, comida leve, nariz lavado com água fervida e sal.
+2. Febre: tire a roupa grossa e dê paracetamol. Nada de pano molhado no corpo. Adulto, de 500 mg a 1 g a cada 6 horas, no máximo 4 g por dia.
+3. Conte a respiração de novo de manhã e à noite.
+# Parece pneumonia
+- Tosse com febre e respiração rápida, ou dor no peito ao puxar o ar.
+1. Separe um cômodo com janela aberta.
+2. Sentado ou meio sentado. Vire de lado várias vezes por dia. Água em goles.
+3. Sem médico nenhum: veja o guia de antibiótico sem médico.
+4. Olhe em 48 horas. Tem de estar melhor.
+# Grave
+- Lábio roxo. Costela que afunda. Nariz que abre e fecha. Gemido.
+- Criança que não bebe, vomita tudo, convulsiona ou não acorda.
+- Adulto confuso ou que não consegue falar uma frase.
++ Precisa de oxigênio e hospital. Se existir um, mesmo longe, vá agora.
+# Proteja os outros
+- Um cuidador só. Máscara ou pano dobrado, janela aberta, mão lavada, copo separado.

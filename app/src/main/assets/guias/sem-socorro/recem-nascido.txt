@@ -1,0 +1,38 @@
+titulo: Recém-nascido sem hospital
+resumo: Secar, aquecer, fazer respirar, dar o peito na primeira hora. O que fazer se não chora.
+palavras: bebê, não respira, não chora, umbigo, amamentar, leite, prematuro, reanimar, nasceu
+veja: parto-sem-hospital criancas
+consulta: 2026-12-27
+fonte: Médicos Sem Fronteiras, Cuidados com o recém-nascido | https://medicalguidelines.msf.org/en/viewport/ONC/english/10-1-routine-care-and-examination-51418306.html
+fonte: Médicos Sem Fronteiras, Reanimar o recém-nascido | https://medicalguidelines.msf.org/en/viewport/ONC/english/10-2-neonatal-resuscitation-51418320.html
+fonte: Médicos Sem Fronteiras, Recém-nascido doente | https://medicalguidelines.msf.org/en/viewport/ONC/english/10-3-care-of-the-sick-newborn-51418338.html
+fonte: OMS, Pele com pele para o bebê pequeno | https://www.who.int/news/item/15-11-2022-who-advises-immediate-skin-to-skin-care-for-survival-of-small-and-preterm-babies
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+---
+# Não respira ao nascer
+1. Seque e esfregue com firmeza as costas e a sola do pé por uns 5 segundos. Não sacuda, não bata, não pendure pelos pés.
+2. Deite de costas, com a cabeça reta, nem dobrada nem jogada para trás.
+3. Só limpe boca e nariz se houver muita secreção: primeiro a boca.
+4. Ainda não respira: amarre e corte o cordão e sopre já.
++ Sua boca cobre a boca e o nariz dele. Só o ar da bochecha, até o peito subir de leve.
+5. De 30 a 60 sopros por minuto. O peito tem de subir. Se não sobe, ajeite a cabeça.
+6. Começou a respirar sozinho: pare, aqueça e fique olhando.
+7. Pare se não houver batimento depois de 10 minutos, ou se não respirar sozinho depois de 20.
+# Calor
+- Pele com pele no peito da mãe, os dois cobertos, touca na cabeça. Quarto a 23 ou 25 graus.
+- Banho só depois de 24 horas. O sebo branco protege.
+# Leite
+- Peito na primeira hora e depois 8 vezes ou mais por dia, também de noite.
+- O leite amarelo dos primeiros dias é o melhor remédio que existe. Não jogue fora.
+- Nada de água, chá, mel ou papa.
+- Mãe sem leite ou que morreu: outra mulher sadia que amamenta é a melhor saída.
++ O HIV passa pelo leite. Sem teste, pese o risco: leite artificial com água suja mata mais depressa.
+# Umbigo
+- Limpo, seco e para fora da fralda. Clorexidina ou iodo uma vez, no primeiro dia, se houver.
+# Muito pequeno
+- Preso pele com pele, dia e noite, no peito de alguém. Tire leite com a mão e dê em gotas se não conseguir sugar.
+# Perigo nas primeiras semanas
+- Não mama. Mole ou difícil de acordar. Convulsão.
+- Respira mais de 60 vezes por minuto, geme ou afunda a costela.
+- Mais de 38 graus ou menos de 35,5. Umbigo vermelho, com sangue ou pus. Corpo todo amarelo ou azulado.
++ Recém-nascido piora em horas. Procure ajuda no primeiro sinal, sem esperar o segundo.

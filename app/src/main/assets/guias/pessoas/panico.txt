@@ -1,6 +1,7 @@
 titulo: Pânico
 resumo: Sente, sinta os pés no chão, respire devagar e olhe em volta. Não fique só.
 palavras: ansiedade, medo, crise, falta de ar, coração acelerado, nervoso, tristeza
+veja: cabeca-no-lugar
 ligar: 188
 consulta: 2026-12-24
 fonte: Organização Mundial da Saúde, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf

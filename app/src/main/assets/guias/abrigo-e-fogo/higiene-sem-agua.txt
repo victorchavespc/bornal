@@ -1,6 +1,7 @@
 titulo: Higiene sem água
 resumo: Mãos limpas evitam a maioria das doenças. Guarde a água para mãos, boca e partes íntimas.
 palavras: banheiro, privada, descarga, fossa, banho, sabão, álcool em gel
+veja: latrina sabao-de-cinza
 consulta: 2026-12-24
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf

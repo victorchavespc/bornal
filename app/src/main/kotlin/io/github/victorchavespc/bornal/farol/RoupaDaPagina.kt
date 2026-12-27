@@ -143,6 +143,8 @@ internal class RoupaDaPagina(private val contexto: Context) {
             ul li{padding-left:24px}ul li::before{content:'';position:absolute;left:0;top:calc(.75em - 2px);width:12px;height:4px;border-radius:2px;background:var(--costura)}
             .quadro{max-width:25rem;margin:12px 0 4px;overflow:hidden;border-radius:22px;background:var(--papel);color:var(--tinta)}.quadro svg{width:100%;height:auto}
             .recado{margin:0 0 10px;padding:14px 18px 16px;border-radius:26px 26px 26px 6px;background:var(--cartao)}.recado small{color:var(--fraca);font-size:.95rem}.recado p{margin:4px 0 0}
+            .porque{display:block;margin-top:2px;color:var(--fraca);font-size:.95rem;line-height:1.4}
+            .sozinho{margin:26px 0 14px;padding:4px 16px 6px;border-radius:26px;background:var(--selo);color:var(--no-selo)}.sozinho h2{margin-top:14px}.sozinho .porque{color:inherit}.sozinho ol li::before{background:var(--no-selo);color:var(--selo)}.sozinho ul li::before{background:var(--no-selo)}
             .alto{display:grid;gap:16px}label{display:block;margin:0 4px;font-weight:600}.alto input,textarea{display:block;width:100%;min-height:56px;margin-top:6px;padding:14px 18px;border:1.5px solid var(--traco);border-radius:20px;background:var(--cartao);color:inherit;font:inherit;font-weight:400}
             .vazio{display:grid;justify-items:center;gap:16px;padding:28px 12px;color:var(--fraca);text-align:center}.vazio svg{width:128px;height:128px;color:var(--costura)}
             a:focus-visible,button:focus-visible,.alto input:focus-visible,textarea:focus-visible{outline:3px solid var(--letra);outline-offset:2px}

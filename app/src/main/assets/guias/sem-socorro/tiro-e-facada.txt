@@ -1,0 +1,34 @@
+titulo: Tiro, facada e estilhaço sem hospital
+resumo: Pare o sangue, procure o outro furo, não costure, lave e vigie. O que dá para salvar sem cirurgião.
+palavras: baleado, arma de fogo, facada, perfuração, estilhaço, bala, projétil, ferimento de guerra, peito, barriga
+veja: hemorragia torax ferida-infectada antibiotico-sem-medico
+consulta: 2026-12-27
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html
+fonte: Médicos Sem Fronteiras, Infecção de pele | https://medicalguidelines.msf.org/en/viewport/CG/english/erysipelas-and-cellulitis-16689672.html
+---
+# Nos primeiros minutos
+1. Saiam os dois do perigo antes de tudo.
+2. Aperte com força onde sangra. Braço ou perna que jorra: torniquete, com a hora escrita na testa ou na fita.
+3. Buraco fundo no braço, na perna, na virilha ou na axila: encha com gaze ou pano limpo e aperte por cima.
+4. Corte a roupa e procure o segundo furo: costas, axila, virilha, nádega.
++ Furo de entrada pode ser do tamanho de um grão e esconder estrago grande por dentro.
+5. Deite, cubra, aqueça. Frio atrapalha o sangue a parar.
+# Peito
+- Sentado, inclinado para o lado ferido, se ajudar a respirar. Desacordado: deitado sobre o lado ferido.
+- Furo que chupa ar: veja o guia de ferimento no peito.
+# Barriga
+1. Meio sentado, com os joelhos dobrados e apoiados.
+2. Tripa para fora: não toque com a mão nua nem empurre para dentro. Cubra com pano limpo e molhado, que não solte fiapo.
+3. Tossiu: segure o curativo com a mão.
+4. Pode beber goles de água ou soro se estiver acordado e sem ferida na cabeça, no máximo uns 2 litros. Parou de estar alerta ou vomitou, pare.
+# Objeto cravado
+- Não tire. Firme com pano dos dois lados e enfaixe por cima.
+# Nos dias seguintes
+1. Não ponha dedo nem pinça atrás da bala. Cavar abre veia e leva sujeira para o fundo.
+2. Não costure. Lave com muita água, cubra com curativo grosso e deixe aberta.
+3. Troque a cada 2 ou 3 dias. Com pus, vermelho ou calor: lave e troque todo dia.
+4. Toda ferida de arma é suja. Sinal de infecção que se espalha: veja o guia de antibiótico sem médico.
+5. Limpa por 4 a 7 dias, quem sabe costurar pode fechar.
+# Conte a verdade à família
+- Barriga dura, peito com sangue por dentro e sangue que não para só se resolvem com cirurgia. Vale qualquer viagem até um cirurgião, por mais longe que seja.

@@ -17,6 +17,7 @@ class GuiasDoApp(val todos: List<Guia>, val triagem: List<Situacao>) {
 
     fun guia(id: String?): Guia? = porId[id]
     fun doTema(tema: Tema): List<Guia> = todos.filter { it.tema == tema }
+    fun ligados(guia: Guia): List<Guia> = guia.veja.mapNotNull(porId::get)
     fun procurar(consulta: String): List<Guia> = busca.procurar(consulta)
 
     companion object {

@@ -1,10 +1,13 @@
 titulo: Convulsão
 resumo: Proteja a cabeça, vire de lado e marque o tempo. Nada na boca e não segure a pessoa.
 palavras: ataque epilético, epilepsia, crise, tremores, se debatendo, espuma na boca
+veja: remedio-continuo hipoglicemia
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: CDC, Primeiros socorros em convulsões | https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html
+fonte: Médicos Sem Fronteiras, Convulsões | https://medicalguidelines.msf.org/en/viewport/CG/english/seizures-16688992.html
+fonte: Médicos Sem Fronteiras, Tétano | https://medicalguidelines.msf.org/en/viewport/CG/english/tetanus-16689919.html
 ---
 # Faça agora
 1. Marque a hora. A maioria das crises passa em poucos minutos.
@@ -24,3 +27,10 @@ fonte: CDC, Primeiros socorros em convulsões | https://www.cdc.gov/epilepsy/fir
 - Não segure os braços e as pernas.
 - Não dê água, comida nem remédio, e não dê nada para cheirar.
 - Não faça RCP enquanto ela se debate.
+# Se o socorro não vem
+- Depois da crise, dorme de 30 a 60 minutos. Deixe de lado, aquecido, e só dê água quando acordar por completo.
+- Quem toma remédio de convulsão não pode parar de uma vez. Veja o guia de remédio de uso contínuo.
+- Criança com febre: trate a febre e procure a causa. Pescoço duro ou moleza depois da crise é grave.
+- Diabético: veja o guia de açúcar baixo.
+- Grávida ou que teve bebê há pouco: é gravíssimo. Vale qualquer viagem até um hospital.
+- Corpo arqueado e queixo travado, com a pessoa acordada: é tétano. Quarto escuro e silencioso, e ajuda a qualquer custo.

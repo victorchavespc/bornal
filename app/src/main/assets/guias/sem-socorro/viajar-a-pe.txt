@@ -1,0 +1,36 @@
+titulo: Viajar a pé por dias
+resumo: Carga leve, pé seco, parada certa. O pé decide se você chega.
+palavras: caminhada, andar, bolha, mochila, estrada, marcha, sapato, carga, distância
+veja: abrigo achar-no-mato carregar-ferido encontro-com-estranhos
+consulta: 2026-12-27
+fonte: Exército dos EUA, Marchas a pé FM 21-18 | https://archive.org/download/milmanual-fm-21-18-foot-marches/fm_21-18_foot_marches_djvu.txt
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: NHS (Reino Unido), Bolhas | https://www.nhs.uk/conditions/blisters/
+---
+# Antes
+1. Corte a unha do pé reta. Use sapato já amaciado e meia seca, sem emenda grossa.
+2. Leve um par de meia a mais, sempre seco.
+3. Tire tudo o que não usa todo dia.
++ Para soldado treinado, o limite para continuar rendendo é 22 kg, com roupa e tudo. Fique bem abaixo disso.
+4. Deixe à mão água, capa de chuva, curativo e lanterna.
+# No caminho
+1. O mais lento marca o passo.
+2. Pare 15 minutos depois dos primeiros 45. Depois, 10 minutos a cada 50.
++ Na parada, deite com o pé para cima, afrouxe o cadarço e troque a meia molhada.
+3. Sentiu o sapato pegar, pare na hora e forre. Bolha se evita, não se conserta.
+4. Beba em toda parada, antes da sede.
+5. Mantenha de 2 a 5 metros entre as pessoas. De noite, de 1 a 3.
+6. Pare com luz de sobra para achar água, armar o abrigo e olhar em volta.
+# Quanto se anda
+- Soldado treinado, de dia: 4 km por hora na estrada e 2,4 fora dela.
+- De noite ou com neblina: 3,2 na estrada e 1,6 fora dela.
+- Serra, mata fechada, areia e calor forte: muito menos.
+# Bolha
+- Pequena: não fure. A pele inteira é o melhor curativo. Ponha um acolchoado em volta, com um furo no meio.
+- Estourou: lave, deixe o líquido sair, não arranque a pele e cubra. Troque todo dia.
+- Vermelho que cresce, pus ou febre: trate como ferida infectada e pare de andar.
+# Toda noite
+- Lave, seque e massageie os pés. Durma com meia seca. Seque o sapato longe do fogo, para o couro não rachar.
+# Quando há gente perigosa por perto
+- Ande em 2 ou 3, com ponto de encontro marcado. Pare de tempo em tempo, fique imóvel e escute.
+- Evite estrada, ponte, beira de rio e povoado. São os lugares onde se espera por alguém.

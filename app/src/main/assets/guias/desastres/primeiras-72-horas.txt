@@ -1,6 +1,7 @@
 titulo: Primeiras 72 horas
 resumo: Gente primeiro, depois água, abrigo e notícia. Conte com você por três dias.
 palavras: desastre, emergência, começo, prioridade, sobreviver, três dias
+veja: primeiro-dia-ao-primeiro-ano ficar-ou-sair
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

@@ -102,6 +102,9 @@ class Ajustes(contexto: Context) {
 
     var idiomaDasFrases by Texto("idioma_das_frases")
 
+    /** Qual texto de riscos a pessoa aceitou; zero se nenhum. */
+    var riscosAceitos by Numero("riscos_aceitos")
+
     /** A pessoa preferiu seguir sem dar a permissão; não insistir a cada abertura. */
     var dispensouPasta by Logico("dispensou_pasta")
     var dispensouInstalacao by Logico("dispensou_instalacao")
@@ -118,7 +121,11 @@ class Ajustes(contexto: Context) {
     var copiaFeitaEm by Numero("copia_feita_em")
     var dispensouRestauracao by Texto("dispensou_restauracao")
 
-    private companion object { const val PDFS_LEMBRADOS = 200 }
+    companion object {
+        /** Sobe quando `riscos.md` muda no que importa, e aí o aceite é pedido de novo. */
+        const val RISCOS = 1L
+        private const val PDFS_LEMBRADOS = 200
+    }
 
     private inner class Logico(val nome: String) {
         operator fun getValue(alvo: Any?, p: kotlin.reflect.KProperty<*>) = guardado.getBoolean(nome, false)

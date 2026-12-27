@@ -1,0 +1,24 @@
+titulo: Adubo com resto de comida
+resumo: Palha e resto em camadas, úmido e revirado. Em uns 30 dias começa a virar terra preta.
+palavras: composto, compostagem, esterco, terra, horta, minhoca, casca, folha seca
+veja: horta-rapida plantar-para-viver
+consulta: 2026-12-27
+fonte: Ministério da Agricultura, Ficha 16: compostagem | https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos/fichas-agroecologicas/arquivos-fertilidade-do-solo/16-compostagem-de-residuos-domesticos-1.pdf
+---
+# Faça assim
+1. Lugar à sombra, com chão que escorre, longe do poço.
+2. Camada de palha, folha seca ou capim, de um palmo.
+3. Camada fina de resto: casca, borra de café, esterco de bicho que come capim.
+4. Repita até 1 metro ou 1 metro e meio de altura, por uns 2 de largura. A última é de palha.
+5. Molhe até ficar como esponja torcida.
+6. Revire de tempos em tempos e molhe se secar.
++ Por dentro chega a 60 graus. Enfie um ferro: se sai quente, está trabalhando, e o calor mata semente de mato e micróbio.
+7. Esfriou, está escuro e cheira a terra: use.
+# Não ponha
+- Carne, gordura, óleo: chamam rato.
+- Fezes de gente, de cachorro e de gato.
+- Planta doente, vidro, plástico, madeira pintada.
+# Cheira mal?
+- Falta palha e ar. Misture folha seca e revire.
+# Usar
+- Um terço de composto e dois de terra, no vaso ou na cova.

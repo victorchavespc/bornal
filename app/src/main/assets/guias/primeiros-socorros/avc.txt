@@ -1,10 +1,13 @@
 titulo: AVC (derrame)
 resumo: Boca torta, braço fraco ou fala enrolada de repente: ligue 192 e anote a hora em que começou.
 palavras: derrame, boca torta, fala enrolada, fraqueza de um lado, paralisia, formigamento, dor de cabeça súbita
+veja: cuidar-de-doente
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidente Vascular Cerebral | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Ministério da Saúde, Reabilitação depois do AVC | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-pessoa-com-deficiencia/publicacoes/diretrizes-de-atencao-a-reabilitacao-da-pessoa-com-acidente-vascular-cerebral.pdf
+fonte: MedlinePlus (EUA), Virar o doente na cama | https://medlineplus.gov/ency/patientinstructions/000426.htm
 ---
 # Faça agora
 1. Peça para sorrir, levantar os dois braços e repetir uma frase. Boca torta, braço que cai ou fala enrolada: suspeite de AVC.
@@ -22,3 +25,11 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 # Não faça
 - Não dê comida, bebida nem remédio: a pessoa pode engasgar.
 - Não espere os sinais passarem, mesmo que melhorem.
+# Se o socorro não vem
+1. Não dê AAS. Sem exame não dá para saber se é entupimento ou sangramento.
+2. Nada pela boca até estar bem acordado. Depois, sentado reto, uma colher por vez.
++ Tossiu, engasgou ou a voz ficou molhada: pare. Comida no pulmão dá pneumonia.
+3. Comece por comida pastosa, com o queixo para baixo na hora de engolir.
+4. Deitado, mude de posição a cada 2 horas, para não abrir ferida.
+5. Passados os primeiros dias, sente, levante e use o lado fraco todo dia. É assim que volta.
+- Veja o guia de cuidar de doente.

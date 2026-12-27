@@ -1,0 +1,29 @@
+titulo: Latrina
+resumo: Longe da água, funda, coberta a cada uso e com sabão ao lado. Evita mais doença que qualquer remédio.
+palavras: banheiro, fossa, fezes, cocô, buraco, privada, esgoto, acampamento, saneamento
+veja: higiene-sem-agua limpar-poco
+consulta: 2026-12-27
+fonte: OMS, Nota técnica 14: tipos de latrina | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-14-technical-options-for-excreta-disposal.pdf
+fonte: OMS, Nota técnica 13: planejar latrinas | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-13-planning-for-excreta-disposal-in-emergencies.pdf
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+---
+# Onde
+1. A 15 metros ou mais de rio, açude e poço, e mais baixa que eles. Se houver espaço, 30.
+2. Longe da cozinha, mas perto o bastante para ir de noite.
+3. Chão que não alaga. O fundo tem de ficar 1 metro e meio acima da água da terra.
+# Para uma família
+1. Buraco de 30 por 50 cm, com 1 metro de fundo.
+2. Duas tábuas firmes para os pés. Tela, lona ou parede em volta.
+3. Um monte de terra ou cinza e uma pá: cubra depois de cada uso.
+4. Tampa, para a mosca não entrar.
+5. Água e sabão, ou cinza, ao lado, para a mão.
+# Para muita gente
+- Vala de 20 a 30 cm de largura, 1 metro e meio de fundo e 4 metros de comprimento, com lonas separando.
+- Uma para cada 20 pessoas. Nos primeiros dias, 50.
+- Separe homem e mulher. Tranca por dentro e luz de noite.
+# Fechar
+- Encheu até 30 cm da boca: cubra com terra socada, marque o lugar e abra outra.
+# Pedra ou alagado
+- Faça para cima: caixa de 1 metro a 1 metro e meio de altura, com degraus. Ou use saco forte, com terra e cinza, e enterre em lugar seco.
+# Criança e doente
+- Balde com tampa e um pouco de cinza. Esvazie na latrina. Fezes de criança contaminam igual.

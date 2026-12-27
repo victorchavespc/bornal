@@ -120,6 +120,11 @@
     <string name="acesso_widget">Pôr o widget na tela inicial</string>
 
     <string name="privacidade_titulo">Privacidade</string>
+    <string name="riscos_titulo">Riscos e responsabilidade</string>
+    <string name="riscos_antes">Antes de começar</string>
+    <string name="riscos_aceitar">Entendi e aceito</string>
+    <string name="riscos_ler">Ler tudo</string>
+    <string name="riscos_emergencia">É emergência agora</string>
     <string name="creditos_titulo">Créditos e licenças</string>
     <string name="creditos_licenca">Ler a licença</string>
 </resources>

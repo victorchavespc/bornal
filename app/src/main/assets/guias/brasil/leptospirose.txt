@@ -1,9 +1,11 @@
 titulo: Leptospirose
 resumo: Teve contato com água de enchente e ficou com febre e dor na panturrilha? Vá ao médico e conte.
 palavras: rato, urina de rato, enchente, lama, dor na batata da perna, febre, pele amarela
+veja: antibiotico-sem-medico enchente
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Leptospirose | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/l/leptospirose
+fonte: Médicos Sem Fronteiras, Leptospirose | https://medicalguidelines.msf.org/en/viewport/CG/english/leptospirosis-16689941.html
 ---
 # Faça assim
 1. Febre depois de contato com enchente, lama ou esgoto: procure o serviço de saúde.
@@ -20,3 +22,9 @@ fonte: Ministério da Saúde, Leptospirose | https://www.gov.br/saude/pt-br/assu
 # Para evitar
 - Não deixe criança brincar na água de enchente.
 - Guarde comida e lixo bem fechados e tape frestas, para não atrair ratos.
+# Se o socorro não vem
+- Febre e dor na batata da perna depois de enchente: comece logo o antibiótico. Leia antes o guia de antibiótico sem médico.
+- Adulto: doxiciclina 100 mg, 2 vezes por dia, por 7 dias. Grávida ou sem doxiciclina: amoxicilina 1 grama, 2 vezes por dia, por 7 dias.
+- Criança: amoxicilina 25 mg por quilo, 2 vezes por dia, por 7 dias.
+- Nunca AAS. Nas primeiras 2 horas depois da primeira dose pode dar febre alta e tremor: fique junto.
+- Pouca urina, pele amarela ou sangue no catarro: só hospital.

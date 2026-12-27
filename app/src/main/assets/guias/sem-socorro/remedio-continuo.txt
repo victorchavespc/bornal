@@ -1,0 +1,40 @@
+titulo: Remédio contínuo acabando
+resumo: Alguns não podem parar de repente. Conte os dias, reduza cedo e saiba o que vigiar.
+palavras: pressão alta, hipertensão, coração, epilepsia, tireoide, antidepressivo, corticoide, uso contínuo, diabetes, falta de remédio
+veja: insulina remedio-vencido
+consulta: 2026-12-27
+fonte: MedlinePlus (EUA), Propranolol | https://medlineplus.gov/druginfo/meds/a682607.html
+fonte: MedlinePlus (EUA), Clonidina | https://medlineplus.gov/druginfo/meds/a682243.html
+fonte: MedlinePlus (EUA), Prednisona | https://medlineplus.gov/druginfo/meds/a601102.html
+fonte: MedlinePlus (EUA), Clonazepam | https://medlineplus.gov/druginfo/meds/a682279.html
+fonte: MedlinePlus (EUA), Carbamazepina | https://medlineplus.gov/druginfo/meds/a682237.html
+fonte: MedlinePlus (EUA), Sertralina | https://medlineplus.gov/druginfo/meds/a697048.html
+fonte: MedlinePlus (EUA), Levotiroxina | https://medlineplus.gov/druginfo/meds/a682461.html
+fonte: Médicos Sem Fronteiras, Pressão alta | https://medicalguidelines.msf.org/en/viewport/CG/english/essential-hypertension-in-adults-18482476.html
+fonte: Médicos Sem Fronteiras, Asma | https://medicalguidelines.msf.org/en/viewport/CG/english/chronic-asthma-16689583.html
+---
+# Hoje
+1. Conte quantos dias tem de cada remédio. Escreva com a dose e para que serve.
+2. Procure mais já: farmácia, posto, vizinho, família de quem morreu. Troque por comida, se preciso.
+3. Peça a um médico ou farmacêutico, por rádio ou pessoalmente, um plano de redução antes que falte.
++ Reduzir aos poucos só funciona enquanto há comprimido. Decidir no último dia é tarde.
+# Parar de repente é perigoso
+- Propranolol, atenolol e parecidos: pode dar problema grave no coração. Quem vai ficar sem precisa descansar e evitar esforço.
+- Clonidina: a pressão dispara, com coração acelerado e tremor.
+- Prednisona e outros corticoides, por semanas ou mais: fraqueza extrema, vômito, desmaio. O corpo parou de fazer o dele.
+- Clonazepam, diazepam, carbamazepina e outros de convulsão: a convulsão volta, às vezes sem parar.
+- Sertralina e outros antidepressivos: tontura, enjoo, suor, irritação. Vigie a tristeza.
+- Levotiroxina: aos poucos vêm cansaço, frio, prisão de ventre, tristeza.
++ Quem não tem tireoide depende dela para viver. Esse estoque vem primeiro.
+# Como a redução costuma ser feita
+- Pouco de cada vez, com vários dias em cada degrau, e parando de reduzir quando o corpo reclama. O ritmo certo muda com o remédio e com a pessoa: por isso, pergunte cedo.
+# Pressão alta sem remédio
+1. Corte o sal da comida e o tempero pronto.
+2. Ande todo dia, sem esforço de susto. Pare de fumar e de beber.
+3. Perca peso se sobrar, sem passar fome.
+4. Meça sempre na mesma hora e anote. Dor no peito, boca torta ou vista que some é emergência.
+# Asma sem bombinha
+- Fuja de fumaça de fogão a lenha, poeira, mofo e cigarro. Durma longe do fogo.
+- Guarde a bombinha de alívio só para a crise.
+# Quem divide o quarto
+- Ensine a todos o que fazer na convulsão, no açúcar baixo e na falta de ar. Os guias estão em Primeiros socorros.

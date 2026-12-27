@@ -1,10 +1,12 @@
 titulo: Ferimento no peito
 resumo: Furo no peito que suga ar: cubra com plástico preso em 3 lados e corra para o hospital.
 palavras: tórax, facada, tiro, perfuração, pulmão, costela quebrada, pneumotórax
+veja: tiro-e-facada osso-quebrado
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Ministério da Justiça, Atendimento pré-hospitalar tático (2025) | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/aph-tatico/manual_aluno_aph_tatico_mjsp_13-04-2025_compressed.pdf
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
 ---
 # Faça agora
 1. Ligue 192. É caso de hospital com urgência.
@@ -17,3 +19,6 @@ fonte: Ministério da Justiça, Atendimento pré-hospitalar tático (2025) | htt
 - Não tire. Firme com panos em volta para não mexer.
 # Pancada ou costela quebrada
 - Dor ao respirar, falta de ar ou parte do peito que se mexe ao contrário do resto: ligue 192.
+# Se o socorro não vem
+- Veja o guia de tiro e facada: posição, curativo, o que dar de beber e o que vigiar nos dias seguintes.
+- Costela quebrada: veja o guia de osso quebrado sem hospital.

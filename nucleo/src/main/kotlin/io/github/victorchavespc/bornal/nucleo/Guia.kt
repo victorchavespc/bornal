@@ -4,7 +4,7 @@ import java.text.Normalizer
 import java.util.Locale
 
 enum class Tema(val pasta: String) {
-    PRIMEIROS_SOCORROS("primeiros-socorros"), BRASIL("brasil"), AGUA("agua"), COMIDA("comida"), ABRIGO_E_FOGO("abrigo-e-fogo"),
+    PRIMEIROS_SOCORROS("primeiros-socorros"), SEM_SOCORRO("sem-socorro"), BRASIL("brasil"), AGUA("agua"), COMIDA("comida"), ABRIGO_E_FOGO("abrigo-e-fogo"),
     DESASTRES("desastres"), ORIENTACAO("orientacao"), ENERGIA_E_COMUNICACAO("energia-e-comunicacao"), PESSOAS("pessoas"),
 }
 
@@ -13,11 +13,24 @@ data class Fonte(val nome: String, val endereco: String)
 /** O desenho que mostra como se faz um passo. A descrição diz o mesmo a quem não vê a tela. */
 data class Figura(val nome: String, val descricao: String)
 
-/** Trecho de um guia: passos em ordem (um por tela em SOCORRO), itens soltos ou texto. Cada figura fica guardada na posição do passo ou do item dela. */
+/**
+ * Trecho de um guia: passos em ordem (um por tela em SOCORRO), itens soltos ou texto. A figura e a explicação (o porquê, o como, a medida)
+ * ficam guardadas na posição do passo ou do item delas.
+ */
 data class Secao(
     val titulo: String, val passos: List<String>, val itens: List<String>, val texto: List<String>,
     val dosPassos: Map<Int, Figura> = emptyMap(), val dosItens: Map<Int, Figura> = emptyMap(),
-)
+    val explicaPassos: Map<Int, String> = emptyMap(), val explicaItens: Map<Int, String> = emptyMap(),
+) {
+    /** O passo com a explicação na mesma linha, para busca, voz e IA. */
+    fun passoInteiro(i: Int) = listOfNotNull(passos[i], explicaPassos[i]).joinToString(" ")
+    fun itemInteiro(i: Int) = listOfNotNull(itens[i], explicaItens[i]).joinToString(" ")
+
+    /** O que fazer quando não há a quem chamar: sai em destaque. */
+    val sozinho: Boolean get() = titulo == SEM_NINGUEM
+}
+
+private const val SEM_NINGUEM = "Se o socorro não vem"
 
 /** A figura desta linha, para quem mostra a seção inteira: se a linha de cima já trouxe a mesma, basta uma. */
 fun Map<Int, Figura>.semRepetir(linha: Int): Figura? = this[linha]?.takeIf { it != this[linha - 1] }
@@ -31,10 +44,10 @@ data class Guia(
     /** Número para ligar, quando o guia for de emergência. */
     val ligar: String?,
     val consulta: String,
-    /** Nome e registro do profissional que revisou, ou nulo. */
-    val revisor: String?,
     val fontes: List<Fonte>,
     val secoes: List<Secao>,
+    /** Os guias que continuam este assunto, pelo nome do arquivo. */
+    val veja: List<String> = emptyList(),
 ) {
     val emergencia: Boolean get() = ligar != null
     private val principal: Secao? get() = secoes.firstOrNull { it.passos.isNotEmpty() }
@@ -42,25 +55,30 @@ data class Guia(
 
     fun figura(passo: Int): Figura? = principal?.dosPassos?.get(passo)
 
+    fun explicacao(passo: Int): String? = principal?.explicaPassos?.get(passo)
+
     /** Texto corrido, para busca, leitura em voz alta e IA. As figuras ficam de fora: repetem o passo. */
     fun textoCorrido(): String = buildString {
         appendLine(titulo); appendLine(resumo)
         secoes.forEach { s ->
             appendLine(s.titulo)
             s.texto.forEach(::appendLine)
-            s.passos.forEachIndexed { i, passo -> appendLine("${i + 1}. $passo") }
-            s.itens.forEach(::appendLine)
+            s.passos.indices.forEach { appendLine("${it + 1}. ${s.passoInteiro(it)}") }
+            s.itens.indices.forEach { appendLine(s.itemInteiro(it)) }
         }
     }
 
     companion object {
-        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "revisor", "fonte")
+        private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
+
+        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja")
         private val DATA = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PASSO = Regex("""^(\d+)\. (.+)$""")
         private val FIGURA = Regex("""^> ([a-z_]+): (.+)$""")
 
         /**
          * Lê um guia em texto simples: campos no alto, uma linha "---" e as seções ("# Título", "1. passo", "- item").
+         * A explicação vem logo abaixo do passo ou do item: "+ por que, como, quanto".
          * A figura vem logo abaixo do passo ou do item que ela mostra: "> nome: o que se vê nela".
          * Qualquer descuido vira erro, para um guia malformado nunca chegar ao aparelho.
          */
@@ -90,14 +108,17 @@ data class Guia(
             var paragrafos = mutableListOf<String>()
             var dosPassos = mutableMapOf<Int, Figura>()
             var dosItens = mutableMapOf<Int, Figura>()
-            // Onde entra uma figura que venha na linha seguinte.
-            var vaga: Pair<MutableMap<Int, Figura>, Int>? = null
+            var explicaPassos = mutableMapOf<Int, String>()
+            var explicaItens = mutableMapOf<Int, String>()
+            // Onde entram a explicação e a figura que venham nas linhas seguintes.
+            var vaga: Vaga? = null
             fun fechar() {
                 titulo?.let {
                     if (passos.isEmpty() && itens.isEmpty() && paragrafos.isEmpty()) erro("seção vazia: $it")
-                    secoes += Secao(it, passos, itens, paragrafos, dosPassos, dosItens)
+                    secoes += Secao(it, passos, itens, paragrafos, dosPassos, dosItens, explicaPassos, explicaItens)
                 }
-                passos = mutableListOf(); itens = mutableListOf(); paragrafos = mutableListOf(); dosPassos = mutableMapOf(); dosItens = mutableMapOf(); vaga = null
+                passos = mutableListOf(); itens = mutableListOf(); paragrafos = mutableListOf(); dosPassos = mutableMapOf(); dosItens = mutableMapOf()
+                explicaPassos = mutableMapOf(); explicaItens = mutableMapOf(); vaga = null
             }
             linhas.drop(divisa + 1).map(String::trim).filter(String::isNotEmpty).forEach { linha ->
                 val passo = PASSO.matchEntire(linha)
@@ -106,12 +127,16 @@ data class Guia(
                     titulo == null -> erro("texto antes da primeira seção: $linha")
                     passo != null -> {
                         if (passo.groupValues[1].toInt() != passos.size + 1) erro("numeração errada: $linha")
-                        passos += passo.groupValues[2]; vaga = dosPassos to passos.lastIndex
+                        passos += passo.groupValues[2]; vaga = Vaga(dosPassos, explicaPassos, passos.lastIndex)
                     }
-                    linha.startsWith("- ") -> { itens += linha.drop(2); vaga = dosItens to itens.lastIndex }
+                    linha.startsWith("- ") -> { itens += linha.drop(2); vaga = Vaga(dosItens, explicaItens, itens.lastIndex) }
+                    linha.startsWith("+ ") -> {
+                        val (_, explicacoes, posicao) = vaga ?: erro("explicação sem passo ou item logo acima: $linha")
+                        if (explicacoes.put(posicao, linha.drop(2)) != null) erro("duas explicações no mesmo passo: $linha")
+                    }
                     linha.startsWith(">") -> {
                         val (nome, descricao) = FIGURA.matchEntire(linha)?.destructured ?: erro("figura mal escrita: $linha")
-                        val (figuras, posicao) = vaga ?: erro("figura sem passo ou item logo acima: $linha")
+                        val (figuras, _, posicao) = vaga ?: erro("figura sem passo ou item logo acima: $linha")
                         figuras[posicao] = Figura(nome, descricao); vaga = null
                     }
                     else -> { paragrafos += linha; vaga = null }
@@ -121,7 +146,7 @@ data class Guia(
             if (secoes.isEmpty()) erro("sem conteúdo")
             return Guia(
                 id, tema, um("titulo") ?: erro("sem título"), um("resumo") ?: erro("sem resumo"),
-                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, um("revisor"), fontes, secoes,
+                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(),
             )
         }
     }

@@ -57,10 +57,19 @@ class Robo {
             aparelho.waitForIdle()
             contexto.startActivity(tela)
             // Logo depois do botão de início, o Android pode segurar por alguns segundos o app que tenta abrir.
-            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) return
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).depth(0)), 3 * ESPERA)) { aceitarRiscos(); return }
         }
         fotografar("falhou-abrir-o-app")
         error("O Bornal não abriu")
+    }
+
+    /** Na primeira vez, e de novo quando o texto muda, o app mostra os riscos antes de tudo. */
+    private fun aceitarRiscos() {
+        aparelho.wait(Until.hasObject(By.pkg(PACOTE).clazz("android.widget.TextView")), 3 * ESPERA)
+        if (!aparelho.hasObject(By.pkg(PACOTE).text(ACEITAR))) return
+        fotografar("00-riscos")
+        tocar(ACEITAR)
+        check(aparelho.wait(Until.gone(By.pkg(PACOTE).text(ACEITAR)), ESPERA)) { "O aceite não saiu da tela" }
     }
 
     /** Como o Android faz quando precisa de memória: na próxima vez, o app começa do zero. */
@@ -826,6 +835,7 @@ class Robo {
 
     private companion object {
         const val ESPERA = 5_000L
+        const val ACEITAR = "Entendi e aceito"
         /** Em dp, com folga. */
         const val FAIXA_DE_GESTOS = 32
         /** Em dp, a barra do Android nos dois emuladores. */

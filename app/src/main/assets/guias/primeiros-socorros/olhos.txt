@@ -2,8 +2,9 @@ titulo: Ferimento nos olhos
 resumo: Produto químico: lave com água corrente por 15 minutos. Objeto cravado: não tire.
 palavras: cisco, olho, química no olho, soda, cal, pancada no olho, lente de contato
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências nos olhos | https://medlineplus.gov/ency/article/000054.htm
+fonte: Médicos Sem Fronteiras, Conjuntivite | https://medicalguidelines.msf.org/en/viewport/CG/english/conjunctivitis-16689724.html
 ---
 # Produto químico
 1. Lave já com água corrente fresca, por 15 minutos no mínimo, segurando as pálpebras abertas.
@@ -23,3 +24,8 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências nos ol
 # Não faça
 - Não esfregue nem aperte.
 - Não use cotonete ou pinça na parte colorida do olho.
+# Se o socorro não vem
+- Olho vermelho com pus: limpe 4 vezes por dia com água fervida e já fria, um pano para cada olho, do nariz para fora.
+- Pomada de tetraciclina para olhos, se houver: 2 vezes por dia, por 7 dias, nos dois olhos.
+- Nunca pingue colírio com corticoide. Lave as mãos: passa para a casa toda.
+- Perdeu a vista, dor forte ou mancha branca na parte colorida: é grave.

@@ -19,7 +19,10 @@ import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
 import io.github.victorchavespc.bornal.nucleo.noCelular
 import io.github.victorchavespc.bornal.nucleo.semRepetir
+import io.github.victorchavespc.bornal.ui.NA_FRENTE
 import io.github.victorchavespc.bornal.ui.Papel
+import io.github.victorchavespc.bornal.ui.ParteDaPolitica
+import io.github.victorchavespc.bornal.ui.RISCOS
 import io.github.victorchavespc.bornal.ui.nome
 import io.github.victorchavespc.bornal.ui.tamanhoLegivel
 import java.security.MessageDigest
@@ -46,6 +49,7 @@ class PaginasDoFarol(
             "mural" -> if (pedido.metodo == "POST") recado(pedido) else mural()
             "escrever" -> escrever(null)
             "instalar" -> instalar()
+            "riscos" -> riscos()
             "letras" -> roupa.letra(partes.getOrNull(1))
             "marca.svg" -> roupa.marca
             "Bornal.apk" -> arquivo(PastaBornal.INSTALADOR, "application/vnd.android.package-archive", "Bornal.apk")
@@ -78,13 +82,14 @@ class PaginasDoFarol(
     private fun inicio(): Entrega {
         val itens = itens()
         val corpo = buildString {
-            append("<p>${t(R.string.pagina_bem_vindo)}</p>${campoDeBusca("")}${cartao(Tema.PRIMEIROS_SOCORROS, " largo")}")
+            append("<p>${t(R.string.pagina_bem_vindo)}</p>${campoDeBusca("")}${NA_FRENTE.joinToString("") { cartao(it, " largo") }}")
             append("<a class='folheto largo ${Papel.RIO.classe}' href='/mural'><span><b>${t(R.string.mural_titulo)}</b><small>${t(R.string.mural_texto)}</small></span>${roupa.desenho(R.drawable.gravura_pombo)}</a>")
-            append("<h2>${t(R.string.pagina_guias)}</h2><div class='grade'>${Tema.entries.filter { it != Tema.PRIMEIROS_SOCORROS }.joinToString("") { cartao(it) }}</div>")
+            append("<h2>${t(R.string.pagina_guias)}</h2><div class='grade'>${(Tema.entries - NA_FRENTE).joinToString("") { cartao(it) }}</div>")
             val (livros, outros) = itens.partition { it.tipo == TipoItem.BIBLIOTECA }
             append(lista(t(R.string.pagina_livros), livros.map { linha("/livro/${it.codigo()}/", it.nome) }))
             append(lista(t(R.string.pagina_arquivos), outros.map { linha("/pacote/${Endereco.codificar(it.caminho)}", it.nome, contexto.tamanhoLegivel(it.tamanho)) }))
             append("<h2>${t(R.string.app_nome)}</h2><a class='folheto largo ${Papel.MANDACARU.classe}' href='/instalar'><span><b>${t(R.string.pagina_instalar)}</b></span>${roupa.desenho(R.drawable.gravura_bornal)}</a>")
+            append("<p class='nota'><a href='/riscos'>${t(R.string.riscos_titulo)}</a></p>")
         }
         val hora = Instant.ofEpochMilli(agora()).atZone(ZoneId.systemDefault()).hour
         val nome = contexto.getString(R.string.app_nome)
@@ -115,20 +120,28 @@ class PaginasDoFarol(
     private fun guia(guia: Guia) = pagina(guia.titulo, voltar = "/tema/${guia.tema.pasta}" to contexto.getString(guia.tema.nome()), corpo = buildString {
         append("<p class='resumo'>${guia.resumo.html()}</p>")
         guia.ligar?.let { append("<a class='botao socorro' href='tel:${it.html()}'>${roupa.desenho(R.drawable.ic_ligar)}${t(R.string.ligar_numero, it)}</a>") }
-        append("<p class='nota'>${guia.revisor?.let { t(R.string.guia_revisado, it) } ?: t(R.string.guia_nao_revisado)}</p>")
         guia.secoes.forEach { secao ->
-            append("<h2>${secao.titulo.html()}</h2>")
+            append(if (secao.sozinho) "<section class='sozinho'><h2>${secao.titulo.html()}</h2>" else "<h2>${secao.titulo.html()}</h2>")
             secao.texto.forEach { append("<p>${it.html()}</p>") }
-            if (secao.passos.isNotEmpty()) append(linhas("ol", secao.passos, secao.dosPassos, guia.tema))
-            if (secao.itens.isNotEmpty()) append(linhas("ul", secao.itens, secao.dosItens, guia.tema))
+            if (secao.passos.isNotEmpty()) append(linhas("ol", secao.passos, secao.explicaPassos, secao.dosPassos, guia.tema))
+            if (secao.itens.isNotEmpty()) append(linhas("ul", secao.itens, secao.explicaItens, secao.dosItens, guia.tema))
+            if (secao.sozinho) append("</section>")
         }
+        append(lista(t(R.string.guia_veja), guias()?.ligados(guia).orEmpty().map(::linha)))
         append("<h2>${t(R.string.guia_fontes)}</h2><ul>")
         guia.fontes.forEach { append("<li><a href='${it.endereco.html()}'>${it.nome.html()}</a></li>") }
         append("</ul>")
     })
 
-    private fun linhas(marca: String, textos: List<String>, figuras: Map<Int, Figura>, tema: Tema) =
-        textos.withIndex().joinToString("", "<$marca>", "</$marca>") { (i, texto) -> "<li>${texto.html()}${figuras.semRepetir(i)?.let { roupa.quadro(it, tema) }.orEmpty()}</li>" }
+    private fun riscos() = pagina(contexto.getString(R.string.riscos_titulo), buildString {
+        ParteDaPolitica.ler(contexto.assets.open(RISCOS).bufferedReader().use { it.readText() }).forEach { parte ->
+            if (parte.titulo.isNotEmpty()) append("<h2>${parte.titulo.html()}</h2>")
+            parte.linhas.forEach { append("<p>${it.html()}</p>") }
+        }
+    })
+
+    private fun linhas(marca: String, textos: List<String>, explicacoes: Map<Int, String>, figuras: Map<Int, Figura>, tema: Tema) =
+        textos.withIndex().joinToString("", "<$marca>", "</$marca>") { (i, texto) -> "<li>${texto.html()}${explicacoes[i]?.let { "<small class='porque'>${it.html()}</small>" }.orEmpty()}${figuras.semRepetir(i)?.let { roupa.quadro(it, tema) }.orEmpty()}</li>" }
 
     private fun campoDeBusca(consulta: String) =
         "<form class='busca' action='/busca' role='search'>${roupa.desenho(R.drawable.ic_buscar)}<input name='q' type='search' value='${consulta.html()}' placeholder='${t(R.string.pagina_busca_dica)}' aria-label='${t(R.string.pagina_buscar)}'><button>${t(R.string.pagina_buscar)}</button></form>"

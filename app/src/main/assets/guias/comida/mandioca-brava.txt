@@ -1,0 +1,26 @@
+titulo: Mandioca-brava sem veneno
+resumo: Ralar, espremer, torrar. Nunca crua. O líquido amarelo cru mata.
+palavras: aipim, macaxeira, farinha, tucupi, manipueira, cianeto, polvilho, tapioca, goma, casa de farinha
+veja: intoxicacao plantar-para-viver
+consulta: 2026-12-27
+fonte: Embrapa, Mandioca e ácido cianídrico (Doc. 290) | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/409608/1/Doc290.pdf
+---
+# Mansa ou brava?
+- Pela folha ou pela cor não dá para saber. Sem certeza, trate como brava.
+# Farinha segura
+1. Descasque e lave.
+2. Rale bem fino. Ralar solta o veneno, que evapora e sai na água.
+3. Ponha em pano ou saco e esprema com peso até não pingar mais.
+4. Esfarele e torre em tacho quente, mexendo sempre, até ficar seca e solta.
++ Raiz com mais de 100 mg de veneno por quilo vira farinha com menos de 20.
+5. Trabalhe ao ar livre ou com vento. O vapor também faz mal.
+# Goma
+1. Deixe o líquido espremido parado por horas. A goma branca vai para o fundo.
+2. Jogue fora o líquido amarelo e lave a goma várias vezes com água limpa. Seque ao sol.
+# Líquido amarelo
+- Cru, é veneno para gente, bicho e peixe. Não jogue em rio nem perto de poço.
+- Tucupi leva de 1 a 2 dias de fermentação e cerca de 1 hora de fervura. Mesmo assim pode sobrar veneno: sem prática, jogue fora.
+# Mansa
+- Descasque, corte e cozinhe em bastante água até desmanchar. Jogue a água fora. Nunca crua.
+# Envenenou
+- Tontura, dor de cabeça, vômito, falta de ar, pele azulada, minutos ou horas depois. É grave: veja o guia de intoxicação.

@@ -1,6 +1,7 @@
 titulo: Kit de primeiros socorros
 resumo: O que ter em casa, no carro e na mochila. Confira a validade a cada 6 meses.
 palavras: caixa de primeiros socorros, farmácia, curativo, gaze, luvas, torniquete
+veja: remedio-vencido curativo-improvisado antibiotico-sem-medico
 consulta: 2026-12-24
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Kit de primeiros socorros | https://medlineplus.gov/ency/article/001958.htm
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

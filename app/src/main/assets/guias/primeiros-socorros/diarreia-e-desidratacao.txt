@@ -1,12 +1,15 @@
 titulo: Diarreia e desidratação
 resumo: Dê soro depois de cada evacuação e mantenha a comida. Muita sede ou moleza: serviço de saúde.
 palavras: soro caseiro, vômito, sais de reidratação, dor de barriga, disenteria, cólera, sede
+veja: antibiotico-sem-medico tornar-potavel surto-e-isolamento
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Ministério da Saúde e Secretaria da Saúde de Goiás, Manejo do paciente com diarreia | https://goias.gov.br/saude/wp-content/uploads/sites/34/2013/08/cartaz-do-manejo-de-paciente-com-diarreia-aguda-fb3.pdf
 fonte: Secretaria da Saúde do Rio Grande do Sul, Criança com diarreia | https://saude.rs.gov.br/pediatra-alerta-que-crianca-com-diarreia-deve-ser-avaliada-em-servico-de-saude
 fonte: Secretaria da Saúde do Rio Grande do Sul, Caderneta da criança | https://saude.rs.gov.br/upload/arquivos/202304/10162629-rs-nova-caderneta-da-crianca-2022-menina-rs-miolo.pdf
+fonte: Médicos Sem Fronteiras, Diarreia aguda | https://medicalguidelines.msf.org/en/viewport/CG/english/acute-diarrhoea-16689593.html
+fonte: Médicos Sem Fronteiras, Desidratação | https://medicalguidelines.msf.org/en/viewport/CG/english/dehydration-62194197.html
 ---
 # Faça assim
 1. Dê soro de reidratação ou líquidos (água, água de arroz, sopa) depois de cada evacuação.
@@ -25,3 +28,11 @@ fonte: Secretaria da Saúde do Rio Grande do Sul, Caderneta da criança | https:
 # Não faça
 - Não dê refrigerante nem adoce suco ou chá.
 - Não tome antibiótico sem médico.
+# Se o socorro não vem
+- Quanto soro depois de cada evacuação: até 2 anos, de 50 a 100 ml. De 2 a 10 anos, de 100 a 200 ml. Acima disso, 250 ml ou mais.
+1. Já está seco, com olho fundo e muita sede? Dê 75 ml por quilo em 4 horas, em goles. Criança de 10 quilos: 750 ml. Adulto: de 2 a 4 litros.
+2. Vomitou? Pare um pouco e volte com uma colher por vez.
+3. Olhe de novo depois das 4 horas. Urinou e está esperto: passe para o soro depois de cada evacuação. Continua seco: repita.
+4. Criança: zinco por 10 dias. Menos de 6 meses, 10 mg por dia. De 6 meses a 5 anos, 20 mg.
+- Peito e comida continuam. Remédio de prender o intestino, não.
+- Sangue nas fezes com febre: veja o guia de antibiótico sem médico.

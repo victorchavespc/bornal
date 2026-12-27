@@ -1,0 +1,28 @@
+titulo: Sabão de gordura e cinza
+resumo: Gordura de bicho e água de cinza fervidas até engrossar. E o que fazer sem sabão.
+palavras: sabão caseiro, limpeza, higiene, lixívia, banha, sebo, lavar mão, soda
+veja: higiene-sem-agua sarna-piolho-micose
+consulta: 2026-12-27
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: OMS, Nota técnica 5: tratar a água em casa | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-05-emergency-treatment-of-drinking-water-at-the-point-of-use.pdf
+---
+# Água de cinza
+1. Balde com furos no fundo, um pano e cinza de madeira, sem carvão nem plástico queimado.
+2. Despeje água aos poucos e apare embaixo o líquido escuro.
++ É forte: queima pele e olho e corrói alumínio. Use luva, óculos e panela de ferro ou inox.
+# Gordura
+1. Corte o sebo ou a banha em pedaços. Derreta com um pouco de água, em fogo baixo, mexendo.
+2. Coe em pano.
+# Sabão
+1. Duas partes de gordura para uma de água de cinza.
+2. Ferva mexendo, até engrossar como mingau.
+3. Use mole, direto da panela, ou despeje numa forma e deixe endurecer.
+4. Teste na mão, com um pouquinho. Ardeu: ferva de novo com mais gordura.
+- Criança longe, sempre. Caiu no olho: água corrente por 20 minutos.
+# Sem sabão nenhum
+- Mão: esfregue com cinza limpa ou areia, e enxágue.
+- Corpo: tire a roupa e fique uma hora no sol fraco e no vento.
+- Dente: galho fino mastigado até virar escova. Um pouco de sal ajuda.
+- Roupa: bata, torça e deixe no sol forte, do avesso.
+# Quando lavar
+- Antes de comer e de cozinhar. Depois da latrina, de bicho, de doente e de curativo.

@@ -1,0 +1,47 @@
+titulo: Ferida infectada sem hospital
+resumo: Lavar todo dia, deixar aberta, marcar a borda do vermelho e saber quando o antibiótico entra.
+palavras: pus, infeccionou, abscesso, furúnculo, celulite, erisipela, gangrena, vermelhidão, costurar, pontos
+veja: antibiotico-sem-medico curativo-improvisado
+consulta: 2026-12-27
+fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html
+fonte: Médicos Sem Fronteiras, Curativos | https://medicalguidelines.msf.org/en/viewport/CG/english/dressings-18482377.html
+fonte: Revisão científica sobre limpar instrumentos em desastres (2021) | https://pmc.ncbi.nlm.nih.gov/articles/PMC8459170
+fonte: Médicos Sem Fronteiras, Abscesso | https://medicalguidelines.msf.org/en/viewport/CG/english/cutaneous-abscess-18482406.html
+fonte: Médicos Sem Fronteiras, Erisipela e celulite | https://medicalguidelines.msf.org/en/viewport/CG/english/erysipelas-and-cellulitis-16689672.html
+fonte: Médicos Sem Fronteiras, Infecção que mata o tecido | https://medicalguidelines.msf.org/en/viewport/CG/english/necrotising-infections-of-the-skin-and-soft-tissues-18482422.html
+fonte: Médicos Sem Fronteiras, Furúnculo | https://medicalguidelines.msf.org/en/viewport/CG/english/furuncles-and-carbuncles-16689669.html
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: OMS, livro AWaRe de antibióticos | https://www.who.int/publications/i/item/9789240062382
+---
+# Lave como se fosse hospital
+1. Lave a mão até o cotovelo. Ferva por 20 minutos a pinça e a tesoura.
+2. Lave a ferida com muita água limpa e sabão, até sair toda a terra.
++ Água que serve para beber serve para lavar. Garrafa com furinho na tampa faz o jato que solta a sujeira.
+3. Tire com a pinça o que estiver solto. O que está cravado fundo fica.
+4. Seque em volta, do limpo para o sujo, com um pano para cada passada.
+5. Cubra com gaze ou pano fervido e seco. Prenda sem apertar.
+6. Troque a cada 2 ou 3 dias se estiver limpa. Todo dia se tiver pus, ou se molhar.
++ Curativo grudado: molhe com água fervida e espere soltar. Arrancar leva junto a pele nova.
+# Fechar ou deixar aberta
+- Feche com fita ou ponto só corte limpo, de lâmina, com menos de 6 horas. No rosto, até 24.
+- Nunca feche mordida, tiro, ferida suja ou velha. Fechada, ela vira abscesso.
+- Ferida aberta sara do fundo para fora. Se passar 3 dias limpa, sem pus nem vermelho, já pode ser fechada.
+# Leia a cor
+- Rosa: pele nova. Vermelho: cicatrizando. Mexa o mínimo.
+- Amarelo ou verde: pus. Lave todo dia.
+- Preto: tecido morto, precisa ser tirado por quem sabe.
+# Risque a borda
+1. Contorne o vermelho com caneta e anote a hora.
+2. Olhe de novo em 12 horas. Passou da linha, tem febre ou risco vermelho subindo: é infecção que se espalha.
+3. Deite a pessoa, com o braço ou a perna mais alto que o corpo, e veja o guia de antibiótico sem médico.
+# Furúnculo e abscesso
+1. Pano limpo, morno e úmido em cima, várias vezes por dia, até abrir sozinho.
+2. Lave com água e sabão 2 vezes por dia e cubra seco. Não esprema.
+3. Não abriu, está mole no meio e a dor aumenta: precisa ser aberto. Chame quem já fez isso.
++ Enfermeiro, dentista, veterinário ou parteira sabem abrir, esvaziar, lavar por dentro e deixar um pavio de gaze.
+4. Nunca corte no pescoço, no meio do rosto, na mão, na mama, na virilha nem perto do ânus.
+# Sinais de que pode matar em horas
+- Dor muito maior do que a ferida mostra.
+- Pele roxa, preta ou com bolha escura. Estalinho ao apertar. Cheiro podre.
+- Febre com tremor, confusão, respiração rápida.
++ Aqui só cirurgia com antibiótico salva. Vale qualquer viagem até alguém que opere.

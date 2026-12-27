@@ -1,6 +1,7 @@
 titulo: Pandemia
 resumo: Doente fica em casa e separado. Máscara, mão lavada, janela aberta e vacina.
 palavras: vírus, covid, gripe, epidemia, quarentena, isolamento, máscara
+veja: surto-e-isolamento cuidar-de-doente
 consulta: 2026-12-24
 fonte: Defesa Civil Nacional, Doenças infecciosas virais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/doenas_infecciosas_virais.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Pandemia | https://www.ready.gov/pandemic

@@ -1,0 +1,29 @@
+titulo: Filtro de areia caseiro
+resumo: Balde, pedra, brita e 30 cm de areia grossa. Clareia a água para o cloro ou a fervura funcionarem.
+palavras: filtrar, areia, brita, água barrenta, turva, balde, carvão, clarear, potável
+veja: tornar-potavel limpar-poco
+consulta: 2026-12-27
+fonte: OMS, Nota técnica 5: tratar a água em casa | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-05-emergency-treatment-of-drinking-water-at-the-point-of-use.pdf
+---
+# Para que serve
+- Água barrenta gasta mais cloro e mais lenha. O filtro clareia. Não mata tudo: depois ferva ou ponha cloro.
+# Montar
+1. Dois baldes ou tambores com tampa. Fure o primeiro rente ao fundo e ponha uma torneira ou um cano.
+2. Lave areia grossa, brita e pedra até a água sair limpa.
+3. No fundo, um palmo de pedra e brita, da maior para a menor.
+4. Um pano ou tela por cima.
+5. Areia grossa, 30 cm ou mais.
+6. Um prato furado sobre a areia, para a água não cavar buraco.
+# Usar
+1. Deixe a água barrenta parada por algumas horas. Dois dias, melhor.
+2. Coe em pano e despeje devagar.
+3. Jogue fora a primeira água, até sair clara.
+4. Trate a água que sai: ferva ou ponha cloro. Veja o guia de tornar a água potável.
+5. Guarde em vasilha tampada e com torneira. Mão e caneca sujam a água limpa.
+# Cuidar
+- Ficou lento: tire os 2 dedos de cima da areia, lave e devolva.
+- Parou por dias: lave tudo antes de usar de novo.
+# Gosto e cheiro
+- Sacuda a garrafa meio cheia por 5 minutos e deixe parada 30. O ar tira parte do gosto de ferro e de ovo podre.
+# Não resolve
+- Veneno, combustível, sal. Água com cor ou cheiro de química: procure outra.

@@ -1,6 +1,7 @@
 titulo: Falta de energia
 resumo: Tire tudo da tomada, não abra a geladeira e nunca ligue gerador dentro de casa.
 palavras: apagão, blecaute, sem luz, queda de luz, geladeira, vela
+veja: primeiro-dia-ao-primeiro-ano sem-geladeira
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html

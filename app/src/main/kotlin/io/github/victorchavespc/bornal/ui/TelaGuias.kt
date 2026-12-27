@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,6 +41,7 @@ import io.github.victorchavespc.bornal.nucleo.semRepetir
 @StringRes
 fun Tema.nome() = when (this) {
     Tema.PRIMEIROS_SOCORROS -> R.string.tema_primeiros_socorros
+    Tema.SEM_SOCORRO -> R.string.tema_sem_socorro
     Tema.BRASIL -> R.string.tema_brasil
     Tema.AGUA -> R.string.tema_agua
     Tema.COMIDA -> R.string.tema_comida
@@ -53,6 +55,7 @@ fun Tema.nome() = when (this) {
 @DrawableRes
 fun Tema.icone() = when (this) {
     Tema.PRIMEIROS_SOCORROS -> R.drawable.ic_socorros
+    Tema.SEM_SOCORRO -> R.drawable.ic_sozinho
     Tema.BRASIL -> R.drawable.ic_mapa
     Tema.AGUA -> R.drawable.ic_agua
     Tema.COMIDA -> R.drawable.ic_comida
@@ -80,6 +83,7 @@ fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia
 fun TelaGuia(
     guia: Guia, lendo: Boolean?, aoVoltar: () -> Unit, aoLer: () -> Unit, aoLigar: (String) -> Unit,
     aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null, parte: Int? = null,
+    veja: List<Guia> = emptyList(), aoAbrirGuia: (Guia) -> Unit = {},
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar,
     acoes = { if (lendo != null) BotaoRedondo(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz, stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta), aoTocar = aoLer) },
@@ -95,25 +99,33 @@ fun TelaGuia(
     },
 ) {
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    if (guia.revisor == null) Miudo(stringResource(R.string.guia_nao_revisado))
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
     guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) }
+    if (veja.isNotEmpty()) {
+        Parte(stringResource(R.string.guia_veja))
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            veja.forEachIndexed { i, outro -> Linha(outro.titulo, outro.resumo, outro.tema.icone(), outro.tema.papel, formaNaLista(i, veja.size)) { aoAbrirGuia(outro) } }
+        }
+    }
     Cartao(stringResource(R.string.guia_fontes)) {
-        guia.revisor?.let { Text(stringResource(R.string.guia_revisado, it), style = MaterialTheme.typography.titleSmall) }
         Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }
 }
 
-/** O que não fazer vem num cartão de alerta: quem lê correndo não pode confundir com um passo. */
+/** O que não fazer vem num cartão de alerta, e o que fazer sem socorro, num de destaque: quem lê correndo não pode confundir com um passo. */
 @Composable
 private fun UmaSecao(secao: Secao, papel: Papel) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val itens: @Composable () -> Unit = { secao.itens.forEachIndexed { i, item -> Marcado(item, explicacao = secao.explicaItens[i]); secao.dosItens.semRepetir(i)?.let { Quadro(it, papel) } } }
     val corpo: @Composable () -> Unit = {
         secao.texto.forEach { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge) }
-        secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo); secao.dosPassos.semRepetir(i)?.let { Quadro(it, papel) } }
+        secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo, explicacao = secao.explicaPassos[i]); secao.dosPassos.semRepetir(i)?.let { Quadro(it, papel) } }
     }
-    if (secao.titulo.proibe()) Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEach { Vetado(it) } }
-    else { Parte(secao.titulo); corpo(); secao.itens.forEachIndexed { i, item -> Marcado(item); secao.dosItens.semRepetir(i)?.let { Quadro(it, papel) } } }
+    when {
+        secao.titulo.proibe() -> Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEachIndexed { i, item -> Vetado(item, secao.explicaItens[i]) } }
+        secao.sozinho -> Cartao(secao.titulo, Tom.AVISO) { corpo(); itens() }
+        else -> { Parte(secao.titulo); corpo(); itens() }
+    }
 }
 
 internal fun String.proibe() = startsWith("Não ") || startsWith("Nunca")
@@ -133,9 +145,9 @@ internal fun SecaoEmTexto(texto: String, proibida: Boolean) = texto.lines().filt
 private val PASSO = Regex("""(\d{1,2})\. (.+)""")
 
 @Composable
-private fun Vetado(texto: String) = Row(Modifier.fillMaxWidth()) {
+private fun Vetado(texto: String, explicacao: String? = null) = Row(Modifier.fillMaxWidth()) {
     Icon(painterResource(R.drawable.ic_fechar), null, Modifier.padding(top = 2.dp).size(20.dp), tint = MaterialTheme.colorScheme.error)
-    Text(texto.comTelefoneInteiro(), Modifier.padding(start = 10.dp), style = MaterialTheme.typography.bodyLarge)
+    ComExplicacao(texto, explicacao, Modifier.padding(start = 10.dp), MaterialTheme.typography.bodyLarge, LocalContentColor.current)
 }
 
 /** Rola até aqui uma vez, ao abrir: é a parte que uma resposta citou. */

@@ -1,6 +1,7 @@
 titulo: Comida sem geladeira
 resumo: Porta fechada: 4 horas na geladeira, 48 no congelador cheio, 24 no meio cheio.
 palavras: faltou luz, freezer, estragou, carne, leite, validade, queda de energia
+veja: charque conservar
 consulta: 2026-12-24
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food

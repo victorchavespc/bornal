@@ -1,7 +1,7 @@
 """As gravuras dos temas e das telas vazias, no mesmo traço da cena: 96 x 96, com a tinta e um realce mais claro."""
 import math
 
-from cena import corte, faca
+from cena import corte, faca, sorte
 from shapely import affinity
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union as une
@@ -345,7 +345,32 @@ def chave():
     return deitar(chave.difference(miolo.buffer(1.5))), deitar(une([miolo, *raios]))
 
 
+def mandacaru():
+    """O que fica de pé sozinho na seca: o mandacaru em flor, o sol baixo e o chão rachado."""
+    antes = sorte.getstate()  # Desenho novo não pode mexer no sorteio dos que vêm depois.
+    sorte.seed(41)
+    def cano(pontos, g): return LineString(pontos).buffer(g / 2, cap_style="round", join_style="round")
+    canos = [([(46, 92), (46, 20)], 15.0), ([(46, 60), (29, 60), (25, 55), (25, 34)], 10.5), ([(46, 50), (64, 50), (68, 45), (68, 25)], 10.5)]
+    corpo = faca(une([cano(p, g) for p, g in canos]).intersection(box(0, 0, 96, 82)), 5, 0.35)
+    veios = []
+    for x, topo, pe, g in ((46, 16, 79, 15.0), (25, 32, 53, 10.5), (68, 23, 43, 10.5)):
+        for i, d in enumerate((-g / 4, 0, g / 4) if g > 11 else (-g / 6, g / 6)):
+            y = pe - i * 1.7
+            while y > topo + 6:
+                fim = max(topo + abs(d) * 0.5, y - 12.5)
+                veios.append(corte(x + d, y, x + d, fim, 1.9 if g > 11 else 1.6))
+                y = fim - 2.6
+    flores = une([corte_ponta(x + 1.6 * math.cos(a), y + 1.6 * math.sin(a), a, 7.0, 3.6) for x, y in ((46, 10.8), (25, 27), (68, 18)) for a in (math.radians(g) for g in (-150, -120, -90, -60, -30))])
+    chao = faca(Polygon([(6, 82), (30, 80.5), (62, 80.8), (91, 82.4), (87, 89), (60, 91.5), (30, 91), (10, 88.6)]), 5, 0.4)
+    rachas = une([corte(14 + i * 11, 83.2, 19 + i * 11, 89.6, 1.7) for i in range(7)] + [corte(20 + i * 22, 86.4, 33 + i * 22, 85.6, 1.5) for i in range(3)])
+    centro = (82, 62)
+    sol = Point(centro).buffer(8.2, 32).difference(une([corte(75.4, 59.4 + i * 3.4, 88.6, 59.4 + i * 3.4, 1.1 + i * 0.3) for i in range(3)]))
+    raios = une([corte_ponta(centro[0] + 10.6 * math.cos(a), centro[1] + 10.6 * math.sin(a), a, 5.4 if i % 2 else 3.6, 2.2) for i, a in enumerate(2 * math.pi * k / 14 for k in range(14))]).intersection(box(0, 0, 95, 80))
+    sorte.setstate(antes)
+    return une([corpo.difference(une(veios)), chao.difference(rachas)]), une([flores, sol, raios]).difference(corpo.buffer(1.2))
+
+
 DESENHOS = dict(
     farol=farol, chave=chave, socorros=coracao, brasil=cobra, agua=agua, comida=milho, abrigo=fogo, desastre=tempestade, orientacao=rosa, energia=radio, pessoas=gente,
-    livros=livros, bornal=bornal, lampiao=lampiao, pombo=pombo,
+    livros=livros, bornal=bornal, lampiao=lampiao, pombo=pombo, sozinho=mandacaru,
 )

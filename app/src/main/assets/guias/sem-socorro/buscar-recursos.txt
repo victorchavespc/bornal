@@ -1,0 +1,36 @@
+titulo: Buscar o que falta
+resumo: Aonde ir, em que ordem, o que trazer e como voltar inteiro. E o que a lei diz.
+palavras: saquear, procurar comida, loja abandonada, farmácia, casa vazia, coletar, expedição, suprimentos, recursos
+veja: predio-danificado lei-na-crise encontro-com-estranhos
+consulta: 2026-12-27
+fonte: Cruz Vermelha (CICV), SAFE: segurança em zona de conflito | https://library.icrc.org/library/docs/DOC/icrc-4425-001.pdf
+fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.IG_.FINAL_.508c.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Código Penal, arts. 23 a 25 | https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm
+---
+# Antes de sair
+1. Lista curta do que falta, em ordem. Sem lista se traz peso inútil.
+2. De 2 a 4 pessoas. Alguém fica em casa e sabe o caminho e a hora de volta.
+3. Combine: atrasou tanto, faz-se isto. Um segundo ponto de encontro.
+4. Leve água, luz, luva grossa, máscara, sapato de sola dura, pé de cabra, saco, curativo, apito.
+# Onde quase ninguém procura
+- Água: caixa-d'água, aquecedor, caixa da descarga, piscina para lavar. Bebedouro de escola e de escritório.
+- Comida: depósito, cozinha de escola, igreja e empresa, máquina de lanche, caminhão, barco, quintal com fruta.
+- Saúde: caixa de primeiros socorros de fábrica, ônibus e academia, clínica de dente e de bicho.
+- Energia: bateria de carro e de nobreak, placa de poste solar, pilha de brinquedo, luz de jardim.
+- Ferramenta: oficina, obra, garagem, sítio. Roupa de trabalho e bota também.
+- Saber: biblioteca, posto de saúde, sindicato rural.
+# No lugar
+1. Pare, olhe e escute por uns minutos, de longe. Fumaça, cheiro de comida e bicho quieto contam que há gente.
+2. Dê a volta. Veja rachadura, fio caído, cheiro de gás.
+3. Bata e chame. Se houver alguém, converse ou vá embora.
+4. Entre um, fique outro na saída. Ande pela parede, com luz na mão.
+5. Não acenda fogo. Não abra geladeira parada há semanas.
+6. Escolha pelo valor em cada quilo: remédio, semente, sal, óleo, ferramenta.
+# Na volta
+- Caminho diferente do da ida. Lave a mão e o rosto, tire a roupa suja, confira se há corte.
+- Lave por fora toda embalagem que encostou em água de enchente. Lata estufada fica lá.
+# O que a lei diz
+- Pegar o que é dos outros é crime. A exceção é o estado de necessidade: perigo atual, que você não causou, sem outro jeito de evitar, e só o necessário.
+- Comida, água e remédio para não morrer cabem aí. Televisão, não.
+- Deixe um bilhete com o que levou e quem é. É honesto e ajuda a provar a necessidade.

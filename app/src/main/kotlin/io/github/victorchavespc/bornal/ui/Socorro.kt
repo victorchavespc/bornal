@@ -76,7 +76,7 @@ fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit,
     tela(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
     tela("${Rota.GUIA}/{guia}?parte={parte}") { entrada ->
         val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@tela
-        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull()) { abrir("${Rota.PASSOS}/${guia.id}") }
+        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull(), guias()?.ligados(guia).orEmpty(), { abrir(rotaDoGuia(it.id)) }) { abrir("${Rota.PASSOS}/${guia.id}") }
     }
 }
 
@@ -211,7 +211,9 @@ fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {
 }
 
 @Composable
-fun LerGuia(guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? = null, seguirPassos: () -> Unit) {
+fun LerGuia(
+    guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, seguirPassos: () -> Unit,
+) {
     val contexto = LocalContext.current
     val fala = contexto.servicos.fala
     val estado by fala.estado.collectAsStateWithLifecycle()
@@ -224,6 +226,6 @@ fun LerGuia(guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? 
         guia, lendo = falando.takeIf { estado != Fala.Estado.SEM_VOZ }, aoVoltar = voltar,
         aoLer = { if (falando) fala.calar() else fala.falar(guia.textoCorrido()) },
         aoLigar = contexto::discar, aoSeguirPassos = seguirPassos, aoVerSoro = verSoro,
-        aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) }, parte = parte,
+        aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) }, parte = parte, veja = veja, aoAbrirGuia = abrirGuia,
     )
 }

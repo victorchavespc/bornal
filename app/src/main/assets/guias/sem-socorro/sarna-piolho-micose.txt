@@ -1,0 +1,30 @@
+titulo: Sarna, piolho e micose
+resumo: Trate todos no mesmo dia, com a roupa junto. Um que fica de fora devolve o bicho aos outros.
+palavras: coceira, escabiose, lêndea, permetrina, pano branco, frieira, pé de atleta, virilha, impinge
+veja: ferida-infectada higiene-sem-agua sabao-de-cinza
+consulta: 2026-12-27
+fonte: Médicos Sem Fronteiras, Sarna | https://medicalguidelines.msf.org/en/viewport/CG/english/scabies-16689646.html
+fonte: Médicos Sem Fronteiras, Piolho | https://medicalguidelines.msf.org/en/viewport/CG/english/lice-pediculosis-16689653.html
+fonte: Médicos Sem Fronteiras, Micose | https://medicalguidelines.msf.org/en/viewport/CG/english/superficial-fungal-infections-16689659.html
+---
+# Sarna: coça mais de noite, entre os dedos, no punho, na barriga
+1. Trate no mesmo dia todos os que dormem ou se abraçam, com e sem coceira.
+2. Permetrina 5% no corpo todo por 8 horas: couro cabeludo, atrás da orelha, umbigo, palma e sola. Menos no rosto. Lave.
+3. Repita em 7 dias. Lavou a mão no meio? Passe de novo nela.
++ Outra saída é ivermectina: 200 microgramas por quilo, dose única, repetida em 7 dias. Não para grávida nem menos de 15 kg.
+4. Roupa e lençol: água a 60 graus e sol. Sem isso, 3 dias ao sol ou num saco fechado.
++ Fora da pele o bicho morre em cerca de 3 dias.
+5. A coceira pode durar de 1 a 3 semanas depois de curado.
+# Piolho
+1. Permetrina 1% no cabelo por 10 minutos. Lave. Repita em 7 dias.
+2. Passe o pente fino no cabelo molhado, mecha por mecha.
+3. Sem remédio, raspar resolve.
+4. Pente, gorro e fronha: água a 60 graus por 30 minutos, ou 2 semanas em saco fechado.
+- Piolho de corpo mora na costura da roupa. Ferva a roupa: ele pode passar febre grave.
+# Micose: placa redonda que coça, frieira, virilha
+1. Lave com sabão, seque muito bem e passe miconazol 2 vezes por dia, de 2 a 4 semanas.
+2. Continue 2 semanas depois de sumir.
+3. Troque a meia todo dia. Ponha pé, sapato e virilha ao sol e ao vento.
+- No couro cabeludo, creme não basta: precisa de comprimido por semanas.
+# Ferida de tanto coçar
+- Unha curta e limpa. Com crosta amarela ou pus, lave 2 vezes por dia com água e sabão e veja o guia de ferida infectada.

@@ -1,0 +1,41 @@
+titulo: Do primeiro dia ao primeiro ano
+resumo: Ninguém vem ajudar: o que fazer primeiro, em 1 dia, 1 semana, 1 mês e 1 ano.
+palavras: prioridades, por onde começar, colapso, apocalipse, fim do mundo, sem governo, plano, meses, sobreviver, longo prazo
+veja: ficar-ou-sair quanto-guardar plantar-para-viver grupo-e-regras
+consulta: 2026-12-27
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: OMS, Nota técnica 5: tratar a água em casa | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-05-emergency-treatment-of-drinking-water-at-the-point-of-use.pdf
+fonte: OMS, Nota técnica 14: tipos de latrina | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-14-technical-options-for-excreta-disposal.pdf
+fonte: Ministério da Agricultura, Ficha 8: milho, feijão e mandioca | https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos/fichas-agroecologicas/arquivos-producao-vegetal/8-consorcio-de-milho-feijao-e-mandioca-1.pdf
+---
+# Primeiras 24 horas
+1. Junte sua gente e trate quem está ferido.
++ Sangramento forte mata em minutos. Sede mata em poucos dias. Sem comida se vive semanas. Decida nessa ordem.
+2. Encha tudo o que segura água enquanto a torneira corre: caixa, balde, panela, garrafa.
++ Conte 15 litros por pessoa por dia no total. Uns 5 são para beber e cozinhar, e só esses precisam de tratamento.
+3. Escolha um lugar seco e que tranque para todos dormirem juntos.
++ O mínimo decente é 3,5 metros quadrados por pessoa, com ar entrando.
+4. Junte ferramenta, remédio, luz, rádio, sabão e comida em um só lugar.
+5. Apague fogo sem dono e feche o gás. Não há bombeiro para chamar.
+# Primeira semana
+1. Conte tudo e escreva: comida, água, remédio, sabão, combustível, pilha. A ferramenta Mantimentos, do Bornal, faz a conta dos dias.
+2. Faça a latrina antes que a sujeira se espalhe.
++ Fezes chegam à boca pela água, pela mão e pela mosca. Diarreia em grupo é o que derruba primeiro.
+3. Ponha horário para refeição, trabalho, vigia e sono.
+4. Converse com os vizinhos de confiança. Um grupo cuida, vigia e planta; uma pessoa só, não.
+5. Decida se fica ou se sai, com calma e com dados.
+# Primeiro mês
+1. Garanta água que não acaba: poço, nascente, chuva no telhado, com filtro e fervura.
+2. Plante já, mesmo pouco.
++ Rúcula e rabanete dão em 1 mês. Milho e feijão levam meses. Mandioca, até 10. Cada semana de atraso é uma semana de fome.
+3. Aprenda a secar, salgar e guardar grão antes que a geladeira faça falta.
+4. Ensine cada tarefa vital a duas pessoas: água, curativo, rádio, conserto.
+# Primeiro ano
+1. Separe a melhor parte da colheita para semente.
+2. Crie galinha e faça adubo com resto de comida e palha.
+3. Refaça o estoque para a seca ou a chuva que vem.
+4. Combine regra, troca e ajuda com outros grupos.
+# Se tiver de escolher
+- Água limpa vence comida. Quem não tem o que beber não deve comer.
+- Pé, mão e dente inteiros valem mais que pressa. Ferida pequena mal cuidada tira uma pessoa do grupo por semanas.

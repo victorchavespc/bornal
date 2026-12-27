@@ -1,6 +1,7 @@
 titulo: Segurança em casa
 resumo: Ver e ser visto afasta ladrão. Porta firme, luz fora, mato baixo e vizinho atento.
 palavras: ladrão, assalto, furto, porta, fechadura, invasão, saque
+veja: vigia-e-defesa nao-chamar-atencao
 ligar: 190
 consulta: 2026-12-24
 fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.pr.gov.br/sites/conseg/arquivos_restritos/files/migrados/File/CARTILHA_SEGURANCA_RESIDENCIAL.pdf

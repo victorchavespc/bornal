@@ -1,9 +1,11 @@
 titulo: Parto de emergência
 resumo: Ligue 192. Lave as mãos, apoie a cabeça do bebê sem puxar, seque, aqueça no peito da mãe.
-palavras: nascimento, grávida, contração, bolsa estourou, bebê nascendo, cordão umbilical, placenta
+palavras: nascimento, trabalho de parto, grávida, mulher, contração, bolsa estourou, bebê nascendo, cordão umbilical, placenta
+veja: parto-sem-hospital recem-nascido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
 ---
 # Se não der tempo de chegar
 1. Ligue 192 e deixe no viva-voz. Sinais de que vai nascer: 2 ou 3 contrações fortes em 10 minutos, vontade de fazer força ou de evacuar ou a cabeça aparecendo.
@@ -24,3 +26,6 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 # Não faça
 - Não faça toque nem ponha a mão dentro da mãe.
 - Não tire a camada branca que cobre a pele do bebê.
+# Se o socorro não vem
+- Veja antes o guia de parto sem hospital: o que separar, sangramento da mãe, cordão e placenta.
+- O bebê: guia de recém-nascido sem hospital, dos primeiros minutos ao primeiro mês.

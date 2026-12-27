@@ -1,0 +1,31 @@
+titulo: Prédio danificado e escombros
+resumo: Olhe por fora antes. Dano pesado, não entre. Para tirar alguém preso: alavanca, calço, centímetro por centímetro.
+palavras: desabamento, soterrado, escombro, preso, resgate, terremoto, rachadura, alavanca, busca
+veja: carregar-ferido buscar-recursos
+consulta: 2026-12-27
+fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.IG_.FINAL_.508c.pdf
+---
+# Olhe por fora, os quatro lados
+- Leve: vidro quebrado, reboco caído, rachadura rasa, pouca coisa revirada. Pode entrar com cuidado.
+- Médio: muita rachadura visível, enfeite caído, tudo revirado, mas firme no chão. Só para tirar gente, poucos e depressa.
+- Pesado: inclinado, parte caída, fora da base, fogo, gás, água subindo. Não entre.
+- Na dúvida entre dois, conte o pior.
+# Entrar
+1. Sempre em dupla, com alguém fora que sabe onde vocês estão.
+2. Capacete, luva, sapato grosso, máscara, óculos, duas luzes.
+3. Desligue gás e luz do prédio antes.
+4. Risque ao lado da porta: um traço ao entrar, com hora; outro ao sair, formando um X, com quantas pessoas achou.
+5. Grite: "se alguém me ouve, venha até a minha voz". Depois, silêncio total e escute.
+6. Siga sempre a mesma parede, da entrada até voltar a ela. Olhe embaixo da cama, dentro do armário, atrás da porta.
+7. Porta quente ou fumaça: volte.
+# Tirar quem está preso
+1. Pare o sangue e fale com a pessoa. Diga cada coisa que vai fazer.
+2. Ponha um apoio firme perto do peso e uma alavanca comprida por cima dele.
++ A alavanca tem de ficar reta, em ângulo de 90 graus com a beira do que se levanta.
+3. Levante um dedo. Calce com madeira, dois a dois, cruzados como fogueira. Levante mais um dedo. Calce de novo.
+4. Erga só um lado de cada vez. Nunca as duas pontas juntas.
+5. Tirou, baixe devagar do mesmo jeito.
+# Quem procura primeiro
+1. Quem responde e está perto da saída. Ele ajuda a tirar os outros.
+2. Quem está preso por móvel e objeto.
+3. Quem está sob a estrutura: só com gente treinada.

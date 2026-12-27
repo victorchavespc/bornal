@@ -86,7 +86,6 @@ private fun PaneLigada(dados: DadosPane, acoes: AcoesPane) {
     val atual = RoteiroDaPane.atual(dados.etapas, dados.pane.ligadoEm, dados.agora)
     // A etapa em que se está vem primeiro; as que já passaram ficam embaixo, porque ainda pode faltar algo nelas.
     (listOf(atual) + (atual + 1..dados.etapas.lastIndex) + (0 until atual)).forEach { i -> Etapa(dados, i, aberta = i == atual, futura = i > atual, acoes) }
-    Miudo(stringResource(R.string.guia_nao_revisado))
     Grupo(Modifier.padding(top = 4.dp)) {
         Linha(stringResource(R.string.pane_economia), icone = R.drawable.ic_bateria, papel = Papel.MANDACARU, aoTocar = acoes.economia)
         Linha(stringResource(R.string.pane_aviao), stringResource(R.string.pane_aviao_texto), R.drawable.ic_sem_rede, Papel.RIO, aoTocar = acoes.aviao)

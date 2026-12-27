@@ -180,7 +180,6 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         Parte(stringResource(if (conversa.passo == Passo.SEM_IA) R.string.resposta_trechos else R.string.resposta_parecidos))
         conversa.trechos.take(if (conversa.passo == Passo.SEM_IA) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
     }
-    if (resposta.achou || conversa.trechos.isNotEmpty()) Miudo(stringResource(R.string.guia_nao_revisado))
     if (conversa.passo == Passo.PAROU || conversa.passo == Passo.SEM_IA) BotaoContorno(stringResource(R.string.perguntar_de_novo), icone = R.drawable.ic_atualizar) { acoes.perguntar(conversa.pergunta) }
     BotaoContorno(stringResource(R.string.perguntar_nova), icone = R.drawable.ic_mais, aoTocar = acoes.nova)
 }

@@ -2,9 +2,10 @@ titulo: Picada de escorpião
 resumo: Compressa morna alivia a dor. Criança picada vai para o hospital na hora.
 palavras: escorpião amarelo, ferroada, lacrau, criança picada, soro antiescorpiônico
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidentes por escorpiões | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Médicos Sem Fronteiras, Picadas de animais | https://medicalguidelines.msf.org/en/viewport/CG/english/venomous-bites-and-stings-18482425.html
 ---
 # Faça agora
 1. Criança: vá imediatamente ao hospital que tem soro, mesmo sem sintoma. O quadro grave aparece mais em crianças, em minutos ou poucas horas.
@@ -26,3 +27,8 @@ fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.g
 - Controle baratas, que são a comida dele, e não junte entulho.
 # Onde tem soro
 O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.
+# Se o socorro não vem
+1. Deite, limpe a picada, compressa morna e paracetamol para a dor.
+2. Vigie por 12 horas, principalmente criança.
+3. Vômito, suor ou diarreia: dê soro em goles, para não secar.
+4. O soro contra o veneno só vale a pena nas primeiras 2 ou 3 horas. Se dá para chegar a tempo, corra.

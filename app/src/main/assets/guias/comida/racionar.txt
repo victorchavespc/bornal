@@ -1,6 +1,7 @@
 titulo: Racionar a comida
 resumo: Corte a comida, nunca a água. Uma refeição quente por dia já sustenta.
 palavras: pouca comida, fome, economizar, dividir, calorias
+veja: fome-longa graos-por-meses
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food

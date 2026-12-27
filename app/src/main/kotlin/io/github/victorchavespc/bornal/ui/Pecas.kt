@@ -809,21 +809,28 @@ private val SEM_ESPACOS = setOf("zh", "ja", "th")
 
 /** Item solto de uma lista de texto, com um ponto de costura na frente. */
 @Composable
-fun Marcado(texto: String, modifier: Modifier = Modifier, cor: Color = MaterialTheme.colorScheme.secondary, estilo: TextStyle = MaterialTheme.typography.bodyLarge) = Row(modifier.fillMaxWidth()) {
+fun Marcado(texto: String, modifier: Modifier = Modifier, cor: Color = MaterialTheme.colorScheme.secondary, estilo: TextStyle = MaterialTheme.typography.bodyLarge, explicacao: String? = null) = Row(modifier.fillMaxWidth()) {
     val meia = with(LocalDensity.current) { estilo.lineHeight.toDp() / 2 }
     Spacer(Modifier.padding(top = meia - 2.dp).size(12.dp, 4.dp).background(cor, CircleShape))
-    Text(texto, Modifier.padding(start = 12.dp), style = estilo)
+    ComExplicacao(texto, explicacao, Modifier.padding(start = 12.dp), estilo)
+}
+
+/** O que fazer e, embaixo, o porquê ou o como, em letra menor: quem tem pressa lê só a primeira linha. */
+@Composable
+internal fun ComExplicacao(texto: String, explicacao: String?, modifier: Modifier, estilo: TextStyle, cor: Color = MaterialTheme.colorScheme.onSurfaceVariant) = Column(modifier) {
+    Text(texto.comTelefoneInteiro(), style = estilo)
+    if (explicacao != null) Text(explicacao.comTelefoneInteiro(), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodyMedium, color = cor)
 }
 
 /** Passo numerado: o número num quadradinho, para achar de relance onde parou. */
 @Composable
-fun Numerado(numero: Int, texto: String, modifier: Modifier = Modifier, estilo: TextStyle = MaterialTheme.typography.bodyLarge) = Row(modifier.fillMaxWidth()) {
+fun Numerado(numero: Int, texto: String, modifier: Modifier = Modifier, estilo: TextStyle = MaterialTheme.typography.bodyLarge, explicacao: String? = null) = Row(modifier.fillMaxWidth()) {
     val cores = MaterialTheme.colorScheme
     val lado = with(LocalDensity.current) { estilo.lineHeight.toDp() } + 8.dp
     Box(Modifier.size(lado).background(cores.primaryContainer, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
         Text("$numero", style = MaterialTheme.typography.titleMedium, color = cores.onPrimaryContainer)
     }
-    Text(texto.comTelefoneInteiro(), Modifier.padding(start = 14.dp, top = 4.dp), style = estilo)
+    ComExplicacao(texto, explicacao, Modifier.padding(start = 14.dp, top = 4.dp), estilo)
 }
 
 /** Um endereço ou uma saída do app, no meio de um cartão. */

@@ -1,11 +1,13 @@
 titulo: Ferida e infecção
 resumo: Pare o sangue, lave com água limpa, cubra. Ferida suja ou funda precisa de serviço de saúde.
 palavras: corte, machucado, arranhão, pus, tétano, curativo, prego, infeccionou
+veja: ferida-infectada curativo-improvisado antibiotico-sem-medico
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: NHS (Reino Unido), Cortes e arranhões | https://www.nhs.uk/conditions/cuts-and-grazes/
 fonte: Ministério da Saúde, Tétano acidental | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tetano-acidental
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html
 ---
 # Faça assim
 1. Lave as mãos. Use luvas, se tiver.
@@ -25,3 +27,7 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 - Rigidez no rosto, no pescoço ou no corpo e espasmos, dias depois do ferimento: vá à emergência.
 # Parte do corpo cortada fora
 - Primeiro pare o sangue. Ponha a parte em saco plástico limpo, o saco dentro de outro com gelo, sem encostar no gelo. Anote a hora e leve junto.
+# Se o socorro não vem
+- Lave por mais tempo do que parece preciso, e não feche ferida suja, funda, de mordida ou com mais de 6 horas.
+- Troque o curativo e olhe a borda todo dia. Veja o guia de ferida infectada.
+- Sem gaze: veja o guia de curativo de improviso.

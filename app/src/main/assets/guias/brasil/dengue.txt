@@ -1,10 +1,12 @@
 titulo: Dengue
 resumo: Febre alta de repente e dor no corpo: beba muito líquido e procure o posto. Nada de AAS.
 palavras: aedes, mosquito, zika, chikungunya, dor atrás dos olhos, manchas, febre
+veja: diarreia-e-desidratacao dor-e-febre
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
 fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.html
+fonte: Ministério da Saúde, Fluxograma do manejo da dengue | https://www.gov.br/saude/pt-br/composicao/svsa/coes/arboviroses/publicacoes/fluxograma-do-manejo-clinico-da-dengue.pdf
 ---
 # Faça assim
 1. Febre de 39 a 40 graus de repente, com dor no corpo, na cabeça ou atrás dos olhos: procure o serviço de saúde.
@@ -24,3 +26,9 @@ fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.ht
 # Para evitar
 - Tampe caixa d'água e reservatórios. Esvazie tudo que junta água. Limpe calhas e ralos.
 - Use tela nas janelas e repelente. Veja no posto se você pode tomar a vacina.
+# Se o socorro não vem
+- O que salva é líquido. Adulto: 60 ml por quilo por dia. Quem pesa 70 quilos bebe 4 litros, um terço deles de soro.
+- Criança: até 10 quilos, 130 ml por quilo por dia. De 10 a 20 quilos, 100 ml. Acima, 80 ml.
+- Outros líquidos: água, suco, água de coco, chá. Comece forte: um terço de tudo nas primeiras 4 a 6 horas.
+- Urinar bem é o sinal de que está bebendo o bastante. Mantenha até 2 dias depois de a febre passar.
+- Sinal de alarme quando a febre baixa: precisa de soro na veia. Vale qualquer viagem.

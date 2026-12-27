@@ -1,0 +1,37 @@
+titulo: Surto no grupo
+resumo: Um doente vira dez em uma semana. Separe cedo, um cuidador só, água, mão e fezes sob controle.
+palavras: epidemia, isolamento, quarentena, contágio, diarreia, cólera, sarampo, coqueluche, doença, acampamento
+veja: diarreia-e-desidratacao latrina cuidar-de-doente obito-sem-socorro
+consulta: 2026-12-27
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: Médicos Sem Fronteiras, Sarampo | https://medicalguidelines.msf.org/en/viewport/CG/english/measles-16689967.html
+fonte: Médicos Sem Fronteiras, Coqueluche | https://medicalguidelines.msf.org/en/viewport/CG/english/whooping-cough-pertussis-16689506.html
+fonte: Médicos Sem Fronteiras, Diarreia com sangue | https://medicalguidelines.msf.org/en/viewport/CG/english/shigellosis-16689596.html
+fonte: Médicos Sem Fronteiras, Diarreia | https://medicalguidelines.msf.org/en/viewport/CG/english/acute-diarrhoea-16689593.html
+fonte: Médicos Sem Fronteiras, Febre que sangra | https://medicalguidelines.msf.org/en/viewport/CG/english/viral-haemorrhagic-fevers-16690024.html
+---
+# No primeiro caso
+1. Separe: cômodo, tenda ou canto, com janela aberta, longe de onde se cozinha.
+2. Um cuidador só, de preferência quem já teve a doença ou é vacinado.
+3. Balde, copo, prato, toalha e latrina só do doente.
+4. Quem cozinha não cuida. Quem cuida não cozinha.
+5. Escreva: nome, dia em que começou, o que sente, com quem esteve.
+# Pelo ar: tosse, febre, manchas na pele
+- Janela aberta, máscara nos dois, cama afastada.
+- Sarampo: febre alta, nariz, olho vermelho e depois manchas. Aparece uns 10 dias depois do contato.
+- Coqueluche: tosse em crise por semanas. Aparece em 7 a 10 dias, às vezes em 21. Bebê pode parar de respirar.
+# Pela boca: diarreia e vômito
+1. Descubra a água suspeita e feche. Todos bebem água fervida ou com cloro.
+2. Mão com sabão depois da latrina e antes de comida. Ponha água e sabão ao lado da latrina.
+3. Fezes do doente: cubra com cal ou cinza e enterre.
+4. Soro desde a primeira evacuação líquida. Veja o guia de diarreia.
++ Quem morre de cólera morre de sede. Água com sal e açúcar na medida certa salva quase todos.
+# Pelo sangue: febre com sangramento
+- Não toque em sangue, vômito, suor nem no corpo sem luva, avental de plástico e proteção no olho.
+# Gente que chega
+- Fique 2 semanas dormindo e comendo separado, com carinho e com visita à distância.
++ É o tempo em que aparece a maioria das doenças que passam de um para outro.
+# Quando relaxar
+- Só depois de 2 semanas sem nenhum caso novo. Com coqueluche, 3.
+# Não faça
+- Não expulse o doente. Ele esconde a doença, e todos pegam.

@@ -1,0 +1,40 @@
+titulo: Ficar ou sair
+resumo: Fique enquanto houver água, telhado e gente de confiança. Saia antes de ser obrigado, com destino certo.
+palavras: ficar em casa, ir embora, fugir, abandonar a casa, cidade, roça, interior, bug out, refúgio, destino, mudar
+veja: viajar-a-pe evacuacao mochila-de-emergencia nao-chamar-atencao
+consulta: 2026-12-27
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Cruz Vermelha (CICV), SAFE: segurança em zona de conflito | https://library.icrc.org/library/docs/DOC/icrc-4425-001.pdf
+fonte: Exército dos EUA, Marchas a pé FM 21-18 | https://archive.org/download/milmanual-fm-21-18-foot-marches/fm_21-18_foot_marches_djvu.txt
+---
+# Fique se
+- Há água perto, telhado firme e vizinho em quem você confia.
+- Alguém não aguenta andar: bebê, idoso, doente, gestante no fim da gravidez.
+- Você não tem destino certo. Rua sem destino é o pior dos abrigos.
+# Saia se
+- A água acabou ou ficou envenenada, e não há outra ao alcance.
+- Vem fogo, enchente, desabamento, gás ou combate na sua direção.
+- O saque está chegando à sua rua. Saia antes: a casa se refaz.
+- Falta um remédio sem o qual alguém morre, e você sabe onde há.
+# Decida com dados
+1. Escreva o destino, quem está lá e o que há de água e comida.
+2. Marque no mapa dois caminhos, os pontos de água e um lugar para dormir em cada trecho.
+3. Conte os dias pela pessoa mais lenta.
++ Soldado treinado anda 4 km por hora em estrada e 2,4 fora dela. Com criança, idoso e carga, conte menos.
+4. Se der, mande dois adultos ver o começo do caminho, com hora marcada para voltar.
+5. Marque dois pontos de encontro: um perto e um no meio do caminho, para quem se perder.
+6. Deixe recado escondido, em lugar combinado: data, destino e caminho.
++ Na porta, o mesmo recado avisa ao ladrão que a casa está vazia.
+# Leve nesta ordem
+1. Água e o jeito de tratar mais água.
+2. Remédio de uso contínuo e curativo.
+3. Roupa do corpo para frio e chuva, e sapato já usado.
+4. Lona, corda, faca, isqueiro, panela pequena.
+5. Comida que não pesa e não precisa de fogo.
+6. Mapa, rádio, luz, documento, semente.
+# Antes de fechar a porta
+- Enterre ou esconda o que não couber, em mais de um lugar.
+- Saia ao clarear. Chegar de dia permite escolher onde dormir.
+# Não faça
+- Não saia por boato nem porque todos estão saindo.
+- Não vá de carro sem combustível para a volta.

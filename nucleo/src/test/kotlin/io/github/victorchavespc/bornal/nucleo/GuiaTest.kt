@@ -31,7 +31,6 @@ class GuiaTest {
         assertEquals(listOf("Primeiro.", "Segundo."), guia.passos)
         assertEquals(listOf("Item."), guia.secoes[1].itens)
         assertEquals("192", guia.ligar)
-        assertNull(guia.revisor)
         assertTrue(guia.textoCorrido().contains("2. Segundo."))
     }
 
@@ -41,6 +40,22 @@ class GuiaTest {
         assertEquals(mapOf(0 to Figura("de_lado", "De lado.")), guia.secoes[1].dosItens)
         assertEquals("busca, voz e IA leem o mesmo de antes", ler(modelo).textoCorrido(), guia.textoCorrido())
         assertEquals(ler(modelo).secoes.map { it.emTexto() }, guia.secoes.map { it.emTexto() })
+    }
+
+    @Test fun explicacaoFicaNoPassoDeCima() {
+        val guia = ler(modelo.replace("2. Segundo.", "2. Segundo.\n+ Porque sim.\n> rcp_maos: Mãos.").replace("- Item.", "- Item.\n+ Vinte minutos."))
+        assertEquals(listOf(null, "Porque sim."), guia.passos.indices.map(guia::explicacao))
+        assertEquals("a figura ainda entra depois da explicação", Figura("rcp_maos", "Mãos."), guia.figura(1))
+        assertEquals(mapOf(0 to "Vinte minutos."), guia.secoes[1].explicaItens)
+        assertEquals("o passo em destaque continua curto", listOf("Primeiro.", "Segundo."), guia.passos)
+        assertTrue("busca, voz e IA leem o porquê junto", guia.textoCorrido().contains("2. Segundo. Porque sim.") && guia.secoes[1].emTexto().contains("Item. Vinte minutos."))
+    }
+
+    @Test fun ligaAOutrosGuiasEDestacaOSocorroQueNaoVem() {
+        assertEquals(emptyList<String>(), ler(modelo).veja)
+        val guia = ler(modelo.replace("ligar: 192", "ligar: 192\nveja: ferida choque").replace("# Saiba mais", "# Se o socorro não vem"))
+        assertEquals(listOf("ferida", "choque"), guia.veja)
+        assertEquals(listOf(false, false, true), guia.secoes.map { it.sozinho })
     }
 
     @Test fun recusaGuiaMalformado() {
@@ -57,6 +72,9 @@ class GuiaTest {
             modelo.replace("1. Primeiro.", "> rcp: Antes do passo.\n1. Primeiro."),
             modelo.replace("2. Segundo.", "2. Segundo.\n> rcp: Uma.\n> rcp: Outra."),
             modelo.replace("Texto.", "Texto.\n> rcp: Num parágrafo."),
+            modelo.replace("1. Primeiro.", "+ Antes do passo.\n1. Primeiro."),
+            modelo.replace("2. Segundo.", "2. Segundo.\n+ Uma.\n+ Outra."),
+            modelo.replace("Texto.", "Texto.\n+ Num parágrafo."),
         ).forEachIndexed { i, ruim -> assertThrows("caso $i", IllegalArgumentException::class.java) { ler(ruim) } }
     }
 

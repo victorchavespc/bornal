@@ -1,0 +1,29 @@
+titulo: Limpar e recuperar um poço
+resumo: Esvaziar, escovar, brita no fundo, cloro na conta certa, esvaziar de novo. Sem ninguém lá dentro.
+palavras: cacimba, poço contaminado, enchente, cloro, hipoclorito, desinfetar, água de poço, cisterna
+veja: tornar-potavel poco-e-cisterna latrina
+consulta: 2026-12-27
+fonte: OMS, Nota técnica 1: limpar poços | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-01-cleaning-and-disinfecting-wells.pdf
+---
+# Antes
+- Longe de fossa, chiqueiro e enxurrada? Se não, escolha outro. Conserte a boca antes de limpar por dentro.
+# Limpar
+1. Tire a bomba. Esvazie com balde ou bomba e tire a lama.
+2. Escove a parede, de fora do poço, com escova de cabo comprido e água com cloro em dobro.
+3. Ponha 15 cm de brita limpa no fundo.
+4. Vede em volta da boca com barro socado. Faça calçada de 1 metro, com valeta para a água escorrer longe.
+5. Deixe encher. Está clara? Ponha uma moeda no fundo de um balde escuro: tem de aparecer com meio metro de água.
++ Turva, esvazie outra vez. Cloro em água barrenta não funciona.
+# Pôr cloro
+1. Meça a largura do poço e a altura da água, em metros. Largura x largura x altura x 0,8 dá os mil litros.
++ Poço de 1 metro de largura com 3 de água: 1 x 1 x 3 x 0,8 = 2,4 mil litros.
+2. Dissolva 300 gramas de cloro em pó em 20 litros de água.
++ Tem de ser hipoclorito de cálcio, de 60 a 80%. Cloro de piscina que diz dicloro ou tricloro não serve.
+3. Jogue 10 litros dessa mistura para cada mil litros do poço.
+4. Mexa com balde. Espere pelo menos 30 minutos, de preferência a noite toda, sem ninguém usar.
+5. Esvazie até sumir o cheiro forte. Deixe encher.
+# Depois
+- Esse cloro limpa o poço, mas não protege a água por muito tempo. Continue tratando a que vai beber.
+- Tampa sempre fechada, balde só do poço, nunca no chão.
+# Pode matar
+- Cloro solta gás, e poço fundo pode não ter ar. Ninguém entra. Quem desce para ajudar costuma morrer junto.

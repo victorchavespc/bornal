@@ -83,6 +83,7 @@ data class AcoesAjustes(
     val velocidade: () -> Unit = {},
     val creditos: () -> Unit = {},
     val privacidade: () -> Unit = {},
+    val riscos: () -> Unit = {},
 )
 
 @Composable
@@ -125,6 +126,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
         }
         Grupo(Modifier.padding(top = 8.dp)) {
             Linha(stringResource(R.string.velocidade_titulo), icone = R.drawable.ic_velocidade, aoTocar = acoes.velocidade)
+            Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_aviso, aoTocar = acoes.riscos)
             Linha(stringResource(R.string.privacidade_titulo), icone = R.drawable.ic_privacidade, aoTocar = acoes.privacidade)
             Linha(stringResource(R.string.creditos_titulo), icone = R.drawable.ic_info, aoTocar = acoes.creditos)
         }

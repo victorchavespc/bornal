@@ -1,0 +1,40 @@
+titulo: Insulina sem geladeira
+resumo: Dura mais do que se pensava fora do frio. Congelada, perde. Trocar de tipo tem regra.
+palavras: diabetes, açúcar no sangue, NPH, regular, glicose, pote de barro, calor, falta de insulina, seringa
+veja: hipoglicemia remedio-continuo
+consulta: 2026-12-27
+fonte: Cochrane, Insulina fora da geladeira | https://www.cochrane.org/news/human-insulin-less-temperature-sensitive-previously-thought
+fonte: FDA (EUA), Insulina em emergências | https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency
+fonte: Saúde de Nova Jersey (EUA), Diabetes em desastres | https://www.nj.gov/health/fhs/chronic/documents/diabetes_disaster_guidelines.pdf
+fonte: NHS (Reino Unido), Cetoacidose | https://www.nhs.uk/conditions/diabetic-ketoacidosis/
+fonte: Médicos Sem Fronteiras, Açúcar baixo | https://medicalguidelines.msf.org/en/viewport/CG/english/hypoglycaemia-16689019.html
+---
+# Quanto dura fora da geladeira
+- Regra do fabricante: 28 dias, entre 15 e 30 graus, aberta ou fechada.
+- Numa revisão de 17 estudos, insulina humana fechada continuou boa por 2 meses a até 37 graus e por 6 meses a até 25.
++ Humana é a NPH e a Regular. Use esse prazo maior só quando não houver outra.
+- Tirada do frasco original para outro recipiente: 2 semanas.
+# Guardar
+1. Escreva no frasco a data em que saiu do frio.
+2. Longe do sol, do fogão, do carro e do bolso.
+3. Dois potes de barro, um dentro do outro, com areia molhada no meio e pano úmido por cima, esfriam sem luz.
++ A água que evapora leva o calor. Funciona melhor em lugar seco e com vento.
+4. Com gelo, enrole o frasco em pano. Congelou uma vez, jogue fora.
+5. Olhe antes de usar. Regular é clara. NPH é turva por igual. Com grumo ou grudada no vidro, não use.
+# Trocar de tipo, se só houver outra
+- Regular por outra regular ou por ultrarrápida: mesma dose. A ultrarrápida age mais cedo: só com a comida na frente.
+- NPH por outra NPH: mesma dose.
+- Longa, de 1 vez por dia, por NPH: mesma dose do dia, metade de manhã e metade no jantar.
+- NPH por longa: some a dose do dia e dê em 1 aplicação.
+- Depois da troca, meça o açúcar mais vezes e tenha doce à mão.
+# Está acabando
+1. Quem tem diabetes tipo 1 não pode ficar sem: a falta vira emergência em 1 dia, às vezes em horas. O estoque é dele.
+2. Não pule dose. Coma na mesma hora todo dia e evite açúcar puro.
+3. Beba água o dia todo.
+4. Procure mais insulina antes de qualquer outra coisa. Vale viajar.
+5. Seringa pode ser usada de novo pela mesma pessoa se não houver outra. Nunca por duas.
+# Sinais de açúcar alto que mata
+- Muita sede, muito xixi, vômito, dor de barriga, hálito de fruta, respiração funda e rápida, confusão.
++ Precisa de insulina e de muita água. Se ainda houver insulina, o momento é este.
+# Sinais de açúcar baixo
+- Tremor, suor frio, confusão, fome. Dê açúcar na hora: veja o guia de hipoglicemia.

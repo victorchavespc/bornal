@@ -1,0 +1,32 @@
+titulo: Pouca comida por muito tempo
+resumo: Menos esforço, porção igual, um pouco de tudo. Sinais de que a comida está errada, não só pouca.
+palavras: fome, desnutrição, magreza, vitamina, escorbuto, calorias, racionar, porção, jejum, criança magra
+veja: racionar plantas-do-quintal
+consulta: 2026-12-27
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: Médicos Sem Fronteiras, Desnutrição grave | https://medicalguidelines.msf.org/en/viewport/CG/english/severe-acute-malnutrition-16689141.html
+fonte: Médicos Sem Fronteiras, Falta de vitamina C | https://medicalguidelines.msf.org/en/viewport/CG/english/stomatitis-from-scurvy-vitamin-c-deficiency-16689630.html
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# Quanto
+- O necessário é perto de 2.100 calorias por pessoa por dia. De 10 a 12% devem ser proteína: feijão, ovo, peixe, carne, inseto.
+- Com menos, corte o trabalho pesado, durma mais e evite passar frio.
+# Divida bem
+1. Uma pessoa serve, outra confere. A mesma vasilha para todos.
+2. Mais para: grávida, quem amamenta, criança, doente que se recupera.
+3. Criança come de 3 em 3 horas, mesmo que pouco.
+4. Coma junto e sentado. Rende mais e evita desconfiança.
+# Nunca só um alimento
+- Arroz ou farinha sozinhos por semanas adoecem. Junte feijão, um verde e um pouco de gordura todo dia.
+- Gengiva que sangra, ferida que não fecha, dor nas pernas: falta vitamina C. Fruta azeda, folha fresca, broto, pimentão.
++ Remédio: 250 mg de vitamina C, 3 vezes por dia, por 2 semanas ou mais. Criança até 11 anos: 100 mg.
+- Broto de feijão ou de trigo germinado em pano úmido dá verdura quando não há horta.
+# Quem está perigosamente magro
+- Criança com os dois pés inchados, ou só pele e osso, sem vontade de comer.
+- Adulto que não levanta, com pé inchado.
+1. Não dê um banquete. Muita comida de uma vez pode matar quem passou muita fome.
+2. Pouco, morno e mole, muitas vezes por dia. Aumente em dias.
+3. Mantenha aquecido e trate infecção. Procure ajuda.
+# Não faça
+- Não coma se não há o que beber.
+- Não coma planta desconhecida, comida mofada ou semente tratada com veneno, que costuma ser colorida.

@@ -1,0 +1,30 @@
+titulo: Remédio vencido
+resumo: Vencido não vira veneno em um dia, mas perde força. Quais arriscar só sem opção e quais nunca.
+palavras: validade, venceu, prazo, estoque de remédio, comprimido velho, guardar remédio, farmácia
+veja: remedio-continuo antibiotico-sem-medico
+consulta: 2026-12-27
+fonte: FDA (EUA), Remédio vencido | https://www.fda.gov/drugs/special-features/dont-be-tempted-use-expired-medicines
+fonte: FDA (EUA), Extensão de validade de remédios | https://www.fda.gov/emergency-preparedness-and-response/mcm-legal-regulatory-and-policy-framework/expiration-dating-extension
+fonte: FDA (EUA), Insulina em emergências | https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency
+---
+# Regra em tempo normal
+- Venceu, não use. Ninguém garante que ainda funciona.
+# O que se sabe
+- Desde 1986 os Estados Unidos testam remédio guardado para emergência. Muito comprimido bem guardado continuou bom depois da data.
+- Isso vale para o que ficou na embalagem, seco, no escuro e sem calor. Não vale para todos nem para qualquer armário.
+# Se não houver outro
+1. Olhe: comprimido inteiro, seco, sem mancha, sem cheiro forte. Mudou, jogue fora.
+2. Prefira o vencido há menos tempo e na cartela fechada.
+3. Use a dose certa. Não dobre para compensar.
+4. Observe se faz efeito. Se não fizer, não insista.
+# Nunca arrisque
+- Líquido, xarope, colírio, injeção e pomada aberta. Neles cresce bactéria.
+- Insulina que ficou turva quando devia ser clara, empelotou, congelou ou esquentou demais.
+- Antibiótico, se houver um dentro da validade. Dose fraca não cura e cria resistência.
+# Remédio de que a vida depende
+- Coração, convulsão, tireoide, alergia grave, bombinha: o que está na validade é de quem mais precisa. O vencido só entra quando o bom acabar.
+# Faça durar
+1. Guarde na embalagem, em pote fechado, com saquinho de sílica.
+2. Lugar fresco, escuro e seco. Banheiro, cozinha e carro estragam remédio.
+3. Escreva a validade por fora e use primeiro o que vence antes.
+4. Não tire da cartela. Não misture comprimidos num pote só.

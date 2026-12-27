@@ -2,9 +2,10 @@ titulo: Alergia grave
 resumo: Falta de ar ou rosto inchando depois de picada, comida ou remédio: use a adrenalina e ligue 192.
 palavras: anafilaxia, choque anafilático, alergia, inchaço, garganta fechando, urticária, epinefrina, caneta de adrenalina
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Anafilaxia | https://medlineplus.gov/ency/article/000844.htm
 fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas
+fonte: Médicos Sem Fronteiras, Choque | https://medicalguidelines.msf.org/en/viewport/CG/english/shock-16689371.html
 ---
 # Faça agora
 1. Ligue 192.
@@ -22,3 +23,8 @@ fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/p
 - Não dê nada pela boca, nem remédio, a quem respira mal.
 - Não ponha travesseiro sob a cabeça: pode fechar a passagem do ar.
 - Não espere para ver se passa: pode piorar em minutos.
+# Se o socorro não vem
+- Quem tem ampola de adrenalina de 1 mg/ml e sabe aplicar: no músculo, do lado de fora da coxa.
+- Dose: acima de 12 anos, 0,5 ml. De 6 a 12 anos, 0,3 ml. De 6 meses a 5 anos, 0,15 ml. Sem melhora em 5 minutos, repita, até 3 vezes.
+- Antialérgico em comprimido ajuda na coceira, mas não abre a garganta e não substitui a adrenalina.
+- Melhorou? Não deixe sozinho nas próximas horas. Pode voltar.

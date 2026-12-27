@@ -23,4 +23,19 @@ class PerguntarTest {
         }
         assertEquals(erros.joinToString("\n"), 0, erros.size)
     }
+
+    /** O socorro que não vem completa o guia de emergência: nunca o tira do alto da resposta. */
+    @Test fun guiaDeEmergenciaContinuaNoAlto() {
+        val soOsDeSempre = BuscaDeTrechos(guias.filter { it.tema != Tema.SEM_SOCORRO })
+        val sumiram = casos.filter { soOsDeSempre.emergencia(it.pergunta) != null && busca.emergencia(it.pergunta) == null }.map { it.pergunta }
+        assertEquals(emptyList<String>(), sumiram)
+        val perguntas = mapOf(
+            "Levei um tiro na perna e está jorrando sangue" to "hemorragia", "Minha mulher está em trabalho de parto" to "parto",
+            "Não tem hospital e ele quebrou a perna" to "fratura", "Acabou a insulina e ele está desmaiando com suor frio" to "hipoglicemia",
+        )
+        perguntas.forEach { (pergunta, guia) ->
+            assertEquals(pergunta, guia, busca.emergencia(pergunta)?.id)
+            assertEquals("$pergunta: a IA lê primeiro o de emergência", guia, (busca.trechosDosGuias(pergunta).first().de as Procedencia.DeGuia).guia)
+        }
+    }
 }

@@ -1,6 +1,7 @@
 titulo: Poço e cisterna
 resumo: Poço a mais de 15 metros da fossa, tampado e com bomba. Clore sempre.
 palavras: cacimba, cisterna, fossa, bomba, desinfetar poço, água de poço
+veja: limpar-poco tornar-potavel
 consulta: 2026-12-24
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html

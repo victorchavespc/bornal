@@ -1,6 +1,7 @@
 titulo: Ataque de abelhas
 resumo: Vá para um lugar fechado e feche tudo. Raspe os ferrões, não use pinça.
 palavras: enxame, ferroada, marimbondo, vespa, picada de abelha, alergia
+veja: alergia-grave
 ligar: 193
 consulta: 2026-12-24
 fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas

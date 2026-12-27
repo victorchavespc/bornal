@@ -24,6 +24,7 @@
     <string name="notas_palavras">anotação lembrete escrever</string>
 
     <string name="tema_primeiros_socorros">Primeiros socorros</string>
+    <string name="tema_sem_socorro">Quando o socorro não vem</string>
     <string name="tema_brasil">Brasil: bichos, doenças e enchentes</string>
     <string name="tema_agua">Água</string>
     <string name="tema_comida">Comida</string>
@@ -36,9 +37,8 @@
     <string name="ler_em_voz_alta">Ler em voz alta</string>
     <string name="parar_leitura">Parar a leitura</string>
     <string name="guia_seguir">Seguir passo a passo</string>
+    <string name="guia_veja">Veja também</string>
     <string name="guia_fontes">Fontes</string>
-    <string name="guia_nao_revisado">Conteúdo ainda não revisado por profissional.</string>
-    <string name="guia_revisado">Revisado por %1$s.</string>
     <string name="guia_consulta">Fontes consultadas em %1$s. Toque para abrir, com internet.</string>
 
     <string name="socorro_titulo">SOCORRO</string>

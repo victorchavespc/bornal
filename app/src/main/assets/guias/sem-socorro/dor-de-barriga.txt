@@ -1,0 +1,32 @@
+titulo: Dor de barriga que não passa
+resumo: Reconhecer apendicite e barriga dura, o que não dar e o antibiótico que ganha tempo.
+palavras: apendicite, apêndice, cólica, vesícula, pedra no rim, abdômen, vômito, barriga dura, peritonite, dor na barriga
+veja: antibiotico-sem-medico carregar-ferido
+consulta: 2026-12-27
+fonte: OMS, livro AWaRe de antibióticos | https://www.who.int/publications/i/item/9789240062382
+fonte: NHS (Reino Unido), Apendicite | https://www.nhs.uk/conditions/appendicitis/
+fonte: MedlinePlus (EUA), Dor na barriga | https://medlineplus.gov/ency/article/003120.htm
+fonte: Médicos Sem Fronteiras, Dor embaixo da barriga na mulher | https://medicalguidelines.msf.org/en/viewport/CG/english/lower-abdominal-pain-in-women-18482362.html
+---
+# Parece apendicite
+- Começa em volta do umbigo e em horas vai para o lado direito, embaixo.
+- Piora ao andar, tossir ou apertar. Alivia encolhendo as pernas.
+- Sem fome, enjoo, vômito, às vezes febre.
+# Faça assim
+1. Repouso, na posição que doer menos.
+2. Aperte bem devagar o lugar da dor e solte de repente. Doeu mais ao soltar, ou a barriga está dura como tábua: é grave.
+3. Toda mulher que pode estar grávida: gravidez fora do útero dói assim e mata por sangramento. Tontura, desmaio, atraso: só cirurgia.
+4. Há qualquer hospital, cirurgião ou veterinário alcançável? Vá agora, não amanhã.
+5. Não há? Comece o antibiótico logo e dê só líquido, em goles.
+# Antibiótico que serve, para adulto
+- Amoxicilina com clavulanato 875 + 125 mg, de 8 em 8 horas, por 7 dias.
+- Sem ela: ciprofloxacino 500 mg de 12 em 12 horas junto com metronidazol 500 mg de 8 em 8 horas, por 7 dias.
++ Funciona em caso simples, no começo. Em 5 anos, 3 a 4 de cada 10 voltam a ter e precisam operar.
+- Alergia a penicilina, gravidez, criança: leia antes o guia de antibiótico sem médico.
+# Piorou
+- A dor some de repente e depois volta na barriga toda: estourou.
+- Barriga dura, febre alta, quase sem urina, confusão. Só cirurgia salva.
+# Outras causas
+- Dor nas costas, de um lado, que vai e vem forte: pedra no rim. Água e remédio de dor.
+- Dor nas costas com febre e ardência ao urinar: infecção no rim. Veja o guia de antibiótico sem médico.
+- Barriga estufada, vômito verde, sem gases nem fezes: intestino entupido. Só cirurgia. Nada de comida.

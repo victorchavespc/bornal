@@ -1,6 +1,7 @@
 titulo: Estoque para 2 semanas
 resumo: Compre um pouco a mais do que a família já come. Rode: o mais velho sai primeiro.
-palavras: despensa, mantimentos, lata, arroz, feijão, validade, emergência
+palavras: despensa, guardar comida, quanto comprar, duas semanas, mantimentos, lata, arroz, feijão, validade, emergência
+veja: graos-por-meses racionar
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

@@ -1,6 +1,7 @@
 titulo: Mochila de emergência
 resumo: Uma por pessoa, pronta na porta, com o que segura 3 dias. Que você consiga carregar.
 palavras: kit, bolsa, 72 horas, sair de casa, evacuação, lista
+veja: viajar-a-pe
 consulta: 2026-12-24
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf

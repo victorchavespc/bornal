@@ -1,0 +1,27 @@
+titulo: O que a lei diz numa crise
+resumo: A lei não some com a luz. O que ela perdoa na necessidade e na defesa, e onde está o limite.
+palavras: estado de necessidade, legítima defesa, saque, furto, crime, caça, arma, polícia, direito, prova
+veja: vigia-e-defesa buscar-recursos
+consulta: 2026-12-27
+fonte: Código Penal, arts. 23 a 25 | https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm
+fonte: Lei 9.605/1998, art. 37 | https://www.planalto.gov.br/ccivil_03/leis/l9605.htm
+fonte: Código de Processo Penal, art. 6º | https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm
+---
+# Estado de necessidade
+- Não é crime agir para salvar a si ou a outro de perigo atual, que você não provocou, que não dava para evitar de outro jeito.
+- O sacrifício tem de ser razoável: vale quebrar um vidro para pegar remédio, não vale tirar o remédio de quem também precisa dele.
+- Quem tem o dever legal de enfrentar o perigo, como bombeiro e policial, não pode usar essa saída.
+# Legítima defesa
+- Vale contra agressão injusta, que acontece agora ou está para acontecer, a você ou a outra pessoa.
+- Só com o meio necessário, usado com moderação. Parou o ataque, pare também.
+- Passar do limite é excesso, e quem passa responde por ele, com intenção ou sem.
+# Caça
+- Matar bicho para saciar a fome de quem caça ou da família, em necessidade, não é crime. Para vender ou por esporte, é.
+# O que continua sendo crime
+- Saque de aparelho, roupa de marca, bebida. Expulsar alguém da casa. Violência sexual. Vingança. Armadilha que fere.
+# Quando tudo voltar
+- Alguém vai perguntar o que houve. Anote dia, hora, lugar, quem viu e por que fez. Fotografe.
+- Morte violenta: se puder, não mexa. Não podendo esperar, fotografe tudo, de longe e de perto, e marque onde o corpo estava.
+- Guarde documento de casa, de terra e de gente junto do corpo, em plástico.
+# Cuidado
+- Isto é um resumo, não um parecer. Quem decide o caso é a Justiça.

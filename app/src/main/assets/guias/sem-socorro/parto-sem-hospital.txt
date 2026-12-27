@@ -1,0 +1,49 @@
+titulo: Parto sem hospital
+resumo: A maioria nasce sozinha. Limpeza, calor, paciência com a placenta e olho no sangue salvam os dois.
+palavras: grávida, gestante, nascer, dar à luz, placenta, cordão, parteira, contração, bebê, hemorragia, gravidez
+veja: parto recem-nascido hemorragia
+consulta: 2026-12-27
+fonte: Médicos Sem Fronteiras, Parto normal | https://medicalguidelines.msf.org/en/viewport/ONC/english/5-1-normal-delivery-51416916.html
+fonte: Médicos Sem Fronteiras, Tétano | https://medicalguidelines.msf.org/en/viewport/CG/english/tetanus-16689919.html
+fonte: Médicos Sem Fronteiras, Saída da placenta | https://medicalguidelines.msf.org/en/viewport/ONC/english/8-1-normal-third-stage-of-labour-51417770.html
+fonte: Médicos Sem Fronteiras, Cordão no pescoço | https://medicalguidelines.msf.org/en/viewport/ONC/english/5-5-nuchal-cord-51417002.html
+fonte: Médicos Sem Fronteiras, Hemorragia depois do parto | https://medicalguidelines.msf.org/en/viewport/ONC/english/8-2-early-postpartum-haemorrhage-51417782.html
+fonte: Médicos Sem Fronteiras, Cuidar da mãe | https://medicalguidelines.msf.org/en/viewport/ONC/english/11-2-postpartum-care-for-the-mother-51418082.html
+---
+# Semanas antes
+1. Ache parteira, enfermeira ou quem já fez parto. Combine como chamar.
+2. Junte: panos limpos fervidos, sabão, lâmina nova, 2 fios fortes, luvas, bacia, luz, touca e manta.
+3. Combine o transporte até o hospital mais perto que ainda atenda.
+4. Vá antes da hora se houver sangramento, inchaço no rosto, dor de cabeça forte com vista alterada, ou bebê atravessado.
+# Enquanto abre
+- Deixe andar, beber, comer leve e ficar na posição que quiser. Urinar a cada 2 horas.
+- Primeiro filho: até umas 12 horas de contração forte. Outros: até umas 10. Passou disso, procure ajuda.
+- Força, só quando a vontade vier sozinha, e durante a contração. Entre uma e outra, descanse.
+# Na saída
+1. Lave a mão e o braço com sabão. Ponha luva. Lave a mãe com água limpa.
+2. A cabeça aparece: apoie com a mão aberta, para sair devagar. Não puxe.
+3. Cordão no pescoço: frouxo, passe por cima da cabeça.
++ Muito apertado: amarre em dois lugares e corte entre os nós, depressa.
+4. Os ombros saem na contração seguinte. Segure firme: o bebê escorrega.
+5. Seque, ponha no peito nu da mãe e cubra os dois, com touca nele. Anote a hora.
+6. Bebê que não chora nem respira: veja já o guia do recém-nascido.
+# Cordão
+1. Espere de 1 a 3 minutos.
+2. Amarre com fio fervido, nó duplo, a 2 ou 3 cm da barriga do bebê, e outro nó mais adiante.
+3. Corte entre os dois com lâmina nova ou fervida por 20 minutos.
++ Lâmina suja, terra, cinza ou café no umbigo dão tétano no bebê.
+# Placenta
+1. Espere. Sai em 5 a 15 minutos, às vezes em 45. Nunca puxe o cordão.
+2. Para saber se soltou, aperte a barriga acima do osso do púbis: se o cordão não sobe, ela soltou.
+3. Olhe se saiu inteira. Pedaço que fica dentro sangra e infecciona.
+4. Apalpe a barriga: o útero deve virar uma bola dura, perto do umbigo.
+# Sangue demais mata em minutos
+- Até 2 copos (500 ml) é normal. O olho engana: costuma ser o dobro do que parece.
+1. Deite a mãe, levante as pernas, aqueça. Faça com que urine.
+2. Esfregue o útero com força, em círculos, pela barriga, até endurecer. Repita a cada 15 minutos por 2 horas.
+3. Continua: misoprostol, se houver, 800 microgramas embaixo da língua.
+4. Rasgo que sangra: aperte com gaze.
+5. Olhe a cada 15 minutos na primeira hora e a cada 30 na segunda.
+# Nos dias seguintes
+- Lave com água e sabão todo dia. Troque o absorvente a cada 4 a 6 horas.
+- Perigo: encher um absorvente em 20 a 30 minutos, febre, cheiro ruim, dor forte na barriga, convulsão, dor de cabeça com vista alterada.

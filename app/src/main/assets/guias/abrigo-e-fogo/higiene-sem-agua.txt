@@ -1,11 +1,12 @@
 titulo: Higiene sem água
 resumo: Mãos limpas evitam a maioria das doenças. Guarde a água para mãos, boca e partes íntimas.
-palavras: banheiro, privada, descarga, fossa, banho, sabão, álcool em gel
+palavras: banheiro, privada, descarga, fossa, banho, sabão, álcool em gel, menstruação, absorvente, lavar roupa, escovar os dentes
 veja: latrina sabao-de-cinza
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Mãos
 - Lave com água limpa e sabão antes de comer ou cozinhar, depois do banheiro e depois de trocar fralda.
@@ -14,6 +15,19 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 - Sem água: álcool 70%, nas mãos sem sujeira visível.
 # Banho
 - Pano úmido com sabão: rosto, axilas, partes íntimas e pés. Seque bem, principalmente entre os dedos.
+# Menstruação
+1. Absorvente de pano: algodão macio, dobrado em 4 ou 5 camadas, preso na calcinha com alfinete ou botão.
+2. Troque várias vezes por dia. Úmido o dia todo assa e infecciona.
+3. De molho em balde com tampa, água fria. Depois, sabão e enxágue.
+4. Seque ao sol, aberto, até não ter nada úmido. Pano por cima dele, se quiser discrição.
+- Por pessoa, por ano: 6 absorventes de pano ou 4 metros quadrados de algodão. Mais uma barra de sabão por mês.
+- Lugar fechado para se trocar, com água e lixo. Combine isso no grupo sem vergonha.
+# Quanto sabão guardar
+- Por pessoa, por mês: 250 gramas para o corpo e 200 para a roupa. É mais do que parece.
+# Roupa com pouca água
+1. Sacuda e ponha ao sol. Lave primeiro o que toca a pele: roupa de baixo, meia, lençol, pano de curativo.
+2. De molho com sabão por uma noite, esfregue e enxágue 2 vezes.
+3. Roupa de doente: separada, em água bem quente.
 # Banheiro com esgoto funcionando
 - Jogue um balde de água de reúso no vaso. Não use água de beber.
 # Sem esgoto, em casa

@@ -195,6 +195,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Comparação com o Hardtack (27/12/2026) só pelas páginas públicas: o APK dele só sai com convite. A quantidade de guias era parecida; faltavam aqui profundidade para um mundo parado por muito tempo, o porquê de cada passo e o aviso de riscos. Nada de texto, desenho ou código veio de lá.
 - Tema `sem-socorro` e, nos guias de emergência, a parte "Se o socorro não vem", em cartão de destaque: o guia normal continua mandando chamar ajuda, e a parte de quem está sozinho não se confunde com ele.
 - Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
+- Guias comuns ganharam a parte do que fazer quando dura semanas ou meses (0.3.1): só com número achado em fonte. Ficaram de fora, por falta de fonte: forno de sol, duração do botijão, misturar gasolina velha com nova, peso de mochila em porcentagem.
+- Os nós são desenhados por código (`scripts/desenhos/nos.py`): cada corda tem altura em cada ponto, e o programa recusa cruzamento sem dizer quem passa por cima. Nó em texto puro não ensina.
+- Na busca, palavra que só com acento é assunto ("nó") vale quando o guia a traz no título ou nas palavras; sem acento ("no") continua ignorada.
 - `veja:` no guia: até 4 guias que continuam o assunto. O teste recusa ligação para guia que não existe.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
 - A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
@@ -236,15 +239,15 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
 | Guias: primeiros socorros | pronto: 31 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: quando o socorro não vem | pronto: 27 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
+| Guias: quando o socorro não vem | pronto: 30 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, bebê sem leite, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
 | Riscos e responsabilidade | parcial: aceite na primeira abertura e texto em Ajustes, no Farol e no projeto; testado sem aparelho; falta ver no S26 |
 | Guias: Brasil | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: água | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: comida | pronto: 19 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: abrigo e fogo | pronto: 11 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: comida | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: abrigo e fogo | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: desastres | pronto: 16 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: orientação | pronto: 7 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: energia e comunicação | pronto: 8 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: energia e comunicação | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
 | Guias: pessoas | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
 | Lanterna, SOS, estrobo e tela como lâmpada | parcial: testado sem aparelho; falta conferir no S26 |
 | Apito | parcial: testado sem aparelho; falta conferir no S26 |

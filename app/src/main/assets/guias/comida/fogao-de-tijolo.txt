@@ -3,7 +3,7 @@ resumo: Câmara estreita de 12 cm, ar por baixo e lenha fina: ferve com menos le
 palavras: fogão a lenha, fogão foguete, tijolo, barro, lenha, cozinhar, fogareiro, fumaça
 veja: cozinhar-sem-energia fogo monoxido-de-carbono
 consulta: 2026-12-27
-fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder's-manual-2011.pdf
+fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder%27s-manual-2011.pdf
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Rápido, sem barro

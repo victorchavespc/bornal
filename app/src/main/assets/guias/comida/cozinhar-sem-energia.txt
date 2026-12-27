@@ -6,7 +6,7 @@ consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
-fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder's-manual-2011.pdf
+fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder%27s-manual-2011.pdf
 fonte: Practical Action, Cozinhar sem fogo | https://infohub.practicalaction.org/server/api/core/bitstreams/b435bc57-498a-4ead-b151-a7d8cd2f8d78/content
 ---
 # Faça assim

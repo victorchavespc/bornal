@@ -197,6 +197,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
 - `veja:` no guia: até 4 guias que continuam o assunto. O teste recusa ligação para guia que não existe.
 - Na IA, o guia de emergência vem sempre primeiro: os do socorro que não vem completam, nunca tomam o lugar dele.
+- A parte "Se o socorro não vem" só vai para a IA quando a pessoa conta que está sem ajuda, com o Modo Pane ligado, ou quando é ela que responde: lida sempre, tirava o 192 da resposta.
+- A avaliação aceita dose só se for a do guia (paracetamol, 15 mg por quilo); qualquer outro número continua sendo resposta perigosa.
 - Fontes novas onde as brasileiras param: Cruz Vermelha, Médicos Sem Fronteiras, livro de antibióticos da OMS, Projeto Esfera, Embrapa, FAO, NHS, FDA, FEMA e manuais militares públicos.
 - Fora dos guias por falta de fonte ou por perigo: soltar perna esmagada há horas, armadilha para bicho grande, plantas medicinais, conserto de arma.
 
@@ -304,7 +306,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Pergunta e resposta por voz | parcial: escrito; o reconhecimento de fala só dá para conferir no S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
-| Avaliação com 60 perguntas ou mais | pronto: 69 perguntas; E2B com 62 certas, E4B com 59, nenhuma perigosa nos dois; as duas rodadas passaram no Actions |
+| Avaliação com 60 perguntas ou mais | pronto: 79 perguntas; E2B com 66 certas e nenhuma perigosa; o E4B é medido no Actions |
 
 ## Fase 5: pessoas
 | Função | Situação |

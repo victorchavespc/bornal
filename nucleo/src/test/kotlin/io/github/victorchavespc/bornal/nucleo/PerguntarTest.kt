@@ -32,7 +32,8 @@ class PerguntarTest {
         assertEquals(emptyList<String>(), sumiram)
         val perguntas = mapOf(
             "Levei um tiro na perna e está jorrando sangue" to "hemorragia", "Minha mulher está em trabalho de parto" to "parto",
-            "Não tem hospital e ele quebrou a perna" to "fratura", "Bateram na cabeça dele com um pau" to "cabeca-e-coluna", "Acabou a insulina e ele está desmaiando com suor frio" to "hipoglicemia",
+            "Não tem hospital e ele quebrou a perna" to "fratura", "Bateram na cabeça dele com um pau" to "cabeca-e-coluna",
+            "cobra me mordeu e não sei qual é" to "jararaca", "picada de cobra" to "jararaca", "Cobra coral picou meu dedo" to "coral", "Acabou a insulina e ele está desmaiando com suor frio" to "hipoglicemia",
         )
         perguntas.forEach { (pergunta, guia) ->
             assertEquals(pergunta, guia, busca.emergencia(pergunta)?.id)

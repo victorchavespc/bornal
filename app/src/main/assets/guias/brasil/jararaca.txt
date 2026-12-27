@@ -1,6 +1,6 @@
 titulo: Picada de jararaca
-resumo: Dói, incha e pode sangrar. Vá ao hospital com soro. Nada de torniquete nem corte.
-palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, jararacuçu, urutu, caiçaca, malha de sapo
+resumo: A cobra que mais pica no Brasil: a picada dói, incha e pode sangrar. Vá ao hospital com soro. Nada de torniquete nem corte.
+palavras: cobra, serpente, picada, mordida de cobra, cobra me mordeu, cobra desconhecida, soro, antiofídico, jararacuçu, urutu, caiçaca, malha de sapo
 veja: ferida-infectada carregar-ferido
 ligar: 192
 consulta: 2026-12-27
@@ -24,6 +24,8 @@ fonte: Médicos Sem Fronteiras, Picadas de animais | https://medicalguidelines.m
 - Não corte, não fure, não esprema, não queime e não chupe o veneno.
 - Não ponha pó de café, álcool, terra, folha nem outra coisa no local, e não faça curativo.
 - Não espere aparecer sintoma para procurar o hospital.
+# Não sabe qual cobra foi
+Faça tudo igual: na picada de qualquer cobra, os primeiros cuidados são os mesmos. No hospital, conte os sinais: por eles a equipe escolhe o soro.
 # Sinais
 - Dor e inchaço no local, às vezes com manchas roxas.
 - Sangramento na picada, na gengiva, na pele ou na urina.

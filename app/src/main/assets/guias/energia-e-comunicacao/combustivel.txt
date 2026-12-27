@@ -1,7 +1,7 @@
 titulo: Combustível
 resumo: Gasolina estraga em meses e pega fogo à toa. Guarde pouco, fora de casa, na sombra e ventilado.
 palavras: gasolina, diesel, etanol, álcool, tanque, galão, posto, sifão, mangueira, carro, moto, validade
-veja: gerador carregar-sem-rede ficar-ou-sair queimadura
+veja: gerador carregar-sem-rede lei-na-crise queimadura
 consulta: 2026-12-27
 fonte: Programa Mundial de Alimentos (ONU), Armazenar combustível | https://log.logcluster.org/sites/default/files/pages/232/pt-pt/armazenamento-de-combustivel.pdf
 fonte: Instituto de Segurança no Trabalho dos EUA, Encher galão | https://stacks.cdc.gov/view/cdc/11557

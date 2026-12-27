@@ -4,7 +4,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 0. A 0.4.0 está publicada (27/12/2026, versionCode 7) e conferida de fora: assinatura, número e SHA-256. Traz também o que era da 0.3.1, que não saiu. Ouvir do usuário se o ditado parou de perder palavras (falta provar em celular de verdade, também o da IA), se o toque nos lados ficou bom e o que achou da apresentação.
-1. Voz natural Companheira, na 0.4.1: pacote completo, com as 4.879 frases; 164 de 164 guias e 801 de 801 passos tocam inteiros. Dois celulares simulados já baixaram o pacote de verdade e tocaram um passo de SOCORRO (`BaixaVoz`). Falta o usuário ouvir no S26. Mudou texto de guia: rode o fluxo Voz (grava só o que mudou, em uns 15 minutos) e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; sem isso, o guia mudado vai para a voz do celular.
+1. Voz natural Companheira, na 0.4.1: pacote completo, com as 4.879 frases; 164 de 164 guias e 801 de 801 passos tocam inteiros. Dois celulares simulados já baixaram o pacote de verdade e tocaram um passo de SOCORRO (`BaixaVoz`). Falta o usuário ouvir no S26. Mudou texto de guia: rode o fluxo Voz (grava só o que mudou, em uns 15 minutos) e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; sem isso, o guia mudado vai para a voz do celular. A rodada do app avisa quando isso acontece (`scripts/ci/verificar.sh`).
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
 3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).

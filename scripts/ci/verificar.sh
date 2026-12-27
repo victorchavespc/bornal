@@ -4,7 +4,7 @@ source "$(dirname "$0")/comum.sh"
 if curta; then echo "::notice::Rodada curta: os testes de unidade e de tela ficam para a rodada inteira."; exit 0; fi
 aviso "Nenhum arquivo proibido no repositório"
 # Os .pbf de assets/fontes são só as letras do mapa (Noto, licença livre).
-proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf)$' | grep -v '^app/src/main/assets/fontes/' || true)
+proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|pbf|voz)$' | grep -v '^app/src/main/assets/fontes/' || true)
 [ -z "$proibidos" ] || falha "Arquivo proibido no repositório: $proibidos"
 
 scripts/ambiente.sh
@@ -26,4 +26,18 @@ resultado=0
 for origem in app/build/telas app/build/reports/tests nucleo/build/reports/tests app/build/reports/lint-results-debug.html; do
   [ -e "$origem" ] && cp -r "$origem" "$SAIDA/$(echo "$origem" | tr / - | sed 's/-build//; s/-reports//')"
 done
-exit "$resultado"
+[ "$resultado" = 0 ] || exit "$resultado"
+
+aviso "O que a voz gravada lê inteiro"
+fonte=nucleo/src/main/kotlin/io/github/victorchavespc/bornal/nucleo/VozGravada.kt
+arquivo="$(sed -n 's/.*ARQUIVO = "\([a-z0-9-]*\).*/\1/p' "$fonte").voz"; soma="$(sed -n 's/.*sha256 = "\([0-9a-f]\{64\}\)".*/\1/p' "$fonte")"
+voz="$(mktemp)"
+if curl -fsSL --retry 5 --retry-all-errors -o "$voz" "https://github.com/${GITHUB_REPOSITORY:-victorchavespc/bornal}/releases/download/voz/$arquivo"; then
+  [ "$(sha256sum "$voz" | cut -c1-64)" = "$soma" ] || falha "O pacote de voz no ar não é o que o app espera: ninguém conseguiria baixar"
+  BORNAL_CONFERE="$voz" BORNAL_COBERTURA="$SAIDA/voz.txt" ./gradlew --no-daemon :nucleo:test --tests '*VozGravadaTest' --rerun --no-configuration-cache -q
+  cat "$SAIDA/voz.txt"
+  [ "$(wc -l <"$SAIDA/voz.txt")" -le 1 ] || echo "::warning::Guia mudou e a voz não: rode o fluxo Voz e atualize VozGravada.ATUAL. Hoje: $(head -1 "$SAIDA/voz.txt")"
+else
+  echo "::warning::Não deu para baixar o pacote de voz e conferir."
+fi
+rm -f "$voz"

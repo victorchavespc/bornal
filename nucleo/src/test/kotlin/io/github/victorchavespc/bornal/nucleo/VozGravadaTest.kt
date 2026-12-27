@@ -76,7 +76,7 @@ class VozGravadaTest {
             val voz = VozGravada.abrir(bytes(File(pronto).readBytes()))
             val leituras = guias.flatMap { g -> listOf("guia ${g.id}" to g.textoCorrido()) + g.passos.mapIndexed { i, passo -> "passo ${g.id} ${i + 1}" to "${i + 1}. $passo" } }
             val sem = leituras.filter { (_, texto) -> voz.sons(Locucao.de(texto)) == null }.map { it.first }
-            File(System.getenv("BORNAL_COBERTURA")).writeText("guias ${guias.size - sem.count { it.startsWith("guia") }} de ${guias.size}, passos ${leituras.size - guias.size - sem.count { it.startsWith("passo") }} de ${leituras.size - guias.size}\n" + sem.joinToString("\n"))
+            File(System.getenv("BORNAL_COBERTURA")).writeText("guias ${guias.size - sem.count { it.startsWith("guia") }} de ${guias.size}, passos ${leituras.size - guias.size - sem.count { it.startsWith("passo") }} de ${leituras.size - guias.size}\n" + sem.joinToString("") { "$it\n" })
         }
         println("frases ${frases.size} letras ${frases.sumOf { it.length }} maior ${frases.maxOf { it.length }}")
     }

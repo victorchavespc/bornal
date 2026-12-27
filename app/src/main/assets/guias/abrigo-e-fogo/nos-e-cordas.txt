@@ -1,6 +1,6 @@
 titulo: Cinco nós que resolvem
 resumo: Emendar, prender no poste, fazer uma alça que não aperta. E o que uma corda perde com o nó.
-palavras: corda, amarrar, nó, lais de guia, volta do fiel, nó direito, escota, oito, amarração, lona
+palavras: corda, amarrar, dar nó, fazer nó, lais de guia, volta do fiel, nó direito, escota, oito, amarração, lona
 veja: abrigo carregar-ferido atravessar-rio
 consulta: 2026-12-27
 fonte: Corpo de Bombeiros do Espírito Santo, Salvamento em alturas | https://cb.es.gov.br/media/PDF%27s/CEIB/GCE/Salvamento%20em%20Alturas%20Apostila%20CFBP%202022.pdf
@@ -10,29 +10,34 @@ Treine com 2 metros de corda até fazer de olhos fechados. Todo nó: aperte, pux
 # Emendar duas cordas iguais: nó direito
 1. Direita por cima da esquerda e por baixo.
 2. Esquerda por cima da direita e por baixo.
-3. Certo: as duas pontas saem do mesmo lado de cada volta e o nó fica chato.
+3. Certo: as duas pontas curtas ficam do mesmo lado, e o nó fica chato.
+> no_direito: Duas alças enfiadas uma na outra. Cada corda entra e sai pelo mesmo lado da alça da outra, e as duas pontas curtas ficam embaixo.
 - Não serve para corda lisa nem para segurar gente.
 # Emendar corda grossa e fina: escota
 1. Dobre a grossa em alça.
 2. A fina entra por dentro da alça, de baixo para cima.
 3. Dá a volta por trás das duas pernas da alça.
 4. Passa por baixo dela mesma, por cima da alça, e aperta.
+> escota: A corda grossa faz a alça. A fina sobe por dentro, dá a volta por trás das duas pernas e se prende embaixo dela mesma.
 - Também prende corda em ponta de lona: a ponta da lona faz a alça.
 # Prender em poste ou árvore: volta do fiel
 1. Dê uma volta no poste.
 2. Cruze por cima da corda e dê outra volta.
 3. Enfie a ponta por baixo desse cruzamento e puxe.
+> volta_do_fiel: Duas voltas no poste, com uma passagem inclinada por cima das outras duas. As pontas saem uma para cada lado.
 4. Arremate com um nó simples na corda: solto, ele escorrega.
 # Alça que não aperta: lais de guia
 1. Faça um lacinho na corda, com a ponta por cima. Deixe ponta para o tamanho da alça.
 2. A ponta sobe por dentro do lacinho.
 3. Dá a volta por trás da corda comprida.
 4. Desce pelo mesmo lacinho. Aperte e arremate com um nó simples.
+> lais_de_guia: A ponta passa por dentro do lacinho, dá a volta por trás da corda comprida e volta pelo mesmo lacinho. Sobra uma alça grande.
 - Para içar balde, prender barco, passar em volta de alguém na água. Desfaz fácil depois da força.
 # Alça forte: oito
 1. Dobre a ponta da corda, fazendo uma perna dupla de 2 palmos.
 2. Com ela dobrada, desenhe um 8.
 3. Passe a dobra pelo primeiro furo e aperte.
+> oito: Corda dobrada em duas pernas que seguem juntas o desenho de um 8. A dobra sai de um lado como alça.
 - É o preferido dos bombeiros: dá para conferir o desenho com os olhos.
 # Quanto a corda perde
 - Direito: até 20% da força. Oito: até 30%. Lais de guia: 33%. Escota: 35%. Volta do fiel: 45%.

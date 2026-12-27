@@ -175,20 +175,26 @@ fun String.semAcento(): String =
 class BuscaDeGuias(private val guias: List<Guia>) {
     private class Ficha(val guia: Guia, val titulo: String, val palavras: String, val corpo: String)
 
+    /** Palavras do título e da busca, com o acento: "nó" é assunto, "no" não é. */
+    private val comAcento = guias.associate { guia -> guia.id to (listOf(guia.titulo) + guia.palavras).flatMap(::emPalavras).toSet() }
+
     private val fichas = guias.map { Ficha(it, it.titulo.semAcento(), it.palavras.joinToString(" ").semAcento(), it.textoCorrido().semAcento()) }
 
     fun procurar(consulta: String, limite: Int = 20): List<Guia> {
         val termos = consulta.semAcento().split(Regex("[^a-z0-9]+")).filter { it.length > 1 && it !in VAZIAS }
-        if (termos.isEmpty()) return emptyList()
+        val acentuadas = emPalavras(consulta).filter { p -> p != p.semAcento() && p.semAcento() in VAZIAS && comAcento.values.any { p in it } }
+        if (termos.isEmpty() && acentuadas.isEmpty()) return emptyList()
         val frase = consulta.semAcento().trim()
         return fichas.mapNotNull { ficha ->
-            val notas = termos.map { nota(ficha, it) }
+            val notas = termos.map { nota(ficha, it) } + acentuadas.map { if (it in comAcento.getValue(ficha.guia.id)) 30 else 0 }
             if (notas.any { it == 0 }) return@mapNotNull null
             // "sem luz" escrito igual nas palavras do guia vale mais que "luz" solta no texto.
             val inteira = if (frase.length > 3 && (frase in ficha.titulo || frase in ficha.palavras)) 60 else 0
             ficha.guia to notas.sum() + inteira + (if (notas.any { it > DO_CORPO }) pesoDoTema(ficha.guia) else 0)
         }.sortedWith(compareByDescending<Pair<Guia, Int>> { it.second }.thenBy { it.first.titulo }).take(limite).map { it.first }
     }
+
+    private fun emPalavras(texto: String) = texto.lowercase().split(Regex("[^\\p{L}0-9]+")).filter { it.isNotEmpty() }
 
     private fun nota(ficha: Ficha, termo: String): Int = when {
         temPalavra(ficha.titulo, termo) -> 40

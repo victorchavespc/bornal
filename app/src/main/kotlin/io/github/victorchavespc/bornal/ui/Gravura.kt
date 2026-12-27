@@ -172,6 +172,11 @@ fun Figura.desenho(): Int? = when (nome) {
     "fumaca" -> R.drawable.figura_fumaca
     "tampa" -> R.drawable.figura_tampa
     "garrafa_de_luz" -> R.drawable.figura_garrafa_de_luz
+    "no_direito" -> R.drawable.figura_no_direito
+    "escota" -> R.drawable.figura_escota
+    "volta_do_fiel" -> R.drawable.figura_volta_do_fiel
+    "lais_de_guia" -> R.drawable.figura_lais_de_guia
+    "oito" -> R.drawable.figura_oito
     else -> null
 }
 

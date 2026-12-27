@@ -117,6 +117,8 @@ class GuiasDoAppTest {
             "antibiótico" to "antibiotico-sem-medico", "apendicite" to "dor-de-barriga", "caçar" to "caca-e-armadilha", "galinha" to "galinhas",
             "tiro" to "tiro-e-facada", "saque" to "vigia-e-defesa", "banheiro" to "latrina", "sabão" to "sabao-de-cinza", "insulina" to "insulina",
             "carne seca" to "charque", "sementes" to "guardar-sementes", "febre" to "dor-e-febre", "hipertensão" to "remedio-continuo",
+            "fórmula do bebê" to "bebe-sem-leite", "cachaça" to "parar-de-beber", "camisinha" to "evitar-gravidez", "gasolina" to "combustivel",
+            "painel solar" to "energia-solar", "nó" to "nos-e-cordas", "como dar um nó" to "nos-e-cordas", "fogão a lenha" to "fogao-de-tijolo",
         ).forEach { (consulta, esperado) ->
             val achados = busca.procurar(consulta).map { it.id }
             assertTrue("$consulta: $achados", esperado in achados.take(6))

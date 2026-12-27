@@ -197,6 +197,15 @@ class SocorroTelasTest {
     @Test fun guiaSemSocorroNoSol() = comExplicacao(Aparencia.SOL_FORTE)
     @Test fun guiaSemSocorroVermelho() = comExplicacao(Aparencia.VERMELHA)
 
+    /** Os nós só servem com o desenho: cada um dos cinco aparece embaixo do último passo. */
+    @Test fun guiaDosNos() {
+        val guia = guias.guia("nos-e-cordas")!!
+        val desenhos = guia.secoes.flatMap { it.dosPassos.values }
+        assertEquals(5, desenhos.size)
+        mostrar(Aparencia.ESCURA) { TelaGuia(guia, false, {}, {}, {}, {}, {}) }
+        desenhos.forEach { regra.onNodeWithContentDescription(it.descricao).performScrollTo().assertIsDisplayed(); fotografar("guia-nos-${it.nome}") }
+    }
+
     private fun comExplicacao(aparencia: Aparencia) {
         val guia = guias.guia("ferida-infectada")!!
         mostrar(aparencia) { TelaGuia(guia, false, {}, {}, {}, {}, {}) }

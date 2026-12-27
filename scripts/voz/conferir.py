@@ -9,15 +9,22 @@ NUMEROS = set("zero um dois tres quatro cinco seis sete oito nove dez onze doze 
               "cem cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos mil virgula primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo meio".split())
 IGUAIS = {"uma": "um", "duas": "dois", "catorze": "quatorze", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
           "gps": "ge pe esse", "aas": "a a esse", "usb": "u esse be", "oms": "o eme esse", "nph": "ene pe aga", "sms": "esse eme esse", "sos": "esse o esse", "fm": "efe eme", "am": "a eme", "vhf": "ve aga efe", "rg": "erre ge",
-          "plb": "pe ele be", "hiv": "aga i ve", "cpf": "ce pe efe", "cd": "ce de", "px": "pe xis", "pff": "pe efe efe", "ha": "a", "as": "a esse",
+          "plb": "pe ele be", "hiv": "aga i ve", "cpf": "ce pe efe", "cd": "ce de", "px": "pe xis", "mah": "miliampere hora", "poe": "ponha", "pff": "pe efe efe", "ha": "a", "as": "a esse",
           "b": "be", "c": "ce", "d": "de", "f": "efe", "g": "ge", "h": "aga", "l": "ele", "m": "eme", "n": "ene", "p": "pe", "q": "que", "r": "erre", "s": "esse", "t": "te", "v": "ve", "x": "xis", "z": "ze"}
-MEDIDAS = {"km": "quilometros", "cm": "centimetros", "mm": "milimetros", "mg": "miligramas", "ml": "mililitros", "kg": "quilos", "g": "gramas", "l": "litros", "m": "metros", "h": "horas", "min": "minutos", "mcg": "microgramas", "kcal": "calorias"}
+MEDIDAS = {"km": "quilometros", "cm": "centimetros", "mm": "milimetros", "mg": "miligramas", "ml": "mililitros", "kg": "quilos", "g": "gramas", "l": "litros", "m": "metros", "h": "horas", "min": "minutos", "mcg": "microgramas", "kcal": "calorias", "v": "volts", "w": "watts", "mah": "miliampere hora"}
 
 
 NUMERO = r"\d+(?:[.,]\d+)*"
 
 
 def sem_acento(t): return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def soa(t):
+    """Mesmo som, mesma escrita: "mecha" e "mexa", "meça" e "messa". O transcritor escolhe qualquer uma."""
+    t = t.replace(" ", "")
+    for de, para in ((r"ch", "x"), (r"sc(?=[ei])", "ss"), (r"c(?=[ei])", "ss"), (r"g(?=[ei])", "j"), (r"(?<=[aeiou])s(?=[aeiou])", "z"), (r"h", ""), (r"ss", "s"), (r"y", "i"), (r"z$", "s"), (r"(.)\1", r"\1")): t = re.sub(de, para, t)
+    return t
 
 
 def em_palavras(numero, um_a_um):
@@ -32,11 +39,11 @@ def em_palavras(numero, um_a_um):
 def palavras(texto, um_a_um=()):
     """[um_a_um] diz, para cada número do texto, se ele foi dito algarismo por algarismo, como o 188 do CVV."""
     t = re.sub(r"(\d+)\s?[ºª]", lambda m: num2words(int(m[1]), lang="pt_BR", to="ordinal"), texto).replace("%", " por cento ")
-    t = re.sub(r"(\d)\s?(km|cm|mm|mg|ml|kg|g|l|m|h|min|mcg|kcal)\b", lambda m: f"{m[1]} {MEDIDAS[m[2].lower()]}", t, flags=re.I)
+    t = re.sub(r"(\d)\s?(km|cm|mm|mg|ml|kg|g|l|m|h|min|mcg|kcal|v|w|mah)\b", lambda m: f"{m[1]} {MEDIDAS[m[2].lower()]}", t, flags=re.I)
     t = re.sub(r"(?<=\d)(?=[A-Za-z])|(?<=[A-Za-z])(?=\d)", " ", t)
     modos = iter(um_a_um)
     t = re.sub(NUMERO, lambda m: f" {em_palavras(m[0], next(modos, False))} ", t)
-    t = re.sub(r"[^a-z ]", " ", sem_acento(t).replace("-", " "))
+    t = re.sub(r"[^a-z ]", " ", sem_acento(t.lower().replace("ç", "ss")).replace("-", " "))
     juntas = " ".join(IGUAIS.get(p, p) for p in t.split())
     return re.sub(r"(\w+)entas\b", r"\1entos", juntas).split()
 
@@ -56,9 +63,10 @@ def confere(devia, ouviu):
         graves = [t for t in trocas if (set(t[0].split()) ^ set(t[1].split())) & (NUMEROS | CRITICAS)]
         # "Ou" e "ao" soam quase como "o", e o transcritor põe ou tira o artigo conforme o que vem depois.
         trocas = [t for t in trocas if t not in {("ou", "o"), ("ao", "o"), ("", "o"), ("", "a"), ("o", ""), ("a", "")}]
+        trocas = [t for t in trocas if soa(t[0]) != soa(t[1])]
         # "sua" e "suar", "cobri-la" e "cobrila": escrita diferente do mesmo som.
         longe = [t for t in trocas if SequenceMatcher(None, t[0].replace(" ", ""), t[1].replace(" ", "")).ratio() < 0.7]
-        parecido = SequenceMatcher(None, " ".join(certo), " ".join(veio), autojunk=False).ratio()
+        parecido = SequenceMatcher(None, soa("".join(certo)), soa("".join(veio)), autojunk=False).ratio()
         nota = (len(graves), len(longe), -parecido)
         if melhor is None or nota < melhor[0]: melhor = (nota, graves, longe, parecido)
     _, graves, longe, parecido = melhor
@@ -71,9 +79,10 @@ if __name__ == "__main__":
     certos = [("Se não respirar, ligue um nove dois.", "Se não respirar, ligue 192."), ("Beba dois litros de duas em duas horas.", "Beba 2 litros de 2 em 2 horas."),
               ("Hipoclorito a dois vírgula cinco por cento para mil litros", "Hipoclorito a 2,5% para 1.000 litros."), ("Faça a erre cê pê.", "Faça a RCP."), ("Passo três. Dê duzentas gramas.", "Passo 3, dê 200 gramas."),
               ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml"), ("Ou amoxicilina, de oito em oito horas.", "O amoxicilina, de 8 em 8 horas."),
-              ("Ligue um oito oito, o cê vê vê, de graça e vinte e quatro horas.", "Ligue 188-UCVV, de graça e 24 horas."), ("Sacuda e ponha ao sol.", "Sacuda e ponha o sol."), ("O que vale quando dinheiro não vale", "O que vale quando o dinheiro não vale?")]
+              ("Ligue um oito oito, o cê vê vê, de graça e vinte e quatro horas.", "Ligue 188-UCVV, de graça e 24 horas."), ("Sacuda e ponha ao sol.", "Sacuda e ponha o sol."), ("O que vale quando dinheiro não vale", "O que vale quando o dinheiro não vale?"),
+              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh.")]
     errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar."), ("Lave ou seque.", "Lave e seque."),
-               ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água.")]
+               ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água."), ("Lave a casa.", "Lave a calça."), ("Ferva a água.", "Beba a água."), ("Água sanitária também vence", "Água sanitária também vem.")]
     for d, o in certos: assert confere(d, o)[0], (d, o, confere(d, o))
     for d, o in errados: assert not confere(d, o)[0], (d, o)
     print("conferência certa")

@@ -8,6 +8,7 @@ object PorExtenso {
     fun de(frase: String): String {
         var fala = frase
         CONTAS.forEach { (de, para) -> fala = fala.replace(de, para) }
+        fala = SOLTAS.replace(fala) { SOLTA.getValue(it.value) + if (fala.substring(0, it.range.first).endsWith(" em ")) "s" else "" }
         fala = ESCALA.replace(fala) { "um para ${it.groupValues[1]}" }
         fala = ORDINAL.replace(fala) { achado -> ORDINAIS.getValue(achado.groupValues[1].toInt()).let { if (achado.groupValues[2] == "ª") it.dropLast(1) + "a" else it } }
         fala = CODIGO.replace(fala) { "${it.groupValues[1].map { letra -> LETRAS.getValue(letra) }.joinToString(" ")} ${inteiro(it.groupValues[2].toInt())}" }
@@ -52,6 +53,9 @@ object PorExtenso {
     /** As que se leem letra por letra. LED, PET, SUS, SAMU, DIU e CEP se leem como palavra. */
     private val SIGLAS = Regex("""\b(NPH|SMS|SOS|FM|AM|VHF|RG|PLB|HIV|CPF|CD)\b""")
     private val CONTAS = listOf(" mg/ml" to " miligrama por mililitro", " miligrama/ml" to " miligrama por mililitro", " = " to " dá ", " + " to " mais ", "500/125" to "500 mais 125", " mAh" to " miliampère-hora", "1 mg" to "1 miligrama", " mg" to " miligramas")
+    /** Medida sem número antes: "a distância em km", "em cada gota ou ml". */
+    private val SOLTA = mapOf("km" to "quilômetro", "cm" to "centímetro", "mm" to "milímetro", "ml" to "mililitro", "kg" to "quilo")
+    private val SOLTAS = Regex("""(?<=\b(?:em|ou|por|cada) )(?:km|cm|mm|ml|kg)\b""")
     private val ESCALA = Regex("""\b1:(\d{1,3}\.\d{3})""")
     private val ORDINAL = Regex("""\b(\d{1,2})([ºª])""")
     private val CODIGO = Regex("""\b([A-Z]{1,3})(\d{1,2})\b""")

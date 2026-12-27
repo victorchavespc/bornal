@@ -27,13 +27,14 @@ class PorExtensoTest {
             "entre o 3º e o 7º dia" to "entre o terceiro e o sétimo dia", "1:50.000 quer dizer" to "um para cinquenta mil quer dizer", "máscara PFF2" to "máscara pê éfe éfe dois", "vitamina B1, tiamina" to "vitamina bê um, tiamina",
             "1 por 1 x 3 por 0,8 = 2,4 mil litros" to "um por um vezes três por zero vírgula oito dá dois vírgula quatro mil litros", "clavulanato 500/125 miligramas" to "clavulanato quinhentos mais cento e vinte e cinco miligramas",
             "875 + 125 miligramas" to "oitocentos e setenta e cinco mais cento e vinte e cinco miligramas", "Mande SMS e ouça FM" to "Mande ésse ême ésse e ouça éfe ême", "garrafa PET" to "garrafa PET",
+            "é a distância em km." to "é a distância em quilômetros.", "em cada gota ou ml." to "em cada gota ou mililitro.",
         ).forEach { (de, para) -> assertEquals(para.replaceFirstChar(Char::uppercase), PorExtenso.de(de)) }
     }
 
     /** Nenhum algarismo ou sinal chega ao modelo que grava, e nenhum gênero é adivinhado. */
     @Test fun todasAsFrasesDosGuias() {
         val frases = VozGravada.frasesDe(Caso.guias())
-        val sobra = frases.map(PorExtenso::de).filter { Regex("[\\d%=+/ºª]| x ").containsMatchIn(it) }
+        val sobra = frases.map(PorExtenso::de).filter { Regex("[\\d%=+/ºª]| x |\\b(?:km|cm|mm|ml|mg|kg|mcg)\\b").containsMatchIn(it) }
         assertEquals(emptyList<String>(), sobra)
         // "500 por 125" soaria como "500 por cento". Medida por medida não pode cair nisso.
         assertEquals(emptyList<String>(), frases.filter { Regex("""\d por 1\d\d\b""").containsMatchIn(it) && "%" !in it })

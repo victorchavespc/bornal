@@ -1,12 +1,13 @@
 titulo: Crianças
 resumo: Fique calmo, diga a verdade com palavras simples e mantenha comida, sono e brincadeira.
 palavras: filho, bebê, medo, perdida, escola, desastre, choro
-veja: diarreia-e-desidratacao recem-nascido
-consulta: 2026-12-24
+veja: diarreia-e-desidratacao recem-nascido bebe-sem-leite cabeca-no-lugar
+consulta: 2026-12-27
 fonte: CDC, Ajudar a criança depois de um desastre | https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html
 fonte: Organização Mundial da Saúde, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf
 fonte: Ministério da Justiça, Cartilha de pessoas desaparecidas | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/diagramacao-cartilha-desaparecidos-2.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Na hora
 1. Pegue na mão ou no colo e mantenha perto.
@@ -21,6 +22,13 @@ fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 # É comum por algumas semanas
 - Grudar em você, xixi na cama, birra, sono ruim e medo de repetir.
 - Se durar mais de 2 a 4 semanas ou piorar, procure o posto de saúde.
+# Se durar meses
+1. Dia com hora: acordar, comer, aula, tarefa, brincar, dormir. Rotina é o que mais acalma.
+2. Aula de 2 horas por dia: ler, contar, e o que a vida pede, como plantar, nadar e tratar água.
+3. Tarefa de verdade e do tamanho dela: regar, dar comida à galinha, marcar o estoque.
+4. Comida de 3 em 3 horas, mesmo que pouco. Ela é a última a ter a porção cortada.
+5. Sempre com adulto conhecido. Nunca vai sozinha buscar água, lenha ou usar a latrina à noite.
+- Pese ou meça o braço todo mês, na mesma hora. Emagreceu dois meses seguidos: aumente a porção e procure ajuda.
 # Bebê
 - Continue o peito. Fórmula: prefira a pronta; se for em pó, só com água mineral ou fervida.
 - Pouco xixi e sonolência podem ser desidratação: veja o guia de diarreia e ligue 192.

@@ -1,7 +1,8 @@
 titulo: Plano de família
 resumo: Dois pontos de encontro, um contato de longe e quem busca cada criança. No papel.
 palavras: combinar, encontro, telefones, treino, emergência, casa
-consulta: 2026-12-24
+veja: contato-sem-rede mochila-de-emergencia ficar-ou-sair grupo-e-regras
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 ---
@@ -15,6 +16,16 @@ fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://
 # Escreva em papel
 - Telefones, endereços dos pontos, remédios, alergias e tipo de sangue.
 - Um cartão na carteira de cada um e na mochila das crianças.
+# Se o telefone nunca mais tocar
+1. Escolham quanto esperar no ponto perto: por exemplo, até o anoitecer.
+2. Depois, todos vão para o ponto longe. Quanto esperar lá: por exemplo, 3 dias.
+3. Terceiro lugar, em outra cidade: a casa de quem tem água, terra e espaço.
+4. Em cada lugar, deixe bilhete: data, quem passou, para onde foi.
+5. Quem está longe volta a pé? Marquem o caminho no papel, com lugar de água e de dormir.
+# Quem sabe fazer o quê
+- Cada adulto aprende um: curativo e soro, tratar água, fogo e comida, conserto, rádio.
+- Cada um ensina outro. Ninguém pode ser o único que sabe.
+- Criança grande sabe os endereços de cor, e não só no celular.
 # Em casa
 - Todos sabem desligar luz, água e gás.
 - A chave da grade e as lanternas têm lugar certo.

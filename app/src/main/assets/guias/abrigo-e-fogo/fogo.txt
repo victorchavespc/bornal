@@ -1,7 +1,8 @@
 titulo: Fazer fogo
 resumo: Junte três tamanhos: mecha, gravetos e lenha. Acenda do lado de onde vem o vento.
 palavras: fogueira, isqueiro, fósforo, gravetos, lenha, pederneira, mecha
-consulta: 2026-12-24
+veja: fogo-na-chuva fogao-de-tijolo cozinhar-sem-energia
+consulta: 2026-12-27
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
 ---
@@ -21,8 +22,20 @@ fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.segura
 - Pederneira: raspe com as costas de uma faca, com a faísca caindo na mecha.
 - Pilha ou bateria: encoste dois fios nos polos e junte as pontas perto da mecha. Cuidado: esquenta e pode queimar.
 - Esfregar madeira cansa muito e exige treino. Não conte com isso.
-# Guardar a brasa
-- Cubra com cinza para passar a noite.
+# Fogo que não aparece e gasta pouco
+1. Cave um buraco do tamanho da panela, com dois palmos de fundura.
+2. Do lado de onde vem o vento, cave outro buraco, inclinado, que chega ao fundo do primeiro.
+3. Acenda no primeiro. O ar entra pelo segundo e a chama fica dentro da terra.
+4. Panela por cima, em dois ferros ou galhos verdes. Depois, apague e tape.
++ Esconde a chama, protege do vento e cozinha com menos lenha.
+# Fogo para a noite inteira
+1. Duas toras no chão, lado a lado.
+2. Por cima, uma camada de lenha atravessada. Mais 3 ou 4 camadas, cada uma mais fina que a de baixo.
+3. Acenda em cima, não embaixo: ele queima para baixo, devagar, sem pedir cuidado.
+# Guardar fogo para amanhã
+- Cubra a brasa com cinza para passar a noite. Fogo guardado economiza fósforo.
+- Pano de algodão tostado pega com uma faísca: aqueça em lata quase fechada até ficar preto, sem chama. Guarde seco, bem tampado.
+- Fósforo e isqueiro em pote com tampa, em dois lugares. Lenha e mecha sempre debaixo de telhado.
 # Para apagar
 - Jogue água, mexa e jogue de novo, até poder encostar a mão.
 # Nunca

@@ -3,9 +3,11 @@ resumo: Saia cedo e pelas beiradas. Com tiro: deite, longe da janela e atrás de
 palavras: tiroteio, protesto, multidão, pisoteamento, guerra, atirador, bala perdida
 veja: vigia-e-defesa hemorragia nao-chamar-atencao
 ligar: 190
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Ataque em lugar público | https://www.ready.gov/public-spaces
 fonte: Ready.gov (Defesa Civil dos EUA), Abrigo | https://www.ready.gov/shelter
+fonte: Comitê Internacional da Cruz Vermelha, Informações úteis para quem vive a guerra | https://www.icrc.org/pt/document/informacoes-uteis-pessoas-afetadas-ucrania
+fonte: Comitê Internacional da Cruz Vermelha, Segurança em zona de conflito | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc_002_0717.pdf
 ---
 # Multidão
 1. Ao chegar, veja duas saídas.
@@ -18,8 +20,21 @@ fonte: Ready.gov (Defesa Civil dos EUA), Abrigo | https://www.ready.gov/shelter
 3. Tranque a porta, apague a luz e ponha o celular no silencioso.
 4. Em segurança, ligue 190: diga onde e o que viu.
 5. Quando a polícia chegar: mãos vazias e à vista.
+# Explosão ou bombardeio
+1. Vá rastejando para porão ou lugar abaixo do chão, longe de janela.
+2. Deite, cubra a cabeça com os braços e tape os ouvidos.
+3. Abra a boca: diminui a pancada do ar dentro do corpo.
+4. Espere parar antes de mudar de lugar.
+5. Não toque em objeto estranho no chão, nem para tirar do caminho. Marque de longe e avise.
 # Ferido
 - Aperte o sangramento com força: veja o guia de hemorragia.
+# Se durar semanas
+- Escolha o cômodo do meio, com duas paredes entre você e a rua, ou o vão da escada. Água, curativo e balde já lá.
+- Janela: fita adesiva em xis, cortina grossa e veneziana fechadas, ou tábua pregada. Seguram parte do vidro, não a bala.
+- Combine hora de sair: uma pessoa, de dia, caminho curto, volta marcada.
+- Barreira de gente armada: devagar, farol baixo, luz de dentro acesa, som desligado, vidro aberto. Fale pouco e com calma.
+- Nada de valor à vista: relógio, óculos, cigarro, celular.
+- Não use roupa parecida com farda nem carregue o que pareça arma.
 # Dias de confusão
 - Fique em casa, longe da rua. Tenha água, comida, remédio e dinheiro.
 - Não filme de perto, não discuta e não passe boato adiante.

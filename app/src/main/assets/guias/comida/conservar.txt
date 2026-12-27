@@ -2,16 +2,29 @@ titulo: Conservar comida
 resumo: Sal, sol e fumaça. Corte fino, seque até ficar quebradiço e guarde bem fechado.
 palavras: carne seca, charque, sal, defumar, secar, desidratar, fruta seca
 veja: charque graos-por-meses
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 fonte: Ministério da Saúde, Botulismo | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/b/botulismo
+fonte: Embrapa, Processamento de frutas e hortaliças | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1131988/1/Cartilha-frutas-Sona-Web.pdf
+fonte: Embrapa Pantanal, Desidratação de frutas com secador solar | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1037117/1/COT98.pdf
 ---
 # Secar carne ao sol
 1. Corte tiras de meio centímetro, no sentido da fibra, sem gordura.
 2. Passe sal por todos os lados.
 3. Pendure no sol e no vento, sem uma encostar na outra, coberta com tela contra mosca.
 4. Está pronta quando fica seca, quebradiça e não parece fria ao toque.
+# Secar fruta, legume e folha
+1. Lave e corte igual: cubo pequeno ou fatia fina.
+2. Legume: ferva 3 minutos e jogue em água fria. Pimenta, 1 minuto. Escorra bem.
++ A fervura curta para o que escurece e estraga o legume depois de seco.
+3. Espalhe em tela ou peneira, uma camada só, coberta com tela fina contra mosca.
+4. Sol das 9 às 15 horas, com vento passando por baixo. Recolha à noite: o sereno molha tudo de novo.
+5. Abóbora e mamão ficam prontos em 2 dias de sol forte. Folha seca está boa quando quebra.
+6. Guarde em vidro ou lata bem fechados, no escuro. Suou por dentro? Volte ao sol.
+# Caixa que seca melhor que o sol
+- Caixa rasa pintada de preto por dentro, tampa de vidro ou plástico, furos com tela embaixo e em cima.
+- Na Embrapa, uma assim chegou a 60 graus com 34 do lado de fora. O bom para fruta é de 45 a 60.
 # Defumar
 1. Arme um cercado de lona ou madeira em volta de um fogo pequeno: precisa de fumaça, não de calor.
 2. Use madeira dura, meio verde. Nada de madeira com resina, pintada ou tratada.

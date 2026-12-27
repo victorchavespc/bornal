@@ -1,8 +1,10 @@
 titulo: Animais
 resumo: Se você sai, ele sai. Coleira com telefone, caixa de transporte e foto de vocês dois.
 palavras: cachorro, gato, cavalo, gado, bicho, abrigo, ração
-consulta: 2026-12-24
+veja: galinhas mordida-e-raiva evacuacao
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Animais | https://www.ready.gov/pets
+fonte: Governo da Irlanda do Norte, Alimentação de cães | https://nidirect.gov.uk/articles/welfare-dogs-need-suitable-diet
 ---
 # Prepare
 1. Plaquinha com telefone na coleira.
@@ -17,6 +19,12 @@ fonte: Ready.gov (Defesa Civil dos EUA), Animais | https://www.ready.gov/pets
 3. Não deixe preso em corrente nem trancado na enchente.
 # Não pôde levar
 - Deixe solto dentro de casa, em lugar alto, com muita água e ração. Ponha um aviso na porta e avise a Defesa Civil.
+# Se durar meses
+- Conte a água dele junto com a da família. Sem beber, cachorro desidrata rápido.
+- Ração acabou: comida de gente quebra o galho. Cebola, uva, passa e chocolate podem matar.
+- Cachorro ajuda na vigia e gato, contra rato. Não deixe procriar.
+- Mantenha preso à noite: bando solto vira perigo e traz raiva.
+- Cachorro que muda de jeito, baba e não engole: não chegue perto. Mordeu, siga o guia na hora.
 # Bicho grande
 - Leve cedo para pasto alto. Se não der tempo, abra a porteira.
 # Depois

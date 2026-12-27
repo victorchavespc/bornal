@@ -1,9 +1,11 @@
 titulo: Idosos e pessoas com deficiência
 resumo: Pergunte como ajudar, leve remédio e aparelho junto, e saia mais cedo que os outros.
 palavras: cadeira de rodas, surdo, cego, autista, bengala, oxigênio, demência, PCD
-consulta: 2026-12-24
+veja: cuidar-de-doente remedio-continuo carregar-ferido vizinhos
+consulta: 2026-12-27
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Pessoas com deficiência | https://www.ready.gov/people-disabilities
+fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 ---
 # Prepare
 1. Forme um grupo de 3 pessoas que ajudam. Uma delas tem a chave.
@@ -19,6 +21,14 @@ fonte: Ready.gov (Defesa Civil dos EUA), Pessoas com deficiência | https://www.
 - Surdo: fique de frente, use gesto, escrita ou a tela do celular.
 - Autista ou com demência: voz calma, frase curta, pouco barulho e alguém conhecido junto.
 - Cão-guia vai sempre junto.
+# Se durar semanas
+1. Remédio de uso contínuo: conte hoje quantos dias há e leia o guia antes de acabar. Alguns não podem parar de uma vez.
+2. Água à mão, em copo que a pessoa segura. Ofereça de hora em hora: a sede falha com a idade.
+3. Comida mole e com proteína: ovo, feijão amassado, mingau com leite em pó.
+4. Quem não anda: mude de posição de 2 em 2 horas e olhe costas, quadril e calcanhar.
+5. Aparelho sem luz: gerador ou bateria com inversor, do jeito que o fabricante permite. Teste antes de precisar.
+6. Caminho até a latrina com corda para segurar, apoio dos dois lados e assento.
+- Dê um papel: quem não corre vigia, ensina, costura, cuida do rádio e da lista.
 # Depois
 - Beba água mesmo sem sede. Confusão de repente é urgência: ligue 192.
 - Leve bengala, andador, prótese e aparelho de ouvido para o abrigo.

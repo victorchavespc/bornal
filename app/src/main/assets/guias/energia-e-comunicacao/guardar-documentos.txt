@@ -1,7 +1,7 @@
 titulo: Guardar documentos
 resumo: Originais em saco plástico fechado, cópia no celular com senha e outra com um parente.
 palavras: RG, CPF, escritura, cópia, foto, saco plástico, identidade, cartão do SUS
-consulta: 2026-12-24
+consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
@@ -17,6 +17,12 @@ fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.
 3. Deixe uma cópia com parente de outra cidade.
 4. Escreva em papel os telefones e a senha que só você usa, sem dizer de que é.
 5. Junte dinheiro em notas pequenas.
+# Se o sistema cair por meses
+1. Papel vale mais que aplicativo: imprima extrato, escritura, contrato, receita e histórico escolar.
+2. Livro da casa: um caderno com quem nasceu, morreu, casou, adoeceu, vacinou e o que foi trocado, com data.
+3. Nascimento e morte: duas testemunhas assinam. Registre no cartório quando ele voltar.
+4. Dívida e empréstimo: duas vias, assinadas, uma para cada lado.
+5. Guarde também o que ensina: manual, receita, mapa, caderno de remédio.
 # Perdeu
 - Faça o boletim de ocorrência e peça a segunda via.
 - Avise o banco e bloqueie o celular e o chip.

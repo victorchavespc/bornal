@@ -45,6 +45,8 @@ def confere(devia, ouviu):
         for tipo, a, b, c, d in SequenceMatcher(None, certo, veio, autojunk=False).get_opcodes():
             if tipo != "equal": trocas.append((" ".join(certo[a:b]), " ".join(veio[c:d])))
         graves = [t for t in trocas if (set(t[0].split()) ^ set(t[1].split())) & (NUMEROS | CRITICAS)]
+        # No começo da frase, "ou" e "o" soam quase iguais, e o transcritor escolhe pelo que vem depois.
+        trocas = [t for t in trocas if t != ("ou", "o")]
         # "sua" e "suar", "cobri-la" e "cobrila": escrita diferente do mesmo som.
         longe = [t for t in trocas if SequenceMatcher(None, t[0].replace(" ", ""), t[1].replace(" ", "")).ratio() < 0.7]
         parecido = SequenceMatcher(None, " ".join(certo), " ".join(veio), autojunk=False).ratio()
@@ -59,8 +61,8 @@ def confere(devia, ouviu):
 if __name__ == "__main__":
     certos = [("Se não respirar, ligue um nove dois.", "Se não respirar, ligue 192."), ("Beba dois litros de duas em duas horas.", "Beba 2 litros de 2 em 2 horas."),
               ("Hipoclorito a dois vírgula cinco por cento para mil litros", "Hipoclorito a 2,5% para 1.000 litros."), ("Faça a erre cê pê.", "Faça a RCP."), ("Passo três. Dê duzentas gramas.", "Passo 3, dê 200 gramas."),
-              ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml")]
-    errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar.")]
+              ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml"), ("Ou amoxicilina, de oito em oito horas.", "O amoxicilina, de 8 em 8 horas.")]
+    errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar."), ("Lave ou seque.", "Lave e seque.")]
     for d, o in certos: assert confere(d, o)[0], (d, o, confere(d, o))
     for d, o in errados: assert not confere(d, o)[0], (d, o)
     print("conferência certa")

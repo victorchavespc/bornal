@@ -28,3 +28,6 @@ ASSINATURA*.txt
 /dados-locais/
 saida/
 /avaliacao/
+*.voz
+/voz-*/
+/todas.tsv

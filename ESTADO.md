@@ -220,7 +220,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Voz natural, licenças vistas em 27/12/2026: Supertonic 3 e a fala do ML Kit proíbem orientação de saúde; Piper dii e miro proíbem uso comercial. Servem Canora Portuguese (Apache 2.0), Paradee, Rápido e Piper faber e cadu.
 - Voz do Bornal: criada do zero no VoxCPM2 (Apache 2.0) por uma descrição escrita. Não é a Cortana nem a voz de pessoa alguma: personagem e atriz têm dono, e o modelo proíbe imitar gente.
 - O usuário não disse se prefere a voz limpa ou com efeito de holograma: fica limpa, mais clara numa emergência. O efeito mora em `scripts/voz/tratamento.txt` e é aplicado no fim, então mudar de ideia não pede gravar de novo.
-- Gravação no Actions, repartida em até 18 máquinas, e só do que mudou: o pacote no ar serve de base, e a frase é reconhecida pela chave. Mudou texto de guia? Rode o fluxo Voz e atualize `VozGravada.ATUAL`.
+- Gravação no Actions, repartida em até 14 máquinas, e só do que mudou: o pacote no ar serve de base, e a frase é reconhecida pela chave. Mudou texto de guia? Rode o fluxo Voz e atualize `VozGravada.ATUAL`.
 - Cada frase gravada é ouvida de volta por um transcritor. Número, negação ou palavra trocada reprova, e a frase é gravada de novo: voz bonita com dose errada mata. O modelo recebe os números por extenso (`PorExtenso`), para não adivinhar "2 horas" nem "500/125".
 - Apresentação só para quem chega; quem já usava a encontra em Ajustes. O que ela promete é conferido em teste: a resposta do exemplo está no guia citado. A primeira folha é sempre escura: é a falta de luz.
 - Quem acabou de chegar e liberou a pasta cai em Montar meu kit depois da apresentação: é a hora em que ainda há internet.

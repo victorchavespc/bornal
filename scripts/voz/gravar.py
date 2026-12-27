@@ -1,6 +1,6 @@
-"""Grava as frases dos guias com a voz do Bornal, confere cada uma e guarda em Ogg Opus.
+"""Grava as frases dos guias com a voz do Bornal, confere cada uma e guarda em Ogg Opus, ainda sem tratamento (ver tratar.py).
 
-Uso: gravar.py --voz PASTA_DO_MODELO --ouvinte PASTA_DO_TRANSCRITOR --frases frases.tsv --referencia voz.wav --tratamento filtro.txt --saida PASTA [--parte 3/20]
+Uso: gravar.py --voz PASTA_DO_MODELO --ouvinte PASTA_DO_TRANSCRITOR --frases frases.tsv --referencia voz.wav --dito voz.txt --saida PASTA [--parte 3/20]
 
 frases.tsv tem uma linha por frase: chave, frase como está no guia e a fala com os números em palavras (quem escreve é VozGravadaTest).
 Cada frase é ouvida de volta por um transcritor. Número, negação ou palavra trocada: grava de novo. Se nenhuma tentativa passa, a frase vai para falhas.tsv e fica de fora."""
@@ -12,7 +12,6 @@ import numpy as np
 from conferir import confere, palavras
 
 TENTATIVAS = 6
-ALVO_DB = -19.0
 
 
 def aparar(som, taxa):
@@ -24,30 +23,18 @@ def aparar(som, taxa):
     return som[max(0, alto[0] * passo - taxa * 6 // 100):(alto[-1] + 1) * passo + taxa * 12 // 100]
 
 
-def nivelar(som, taxa):
-    """Todas as frases na mesma altura de som, medida só onde há fala."""
-    passo = taxa // 50
-    forca = np.array([np.mean(som[i:i + passo] ** 2) for i in range(0, max(1, len(som) - passo), passo)])
-    fala = forca[forca > forca.max() * 0.01]
-    ganho = 10 ** (ALVO_DB / 20) / np.sqrt(fala.mean())
-    return som * ganho
-
-
 def ffmpeg(som, taxa, *resto):
     return subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(taxa), "-ac", "1", "-i", "-", *resto], input=som.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
 
 
-def guardar(som, taxa, destino, tratamento):
-    tratado = np.frombuffer(ffmpeg(som, taxa, "-filter_complex", f"[0:a]{tratamento}[s]", "-map", "[s]", "-f", "f32le", "-"), np.float32)
-    pronto = nivelar(tratado, taxa)
-    # As pontas entram e saem em 10 ms, para não estalar.
-    rampa = np.linspace(0, 1, taxa // 100); pronto[:len(rampa)] *= rampa; pronto[-len(rampa):] *= rampa[::-1]
-    ffmpeg(pronto, taxa, "-af", "alimiter=limit=0.89:level=false", "-c:a", "libopus", "-b:a", "28k", "-vbr", "on", "-application", "audio", "-frame_duration", "60", "-y", str(destino))
+def guardar(som, taxa, destino):
+    """Sem tratamento e com folga de qualidade: mudar o efeito ou o volume depois não pede gravar tudo de novo."""
+    ffmpeg(som, taxa, "-c:a", "libopus", "-b:a", "96k", "-y", str(destino))
 
 
 def main():
     p = argparse.ArgumentParser()
-    for nome in ("voz", "ouvinte", "frases", "referencia", "tratamento", "saida"): p.add_argument(f"--{nome}", required=True)
+    for nome in ("voz", "ouvinte", "frases", "referencia", "dito", "saida"): p.add_argument(f"--{nome}", required=True)
     p.add_argument("--parte", default="1/1"); p.add_argument("--precisao"); p.add_argument("--semente", type=int, default=0)
     p.add_argument("--ate", type=float, default=1e9, help="Segundos de trabalho: ao passar, para e guarda o que fez")
     o = p.parse_args()
@@ -61,11 +48,16 @@ def main():
     minha, total = map(int, o.parte.split("/"))
     linhas = [l.split("\t") for l in Path(o.frases).read_text().splitlines() if l]
     linhas = [l for i, l in enumerate(linhas) if i % total == minha - 1]
-    tratamento = Path(o.tratamento).read_text().strip()
     voz = VoxCPM.from_pretrained(o.voz, load_denoiser=False, optimize=False, device="cpu", local_files_only=True)
     ouvinte = WhisperModel(o.ouvinte, device="cpu", compute_type="int8", local_files_only=True)
-    taxa = voz.tts_model.sample_rate
-    print(f"pronto em {time.time() - comeco:.0f} s, {len(linhas)} frases, {taxa} Hz, {voz.tts_model.config.dtype}, {torch.get_num_threads()} núcleos", flush=True)
+    modelo = voz.tts_model; taxa = modelo.sample_rate
+    # A mesma gravação serve de timbre e de começo de conversa, com o texto dela: só com o timbre, o modelo engolia a primeira palavra.
+    base = modelo.build_prompt_cache(prompt_text=Path(o.dito).read_text().strip(), prompt_wav_path=o.referencia, reference_wav_path=o.referencia)
+    def falar(texto):
+        gerador = modelo._generate_with_prompt_cache(target_text=texto, prompt_cache=base, min_len=2, max_len=60 + len(texto), inference_timesteps=10, cfg_value=2.0, retry_badcase=False, streaming=False)
+        try: return next(gerador)[0].squeeze(0).float().cpu().numpy()
+        finally: gerador.close()
+    print(f"pronto em {time.time() - comeco:.0f} s, {len(linhas)} frases, {taxa} Hz, {modelo.config.dtype}, {torch.get_num_threads()} núcleos", flush=True)
     falhas, falado, gerado = [], 0.0, 0.0
     for n, (chave, frase, fala) in enumerate(linhas, 1):
         destino = saida / f"{chave}.ogg"
@@ -74,7 +66,7 @@ def main():
         motivos = []
         for vez in range(TENTATIVAS):
             torch.manual_seed(int(chave[:7], 16) + o.semente + vez); inicio = time.time()
-            som = aparar(voz.generate(text=fala, reference_wav_path=o.referencia, cfg_value=2.0, inference_timesteps=10, retry_badcase=False, max_len=60 + len(fala)), taxa)
+            som = aparar(falar(fala), taxa)
             gerado += time.time() - inicio
             segundos = len(som) / taxa
             # Fala normal tem de 8 a 24 letras por segundo. Fora disso, sobrou ou faltou som.
@@ -82,7 +74,7 @@ def main():
             partes, _ = ouvinte.transcribe(np.frombuffer(ffmpeg(som, taxa, "-ar", "16000", "-f", "f32le", "-"), np.float32), language="pt", beam_size=5, condition_on_previous_text=False)
             ouviu = " ".join(x.text.strip() for x in partes)
             passou, motivo = confere(fala, ouviu)
-            if passou: guardar(som, taxa, destino, tratamento); falado += segundos; break
+            if passou: guardar(som, taxa, destino); falado += segundos; break
             motivos.append(f"{motivo} | {ouviu}")
         else: falhas.append((chave, frase, " || ".join(motivos)))
         print(f"{n}/{len(linhas)} {'ok' if destino.exists() else 'FALHOU'} {len(motivos) + destino.exists()}x {fala[:60]}" + (f"  <- {motivos[-1][:160]}" if motivos else ""), flush=True)

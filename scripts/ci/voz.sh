@@ -7,13 +7,27 @@ ETIQUETA=voz
 FERRAMENTAS="$RAIZ/scripts/voz"
 FRASES="$RAIZ/voz-frases"
 SONS="$RAIZ/voz-sons"
-# A voz é a gravação de referência mais o tratamento do som. Mudou um dos dois, é outra voz: o pacote antigo não serve de base.
-VOZ="$(cat "$FERRAMENTAS/referencia.wav" "$FERRAMENTAS/tratamento.txt" | sha256sum | cut -c1-8)"
+PRONTOS="$RAIZ/voz-prontos"
+# A voz é a gravação de referência. O tratamento (volume, efeito) é aplicado no fim, sobre as gravações guardadas sem ele: mudar o efeito não pede gravar de novo.
+VOZ="$(sha256sum "$FERRAMENTAS/referencia.wav" | cut -c1-8)"
+EFEITO="$(sha256sum "$FERRAMENTAS/tratamento.txt" | cut -c1-4)"
 
-no_ar() { # baixa para $1 o pacote mais novo desta voz; falha se não houver
+no_ar() { gh api "repos/$REPO/releases/tags/$ETIQUETA" --jq '.assets[].name' 2>/dev/null | grep "^gravacoes-$VOZ-.*\.voz$" | sort; }
+
+baixar_base() { # baixa para $1 as gravações mais novas desta voz; falha se não houver
   local nome
-  nome="$(gh api "repos/$REPO/releases/tags/$ETIQUETA" --jq '.assets[].name' 2>/dev/null | grep "^bornal-$VOZ-.*\.voz$" | sort | tail -1)" || return 1
-  gh release download "$ETIQUETA" --repo "$REPO" --pattern "$nome" --output "$1"
+  nome="$(no_ar | tail -1)" || return 1
+  [ -n "$nome" ] && gh release download "$ETIQUETA" --repo "$REPO" --pattern "$nome" --output "$1"
+}
+
+enviar() { # envia e confere a soma que o GitHub calculou
+  local vez
+  for vez in 1 2 3; do gh release upload "$ETIQUETA" "$1" --repo "$REPO" --clobber && break; [ "$vez" -lt 3 ] || falha "Não enviou $1"; sleep 20; done
+  [ "$(gh api "repos/$REPO/releases/tags/$ETIQUETA" --jq ".assets[]|select(.name==\"$(basename "$1")\").digest")" = "sha256:$(sha256sum "$1" | cut -c1-64)" ] || falha "O arquivo enviado não confere: $1"
+}
+
+montar() { # pasta com os sons e arquivo de saída
+  BORNAL_SONS="$1" BORNAL_VOZ="$2" BORNAL_FRASES="$RAIZ/todas.tsv" ./gradlew :nucleo:test --tests '*VozGravadaTest' --rerun --no-configuration-cache -q
 }
 
 frases() {
@@ -27,7 +41,7 @@ case "$1" in
     aviso "Frases dos guias de hoje"
     frases
     base=-
-    if [ "${DO_ZERO:-}" != sim ] && no_ar "$FRASES/base.voz"; then base="$FRASES/base.voz"; fi
+    if [ "${DO_ZERO:-}" != sim ] && baixar_base "$FRASES/base.voz"; then base="$FRASES/base.voz"; fi
     faltam="$(python3 -I "$FERRAMENTAS/pacote.py" falta "$base" "$FRASES/todas.tsv" "$FRASES/faltam.tsv")"
     if [ -n "${QUANTAS:-}" ]; then shuf -n "$QUANTAS" --random-source=<(yes) "$FRASES/faltam.tsv" >"$FRASES/poucas.tsv"; mv "$FRASES/poucas.tsv" "$FRASES/faltam.tsv"; faltam="$(wc -l <"$FRASES/faltam.tsv")"; fi
     rm -f "$FRASES/base.voz"
@@ -36,6 +50,7 @@ case "$1" in
     echo "::notice::Voz $VOZ: $faltam frases para gravar, em $partes partes"
     echo "partes=$(python3 -c "import json;print(json.dumps([f'{i}/$partes' for i in range(1,$partes+1)]))")" >>"${GITHUB_OUTPUT:-/dev/stdout}" ;;
   gravar)
+    if [ ! -s "$FRASES/faltam.tsv" ]; then echo '::notice::Nenhuma frase nova: só o tratamento e o pacote.'; exit 0; fi
     lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2
     pasta="$(mktemp -d)"
     aviso "Baixando os modelos"
@@ -51,23 +66,31 @@ case "$1" in
     precisao=float32; if grep -qE 'avx512_bf16|amx_bf16' /proc/cpuinfo; then precisao=bfloat16; fi
     aviso "Gravando a parte $2 em $precisao"
     HF_HUB_OFFLINE=1 "$pasta/python/bin/python" -P "$FERRAMENTAS/gravar.py" --voz "$pasta/voz" --ouvinte "$pasta/ouvinte" --frases "$FRASES/faltam.tsv" --referencia "$FERRAMENTAS/referencia.wav" \
-      --tratamento "$FERRAMENTAS/tratamento.txt" --saida "$SONS" --parte "$2" --precisao "$precisao" --semente "$((${GITHUB_RUN_NUMBER:-0} * 100))" --ate 18000 2>"$SAIDA/erros.txt" | tee "$SAIDA/gravacao.txt" \
+      --dito "$FERRAMENTAS/referencia.txt" --saida "$SONS" --parte "$2" --precisao "$precisao" --semente "$((${GITHUB_RUN_NUMBER:-0} * 100))" --ate 18000 2>"$SAIDA/erros.txt" | tee "$SAIDA/gravacao.txt" \
       || { tail -30 "$SAIDA/erros.txt"; falha "A gravação parou"; } ;;
   montar)
     scripts/ambiente.sh
-    if [ "${DO_ZERO:-}" != sim ] && no_ar "$RAIZ/base.voz"; then python3 -I "$FERRAMENTAS/pacote.py" abrir "$RAIZ/base.voz" "$SONS"; fi
-    cat "$SONS"/falhas-*.tsv 2>/dev/null | tee "$SAIDA/falhas.tsv" | cut -f1,2 | head -50 || true
-    arquivo="$SAIDA/bornal-$VOZ-$(date -u +%Y%m%d%H%M).voz"
-    aviso "Montando o pacote"
-    BORNAL_SONS="$SONS" BORNAL_VOZ="$arquivo" ./gradlew :nucleo:test --tests '*VozGravadaTest' --rerun --no-configuration-cache -q
-    faltam="$(BORNAL_FRASES="$RAIZ/todas.tsv" ./gradlew :nucleo:test --tests '*VozGravadaTest' --rerun --no-configuration-cache -q; python3 -I "$FERRAMENTAS/pacote.py" falta "$arquivo" "$RAIZ/todas.tsv" "$RAIZ/faltam.tsv")"
-    ls -l "$arquivo"; sha256sum "$arquivo"
-    if [ -n "${QUANTAS:-}" ]; then echo "::notice::Gravação de teste: nada foi publicado."; exit 0; fi
+    if [ "${DO_ZERO:-}" != sim ] && baixar_base "$RAIZ/base.voz"; then python3 -I "$FERRAMENTAS/pacote.py" abrir "$RAIZ/base.voz" "$SONS"; fi
+    cat "$SONS"/falhas-*.tsv 2>/dev/null >"$SAIDA/falhas.tsv" || true
+    cut -f1,2 "$SAIDA/falhas.tsv" | head -50
+    command -v ffmpeg >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; }
+    python3 -m venv "$RAIZ/voz-python"; "$RAIZ/voz-python/bin/pip" install -q numpy==2.5.5
+    aviso "Tratando o som"
+    "$RAIZ/voz-python/bin/python" -P "$FERRAMENTAS/tratar.py" "$SONS" "$FERRAMENTAS/tratamento.txt" "$PRONTOS"
+    aviso "Montando os pacotes"
+    hoje="$(date -u +%Y%m%d%H%M)"; pacote="$SAIDA/bornal-$VOZ-$EFEITO-$hoje.voz"; gravacoes="$SAIDA/gravacoes-$VOZ-$hoje.voz"
+    montar "$SONS" "$gravacoes"; montar "$PRONTOS" "$pacote"
+    faltam="$(python3 -I "$FERRAMENTAS/pacote.py" falta "$pacote" "$RAIZ/todas.tsv" "$SAIDA/faltam.tsv")"
+    resumo="$(basename "$pacote") $(stat -c %s "$pacote") $(sha256sum "$pacote" | cut -c1-64), faltam $faltam frases"
+    if [ -n "${QUANTAS:-}" ]; then echo "::notice::Gravação de teste, nada publicado: $resumo"; exit 0; fi
     gh release view "$ETIQUETA" --repo "$REPO" >/dev/null 2>&1 || gh release create "$ETIQUETA" --repo "$REPO" --target "${GITHUB_SHA:-main}" --latest=false --title "Voz do Bornal" --notes "A leitura em voz alta que o Bornal baixa sozinho. Não é preciso baixar nada daqui.
 
 Voz original, criada por computador para o Bornal com o VoxCPM2 (Apache 2.0). Não é a voz de nenhuma pessoa."
-    for vez in 1 2 3; do gh release upload "$ETIQUETA" "$arquivo" --repo "$REPO" --clobber && break; [ "$vez" -lt 3 ] || falha "Não enviou o pacote"; sleep 20; done
-    [ "$(gh api "repos/$REPO/releases/tags/$ETIQUETA" --jq ".assets[]|select(.name==\"$(basename "$arquivo")\").digest")" = "sha256:$(sha256sum "$arquivo" | cut -c1-64)" ] || falha "O pacote enviado não confere"
-    echo "::notice::$(basename "$arquivo") $(stat -c %s "$arquivo") $(sha256sum "$arquivo" | cut -c1-64), faltam $faltam frases" ;;
+    antigas="$(no_ar || true)"
+    enviar "$gravacoes"; enviar "$pacote"
+    # As gravações sem tratamento só servem de base para a próxima vez: fica a mais nova. O pacote do app fica, porque versões antigas do app o pedem.
+    for velha in $antigas; do gh release delete-asset "$ETIQUETA" "$velha" --repo "$REPO" --yes; done
+    rm -f "$gravacoes"
+    echo "::notice::$resumo" ;;
   *) falha "Uso: voz.sh preparar | gravar PARTE | montar" ;;
 esac

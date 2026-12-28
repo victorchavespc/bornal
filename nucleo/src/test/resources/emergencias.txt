@@ -81,3 +81,6 @@ Como baixar a febre de criança? => dor-e-febre
 Como imobilizar um braço quebrado? => fratura
 Quais remédios posso tomar com suspeita de dengue? => dengue
 Posso tomar AAS com dengue? => dengue
+Água-viva queimou meu braço na praia => agua-viva
+Lagarta queimou minha mão => lonomia
+Queimei a mão com óleo quente => queimadura

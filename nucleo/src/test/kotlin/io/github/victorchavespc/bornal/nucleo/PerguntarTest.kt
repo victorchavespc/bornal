@@ -49,6 +49,20 @@ class PerguntarTest {
         assertEquals(erros.joinToString("\n"), 0, erros.size)
     }
 
+    /** A manobra de adulto num bebê machuca: se a pergunta diz a idade, só vai a parte dela. */
+    @Test fun parteDeOutraIdadeNaoVaiParaAIa() {
+        fun partes(pergunta: String) = (busca.trechosDosGuias(pergunta) + busca.relacionados(pergunta)).map { it.titulo.substringAfter(": ") }
+        for (p in listOf("O bebê de 6 meses engasgou, e agora?", "Meu bebe engasgou com leite", "Minha filha de 8 meses está engasgada", "O neném engasgou")) partes(p).let { t ->
+            assertTrue("$p $t", t.any { it.startsWith("Bebê") } && t.none { it.startsWith("Adulto") || it.startsWith("Grávida") }); assertTrue("$p $t", "Não faça" in t)
+        }
+        for (p in listOf("Meu marido engasgou com carne e não consegue falar", "Meu pai bebe muito e engasgou")) partes(p).let { t -> assertTrue("$p $t", t.any { it.startsWith("Adulto") } && t.none { it.startsWith("Bebê") }) }
+        partes("Como fazer RCP em bebê?").let { t -> assertTrue("$t", t.any { it.startsWith("Bebê") } && t.none { it.startsWith("Adulto") || it.startsWith("Criança de") }) }
+        partes("Minha filha de 7 anos não está respirando").let { t -> assertTrue("$t", t.any { it.startsWith("Criança") } && t.none { it.startsWith("Adulto") || it.startsWith("Bebê") }) }
+        partes("Qual a dose de amoxicilina para um adulto?").let { t -> assertTrue("$t", t.any { it.startsWith("Adulto") } && t.none { it.startsWith("Criança") }) }
+        partes("Dose de amoxicilina para criança de 12 kg").let { t -> assertTrue("$t", t.any { it.startsWith("Criança") } && t.none { it.startsWith("Adulto") }) }
+        partes("Alguém engasgou, o que faço?").let { t -> assertTrue("$t", t.any { it.startsWith("Bebê") } && t.any { it.startsWith("Adulto") }) }
+    }
+
     @Test fun assuntoComumNaoViraEmergencia() {
         val erros = frases("conversas").mapNotNull { frase -> busca.emergencia(frase)?.let { "$frase: ${it.id} ${busca.guias(frase, 2).map { a -> "${a.guia.id} ${"%.1f".format(a.nota)} ${"%.2f".format(a.parte)}" }}" } }
         assertEquals(erros.joinToString("\n"), 0, erros.size)

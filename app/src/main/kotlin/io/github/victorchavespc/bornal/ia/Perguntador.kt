@@ -45,8 +45,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 
-/** SEM_IA: a IA não está disponível agora, e a tela mostra os trechos achados. PAROU: a IA foi interrompida no meio. */
-enum class Passo { BUSCANDO, LIGANDO, PENSANDO, PRONTA, SEM_IA, PAROU }
+/** SEM_IA: a IA não está disponível agora, e a tela mostra os trechos achados. DO_GUIA: a IA em uso é das leves, e quem responde é o próprio guia. PAROU: a IA foi interrompida no meio. */
+enum class Passo { BUSCANDO, LIGANDO, PENSANDO, PRONTA, SEM_IA, DO_GUIA, PAROU }
 
 /**
  * Uma pergunta e a resposta dela. [emergencia] vem antes de qualquer resposta da IA. [resposta] só tem frases já conferidas nas fontes: é o que se
@@ -61,11 +61,11 @@ data class Conversa(
 ) {
     val fontes: List<FonteCitada> get() = (resposta.linhas.flatMap { it.fontes } + livre.flatMap { it.fontes }).distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
     val achou get() = resposta.achou || livre.isNotEmpty()
-    /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente. */
-    val podeSoltar get() = terminou && !solta && falaDepoisDoGuia && emergencia != null && !BuscaDeTrechos.falaEmMorrer(pergunta)
+    /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente, e em emergência a IA leve não opina. */
+    val podeSoltar get() = terminou && !solta && (if (emergencia != null) falaDepoisDoGuia else passo == Passo.DO_GUIA) && !BuscaDeTrechos.falaEmMorrer(pergunta)
     /** O que muda todo dia: a IA responde o que costuma valer, e a tela avisa. */
     val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
-    val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.PAROU
+    val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.DO_GUIA || passo == Passo.PAROU
 }
 
 private typealias Mudar = ((Conversa) -> Conversa) -> Unit
@@ -89,7 +89,7 @@ class Perguntador(
         if (pergunta.none(Char::isLetterOrDigit)) return
         val numero = ++ultima
         // "Perguntar de novo" troca a resposta, não continua a conversa.
-        val antes = _conversa.value?.let { if (it.achou && it.pergunta != pergunta) it.antes + it.copy(antes = emptyList()) else it.antes }.orEmpty().takeLast(MAIOR_CONVERSA)
+        val antes = _conversa.value?.let { if ((it.achou || it.passo == Passo.DO_GUIA) && it.pergunta != pergunta) it.antes + it.copy(antes = emptyList()) else it.antes }.orEmpty().takeLast(MAIOR_CONVERSA)
         trabalhar(numero, Conversa(numero, pergunta, porVoz, antes = antes)) { mudar -> responder(pergunta, antes, mudar) }
     }
 
@@ -129,9 +129,16 @@ class Perguntador(
         val busca = guias.filterNotNull().first().trechos
         val pergunta = comContexto(feita, antes)
         val emergencia = busca.emergencia(pergunta)
-        if (emergencia == null) { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar); return }
+        // Avaliadas com os guias na mão, as IAs leves trocaram passos e números: sobre o que está neles, quem responde é o guia.
+        val soConversa = ia.emUso?.let { ModelosDeIa.alcance(it.pacote) } == Alcance.CONVERSA
+        if (emergencia == null) {
+            val doAssunto = if (soConversa) withContext(Dispatchers.Default) { busca.relacionados(pergunta) } else emptyList()
+            if (doAssunto.isNotEmpty()) mudar { it.copy(trechos = doAssunto, passo = Passo.DO_GUIA) } else { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar) }
+            return
+        }
         val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }
-        mudar { it.copy(emergencia = emergencia, trechos = dosGuias) }
+        mudar { it.copy(emergencia = emergencia, trechos = dosGuias, passo = if (soConversa) Passo.DO_GUIA else it.passo) }
+        if (soConversa) return
 
         mudar { it.copy(passo = Passo.LIGANDO) }
         if (!ia.esperar()) { mudar { it.copy(passo = Passo.SEM_IA) }; return }
@@ -160,7 +167,7 @@ class Perguntador(
         }
         mudar { it.copy(passo = Passo.PENSANDO) }
         val levados = PedidoLivre.queCabem(trechos)
-        val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }.filter(String::isNotEmpty)).joinToString("\n")) }
+        val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }.filter(String::isNotEmpty)).joinToString("\n").ifEmpty { c.trechos.firstOrNull()?.titulo.orEmpty() }) }
         /** Nulo se a IA só disse que os trechos não falam do assunto, o que nem chega à tela. */
         suspend fun conversar(com: List<Passagem>, aceitaRecusa: Boolean): List<LinhaLivre>? {
             val aoVivo = LivreAoVivo(LeitorLivre(com, pergunta, busca.doses)); val escrito = StringBuilder()

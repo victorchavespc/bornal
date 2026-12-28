@@ -32,6 +32,8 @@
     <string name="perguntar_continuar">Continue a conversa</string>
     <string name="perguntar_antes">Antes, nesta conversa</string>
     <string name="perguntar_soltar">Ver o que mais a IA sabe</string>
+    <string name="perguntar_assim_mesmo">Perguntar à IA assim mesmo</string>
+    <string name="resposta_do_guia">Isto está nos guias. A IA em uso é das leves e troca passos: por isso o Bornal mostra o próprio guia.</string>
     <string name="perguntar_parar">Parar</string>
     <string name="perguntar_de_novo">Perguntar de novo</string>
     <string name="perguntar_historico">Histórico de perguntas</string>
@@ -99,11 +101,12 @@
     <string name="modelos_outras">Outras IAs</string>
     <string name="modelos_outras_texto">Da mais leve à mais forte. Quanto mais leve, mais ela erra e inventa.</string>
     <string name="modelo_celular">%1$d GB de memória ou mais</string>
-    <string name="modelo_acertos">Acerto nos testes do Bornal: %1$d%%</string>
+    <string name="modelo_acertos">Acertou mais de %1$d%% nos testes do Bornal</string>
     <string name="modelo_pesada">Pede celular de %1$d GB de memória. Neste, pode ficar muito lenta ou fechar sozinha.</string>
     <string name="modelo_lfm3">Leve e rápida, para celular mais simples. Conversa e explica, mas inventa datas, nomes e lugares. Não lê fotos.</string>
     <string name="modelo_e2b">Equilibrada: rápida e boa com os guias. Em assunto geral, erra e inventa mais que as maiores. Lê fotos.</string>
-    <string name="modelo_e4b">A melhor para conversar sobre qualquer assunto num celular de ponta. Lê fotos.</string>
+    <string name="modelo_e4b">A melhor escolha para celular de ponta: conversa bem sobre qualquer assunto. Lê fotos.</string>
+    <string name="modelo_12b">A mais forte. Foi feita para computador: mesmo em celular de 16 GB, pode demorar muito ou nem abrir. Lê fotos.</string>
     <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal e pode errar mais.</string>
     <string name="modelo_recomendado">Recomendado para este celular</string>
     <string name="modelo_em_uso">Em uso</string>

@@ -80,8 +80,13 @@ LiteRT-LM, do Google. Licença Apache 2.0. A lista traz também as bibliotecas q
 licença: litert-lm
 
 # Modelos de IA
-Gemma 4 E4B e E2B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. O modelo não vem no app: é baixado só se você pedir.
+Gemma 4 E2B, E4B e 12B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. Nenhum modelo vem no app: só é baixado o que você pedir.
 licença: apache
+
+# LFM3, a IA mais leve
+LFM3 1.7B, da Liquid AI, preparado pela comunidade LiteRT. Licença LFM Open License 1.0: livre para usar e passar adiante com o texto dela junto; uso comercial, só por quem fatura menos de 10 milhões de dólares por ano.
+https://huggingface.co/litert-community/LFM3-1.7B-LiteRT
+licença: lfm
 
 # Ditado do Bornal
 Parakeet Ultra, da Moondream, feito a partir do Parakeet TDT 0.6B v3, da NVIDIA. Licença Creative Commons Atribuição 4.0 (CC BY 4.0). Convertido para o formato ONNX e reduzido a 4 bits por mrfakename e Olicorne; o Bornal só juntou as peças em um arquivo. Não vem no app: é baixado só se você pedir.

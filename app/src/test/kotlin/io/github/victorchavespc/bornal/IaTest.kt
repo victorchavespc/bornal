@@ -277,6 +277,21 @@ class IaTest {
         servicos.ajustes.esquecerModosDaIa(setOf("ia/outro.litertlm")); assertEquals(0, servicos.ajustes.iaPrimeiroModo("ia/pesado.litertlm"))
     }
 
+    /** Sobre o que está nos guias, a IA leve só fala se a pessoa insistir, e numa emergência nem assim. No resto, conversa. */
+    @Test fun modeloLeveDeixaOGuiaResponder() = runBlocking<Unit> {
+        porModelo(pacote = ModelosDeIa.LFM3.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { flow { emit("Certo.") } }
+        val picada = perguntar("Fui picado por jararaca, o que faço?")
+        assertEquals(Passo.DO_GUIA, picada.passo); assertEquals("jararaca", picada.emergencia?.id); assertTrue(picada.trechos.isNotEmpty()); assertFalse(picada.podeSoltar)
+        val agua = perguntar("Quantas gotas de água sanitária por litro para beber?")
+        assertEquals(Passo.DO_GUIA, agua.passo); assertNull(agua.emergencia); assertTrue(agua.trechos.toString(), agua.trechos.any { "2 gotas" in it.texto }); assertTrue(agua.podeSoltar); assertTrue(pedidos.isEmpty())
+        perguntador.soltar()
+        val insistiu = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
+        assertEquals(listOf("Certo."), insistiu.livre.map { it.limpo }); assertTrue("2 gotas" in pedidos.single().pedido)
+        val livre = perguntar("Quem foi Lampião?")
+        assertEquals(Passo.PRONTA, livre.passo); assertEquals(listOf("Certo."), livre.livre.map { it.limpo })
+    }
+
     @Test fun modeloLeveVaiDiretoParaOProcessador() = runBlocking<Unit> {
         porModelo(pacote = ModelosDeIa.LFM3.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
         assertEquals(listOf(Modo.PROCESSADOR), ligados.toList())

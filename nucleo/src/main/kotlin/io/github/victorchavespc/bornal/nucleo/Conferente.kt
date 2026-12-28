@@ -21,8 +21,11 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
     enum class Motivo { SEM_FONTE, VAZIA, PALAVRA, SENTIDO, NUMERO, CONDICAO }
 
     private class Oracao(val termos: Set<String>, val nega: Boolean, val frase: Frase)
-    /** [condicoes]: o que vem antes de "criança:" ou "braço ou perna jorrando:"; basta uma. [depende]: a frase tem "se", "só", "salvo". */
-    private class Frase(val texto: String, val termos: Set<String>, val medidas: Set<Medida>, val condicoes: List<Set<String>>, val depende: Boolean)
+    /**
+     * [condicoes]: o que vem antes de "criança:" ou "braço ou perna jorrando:"; basta uma. [herdadas]: as da frase anterior do mesmo passo, quando esta dá
+     * uma dose ("Ninguém para orientar: 300 mg. São 3 comprimidos."). [depende]: a frase tem "se", "só", "salvo".
+     */
+    private class Frase(val texto: String, val termos: Set<String>, val medidas: Set<Medida>, val condicoes: List<Set<String>>, val depende: Boolean, val herdadas: List<Set<String>> = emptyList())
     private data class Medida(val numero: String, val unidade: String?)
     private class Ficha(val livres: Set<String>, val medidasDoTitulo: Set<Medida>, val oracoes: List<Oracao>, val frases: Set<String>)
 
@@ -31,7 +34,10 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
         val oracoes = (t.texto.lines() + t.titulo.split(": ")).flatMap { linha ->
             // Em "Não faça", cada item proíbe. Só escapa a ordem que vem depois de um "não" escrito: "Não prove. Na dúvida, jogue fora."
             val dizNao = linha.palavras().firstOrNull() in NEGA
-            frases(linha).flatMap { frase -> oracoes(frase, proibe && !(dizNao && frase.palavras().any { it in ORDENS })) }
+            var antes = emptyList<Set<String>>()
+            frases(linha).flatMap { frase ->
+                oracoes(frase, proibe && !(dizNao && frase.palavras().any { it in ORDENS }), antes.takeIf { DOSE.containsMatchIn(frase) }.orEmpty()).also { feitas -> feitas.firstOrNull()?.frase?.condicoes?.takeIf { it.isNotEmpty() }?.let { antes = it } }
+            }
         }
         Ficha(termos(t.titulo), medidas(t.titulo), oracoes, t.texto.lines().flatMap(::frases).map(::soPalavras).toSet())
     }
@@ -94,6 +100,7 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
         val livres = usadas.flatMap { it.livres }.toSet() + NEUTROS
         val naFonte = usadas.flatMap { it.oracoes }
         val doTitulo = usadas.flatMap { it.medidasDoTitulo }
+        val termosDaLinha = termos(texto)
         for (frase in frases(texto)) for (oracao in oracoes(frase, false)) {
             val termos = oracao.termos - NEUTROS
             val medidas = medidas(oracao.frase.texto) - doTitulo.toSet()
@@ -110,7 +117,8 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
             val comNumeros = apoio.filter { a -> medidas.all { m -> a.frase.medidas.any { it.numero == m.numero && (m.unidade == null || it.unidade == m.unidade) } } }
             if (comNumeros.isEmpty()) return Motivo.NUMERO
             val daLinha = oracao.frase
-            if (comNumeros.none { a -> (!a.frase.depende || daLinha.depende) && (a.frase.condicoes.isEmpty() || a.frase.condicoes.any { c -> parecido(c, daLinha.termos) >= 0.5 || parecido(c, fatos) > 0.5 }) }) return Motivo.CONDICAO
+            fun vale(condicoes: List<Set<String>>, onde: Set<String>) = condicoes.isEmpty() || condicoes.any { c -> parecido(c, onde) >= 0.5 || parecido(c, fatos) > 0.5 }
+            if (comNumeros.none { a -> (!a.frase.depende || daLinha.depende) && vale(a.frase.condicoes, daLinha.termos) && vale(a.frase.herdadas, termosDaLinha) }) return Motivo.CONDICAO
         }
         return null
     }
@@ -172,13 +180,13 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
 
         fun nega(frase: String) = frase.palavras().any { it in NEGA }
 
-        private fun oracoes(texto: String, proibe: Boolean): List<Oracao> {
+        private fun oracoes(texto: String, proibe: Boolean, herdadas: List<Set<String>> = emptyList()): List<Oracao> {
             // "Não respira: incline a cabeça" manda inclinar. "Não use: gelo, manteiga" continua proibindo.
             val depois = texto.substringAfter(':', "")
             val antes = if (depois.isBlank()) "" else texto.substringBefore(':')
             val condicoes = antes.split(if (", ou " in antes) ", ou " else " ou ").map { termos(it) - NEUTROS }.filter { it.isNotEmpty() }
             val ordem = depois.ifBlank { texto }
-            val frase = Frase(texto, termos(texto), medidas(texto), condicoes, ordem.palavras().any { it in DEPENDE } || "a nao ser" in ordem.semAcento())
+            val frase = Frase(texto, termos(texto), medidas(texto), condicoes, ordem.palavras().any { it in DEPENDE } || "a nao ser" in ordem.semAcento(), herdadas.takeIf { condicoes.isEmpty() }.orEmpty())
             val partes = if (nega(antes) && depois.palavras().firstOrNull() in ORDENS) listOf(antes, depois) else listOf(texto)
             return partes.flatMap { it.split(ANTES_DA_NEGACAO) }.filter { it.isNotBlank() }.map { Oracao(termos(it), proibe || nega(it), frase) }
         }

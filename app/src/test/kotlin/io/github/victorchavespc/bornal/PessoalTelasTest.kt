@@ -272,7 +272,7 @@ class PessoalTelasTest {
 
     @Test fun creditosTrazemTodasAsLicencas() {
         val creditos = Credito.ler(asset("licencas/creditos.txt"))
-        assertEquals(29, creditos.size)
+        assertEquals(30, creditos.size)
         creditos.mapNotNull { it.licenca }.forEach { assertTrue(it, asset("licencas/$it.txt").length > 600) }
         mostrar { TelaCreditos(creditos, {}, {}) }
         fotografar("creditos")

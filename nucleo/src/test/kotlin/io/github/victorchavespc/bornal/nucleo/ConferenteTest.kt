@@ -68,6 +68,15 @@ class ConferenteTest {
         assertFalse(conferente.conferir("[1]\nLave com água e sabão").achou)
     }
 
+    /** "Só quando ninguém orienta" valia para os 300 mg, mas os 3 comprimidos passavam sozinhos logo abaixo. */
+    @Test fun aDoseSegueACondicaoDoPassoDeOndeSaiu() {
+        val trechos = listOf(trecho("Infarto: Se o socorro não vem", "1. Ninguém para orientar: 300 mg de AAS, mastigados, uma vez. São 3 comprimidos de 100 mg.\n2. Repouso, sentado."))
+        val infarto = Conferente(trechos, "Pode dar aspirina para quem está tendo infarto?")
+        assertEquals(Conferente.Motivo.CONDICAO, infarto.motivo("São 3 comprimidos de 100 mg. [1]"))
+        listOf("Ninguém para orientar: 300 mg de AAS, mastigados, uma vez. São 3 comprimidos de 100 mg. [1]", "Repouso, sentado. [1]").forEach { assertNull(it, infarto.motivo(it)) }
+        assertNull(Conferente(trechos, "Infarto e não tem ninguém para orientar, dou aspirina?").motivo("São 3 comprimidos de 100 mg. [1]"))
+    }
+
     @Test fun cortaOConselhoVirado() {
         corta(Conferente.Motivo.SENTIDO, "Use torniquete. [2]")
         corta(Conferente.Motivo.SENTIDO, "Ponha álcool no local. [2]")

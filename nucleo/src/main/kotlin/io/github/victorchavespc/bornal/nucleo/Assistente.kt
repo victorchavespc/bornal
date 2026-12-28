@@ -20,7 +20,8 @@ enum class Alcance {
 }
 
 /**
- * Uma IA que o Bornal oferece. [celular]: a memória, em GB, do menor celular em que ela cabe com folga. [acertos]: de cada 100 perguntas da avaliação.
+ * Uma IA que o Bornal oferece. [celular]: a memória, em GB, do menor celular em que ela cabe com folga. [acertos]: em cada 100 perguntas de conversa da avaliação,
+ * arredondado para baixo de 5 em 5; o Actions reprova se a medida der menos.
  * [recomendavel]: o app a sugere sozinho a quem tem essa memória; as outras ficam para quem quiser escolher.
  */
 class IaDoLeque(
@@ -48,15 +49,21 @@ object ModelosDeIa {
         2_481_831_936, "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
     )
     val LFM3 = pacote(
-        "lfm3-1b7", "LFM3 1.7B", "LFM3-1.7B-LiteRT", "4259fd739afe155dc5d1d8397e5159ed7625361d", "LFM3-1.7B_mixed_int4_ekv4096.litertlm",
+        "liquid-lfm3", "LFM3 1.7B", "LFM3-1.7B-LiteRT", "4259fd739afe155dc5d1d8397e5159ed7625361d", "LFM3-1.7B_mixed_int4_ekv4096.litertlm",
         1_441_693_696, "662dd1c3d844081ccfaaac8ee26daf477788f08aedbc7588d52465296064de64",
+    )
+
+    val G12B = pacote(
+        "gemma-4-12b", "Gemma 4 12B", "gemma-4-12B-it-litert-lm", "605165c0f60f56592983fdf2a4a46af608ff37a0", "gemma-4-12B-it.litertlm",
+        6_883_278_368, "58fd31b778ca2c21c80d634fb34fc5a89d11d563a38dfd3cbf1b40dbf252a8b6",
     )
 
     /** Da mais leve à mais forte. */
     val LEQUE = listOf(
         IaDoLeque(LFM3, Alcance.CONVERSA, 4, 0, soNoProcessador = true),
-        IaDoLeque(E2B, Alcance.GUIAS, 6, 88, leFotos = true),
-        IaDoLeque(E4B, Alcance.TUDO, 12, 92, leFotos = true),
+        IaDoLeque(E2B, Alcance.GUIAS, 6, 85, leFotos = true),
+        IaDoLeque(E4B, Alcance.TUDO, 12, 90, leFotos = true),
+        IaDoLeque(G12B, Alcance.TUDO, 16, 0, leFotos = true, recomendavel = false),
     )
     val TODOS = LEQUE.map { it.pacote }
     fun doLeque(pacote: String?): IaDoLeque? = LEQUE.firstOrNull { it.pacote.id == pacote }

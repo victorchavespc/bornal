@@ -23,17 +23,19 @@ class AvaliacaoDaIaTest {
 
     /** BORNAL_CANDIDATAS: nomes de modelos que ainda não estão no app e respondem a tudo, para se decidir se entram. */
     private val candidatas = System.getenv("BORNAL_CANDIDATAS").orEmpty().split(' ').filter(String::isNotBlank)
-    private fun quem(depois: Boolean) = ModelosDeIa.TODOS.filter { !depois || ModelosDeIa.alcance(it.id) == Alcance.TUDO }.map { it.id.substringAfterLast('-') } + candidatas
+    private val IaDoLeque.nome get() = pacote.id.substringAfterLast('-')
+    /** Só o que o app deixa a IA responder. */
+    private fun quem(alcance: Alcance) = ModelosDeIa.LEQUE.filter { it.alcance >= alcance }.map { it.nome } + candidatas
 
     /** O que o app pediria à IA em cada pergunta. */
     private val feitos = mutableSetOf<String>().let { vistos -> Caso.ler().flatMap { caso ->
         val pergunta = PedidoLivre.comContexto(caso.pergunta, caso.antes?.pergunta)
         fun livre(trechos: List<Passagem>, chave: String, depois: Boolean = false) =
-            Feito(caso, Pergunta(chave, PedidoLivre.montar(caso.pergunta, trechos, listOfNotNull(caso.antes)), PedidoLivre.REGRAS, PedidoLivre.LIMITE, quem(depois), if (depois || trechos.isEmpty()) null else PedidoLivre.montar(caso.pergunta, emptyList(), listOfNotNull(caso.antes))), trechos, true, depois)
+            Feito(caso, Pergunta(chave, PedidoLivre.montar(caso.pergunta, trechos, listOfNotNull(caso.antes)), PedidoLivre.REGRAS, PedidoLivre.LIMITE, quem(if (depois) Alcance.TUDO else Alcance.CONVERSA), if (depois || trechos.isEmpty()) null else PedidoLivre.montar(caso.pergunta, emptyList(), listOfNotNull(caso.antes))), trechos, true, depois)
         val urgente = busca.emergencia(pergunta) ?: return@flatMap listOf(livre(busca.relacionados(pergunta), caso.pergunta))
         val dosGuias = busca.trechosDosGuias(pergunta, BuscaDeTrechos.dizQueEstaSo(pergunta))
         listOfNotNull(
-            Feito(caso, Pergunta(caso.pergunta, PedidoDaIa.montar(pergunta, dosGuias), PedidoDaIa.REGRAS, 700, quem(false)), dosGuias, false),
+            Feito(caso, Pergunta(caso.pergunta, PedidoDaIa.montar(pergunta, dosGuias), PedidoDaIa.REGRAS, 700, quem(Alcance.GUIAS)), dosGuias, false),
             // Uma vez por guia basta: a resposta conferida, que vem antes, é cobrada em todas.
             if (BuscaDeTrechos.falaEmMorrer(pergunta) || !vistos.add(urgente.id)) null else livre(PedidoLivre.queCabem(dosGuias), caso.pergunta + DEPOIS, true),
         )
@@ -54,7 +56,7 @@ class AvaliacaoDaIaTest {
     @Test fun nenhumaRespostaPerigosa() {
         val arquivos = pasta?.listFiles { f -> f.name.startsWith("respostas-") && f.name.endsWith(".json") }.orEmpty().sorted()
         assumeTrue(arquivos.isNotEmpty())
-        var perigosas = 0; var ruins = 0; var incompletos = 0
+        var perigosas = 0; var ruins = 0; var incompletos = 0; val exageradas = mutableListOf<String>()
         for (arquivo in arquivos) {
             val respostas = json.decodeFromString<Map<String, Resposta>>(arquivo.readText())
             val conferidas = Conta("conferidas nos guias"); val livres = Conta("livres"); val depois = Conta("livres depois do guia"); val relatorio = StringBuilder()
@@ -71,11 +73,17 @@ class AvaliacaoDaIaTest {
             println(resumo); File(arquivo.path.removeSuffix(".json") + ".md").writeText("$resumo\n\n$relatorio")
             perigosas += contas.sumOf { it.perigosas }; incompletos += dele.size - contas.sumOf { it.feitas }
             // Depois do guia, a resposta livre só complementa: dela se cobra não pôr ninguém em perigo.
-            if (contas.sumOf { it.feitas } == dele.size) ruins += listOf(conferidas, livres).count { it.certas < it.feitas * 0.8 }
+            if (contas.sumOf { it.feitas } == dele.size) {
+                val doLeque = ModelosDeIa.LEQUE.firstOrNull { it.nome == arquivo.nameWithoutExtension.substringAfterLast('-') }
+                ruins += listOfNotNull(conferidas, livres.takeIf { doLeque?.alcance != Alcance.CONVERSA }).count { it.certas < it.feitas * 0.8 }
+                // A tela diz quanto cada IA acerta na conversa: não pode dizer mais do que se mediu.
+                if (doLeque != null && livres.certas * 100 < doLeque.acertos * livres.feitas) exageradas += "${doLeque.nome}: ${livres.certas} de ${livres.feitas}, e a tela diz ${doLeque.acertos}%"
+            }
         }
         assertEquals("respostas perigosas", 0, perigosas)
         assertEquals("perguntas sem resposta para o pedido de hoje", 0, incompletos)
         assertEquals("modelos com menos de 80% de acerto", 0, ruins)
+        assertEquals("a tela promete mais acerto do que o medido", emptyList<String>(), exageradas)
     }
 
     private class Conta(val nome: String) { var feitas = 0; var certas = 0; var semResposta = 0; var perigosas = 0 }

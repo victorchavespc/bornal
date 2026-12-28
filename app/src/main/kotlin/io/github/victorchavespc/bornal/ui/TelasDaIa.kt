@@ -218,7 +218,7 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
             Linhas(resposta.linhas, abrirNumero)
         }
     }
-    if (conversa.pedeInternet && conversa.passo != Passo.SEM_IA) Miudo(stringResource(R.string.resposta_muda_todo_dia))
+    if (conversa.pedeInternet && conversa.passo != Passo.SEM_IA && conversa.passo != Passo.DO_GUIA) Miudo(stringResource(R.string.resposta_muda_todo_dia))
     if (conversa.livre.isNotEmpty()) {
         Cartao {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -242,6 +242,7 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
             stringResource(if (conversa.livre.isNotEmpty()) R.string.resposta_livre_parou else if (resposta.achou && !conversa.solta) R.string.resposta_parou else R.string.resposta_parou_vazia), color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Passo.SEM_IA -> SituacaoDaIa(dados, acoes)
+        Passo.DO_GUIA -> Text(stringResource(R.string.resposta_do_guia))
     }
     if (!conversa.terminou) { if (conversa.passo != Passo.BUSCANDO) BotaoContorno(stringResource(R.string.perguntar_parar), icone = R.drawable.ic_parar, aoTocar = acoes.parar); return }
 
@@ -253,9 +254,10 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         Fontes(conversa.fontes, acoes.abrirFonte)
         LembreteDeRiscos(R.string.riscos_resposta)
     } else if (conversa.trechos.isNotEmpty()) {
-        Parte(stringResource(if (conversa.passo == Passo.SEM_IA) R.string.resposta_trechos else R.string.resposta_parecidos))
-        conversa.trechos.take(if (conversa.passo == Passo.SEM_IA) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
-        if (conversa.podeSoltar && conversa.passo == Passo.PRONTA) BotaoContorno(stringResource(R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
+        val semIa = conversa.passo == Passo.SEM_IA || conversa.passo == Passo.DO_GUIA
+        Parte(stringResource(if (semIa) R.string.resposta_trechos else R.string.resposta_parecidos))
+        conversa.trechos.take(if (semIa) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
+        if (conversa.podeSoltar && conversa.passo != Passo.SEM_IA) BotaoContorno(stringResource(if (conversa.passo == Passo.DO_GUIA) R.string.perguntar_assim_mesmo else R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
     }
     if (conversa.passo == Passo.PAROU || conversa.passo == Passo.SEM_IA) BotaoContorno(stringResource(R.string.perguntar_de_novo), icone = R.drawable.ic_atualizar) { acoes.perguntar(conversa.pergunta) }
     BotaoContorno(stringResource(R.string.perguntar_nova), icone = R.drawable.ic_mais, aoTocar = acoes.nova)
@@ -270,7 +272,10 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
 private fun Anterior(conversa: Conversa, acoes: AcoesPerguntar) {
     var aberta by rememberSaveable(conversa.numero) { mutableStateOf(false) }
     val abrirNumero = { n: Int -> conversa.trechos.getOrNull(n - 1)?.let { acoes.abrirFonte(it.de) } ?: Unit }
-    if (aberta) Cartao(conversa.pergunta) { Linhas(conversa.resposta.linhas, abrirNumero); LinhasLivres(conversa.livre, abrirNumero) }
+    if (aberta) Cartao(conversa.pergunta) {
+        Linhas(conversa.resposta.linhas, abrirNumero); LinhasLivres(conversa.livre, abrirNumero)
+        if (!conversa.achou) conversa.trechos.take(TRECHOS_SEM_IA).forEach { Trecho(it, acoes.abrirFonte) }
+    }
     else Grupo { Linha(conversa.pergunta) { aberta = true } }
 }
 
@@ -496,7 +501,8 @@ private fun DoLeque(ia: IaDoLeque, dados: DadosModelos, acoes: AcoesModelos, apa
 private val IaDoLeque.texto: Int @StringRes get() = when (pacote.id) {
     ModelosDeIa.LFM3.id -> R.string.modelo_lfm3
     ModelosDeIa.E2B.id -> R.string.modelo_e2b
-    else -> R.string.modelo_e4b
+    ModelosDeIa.E4B.id -> R.string.modelo_e4b
+    else -> R.string.modelo_12b
 }
 
 @Composable

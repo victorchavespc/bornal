@@ -61,6 +61,8 @@ class Ia(
 ) {
     private val _estado = MutableStateFlow<EstadoDaIa>(EstadoDaIa.Desligada)
     val estado: StateFlow<EstadoDaIa> = _estado
+    /** Já se sabe antes de ele ligar. */
+    val emUso: Modelo? get() = modelos.naPasta.value?.emUso
 
     private val uso = Mutex()
     private var cerebro: Cerebro? = null

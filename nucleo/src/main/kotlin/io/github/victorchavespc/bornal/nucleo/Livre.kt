@@ -40,6 +40,12 @@ object PedidoLivre {
         append("PERGUNTA: ").append(pergunta.trim().replace(Regex("\\s+"), " ").take(500))
     }
 
+    /** Com um guia vizinho do assunto na mão, o modelo às vezes só diz que ele não fala disso. Aí se pergunta de novo sem os trechos, e ele responde com o que sabe. */
+    fun recusou(escrito: String): Boolean = escrito.trim().length <= MAIOR_RECUSA && Regex(RECUSA).containsMatchIn(escrito.semAcento())
+    const val MAIOR_RECUSA = 320
+    /** Vale também para scripts/ia/responder.py: só use o que Java e Python leem igual. */
+    const val RECUSA = "\\bnao (tenho|encontrei|achei|ha|possuo|trazem?|falam?|dizem?|mencionam?|explicam?) [^.\\n]{0,90}\\b(informac[a-z]+|trechos?|textos?|guias?|dados)\\b|\\b(trechos?|textos?|guias?|dados) [^.\\n]{0,60}\\bnao (trazem?|falam?|dizem?|mencionam?|tem|explicam?|informam?)\\b"
+
     private fun resumir(resposta: String) = resposta.trim().replace(Regex("\\s*\\n\\s*"), " ").let { if (it.length <= 700) it else it.take(400).substringBeforeLast(' ') + " … " + it.takeLast(300).substringAfter(' ') }
 
     /** "E se for criança?" sozinha não diz do que se fala: a busca e a emergência olham também a pergunta anterior. */

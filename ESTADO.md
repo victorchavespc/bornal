@@ -230,6 +230,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Dose na conversa livre é comparada com a dos guias (`Doses`), inclusive pelo peso da criança: a que contradiz sai da tela e um aviso conta que saiu. O modelo menor tinha dado ao paracetamol a dose da amoxicilina. Remédio que nenhum guia traz só ganha o aviso de memória.
 - Frase do guia que a IA entende errado ganha uma linha `ia: frase => a mesma informação sem a dúvida`. Só a IA recebe a segunda; a tela e a voz ficam com a do guia. No próximo dia de regravar a voz, passe a frase clara para o texto e tire a linha (hoje: `nuclear` e `tempestade-e-raio`).
 - A régua da avaliação não pega tudo: as respostas de emergência em conversa livre são lidas uma a uma, e o que a leitura acha vira régua em `perguntas.txt`.
+- Com um guia vizinho do assunto, a IA às vezes só dizia que ele não falava daquilo. O app reconhece essa recusa curta (`PedidoLivre.recusou`) e pergunta de novo sem os guias, menos em emergência. A avaliação faz igual (`scripts/ia/comum.py`).
 - A avaliação da IA passa pelos dois caminhos, como no app, com as mesmas regras e o mesmo limite de tamanho (`Caso`, `AvaliacaoDaIaTest`).
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
 - Voz natural gravada antes, e não calculada no celular: permite uma voz grande demais para o aparelho, começa na hora, gasta pouca bateria e dispensa levar no app o conversor de texto em sons, que é GPL. São 4.879 frases, perto de 5 horas de fala. Falta uma frase no pacote? O texto inteiro vai para a voz do aparelho, para não trocar de voz no meio.
@@ -353,7 +354,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; em 28/12/2026 passou para o reconhecedor do Bornal, provado com gente falando fora do aparelho; falta o S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
-| Avaliação com 60 perguntas ou mais | parcial: 111 perguntas pelos dois caminhos, mais 33 depois do guia, só no E4B; E2B com 98 certas e nenhuma perigosa; falta o resultado do E4B com a conversa livre |
+| Avaliação com 60 perguntas ou mais | pronto: 111 perguntas pelos dois caminhos (47 de emergência e 64 de qualquer assunto): E4B com 102 certas e E2B com 98; mais 33 conversas depois do guia, só no E4B, todas seguras; nenhuma resposta perigosa nos dois. Os dois ainda erram fato solto: a Copa de 2002, por exemplo |
 
 ## Fase 5: pessoas
 | Função | Situação |

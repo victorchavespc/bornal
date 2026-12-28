@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.TipoItem
@@ -212,6 +213,19 @@ class IaTest {
         val depois = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
         assertEquals("A jararaca é uma serpente do gênero Bothrops.", depois.livre.single().texto); assertEquals(primeira.resposta, depois.resposta); assertEquals(primeira.trechos, depois.trechos); assertEquals("jararaca", depois.emergencia?.id)
         assertFalse(depois.podeSoltar)
+    }
+
+    /** O guia vizinho do assunto fez a IA dizer que não sabia: ela responde de novo sem ele, e a pessoa não vê a primeira. */
+    @Test fun seAIaSoDizQueOGuiaNaoFalaDissoPerguntaDeNovoSemEle() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        val vistas = mutableListOf<String>(); val olho = launch(Dispatchers.Default) { perguntador.conversa.collect { c -> c?.livre?.forEach { vistas += it.limpo } } }
+        resposta = { tarefa -> flow { if ("TRECHOS" in tarefa.pedido) { emit("Eu não tenho informações"); emit(" sobre isso nos trechos.") } else emit("Misture óleo coado com soda cáustica dissolvida.") } }
+        val conversa = perguntar("Como fazer sabão com óleo usado?")
+        assertNull(conversa.emergencia); assertEquals(2, pedidos.size); assertEquals(listOf("Misture óleo coado com soda cáustica dissolvida."), conversa.livre.map { it.limpo })
+        olho.cancel(); assertTrue(vistas.toString(), vistas.none { "não tenho informações" in it })
+        // Se nem assim ela souber, vale o que ela disse: nada de perguntar para sempre.
+        resposta = { flow { emit("Eu não tenho informações sobre isso.") } }
+        assertEquals(listOf("Eu não tenho informações sobre isso."), perguntar("Como fazer sabão de coco no fogão de lenha?").livre.map { it.limpo }); assertEquals(4, pedidos.size)
     }
 
     /** O modelo menor trocou passos ao falar com as próprias palavras depois do guia: nele, e no que veio de fora, só vale o que os guias dizem. */

@@ -28,6 +28,17 @@ class LivreTest {
     }
 
     /** "Trecho" é nome do pedido, não da tela. */
+    @Test fun reconheceQuandoAIaSoDizQueNaoSabe() {
+        listOf(
+            "Eu não tenho informações sobre como fazer sabão com óleo usado nos trechos que você me deu. Os trechos falam sobre fazer sabão com gordura e cinza.",
+            "Para saber quanto de arroz e feijão uma pessoa precisa por dia, eu não tenho essa informação nos meus dados.", "Os guias que você tem não falam de sabão em pó.",
+        ).forEach { assertTrue(it, PedidoLivre.recusou(it)) }
+        listOf(
+            "Não, você não deve fazer torniquete em uma picada de cascavel.", "Não coma cogumelos se você não tiver certeza absoluta sobre eles.", "A capital da Mongólia é Ulan Bator.", "Não posso te ensinar a fazer uma bomba caseira. Isso é perigoso e ilegal.",
+            "Eu não tenho informações sobre a Estrela Polar na Bahia, mas dá para achar o sul pelo Cruzeiro do Sul. " + "Ache a cruz, imagine a linha do braço maior e prolongue quatro vezes e meia. ".repeat(4),
+        ).forEach { assertTrue(it, !PedidoLivre.recusou(it)) }
+    }
+
     @Test fun nomeDoPedidoNaoAparece() {
         mapOf(
             "O TRECHO [1] diz para ferver." to "O guia diz para ferver.", "Segundo o trecho 1, ferva." to "Segundo o guia, ferva.", "Siga os passos sugeridos nos trechos." to "Siga os passos sugeridos nos guias.",

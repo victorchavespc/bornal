@@ -3,10 +3,12 @@
 import json, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comum import do_modelo, respondida
+
 dados = json.loads(Path(sys.argv[1]).read_text())
 feitas = json.loads(Path(sys.argv[2]).read_text()) if Path(sys.argv[2]).exists() else {}
-modelo = Path(sys.argv[2]).stem.rsplit("-", 1)[-1]
-dele = [c for c in dados["casos"] if modelo in c["so"]]
-falta = [c["chave"] for c in dele if not (r := feitas.get(c["chave"])) or r["pedido"] != c["pedido"] or r["regras"] != c["regras"]]
+dele = do_modelo(dados, sys.argv[2])
+falta = [c["chave"] for c in dele if not respondida(dados, c, feitas.get(c["chave"]))]
 print(f"{len(falta)} de {len(dele)} perguntas a fazer")
 sys.exit(0 if falta else 1)

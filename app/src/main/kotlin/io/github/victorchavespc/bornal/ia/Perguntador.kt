@@ -159,10 +159,17 @@ class Perguntador(
         }
         mudar { it.copy(passo = Passo.PENSANDO) }
         val levados = PedidoLivre.queCabem(trechos)
-        val aoVivo = LivreAoVivo(LeitorLivre(levados, pergunta, busca.doses))
         val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }.filter(String::isNotEmpty)).joinToString("\n")) }
-        ia.responder(Tarefa(PedidoLivre.REGRAS, PedidoLivre.montar(feita, levados, ditos), limite = PedidoLivre.LIMITE)).collect { pedaco -> aoVivo.juntar(pedaco).let { linhas -> mudar { it.copy(livre = linhas) } } }
-        mudar { it.copy(livre = aoVivo.terminar(), passo = Passo.PRONTA) }
+        /** Nulo se a IA só disse que os trechos não falam do assunto, o que nem chega à tela. */
+        suspend fun conversar(com: List<Passagem>, aceitaRecusa: Boolean): List<LinhaLivre>? {
+            val aoVivo = LivreAoVivo(LeitorLivre(com, pergunta, busca.doses)); val escrito = StringBuilder()
+            fun recusou() = !aceitaRecusa && PedidoLivre.recusou(escrito.toString())
+            ia.responder(Tarefa(PedidoLivre.REGRAS, PedidoLivre.montar(feita, com, ditos), limite = PedidoLivre.LIMITE)).collect { pedaco -> escrito.append(pedaco); aoVivo.juntar(pedaco).let { linhas -> if (!recusou()) mudar { it.copy(livre = linhas) } } }
+            return if (recusou()) null else aoVivo.terminar()
+        }
+        // Depois do guia de emergência não se pergunta de novo sem ele: ali a memória sozinha é arriscada.
+        val linhas = conversar(levados, aceitaRecusa = levados.isEmpty() || jaNaTela.isNotEmpty()) ?: run { mudar { it.copy(livre = emptyList()) }; conversar(emptyList(), aceitaRecusa = true) }
+        mudar { it.copy(livre = linhas.orEmpty(), passo = Passo.PRONTA) }
     }
 
     private suspend fun daBiblioteca(busca: BuscaDeTrechos, pergunta: String, espaco: Int): List<Passagem> = withTimeoutOrNull(PRAZO_DA_BUSCA) {

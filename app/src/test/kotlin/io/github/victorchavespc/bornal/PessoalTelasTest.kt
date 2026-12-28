@@ -64,7 +64,7 @@ import io.github.victorchavespc.bornal.ui.ENDERECO_DO_PERFIL
 import io.github.victorchavespc.bornal.ui.Ferramenta
 import io.github.victorchavespc.bornal.ui.LembreteDeRiscos
 import io.github.victorchavespc.bornal.ui.LocalAbrirRiscos
-import io.github.victorchavespc.bornal.ui.NaturalNaTela
+import io.github.victorchavespc.bornal.ui.PacoteNaTela
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.Tela
 import io.github.victorchavespc.bornal.ui.TelaAceite
@@ -252,12 +252,12 @@ class PessoalTelasTest {
         val pacote = Pacote("ia/voz-natural", "Voz natural", TipoItem.IA, "1", "https://exemplo/voz", 41_000_000, VozGravada.CAMINHO)
         val vozes = listOf(VozDoAparelho("s", "Samsung", "a"))
         var baixou = false; var usou = false; var apagou = false
-        var dados by mutableStateOf(DadosVoz(vozes, "s|a", natural = NaturalNaTela(pacote, false)))
+        var dados by mutableStateOf(DadosVoz(vozes, "s|a", natural = PacoteNaTela(pacote, false)))
         mostrar { TelaVoz(dados, AcoesVoz(baixar = { baixou = true }, usarNatural = { usou = true }, apagarNatural = { apagou = true })) }
         fotografar("voz-natural")
         regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertTrue(baixou)
-        dados = dados.copy(natural = NaturalNaTela(pacote, false, cabe = false)); regra.waitForIdle(); aparece("Falta espaço")
-        dados = dados.copy(natural = NaturalNaTela(pacote, true), escolhida = "natural"); regra.waitForIdle()
+        dados = dados.copy(natural = PacoteNaTela(pacote, false, cabe = false)); regra.waitForIdle(); aparece("Falta espaço")
+        dados = dados.copy(natural = PacoteNaTela(pacote, true), escolhida = "natural"); regra.waitForIdle()
         fotografar("voz-natural-em-uso")
         regra.onNodeWithText("Companheira").performScrollTo().performClick(); assertTrue(usou)
         regra.onNodeWithText("Apagar (", substring = true).performScrollTo().performClick(); assertFalse(apagou)
@@ -272,7 +272,7 @@ class PessoalTelasTest {
 
     @Test fun creditosTrazemTodasAsLicencas() {
         val creditos = Credito.ler(asset("licencas/creditos.txt"))
-        assertEquals(27, creditos.size)
+        assertEquals(29, creditos.size)
         creditos.mapNotNull { it.licenca }.forEach { assertTrue(it, asset("licencas/$it.txt").length > 600) }
         mostrar { TelaCreditos(creditos, {}, {}) }
         fotografar("creditos")

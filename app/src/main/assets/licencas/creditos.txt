@@ -83,6 +83,16 @@ licença: litert-lm
 Gemma 4 E4B e E2B, do Google, preparados pela comunidade LiteRT. Licença Apache 2.0. O modelo não vem no app: é baixado só se você pedir.
 licença: apache
 
+# Ditado do Bornal
+Parakeet Ultra, da Moondream, feito a partir do Parakeet TDT 0.6B v3, da NVIDIA. Licença Creative Commons Atribuição 4.0 (CC BY 4.0). Convertido para o formato ONNX e reduzido a 4 bits por mrfakename e Olicorne; o Bornal só juntou as peças em um arquivo. Não vem no app: é baixado só se você pedir.
+https://huggingface.co/moondream/parakeet-ultra
+https://huggingface.co/mrfakename/parakeet-ultra-ONNX
+https://creativecommons.org/licenses/by/4.0/deed.pt-br
+
+# Motor do ditado
+ONNX Runtime, da Microsoft, na versão sem coleta de dados. Licença MIT. A lista traz também as bibliotecas que vêm dentro dela.
+licença: onnxruntime
+
 # Voz do Bornal
 Voz original, criada por computador para o Bornal com o VoxCPM2, da OpenBMB. Licença Apache 2.0. Não é a voz de nenhuma pessoa.
 https://huggingface.co/openbmb/VoxCPM2

@@ -108,15 +108,16 @@ object Kit {
     )
 
     /** [mapas]: o que falta dos mapas escolhidos, sempre junto. Vêm logo depois da enciclopédia de medicina: onde há água, hospital e caminho vale mais que o resto.
-     * [voz]: a primeira, por ser pequena e servir a todos os guias. */
-    fun montar(disponiveis: List<Pacote>, espaco: Long, mapas: List<Pacote> = emptyList(), voz: Pacote? = null): List<Pacote> {
+     * [voz]: a primeira, por ser pequena e servir a todos os guias. [ditado]: só onde ocupa pouco, porque livro e mapa vêm antes. */
+    fun montar(disponiveis: List<Pacote>, espaco: Long, mapas: List<Pacote> = emptyList(), voz: Pacote? = null, ditado: Pacote? = null): List<Pacote> {
         val porId = disponiveis.groupBy { it.id }.mapValues { (_, versoes) -> versoes.maxBy { it.versao } }
         var resta = espaco
         fun escolher(versoes: List<String>) = listOfNotNull(versoes.mapNotNull(porId::get).firstOrNull { it.tamanho <= resta }?.also { resta -= it.tamanho })
         val fala = listOfNotNull(voz?.takeIf { it.tamanho <= resta }?.also { resta -= it.tamanho })
         val primeiro = escolher(PRIORIDADE.first())
         val cabem = mapas.takeIf { todos -> todos.sumOf { it.tamanho } <= resta }.orEmpty().also { todos -> resta -= todos.sumOf { it.tamanho } }
-        return fala + primeiro + cabem + PRIORIDADE.drop(1).flatMap(::escolher)
+        val escrita = listOfNotNull(ditado?.takeIf { it.tamanho * 8 <= espaco && it.tamanho <= resta }?.also { resta -= it.tamanho })
+        return fala + primeiro + cabem + escrita + PRIORIDADE.drop(1).flatMap(::escolher)
     }
 }
 

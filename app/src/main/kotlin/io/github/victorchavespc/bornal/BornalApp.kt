@@ -49,6 +49,7 @@ import io.github.victorchavespc.bornal.pessoas.PedidoPorRadio
 import io.github.victorchavespc.bornal.pessoas.RadioBluetooth
 import io.github.victorchavespc.bornal.socorro.SessaoRcp
 import io.github.victorchavespc.bornal.som.Fala
+import io.github.victorchavespc.bornal.som.OuvidoDoBornal
 import io.github.victorchavespc.bornal.som.VozNatural
 import io.github.victorchavespc.bornal.ui.Prontos
 import kotlinx.coroutines.CoroutineScope
@@ -116,6 +117,7 @@ class Servicos(app: Application) {
     val farol by lazy { Farol(app, escopo, ajustes, presenca, armazenamento, { guias.value }, biblioteca, cofre) }
     val visita by lazy { Visita(app, escopo, armazenamento, presenca, atualizador) }
     val vozNatural by lazy { VozNatural(armazenamento, escopo) }
+    val ouvido by lazy { OuvidoDoBornal(armazenamento, escopo) }
     val fala by lazy { Fala(app, ajustes, escopo, vozNatural.estado) }
     val rcp by lazy { SessaoRcp(app, escopo, presenca) }
     val sensores by lazy { Sensores(app) }

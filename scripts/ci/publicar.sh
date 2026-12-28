@@ -52,6 +52,7 @@ aviso "Conferindo o APK"
 "$SDK/build-tools/37.0.0/apksigner" verify --print-certs "$APK" | tee "$temp/certificado"
 grep -qi "SHA-256 digest: $(cat gradle/certificado-sha256.txt)" "$temp/certificado" || falha "O APK não foi assinado com a chave definitiva"
 "$SDK/build-tools/37.0.0/aapt2" dump badging "$APK" | grep "^package: name='io.github.victorchavespc.bornal' versionCode='$CODIGO' versionName='$NOME'" || falha "Pacote ou versão errados no APK"
+if unzip -p "$APK" 'classes*.dex' | grep -aqiE 'onnxruntime/telemetry|TelemetryInitializer|firebase/analytics'; then falha "O APK leva coleta de dados de terceiros"; fi
 if unzip -l "$APK" | grep -q 'lib/x86'; then falha "O APK final não pode levar código só de emulador"; fi
 
 python3 - "$APK" "$CODIGO" "$NOME" "$REPO" >"$temp/versao.json" <<'PY'

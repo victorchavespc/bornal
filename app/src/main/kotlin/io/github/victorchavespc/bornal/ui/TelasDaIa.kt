@@ -96,6 +96,8 @@ enum class EstadoDoMicrofone(@param:StringRes val aviso: Int) {
 data class DadosPerguntar(
     val ia: EstadoDaIa, val conversa: Conversa? = null, val recomendado: Pacote = ModelosDeIa.E4B, val baixa: Baixa? = null, val soWifi: Boolean = true,
     val texto: String = "", val microfone: EstadoDoMicrofone? = null, val lendo: Boolean? = null, @param:StringRes val avisoDaVoz: Int? = null, val forca: () -> Float = { 0f },
+    /** O ditado do Bornal, enquanto não está no celular. */
+    val ditado: PacoteNaTela? = null,
 )
 
 class AcoesPerguntar(
@@ -126,6 +128,8 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
     Capa(stringResource(R.string.perguntar_capa), stringResource(R.string.perguntar_explica), R.drawable.gravura_lampiao, Papel.FLOR) {}
     LembreteDeRiscos(R.string.riscos_resposta, alerta = true)
     SituacaoDaIa(dados, acoes)
+    // Quem ainda vai baixar a IA vê uma oferta de cada vez.
+    dados.ditado?.takeIf { dados.ia != EstadoDaIa.SemModelo || it.baixa != null }?.let { OfertaDeDitado(it, acoes.baixas) { acoes.baixar(it.pacote) } }
     Parte(stringResource(R.string.perguntar_exemplos))
     Grupo { stringArrayResource(R.array.perguntas_de_exemplo).forEach { exemplo -> Linha(exemplo) { acoes.perguntar(exemplo) } } }
     Parte(stringResource(R.string.perguntar_mais))
@@ -329,19 +333,19 @@ fun TelaHistorico(perguntas: List<Guardado<PerguntaFeita>>?, aoVoltar: () -> Uni
 data class DadosModelos(
     val naPasta: List<Modelo>, val emUso: Modelo?, val memoria: Long, val recomendado: Pacote, val livre: Long, val ia: EstadoDaIa, val fila: List<Baixa> = emptyList(), val soWifi: Boolean = true,
     val trazendo: Float? = null, @param:StringRes val erro: Int? = null, val medindo: Boolean = false, val medida: Medida? = null, val medicaoFalhou: Boolean = false, val semPlaca: Boolean = false,
-    /** Quem escreve o que a pessoa fala: a IA ou o aparelho. Nulo quando não há escolha. */
-    val ditadoPelaIa: Boolean? = null,
+    val ditado: PacoteNaTela? = null,
 )
 
 class AcoesModelos(
     val voltar: () -> Unit = {}, val baixar: (Pacote) -> Unit = {}, val usar: (Modelo) -> Unit = {}, val apagar: (Modelo) -> Unit = {}, val trazer: () -> Unit = {}, val medir: () -> Unit = {},
-    val tentarPlaca: () -> Unit = {}, val ditarPelaIa: (Boolean) -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca(),
+    val tentarPlaca: () -> Unit = {}, val apagarDitado: () -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca(),
 )
 
 @Composable
 fun TelaModelos(dados: DadosModelos, acoes: AcoesModelos) = Tela(titulo = stringResource(R.string.modelos_titulo), aoVoltar = acoes.voltar) {
     val contexto = LocalContext.current
     var apagando by remember { mutableStateOf<Modelo?>(null) }
+    var apagandoDitado by remember { mutableStateOf(false) }
     Text(stringResource(R.string.modelos_memoria, contexto.tamanhoLegivel(dados.memoria), dados.recomendado.nome))
     if (ModelosDeIa.apertado(dados.memoria)) Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.modelos_apertado)) }
     ModelosDeIa.TODOS.sortedByDescending { it.id == dados.recomendado.id }.forEach { pacote ->
@@ -378,9 +382,25 @@ fun TelaModelos(dados: DadosModelos, acoes: AcoesModelos) = Tela(titulo = string
         }
         if (dados.semPlaca) BotaoContorno(stringResource(R.string.modo_tentar_placa), icone = R.drawable.ic_atualizar, aoTocar = acoes.tentarPlaca)
     }
-    dados.ditadoPelaIa?.let { Cartao { Chave(stringResource(R.string.ditado_pela_ia), stringResource(R.string.ditado_pela_ia_texto), it, acoes.ditarPelaIa) } }
+    dados.ditado?.let { ditado ->
+        Parte(stringResource(R.string.ditado_titulo))
+        if (ditado.guardado) Cartao { Text(stringResource(R.string.ditado_guardado)); BotaoLeve(stringResource(R.string.ditado_apagar, contexto.tamanhoLegivel(ditado.pacote.tamanho)), perigo = true, icone = R.drawable.ic_apagar) { apagandoDitado = true } }
+        else OfertaDeDitado(ditado, acoes.baixas) { acoes.baixar(ditado.pacote) }
+    }
     Miudo(stringResource(R.string.modelos_origem))
     apagando?.let { modelo -> Confirmar(stringResource(R.string.modelo_apagar_confirma, modelo.nome), stringResource(R.string.modelo_apagar), { apagando = null }) { apagando = null; acoes.apagar(modelo) } }
+    if (apagandoDitado) Confirmar(stringResource(R.string.ditado_apagar_pergunta), stringResource(R.string.modelo_apagar), { apagandoDitado = false }) { apagandoDitado = false; acoes.apagarDitado() }
+}
+
+@Composable
+private fun OfertaDeDitado(ditado: PacoteNaTela, baixas: AcoesBiblioteca, baixar: () -> Unit) = when {
+    ditado.baixa != null -> CartaoDeBaixa(ditado.baixa, false, ditado.soWifi, baixas)
+    else -> Cartao(stringResource(R.string.ditado_oferta)) {
+        Text(stringResource(R.string.ditado_texto))
+        val tamanho = LocalContext.current.tamanhoLegivel(ditado.pacote.tamanho)
+        if (ditado.cabe) BotaoCheio(stringResource(R.string.modelo_baixar, tamanho), icone = R.drawable.ic_baixar, aoTocar = baixar)
+        else Text(stringResource(R.string.modelo_sem_espaco, tamanho), color = MaterialTheme.colorScheme.error)
+    }
 }
 
 private const val FOLGA = 300L shl 20

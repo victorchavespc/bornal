@@ -27,6 +27,9 @@ dependencies {
     // Cifra das conversas. O app usa a edição para Android.
     compileOnly(libs.tink)
     testImplementation(libs.tink)
+    // O motor do ditado. O app usa a edição para Android, com as mesmas classes.
+    compileOnly(libs.onnxruntime)
+    testImplementation(libs.onnxruntime)
     testImplementation(libs.junit)
 }
 
@@ -43,6 +46,9 @@ tasks.test {
     inputs.property("zim", providers.environmentVariable("BORNAL_ZIM").orElse(""))
     // Mapas de verdade, para conferir rota e nome de rua: BORNAL_MAPAS aponta uma pasta com ruas.pmtiles, lugares.db e os .rd5.
     inputs.property("mapas", providers.environmentVariable("BORNAL_MAPAS").orElse(""))
+    // O ditado de verdade: BORNAL_DITADO aponta o pacote, e BORNAL_FALAS uma pasta com sons .wav e o que cada um diz em .txt.
+    inputs.property("ditado", providers.environmentVariable("BORNAL_DITADO").orElse(""))
+    inputs.property("falas", providers.environmentVariable("BORNAL_FALAS").orElse(""))
     // A avaliação da IA lê e escreve fora da compilação: com ela ligada, os testes rodam sempre.
     val avaliacao = providers.environmentVariable("BORNAL_AVALIACAO").orElse("")
     inputs.property("avaliacao", avaliacao)

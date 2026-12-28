@@ -900,6 +900,32 @@ class BaixaVoz {
     }
 }
 
+/**
+ * O ditado baixado de verdade abre o motor no Android e ouve. O emulador não tem som: o certo é escrever nada e dizer que não ouviu.
+ * Se o motor não abrisse, o aviso seria outro.
+ */
+@RunWith(AndroidJUnit4::class)
+class BaixaDitado {
+    @Test fun eAbreOMicrofone() = Robo().run {
+        abrir()
+        tocar("Perguntar")
+        tocar("Modelos de IA")
+        ver("Baixe o ditado do Bornal")
+        fotografar("97-ditado-antes")
+        comecarABaixar("Baixar (411", "ditado", "ia", pequeno = true)
+        permitir()
+        verEm("Apagar o ditado", 420_000)
+        fotografar("97-ditado-guardado")
+        voltar()
+        tocarNoIcone("Perguntar por voz")
+        permitir()
+        verEm("Pode falar", 60_000)
+        fotografar("97-ditado-ouvindo")
+        verEm("Não ouvi nada", 180_000)
+        fotografar("97-ditado-silencio")
+    }
+}
+
 /** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
 @RunWith(AndroidJUnit4::class)
 class UsaIa {

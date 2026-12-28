@@ -29,5 +29,7 @@ ASSINATURA*.txt
 saida/
 /avaliacao/
 *.voz
+*.ditado
+*.onnx
 /voz-*/
 /todas.tsv

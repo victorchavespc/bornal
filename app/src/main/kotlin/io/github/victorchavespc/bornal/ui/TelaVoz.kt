@@ -26,11 +26,11 @@ import io.github.victorchavespc.bornal.som.VozNatural
 import io.github.victorchavespc.bornal.som.VozesDoAparelho
 import kotlinx.coroutines.launch
 
-/** A voz gravada do Bornal: baixada ou não, e quanto espaço há para ela. */
-data class NaturalNaTela(val pacote: Pacote, val guardada: Boolean, val baixa: Baixa? = null, val cabe: Boolean = true, val soWifi: Boolean = true)
+/** Um pacote do próprio Bornal, como a voz e o ditado: baixado ou não, e se há espaço para ele. */
+data class PacoteNaTela(val pacote: Pacote, val guardado: Boolean, val baixa: Baixa? = null, val cabe: Boolean = true, val soWifi: Boolean = true)
 
 /** [natural] nula enquanto não há gravação publicada. [vozes] nulas enquanto o aparelho responde. [falando]: o código da voz que está dando a amostra. */
-data class DadosVoz(val vozes: List<VozDoAparelho>?, val escolhida: String?, val falando: String? = null, val ritmo: Ritmo = Ritmo.NORMAL, val natural: NaturalNaTela? = null)
+data class DadosVoz(val vozes: List<VozDoAparelho>?, val escolhida: String?, val falando: String? = null, val ritmo: Ritmo = Ritmo.NORMAL, val natural: PacoteNaTela? = null)
 
 data class AcoesVoz(val voltar: () -> Unit = {}, val escolher: (VozDoAparelho) -> Unit = {}, val mudarRitmo: (Ritmo) -> Unit = {}, val maisVozes: () -> Unit = {},
     val baixar: () -> Unit = {}, val usarNatural: () -> Unit = {}, val apagarNatural: () -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca())
@@ -73,8 +73,8 @@ fun UsarVoz(voltar: () -> Unit) {
     val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
     val soWifi by servicos.ajustes.soWifi.collectAsStateWithLifecycle()
     val livre by produceState(Long.MAX_VALUE, gravada) { value = servicos.armazenamento.livre() }
-    val natural = VozGravada.ATUAL?.let { pacote -> NaturalNaTela(pacote, gravada is VozNatural.Estado.Pronta, fila.firstOrNull { it.pacote.id == pacote.id }, livre > pacote.tamanho * 2, soWifi) }
-    val usando = if (escolhida == null && natural?.guardada == true) NATURAL else emUso?.codigo
+    val natural = VozGravada.ATUAL?.let { pacote -> PacoteNaTela(pacote, gravada is VozNatural.Estado.Pronta, fila.firstOrNull { it.pacote.id == pacote.id }, livre > pacote.tamanho * 2, soWifi) }
+    val usando = if (escolhida == null && natural?.guardado == true) NATURAL else emUso?.codigo
     val avisos = lembrarPedidoDeAvisos()
     TelaVoz(
         DadosVoz(vozes, usando, usando.takeIf { falando }, ritmo, natural),
@@ -96,12 +96,12 @@ fun UsarVoz(voltar: () -> Unit) {
 private const val NATURAL = "natural"
 
 @Composable
-private fun Natural(natural: NaturalNaTela, dados: DadosVoz, acoes: AcoesVoz) {
+private fun Natural(natural: PacoteNaTela, dados: DadosVoz, acoes: AcoesVoz) {
     val contexto = LocalContext.current
     var apagando by rememberSaveable { mutableStateOf(false) }
     Parte(stringResource(R.string.voz_natural))
     when {
-        natural.guardada -> {
+        natural.guardado -> {
             Grupo { LinhaDeTocar(stringResource(R.string.voz_natural_nome), stringResource(if (dados.escolhida == NATURAL) R.string.voz_em_uso else R.string.voz_ouvir), dados.falando == NATURAL, acoes.usarNatural) }
             BotaoLeve(stringResource(R.string.voz_natural_apagar, contexto.tamanhoLegivel(natural.pacote.tamanho)), perigo = true) { apagando = true }
         }

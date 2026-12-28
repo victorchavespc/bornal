@@ -6,8 +6,8 @@ import androidx.core.content.edit
 import io.github.victorchavespc.bornal.ia.RascunhosDaIa
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
+import io.github.victorchavespc.bornal.nucleo.PacotesDoApp
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
-import io.github.victorchavespc.bornal.nucleo.VozGravada
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,7 +31,7 @@ class Limpeza(
     val ultima: StateFlow<UltimaLimpeza?> = _ultima
 
     suspend fun fazer() = withContext(Dispatchers.IO) {
-        val liberado = armazenamento.limpar(ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL) + mapas(), naFila, agora()) + limparRascunhos() + limparAreaInterna()
+        val liberado = armazenamento.limpar(PacotesDoApp.TODOS + mapas(), naFila, agora()) + limparRascunhos() + limparAreaInterna()
         if (liberado == 0L) return@withContext
         Log.i(MARCA, "Limpeza: $liberado bytes de volta")
         val feita = UltimaLimpeza(agora(), liberado)

@@ -46,7 +46,7 @@ class DitadoDaIaTest {
     private inner class Roteiro(vararg partes: Int, private val aoLer: (Int) -> Unit = {}) : FonteDeSom {
         private val plano = partes.flatMap { ms -> List(kotlin.math.abs(ms) / CorteDeFala.QUADRO_MS) { ms > 0 } }
         private var i = 0
-        override fun ler(quadro: ShortArray): Boolean {
+        override suspend fun ler(quadro: ShortArray): Boolean {
             val fala = plano.getOrElse(i) { false }; aoLer(i++)
             for (k in quadro.indices) quadro[k] = if (fala) (6000 * sin(2 * PI * 200 * k / 16_000)).toInt().toShort() else (k % 7 * 5).toShort()
             return true

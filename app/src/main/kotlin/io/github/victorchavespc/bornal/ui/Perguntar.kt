@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -42,14 +43,17 @@ import io.github.victorchavespc.bornal.ia.Medida
 import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
-import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.FalaEscrita
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
+import io.github.victorchavespc.bornal.nucleo.Ouvido
+import io.github.victorchavespc.bornal.nucleo.PacoteDeDitado
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.Tradutor
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Ditado
+import io.github.victorchavespc.bornal.som.DitadoCorrido
 import io.github.victorchavespc.bornal.som.DitadoDaIa
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.som.podeEscutarSemInternet
@@ -85,6 +89,9 @@ private fun ComIa(servicos: Servicos, foto: Boolean = false) = LifecycleStartEff
     onStopOrDispose { servicos.ia.sair() }
 }
 
+/** Quem sabe escrever o que se fala. */
+private enum class Escritor { BORNAL, APARELHO, IA }
+
 /** [estado] nulo com o microfone fechado. */
 private class Microfone(
     val existe: Boolean, val estado: Ditado.Estado?, val pelaIa: Boolean, val forca: () -> Float, @param:StringRes val aviso: Int?,
@@ -94,7 +101,7 @@ private class Microfone(
 private fun Microfone.paraATela() = estado.takeIf { existe }?.let { EstadoDoMicrofone.de(it, pelaIa) } ?: EstadoDoMicrofone.FECHADO.takeIf { existe }
 
 /**
- * A IA do Bornal escreve melhor que o reconhecimento do aparelho, e só ela não perde palavra nas pausas: é a primeira escolha quando está ligada.
+ * O ditado do Bornal, feito só para ouvir, é a primeira escolha. Sem ele, escreve o aparelho. A IA fica por último: de longe ou com barulho, ela troca palavras.
  * [aoTerminar] recebe tudo o que foi dito e se foi a pessoa que encerrou.
  */
 @Composable
@@ -103,17 +110,20 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
     val servicos = contexto.servicos
     val doAparelho = remember { podeEscutarSemInternet(contexto) }
     val ia by servicos.ia.estado.collectAsStateWithLifecycle()
-    var iaFalhou by remember { mutableStateOf(false) }
-    val pelaIa = (ia as? EstadoDaIa.Pronta)?.ouve == true && FalaEscrita.atende(idioma) && !iaFalhou && !(doAparelho && servicos.ajustes.ditadoDoAparelho)
-    if (!doAparelho && !pelaIa) return Microfone(false, null, false, { 0f }, null, {}, {}, {})
-    var usandoIa by remember { mutableStateOf(false) }
+    val pacote by servicos.ouvido.arquivo.collectAsStateWithLifecycle()
+    var falharam by remember(idioma) { mutableStateOf(emptySet<Escritor>()) }
+    // Num idioma que o ditado do Bornal não sabe, é comum o aparelho também não ter: a IA passa na frente.
+    val escritor = (if (Ouvido.atende(idioma)) Escritor.entries else listOf(Escritor.IA, Escritor.APARELHO)).filter {
+        when (it) { Escritor.BORNAL -> pacote.arquivo != null; Escritor.APARELHO -> doAparelho; Escritor.IA -> (ia as? EstadoDaIa.Pronta)?.ouve == true && FalaEscrita.atende(idioma) }
+    }.let { sabem -> sabem.firstOrNull { it !in falharam } ?: sabem.firstOrNull() } ?: return Microfone(false, null, false, { 0f }, null, {}, {}, {})
+    var usando by remember { mutableStateOf(escritor) }
     var estado by remember { mutableStateOf<Ditado.Estado?>(null) }
     val forca = remember { mutableFloatStateOf(0f) }
     var aviso by remember { mutableStateOf<Int?>(null) }
     val ouvir by rememberUpdatedState(aoOuvir); val terminar by rememberUpdatedState(aoTerminar)
     val toque = LocalHapticFeedback.current
     val escopo = rememberCoroutineScope()
-    val (peloAparelho, daIa) = remember {
+    val escritores = remember {
         val ouvinte = object : Ditado.Ouvinte {
             // O tremor curto diz "pode falar" a quem não está olhando a tela. Só na primeira vez: nas pausas o microfone reabre quieto.
             override fun mudou(novo: Ditado.Estado) { if (novo == Ditado.Estado.OUVINDO && estado == Ditado.Estado.PREPARANDO) toque.performHapticFeedback(HapticFeedbackType.Confirm); estado = novo }
@@ -122,22 +132,22 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
             override fun terminou(texto: String, pelaPessoa: Boolean) { estado = null; ouvir(texto); terminar(texto, pelaPessoa) }
             override fun falhou(motivo: Ditado.Motivo) {
                 estado = null
-                // Da próxima vez, quem escreve é o aparelho.
-                if (usandoIa && motivo == Ditado.Motivo.FALHOU) iaFalhou = true
+                // Da próxima vez, tenta com outro.
+                if (motivo != Ditado.Motivo.NAO_OUVI) falharam += usando
                 aviso = when (motivo) { Ditado.Motivo.NAO_OUVI -> R.string.perguntar_nao_ouvi; Ditado.Motivo.SEM_IDIOMA -> R.string.perguntar_sem_idioma; Ditado.Motivo.FALHOU -> R.string.perguntar_voz_falhou }
             }
         }
-        Ditado(contexto, ouvinte) to DitadoDaIa(escopo, ouvinte, servicos.ia::responder)
+        mapOf(Escritor.BORNAL to DitadoCorrido(escopo, ouvinte, servicos.ouvido::escrever), Escritor.APARELHO to Ditado(contexto, ouvinte), Escritor.IA to DitadoDaIa(escopo, ouvinte, servicos.ia::responder))
     }
-    val ditado = if (usandoIa) daIa else peloAparelho
-    val largar = { peloAparelho.desligar(); daIa.desligar(); estado = null }
+    val ditado = escritores.getValue(usando)
+    val largar = { escritores.values.forEach { it.desligar() }; estado = null }
     LifecycleStartEffect(Unit) { onStopOrDispose { largar() } }
     if (estado != null) TelaAcesa()
     var aContinuar by remember { mutableStateOf("") }
-    val comecar = { antes: String -> contexto.servicos.fala.calar(); aviso = null; forca.floatValue = 0f; usandoIa = pelaIa; (if (pelaIa) daIa else peloAparelho).comecar(idioma, antes) }
+    val comecar = { antes: String -> contexto.servicos.fala.calar(); aviso = null; forca.floatValue = 0f; usando = escritor; escritores.getValue(escritor).comecar(idioma, antes) }
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) comecar(aContinuar) }
     return Microfone(
-        true, estado, usandoIa, { forca.floatValue }, aviso,
+        true, estado, usando == Escritor.IA, { forca.floatValue }, aviso,
         alternar = { antes ->
             when {
                 estado != null -> ditado.parar()
@@ -147,6 +157,19 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
         },
         terminar = ditado::parar, largar = largar,
     )
+}
+
+/** O pacote do ditado: se já está no celular, se está vindo e se cabe. */
+@Composable
+private fun lembrarOuvido(): PacoteNaTela {
+    val servicos = LocalContext.current.servicos
+    val achado by servicos.ouvido.arquivo.collectAsStateWithLifecycle()
+    val fila by servicos.downloads.fila.collectAsStateWithLifecycle()
+    val soWifi by servicos.ajustes.soWifi.collectAsStateWithLifecycle()
+    val livre by produceState(Long.MAX_VALUE, achado) { value = servicos.armazenamento.livre() }
+    val pacote = PacoteDeDitado.ATUAL
+    // Enquanto procura, não oferece o que talvez já esteja aqui.
+    return PacoteNaTela(pacote, achado.arquivo != null || !achado.procurou, fila.firstOrNull { it.pacote.id == pacote.id }, livre > pacote.tamanho * 2, soWifi)
 }
 
 internal fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
@@ -173,6 +196,7 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
     var texto by rememberSaveable { mutableStateOf("") }
     var jaLida by rememberSaveable { mutableIntStateOf(0) }
     val avisos = lembrarPedidoDeAvisos()
+    val ouvidoNaTela = lembrarOuvido()
     val perguntar: (String, Boolean) -> Unit = { pergunta, porVoz -> fala.calar(); servicos.perguntador.perguntar(pergunta, porVoz); texto = "" }
     // Quem falou confere o texto antes de enviar. Se tocou em enviar ainda falando, vai assim que a última palavra for escrita.
     var ditado by rememberSaveable { mutableStateOf("") }
@@ -188,7 +212,7 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
     TelaPerguntar(
         DadosPerguntar(
             ia, conversa, servicos.modelos.recomendado, fila.firstOrNull { ModelosDeIa.ehModelo(it.pacote) }, soWifi, texto,
-            microfone.paraATela(), falando.takeIf { voz != Fala.Estado.SEM_VOZ }, microfone.aviso, microfone.forca,
+            microfone.paraATela(), falando.takeIf { voz != Fala.Estado.SEM_VOZ }, microfone.aviso, microfone.forca, ouvidoNaTela.takeIf { !it.guardado },
         ),
         AcoesPerguntar(
             escrever = { microfone.largar(); texto = it },
@@ -232,15 +256,10 @@ private fun UsarModelos(voltar: () -> Unit) {
     if (medindo) TelaAcesa()
     val escolher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) { trazido = uri.toString(); servicos.guardador.trazerModelo(uri.toString()) } }
     val desta = copia?.takeIf { it.chave == trazido }
-    val contexto = LocalContext.current
-    val doAparelho = remember { podeEscutarSemInternet(contexto) }
-    var peloAparelho by remember { mutableStateOf(servicos.ajustes.ditadoDoAparelho || servicos.ajustes.iaSurda) }
-    // Só há escolha quando os dois sabem escrever a fala.
-    val ditadoPelaIa = if (doAparelho && ((ia as? EstadoDaIa.Pronta)?.ouve == true || servicos.ajustes.iaSurda)) !peloAparelho else null
     TelaModelos(
         DadosModelos(
             naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { ModelosDeIa.ehModelo(it.pacote) }, soWifi,
-            desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0, ditadoPelaIa,
+            desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0, lembrarOuvido(),
         ),
         AcoesModelos(
             voltar = voltar, baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, usar = { medida = null; servicos.modelos.escolher(it) },
@@ -252,7 +271,7 @@ private fun UsarModelos(voltar: () -> Unit) {
                 }
             },
             tentarPlaca = { medida = null; servicos.ia.tentarPlaca() },
-            ditarPelaIa = { sim -> peloAparelho = !sim; servicos.ajustes.ditadoDoAparelho = !sim; if (sim && servicos.ajustes.iaSurda) { servicos.ajustes.iaSurda = false; servicos.ia.recomecar() } },
+            apagarDitado = { servicos.escopo.launch { servicos.armazenamento.apagar(PacoteDeDitado.CAMINHO) } },
             baixas = servicos.acoesDeBaixa(),
         ),
     )

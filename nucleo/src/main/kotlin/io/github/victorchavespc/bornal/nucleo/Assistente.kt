@@ -1,6 +1,14 @@
 package io.github.victorchavespc.bornal.nucleo
 
 /** Os modelos de IA que o Bornal conhece e testa. O tamanho e o SHA-256 são conferidos no download. */
+/** Tudo o que o próprio app escolhe e baixa, com endereço e soma fixos: os modelos de IA, a voz e o ditado. */
+object PacotesDoApp {
+    val TODOS: List<Pacote> = ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL) + PacoteDeDitado.ATUAL
+
+    /** O que hoje ocupa o lugar deste pacote: ele mesmo, a versão nova dele ou o que veio substituí-lo. */
+    fun atual(id: String): Pacote? = TODOS.firstOrNull { it.id == id } ?: TODOS.firstOrNull { id in it.substitui }
+}
+
 object ModelosDeIa {
     const val PASTA = "ia"
     const val EXTENSAO = ".litertlm"
@@ -21,13 +29,10 @@ object ModelosDeIa {
     /** Vendido com 6 GB. Abaixo disso o E2B pode não abrir. */
     private const val MEMORIA_DO_E2B = 5L shl 30
 
-    /** O que hoje ocupa o lugar deste modelo: ele mesmo, a versão nova dele ou o que veio substituí-lo. */
-    fun atual(id: String): Pacote? = TODOS.firstOrNull { it.id == id } ?: TODOS.firstOrNull { id in it.substitui }
-
     fun para(memoria: Long): Pacote = if (memoria >= MEMORIA_DO_E4B) E4B else E2B
     fun apertado(memoria: Long) = memoria < MEMORIA_DO_E2B
 
-    /** Na pasta ia/ também mora a voz natural, que não responde perguntas. */
+    /** Na pasta ia/ também moram a voz natural e o ditado, que não respondem perguntas. */
     fun ehModelo(pacote: Pacote): Boolean = pacote.tipo == TipoItem.IA && pacote.caminho.endsWith(EXTENSAO)
 
     /** Todo arquivo .litertlm começa assim. */

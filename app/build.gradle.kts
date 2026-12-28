@@ -222,6 +222,7 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.androidx.work)
     implementation(libs.litertlm)
+    implementation(libs.onnxruntime.android)
     implementation(libs.kotlinx.coroutines.android)
     // No aparelho vale o pacote para Android; nos testes, o de Linux que o nucleo já usa.
     implementation(variantOf(libs.zstd) { artifactType("aar") })
@@ -232,6 +233,7 @@ dependencies {
 
     testImplementation(libs.xz)
     testImplementation(libs.zstd)
+    testImplementation(libs.onnxruntime)
 
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.junit)

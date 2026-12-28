@@ -396,9 +396,18 @@ voz_gravada() {
   testar BaixaVoz
 }
 
+# O mesmo com o ditado: prova o motor de fala no Android, com o app já encolhido pelo R8.
+ditado() {
+  acordar; sumir; adb shell rm -rf $PASTA
+  instalar "$APKS/nova/app.apk"; instalar "$APKS/nova/testes.apk"; liberar
+  adb shell dumpsys deviceidle disable >/dev/null; adb shell svc wifi enable
+  testar BaixaDitado
+}
+
 # Vem primeiro: sem arquivos na pasta nem versão instalada, só o download pode ter trazido o que aparecer nela.
 passo "Download com o app fechado e a tela apagada" segundo_plano
 passo "Voz gravada, baixada da internet" voz_gravada
+passo "Ditado, baixado da internet" ditado
 # Mesmo se falhou: os passos seguintes começam de um aparelho aceso, sem internet e sem o Bornal.
 acordar; adb shell svc wifi disable
 sumir; adb shell rm -rf $PASTA

@@ -18,6 +18,8 @@ zxing = "3.6.0"
 maplibre = "13.8.1"
 webkit = "1.18.0"
 litertlm = "0.21.0"
+# Não suba sem conferir: a 1.32 para Android já traz telemetria da Microsoft embutida. Esta não tem, e scripts/ci/verificar.sh cobra.
+onnxruntime = "1.22.0"
 tink = "1.24.0"
 camera = "1.7.0"
 junit = "4.13.2"
@@ -55,6 +57,8 @@ kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-t
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 litertlm = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
 maplibre = { module = "org.maplibre.gl:android-sdk-opengl", version.ref = "maplibre" }
+onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnxruntime" }
+onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
 roborazzi-compose = { module = "io.github.takahirom.roborazzi:roborazzi-compose", version.ref = "roborazzi" }

@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.StateFlow
 class Ajustes(contexto: Context) {
     private val guardado: SharedPreferences = contexto.getSharedPreferences("ajustes", Context.MODE_PRIVATE)
 
+    init { APOSENTADAS.filter(guardado::contains).takeIf { it.isNotEmpty() }?.let { velhas -> guardado.edit { velhas.forEach(::remove) } } }
+
     private val _atualizarSozinho = MutableStateFlow(guardado.getBoolean("atualizar_sozinho", true))
     val atualizarSozinho: StateFlow<Boolean> = _atualizarSozinho
     fun mudarAtualizarSozinho(ligado: Boolean) {
@@ -61,9 +63,6 @@ class Ajustes(contexto: Context) {
 
     /** O ditado pela IA já derrubou o app neste aparelho: dali em diante, só o reconhecimento do próprio aparelho. */
     var iaSurda by Logico("ia_surda")
-
-    /** A pessoa prefere que o aparelho, e não a IA, escreva o que ela fala. */
-    var ditadoDoAparelho by Logico("ditado_do_aparelho")
 
     /** Idiomas do tradutor, como "de,para". */
     var idiomasDoTradutor by Texto("idiomas_do_tradutor")
@@ -153,6 +152,8 @@ class Ajustes(contexto: Context) {
         /** Sobe quando `riscos.md` muda no que importa, e aí o aceite é pedido de novo. */
         const val RISCOS = 1L
         private const val PDFS_LEMBRADOS = 200
+        /** Preferências que alguma versão já gravou e esta não lê mais: saem na abertura. */
+        val APOSENTADAS = listOf("ditado_do_aparelho")
     }
 
     private inner class Logico(val nome: String) {

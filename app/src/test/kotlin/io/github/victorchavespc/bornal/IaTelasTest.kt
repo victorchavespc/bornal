@@ -4,15 +4,16 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -35,6 +36,7 @@ import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
+import io.github.victorchavespc.bornal.nucleo.PacoteDeDitado
 import io.github.victorchavespc.bornal.nucleo.Passagem
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.RespostaConferida
@@ -51,6 +53,7 @@ import io.github.victorchavespc.bornal.ui.DadosModelos
 import io.github.victorchavespc.bornal.ui.DadosPerguntar
 import io.github.victorchavespc.bornal.ui.DadosTradutor
 import io.github.victorchavespc.bornal.ui.EstadoDoMicrofone
+import io.github.victorchavespc.bornal.ui.PacoteNaTela
 import io.github.victorchavespc.bornal.ui.TelaFoto
 import io.github.victorchavespc.bornal.ui.TelaHistorico
 import io.github.victorchavespc.bornal.ui.TelaModelos
@@ -194,20 +197,34 @@ class IaTelasTest {
 
     @Test fun modelos() {
         val deFora = Modelo("ia/outro.litertlm", "outro.litertlm", 900_000_000, "")
-        var usado = ""; var baixado = ""; var pelaIa = true
+        var usado = ""; var baixado = ""; var apagou = false
         mostrar {
             TelaModelos(
-                DadosModelos(listOf(e4b, deFora), e4b, 11_900_000_000, ModelosDeIa.E4B, 90_000_000_000, pronta, medida = Medida(1.84, 14.2), semPlaca = true, ditadoPelaIa = true),
-                AcoesModelos(usar = { usado = it.caminho }, baixar = { baixado = it.id }, ditarPelaIa = { pelaIa = it }),
+                DadosModelos(listOf(e4b, deFora), e4b, 11_900_000_000, ModelosDeIa.E4B, 90_000_000_000, pronta, medida = Medida(1.84, 14.2), semPlaca = true, ditado = PacoteNaTela(PacoteDeDitado.ATUAL, true)),
+                AcoesModelos(usar = { usado = it.caminho }, baixar = { baixado = it.id }, apagarDitado = { apagou = true }),
             )
         }
         fotografar("modelos")
         aparece("Recomendado para este celular"); aparece("Primeira palavra em 1,8 segundos. Depois, 14,2 palavras por segundo."); aparece("Não passou pelos testes do Bornal"); aparece("Tentar a placa de vídeo de novo")
         regra.onNodeWithText("Usar este", substring = true).performScrollTo().performClick(); assertEquals("ia/outro.litertlm", usado)
         regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertEquals(ModelosDeIa.E2B.id, baixado)
-        regra.onNodeWithText("A IA escreve o que você fala").performScrollTo().performClick(); assertEquals(false, pelaIa)
+        regra.onNodeWithText("Apagar o ditado", substring = true).performScrollTo().performClick()
+        regra.onAllNodesWithText("Apagar").onLast().performClick(); assertTrue(apagou)
         regra.onAllNodesWithText("Apagar").onFirst().performScrollTo().performClick()
         regra.onNodeWithText("Apagar Gemma 4 E4B do celular?", substring = true).assertIsDisplayed()
+    }
+
+    /** Quem ainda não tem IA vê uma oferta de cada vez; quem tem, vê a do ditado, e ela some quando ele chega. */
+    @Test fun ofereceODitado() {
+        val falta = PacoteNaTela(PacoteDeDitado.ATUAL, false); var pedido: String? = null
+        var dados by mutableStateOf(DadosPerguntar(EstadoDaIa.SemModelo, null, ditado = falta))
+        mostrar { TelaPerguntar(dados, AcoesPerguntar(baixar = { pedido = it.id })) }
+        naoAparece("Baixe o ditado do Bornal")
+        dados = dados.copy(ia = pronta); regra.waitForIdle(); aparece("Baixe o ditado do Bornal")
+        regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertEquals("ia/ditado", pedido)
+        fotografar("oferta-de-ditado")
+        dados = dados.copy(ditado = falta.copy(baixa = Baixa(PacoteDeDitado.ATUAL, Situacao.BAIXANDO, 90_000_000))); regra.waitForIdle(); aparece("Ditado do Bornal"); naoAparece("Baixe o ditado")
+        dados = dados.copy(ditado = null); regra.waitForIdle(); naoAparece("Ditado do Bornal")
     }
 
     @Test fun poucoEspacoEPoucaMemoria() {

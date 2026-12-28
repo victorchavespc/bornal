@@ -10,6 +10,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
 
+6. Ditado do Bornal (28/12/2026), a pedido do usuário, porque o ditado trocava palavras: pronto no código e provado com gente falando; entra na próxima versão. Falta ouvir dele no S26.
+7. IA para qualquer assunto (28/12/2026), a pedido do usuário: em andamento.
+8. O usuário pediu para não mexer na voz Companheira até ele testar: nem gravação, nem pacote, nem texto de guia que obrigue a regravar.
+
 ## Decisões
 - O registro no Google fica para depois, por escolha do usuário: em 25/12/2026 a página de perguntas do Google diz que APK instalado direto ainda não entra na regra. Risco, já avisado a ele: a conta gratuita pode recusar o pacote por já ter sido visto; restariam a conta de US$ 25 ou liberar no próprio celular.
 - Notas entrou já na Fase 0: sem um dado pessoal real não dá para testar cópia cifrada nem atualização.
@@ -213,6 +217,11 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O botão de volume só muda o volume, a pedido do usuário (27/12/2026). O passo muda tocando no lado da tela (terço esquerdo volta, o resto avança), arrastando, no botão ou pela voz.
 - Som: se a pessoa mexe no volume, o app não sobe de novo; depois de 10 minutos sem som, volta ao volume de socorro.
 - Ditado (`Ditado`, `Transcricao`): sessão em trechos, recomeço sozinho nas pausas, fim só depois de dois silêncios. O texto fica no campo para a pessoa conferir, e não vai mais sozinho.
+- Ditado do Bornal (`Ouvido`, `Fita`, `DitadoCorrido`, `OuvidoDoBornal`): reconhecedor feito só para fala, Parakeet Ultra (CC BY 4.0), 411 MB, 25 idiomas europeus. Palavras erradas em português, com gente falando: limpo 3% (Gemma E4B 4%); voz baixa 3% (7%); de longe, com eco e barulho, 4% (19%). É a primeira escolha do microfone; depois o aparelho; a IA fica por último.
+- O texto aparece enquanto a pessoa fala: a cada 400 ms, o que ainda não é firme é ouvido de novo. Nenhum som é jogado fora por parecer baixo: era assim que o ditado perdia palavra. Fala comprida é cortada na pausa ou, sem pausa, no instante mais quieto entre duas palavras.
+- Motor do ditado: ONNX Runtime 1.22.0. As versões novas para Android trazem coleta de dados da Microsoft; `verificar.sh` e `publicar.sh` reprovam se ela aparecer.
+- Pacote do ditado: `scripts/ci/ditado.sh` monta das peças em commit fixo, prova com falas do FLEURS e publica na Release `ditado`. Sai sempre igual, byte a byte.
+- Preferência que sai do código vai para `Ajustes.APOSENTADAS` e é apagada na abertura.
 - Ditado pela IA (`DitadoDaIa`, `CorteDeFala`, `FalaEscrita`): o Gemma já baixado transcreve som, então não há download novo. O microfone não fecha nas pausas; a cada pausa a IA reescreve o bloco inteiro; o som fica só na memória. Meio segundo de silêncio antes da fala fez a IA parar de errar a primeira palavra. Silêncio puro não vai para a IA, que inventaria. Modelo sem a parte de som, falha ou queda do app: o reconhecedor do aparelho assume.
 - Pergunta sobre tempo de hoje, cotação, notícia ou placar (`BuscaDeTrechos.mudaTodoDia`) não procura nos guias: o app diz que só a internet sabe. Antes trazia guias sem relação.
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
@@ -333,7 +342,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
-| Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; ditado pela IA entra na 0.4.0, com a transcrição provada fora do aparelho; falta conferir a fala e o tempo de espera no S26 |
+| Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; em 28/12/2026 passou para o reconhecedor do Bornal, provado com gente falando fora do aparelho; falta o S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
 | Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |

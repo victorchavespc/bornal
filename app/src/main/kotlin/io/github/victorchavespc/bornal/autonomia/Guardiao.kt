@@ -24,12 +24,11 @@ import io.github.victorchavespc.bornal.nucleo.Defeito
 import io.github.victorchavespc.bornal.nucleo.Guarda
 import io.github.victorchavespc.bornal.nucleo.Indice
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
-import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
+import io.github.victorchavespc.bornal.nucleo.PacotesDoApp
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.Problema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
-import io.github.victorchavespc.bornal.nucleo.VozGravada
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.EstadoPasta
 import io.github.victorchavespc.bornal.servicos
@@ -101,7 +100,7 @@ class Guardiao(
     private fun dataDe(pasta: PastaBornal, caminho: String) = pasta.arquivos.resolver(caminho).lastModified()
 
     private fun disponiveis(): List<Pacote> =
-        (catalogo.estado.value as? EstadoCatalogo.Pronto)?.pacotes.orEmpty() + (mapas.lista.value as? EstadoDaLista.Pronta)?.lista?.pacotes.orEmpty() + ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL)
+        (catalogo.estado.value as? EstadoCatalogo.Pronto)?.pacotes.orEmpty() + (mapas.lista.value as? EstadoDaLista.Pronta)?.lista?.pacotes.orEmpty() + PacotesDoApp.TODOS
 
     /** [tudo]: relê até o que foi lido há pouco. Interrompida, continua depois do ponto em que parou. */
     suspend fun ronda(tudo: Boolean, parado: () -> Boolean) = withContext(Dispatchers.IO) {

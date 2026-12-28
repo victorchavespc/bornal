@@ -25,7 +25,7 @@ import kotlinx.coroutines.withContext
 /** De onde vem o som. Trocado nos testes. */
 interface FonteDeSom : AutoCloseable {
     /** Espera um quadro inteiro. Falso quando o microfone parou. */
-    fun ler(quadro: ShortArray): Boolean
+    suspend fun ler(quadro: ShortArray): Boolean
 }
 
 /** O microfone do celular. O som passa só pela memória: nada é gravado em arquivo. */
@@ -40,7 +40,7 @@ class MicrofoneDoCelular : FonteDeSom {
         if (it.recordingState != AudioRecord.RECORDSTATE_RECORDING) { it.release(); error("O microfone está ocupado") }
     }
 
-    override fun ler(quadro: ShortArray): Boolean {
+    override suspend fun ler(quadro: ShortArray): Boolean {
         var lidas = 0
         while (lidas < quadro.size) { val n = gravador.read(quadro, lidas, quadro.size - lidas); if (n <= 0) return false; lidas += n }
         return true

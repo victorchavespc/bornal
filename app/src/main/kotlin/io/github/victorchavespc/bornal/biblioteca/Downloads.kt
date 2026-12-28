@@ -10,10 +10,9 @@ import io.github.victorchavespc.bornal.nucleo.DownloadRecusado
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.LivroInvalido
-import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
+import io.github.victorchavespc.bornal.nucleo.PacotesDoApp
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
-import io.github.victorchavespc.bornal.nucleo.VozGravada
 import io.github.victorchavespc.bornal.nucleo.Zip
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.tarefa.SegundoPlano
@@ -59,7 +58,7 @@ class Downloads(
     /** A versão nova do app trocou o modelo que estava na fila: baixa o que ela usa, e o pedaço do antigo não serve. */
     private suspend fun trocarModelos() = withContext(Dispatchers.IO) {
         for ((antigo) in _fila.value) {
-            val novo = (ModelosDeIa.atual(antigo.id) ?: VozGravada.ATUAL?.takeIf { it.id == antigo.id })?.takeIf { it.sha256 != antigo.sha256 } ?: continue
+            val novo = PacotesDoApp.atual(antigo.id)?.takeIf { it.sha256 != antigo.sha256 } ?: continue
             runCatching { armazenamento.pasta().arquivos.apagarParcial(antigo.caminho) }
             mudar { fila -> fila.map { if (it.pacote.id == antigo.id) it.copy(pacote = novo, feito = 0, total = novo.tamanho) else it }.distinctBy { it.pacote.id } }
         }

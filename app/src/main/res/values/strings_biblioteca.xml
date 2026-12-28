@@ -77,6 +77,7 @@
     <string name="kit_mapas_nome">Mapas: %1$s</string>
     <string name="kit_mapas_nao_cabem">Os mapas não cabem nesse espaço: precisam de %1$s.</string>
     <string name="kit_voz">Companheira, a voz que lê os guias</string>
+    <string name="kit_ditado">Ditado: o Bornal escreve o que você fala</string>
     <string name="kit_leva">O que cabe</string>
     <string name="kit_nada">Nada cabe nesse espaço. Escolha mais.</string>
     <string name="kit_tudo_aqui">Tudo o que cabe nesse espaço já está na pasta ou na fila.</string>

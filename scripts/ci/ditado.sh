@@ -35,8 +35,9 @@ grep -hE "^ *Ditado( inteiro)?:" "$SAIDA/ditado.txt" | tee -a "${GITHUB_STEP_SUM
 [ "${PROVAR:-}" = sim ] && exit 0
 aviso "Publicando"
 repo="${GITHUB_REPOSITORY:-victorchavespc/bornal}"
-id="$(gh api "repos/$repo/releases/tags/ditado" --jq .id 2>/dev/null || gh api "repos/$repo/releases" -f tag_name=ditado -f name="Ditado" -f body="Reconhecedor de fala que o Bornal baixa sozinho. Parakeet Ultra, da Moondream, a partir do Parakeet TDT 0.6B v3, da NVIDIA. Licença CC BY 4.0. Convertido para ONNX e reduzido a 4 bits por mrfakename e Olicorne; o Bornal só juntou as peças em um arquivo." -f make_latest=false --jq .id)"
+# Sem a Release, o gh escreve o erro na saída: só vale o que ele diz quando dá certo.
+id="$(gh api "repos/$repo/releases/tags/ditado" --jq .id 2>/dev/null)" || id="$(gh api "repos/$repo/releases" -f tag_name=ditado -f name="Ditado" -f body="Reconhecedor de fala que o Bornal baixa sozinho. Parakeet Ultra, da Moondream, a partir do Parakeet TDT 0.6B v3, da NVIDIA. Licença CC BY 4.0. Convertido para ONNX e reduzido a 4 bits por mrfakename e Olicorne; o Bornal só juntou as peças em um arquivo." -f make_latest=false --jq .id)"
 if [ -n "$(gh api "repos/$repo/releases/$id/assets" --jq ".[] | select(.name == \"$arquivo\" and .state == \"uploaded\") | .id")" ]; then echo "Já publicado."; exit 0; fi
-curl -fsS --retry 3 -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' --data-binary @"$pasta/$arquivo" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$arquivo" -o /dev/null
+curl -fsS --retry 3 -X POST -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' -T "$pasta/$arquivo" "https://uploads.github.com/repos/$repo/releases/$id/assets?name=$arquivo" -o /dev/null
 [ "$(curl -fsSL --retry 5 --retry-all-errors "https://github.com/$repo/releases/download/ditado/$arquivo" | sha256sum | cut -c1-64)" = "$soma" ] || falha "O que ficou no ar não confere"
 echo "Publicado: $arquivo"

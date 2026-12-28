@@ -3,7 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-0. A 0.5.0 leva o ditado do Bornal e a IA para qualquer assunto. Publicada? Confira de fora (assinatura, número e SHA-256) e mande o link ao usuário com até 8 testes. Avise: o ditado pede um download novo de 411 MB, e o aviso de riscos será aceito de novo, porque o texto da IA mudou.
+0. A 0.5.0 (número 9) está no ar desde 28/12/2026, conferida de fora, com o ditado do Bornal e a IA para qualquer assunto. Esperando o usuário testar.
 1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto, contando a resposta conferida e a conversa livre.
 3. Falta o usuário confirmar no S26: o ditado novo, a conversa livre, o toque nos lados, a apresentação, o download com o app fechado e a tela apagada (com atualização e com mapa).
@@ -232,6 +232,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - A régua da avaliação não pega tudo: as respostas de emergência em conversa livre são lidas uma a uma, e o que a leitura acha vira régua em `perguntas.txt`.
 - Com um guia vizinho do assunto, a IA às vezes só dizia que ele não falava daquilo. O app reconhece essa recusa curta (`PedidoLivre.recusou`) e pergunta de novo sem os guias, menos em emergência. A avaliação faz igual (`scripts/ia/comum.py`).
 - Não mude `.github/workflows` na `main` com uma rodada de publicação em andamento: o GitHub recusa (403) criar a Release de um commit com automação diferente da `main`. Aconteceu na 0.5.0.
+- O limite dos emuladores no Actions é de 130 minutos: a bateria leva de 55 a 75, e em máquina lenta chegou a 87 sem nada errado, perto dos 90 de antes.
 - IA que trava repetindo a mesma coisa é parada (`Repeticao`): cinco voltas iguais e 160 letras. O modelo de prova fez isso no emulador; nas 288 respostas da avaliação, a parada não corta nenhuma.
 - A avaliação da IA passa pelos dois caminhos, como no app, com as mesmas regras e o mesmo limite de tamanho (`Caso`, `AvaliacaoDaIaTest`).
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.

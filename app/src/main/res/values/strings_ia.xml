@@ -95,8 +95,8 @@
     <string name="modelos_titulo">Modelos de IA</string>
     <string name="modelos_memoria">Este celular tem %1$s de memória. Recomendado: %2$s.</string>
     <string name="modelos_apertado">Este celular tem pouca memória para a IA. Pode ficar muito lenta ou não abrir.</string>
-    <string name="modelo_e4b">O maior. Pede celular de 12 GB de memória.</string>
-    <string name="modelo_e2b">Menor e mais rápido. Nos testes do Bornal, acertou tanto quanto o maior.</string>
+    <string name="modelo_e4b">O maior, e o melhor para conversar sobre qualquer assunto. Pede celular de 12 GB de memória.</string>
+    <string name="modelo_e2b">Menor e mais rápido. Com os guias, acerta quase como o maior. Em assunto geral, erra e inventa mais.</string>
     <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal e pode errar mais.</string>
     <string name="modelo_recomendado">Recomendado para este celular</string>
     <string name="modelo_em_uso">Em uso</string>

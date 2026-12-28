@@ -29,8 +29,8 @@ internal object Termos {
 
     fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
 
-    /** Verbo que serve para tudo não diz do que é o guia: "trocar o pneu" não é "troca e escambo". */
-    val VERBOS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar").map(Radical::portugues).toSet()
+    /** Palavra de título que não diz do que é o guia: "trocar o pneu" não é "troca e escambo", nem "sem hospital" é osso quebrado. */
+    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa").map(Radical::portugues).toSet()
 
     /** As palavras da pergunta que não são verbo no infinitivo: em "como montar um abrigo", só "abrigo". */
     fun nomes(texto: String): List<String> = uteis(texto).filterNot { INFINITIVO.matches(it) }.flatMap(::de)
@@ -82,7 +82,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         somar(g.titulo, 5.0); somar(g.palavras.joinToString(" "), 3.0); somar(g.resumo, 2.0)
         val secoes = g.secoes.map { it.emTexto() }
         secoes.forEach { somar(it, 1.0) }
-        Ficha(g, vezes, Termos.de(g.titulo).toSet() - Termos.VERBOS, (Termos.de(g.titulo) + Termos.de(g.palavras.joinToString(" "))).toSet(), secoes.sumOf { it.length }.toDouble(), g.secoes.map { Termos.de(it.titulo + " " + it.emTexto()).toSet() })
+        Ficha(g, vezes, Termos.de(g.titulo).toSet() - Termos.COMUNS, (Termos.de(g.titulo) + Termos.de(g.palavras.joinToString(" "))).toSet(), secoes.sumOf { it.length }.toDouble(), g.secoes.map { Termos.de(it.titulo + " " + it.emTexto()).toSet() })
     }
     private val medio = fichas.sumOf { it.tamanho } / fichas.size.coerceAtLeast(1)
     private val emQuantos = HashMap<String, Int>().apply { fichas.forEach { f -> f.vezes.keys.forEach { merge(it, 1, Int::plus) } } }
@@ -164,7 +164,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         // Título que fala da pergunta vale mais que palavra solta no meio de um guia comprido.
         val achados = guias(pergunta, 20).map { it.copy(nota = it.nota * (1 + it.noTitulo)) }.sortedByDescending { it.nota }.filter { a ->
             a.noAssunto && !(curiosidade && a.guia.emergencia) && (
-                a.nota >= FORTE * (1 + a.noTitulo) || a.parte >= 0.9 && a.nota >= FRACO || a.parte >= 0.4 && a.nota >= FRACO && principal in fichas.first { it.guia === a.guia }.fortes ||
+                a.nota >= FORTE * (1 + a.noTitulo) || a.parte >= 0.9 && a.nota >= FRACO || a.parte >= 0.7 && a.nota >= MEDIO || a.parte >= 0.4 && a.nota >= FRACO && principal in fichas.first { it.guia === a.guia }.fortes ||
                     !desconhecida && a.noTitulo >= 0.25 && a.nota >= 5
             )
         }
@@ -202,6 +202,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         private val PROIBIDO = setOf("nao", "nunca")
         private const val POUCO = 6.7
         private const val FORTE = 12.0
+        private const val MEDIO = 10.0
         private const val FRACO = 6.5
         private val SEM_AJUDA = Regex(
             "\\bsem (nenhum |nenhuma )?(hospital|socorro|medico|samu|ajuda|ambulancia|bombeiros?|atendimento|resgate|posto)\\b|" +

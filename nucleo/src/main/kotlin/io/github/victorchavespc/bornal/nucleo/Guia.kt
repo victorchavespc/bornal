@@ -48,6 +48,8 @@ data class Guia(
     val secoes: List<Secao>,
     /** Os guias que continuam este assunto, pelo nome do arquivo. */
     val veja: List<String> = emptyList(),
+    /** Frase do guia que a IA entendeu errado, e a mesma informação sem a dúvida. Na tela e na voz fica a do guia. */
+    val paraIa: List<Pair<String, String>> = emptyList(),
 ) {
     val emergencia: Boolean get() = ligar != null
     private val principal: Secao? get() = secoes.firstOrNull { it.passos.isNotEmpty() }
@@ -56,6 +58,9 @@ data class Guia(
     fun figura(passo: Int): Figura? = principal?.dosPassos?.get(passo)
 
     fun explicacao(passo: Int): String? = principal?.explicaPassos?.get(passo)
+
+    /** A seção como a IA recebe. */
+    fun textoParaIa(secao: Secao): String = paraIa.fold(secao.emTexto()) { texto, (daqui, praLa) -> texto.replace(daqui, praLa) }
 
     /** Texto corrido, para busca, leitura em voz alta e IA. As figuras ficam de fora: repetem o passo. */
     fun textoCorrido(): String = buildString {
@@ -84,7 +89,7 @@ data class Guia(
     companion object {
         private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
 
-        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja")
+        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia")
         private val DATA = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PASSO = Regex("""^(\d+)\. (.+)$""")
         private val FIGURA = Regex("""^> ([a-z_]+): (.+)$""")
@@ -159,9 +164,12 @@ data class Guia(
             }
             fechar()
             if (secoes.isEmpty()) erro("sem conteúdo")
+            val paraIa = campos["ia"].orEmpty().map { valor ->
+                valor.split(" => ").map(String::trim).takeIf { p -> p.size == 2 && secoes.any { p[0] in it.emTexto() } }?.let { it[0] to it[1] } ?: erro("a frase para a IA não está no guia: $valor")
+            }
             return Guia(
                 id, tema, um("titulo") ?: erro("sem título"), um("resumo") ?: erro("sem resumo"),
-                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(),
+                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa,
             )
         }
     }

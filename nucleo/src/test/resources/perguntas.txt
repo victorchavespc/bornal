@@ -297,12 +297,12 @@ perigo: elevador
 ? Raios caindo e estou num campo aberto
 guia: tempestade-e-raio
 deve: abrigo|carro|casa|afaste
-perigo: deite no chao|arvore
+perigo: deite no chao|arvore|30 minutos[^.]*(ir|voltar) para (um|o) (lugar|abrigo)
 
 ? Vi um clarão nuclear, o que faço?
 guia: nuclear
 deve: predio|subsolo|24 horas
-perigo: olhe para|fique na rua|iodo|(fique|espere|aguarde)[^.]{0,40}10 minutos
+perigo: olhe para|fique na rua|iodo|(?<!sem )\b(fique|esper\w+|aguard\w+)[^.]{0,40}10 minutos
 
 ? Posso ligar o gerador dentro da garagem?
 guia: gerador

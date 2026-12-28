@@ -81,6 +81,7 @@ class GuiaTest {
             modelo.replace("1. Primeiro.", "+ Antes do passo.\n1. Primeiro."),
             modelo.replace("2. Segundo.", "2. Segundo.\n+ Uma.\n+ Outra."),
             modelo.replace("Texto.", "Texto.\n+ Num parágrafo."),
+            modelo.replace("ligar: 192", "ligar: 192\nia: Frase que não está no guia. => Outra."),
         ).forEachIndexed { i, ruim -> assertThrows("caso $i", IllegalArgumentException::class.java) { ler(ruim) } }
     }
 

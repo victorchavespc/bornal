@@ -7,6 +7,7 @@ fonte: Ready.gov (Defesa Civil dos EUA), Emergência nuclear | https://www.ready
 fonte: CDC, Emergência com radiação | https://www.cdc.gov/radiation-emergencies/response/index.html
 fonte: CDC, Iodeto de potássio | https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html
 fonte: Ready.gov (Defesa Civil dos EUA), Explosão nuclear | https://www.ready.gov/nuclear-explosion
+ia: Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair. => Depois da onda de choque, corra para o prédio, sem esperar: a poeira cai em 10 minutos ou mais.
 ---
 # Se houver clarão ou aviso
 1. Não olhe para o clarão. Jogue-se atrás de algo firme, de bruços, e cubra a cabeça.

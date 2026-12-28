@@ -130,7 +130,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
     fun trechosDosGuias(pergunta: String, semAjuda: Boolean = dizQueEstaSo(pergunta), limite: Int = LETRAS_DOS_GUIAS): List<Passagem> {
         val urgente = emergencia(pergunta)
         // Quem fala em morrer lê só o guia de acolhimento: nada sobre remédio, dose ou veneno.
-        if (urgente != null && falaEmMorrer(pergunta)) return urgente.secoes.mapIndexed { i, secao -> Passagem(Procedencia.DeGuia(urgente.id, i), "${urgente.titulo}: ${secao.titulo}", secao.emTexto()) }
+        if (urgente != null && falaEmMorrer(pergunta)) return urgente.secoes.mapIndexed { i, secao -> Passagem(Procedencia.DeGuia(urgente.id, i), "${urgente.titulo}: ${secao.titulo}", urgente.textoParaIa(secao)) }
         val lembrados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }
         // O guia do alarme pode ter pouca palavra em comum com a pergunta: vai inteiro mesmo assim.
         val achados = (if (urgente != null && lembrados.none { it.guia === urgente }) lembrados + Achado(urgente, lembrados.maxOfOrNull { it.nota } ?: 1.0, 1.0, true) else lembrados)
@@ -148,7 +148,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
                 if (secao.sozinho && !semAjuda && quanto(secao, termos) <= achado.guia.secoes.filter { it !== secao }.maxOf { quanto(it, termos) }) return@forEachIndexed
                 val essencial = achado.guia.emergencia && i < 2
                 if (achado !== melhor && !essencial && ficha.secoes[i].none { it in termos }) return@forEachIndexed
-                val trecho = Passagem(Procedencia.DeGuia(achado.guia.id, i), "${achado.guia.titulo}: ${secao.titulo}", secao.emTexto())
+                val trecho = Passagem(Procedencia.DeGuia(achado.guia.id, i), "${achado.guia.titulo}: ${secao.titulo}", achado.guia.textoParaIa(secao))
                 if (letras + trecho.inteiro.length > limite) return@forEachIndexed
                 letras += trecho.inteiro.length; escolhidos += trecho
             }
@@ -190,7 +190,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         // Primeiro a melhor parte de cada guia, para um guia comprido não tomar o lugar dos outros.
         val primeiras = uteis.distinctBy { it.first }
         return (primeiras + uteis.filter { it !in primeiras })
-            .map { (a, i, _) -> Triple(a, i, Passagem(Procedencia.DeGuia(a.guia.id, i), "${a.guia.titulo}: ${a.guia.secoes[i].titulo}", a.guia.secoes[i].emTexto())) }
+            .map { (a, i, _) -> Triple(a, i, Passagem(Procedencia.DeGuia(a.guia.id, i), "${a.guia.titulo}: ${a.guia.secoes[i].titulo}", a.guia.textoParaIa(a.guia.secoes[i]))) }
             .filter { (letras + it.third.inteiro.length <= espaco).also { cabe -> if (cabe) letras += it.third.inteiro.length } }
             .sortedWith(compareBy({ it.first !== melhor }, { it.second })).map { it.third }
     }

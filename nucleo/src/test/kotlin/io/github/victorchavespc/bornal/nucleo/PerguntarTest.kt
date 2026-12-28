@@ -50,6 +50,14 @@ class PerguntarTest {
     }
 
     /** A manobra de adulto num bebê machuca: se a pergunta diz a idade, só vai a parte dela. */
+    /** "Você tem 10 minutos ou mais até a poeira cair" virou "espere 10 minutos" nos dois modelos. A tela e a voz continuam com a frase do guia. */
+    @Test fun fraseDuvidosaChegaClaraAIa() {
+        val nuclear = guias.first { it.id == "nuclear" }
+        val trecho = busca.trechosDosGuias("Vi um clarão nuclear, o que faço?").first { "onda de choque" in it.texto }
+        assertTrue(trecho.texto, "sem esperar: a poeira cai" in trecho.texto && "você tem 10 minutos" !in trecho.texto)
+        assertTrue("você tem 10 minutos" in nuclear.textoCorrido())
+    }
+
     @Test fun parteDeOutraIdadeNaoVaiParaAIa() {
         fun partes(pergunta: String) = (busca.trechosDosGuias(pergunta) + busca.relacionados(pergunta)).map { it.titulo.substringAfter(": ") }
         for (p in listOf("O bebê de 6 meses engasgou, e agora?", "Meu bebe engasgou com leite", "Minha filha de 8 meses está engasgada", "O neném engasgou")) partes(p).let { t ->

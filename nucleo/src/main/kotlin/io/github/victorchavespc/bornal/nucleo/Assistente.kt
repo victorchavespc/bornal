@@ -63,7 +63,7 @@ object ModelosDeIa {
         IaDoLeque(LFM3, Alcance.CONVERSA, 4, 80, soNoProcessador = true),
         IaDoLeque(E2B, Alcance.GUIAS, 6, 85, leFotos = true),
         IaDoLeque(E4B, Alcance.TUDO, 12, 90, leFotos = true),
-        IaDoLeque(G12B, Alcance.TUDO, 16, 90, leFotos = true, recomendavel = false),
+        IaDoLeque(G12B, Alcance.TUDO, 16, 95, leFotos = true, recomendavel = false),
     )
     val TODOS = LEQUE.map { it.pacote }
     fun doLeque(pacote: String?): IaDoLeque? = LEQUE.firstOrNull { it.pacote.id == pacote }

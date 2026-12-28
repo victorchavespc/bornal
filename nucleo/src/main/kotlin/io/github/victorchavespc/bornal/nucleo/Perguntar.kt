@@ -30,7 +30,7 @@ internal object Termos {
     fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
 
     /** Palavra de título que não diz do que é o guia: "trocar o pneu" não é "troca e escambo", nem "sem hospital" é osso quebrado. */
-    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa").map(Radical::portugues).toSet()
+    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa", "pessoas", "caseiro").map(Radical::portugues).toSet()
 
     /** As palavras da pergunta que não são verbo no infinitivo: em "como montar um abrigo", só "abrigo". */
     fun nomes(texto: String): List<String> = uteis(texto).filterNot { INFINITIVO.matches(it) }.flatMap(::de)
@@ -71,10 +71,6 @@ internal object Termos {
 
 /** Acha, nos guias e nas páginas dos livros, os trechos que respondem a uma pergunta feita com palavras do dia a dia. */
 class BuscaDeTrechos(guias: List<Guia>) {
-    private val deSaude = guias.filter { it.tema in setOf(Tema.PRIMEIROS_SOCORROS, Tema.SEM_SOCORRO, Tema.BRASIL) }.map { it.id }.toSet()
-    /** Algum dos trechos é de doença, ferida, remédio ou de se virar sem hospital: ali, quem lê errado machuca. */
-    fun falaDeSaude(trechos: List<Passagem>) = trechos.any { (it.de as? Procedencia.DeGuia)?.guia in deSaude }
-
     /** As doses dos guias, para conferir a conversa livre. */
     val doses by lazy { Doses(guias) }
 
@@ -164,8 +160,11 @@ class BuscaDeTrechos(guias: List<Guia>) {
     /**
      * Para a conversa livre: só entra guia que trata mesmo do assunto, e dele as partes que mais falam da pergunta, sempre com o que não fazer.
      * Trecho sem relação gasta o tempo da pessoa e desvia a IA.
+     * [pergunta] leva o assunto da conversa; [feita] é só o que a pessoa disse agora: "e quantas gotas por litro?", depois de uma receita de bolo, é do guia de água.
      */
-    fun relacionados(pergunta: String, limite: Int = PedidoLivre.LETRAS_DOS_TRECHOS): List<Passagem> {
+    fun relacionados(pergunta: String, feita: String = pergunta): List<Passagem> = doAssunto(pergunta).ifEmpty { if (feita == pergunta) emptyList() else doAssunto(feita) }
+
+    private fun doAssunto(pergunta: String, limite: Int = PedidoLivre.LETRAS_DOS_TRECHOS): List<Passagem> {
         if (DE_ALMANAQUE.containsMatchIn(pergunta.semAcento()) || Alarmes.ficcao(pergunta) || Alarmes.foraDosGuias(pergunta)) return emptyList()
         val termos = Termos.de(pergunta).toSet()
         // A palavra mais rara diz do que se fala. Se nenhum guia a conhece ("pneu", "planilha"), só serve guia que cubra bem o resto.

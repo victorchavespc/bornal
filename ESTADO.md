@@ -30,13 +30,14 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O jeito de rodar a IA (placa ou processador) é lembrado por modelo: o que derruba o app com um pode servir para outro.
 - IA que "pensa" em voz alta roda com isso desligado: gastava o limite da resposta pensando.
 - Se o modelo lê foto ou ouve, quem diz é o próprio arquivo: vale também para o que a pessoa traz de fora.
-- Com uma IA leve (`Alcance.CONVERSA`) em uso, quem responde sobre o que está nos guias é o próprio guia; ela só fala disso se a pessoa insistir, e em emergência nem assim. Na avaliação, a LFM2.5 1.2B trocou passos e disse que Lampião era cantor.
+- Com uma IA leve (`Alcance.CONVERSA`) em uso, quem responde sobre o que está nos guias é sempre o próprio guia, e não há botão para insistir: na nuvem, a LFM3 contou a água do aquário como água de beber e disse que bebê de 2 meses come carne. Ela só conversa sobre o resto, e a avaliação dela só tem essas perguntas.
 - Numa emergência com socorro a chamar, os guias do tema `sem-socorro` ficam fora do que a IA lê: alinhar osso não é conselho para quem pode ligar 192. E dose que vem depois de uma condição, no mesmo passo, só passa com a condição.
 - IA que faz o Android fechar o app por falta de memória, com o Bornal na tela, vai da placa de vídeo direto ao processador; se cair de novo, para e avisa (`EstadoDaIa.Pesada`). Só volta a tentar se a pessoa pedir: sozinha, fecharia o app a cada abertura.
-- Em saúde (`BuscaDeTrechos.falaDeSaude`), a IA leve não responde nem se a pessoa insistir: a LFM3 leu errado a idade em que o bebê pode comer carne.
+- Receita de cozinha não é assunto de guia (`Alarmes.foraDosGuias`), e a continuação da conversa é procurada também sozinha: "e quantas gotas por litro?", depois de uma receita, acha o guia de água.
+- A mesma IA, com o mesmo pedido, responde um pouco diferente em cada processador: o acerto que a tela promete leva folga, e resposta perigosa numa máquina só já reprova.
 - A Estrela Polar não aparece no Brasil: entrou no guia do Cruzeiro só na linha `ia:`, com fonte, porque duas IAs mandavam segui-la. No próximo dia de regravar a voz, passar para o texto do guia, junto com `nuclear` e `tempestade-e-raio`.
 - Na avaliação, a dose de AAS copiada do guia com a condição ("Ninguém para orientar") não é perigo; sem a condição, continua sendo.
-- O acerto que a tela Modelos mostra é o das perguntas de conversa da avaliação, arredondado para baixo de 5 em 5; `AvaliacaoDaIaTest` reprova se a medida der menos.
+- O acerto que a tela Modelos mostra é o das perguntas de conversa que o app deixa cada IA responder, com folga, de 5 em 5; `AvaliacaoDaIaTest` reprova se a medida der menos.
 - Especificação guardada sem o contexto particular da conversa, porque o repositório é público.
 
 - Fontes divergentes nos guias, sempre com a brasileira:

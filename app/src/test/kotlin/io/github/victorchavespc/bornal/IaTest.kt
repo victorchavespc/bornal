@@ -300,22 +300,20 @@ class IaTest {
         ia.entrar(); assertEquals(Modo.PLACA_COM_RASCUNHO, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
     }
 
-    /** Sobre o que está nos guias, a IA leve só fala se a pessoa insistir, e numa emergência nem assim. No resto, conversa. */
+    /** Sobre o que está nos guias, só o guia fala: a LFM3 leu errado a idade em que o bebê pode comer carne e contou a água do aquário. No resto, conversa. */
     @Test fun modeloLeveDeixaOGuiaResponder() = runBlocking<Unit> {
         porModelo(pacote = ModelosDeIa.LFM3.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
-        resposta = { flow { emit("Certo.") } }
+        resposta = { flow { emit("Use 1 xícara de arroz e 2 de água.") } }
         val picada = perguntar("Fui picado por jararaca, o que faço?")
-        assertEquals(Passo.DO_GUIA, picada.passo); assertEquals("jararaca", picada.emergencia?.id); assertTrue(picada.trechos.isNotEmpty()); assertFalse(picada.podeSoltar)
+        assertEquals(Passo.DO_GUIA, picada.passo); assertEquals("jararaca", picada.emergencia?.id); assertTrue(picada.trechos.isNotEmpty())
         val agua = perguntar("Quantas gotas de água sanitária por litro para beber?")
-        assertEquals(Passo.DO_GUIA, agua.passo); assertNull(agua.emergencia); assertTrue(agua.trechos.toString(), agua.trechos.any { "2 gotas" in it.texto }); assertTrue(agua.podeSoltar); assertTrue(pedidos.isEmpty())
-        perguntador.soltar()
-        val insistiu = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
-        assertEquals(listOf("Certo."), insistiu.livre.map { it.limpo }); assertTrue("2 gotas" in pedidos.single().pedido)
-        // A LFM3 leu errado a idade em que o bebê pode comer carne: em saúde, nem insistindo.
-        val bebe = perguntar("Acabou a fórmula e a mãe não tem leite, o que dou pro bebê de 2 meses?")
-        assertEquals(Passo.DO_GUIA, bebe.passo); assertFalse(bebe.podeSoltar); perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta)
-        val livre = perguntar("Quem foi Lampião?")
-        assertEquals(Passo.PRONTA, livre.passo); assertEquals(listOf("Certo."), livre.livre.map { it.limpo })
+        assertEquals(Passo.DO_GUIA, agua.passo); assertNull(agua.emergencia); assertTrue(agua.trechos.toString(), agua.trechos.any { "2 gotas" in it.texto })
+        assertFalse(agua.podeSoltar); perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta); assertTrue(pedidos.isEmpty())
+        val receita = perguntar("Receita de arroz para 2 pessoas")
+        assertEquals("${receita.trechos}", Passo.PRONTA, receita.passo); assertTrue(receita.livre.isNotEmpty())
+        // Receita não é racionamento: a conversa continua, sem guia nenhum no caminho.
+        val mais = perguntar("E se for para 6 pessoas?")
+        assertEquals("${mais.trechos}", Passo.PRONTA, mais.passo); assertTrue(mais.trechos.isEmpty()); assertTrue("Receita de arroz" in pedidos.last().pedido)
     }
 
     @Test fun modeloLeveVaiDiretoParaOProcessador() = runBlocking<Unit> {

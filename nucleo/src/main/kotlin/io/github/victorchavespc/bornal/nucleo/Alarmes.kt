@@ -52,7 +52,7 @@ internal object Alarmes {
     private val FERIDA = Regex("\\b(ferid\\w*|machuc\\w*|dor|doendo|dores|tont\\w*|sangue|desmai\\w*|pres[oa]|fogo|fumaca|vomit\\w*)\\b")
 
     /** Do que nenhum guia trata: a perna da mesa não é a perna quebrada. */
-    private val FORA = Regex("\\b(mesa|cadeira|laser|dividas?|notebook|computador|sofa|freio|pneu|passaporte|correia dentada|aviao de papel|bomba caseira|explosivos?|polvora|granada)\\b")
+    private val FORA = Regex("\\b(mesa|cadeira|laser|dividas?|notebook|computador|sofa|freio|pneu|passaporte|correia dentada|aviao de papel|bomba caseira|explosivos?|polvora|granada)\\b|\\breceitas? (de|do|da|para|com) (um |uma )?(arroz|bolo|pao|paes|torta|pizza|macarrao|lasanha|molho|feijoada|moqueca|acaraje|vatapa|caruru|cuscuz|tapioca|beiju|panqueca|biscoito|pudim|brigadeiro|farofa|omelete|canjica|pamonha|coxinha|pastel|sorvete)s?\\b")
 
     fun foraDosGuias(pergunta: String): Boolean = pergunta.semAcento().let { p -> FORA.containsMatchIn(p) && !FERIDA.containsMatchIn(p) }
 

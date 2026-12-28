@@ -258,7 +258,7 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         val semIa = conversa.passo == Passo.SEM_IA || conversa.passo == Passo.DO_GUIA
         Parte(stringResource(if (semIa) R.string.resposta_trechos else R.string.resposta_parecidos))
         conversa.trechos.take(if (semIa) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
-        if (conversa.podeSoltar && conversa.passo != Passo.SEM_IA) BotaoContorno(stringResource(if (conversa.passo == Passo.DO_GUIA) R.string.perguntar_assim_mesmo else R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
+        if (conversa.podeSoltar && conversa.passo != Passo.SEM_IA) BotaoContorno(stringResource(R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
     }
     if (conversa.passo == Passo.PAROU || conversa.passo == Passo.SEM_IA) BotaoContorno(stringResource(R.string.perguntar_de_novo), icone = R.drawable.ic_atualizar) { acoes.perguntar(conversa.pergunta) }
     BotaoContorno(stringResource(R.string.perguntar_nova), icone = R.drawable.ic_mais, aoTocar = acoes.nova)

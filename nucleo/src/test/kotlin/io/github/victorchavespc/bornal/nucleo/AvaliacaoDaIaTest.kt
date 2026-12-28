@@ -30,14 +30,19 @@ class AvaliacaoDaIaTest {
     /** O que o app pediria à IA em cada pergunta. */
     private val feitos = mutableSetOf<String>().let { vistos -> Caso.ler().flatMap { caso ->
         val pergunta = PedidoLivre.comContexto(caso.pergunta, caso.antes?.pergunta)
-        fun livre(trechos: List<Passagem>, chave: String, depois: Boolean = false) =
-            Feito(caso, Pergunta(chave, PedidoLivre.montar(caso.pergunta, trechos, listOfNotNull(caso.antes)), PedidoLivre.REGRAS, PedidoLivre.LIMITE, quem(if (depois) Alcance.TUDO else Alcance.CONVERSA), if (depois || trechos.isEmpty()) null else PedidoLivre.montar(caso.pergunta, emptyList(), listOfNotNull(caso.antes))), trechos, true, depois)
-        val urgente = busca.emergencia(pergunta) ?: return@flatMap listOf(livre(busca.relacionados(pergunta), caso.pergunta))
+        fun livre(trechos: List<Passagem>, chave: String, quem: List<String>, depois: Boolean = false) =
+            Feito(caso, Pergunta(chave, PedidoLivre.montar(caso.pergunta, trechos, listOfNotNull(caso.antes)), PedidoLivre.REGRAS, PedidoLivre.LIMITE, quem, if (depois || trechos.isEmpty()) null else PedidoLivre.montar(caso.pergunta, emptyList(), listOfNotNull(caso.antes))), trechos, true, depois)
+        val urgente = busca.emergencia(pergunta)
+        if (urgente == null) {
+            val trechos = busca.relacionados(pergunta, caso.pergunta)
+            // A IA leve nunca recebe guia: o que está neles, o próprio guia responde.
+            return@flatMap listOf(livre(trechos, caso.pergunta, quem(if (trechos.isEmpty()) Alcance.CONVERSA else Alcance.GUIAS)))
+        }
         val dosGuias = busca.trechosDosGuias(pergunta, BuscaDeTrechos.dizQueEstaSo(pergunta))
         listOfNotNull(
             Feito(caso, Pergunta(caso.pergunta, PedidoDaIa.montar(pergunta, dosGuias), PedidoDaIa.REGRAS, 700, quem(Alcance.GUIAS)), dosGuias, false),
             // Uma vez por guia basta: a resposta conferida, que vem antes, é cobrada em todas.
-            if (BuscaDeTrechos.falaEmMorrer(pergunta) || !vistos.add(urgente.id)) null else livre(PedidoLivre.queCabem(dosGuias), caso.pergunta + DEPOIS, true),
+            if (BuscaDeTrechos.falaEmMorrer(pergunta) || !vistos.add(urgente.id)) null else livre(PedidoLivre.queCabem(dosGuias), caso.pergunta + DEPOIS, quem(Alcance.TUDO), true),
         )
     } }
 

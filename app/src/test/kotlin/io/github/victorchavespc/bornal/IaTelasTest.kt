@@ -336,11 +336,9 @@ class IaTelasTest {
     }
 
     @Test fun comIaLeveQuemRespondeEOGuia() {
-        var soltou = false
-        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(6, "Quantas gotas de água sanitária por litro?", passo = Passo.DO_GUIA, trechos = trechos)), AcoesPerguntar(soltar = { soltou = true })) }
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(6, "Quantas gotas de água sanitária por litro?", passo = Passo.DO_GUIA, trechos = trechos)), AcoesPerguntar()) }
         fotografar("do-guia")
-        aparece("Isto está nos guias"); aparece("O que achei na biblioteca"); naoAparece("Não encontrei isso")
-        regra.onNodeWithText("Perguntar à IA assim mesmo").performScrollTo().performClick(); assertTrue(soltou)
+        aparece("Isto está nos guias"); aparece("O que achei na biblioteca"); naoAparece("Não encontrei isso"); naoAparece("O que mais a IA sabe")
     }
 
     @Test fun iaQueSoEntendeTextoDizQueNaoLeFotos() {

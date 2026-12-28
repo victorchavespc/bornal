@@ -20,8 +20,8 @@ enum class Alcance {
 }
 
 /**
- * Uma IA que o Bornal oferece. [celular]: a memória, em GB, do menor celular em que ela cabe com folga. [acertos]: em cada 100 perguntas de conversa da avaliação,
- * arredondado para baixo de 5 em 5; o Actions reprova se a medida der menos.
+ * Uma IA que o Bornal oferece. [celular]: a memória, em GB, do menor celular em que ela cabe com folga. [acertos]: em cada 100 perguntas de conversa que o app
+ * deixa ela responder, com folga, de 5 em 5: a resposta muda um pouco de máquina para máquina. O Actions reprova se a medida der menos.
  * [recomendavel]: o app a sugere sozinho a quem tem essa memória; as outras ficam para quem quiser escolher.
  */
 class IaDoLeque(
@@ -60,7 +60,7 @@ object ModelosDeIa {
 
     /** Da mais leve à mais forte. */
     val LEQUE = listOf(
-        IaDoLeque(LFM3, Alcance.CONVERSA, 4, 80, soNoProcessador = true),
+        IaDoLeque(LFM3, Alcance.CONVERSA, 4, 60, soNoProcessador = true),
         IaDoLeque(E2B, Alcance.GUIAS, 6, 85, leFotos = true),
         IaDoLeque(E4B, Alcance.TUDO, 12, 90, leFotos = true),
         IaDoLeque(G12B, Alcance.TUDO, 16, 95, leFotos = true, recomendavel = false),

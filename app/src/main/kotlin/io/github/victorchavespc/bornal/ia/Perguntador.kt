@@ -58,13 +58,11 @@ data class Conversa(
     val livre: List<LinhaLivre> = emptyList(), val solta: Boolean = false, val antes: List<Conversa> = emptyList(),
     /** O modelo que respondeu passou na avaliação para falar com as próprias palavras depois de um guia de emergência. */
     val falaDepoisDoGuia: Boolean = false,
-    /** A IA em uso é das leves e o assunto é de saúde: nem insistindo ela responde. */
-    val soOGuia: Boolean = false,
 ) {
     val fontes: List<FonteCitada> get() = (resposta.linhas.flatMap { it.fontes } + livre.flatMap { it.fontes }).distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
     val achou get() = resposta.achou || livre.isNotEmpty()
-    /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente, e em emergência a IA leve não opina. */
-    val podeSoltar get() = terminou && !solta && (if (emergencia != null) falaDepoisDoGuia else passo == Passo.DO_GUIA && !soOGuia) && !BuscaDeTrechos.falaEmMorrer(pergunta)
+    /** Depois do guia de emergência, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente, e a IA leve não opina sobre o que está nos guias. */
+    val podeSoltar get() = terminou && !solta && emergencia != null && falaDepoisDoGuia && !BuscaDeTrechos.falaEmMorrer(pergunta)
     /** O que muda todo dia: a IA responde o que costuma valer, e a tela avisa. */
     val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
     val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.DO_GUIA || passo == Passo.PAROU
@@ -134,8 +132,8 @@ class Perguntador(
         // Avaliadas com os guias na mão, as IAs leves trocaram passos e números: sobre o que está neles, quem responde é o guia.
         val soConversa = ia.emUso?.let { ModelosDeIa.alcance(it.pacote) } == Alcance.CONVERSA
         if (emergencia == null) {
-            val doAssunto = if (soConversa) withContext(Dispatchers.Default) { busca.relacionados(pergunta) } else emptyList()
-            if (doAssunto.isNotEmpty()) mudar { it.copy(trechos = doAssunto, passo = Passo.DO_GUIA, soOGuia = busca.falaDeSaude(doAssunto)) } else { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar) }
+            val doAssunto = if (soConversa) withContext(Dispatchers.Default) { busca.relacionados(pergunta, feita) } else emptyList()
+            if (doAssunto.isNotEmpty()) mudar { it.copy(trechos = doAssunto, passo = Passo.DO_GUIA) } else { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar) }
             return
         }
         val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }
@@ -157,7 +155,7 @@ class Perguntador(
     private suspend fun soltar(pergunta: String, feita: String, antes: List<Conversa>, jaNaTela: List<Passagem>, mudar: Mudar) {
         val busca = guias.filterNotNull().first().trechos
         val trechos = jaNaTela.ifEmpty {
-            val doAssunto = withContext(Dispatchers.Default) { busca.relacionados(pergunta) }
+            val doAssunto = withContext(Dispatchers.Default) { busca.relacionados(pergunta, feita) }
             doAssunto + daBiblioteca(busca, pergunta, PedidoLivre.LETRAS_DOS_TRECHOS - doAssunto.sumOf { it.inteiro.length })
         }
         mudar { it.copy(trechos = trechos, passo = Passo.LIGANDO) }

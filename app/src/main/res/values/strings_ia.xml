@@ -32,7 +32,6 @@
     <string name="perguntar_continuar">Continue a conversa</string>
     <string name="perguntar_antes">Antes, nesta conversa</string>
     <string name="perguntar_soltar">Ver o que mais a IA sabe</string>
-    <string name="perguntar_assim_mesmo">Perguntar à IA assim mesmo</string>
     <string name="resposta_do_guia">Isto está nos guias. A IA em uso é das leves e troca passos: por isso o Bornal mostra o próprio guia.</string>
     <string name="perguntar_parar">Parar</string>
     <string name="perguntar_de_novo">Perguntar de novo</string>
@@ -119,7 +118,7 @@
     <string name="modelos_trazer">Trazer um arquivo .litertlm</string>
     <string name="modelos_trazendo">Copiando para a pasta Bornal: %1$d%%</string>
     <string name="modelos_nao_serve">Esse arquivo não é um modelo .litertlm.</string>
-    <string name="modelos_origem">O acerto foi medido num computador, com 64 perguntas iguais para todas. A velocidade muda de celular para celular: meça a sua aqui. Gemma 4: do Google, licença Apache 2.0. LFM: da Liquid AI, licença LFM Open License 1.0. Os arquivos vêm do Hugging Face, e o Bornal confere o SHA-256 de cada download.</string>
+    <string name="modelos_origem">O acerto foi medido num computador, com as perguntas que o Bornal deixa cada IA responder: a mais leve só conversa; as outras também usam os guias. A velocidade muda de celular para celular: meça a sua aqui. Gemma 4: do Google, licença Apache 2.0. LFM: da Liquid AI, licença LFM Open License 1.0. Os arquivos vêm do Hugging Face, e o Bornal confere o SHA-256 de cada download.</string>
     <string name="modelos_velocidade">Velocidade</string>
     <string name="modelos_medir">Medir a velocidade</string>
     <string name="modelos_medindo">Medindo. Leva até um minuto.</string>

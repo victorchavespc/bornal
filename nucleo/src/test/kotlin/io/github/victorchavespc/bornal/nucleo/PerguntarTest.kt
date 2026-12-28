@@ -105,6 +105,15 @@ class PerguntarTest {
         assertTrue(busca.relacionados("Como conservar peixe sem geladeira?").any { it.titulo.endsWith(": Nunca") })
     }
 
+    /** Com a IA leve, o guia toma o lugar da resposta: receita de pão não pode abrir o filtro de areia "caseiro", e a pergunta de água depois da receita não pode ficar sem guia. */
+    @Test fun receitaDeCozinhaNaoEAssuntoDeGuia() {
+        fun guias(pergunta: String, antes: String? = null) = busca.relacionados(PedidoLivre.comContexto(pergunta, antes), pergunta).map { (it.de as Procedencia.DeGuia).guia }.distinct()
+        listOf("Receita de pão caseiro", "Receita de arroz para 2 pessoas", "Me dá uma receita de bolo de fubá", "Receita de moqueca para 6 pessoas").forEach { assertEquals(it, emptyList<String>(), guias(it)) }
+        assertEquals(emptyList<String>(), guias("E se for para 6 pessoas?", "Receita de arroz para 2 pessoas"))
+        assertTrue("diarreia-e-desidratacao" in guias("Receita de soro caseiro")); assertTrue("sabao-de-cinza" in guias("Receita de sabão com cinza")); assertTrue("idosos-e-pcd" in guias("Como ajudar pessoas com deficiência na enchente?"))
+        assertTrue("tornar-potavel" in guias("E quantas gotas de água sanitária por litro de água?", "Receita de arroz para 2 pessoas"))
+    }
+
     /** O tempo de hoje não está em guia nenhum: melhor dizer isso que mostrar um guia de calor. */
     @Test fun oQueSoAInternetSabe() {
         listOf(

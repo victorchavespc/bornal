@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_nome" translatable="false">Bornal</string>
+    <string name="beta">beta</string>
     <string name="leia_me">BORNAL\n\nEsta pasta guarda tudo o que o aplicativo Bornal usa: livros, mapas, rotas e inteligência artificial.\n\nLevar para outro celular Android:\n1. Copie esta pasta inteira para o armazenamento interno do outro celular, com o mesmo nome: Bornal.\n2. Lá, abra Instalar-Bornal.apk e autorize a instalação.\n3. Abra o Bornal e libere a pasta. Ele confere os arquivos e funciona sem baixar nada.\n\nSeus dados pessoais ficam em pessoal, protegidos por senha. Sem a senha, ninguém os abre, nem você.\n\nPendrive: use o formato exFAT. O formato FAT32 não aceita arquivo acima de 4 GB.\n\nPara apagar tudo, use Ajustes, Remover tudo, ou apague esta pasta.\n</string>
 
     <string name="voltar">Voltar</string>
@@ -61,6 +62,8 @@
 
     <string name="ajustes_titulo">Ajustes</string>
     <string name="ajustes_atualizacao">Atualização</string>
+    <string name="ajustes_versao">Versão %1$s</string>
+    <string name="ajustes_beta">Ainda em construção: algo pode falhar ou mudar de lugar de uma versão para outra. O beta termina na versão 1.0.</string>
     <string name="ajustes_atualizar_sozinho">Atualizar sozinho</string>
     <string name="ajustes_atualizar_sozinho_texto">Baixa em Wi-Fi e entra quando o app não estiver em uso.</string>
     <string name="ajustes_procurar">Procurar agora</string>

@@ -639,6 +639,13 @@ fun Seletor(opcoes: List<String>, escolhida: Int, modifier: Modifier = Modifier,
 }
 
 /** Filtro ou opção em pílula. [solta]: com sombra, para ficar por cima do mapa. [tinta]: uma bolinha dessa cor no lugar do ícone. */
+/** Ao lado do nome do app até a versão 1.0. */
+@Composable
+fun EtiquetaBeta(modifier: Modifier = Modifier) = Text(
+    stringResource(R.string.beta), modifier.background(MaterialTheme.colorScheme.background, CircleShape).border(1.5.dp, MaterialTheme.colorScheme.secondary, CircleShape).padding(horizontal = 10.dp, vertical = 3.dp),
+    color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge,
+)
+
 @Composable
 fun Ficha(texto: String, ligada: Boolean, modifier: Modifier = Modifier, @DrawableRes icone: Int? = null, tinta: Color? = null, solta: Boolean = false, aoTocar: () -> Unit) {
     val cores = MaterialTheme.colorScheme

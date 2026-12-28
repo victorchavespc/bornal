@@ -96,8 +96,14 @@
     <string name="modelos_titulo">Modelos de IA</string>
     <string name="modelos_memoria">Este celular tem %1$s de memória. Recomendado: %2$s.</string>
     <string name="modelos_apertado">Este celular tem pouca memória para a IA. Pode ficar muito lenta ou não abrir.</string>
-    <string name="modelo_e4b">O maior, e o melhor para conversar sobre qualquer assunto. Pede celular de 12 GB de memória.</string>
-    <string name="modelo_e2b">Menor e mais rápido. Em emergência, responde só com os guias, e acerta quase como o maior. Em assunto geral, erra e inventa mais.</string>
+    <string name="modelos_outras">Outras IAs</string>
+    <string name="modelos_outras_texto">Da mais leve à mais forte. Quanto mais leve, mais ela erra e inventa.</string>
+    <string name="modelo_celular">%1$d GB de memória ou mais</string>
+    <string name="modelo_acertos">Acerto nos testes do Bornal: %1$d%%</string>
+    <string name="modelo_pesada">Pede celular de %1$d GB de memória. Neste, pode ficar muito lenta ou fechar sozinha.</string>
+    <string name="modelo_lfm3">Leve e rápida, para celular mais simples. Conversa e explica, mas inventa datas, nomes e lugares. Não lê fotos.</string>
+    <string name="modelo_e2b">Equilibrada: rápida e boa com os guias. Em assunto geral, erra e inventa mais que as maiores. Lê fotos.</string>
+    <string name="modelo_e4b">A melhor para conversar sobre qualquer assunto num celular de ponta. Lê fotos.</string>
     <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal e pode errar mais.</string>
     <string name="modelo_recomendado">Recomendado para este celular</string>
     <string name="modelo_em_uso">Em uso</string>
@@ -109,7 +115,7 @@
     <string name="modelos_trazer">Trazer um arquivo .litertlm</string>
     <string name="modelos_trazendo">Copiando para a pasta Bornal: %1$d%%</string>
     <string name="modelos_nao_serve">Esse arquivo não é um modelo .litertlm.</string>
-    <string name="modelos_origem">Gemma 4, do Google, licença Apache 2.0. O Bornal confere o SHA-256 de cada download.</string>
+    <string name="modelos_origem">Gemma 4: do Google, licença Apache 2.0. LFM: da Liquid AI, licença LFM Open License 1.0. Os arquivos vêm do Hugging Face, e o Bornal confere o SHA-256 de cada download.</string>
     <string name="modelos_velocidade">Velocidade</string>
     <string name="modelos_medir">Medir a velocidade</string>
     <string name="modelos_medindo">Medindo. Leva até um minuto.</string>
@@ -154,6 +160,8 @@
     <string name="foto_sem_permissao">Sem a permissão da câmera, escolha uma foto já tirada. Para liberar: Configurações do celular, Apps, Bornal, Permissões.</string>
     <string name="foto_sem_camera">Nenhum app de câmera respondeu. Escolha uma foto já tirada.</string>
     <string name="foto_traduzir">Traduzir este texto</string>
+    <string name="foto_ia_cega_titulo">Esta IA não lê fotos</string>
+    <string name="foto_ia_cega">%1$s só entende texto. Para ler fotos, use um dos modelos Gemma.</string>
     <string name="foto_sem_ia">Para ler fotos é preciso a IA. Baixe um modelo primeiro.</string>
     <string name="foto_descricao">A foto escolhida</string>
 </resources>

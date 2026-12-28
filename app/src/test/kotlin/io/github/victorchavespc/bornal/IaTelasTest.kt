@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -264,7 +265,10 @@ class IaTelasTest {
         fotografar("modelos")
         aparece("Recomendado para este celular"); aparece("Primeira palavra em 1,8 segundos. Depois, 14,2 palavras por segundo."); aparece("Não passou pelos testes do Bornal"); aparece("Tentar a placa de vídeo de novo")
         regra.onNodeWithText("Usar este", substring = true).performScrollTo().performClick(); assertEquals("ia/outro.litertlm", usado)
-        regra.onNodeWithText("Baixar (", substring = true).performScrollTo().performClick(); assertEquals(ModelosDeIa.E2B.id, baixado)
+        // As que não estão no celular vêm depois, da mais leve à mais forte.
+        aparece("Outras IAs"); regra.onAllNodesWithText("Baixar (", substring = true).assertCountEquals(ModelosDeIa.LEQUE.size - 1)
+        regra.onAllNodesWithText("Baixar (", substring = true).onFirst().performScrollTo().performClick(); assertEquals(ModelosDeIa.LEQUE.first().pacote.id, baixado)
+        ModelosDeIa.LEQUE.filter { it.celular > 12 }.forEach { aparece("Pede celular de ${it.celular} GB") }
         regra.onNodeWithText("Apagar o ditado", substring = true).performScrollTo().performClick()
         regra.onAllNodesWithText("Apagar").onLast().performClick(); assertTrue(apagou)
         regra.onAllNodesWithText("Apagar").onFirst().performScrollTo().performClick()
@@ -285,7 +289,7 @@ class IaTelasTest {
     }
 
     @Test fun poucoEspacoEPoucaMemoria() {
-        mostrar(Aparencia.ESCURA) { TelaModelos(DadosModelos(emptyList(), null, 3_800_000_000, ModelosDeIa.E2B, 1_000_000_000, EstadoDaIa.SemModelo, erro = R.string.modelos_nao_serve), AcoesModelos()) }
+        mostrar(Aparencia.ESCURA) { TelaModelos(DadosModelos(emptyList(), null, 2_800_000_000, ModelosDeIa.para(2_800_000_000), 700_000_000, EstadoDaIa.SemModelo, erro = R.string.modelos_nao_serve), AcoesModelos()) }
         fotografar("modelos-apertado")
         aparece("pouca memória para a IA"); aparece("Falta espaço"); aparece("não é um modelo .litertlm"); naoAparece("Baixar ("); naoAparece("Medir a velocidade")
     }
@@ -317,6 +321,14 @@ class IaTelasTest {
         fotografar("foto")
         aparece("Confira no papel")
         regra.onNodeWithText("Traduzir este texto").performScrollTo().performClick(); assertEquals("DIPIRONA\n500 mg", texto)
+    }
+
+    @Test fun iaQueSoEntendeTextoDizQueNaoLeFotos() {
+        var abriu = false
+        mostrar { TelaFoto(DadosFoto(pronta.copy(ve = false)), AcoesFoto(modelos = { abriu = true })) }
+        fotografar("foto-ia-cega")
+        aparece("Esta IA não lê fotos"); naoAparece("Tirar uma foto")
+        regra.onNodeWithText("Modelos de IA").performScrollTo().performClick(); assertTrue(abriu)
     }
 
     @Test fun fotoDePlantaRecusaELevaAoTelefone() {

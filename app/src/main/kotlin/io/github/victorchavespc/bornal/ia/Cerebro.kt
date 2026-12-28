@@ -7,11 +7,14 @@ import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.LlmCapability
 import com.google.ai.edge.litertlm.Message
 import com.google.ai.edge.litertlm.MessageCallback
+import com.google.ai.edge.litertlm.ModelInfo
 import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingMode
+import com.google.ai.edge.litertlm.ThinkingConfig
 import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
 import io.github.victorchavespc.bornal.BuildConfig
 import java.io.File
@@ -32,6 +35,8 @@ class Tarefa(val regras: String, val pedido: String, val foto: ByteArray? = null
 interface Cerebro : AutoCloseable {
     /** Entende fala gravada. */
     val ouve: Boolean get() = false
+    /** Entende imagem. */
+    val ve: Boolean get() = true
     /** Os pedaços do texto, conforme a IA escreve. Cancelar a coleta para a IA. */
     fun responder(tarefa: Tarefa): Flow<String>
 }
@@ -43,11 +48,13 @@ enum class Modo { PLACA_COM_RASCUNHO, PLACA, PROCESSADOR }
 fun interface LigaCerebro { fun ligar(modelo: File, modo: Modo, comFoto: Boolean, comSom: Boolean): Cerebro }
 
 /** A IA do aparelho pela biblioteca LiteRT-LM. Nada sai do celular. */
-class CerebroLiteRt private constructor(private val motor: Engine, override val ouve: Boolean) : Cerebro {
+class CerebroLiteRt private constructor(private val motor: Engine, override val ouve: Boolean, override val ve: Boolean, private val pensa: Boolean) : Cerebro {
     override fun responder(tarefa: Tarefa): Flow<String> = flow {
         val conversa = motor.createConversation(
             // Sempre a palavra mais provável: a mesma pergunta dá a mesma resposta que passou na avaliação.
-            ConversationConfig(systemInstruction = tarefa.regras.takeIf(String::isNotEmpty)?.let { Contents.of(it) }, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0, seed = 1), maxOutputToken = tarefa.limite),
+            ConversationConfig(systemInstruction = tarefa.regras.takeIf(String::isNotEmpty)?.let { Contents.of(it) }, samplerConfig = SamplerConfig(topK = 1, topP = 1.0, temperature = 0.0, seed = 1), maxOutputToken = tarefa.limite,
+                // Quem pensa em voz alta gastaria nisso o limite da resposta.
+                thinkingConfig = if (pensa) ThinkingConfig(false) else null),
         )
         val pedacos = Channel<String>(Channel.UNLIMITED)
         val acabou = CompletableDeferred<Unit>()
@@ -75,19 +82,28 @@ class CerebroLiteRt private constructor(private val motor: Engine, override val 
         fun ligador(contexto: Context) = LigaCerebro { modelo, modo, comFoto, comSom ->
             val memoria = File(RascunhosDaIa.pasta(contexto), RascunhosDaIa.nome(modelo)).apply { mkdirs() }
             fun motor() = if (modo == Modo.PROCESSADOR) Backend.CPU() else Backend.GPU()
-            // Pedir ouvido a um modelo que não tem derruba qualquer pergunta. A parte do som só vai para a memória quando a pessoa fala, e sempre no processador.
-            val ouve = comSom && temOuvido(modelo)
+            // Pedir ouvido ou visão a um modelo que não tem derruba qualquer pergunta. A parte do som só vai para a memória quando a pessoa fala, e sempre no processador.
+            val partes = PartesDoModelo.ler(modelo)
+            if (modo == Modo.PLACA_COM_RASCUNHO && !partes.rascunha) throw FalhaDaIa(IllegalStateException("Este modelo não traz a parte do rascunho"))
+            val ouve = comSom && partes.ouve
             val config = EngineConfig(
-                modelPath = modelo.path, backend = motor(), visionBackend = if (comFoto) motor() else null, audioBackend = if (ouve) Backend.CPU() else null, maxNumTokens = PedidoDaIa.TOKENS, cacheDir = memoria.path,
+                modelPath = modelo.path, backend = motor(), visionBackend = if (comFoto && partes.ve) motor() else null, audioBackend = if (ouve) Backend.CPU() else null, maxNumTokens = PedidoDaIa.TOKENS, cacheDir = memoria.path,
                 speculativeDecodingConfig = SpeculativeDecodingConfig(mode = if (modo == Modo.PLACA_COM_RASCUNHO) SpeculativeDecodingMode.ON else SpeculativeDecodingMode.OFF),
             )
-            CerebroLiteRt(Engine(config).apply { initialize() }, ouve)
+            val pensa = runCatching { ModelInfo.from(modelo.path).use { (it as? LlmCapability)?.supportsThinking() == true } }.getOrDefault(false)
+            CerebroLiteRt(Engine(config).apply { initialize() }, ouve, partes.ve, pensa)
         }
+    }
+}
 
-        /** O começo do arquivo lista as partes do modelo. */
-        fun temOuvido(modelo: File): Boolean = modelo.inputStream().use { it.readNBytes(LISTA_DE_PARTES) }.toString(Charsets.ISO_8859_1).contains(PARTE_DO_SOM)
-        private const val LISTA_DE_PARTES = 64 shl 10
-        private const val PARTE_DO_SOM = "tf_lite_audio_encoder"
+/** O que o arquivo traz além do texto. O começo dele lista as partes. */
+data class PartesDoModelo(val ouve: Boolean, val ve: Boolean, val rascunha: Boolean) {
+    companion object {
+        fun ler(modelo: File): PartesDoModelo {
+            val lista = modelo.inputStream().use { it.readNBytes(LISTA) }.toString(Charsets.ISO_8859_1)
+            return PartesDoModelo("tf_lite_audio_encoder" in lista, "tf_lite_vision_encoder" in lista, "tf_lite_mtp_drafter" in lista)
+        }
+        private const val LISTA = 64 shl 10
     }
 }
 

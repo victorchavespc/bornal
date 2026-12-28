@@ -58,8 +58,9 @@ class Ajustes(contexto: Context) {
         get() = guardado.getString("ia_tentando", null)
         set(valor) { if (valor != iaTentando) guardado.edit(commit = true) { putString("ia_tentando", valor) } }
 
-    /** Os jeitos anteriores a este derrubaram o app neste aparelho. Zero: nenhum. */
-    var iaPrimeiroModo by Numero("ia_primeiro_modo")
+    /** Os jeitos de rodar o modelo anteriores a este derrubaram o app neste aparelho. Zero: nenhum. O que derruba com um modelo pode servir para outro. */
+    fun iaPrimeiroModo(caminho: String): Int = guardado.getInt(PRIMEIRO_MODO + caminho, 0)
+    fun mudarIaPrimeiroModo(caminho: String, modo: Int) = guardado.edit(commit = true) { if (modo == 0) remove(PRIMEIRO_MODO + caminho) else putInt(PRIMEIRO_MODO + caminho, modo) }
 
     /** O ditado pela IA já derrubou o app neste aparelho: dali em diante, só o reconhecimento do próprio aparelho. */
     var iaSurda by Logico("ia_surda")
@@ -148,12 +149,16 @@ class Ajustes(contexto: Context) {
     var copiaFeitaEm by Numero("copia_feita_em")
     var dispensouRestauracao by Texto("dispensou_restauracao")
 
+    /** Modelo que saiu da pasta não deixa marca. */
+    fun esquecerModosDaIa(menos: Set<String>) = guardado.all.keys.filter { it.startsWith(PRIMEIRO_MODO) && it.removePrefix(PRIMEIRO_MODO) !in menos }.takeIf { it.isNotEmpty() }?.let { velhos -> guardado.edit { velhos.forEach(::remove) } }
+
     companion object {
+        private const val PRIMEIRO_MODO = "ia_primeiro_modo:"
         /** Sobe quando `riscos.md` muda no que importa, e aí o aceite é pedido de novo. */
-        const val RISCOS = 2L
+        const val RISCOS = 3L
         private const val PDFS_LEMBRADOS = 200
         /** Preferências que alguma versão já gravou e esta não lê mais: saem na abertura. */
-        val APOSENTADAS = listOf("ditado_do_aparelho")
+        val APOSENTADAS = listOf("ditado_do_aparelho", "ia_primeiro_modo")
     }
 
     private inner class Logico(val nome: String) {

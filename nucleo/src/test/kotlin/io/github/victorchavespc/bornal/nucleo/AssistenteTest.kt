@@ -7,9 +7,13 @@ import org.junit.Test
 
 class AssistenteTest {
     @Test fun escolheOModeloPelaMemoria() {
-        assertEquals(ModelosDeIa.E4B, ModelosDeIa.para(11L shl 30))
-        assertEquals(ModelosDeIa.E2B, ModelosDeIa.para(7L shl 30))
-        assertTrue(ModelosDeIa.apertado(3L shl 30)); assertFalse(ModelosDeIa.apertado(7L shl 30))
+        // O que o Android informa em celulares vendidos com 16, 12, 8, 6, 4 e 3 GB.
+        val informa = mapOf(16 to 15.1, 12 to 11.2, 8 to 7.3, 6 to 5.5, 4 to 3.6, 3 to 2.7).mapValues { (it.value * (1L shl 30)).toLong() }
+        assertEquals(listOf(ModelosDeIa.E4B, ModelosDeIa.E4B, ModelosDeIa.E2B, ModelosDeIa.E2B), listOf(16, 12, 8, 6).map { ModelosDeIa.para(informa.getValue(it)) })
+        assertEquals(ModelosDeIa.LEQUE.first().pacote, ModelosDeIa.para(informa.getValue(3)))
+        assertTrue(ModelosDeIa.apertado(informa.getValue(3))); assertFalse(ModelosDeIa.apertado(informa.getValue(4)))
+        ModelosDeIa.LEQUE.zipWithNext { leve, forte -> assertTrue("da mais leve à mais forte", leve.pacote.tamanho < forte.pacote.tamanho && leve.celular <= forte.celular) }
+        assertEquals("modelo de fora não fala depois do guia", Alcance.GUIAS, ModelosDeIa.alcance(null))
         ModelosDeIa.TODOS.forEach { assertTrue(it.sha256!!.ehSha256()); assertTrue(it.url.startsWith("https://huggingface.co/litert-community/")) }
     }
 

@@ -37,6 +37,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - `scripts/ambiente.sh` prepara qualquer sessão (SDK do Android e JDK 21).
 - O espelho `https://maven-central.storage-download.googleapis.com/maven2/` vem antes do Maven Central, que devolve 404 e 429 falsos na nuvem.
 - Os arquivos de `.github/workflows` são mínimos e só chamam `scripts/ci/*`. Mude os scripts, não os workflows.
+- O app está em beta até a 1.0, que ainda demora. Numere 0.5.1, 0.5.2 e assim por diante; o número do meio só sobe (0.5 para 0.6) em mudança muito forte. Só o usuário decide a 1.0. Nela, tire o "beta" da tela, do `riscos.md` e do `README.md`.
 - Publicar: mude `nome` em `versao.properties` e as linhas de `novidades.txt`, e envie. O Actions testa, assina e publica.
 - Releases são criadas dentro do Actions. Pacotes de mapa usam `make_latest=false`: "latest" é sempre o app.
 - Textos de tela em `res/values/strings.xml` (português é o padrão), para permitir outros idiomas.

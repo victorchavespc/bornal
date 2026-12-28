@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import io.github.victorchavespc.bornal.Ajustes
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Repeticao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import kotlinx.coroutines.CancellationException
@@ -43,8 +44,8 @@ sealed interface EstadoDaIa {
     data object Desligada : EstadoDaIa
     data object SemModelo : EstadoDaIa
     data object Ligando : EstadoDaIa
-    /** [ouve]: também escreve o que a pessoa fala. */
-    data class Pronta(val modelo: Modelo, val modo: Modo, val ouve: Boolean = false) : EstadoDaIa
+    /** [ouve]: também escreve o que a pessoa fala. [ve]: também lê fotos. */
+    data class Pronta(val modelo: Modelo, val modo: Modo, val ouve: Boolean = false, val ve: Boolean = true) : EstadoDaIa
     /** Desligada para poupar o aparelho; volta sozinha quando ele melhora e a tela está aberta. */
     data class Descansando(val motivo: Motivo) : EstadoDaIa
     /** O modelo não abriu de jeito nenhum neste aparelho. */
@@ -111,7 +112,7 @@ class Ia(
     }
 
     /** A pessoa quer dar outra chance à placa de vídeo. */
-    fun tentarPlaca() { ajustes.iaPrimeiroModo = 0; recomecar() }
+    fun tentarPlaca() { modelos.naPasta.value?.emUso?.let { ajustes.mudarIaPrimeiroModo(it.caminho, 0) }; recomecar() }
 
     init {
         // Trocar, apagar ou acabar de baixar um modelo vale na hora, para quem está com a tela aberta.
@@ -171,11 +172,12 @@ class Ia(
         _estado.value = EstadoDaIa.Ligando
         aprenderComQueda()
         val arquivo = armazenamento.pasta().arquivos.resolver(modelo.caminho)
-        for (modo in Modo.entries.drop(ajustes.iaPrimeiroModo.toInt().coerceIn(0, Modo.entries.lastIndex))) {
+        val primeiro = if (ModelosDeIa.soNoProcessador(modelo.pacote)) Modo.PROCESSADOR.ordinal else ajustes.iaPrimeiroModo(modelo.caminho).coerceIn(0, Modo.entries.lastIndex)
+        for (modo in Modo.entries.drop(primeiro)) {
             currentCoroutineContext().ensureActive()
             try {
                 // Quem sai da tela no meio do carregamento não pode deixar o modelo perdido na memória.
-                withContext(NonCancellable) { marcado(modo.name) { cerebro = ligador.ligar(arquivo, modo, comFoto, !ajustes.iaSurda) }; _estado.value = EstadoDaIa.Pronta(modelo, modo, cerebro?.ouve == true) }
+                withContext(NonCancellable) { marcado(marca(modo, modelo)) { cerebro = ligador.ligar(arquivo, modo, comFoto, !ajustes.iaSurda) }; _estado.value = EstadoDaIa.Pronta(modelo, modo, cerebro?.ouve == true, cerebro?.ve == true) }
                 Log.i(MARCA, "Modelo pronto: ${modelo.nome}, $modo")
                 return
             } catch (erro: CancellationException) {
@@ -201,9 +203,11 @@ class Ia(
         ajustes.iaTentando = null
         // Foi escrevendo a fala: a IA continua do mesmo jeito, e quem escreve a fala passa a ser o aparelho.
         if (marca == SOM) { if (caiu()) { Log.w(MARCA, "O app caiu ao escrever a fala"); ajustes.iaSurda = true }; return }
-        val tentava = Modo.entries.firstOrNull { it.name == marca }
-        if (tentava != null && tentava != Modo.PROCESSADOR && caiu()) { Log.w(MARCA, "O app caiu em $tentava"); ajustes.iaPrimeiroModo = tentava.ordinal + 1L }
+        val tentava = Modo.entries.firstOrNull { it.name == marca?.substringBefore('|') }
+        if (tentava != null && tentava != Modo.PROCESSADOR && caiu()) { Log.w(MARCA, "O app caiu em $tentava"); ajustes.mudarIaPrimeiroModo(marca!!.substringAfter('|'), tentava.ordinal + 1) }
     }
+
+    private fun marca(modo: Modo, modelo: Modelo) = "${modo.name}|${modelo.caminho}"
 
     private fun caiu(): Boolean {
         val ultima = runCatching { contexto.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(contexto.packageName, 0, 1).firstOrNull() }.getOrNull() ?: return false
@@ -217,9 +221,9 @@ class Ia(
     fun responder(tarefa: Tarefa): Flow<String> = flow {
         uso.withLock {
             val ligado = cerebro ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
-            val modo = (_estado.value as? EstadoDaIa.Pronta)?.modo ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
+            val pronta = _estado.value as? EstadoDaIa.Pronta ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
             respondendo = currentCoroutineContext().job
-            try { marcado(if (tarefa.som != null) SOM else modo.name) { emitAll(ligado.responder(tarefa).semVoltas()) } } finally { respondendo = null }
+            try { marcado(if (tarefa.som != null) SOM else marca(pronta.modo, pronta.modelo)) { emitAll(ligado.responder(tarefa).semVoltas()) } } finally { respondendo = null }
         }
     }
 

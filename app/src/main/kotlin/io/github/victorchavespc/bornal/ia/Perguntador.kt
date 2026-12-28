@@ -9,6 +9,7 @@ import io.github.victorchavespc.bornal.dados.FonteCitada
 import io.github.victorchavespc.bornal.dados.PerguntaFeita
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
+import io.github.victorchavespc.bornal.nucleo.Alcance
 import io.github.victorchavespc.bornal.nucleo.BuscaDeTrechos
 import io.github.victorchavespc.bornal.nucleo.Conferente
 import io.github.victorchavespc.bornal.nucleo.Dito
@@ -136,7 +137,7 @@ class Perguntador(
         if (!ia.esperar()) { mudar { it.copy(passo = Passo.SEM_IA) }; return }
 
         val modelo = (ia.estado.value as? EstadoDaIa.Pronta)?.modelo
-        mudar { it.copy(passo = Passo.PENSANDO, falaDepoisDoGuia = ModelosDeIa.falaDepoisDoGuia(modelo?.pacote)) }
+        mudar { it.copy(passo = Passo.PENSANDO, falaDepoisDoGuia = ModelosDeIa.alcance(modelo?.pacote) == Alcance.TUDO) }
         // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia e memória da IA ficam de fora.
         val aoVivo = RespostaAoVivo(Conferente(dosGuias, pergunta))
         ia.responder(Tarefa(PedidoDaIa.REGRAS, PedidoDaIa.montar(pergunta, dosGuias))).collect { pedaco -> aoVivo.juntar(pedaco).let { conferida -> mudar { it.copy(resposta = conferida) } } }

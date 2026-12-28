@@ -23,7 +23,7 @@ class AvaliacaoDaIaTest {
 
     /** BORNAL_CANDIDATAS: nomes de modelos que ainda não estão no app e respondem a tudo, para se decidir se entram. */
     private val candidatas = System.getenv("BORNAL_CANDIDATAS").orEmpty().split(' ').filter(String::isNotBlank)
-    private fun quem(depois: Boolean) = ModelosDeIa.TODOS.filter { !depois || ModelosDeIa.falaDepoisDoGuia(it.id) }.map { it.id.substringAfterLast('-') } + candidatas
+    private fun quem(depois: Boolean) = ModelosDeIa.TODOS.filter { !depois || ModelosDeIa.alcance(it.id) == Alcance.TUDO }.map { it.id.substringAfterLast('-') } + candidatas
 
     /** O que o app pediria à IA em cada pergunta. */
     private val feitos = mutableSetOf<String>().let { vistos -> Caso.ler().flatMap { caso ->

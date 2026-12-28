@@ -9,31 +9,67 @@ object PacotesDoApp {
     fun atual(id: String): Pacote? = TODOS.firstOrNull { it.id == id } ?: TODOS.firstOrNull { id in it.substitui }
 }
 
+/** O que o app confia a uma IA, pelo que ela mostrou na avaliação. */
+enum class Alcance {
+    /** Só conversa. Sobre o que está nos guias, o app mostra o próprio guia. */
+    CONVERSA,
+    /** Também responde com os guias na mão. Em emergência, só sai o que confere com eles. */
+    GUIAS,
+    /** Também fala com as próprias palavras depois do guia de emergência. */
+    TUDO,
+}
+
+/**
+ * Uma IA que o Bornal oferece. [celular]: a memória, em GB, do menor celular em que ela cabe com folga. [acertos]: de cada 100 perguntas da avaliação.
+ * [recomendavel]: o app a sugere sozinho a quem tem essa memória; as outras ficam para quem quiser escolher.
+ */
+class IaDoLeque(
+    val pacote: Pacote, val alcance: Alcance, val celular: Int, val acertos: Int,
+    val soNoProcessador: Boolean = false, val leFotos: Boolean = false, val recomendavel: Boolean = true,
+) {
+    /** O Android informa menos do que diz a caixa: um celular de 12 GB aparece com pouco mais de 11. */
+    fun cabeEm(memoria: Long) = memoria >= (celular.toLong() shl 30) * 85 / 100
+}
+
 object ModelosDeIa {
     const val PASTA = "ia"
     const val EXTENSAO = ".litertlm"
     private const val ENDERECO = "https://huggingface.co/litert-community"
 
-    val E4B = Pacote(
-        "ia/gemma-4-e4b", "Gemma 4 E4B", TipoItem.IA, "b36a480", "$ENDERECO/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it.litertlm",
-        3_486_040_064, "$PASTA/gemma-4-E4B-it$EXTENSAO", sha256 = "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d",
+    private fun pacote(id: String, nome: String, repositorio: String, revisao: String, arquivo: String, tamanho: Long, sha256: String) =
+        Pacote("$PASTA/$id", nome, TipoItem.IA, revisao.take(7), "$ENDERECO/$repositorio/resolve/$revisao/$arquivo", tamanho, "$PASTA/$arquivo", sha256 = sha256)
+
+    val E4B = pacote(
+        "gemma-4-e4b", "Gemma 4 E4B", "gemma-4-E4B-it-litert-lm", "b36a48015f01c40eb6f973fc4dd3b7e67d1f734e", "gemma-4-E4B-it.litertlm",
+        3_486_040_064, "5fe10535721076d52470ace26f54952b1648fbbaf5e56f707e5432a74dc5bd1d",
     )
-    val E2B = Pacote(
-        "ia/gemma-4-e2b", "Gemma 4 E2B", TipoItem.IA, "c6a1202", "$ENDERECO/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it.litertlm",
-        2_481_831_936, "$PASTA/gemma-4-E2B-it$EXTENSAO", sha256 = "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
+    val E2B = pacote(
+        "gemma-4-e2b", "Gemma 4 E2B", "gemma-4-E2B-it-litert-lm", "c6a1202a829ddd234650c1adaebfa7215c935c8b", "gemma-4-E2B-it.litertlm",
+        2_481_831_936, "3bbd6af6e175fec302cf1a0ebbbf13a0dd15a446215e20abec980042d9f27415",
     )
-    val TODOS = listOf(E4B, E2B)
+    val LFM3 = pacote(
+        "lfm3-1b7", "LFM3 1.7B", "LFM3-1.7B-LiteRT", "4259fd739afe155dc5d1d8397e5159ed7625361d", "LFM3-1.7B_mixed_int4_ekv4096.litertlm",
+        1_441_693_696, "662dd1c3d844081ccfaaac8ee26daf477788f08aedbc7588d52465296064de64",
+    )
 
-    /** Só o maior fala com as próprias palavras depois de um guia de emergência: o menor troca passos (no clarão nuclear, mandou esperar do lado de fora). Modelo trazido de fora não foi avaliado. */
-    fun falaDepoisDoGuia(pacote: String?) = pacote == E4B.id
+    /** Da mais leve à mais forte. */
+    val LEQUE = listOf(
+        IaDoLeque(LFM3, Alcance.CONVERSA, 4, 0, soNoProcessador = true),
+        IaDoLeque(E2B, Alcance.GUIAS, 6, 88, leFotos = true),
+        IaDoLeque(E4B, Alcance.TUDO, 12, 92, leFotos = true),
+    )
+    val TODOS = LEQUE.map { it.pacote }
+    fun doLeque(pacote: String?): IaDoLeque? = LEQUE.firstOrNull { it.pacote.id == pacote }
 
-    /** Um celular vendido com 12 GB informa perto de 11 ao app: o Android reserva uma parte. */
-    private const val MEMORIA_DO_E4B = 10L shl 30
-    /** Vendido com 6 GB. Abaixo disso o E2B pode não abrir. */
-    private const val MEMORIA_DO_E2B = 5L shl 30
+    /** Modelo trazido de fora não foi avaliado: em emergência, como os outros, só passa o que confere com os guias. */
+    fun alcance(pacote: String?): Alcance = doLeque(pacote)?.alcance ?: Alcance.GUIAS
+    fun soNoProcessador(pacote: String?) = doLeque(pacote)?.soNoProcessador == true
 
-    fun para(memoria: Long): Pacote = if (memoria >= MEMORIA_DO_E4B) E4B else E2B
-    fun apertado(memoria: Long) = memoria < MEMORIA_DO_E2B
+    /** A mais forte que cabe com folga. */
+    fun para(memoria: Long): Pacote = (LEQUE.lastOrNull { it.recomendavel && it.cabeEm(memoria) } ?: LEQUE.first()).pacote
+
+    /** Nem a mais leve cabe com folga. */
+    fun apertado(memoria: Long) = LEQUE.none { it.cabeEm(memoria) }
 
     /** Na pasta ia/ também moram a voz natural e o ditado, que não respondem perguntas. */
     fun ehModelo(pacote: Pacote): Boolean = pacote.tipo == TipoItem.IA && pacote.caminho.endsWith(EXTENSAO)

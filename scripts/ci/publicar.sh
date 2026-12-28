@@ -67,6 +67,6 @@ print(json.dumps({
 }, ensure_ascii=False, indent=2))
 PY
 cat "$temp/versao.json"
-{ sed 's/^/- /' novidades.txt; printf '\nSHA-256: `%s`\n' "$(sha256sum "$APK" | cut -c1-64)"; } >"$temp/notas.md"
-gh release create "$ETIQUETA" "$APK" "$temp/versao.json" --repo "$REPO" --target "${GITHUB_SHA:-main}" --title "Bornal $NOME" --notes-file "$temp/notas.md" --latest
+{ case "$NOME" in 0.*) printf '**Versão beta:** o Bornal ainda está sendo construído e pode falhar.\n\n' ;; esac; sed 's/^/- /' novidades.txt; printf '\nSHA-256: `%s`\n' "$(sha256sum "$APK" | cut -c1-64)"; } >"$temp/notas.md"
+gh release create "$ETIQUETA" "$APK" "$temp/versao.json" --repo "$REPO" --target "${GITHUB_SHA:-main}" --title "Bornal $NOME$(case "$NOME" in 0.*) echo " (beta)" ;; esac)" --notes-file "$temp/notas.md" --latest
 echo "::notice::Versão $NOME publicada."

@@ -8,6 +8,7 @@ import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PacotesDoApp
 import io.github.victorchavespc.bornal.nucleo.RaizSegura
+import io.github.victorchavespc.bornal.servicos
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -42,7 +43,9 @@ class Limpeza(
     /** O preparo de um modelo para a placa de vídeo pode passar de 1 GB e não serve a nenhum outro. */
     private suspend fun limparRascunhos(): Long {
         val pasta = armazenamento.pasta().arquivos
-        val emUso = pasta.listar(ModelosDeIa.PASTA).map { RascunhosDaIa.nome(pasta.resolver(it)) }.toSet()
+        val naPasta = pasta.listar(ModelosDeIa.PASTA)
+        contexto.servicos.ajustes.esquecerModosDaIa(naPasta.toSet())
+        val emUso = naPasta.map { RascunhosDaIa.nome(pasta.resolver(it)) }.toSet()
         val rascunhos = RaizSegura(RascunhosDaIa.pasta(contexto))
         return rascunhos.raiz.list().orEmpty().filter { it !in emUso }.sumOf { apagar(rascunhos, it) }
     }

@@ -201,7 +201,9 @@ private fun Paisagem(recolhida: Boolean, aoAjustes: () -> Unit, rolado: () -> Fl
             Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.app_nome), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.displayMedium)
+            Text(stringResource(R.string.app_nome), Modifier.semantics { heading() }, style = MaterialTheme.typography.displayMedium)
+            EtiquetaBeta(Modifier.padding(start = 10.dp))
+            Spacer(Modifier.weight(1f))
             BotaoRedondo(R.drawable.ic_ajustes, stringResource(R.string.ajustes_titulo), aoTocar = aoAjustes)
         }
     }

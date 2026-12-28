@@ -78,6 +78,7 @@ import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
 import io.github.victorchavespc.bornal.nucleo.LinhaLivre
+import io.github.victorchavespc.bornal.nucleo.IaDoLeque
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.Passagem
@@ -420,20 +421,11 @@ fun TelaModelos(dados: DadosModelos, acoes: AcoesModelos) = Tela(titulo = string
     var apagandoDitado by remember { mutableStateOf(false) }
     Text(stringResource(R.string.modelos_memoria, contexto.tamanhoLegivel(dados.memoria), dados.recomendado.nome))
     if (ModelosDeIa.apertado(dados.memoria)) Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.modelos_apertado)) }
-    ModelosDeIa.TODOS.sortedByDescending { it.id == dados.recomendado.id }.forEach { pacote ->
-        val guardado = dados.naPasta.firstOrNull { it.pacote == pacote.id }
-        val baixa = dados.fila.firstOrNull { it.pacote.id == pacote.id }
-        CartaoDeModelo(pacote.nome, stringResource(R.string.modelo_recomendado).takeIf { pacote.id == dados.recomendado.id }) {
-            Text(stringResource(if (pacote.id == ModelosDeIa.E4B.id) R.string.modelo_e4b else R.string.modelo_e2b))
-            when {
-                guardado != null -> NoCelular(guardado, guardado == dados.emUso, { acoes.usar(guardado) }) { apagando = guardado }
-                baixa != null -> Unit
-                dados.livre < pacote.tamanho + FOLGA -> Text(stringResource(R.string.modelo_sem_espaco, contexto.tamanhoLegivel(pacote.tamanho + FOLGA)), color = MaterialTheme.colorScheme.error)
-                else -> BotaoCheio(stringResource(R.string.modelo_baixar, contexto.tamanhoLegivel(pacote.tamanho)), icone = R.drawable.ic_baixar) { acoes.baixar(pacote) }
-            }
-        }
-        if (baixa != null) CartaoDeBaixa(baixa, dados.fila.any { it.situacao == Situacao.BAIXANDO && it !== baixa }, dados.soWifi, acoes.baixas)
-    }
+    // Primeiro a deste celular e as que já estão nele; depois as outras, da mais leve à mais forte.
+    val (perto, outras) = ModelosDeIa.LEQUE.partition { it.pacote.id == dados.recomendado.id || dados.naPasta.any { m -> m.pacote == it.pacote.id } || dados.fila.any { b -> b.pacote.id == it.pacote.id } }
+    perto.sortedByDescending { it.pacote.id == dados.recomendado.id }.forEach { DoLeque(it, dados, acoes) { modelo -> apagando = modelo } }
+    if (outras.isNotEmpty()) { Parte(stringResource(R.string.modelos_outras)); Text(stringResource(R.string.modelos_outras_texto)) }
+    outras.forEach { DoLeque(it, dados, acoes) { modelo -> apagando = modelo } }
     dados.naPasta.filter { modelo -> ModelosDeIa.TODOS.none { it.id == modelo.pacote } }.forEach { modelo ->
         CartaoDeModelo(modelo.nome, null) { Text(stringResource(R.string.modelo_de_fora)); NoCelular(modelo, modelo == dados.emUso, { acoes.usar(modelo) }) { apagando = modelo } }
     }
@@ -477,6 +469,35 @@ private fun OfertaDeDitado(ditado: PacoteNaTela, baixas: AcoesBiblioteca, baixar
 
 private const val FOLGA = 300L shl 20
 private fun umaCasa(valor: Double) = "%.1f".format(Locale.forLanguageTag("pt-BR"), valor)
+
+@Composable
+private fun DoLeque(ia: IaDoLeque, dados: DadosModelos, acoes: AcoesModelos, apagar: (Modelo) -> Unit) {
+    val contexto = LocalContext.current
+    val pacote = ia.pacote
+    val guardado = dados.naPasta.firstOrNull { it.pacote == pacote.id }
+    val baixa = dados.fila.firstOrNull { it.pacote.id == pacote.id }
+    val recomendada = pacote.id == dados.recomendado.id
+    CartaoDeModelo(pacote.nome, if (recomendada) stringResource(R.string.modelo_recomendado) else stringResource(R.string.modelo_celular, ia.celular)) {
+        Text(stringResource(ia.texto))
+        Text(stringResource(R.string.modelo_acertos, ia.acertos), style = MaterialTheme.typography.titleSmall)
+        if (!recomendada && !ia.cabeEm(dados.memoria)) Text(stringResource(R.string.modelo_pesada, ia.celular), color = MaterialTheme.colorScheme.error)
+        when {
+            guardado != null -> NoCelular(guardado, guardado == dados.emUso, { acoes.usar(guardado) }) { apagar(guardado) }
+            baixa != null -> Unit
+            dados.livre < pacote.tamanho + FOLGA -> Text(stringResource(R.string.modelo_sem_espaco, contexto.tamanhoLegivel(pacote.tamanho + FOLGA)), color = MaterialTheme.colorScheme.error)
+            else -> stringResource(R.string.modelo_baixar, contexto.tamanhoLegivel(pacote.tamanho)).let { texto ->
+                if (recomendada) BotaoCheio(texto, icone = R.drawable.ic_baixar) { acoes.baixar(pacote) } else BotaoContorno(texto, icone = R.drawable.ic_baixar) { acoes.baixar(pacote) }
+            }
+        }
+    }
+    if (baixa != null) CartaoDeBaixa(baixa, dados.fila.any { it.situacao == Situacao.BAIXANDO && it !== baixa }, dados.soWifi, acoes.baixas)
+}
+
+private val IaDoLeque.texto: Int @StringRes get() = when (pacote.id) {
+    ModelosDeIa.LFM3.id -> R.string.modelo_lfm3
+    ModelosDeIa.E2B.id -> R.string.modelo_e2b
+    else -> R.string.modelo_e4b
+}
 
 @Composable
 private fun CartaoDeModelo(nome: String, etiqueta: String?, conteudo: @Composable ColumnScope.() -> Unit) = Cartao {
@@ -589,7 +610,8 @@ class AcoesFoto(
 
 @Composable
 fun TelaFoto(dados: DadosFoto, acoes: AcoesFoto) {
-    val pronta = dados.ia is EstadoDaIa.Pronta
+    val ligada = dados.ia as? EstadoDaIa.Pronta
+    val pronta = ligada?.ve == true
     Tela(
         titulo = stringResource(R.string.foto_titulo), aoVoltar = acoes.voltar,
         rodape = if (dados.lendo || !pronta) null else ({
@@ -600,7 +622,10 @@ fun TelaFoto(dados: DadosFoto, acoes: AcoesFoto) {
         }),
         novidade = dados.foto,
     ) {
-        IaPronta(dados.ia, R.string.foto_sem_ia, acoes.modelos)
+        if (IaPronta(dados.ia, R.string.foto_sem_ia, acoes.modelos) && !pronta) Cartao(stringResource(R.string.foto_ia_cega_titulo), Tom.AVISO) {
+            Text(stringResource(R.string.foto_ia_cega, ligada?.modelo?.nome.orEmpty()))
+            BotaoCheio(stringResource(R.string.ia_ver_modelos), icone = R.drawable.ic_ia, aoTocar = acoes.modelos)
+        }
         if (!pronta && dados.foto == null) return@Tela
         dados.foto?.let { Image(it, stringResource(R.string.foto_descricao), Modifier.align(Alignment.CenterHorizontally).heightIn(max = 260.dp).clip(MaterialTheme.shapes.large)) }
         if (dados.lendo) Trabalhando(stringResource(R.string.foto_lendo))

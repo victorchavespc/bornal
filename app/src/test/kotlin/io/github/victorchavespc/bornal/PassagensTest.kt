@@ -301,7 +301,7 @@ class PassagensTest {
                 Palco(navegacao, Aba.KIT.rota, passagem) {
                     aba(Aba.KIT) { TelaInicio(DadosInicio("0.1.0", null, EstadoAtualizacao.EmDia, guias), AcoesInicio()) }
                     aba(Aba.FERRAMENTAS) { TelaFerramentas {} }
-                    tela(Rota.AJUSTES) { TelaAjustes(DadosAjustes(true, EstadoAtualizacao.EmDia, true, false, null, "/Bornal", 0, true, Aparencia.ESCURA), AcoesAjustes()) }
+                    tela(Rota.AJUSTES) { TelaAjustes(DadosAjustes("0.5.1", true, EstadoAtualizacao.EmDia, true, false, null, "/Bornal", 0, true, Aparencia.ESCURA), AcoesAjustes()) }
                 }
                 BarraDeAbas(Aba.de(entrada?.destination?.route), passagem, controle, Modifier.align(Alignment.BottomCenter)) {}
             }

@@ -400,6 +400,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVoz: () -> 
     val escopo = rememberCoroutineScope()
     TelaAjustes(
         DadosAjustes(
+            versao = BuildConfig.VERSION_NAME,
             atualizarSozinho = sozinho,
             atualizacao = atualizacao,
             avisosLigados = avisos,

@@ -55,6 +55,7 @@ import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.EstadoCopia
 
 data class DadosAjustes(
+    val versao: String,
     val atualizarSozinho: Boolean,
     val atualizacao: EstadoAtualizacao,
     val avisosLigados: Boolean,
@@ -104,6 +105,11 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             if (acoes.porWidget != null) Linha(stringResource(R.string.acesso_widget), icone = R.drawable.ic_kit, papel = Papel.SOL, aoTocar = acoes.porWidget)
         }
         Cartao(stringResource(R.string.ajustes_atualizacao)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(stringResource(R.string.ajustes_versao, dados.versao), style = MaterialTheme.typography.titleSmall)
+                EtiquetaBeta()
+            }
+            Text(stringResource(R.string.ajustes_beta), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SituacaoAtualizacao(dados.atualizacao, acoes.atualizar)
             Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(R.string.ajustes_atualizar_sozinho_texto), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
             BotaoContorno(stringResource(R.string.ajustes_procurar), icone = R.drawable.ic_atualizar, aoTocar = acoes.procurar)

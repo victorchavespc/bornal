@@ -12,7 +12,7 @@ import io.github.victorchavespc.bornal.dados.Banco
 import io.github.victorchavespc.bornal.dados.DadosPessoais
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ia.Cerebro
-import io.github.victorchavespc.bornal.ia.CerebroLiteRt
+import io.github.victorchavespc.bornal.ia.PartesDoModelo
 import io.github.victorchavespc.bornal.ia.Conversa
 import io.github.victorchavespc.bornal.ia.EstadoDaIa
 import io.github.victorchavespc.bornal.ia.FalhaDaIa
@@ -122,14 +122,14 @@ class IaTest {
         app.getSystemService(ActivityManager::class.java).let { shadowOf(it).addApplicationExitInfo(app.packageName, 1, ApplicationExitInfo.REASON_CRASH_NATIVE, 0) }
         servicos.ajustes.iaTentando = "SOM"
         ia.entrar(); estado { it is EstadoDaIa.Pronta }
-        assertTrue(servicos.ajustes.iaSurda); assertEquals(0L, servicos.ajustes.iaPrimeiroModo); assertEquals(Modo.entries.first(), ligados.first())
+        assertTrue(servicos.ajustes.iaSurda); assertEquals(0, servicos.ajustes.iaPrimeiroModo("ia/teste.litertlm")); assertEquals(Modo.entries.first(), ligados.first())
     }
 
-    @Test fun soTemOuvidoOModeloQueTrazAParteDoSom() {
+    @Test fun soTemOuvidoEVisaoOModeloQueTrazAsPartes() {
         val pasta = app.cacheDir
-        val com = File(pasta, "com.litertlm").apply { writeBytes(ByteArray(1_400) + "tf_lite_audio_encoder_hw".toByteArray() + ByteArray(200_000)) }
+        val com = File(pasta, "com.litertlm").apply { writeBytes(ByteArray(1_400) + "tf_lite_audio_encoder_hw tf_lite_vision_encoder tf_lite_mtp_drafter".toByteArray() + ByteArray(200_000)) }
         val sem = File(pasta, "sem.litertlm").apply { writeBytes("LITERTLM tf_lite_prefill_decode".toByteArray()) }
-        assertTrue(CerebroLiteRt.temOuvido(com)); assertFalse(CerebroLiteRt.temOuvido(sem))
+        assertEquals(PartesDoModelo(ouve = true, ve = true, rascunha = true), PartesDoModelo.ler(com)); assertEquals(PartesDoModelo(ouve = false, ve = false, rascunha = false), PartesDoModelo.ler(sem))
     }
 
     @Test fun soPassaOQueEstaNosGuiasEVaiParaOHistorico() = runBlocking<Unit> {
@@ -264,6 +264,22 @@ class IaTest {
         assertEquals(Passo.SEM_IA, conversa.passo); assertEquals("jararaca", conversa.emergencia?.id); assertTrue(conversa.trechos.isNotEmpty()); assertTrue(ligados.isEmpty())
         // Acabou de baixar com a tela aberta: liga sozinha.
         porModelo(); estado { it is EstadoDaIa.Pronta }
+    }
+
+    /** O que derrubou o app com um modelo não rebaixa os outros, e a marca some com o modelo. */
+    @Test fun quedaRebaixaSoOModeloQueEstavaLigando() = runBlocking<Unit> {
+        porModelo("pesado")
+        app.getSystemService(ActivityManager::class.java).let { shadowOf(it).addApplicationExitInfo(app.packageName, 1, ApplicationExitInfo.REASON_CRASH_NATIVE, 0) }
+        servicos.ajustes.iaTentando = "PLACA_COM_RASCUNHO|ia/pesado.litertlm"
+        ia.entrar(); assertEquals(Modo.PLACA, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
+        porModelo("outro"); modelos.escolher(modelos.naPasta.value!!.todos.first { "outro" in it.caminho })
+        assertEquals(Modo.PLACA_COM_RASCUNHO, (estado { (it as? EstadoDaIa.Pronta)?.modelo?.caminho == "ia/outro.litertlm" } as EstadoDaIa.Pronta).modo)
+        servicos.ajustes.esquecerModosDaIa(setOf("ia/outro.litertlm")); assertEquals(0, servicos.ajustes.iaPrimeiroModo("ia/pesado.litertlm"))
+    }
+
+    @Test fun modeloLeveVaiDiretoParaOProcessador() = runBlocking<Unit> {
+        porModelo(pacote = ModelosDeIa.LFM3.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        assertEquals(listOf(Modo.PROCESSADOR), ligados.toList())
     }
 
     @Test fun placaQueNaoLigaCaiParaOProcessador() = runBlocking<Unit> {

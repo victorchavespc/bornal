@@ -261,7 +261,7 @@ private fun UsarModelos(voltar: () -> Unit) {
     TelaModelos(
         DadosModelos(
             naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { ModelosDeIa.ehModelo(it.pacote) }, soWifi,
-            desta?.parte, desta?.erro, medindo, medida, falhou, servicos.ajustes.iaPrimeiroModo > 0, lembrarOuvido(),
+            desta?.parte, desta?.erro, medindo, medida, falhou, naPasta?.emUso?.let { servicos.ajustes.iaPrimeiroModo(it.caminho) > 0 } == true, lembrarOuvido(),
         ),
         AcoesModelos(
             voltar = voltar, baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, usar = { medida = null; servicos.modelos.escolher(it) },

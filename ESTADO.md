@@ -4,6 +4,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 
 ## Próximo passo
 0. A 0.5.0 (número 9) está no ar desde 28/12/2026, conferida de fora, com o ditado do Bornal e a IA para qualquer assunto. Esperando o usuário testar.
+0b. **Em andamento: 0.5.1** (pedido de 28/12/2026: selo beta e um leque de IAs, da mais fraca à mais forte). O selo, a tela Modelos de IA e o código do leque (`ModelosDeIa.LEQUE`) estão prontos e testados aqui. Falta: (a) o resultado das candidatas de `scripts/ia/candidatas.json` no Actions, "IAs candidatas" (rodada 52383263076; `scripts/ci/candidatas.sh` explica); (b) pôr no `LEQUE` só as que não derem resposta perigosa, com o acerto medido no lugar do zero da LFM3; (c) `novidades.txt`, `versao.properties` 0.5.1 e publicar.
 1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
 2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto, contando a resposta conferida e a conversa livre.
 3. Falta o usuário confirmar no S26: o ditado novo, a conversa livre, o toque nos lados, a apresentação, o download com o app fechado e a tela apagada (com atualização e com mapa).
@@ -25,6 +26,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O segredo ASSINATURA leva um código de conferência: texto cortado ao copiar no celular é detectado antes de publicar.
 - `gradle/certificado-sha256.txt` guarda a impressão digital pública da chave: o Actions recusa qualquer outra.
 - Publica a partir da `main` e de `claude/**`; o mesmo commit nas duas roda uma vez só.
+- O beta aparece no Início, em Ajustes, nos riscos e nas notas da Release. A Release continua "latest", sem a marca de prévia do GitHub, porque é por "latest" que o app se atualiza.
+- O jeito de rodar a IA (placa ou processador) é lembrado por modelo: o que derruba o app com um pode servir para outro.
+- IA que "pensa" em voz alta roda com isso desligado: gastava o limite da resposta pensando.
+- Se o modelo lê foto ou ouve, quem diz é o próprio arquivo: vale também para o que a pessoa traz de fora.
 - Especificação guardada sem o contexto particular da conversa, porque o repositório é público.
 
 - Fontes divergentes nos guias, sempre com a brasileira:

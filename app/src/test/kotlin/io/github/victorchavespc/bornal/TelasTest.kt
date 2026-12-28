@@ -68,7 +68,7 @@ class TelasTest {
 
     private val pasta = ResumoPasta(true, 5_400_000, mapOf(TipoItem.APP to 5_390_000L), 0)
     private val inicio = DadosInicio("0.1.0", pasta, EstadoAtualizacao.EmDia, GUIAS)
-    private val ajustes = DadosAjustes(true, EstadoAtualizacao.EmDia, false, true, "24/12/2026 14:30", "/storage/emulated/0/Bornal", 5_400_000, true)
+    private val ajustes = DadosAjustes("0.5.1", true, EstadoAtualizacao.EmDia, false, true, "24/12/2026 14:30", "/storage/emulated/0/Bornal", 5_400_000, true)
 
     private fun mostrar(nome: String, escuro: Boolean = true, fonte: Float = 1f, aparencia: Aparencia? = null, tela: @Composable () -> Unit) {
         vitrine.mostrar(aparencia ?: if (escuro) Aparencia.ESCURA else Aparencia.AUTOMATICA, fonte, tela)

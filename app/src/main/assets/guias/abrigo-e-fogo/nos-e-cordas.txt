@@ -1,6 +1,6 @@
 titulo: Cinco nós que resolvem
 resumo: Emendar, prender no poste, fazer uma alça que não aperta. E o que uma corda perde com o nó.
-palavras: corda, amarrar, dar nó, fazer nó, lais de guia, volta do fiel, nó direito, escota, oito, amarração, lona
+palavras: corda, amarrar, dar nó, fazer nó, lais de guia, volta do fiel, nó direito, escota, oito, amarração, lona, árvore
 veja: abrigo carregar-ferido atravessar-rio
 consulta: 2026-12-27
 fonte: Corpo de Bombeiros do Espírito Santo, Salvamento em alturas | https://cb.es.gov.br/media/PDF%27s/CEIB/GCE/Salvamento%20em%20Alturas%20Apostila%20CFBP%202022.pdf

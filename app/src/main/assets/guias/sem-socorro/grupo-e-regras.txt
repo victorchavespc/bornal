@@ -1,6 +1,6 @@
 titulo: Formar um grupo que dura
 resumo: Grupo pequeno, papel claro, regra escrita e comida dividida à vista de todos.
-palavras: comunidade, liderança, líder, tarefas, briga, regras, divisão, convivência, sobreviventes, família
+palavras: comunidade, liderança, líder, tarefas, briga, regras, divisão, convivência, sobreviventes, família, organizar, comunidade, desastre, sociedade
 veja: cabeca-no-lugar vigia-e-defesa vizinhos
 consulta: 2026-12-27
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf

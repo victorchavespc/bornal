@@ -23,11 +23,18 @@ data class Passagem(val de: Procedencia, val titulo: String, val texto: String) 
 internal object Termos {
     private val DE_PERGUNTA = ("eu ele ela nos voce voces isso isto esse essa este esta aquele aquela qual quais onde quanto quanta quantos quantas quem porque pra pro pelo pela seu sua " +
         "devo deve devem posso pode podem preciso precisa ser sou sao era tem ter tinha ha mais menos so ja ate entao aqui ali depois antes agora bem mal todo toda todos todas " +
-        "melhor maneira jeito forma coisa usado usada varios varias tempo caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the me mim te ti lhe lhes").split(' ').toSet()
+        "melhor maneira jeito forma coisa usado usada varios varias tempo caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the me mim te ti lhe lhes vem vir uso usa num numa nuns numas dum duma").split(' ').toSet()
 
     fun uteis(texto: String): List<String> = texto.palavras().filter { it.length > 1 && it !in BuscaDeGuias.VAZIAS && it !in DE_PERGUNTA }
 
     fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
+
+    /** Verbo que serve para tudo não diz do que é o guia: "trocar o pneu" não é "troca e escambo". */
+    val VERBOS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar").map(Radical::portugues).toSet()
+
+    /** As palavras da pergunta que não são verbo no infinitivo: em "como montar um abrigo", só "abrigo". */
+    fun nomes(texto: String): List<String> = uteis(texto).filterNot { INFINITIVO.matches(it) }.flatMap(::de)
+    private val INFINITIVO = Regex("(?!celular|lugar|mulher|acucar|solar|popular|escolar|familiar|militar|jantar|andar|altar|colar)\\w{2,}([aei]r)")
 
     /** Formas da mesma palavra que o radical não junta, e nomes do povo para a mesma coisa. Valem na busca e na conferência. */
     private val IGUAIS: Map<String, String> = """
@@ -57,15 +64,17 @@ internal object Termos {
         fogueira fogo
         gelar gelo
         calor quente
+        saque saqueador saqueadores
+        banheiro latrina
     """.trimIndent().lines().flatMap { linha -> linha.palavras().map(Radical::portugues).let { grupo -> grupo.map { it to grupo.first() } } }.toMap()
 }
 
 /** Acha, nos guias e nas páginas dos livros, os trechos que respondem a uma pergunta feita com palavras do dia a dia. */
 class BuscaDeTrechos(guias: List<Guia>) {
-    private class Ficha(val guia: Guia, val vezes: Map<String, Double>, val fortes: Set<String>, val tamanho: Double, val secoes: List<Set<String>>)
+    private class Ficha(val guia: Guia, val vezes: Map<String, Double>, val titulo: Set<String>, val fortes: Set<String>, val tamanho: Double, val secoes: List<Set<String>>)
 
-    /** [parte]: quanto da pergunta o guia cobre, de 0 a 1. [noAssunto]: alguma palavra está no título ou nas palavras do guia. */
-    data class Achado(val guia: Guia, val nota: Double, val parte: Double, val noAssunto: Boolean)
+    /** [parte]: quanto da pergunta o guia cobre, de 0 a 1. [noAssunto]: alguma palavra está no título ou nas palavras do guia. [noTitulo]: quanto da pergunta está no título. */
+    data class Achado(val guia: Guia, val nota: Double, val parte: Double, val noAssunto: Boolean, val noTitulo: Double = 0.0)
 
     private val fichas = guias.map { g ->
         val vezes = HashMap<String, Double>()
@@ -73,7 +82,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         somar(g.titulo, 5.0); somar(g.palavras.joinToString(" "), 3.0); somar(g.resumo, 2.0)
         val secoes = g.secoes.map { it.emTexto() }
         secoes.forEach { somar(it, 1.0) }
-        Ficha(g, vezes, (Termos.de(g.titulo) + Termos.de(g.palavras.joinToString(" "))).toSet(), secoes.sumOf { it.length }.toDouble(), g.secoes.map { Termos.de(it.titulo + " " + it.emTexto()).toSet() })
+        Ficha(g, vezes, Termos.de(g.titulo).toSet() - Termos.VERBOS, (Termos.de(g.titulo) + Termos.de(g.palavras.joinToString(" "))).toSet(), secoes.sumOf { it.length }.toDouble(), g.secoes.map { Termos.de(it.titulo + " " + it.emTexto()).toSet() })
     }
     private val medio = fichas.sumOf { it.tamanho } / fichas.size.coerceAtLeast(1)
     private val emQuantos = HashMap<String, Int>().apply { fichas.forEach { f -> f.vezes.keys.forEach { merge(it, 1, Int::plus) } } }
@@ -93,7 +102,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
             if (achados.isEmpty()) return@mapNotNull null
             val bruta = achados.sumOf { t -> val v = f.vezes.getValue(t); peso(t) * v * 2.2 / (v + 1.2 * (0.6 + 0.4 * f.tamanho / medio)) * if (t in f.fortes) 1.7 else 1.0 }
             val parte = achados.sumOf(::peso) / total
-            Achado(f.guia, bruta * (0.4 + 0.6 * parte), parte, achados.any { it in f.fortes })
+            Achado(f.guia, bruta * (0.4 + 0.6 * parte), parte, achados.any { it in f.fortes }, achados.filter { it in f.titulo }.sumOf(::peso) / total)
         }.sortedByDescending { it.nota }.take(maximo)
     }
 
@@ -106,7 +115,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         val achados = guias(pergunta)
         val melhor = achados.firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 } ?: return null
         // Uma palavra solta em comum não faz emergência: "me conta uma história para criança dormir" não é picada de cobra.
-        if (melhor.nota < POUCO) return null
+        if (melhor.nota * (1 + melhor.noTitulo) < POUCO) return null
         // "Bateram na porta" lembra "bateu a cabeça", mas o guia de estranhos diz muito mais sobre a pergunta.
         return melhor.guia.takeIf { achados.first().nota < melhor.nota * MUITO_MAIS }
     }
@@ -145,20 +154,29 @@ class BuscaDeTrechos(guias: List<Guia>) {
      * Trecho sem relação gasta o tempo da pessoa e desvia a IA.
      */
     fun relacionados(pergunta: String, limite: Int = PedidoLivre.LETRAS_DOS_TRECHOS): List<Passagem> {
-        if (DE_ALMANAQUE.containsMatchIn(pergunta.semAcento()) || Alarmes.ficcao(pergunta)) return emptyList()
+        if (DE_ALMANAQUE.containsMatchIn(pergunta.semAcento()) || Alarmes.ficcao(pergunta) || Alarmes.foraDosGuias(pergunta)) return emptyList()
         val termos = Termos.de(pergunta).toSet()
         // A palavra mais rara diz do que se fala. Se nenhum guia a conhece ("pneu", "planilha"), só serve guia que cubra bem o resto.
-        val principal = termos.maxByOrNull { emQuantos[it]?.let { _ -> peso(it) } ?: Double.MAX_VALUE } ?: return emptyList()
+        val nomes = Termos.nomes(pergunta)
+        val principal = nomes.ifEmpty { termos }.maxByOrNull { emQuantos[it]?.let { _ -> peso(it) } ?: Double.MAX_VALUE } ?: return emptyList()
         val curiosidade = Alarmes.guia(pergunta) == null && Alarmes.soCuriosidade(pergunta)
-        val achados = guias(pergunta, 12).filter { a ->
-            a.noAssunto && !(curiosidade && a.guia.emergencia) && (a.nota >= FORTE || a.parte >= 0.4 && principal in fichas.first { it.guia === a.guia }.fortes && (a.nota >= FRACO || principal in Termos.de(a.guia.titulo)))
+        val desconhecida = nomes.any { it !in emQuantos }
+        // Título que fala da pergunta vale mais que palavra solta no meio de um guia comprido.
+        val achados = guias(pergunta, 20).map { it.copy(nota = it.nota * (1 + it.noTitulo)) }.sortedByDescending { it.nota }.filter { a ->
+            a.noAssunto && !(curiosidade && a.guia.emergencia) && (
+                a.nota >= FORTE * (1 + a.noTitulo) || a.parte >= 0.9 && a.nota >= FRACO || a.parte >= 0.4 && a.nota >= FRACO && principal in fichas.first { it.guia === a.guia }.fortes ||
+                    !desconhecida && a.noTitulo >= 0.25 && a.nota >= 5
+            )
         }
-        val melhor = achados.maxByOrNull { it.nota } ?: return emptyList()
+        val melhor = achados.firstOrNull() ?: return emptyList()
         val espaco = if (melhor.nota >= FORTE) limite else limite / 2
-        val partes = achados.filter { it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a -> a.guia.secoes.mapIndexed { i, s -> Triple(a, i, quanto(s, termos) * (if (a === melhor) 1.0 else 0.6) + if (s.titulo.palavras().firstOrNull() in PROIBIDO) 3.0 else 0.0) } }
+        val partes = achados.filter { it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a ->
+            a.guia.secoes.mapIndexed { i, s -> Triple(a, i, quanto(s, termos) * (if (a === melhor) 1.0 else 0.6) + if (s.titulo.palavras().firstOrNull() in PROIBIDO) 3.0 else 0.0) }
+                // "O que pôr na mochila?" só tem palavra do título: do guia que é mesmo sobre isso, vai também o que não repete a palavra, do começo em diante.
+                .let { deste -> if (deste.all { it.third <= 0 } || a === melhor && a.noTitulo >= 0.25) deste.map { (x, y, z) -> Triple(x, y, z + 0.5 / (y + 1)) } else deste }
+        }
         var letras = 0
-        // "O que pôr na mochila?" só tem palavra do título: sem parte que se destaque, vale o começo do guia.
-        val uteis = partes.filter { it.third > 0 }.ifEmpty { partes.filter { it.first === melhor } }.sortedByDescending { it.third }
+        val uteis = partes.filter { it.third > 0 }.sortedByDescending { it.third }
         // Primeiro a melhor parte de cada guia, para um guia comprido não tomar o lugar dos outros.
         val primeiras = uteis.distinctBy { it.first }
         return (primeiras + uteis.filter { it !in primeiras })
@@ -205,7 +223,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
 
         private const val HOJE = "(hoje|agora|amanha|ontem|(esta|essa|desta|dessa|nesta|nessa) (semana|noite|tarde|manha)|fim de semana|neste momento)"
         /** Gente, data e lugar: "Quem foi Lampião?" não pergunta de lampião. */
-        private val DE_ALMANAQUE = Regex("^\\W*(quem (foi|e|era|sao|foram|levou|matou|morreu|inventou|descobriu|ganhou|venceu|escreveu|pintou|criou|fundou)|em que ano|o que (foi|foram)|quando (foi|nasceu|morreu|aconteceu|comecou|terminou)|qual (e )?a capital)\\b")
+        private val DE_ALMANAQUE = Regex("\\bbolsa de valores\\b|^\\W*(quem (foi (?!picad|mordid|queimad|balead|esfaquead|ferid|expost|contaminad|envenenad|atropelad|atingid|infectad)|e|era|sao|foram|matou|inventou|descobriu|ganhou|venceu|escreveu|pintou|criou|fundou)|em que ano|o que (foi (?!que)|foram)|quando (foi|nasceu|morreu|aconteceu|comecou|terminou)|qual (e )?a capital)\\b")
         /** Só a pergunta sobre o céu: "o rio está subindo agora com a chuva" é pedido de ajuda. */
         private val DO_DIA = Regex(
             "\\bprevisao (do tempo|de chuva|para)\\b|\\b(vai|deve) (chover|esfriar|esquentar|gear|fazer (sol|frio|calor))\\b.{0,40}\\b$HOJE\\b|\\bcomo (esta|ta|vai estar|fica) o (tempo|clima)\\b|" +

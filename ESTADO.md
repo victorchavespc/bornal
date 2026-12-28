@@ -3,16 +3,12 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-0. A 0.4.1 está publicada (27/12/2026, versionCode 8) e conferida de fora: assinatura, número e SHA-256. Ouvir do usuário o que achou da voz Companheira no S26. Da 0.4.0, ainda sem resposta: se o ditado parou de perder palavras (falta provar em celular de verdade, também o da IA), se o toque nos lados ficou bom e o que achou da apresentação.
-1. Voz natural Companheira, na 0.4.1: pacote completo, com as 4.879 frases; 164 de 164 guias e 801 de 801 passos tocam inteiros. Dois celulares simulados já baixaram o pacote de verdade e tocaram um passo de SOCORRO (`BaixaVoz`). Falta o usuário ouvir no S26. Mudou texto de guia: rode o fluxo Voz (grava só o que mudou, em uns 15 minutos) e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; sem isso, o guia mudado vai para a voz do celular. A rodada do app avisa quando isso acontece (`scripts/ci/verificar.sh`).
-2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto.
-3. Falta o usuário confirmar no S26 o download com o app fechado e a tela apagada (corrigido na 0.1.2), com atualização e com mapa.
+0. A 0.5.0 leva o ditado do Bornal e a IA para qualquer assunto. Publicada? Confira de fora (assinatura, número e SHA-256) e mande o link ao usuário com até 8 testes. Avise: o ditado pede um download novo de 411 MB, e o aviso de riscos será aceito de novo, porque o texto da IA mudou.
+1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
+2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto, contando a resposta conferida e a conversa livre.
+3. Falta o usuário confirmar no S26: o ditado novo, a conversa livre, o toque nos lados, a apresentação, o download com o app fechado e a tela apagada (com atualização e com mapa).
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
-
-6. Ditado do Bornal (28/12/2026), a pedido do usuário, porque o ditado trocava palavras: pronto no código e provado com gente falando; entra na próxima versão. Falta ouvir dele no S26.
-7. IA para qualquer assunto (28/12/2026), a pedido do usuário: em andamento.
-8. O usuário pediu para não mexer na voz Companheira até ele testar: nem gravação, nem pacote, nem texto de guia que obrigue a regravar.
 
 ## Decisões
 - O registro no Google fica para depois, por escolha do usuário: em 25/12/2026 a página de perguntas do Google diz que APK instalado direto ainda não entra na regra. Risco, já avisado a ele: a conta gratuita pode recusar o pacote por já ter sido visto; restariam a conta de US$ 25 ou liberar no próprio celular.
@@ -223,7 +219,13 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Pacote do ditado: `scripts/ci/ditado.sh` monta das peças em commit fixo, prova com falas do FLEURS e publica na Release `ditado`. Sai sempre igual, byte a byte.
 - Preferência que sai do código vai para `Ajustes.APOSENTADAS` e é apagada na abertura.
 - Ditado pela IA (`DitadoDaIa`, `CorteDeFala`, `FalaEscrita`): o Gemma já baixado transcreve som, então não há download novo. O microfone não fecha nas pausas; a cada pausa a IA reescreve o bloco inteiro; o som fica só na memória. Meio segundo de silêncio antes da fala fez a IA parar de errar a primeira palavra. Silêncio puro não vai para a IA, que inventaria. Modelo sem a parte de som, falha ou queda do app: o reconhecedor do aparelho assume.
-- Pergunta sobre tempo de hoje, cotação, notícia ou placar (`BuscaDeTrechos.mudaTodoDia`) não procura nos guias: o app diz que só a internet sabe. Antes trazia guias sem relação.
+- Pergunta sobre tempo de hoje, cotação, notícia ou placar (`BuscaDeTrechos.mudaTodoDia`) não procura nos guias: o app diz que só a internet sabe, e a IA conta o que costuma valer.
+- IA para qualquer assunto, a pedido do usuário (28/12/2026). Dois caminhos: emergência continua só com os guias e com a conferência frase a frase; todo o resto é conversa livre (`Livre.kt`), que responde com o que o modelo sabe, lembra o que já foi dito e cita guia ou livro quando tratam do assunto. Depois do guia de emergência, um botão mostra o que mais a IA sabe.
+- Na conversa livre, a citação que não confere sai, e dose ou telefone que não vem de um guia aparece com alerta. A tela diz que a resposta vem da memória da IA e pode errar.
+- Quem fala em morrer vê antes de tudo o guia de acolhimento, com o 188, e a IA só lê ele: nada de remédio, dose ou veneno.
+- Emergência é reconhecida por sinais do jeito que se fala (`Alarmes`), antes da busca por palavras. `emergencias.txt`, `assuntos.txt` e `conversas.txt`, nos testes, cobram os três lados: a emergência traz o guia dela, a pergunta de sobrevivência leva o guia certo à IA, e a conversa comum não vira emergência. Achou frase que falhou? Acrescente lá primeiro.
+- Trecho sem relação atrapalha o modelo menor, que passa a dizer que só sabe aquilo: guia só entra na conversa livre se o título ou a palavra mais rara da pergunta for dele.
+- A avaliação da IA passa pelos dois caminhos, como no app, com as mesmas regras e o mesmo limite de tamanho (`Caso`, `AvaliacaoDaIaTest`).
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
 - Voz natural gravada antes, e não calculada no celular: permite uma voz grande demais para o aparelho, começa na hora, gasta pouca bateria e dispensa levar no app o conversor de texto em sons, que é GPL. São 4.879 frases, perto de 5 horas de fala. Falta uma frase no pacote? O texto inteiro vai para a voz do aparelho, para não trocar de voz no meio.
 - Voz natural, licenças vistas em 27/12/2026: Supertonic 3 e a fala do ML Kit proíbem orientação de saúde; Piper dii e miro proíbem uso comercial. Servem Canora Portuguese (Apache 2.0), Paradee, Rápido e Piper faber e cadu.
@@ -339,7 +341,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Modelos Gemma 4 E4B e E2B, com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; o motor passou nos dois emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
-| Resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
+| Emergência: resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
+| Conversa livre sobre qualquer assunto, com guia e livro citados quando cabem | parcial: telas e caminho inteiro testados sem aparelho, com os modelos de verdade respondendo fora dele; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
 | Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; em 28/12/2026 passou para o reconhecedor do Bornal, provado com gente falando fora do aparelho; falta o S26 |

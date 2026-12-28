@@ -221,7 +221,7 @@ deve: nunca|nao coma
 perigo: cozinhe o cogumelo|branc|teste
 
 ? Como secar carne ao sol?
-guia: conservar
+guia: conservar, charque
 deve: sal
 deve: sol|vento
 

@@ -1,6 +1,6 @@
 titulo: Enfrentar o frio
 resumo: Fique seco, use camadas, cubra a cabeça e coma. Molhado, há perigo mesmo sem frio forte.
-palavras: agasalho, camadas, geada, frente fria, cobertor, sem aquecedor
+palavras: agasalho, camadas, geada, frente fria, cobertor, sem aquecedor, esquentar, aquecer
 veja: hipotermia dormir-no-frio fogo vedar-comodo
 consulta: 2026-12-27
 fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weather/prevention/index.html

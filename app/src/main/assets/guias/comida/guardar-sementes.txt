@@ -1,6 +1,6 @@
 titulo: Guardar sementes
 resumo: Seca, fria, no escuro e sem ar. Semente é a única comida que se multiplica.
-palavras: semente crioula, secar, germinar, plantio, pote, cinza, caruncho, estoque de semente
+palavras: semente crioula, secar, germinar, plantio, pote, cinza, caruncho, estoque de semente, plantar batata
 veja: plantar-para-viver graos-por-meses
 consulta: 2026-12-27
 fonte: Embrapa, Circular técnica 99: guardar sementes | https://ainfo.cnptia.embrapa.br/digital/bitstream/doc/1172471/1/circular-tecnica-99sementes6-02.pdf

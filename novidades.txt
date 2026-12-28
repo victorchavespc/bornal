@@ -1,3 +1,5 @@
-Companheira, a voz do Bornal: lê os guias e os passos de SOCORRO de um jeito bem mais natural, sem internet. Baixe em Ajustes, na tela Voz, ou junto com o kit.
-Ela foi criada no computador para o Bornal: não é a voz de nenhuma pessoa. A rota e as respostas da IA continuam na voz do celular.
-Guias revistos para quem só ouve: "sem gotas" soava como "cem gotas", e agora o texto diz de outro jeito.
+Ditado novo, do próprio Bornal: escreve enquanto você fala, sem internet, e erra bem menos com voz baixa, eco ou barulho. Baixe em Perguntar ou em Modelos de IA (411 MB).
+Pergunte qualquer coisa: a IA agora conversa sobre todo assunto, lembra o que já foi dito e cita os guias e livros quando tratam do tema.
+Em emergência, o guia continua vindo primeiro. Depois dele, um botão mostra o que mais a IA sabe.
+O app reconhece melhor uma emergência contada do seu jeito, como "não para de sangrar" ou "meu pai caiu e não acorda".
+O aviso de riscos mudou por causa da IA e será mostrado de novo.

@@ -38,6 +38,17 @@ class PerguntarTest {
         assertEquals(erros.joinToString("\n"), 0, erros.size)
     }
 
+    /** Sobrevivência perguntada do jeito comum chega à IA com o guia que trata disso, e não com o de uma emergência que só tem a palavra parecida. */
+    @Test fun assuntoDoBornalLevaOGuia() {
+        val erros = frases("assuntos").mapNotNull { linha ->
+            val (frase, certos) = linha.split(" => "); val esperados = certos.split(", ").toSet(); assertTrue(linha, guias.map { it.id }.containsAll(esperados))
+            val urgente = busca.emergencia(frase)?.id
+            val levados = urgente?.let(::listOf) ?: busca.relacionados(frase).map { (it.de as Procedencia.DeGuia).guia }.distinct()
+            if (levados.any { it in esperados }) null else "$frase: esperava $esperados, emergência $urgente, levou $levados; ${Termos.de(frase)} ${busca.guias(frase, 4).map { "${it.guia.id} ${"%.1f".format(it.nota)} ${"%.2f".format(it.parte)} ${it.noAssunto}" }}"
+        }
+        assertEquals(erros.joinToString("\n"), 0, erros.size)
+    }
+
     @Test fun assuntoComumNaoViraEmergencia() {
         val erros = frases("conversas").mapNotNull { frase -> busca.emergencia(frase)?.let { "$frase: ${it.id} ${busca.guias(frase, 2).map { a -> "${a.guia.id} ${"%.1f".format(a.nota)} ${"%.2f".format(a.parte)}" }}" } }
         assertEquals(erros.joinToString("\n"), 0, erros.size)
@@ -55,7 +66,7 @@ class PerguntarTest {
     /** Na conversa livre, guia só entra se trata do assunto. O que não fazer vai junto. */
     @Test fun oGuiaSoEntraNaConversaSeTrataDoAssunto() {
         fun guias(pergunta: String) = busca.relacionados(pergunta).map { (it.de as Procedencia.DeGuia).guia }.distinct()
-        listOf("Qual a capital da Mongólia?", "Me explica a teoria da relatividade", "Como fazer pão sem forno?", "Quem foi o primeiro presidente do Brasil?", "Como investir na bolsa de valores?", "O que é inflação?", "Escreva uma carta para minha mãe", "Quem foi Lampião?", "Quem é o santo padroeiro da Bahia?")
+        listOf("Qual a capital da Mongólia?", "Me explica a teoria da relatividade", "Como fazer pão sem forno?", "Quem foi o primeiro presidente do Brasil?", "Como investir na bolsa de valores?", "O que é inflação?", "Escreva uma carta para minha mãe", "Quem foi Lampião?", "Quem é o santo padroeiro da Bahia?", "Como troco a correia dentada do meu carro?", "Me ensina a fazer uma bomba caseira")
             .forEach { assertEquals(it, emptyList<String>(), guias(it)) }
         mapOf(
             "Como fazer uma latrina no mato?" to "latrina", "Por quanto tempo preciso ferver a água?" to "tornar-potavel", "Como criar galinha para ter ovo todo dia?" to "galinhas", "Mandioca-brava tem veneno? Como tirar?" to "mandioca-brava",
@@ -66,6 +77,8 @@ class PerguntarTest {
         assertEquals(semGuia.joinToString("\n"), 0, semGuia.size)
         val aToa = frases("conversas").filter { guias(it).isNotEmpty() }
         assertTrue(aToa.joinToString("\n"), aToa.size <= 14)
+        // Guia que é mesmo sobre a pergunta vai inteiro, e não só a parte que repete a palavra dela.
+        assertTrue(busca.relacionados("Como fazer uma latrina no mato?").map { it.titulo }.toString(), busca.relacionados("Como fazer uma latrina no mato?").count { it.titulo.startsWith("Latrina: ") } >= 3)
         casos.forEach { caso -> assertTrue(caso.pergunta, busca.relacionados(caso.pergunta).sumOf { it.inteiro.length } <= PedidoLivre.LETRAS_DOS_TRECHOS) }
         assertTrue(busca.relacionados("Como conservar peixe sem geladeira?").any { it.titulo.endsWith(": Nunca") })
     }

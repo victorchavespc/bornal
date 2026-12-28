@@ -1,6 +1,6 @@
 titulo: Vizinhos
 resumo: Quem chega primeiro é o vizinho. Conheça 5 casas e saiba quem precisa de ajuda.
-palavras: rua, prédio, condomínio, comunidade, ajuda, grupo, mutirão
+palavras: rua, prédio, condomínio, comunidade, ajuda, grupo, mutirão, organizar, crise
 veja: grupo-e-regras vigia-e-defesa troca surto-e-isolamento
 consulta: 2026-12-27
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf

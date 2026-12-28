@@ -19,19 +19,17 @@ echo "$arquivo: $(stat -c %s "$pasta/$arquivo") bytes, sha256 $feita"
 [ "$feita" = "$soma" ] || falha "O pacote montado não é o que o app espera: atualize PacoteDeDitado.ATUAL"
 
 aviso "Gente falando"
-mkdir -p "$pasta/falas"
 fleurs=https://huggingface.co/datasets/google/fleurs/resolve/main/data/pt_br
 curl -fsSL --retry 5 -o "$pasta/dito.tsv" "$fleurs/test.tsv"
 # Só o começo do arquivo: bastam algumas dezenas de falas.
 (curl -fsSL --retry 5 -r 0-24000000 "$fleurs/audio/test.tar.gz" | tar -xz -C "$pasta" 2>/dev/null) || true
-find "$pasta/test" -name '*.wav' -size +100k | sort | head -40 | while read -r som; do
-  nome="$(basename "$som")"
-  ffmpeg -v error -y -i "$som" -ac 1 -ar 16000 -c:a pcm_s16le "$pasta/falas/$nome" </dev/null || { rm -f "$pasta/falas/$nome"; continue; }
-  awk -F'\t' -v n="$nome" '$2 == n { print $3; exit }' "$pasta/dito.tsv" > "$pasta/falas/${nome%.wav}.txt"
-done
+python3 -I scripts/ditado/falas.py "$pasta" "$pasta/dito.tsv" "$pasta/falas" 30
 scripts/ambiente.sh
 export BORNAL_DITADO="$pasta/$arquivo" BORNAL_FALAS="$pasta/falas"
-./gradlew --no-daemon :nucleo:test --tests '*OuvidoTest' :app:testDebugUnitTest --tests '*DitadoCorridoTest' --rerun --no-configuration-cache -i > "$SAIDA/ditado.txt" 2>&1 || { grep -E "FAILED|Error|errou" "$SAIDA/ditado.txt" | head -20; falha "O ditado não passou na prova"; }
+provas=(:nucleo:test --tests '*OuvidoTest')
+# As ferramentas do Android só existem para x86: na outra máquina, prova-se só o reconhecedor.
+[ "$(uname -m)" = x86_64 ] && provas+=(:app:testDebugUnitTest --tests '*DitadoCorridoTest')
+./gradlew --no-daemon "${provas[@]}" --rerun --no-configuration-cache -i > "$SAIDA/ditado.txt" 2>&1 || { grep -E "FAILED|Error|errou" "$SAIDA/ditado.txt" | head -20; falha "O ditado não passou na prova"; }
 grep -hE "^ *Ditado( inteiro)?:" "$SAIDA/ditado.txt" | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 
 [ "${PROVAR:-}" = sim ] && exit 0

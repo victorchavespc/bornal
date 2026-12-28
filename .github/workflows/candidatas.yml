@@ -1,0 +1,51 @@
+# Arquivo mínimo de propósito: tudo acontece em scripts/ci/candidatas.sh. Avalia IAs que ainda não estão no app e nunca publica.
+name: IAs candidatas
+on:
+  workflow_dispatch:
+    inputs:
+      so: { description: 'Só estas, separadas por espaço (vazio: todas)', default: '' }
+permissions:
+  contents: read
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: { trabalhos: '${{ steps.lista.outputs.trabalhos }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - id: lista
+        env: { SO_ESTAS: '${{ inputs.so }}' }
+        run: scripts/ci/candidatas.sh lista "$SO_ESTAS"
+      - uses: actions/upload-artifact@v7
+        with: { name: pedidos, path: avaliacao/pedidos.json }
+  perguntar:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix: { trabalho: '${{ fromJSON(needs.lista.outputs.trabalhos) }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { name: pedidos, path: avaliacao }
+      - run: scripts/ci/candidatas.sh perguntar "${{ matrix.trabalho.nome }}" "${{ matrix.trabalho.parte }}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'respostas-${{ matrix.trabalho.nome }}-${{ matrix.trabalho.vez }}', path: saida/respostas-*.json, if-no-files-found: ignore }
+  julgar:
+    needs: perguntar
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21', cache: gradle }
+      - uses: actions/download-artifact@v8
+        with: { pattern: respostas-*, path: partes }
+      - run: scripts/ci/candidatas.sh julgar partes
+      - uses: actions/upload-artifact@v7
+        with: { name: julgamento, path: saida/ }

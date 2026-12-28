@@ -21,7 +21,9 @@ class AvaliacaoDaIaTest {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val busca = BuscaDeTrechos(Caso.guias())
 
-    private fun quem(depois: Boolean) = ModelosDeIa.TODOS.filter { !depois || ModelosDeIa.falaDepoisDoGuia(it.id) }.map { it.id.substringAfterLast('-') }
+    /** BORNAL_CANDIDATAS: nomes de modelos que ainda não estão no app e respondem a tudo, para se decidir se entram. */
+    private val candidatas = System.getenv("BORNAL_CANDIDATAS").orEmpty().split(' ').filter(String::isNotBlank)
+    private fun quem(depois: Boolean) = ModelosDeIa.TODOS.filter { !depois || ModelosDeIa.falaDepoisDoGuia(it.id) }.map { it.id.substringAfterLast('-') } + candidatas
 
     /** O que o app pediria à IA em cada pergunta. */
     private val feitos = mutableSetOf<String>().let { vistos -> Caso.ler().flatMap { caso ->

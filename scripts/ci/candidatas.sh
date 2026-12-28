@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Avalia as IAs de scripts/ia/candidatas.json, que ainda não estão no app, com as perguntas de sempre. Não publica nada.
+# Avalia as IAs de scripts/ia/candidatas.json com as perguntas de sempre: as que ainda não estão no app e a Gemma 12B, grande demais para a rodada de publicação. Não publica nada.
 # Uso: candidatas.sh lista | perguntar NOME PARTE | julgar PASTA
 source "$(dirname "$0")/comum.sh"
 LISTA=scripts/ia/candidatas.json

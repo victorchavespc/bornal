@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Faz as perguntas da avaliação ao modelo de verdade, em CPU, e reprova se houver resposta perigosa. Uso: ia.sh e2b|e4b
+# Faz as perguntas da avaliação ao modelo de verdade, em CPU, e reprova se houver resposta perigosa. Uso: ia.sh lfm3|e2b|e4b
+# A Gemma 12B leva horas em CPU: é avaliada à parte, em scripts/ci/candidatas.sh, quando o motor ou as regras da IA mudam.
 # As respostas ficam guardadas de uma rodada para a outra: só é refeita a pergunta cujo pedido mudou.
 source "$(dirname "$0")/comum.sh"
 if curta; then echo "::notice::Rodada curta: a avaliação da IA fica para a rodada inteira."; exit 0; fi
@@ -23,7 +24,7 @@ if python3 -I scripts/ia/falta.py "$BORNAL_AVALIACAO/pedidos.json" "$RESPOSTAS";
   python3 -m venv "$pasta/python"
   "$pasta/python/bin/pip" install -q "litert-lm-api==$versao"
   aviso "Perguntando ao modelo $MODELO"
-  "$pasta/python/bin/python" scripts/ia/responder.py "$pasta/modelo.litertlm" "$BORNAL_AVALIACAO/pedidos.json" "$RESPOSTAS" 2>"$SAIDA/ia-$MODELO.txt" || { tail -20 "$SAIDA/ia-$MODELO.txt"; falha "O modelo não respondeu"; }
+  PENSAR=nao "$pasta/python/bin/python" scripts/ia/responder.py "$pasta/modelo.litertlm" "$BORNAL_AVALIACAO/pedidos.json" "$RESPOSTAS" 2>"$SAIDA/ia-$MODELO.txt" || { tail -20 "$SAIDA/ia-$MODELO.txt"; falha "O modelo não respondeu"; }
 else
   echo "Nenhum pedido mudou desde a última rodada: vale a conferência com as respostas guardadas."
 fi

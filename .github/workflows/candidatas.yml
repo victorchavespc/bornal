@@ -1,4 +1,4 @@
-# Arquivo mínimo de propósito: tudo acontece em scripts/ci/candidatas.sh. Avalia IAs que ainda não estão no app e nunca publica.
+# Arquivo mínimo de propósito: tudo acontece em scripts/ci/candidatas.sh. Avalia IAs fora da rodada de publicação e nunca publica.
 name: IAs candidatas
 on:
   workflow_dispatch:

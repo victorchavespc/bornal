@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        modelo: [e2b, e4b]
+        modelo: [lfm3, e2b, e4b]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6

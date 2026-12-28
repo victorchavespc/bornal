@@ -1,6 +1,6 @@
-Ditado novo, do próprio Bornal: escreve enquanto você fala, sem internet, e erra bem menos com voz baixa, eco ou barulho. Baixe em Perguntar ou em Modelos de IA (411 MB).
-Pergunte qualquer coisa: a IA agora conversa sobre todo assunto, lembra o que já foi dito e cita os guias e livros quando tratam do tema.
-Em emergência, o guia continua vindo primeiro. Com o modelo maior, um botão mostra depois o que mais a IA sabe.
-Dose de remédio que não bate com os guias não aparece na resposta da IA.
-O app reconhece melhor uma emergência contada do seu jeito, como "não para de sangrar" ou "meu pai caiu e não acorda".
-O aviso de riscos mudou por causa da IA e será mostrado de novo.
+O Bornal agora diz que está em beta: ainda em construção, até a versão 1.0.
+Quatro IAs para escolher, da mais leve à mais forte, em Modelos de IA. O app diz o que cada uma pede de memória, quanto acertou nos testes e qual combina com o seu celular.
+Celular simples também conversa com a IA: a LFM3 tem 1,4 GB. Como ela erra mais, o que está nos guias quem responde é o próprio guia.
+Em emergência, a IA não mistura mais passos feitos para quem está sem hospital por perto, e dose só aparece junto da condição escrita no guia.
+Se uma IA fechar o app, só ela passa a rodar de outro jeito. As outras continuam como estavam.
+O aviso de riscos mudou e será mostrado de novo.

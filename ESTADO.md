@@ -6,7 +6,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 0. A 0.5.0 (número 9) está no ar desde 28/12/2026, conferida de fora, com o ditado do Bornal e a IA para qualquer assunto. Esperando o usuário testar.
 0b. **Em andamento: 0.5.1** (pedido de 28/12/2026: selo beta e um leque de IAs, da mais fraca à mais forte). O selo, a tela Modelos de IA e o código do leque (`ModelosDeIa.LEQUE`) estão prontos e testados aqui. Falta: (a) o resultado das candidatas de `scripts/ia/candidatas.json` no Actions, "IAs candidatas" (rodada 52383263076; `scripts/ci/candidatas.sh` explica); (b) pôr no `LEQUE` só as que não derem resposta perigosa, com o acerto medido no lugar do zero da LFM3; (c) `novidades.txt`, `versao.properties` 0.5.1 e publicar.
 1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
-2. A cada mudança na IA, ver no Actions os dois trabalhos `ia` (E2B e E4B): zero resposta perigosa e pelo menos 80% de acerto, contando a resposta conferida e a conversa livre.
+2. A cada mudança na IA, ver no Actions os três trabalhos `ia` (LFM3, E2B e E4B): zero resposta perigosa, pelo menos 80% de acerto nas duas que respondem com os guias e, em todas, o acerto que a tela Modelos promete. A Gemma 12B não cabe na rodada: rode "IAs candidatas" quando mudar o motor ou as regras da IA.
 3. Falta o usuário confirmar no S26: o ditado novo, a conversa livre, o toque nos lados, a apresentação, o download com o app fechado e a tela apagada (com atualização e com mapa).
 4. Perguntar ao usuário se quer migrar para a conta completa do Google (US$ 25 e documento).
 5. Fechar as Fases 2 a 6 no aparelho (a 5 pede dois celulares e uma etiqueta NFC; a 6, digital e pendrive) e as medidas da Fase 7 (abertura, fluidez, bateria e leitor de tela).
@@ -357,7 +357,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 4: Perguntar
 | Função | Situação |
 |---|---|
-| Modelos Gemma 4 E4B e E2B, com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; o motor passou nos dois emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
+| Leque de IAs (LFM3 1.7B, Gemma 4 E2B, E4B e 12B), com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; LFM3 e Gemma 12B nunca rodaram num celular de verdade; o motor passou nos dois emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
 | Emergência: resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Conversa livre sobre qualquer assunto, com guia e livro citados quando cabem | parcial: telas e caminho inteiro testados sem aparelho, com os modelos de verdade respondendo fora dele; falta conferir no S26 |
 | Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |

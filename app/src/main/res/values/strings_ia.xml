@@ -119,7 +119,7 @@
     <string name="modelos_trazer">Trazer um arquivo .litertlm</string>
     <string name="modelos_trazendo">Copiando para a pasta Bornal: %1$d%%</string>
     <string name="modelos_nao_serve">Esse arquivo não é um modelo .litertlm.</string>
-    <string name="modelos_origem">Gemma 4: do Google, licença Apache 2.0. LFM: da Liquid AI, licença LFM Open License 1.0. Os arquivos vêm do Hugging Face, e o Bornal confere o SHA-256 de cada download.</string>
+    <string name="modelos_origem">O acerto foi medido num computador, com 64 perguntas iguais para todas. A velocidade muda de celular para celular: meça a sua aqui. Gemma 4: do Google, licença Apache 2.0. LFM: da Liquid AI, licença LFM Open License 1.0. Os arquivos vêm do Hugging Face, e o Bornal confere o SHA-256 de cada download.</string>
     <string name="modelos_velocidade">Velocidade</string>
     <string name="modelos_medir">Medir a velocidade</string>
     <string name="modelos_medindo">Medindo. Leva até um minuto.</string>

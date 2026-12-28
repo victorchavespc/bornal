@@ -182,6 +182,13 @@ class IaTelasTest {
         aparece("Escrevendo."); aparece("Parar"); naoAparece("Nova conversa"); naoAparece("Lendo 3 trechos"); fotografar("livre-escrevendo")
     }
 
+    /** A dose que contradiz o guia não está na tela; no lugar dela, só o aviso. */
+    @Test fun doseRetiradaDeixaSoOAviso() {
+        val linhas = listOf(LinhaLivre("Febre se trata com paracetamol, conforme o peso."), LinhaLivre("", alerta = LinhaLivre.Alerta.DOSE_ERRADA), LinhaLivre("Pese a criança antes.", LinhaLivre.Jeito.ITEM, "•"))
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(pronta, livre.copy(pergunta = "Remédio para febre?", livre = linhas)), AcoesPerguntar()) }
+        aparece("Tirei daqui uma dose que não bate com os guias. Veja a dose certa no guia ou na bula."); fotografar("livre-dose-retirada")
+    }
+
     @Test fun conversaLivrePensando() {
         mostrar { TelaPerguntar(DadosPerguntar(pronta, livre.copy(passo = Passo.PENSANDO, livre = emptyList())), AcoesPerguntar()) }
         regra.mainClock.autoAdvance = false

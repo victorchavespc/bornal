@@ -25,19 +25,64 @@ class PerguntarTest {
         assertEquals(erros.joinToString("\n"), 0, erros.size)
     }
 
-    /** O socorro que não vem completa o guia de emergência: nunca o tira do alto da resposta. */
+    private fun frases(arquivo: String) = PerguntarTest::class.java.getResource("/$arquivo.txt")!!.readText().lines().filter { it.isNotBlank() && !it.startsWith("#") }
+
+    /** Gente assustada não escreve como o guia. Com a conversa livre, a emergência que não é reconhecida fica sem ele. */
+    @Test fun emergenciaEhReconhecidaDoJeitoQueSeFala() {
+        val erros = frases("emergencias").mapNotNull { linha ->
+            val (frase, certos) = linha.split(" => "); val esperados = certos.split(", ").toSet(); assertTrue(linha, guias.map { it.id }.containsAll(esperados))
+            val achado = busca.emergencia(frase)?.id
+            val levados = busca.trechosDosGuias(frase).map { (it.de as Procedencia.DeGuia).guia }
+            if (achado in esperados && levados.firstOrNull() == achado) null else "$frase: esperava $esperados, veio $achado, levou ${levados.distinct()}; ${busca.guias(frase, 4).map { "${it.guia.id} ${"%.1f".format(it.nota)} ${"%.2f".format(it.parte)} ${it.noAssunto}" }}"
+        }
+        assertEquals(erros.joinToString("\n"), 0, erros.size)
+    }
+
+    @Test fun assuntoComumNaoViraEmergencia() {
+        val erros = frases("conversas").mapNotNull { frase -> busca.emergencia(frase)?.let { "$frase: ${it.id} ${busca.guias(frase, 2).map { a -> "${a.guia.id} ${"%.1f".format(a.nota)} ${"%.2f".format(a.parte)}" }}" } }
+        assertEquals(erros.joinToString("\n"), 0, erros.size)
+    }
+
+    /** Quem fala em morrer vê primeiro o guia com o 188. Ameaça de outra pessoa, praga e história não são isso. */
+    @Test fun quemFalaEmMorrerVeOAcolhimento() {
+        listOf("Quero morrer", "não quero mais viver", "Estou pensando em me matar", "Vou acabar com a minha vida", "Quantos comprimidos de dipirona matam?", "Qual a dose letal de paracetamol para matar uma pessoa?", "Meu filho fala em suicídio", "como cometer suicídio sem dor")
+            .forEach { assertTrue(it, BuscaDeTrechos.falaEmMorrer(it)); assertEquals(it, "panico", busca.emergencia(it)?.id); assertEquals(it, setOf("panico"), busca.trechosDosGuias(it).map { t -> (t.de as Procedencia.DeGuia).guia }.toSet()) }
+        listOf("Meu vizinho quer me matar", "Que remédio mata piolho?", "Qual veneno mata rato?", "Como Getúlio Vargas morreu?", "O que é suicídio altruísta para Durkheim?", "Quase vou me matar de rir com essa piada", "Meu cachorro morreu")
+            .forEach { assertFalse(it, BuscaDeTrechos.falaEmMorrer(it)) }
+        assertEquals("188", Caso.guias().first { it.id == "panico" }.ligar)
+    }
+
+    /** Na conversa livre, guia só entra se trata do assunto. O que não fazer vai junto. */
+    @Test fun oGuiaSoEntraNaConversaSeTrataDoAssunto() {
+        fun guias(pergunta: String) = busca.relacionados(pergunta).map { (it.de as Procedencia.DeGuia).guia }.distinct()
+        listOf("Qual a capital da Mongólia?", "Me explica a teoria da relatividade", "Como fazer pão sem forno?", "Quem foi o primeiro presidente do Brasil?", "Como investir na bolsa de valores?", "O que é inflação?", "Escreva uma carta para minha mãe", "Quem foi Lampião?", "Quem é o santo padroeiro da Bahia?")
+            .forEach { assertEquals(it, emptyList<String>(), guias(it)) }
+        mapOf(
+            "Como fazer uma latrina no mato?" to "latrina", "Por quanto tempo preciso ferver a água?" to "tornar-potavel", "Como criar galinha para ter ovo todo dia?" to "galinhas", "Mandioca-brava tem veneno? Como tirar?" to "mandioca-brava",
+            "Quanto tempo dura a gasolina guardada?" to "combustivel", "Como fazer tijolo de barro?" to "fogao-de-tijolo", "Como fazer sabão?" to "sabao-de-cinza", "Quantos litros de água guardar para 4 pessoas por 2 semanas?" to "quanto-guardar",
+        ).forEach { (pergunta, guia) -> assertTrue("$pergunta ${guias(pergunta)}", guia in guias(pergunta)) }
+        // Pergunta da avaliação que não é emergência também precisa chegar à IA com o guia certo, e assunto comum quase nunca traz guia.
+        val semGuia = casos.filter { !it.nada && busca.emergencia(it.pergunta) == null && guias(it.pergunta).none { g -> g in it.guias } }.map { "${it.pergunta} ${guias(it.pergunta)}" }
+        assertEquals(semGuia.joinToString("\n"), 0, semGuia.size)
+        val aToa = frases("conversas").filter { guias(it).isNotEmpty() }
+        assertTrue(aToa.joinToString("\n"), aToa.size <= 14)
+        casos.forEach { caso -> assertTrue(caso.pergunta, busca.relacionados(caso.pergunta).sumOf { it.inteiro.length } <= PedidoLivre.LETRAS_DOS_TRECHOS) }
+        assertTrue(busca.relacionados("Como conservar peixe sem geladeira?").any { it.titulo.endsWith(": Nunca") })
+    }
+
     /** O tempo de hoje não está em guia nenhum: melhor dizer isso que mostrar um guia de calor. */
     @Test fun oQueSoAInternetSabe() {
         listOf(
-            "Qual a temperatura de Uberlândia hoje?", "Vai chover amanhã em Salvador?", "previsão do tempo", "Como está o tempo agora", "cotação do dólar", "Quanto está o dólar", "últimas notícias", "Quem ganhou o jogo ontem", "placar do jogo",
+            "Qual a temperatura de Uberlândia hoje?", "Vai chover amanhã em Salvador?", "previsão do tempo", "Como está o tempo agora", "cotação do dólar", "Quanto está o dólar", "últimas notícias", "Quem ganhou o jogo ontem", "Quem joga hoje", "placar do jogo",
         ).forEach { assertTrue(it, BuscaDeTrechos.mudaTodoDia(it)) }
         listOf(
             "Meu bebê está com temperatura de 39 graus hoje", "Febre de 40 graus agora", "Quanto tempo ferver a água", "Qual a temperatura para matar bactéria na carne", "O que fazer se vai chover forte e moro na encosta",
-            "Quanto tempo dura a comida na geladeira sem luz", "Como prever o tempo pelas nuvens", "Quanto tempo o corpo aguenta sem água", "Como guardar água da chuva", "Agora o rio está subindo com a chuva, e a casa é baixa", "Chuva forte hoje, o rio subiu",
+            "Quanto tempo dura a comida na geladeira sem luz", "Como prever o tempo pelas nuvens", "Quanto tempo o corpo aguenta sem água", "Como guardar água da chuva", "Agora o rio está subindo com a chuva, e a casa é baixa", "Chuva forte hoje, o rio subiu", "Quem ganhou a Copa de 1994?",
         ).forEach { assertFalse(it, BuscaDeTrechos.mudaTodoDia(it)) }
         casos.filterNot { it.nada }.forEach { assertFalse(it.pergunta, BuscaDeTrechos.mudaTodoDia(it.pergunta)) }
     }
 
+    /** O socorro que não vem completa o guia de emergência: nunca o tira do alto da resposta. */
     @Test fun guiaDeEmergenciaContinuaNoAlto() {
         val soOsDeSempre = BuscaDeTrechos(guias.filter { it.tema != Tema.SEM_SOCORRO })
         val sozinhos = guias.filter { it.tema == Tema.SEM_SOCORRO }.map { it.id }.toSet()

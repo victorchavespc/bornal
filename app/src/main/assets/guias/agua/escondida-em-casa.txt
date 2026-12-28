@@ -1,6 +1,6 @@
 titulo: Água escondida em casa
 resumo: Aquecedor, canos, gelo e caixa d'água guardam litros. Feche o registro antes que suje.
-palavras: faltou água, boiler, aquecedor, cano, gelo, caixa acoplada, piscina
+palavras: faltou água, boiler, aquecedor, cano, gelo, caixa acoplada, piscina, torneira seca, dentro de casa
 veja: tornar-potavel quanto-guardar chuva
 consulta: 2026-12-27
 fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html

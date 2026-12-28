@@ -1,6 +1,6 @@
 # Riscos e responsabilidade
 
-Vale a partir de 27 de dezembro de 2026.
+Vale a partir de 28 de dezembro de 2026.
 
 ## Em resumo
 - Havendo socorro, chame primeiro: SAMU 192, Bombeiros 193, Polícia 190. O Bornal é para enquanto a ajuda não chega, ou quando ela não vem.
@@ -19,7 +19,9 @@ Treine em dia calmo o que der para treinar. Não experimente por curiosidade o q
 Caçar, pescar, entrar em lugar que não é seu e usar a força têm regras em lei. Alguns guias explicam o que muda em estado de necessidade ou legítima defesa, mas não são parecer de advogado.
 
 ## Inteligência artificial
-Ela roda no seu celular e pode inventar, trocar números ou entender errado. Por isso cada resposta mostra de onde saiu. Abra a fonte antes de agir, ainda mais se for de saúde.
+Ela roda no seu celular, conversa sobre qualquer assunto e pode inventar, trocar números ou entender errado.
+Quando reconhece uma emergência, ela só repete o que está nos guias. No resto, responde também de memória: linha com número saiu de um guia, livro ou documento seu, e o número abre a fonte. Linha sem número ninguém conferiu.
+Não aposte a saúde, a liberdade nem dinheiro em uma linha sem número. Dose de remédio e telefone ditos de memória aparecem marcados: confira antes.
 
 ## Mapas, bússola e outras ferramentas
 Mapa pode estar velho, incompleto ou errado: rua fechada, ponte caída, poço seco, hospital sem atendimento. Rota não conhece o perigo do caminho.

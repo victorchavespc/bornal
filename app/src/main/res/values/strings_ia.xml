@@ -19,15 +19,19 @@
     <string name="perguntar_voz_falhou">O reconhecimento de voz falhou. Toque de novo no microfone ou escreva.</string>
     <string name="perguntar_sem_idioma">Falta a voz deste idioma no aparelho. Baixe em Configurações do Android, em Reconhecimento de voz no dispositivo.</string>
     <string name="perguntar_capa">Pergunte sem internet</string>
-    <string name="perguntar_explica">A IA do celular lê os guias, os livros e os seus documentos e responde só com o que está neles.</string>
+    <string name="perguntar_explica">Qualquer assunto. A IA do celular responde com o que sabe e, se o assunto está nos guias, nos livros ou nos seus documentos, mostra de onde tirou.</string>
     <string name="perguntar_exemplos">Exemplos</string>
     <string-array name="perguntas_de_exemplo">
         <item>Quanta água guardar para 4 pessoas?</item>
         <item>Como achar o sul de noite?</item>
-        <item>A luz acabou. O que faço com a comida da geladeira?</item>
+        <item>Como fazer pão sem forno?</item>
+        <item>Me explique como funciona um rádio</item>
     </string-array>
     <string name="perguntar_mais">Mais da IA</string>
-    <string name="perguntar_nova">Nova pergunta</string>
+    <string name="perguntar_nova">Nova conversa</string>
+    <string name="perguntar_continuar">Continue a conversa</string>
+    <string name="perguntar_antes">Antes, nesta conversa</string>
+    <string name="perguntar_soltar">Ver o que mais a IA sabe</string>
     <string name="perguntar_parar">Parar</string>
     <string name="perguntar_de_novo">Perguntar de novo</string>
     <string name="perguntar_historico">Histórico de perguntas</string>
@@ -53,8 +57,17 @@
     <string name="resposta_seguir">Abrir: %1$s</string>
     <string name="resposta_da_ia">Resposta da IA</string>
     <string name="resposta_aviso">Escrita pela IA do celular só com as fontes abaixo. Toque no número para conferir.</string>
+    <string name="resposta_livre">O que mais a IA sabe</string>
+    <string name="resposta_livre_fontes">O número abre de onde saiu. Linha sem número é o que a IA sabe de memória, e pode ter erro.</string>
+    <string name="resposta_livre_memoria">É o que a IA sabe de memória, e pode ter erro. Confira o que for importante.</string>
+    <string name="resposta_pensando">Pensando.</string>
+    <string name="resposta_escrevendo">Escrevendo.</string>
+    <string name="resposta_dose">Dose de memória: confira na bula antes de dar.</string>
+    <string name="resposta_telefone">Número de memória: confira antes de contar com ele.</string>
+    <string name="resposta_livre_nada">A IA não respondeu. Tente com outras palavras.</string>
+    <string name="resposta_livre_parou">A resposta foi interrompida aqui.</string>
     <string name="resposta_nada">Não encontrei isso na biblioteca.</string>
-    <string name="resposta_muda_todo_dia">Isso muda a cada hora, e só a internet sabe. O Bornal responde com o que está guardado no celular.</string>
+    <string name="resposta_muda_todo_dia">Isso muda com os dias, e só a internet sabe ao certo. A IA diz o que costuma valer.</string>
     <string name="resposta_nada_dica">Tente com outras palavras. Mais livros na aba Biblioteca também ajudam.</string>
     <string name="resposta_parou">A resposta foi interrompida. O que aparece aqui já estava conferido.</string>
     <string name="resposta_parou_vazia">A resposta foi interrompida antes da primeira frase.</string>
@@ -84,7 +97,7 @@
     <string name="modelos_apertado">Este celular tem pouca memória para a IA. Pode ficar muito lenta ou não abrir.</string>
     <string name="modelo_e4b">O maior. Pede celular de 12 GB de memória.</string>
     <string name="modelo_e2b">Menor e mais rápido. Nos testes do Bornal, acertou tanto quanto o maior.</string>
-    <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal: a conferência das frases continua valendo.</string>
+    <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal e pode errar mais.</string>
     <string name="modelo_recomendado">Recomendado para este celular</string>
     <string name="modelo_em_uso">Em uso</string>
     <string name="modelo_usar">Usar este</string>

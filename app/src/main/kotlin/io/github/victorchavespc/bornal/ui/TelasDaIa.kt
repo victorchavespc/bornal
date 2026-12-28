@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -56,6 +57,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.biblioteca.Baixa
@@ -72,6 +77,7 @@ import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.LinhaLivre
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.Passagem
@@ -101,7 +107,7 @@ data class DadosPerguntar(
 )
 
 class AcoesPerguntar(
-    val escrever: (String) -> Unit = {}, val perguntar: (String) -> Unit = {}, val ouvir: () -> Unit = {}, val parar: () -> Unit = {}, val nova: () -> Unit = {}, val ler: () -> Unit = {},
+    val escrever: (String) -> Unit = {}, val perguntar: (String) -> Unit = {}, val ouvir: () -> Unit = {}, val parar: () -> Unit = {}, val nova: () -> Unit = {}, val soltar: () -> Unit = {}, val ler: () -> Unit = {},
     val abrirFonte: (Procedencia) -> Unit = {}, val seguirGuia: (Guia) -> Unit = {}, val ligar: (String) -> Unit = {}, val baixar: (Pacote) -> Unit = {}, val tentar: () -> Unit = {},
     val historico: () -> Unit = {}, val modelos: () -> Unit = {}, val traduzir: () -> Unit = {}, val foto: () -> Unit = {}, val baixas: AcoesBiblioteca = AcoesBiblioteca(),
 )
@@ -115,7 +121,7 @@ fun TelaPerguntar(dados: DadosPerguntar, acoes: AcoesPerguntar) = Tela(
         dados.avisoDaVoz?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
         val vale = dados.texto.any(Char::isLetterOrDigit)
         AvisoDoMicrofone(dados.microfone, dados.forca)
-        CampoDeConversa(dados.texto, stringResource(R.string.perguntar_campo), aoEnviar = { if (vale) acoes.perguntar(dados.texto) }, aoMudar = acoes.escrever) {
+        CampoDeConversa(dados.texto, stringResource(if (dados.conversa == null) R.string.perguntar_campo else R.string.perguntar_continuar), aoEnviar = { if (vale) acoes.perguntar(dados.texto) }, aoMudar = acoes.escrever) {
             dados.microfone?.let { BotaoDeFala(it, R.string.perguntar_falar, acoes.ouvir) }
             BotaoRedondo(R.drawable.ic_mandar, stringResource(R.string.perguntar_botao), habilitado = vale, cheio = true) { acoes.perguntar(dados.texto) }
         }
@@ -201,37 +207,97 @@ private fun Respondida(conversa: Conversa, dados: DadosPerguntar, acoes: AcoesPe
         }
     }
     val resposta = conversa.resposta
+    val abrirNumero = { n: Int -> conversa.trechos.getOrNull(n - 1)?.let { acoes.abrirFonte(it.de) } ?: Unit }
     if (resposta.achou) {
         Cartao {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.resposta_da_ia), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 if (conversa.terminou) BotaoDeVoz(dados.lendo, aoTocar = acoes.ler)
             }
-            Linhas(resposta.linhas) { n -> conversa.trechos.getOrNull(n - 1)?.let { acoes.abrirFonte(it.de) } }
+            Linhas(resposta.linhas, abrirNumero)
+        }
+    }
+    if (conversa.pedeInternet && conversa.passo != Passo.SEM_IA) Miudo(stringResource(R.string.resposta_muda_todo_dia))
+    if (conversa.livre.isNotEmpty()) {
+        Cartao {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(if (conversa.emergencia == null) R.string.resposta_da_ia else R.string.resposta_livre), Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+                if (conversa.terminou && !resposta.achou) BotaoDeVoz(dados.lendo, aoTocar = acoes.ler)
+            }
+            LinhasLivres(conversa.livre, abrirNumero)
         }
     }
     when (conversa.passo) {
         Passo.BUSCANDO -> Trabalhando(stringResource(R.string.resposta_buscando))
         Passo.LIGANDO -> Trabalhando(stringResource(R.string.ia_ligando))
-        Passo.PENSANDO -> Trabalhando(pluralStringResource(R.plurals.resposta_lendo, conversa.trechos.size, conversa.trechos.size))
-        Passo.PRONTA -> if (!resposta.achou && conversa.pedeInternet) Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_muda_todo_dia)) else if (!resposta.achou) Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_nada) + "\n" + stringResource(R.string.resposta_nada_dica))
-        Passo.PAROU -> Text(stringResource(if (resposta.achou) R.string.resposta_parou else R.string.resposta_parou_vazia), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Passo.PENSANDO -> Trabalhando(
+            if (conversa.solta) stringResource(if (conversa.livre.isEmpty()) R.string.resposta_pensando else R.string.resposta_escrevendo) else pluralStringResource(R.plurals.resposta_lendo, conversa.trechos.size, conversa.trechos.size),
+        )
+        Passo.PRONTA -> when {
+            conversa.solta && conversa.livre.isEmpty() -> Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_livre_nada))
+            !conversa.achou -> Vazio(R.drawable.gravura_lampiao, stringResource(R.string.resposta_nada) + "\n" + stringResource(R.string.resposta_nada_dica))
+        }
+        Passo.PAROU -> Text(
+            stringResource(if (conversa.livre.isNotEmpty()) R.string.resposta_livre_parou else if (resposta.achou && !conversa.solta) R.string.resposta_parou else R.string.resposta_parou_vazia), color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Passo.SEM_IA -> SituacaoDaIa(dados, acoes)
     }
     if (!conversa.terminou) { if (conversa.passo != Passo.BUSCANDO) BotaoContorno(stringResource(R.string.perguntar_parar), icone = R.drawable.ic_parar, aoTocar = acoes.parar); return }
 
-    if (resposta.achou) {
+    if (conversa.achou) {
         if (resposta.cortadas > 0) Miudo(pluralStringResource(R.plurals.resposta_cortadas, resposta.cortadas, resposta.cortadas))
-        Miudo(stringResource(R.string.resposta_aviso), R.drawable.ic_ia)
+        val aviso = when { conversa.livre.isEmpty() -> R.string.resposta_aviso; conversa.fontes.isEmpty() -> R.string.resposta_livre_memoria; else -> R.string.resposta_livre_fontes }
+        Miudo(stringResource(aviso), R.drawable.ic_ia)
+        if (conversa.podeSoltar && conversa.passo == Passo.PRONTA) BotaoContorno(stringResource(R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
         Fontes(conversa.fontes, acoes.abrirFonte)
         LembreteDeRiscos(R.string.riscos_resposta)
     } else if (conversa.trechos.isNotEmpty()) {
         Parte(stringResource(if (conversa.passo == Passo.SEM_IA) R.string.resposta_trechos else R.string.resposta_parecidos))
         conversa.trechos.take(if (conversa.passo == Passo.SEM_IA) TRECHOS_SEM_IA else 2).forEach { Trecho(it, acoes.abrirFonte) }
+        if (conversa.podeSoltar && conversa.passo == Passo.PRONTA) BotaoContorno(stringResource(R.string.perguntar_soltar), icone = R.drawable.ic_ia, aoTocar = acoes.soltar)
     }
     if (conversa.passo == Passo.PAROU || conversa.passo == Passo.SEM_IA) BotaoContorno(stringResource(R.string.perguntar_de_novo), icone = R.drawable.ic_atualizar) { acoes.perguntar(conversa.pergunta) }
     BotaoContorno(stringResource(R.string.perguntar_nova), icone = R.drawable.ic_mais, aoTocar = acoes.nova)
+    if (conversa.antes.isNotEmpty()) {
+        Parte(stringResource(R.string.perguntar_antes))
+        conversa.antes.asReversed().forEach { Anterior(it, acoes) }
+    }
 }
+
+/** O que já foi respondido nesta conversa. Fechado ocupa uma linha: a resposta nova é sempre a primeira da tela. */
+@Composable
+private fun Anterior(conversa: Conversa, acoes: AcoesPerguntar) {
+    var aberta by rememberSaveable(conversa.numero) { mutableStateOf(false) }
+    val abrirNumero = { n: Int -> conversa.trechos.getOrNull(n - 1)?.let { acoes.abrirFonte(it.de) } ?: Unit }
+    if (aberta) Cartao(conversa.pergunta) { Linhas(conversa.resposta.linhas, abrirNumero); LinhasLivres(conversa.livre, abrirNumero) }
+    else Grupo { Linha(conversa.pergunta) { aberta = true } }
+}
+
+/** A conversa livre: títulos, listas e negrito, com o número só no que saiu da biblioteca. */
+@Composable
+private fun LinhasLivres(linhas: List<LinhaLivre>, abrir: (Int) -> Unit) = linhas.forEach { linha ->
+    val perigo = MaterialTheme.colorScheme.error
+    if (linha.jeito == LinhaLivre.Jeito.TITULO) Text(linha.texto, Modifier.padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    else Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).padding(vertical = 3.dp).semantics(mergeDescendants = true) {}) {
+                linha.marca?.let { Text(it, Modifier.widthIn(min = 26.dp).padding(end = 6.dp), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold) }
+                Text(linha.texto.comNegrito(), style = MaterialTheme.typography.bodyLarge)
+            }
+            linha.fontes.forEach { Numero(it) { abrir(it) } }
+        }
+        linha.alerta?.let {
+            Row(Modifier.padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_alerta), null, Modifier.size(18.dp), tint = perigo)
+                Text(stringResource(it.texto), Modifier.padding(start = 8.dp), color = perigo, style = MaterialTheme.typography.titleSmall)
+            }
+        }
+    }
+}
+
+@get:StringRes internal val LinhaLivre.Alerta.texto get() = if (this == LinhaLivre.Alerta.DOSE) R.string.resposta_dose else R.string.resposta_telefone
+
+private fun String.comNegrito() = buildAnnotatedString { split("**").forEachIndexed { i, parte -> if (i % 2 == 0) append(parte) else withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(parte) } } }
 
 @Composable
 private fun Linhas(linhas: List<LinhaConferida>, abrir: (Int) -> Unit) = linhas.forEach { linha ->
@@ -315,8 +381,10 @@ fun TelaHistorico(perguntas: List<Guardado<PerguntaFeita>>?, aoVoltar: () -> Uni
                 else Column(Modifier.padding(vertical = 6.dp)) {
                     Cartao(feita.valor.pergunta) {
                         Text(data.format(Date(feita.alteradoEm)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (feita.valor.linhas.isEmpty()) Text(stringResource(R.string.resposta_nada))
-                        else Linhas(feita.valor.linhas) { n -> feita.valor.fontes.firstOrNull { it.numero == n }?.let { aoAbrirFonte(it.de) } }
+                        val abrirNumero = { n: Int -> feita.valor.fontes.firstOrNull { it.numero == n }?.let { aoAbrirFonte(it.de) } ?: Unit }
+                        if (feita.valor.linhas.isEmpty() && feita.valor.livre.isEmpty()) Text(stringResource(R.string.resposta_nada))
+                        Linhas(feita.valor.linhas, abrirNumero)
+                        LinhasLivres(feita.valor.livre, abrirNumero)
                         PeDoCartao {
                             BotaoLeve(stringResource(R.string.perguntar_de_novo), icone = R.drawable.ic_atualizar) { aoPerguntar(feita.valor.pergunta) }
                             BotaoLeve(stringResource(R.string.historico_apagar), perigo = true, icone = R.drawable.ic_apagar) { aberta = null; aoApagar(listOf(feita.id)) }

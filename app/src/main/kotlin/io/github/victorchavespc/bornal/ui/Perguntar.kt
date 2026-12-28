@@ -176,10 +176,12 @@ internal fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
     pausar = downloads::pausar, continuar = downloads::continuar, desistir = { escopo.launch { downloads.cancelar(it) } }, mudarSoWifi = downloads::mudarSoWifi,
 )
 
-/** O que a voz lê: primeiro o guia de emergência, depois as linhas já conferidas. */
+/** O que a voz lê: primeiro o guia de emergência, depois as linhas já conferidas e o que a IA sabe. Dose e telefone de memória são ditos com o aviso. */
 private fun Conversa.emVoz(contexto: Context) = buildList {
     emergencia?.let { add(contexto.getString(R.string.resposta_primeiro) + ": " + it.titulo); add(it.resumo) }
-    if (resposta.achou) resposta.linhas.forEach { add(it.texto) } else if (passo == Passo.PRONTA && emergencia == null) add(contexto.getString(if (pedeInternet) R.string.resposta_muda_todo_dia else R.string.resposta_nada))
+    resposta.linhas.forEach { add(it.texto) }
+    livre.forEach { linha -> add(listOfNotNull(linha.marca?.takeIf { it != "•" }, linha.limpo).joinToString(" ")); linha.alerta?.let { add(contexto.getString(it.texto)) } }
+    if (!achou && passo == Passo.PRONTA && emergencia == null) add(contexto.getString(R.string.resposta_livre_nada))
 }.joinToString("\n")
 
 @Composable
@@ -217,7 +219,7 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
         AcoesPerguntar(
             escrever = { microfone.largar(); texto = it },
             perguntar = { if (microfone.estado != null && it == texto) { aEnviar = true; microfone.terminar() } else { microfone.largar(); perguntar(it, it == ditado) } },
-            ouvir = { aEnviar = false; microfone.alternar(texto) }, parar = servicos.perguntador::parar, nova = { fala.calar(); servicos.perguntador.limpar() },
+            ouvir = { aEnviar = false; microfone.alternar(texto) }, parar = servicos.perguntador::parar, nova = { fala.calar(); servicos.perguntador.limpar() }, soltar = { fala.calar(); servicos.perguntador.soltar() },
             ler = { if (falando) fala.calar() else conversa?.let { fala.falar(it.emVoz(contexto)) } },
             abrirFonte = { abrir(it.rota()) }, seguirGuia = { abrir(if (it.emergencia) "${Rota.PASSOS}/${it.id}" else rotaDoGuia(it.id)) }, ligar = contexto::discar,
             baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, tentar = servicos.ia::recomecar,
@@ -231,7 +233,7 @@ private fun UsarHistorico(voltar: () -> Unit, abrir: (String) -> Unit) {
     val servicos = LocalContext.current.servicos
     val perguntas by remember { servicos.pessoais.observar(Tipo.PERGUNTA) }.collectAsStateWithLifecycle(null)
     TelaHistorico(
-        perguntas?.sortedByDescending { it.alteradoEm }, voltar, { abrir(it.rota()) }, { servicos.perguntador.perguntar(it); voltar() },
+        perguntas?.sortedByDescending { it.alteradoEm }, voltar, { abrir(it.rota()) }, { servicos.perguntador.limpar(); servicos.perguntador.perguntar(it); voltar() },
         { ids -> servicos.escopo.launch { ids.forEach { servicos.pessoais.apagar(it) } } },
     )
 }

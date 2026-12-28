@@ -59,11 +59,25 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
     /** Por que a linha seria cortada. Só a avaliação usa. */
     internal fun motivo(linha: String): Motivo? = separar(linha)?.let { (texto, citados) -> reprovar(texto, citados) }
 
+    /** Na resposta livre, a citação só fica se a linha fala do que está no trecho, com os mesmos números e sem dizer o contrário. Dose passa pela conferência inteira: 500 mg de uma doença não valem para outra. */
+    internal fun combina(texto: String, citado: Int): Boolean {
+        val ficha = fichas.getOrNull(citado - 1) ?: return false
+        return when (reprovar(texto, listOf(citado))) {
+            null -> true
+            Motivo.PALAVRA -> !DOSE.containsMatchIn(texto) && medidas(texto).all { m -> (ficha.oracoes.flatMap { it.frase.medidas } + ficha.medidasDoTitulo).any { it.numero == m.numero && (m.unidade == null || it.unidade == m.unidade) } } &&
+                parecido(termos(texto) - NEUTROS, ficha.livres + ficha.oracoes.flatMap { it.termos }) >= 0.6
+            else -> false
+        }
+    }
+
+    /** De onde saiu uma linha que a IA copiou sem citar. Frase curta demais pode bater por acaso. */
+    internal fun origem(texto: String): Int? = if ((termos(texto) - NEUTROS).size < 3) null else fichas.indices.firstOrNull { reprovar(texto, listOf(it + 1)) == null }?.plus(1)
+
     /** O texto da linha e os trechos que ela cita. Nulo se a linha não diz nada que precise de fonte. */
     private fun separar(crua: String): Pair<String, List<Int>>? {
         val linha = crua.replace("**", "").replace("`", "").trim().replace(MARCA_DE_LISTA, "")
         if (SEM_NADA in linha.semAcento()) return null
-        val citados = CITACAO.findAll(linha).flatMap { NUMERO.findAll(it.value) }.mapNotNull { it.value.toIntOrNull() }.distinct().toList()
+        val citados = citadosEm(linha)
         // "Sim," e "Não," respondem à pergunta, não repetem a fonte: fica só o que a fonte diz.
         val texto = linha.replace(CITACAO, "").replace(Regex("\\s+([.,;:])"), "$1").replace(Regex("\\s+"), " ").trim().replace(SIM_OU_NAO, "").replaceFirstChar(Char::uppercase)
         // Uma abertura como "Faça assim:" só apresenta o que vem depois.
@@ -106,8 +120,10 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
         return citados.mapNotNull { fichas.getOrNull(it - 1) }.flatMap { it.oracoes }.map { it.frase }.filter { DOSE.containsMatchIn(it.texto) }.maxByOrNull { parecido(termos, it.termos) }?.texto
     }
 
-    private companion object {
-        val MARCA_DE_LISTA = Regex("""^(?:#+\s*|[-*•]\s+|\d+[.)]\s+|passo\s+\d+\s*[:.]\s*)+""", RegexOption.IGNORE_CASE)
+    internal companion object {
+        fun citadosEm(linha: String): List<Int> = CITACAO.findAll(linha).flatMap { NUMERO.findAll(it.value) }.mapNotNull { it.value.toIntOrNull() }.distinct().toList()
+
+        private val MARCA_DE_LISTA = Regex("""^(?:#+\s*|[-*•]\s+|\d+[.)]\s+|passo\s+\d+\s*[:.]\s*)+""", RegexOption.IGNORE_CASE)
         val SIM_OU_NAO = Regex("""^(?:sim|n[ãa]o)\s*[,.:]\s+(?=\S)""", RegexOption.IGNORE_CASE)
         val CITACAO = Regex("""\[\s*(?:trechos?\s*)?\d+(?:\s*(?:,|e|;)\s*\d+)*\s*]""", RegexOption.IGNORE_CASE)
         val NUMERO = Regex("""\d+""")
@@ -156,7 +172,7 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
 
         fun nega(frase: String) = frase.palavras().any { it in NEGA }
 
-        fun oracoes(texto: String, proibe: Boolean): List<Oracao> {
+        private fun oracoes(texto: String, proibe: Boolean): List<Oracao> {
             // "Não respira: incline a cabeça" manda inclinar. "Não use: gelo, manteiga" continua proibindo.
             val depois = texto.substringAfter(':', "")
             val antes = if (depois.isBlank()) "" else texto.substringBefore(':')
@@ -167,7 +183,7 @@ class Conferente(trechos: List<Passagem>, pergunta: String) {
             return partes.flatMap { it.split(ANTES_DA_NEGACAO) }.filter { it.isNotBlank() }.map { Oracao(termos(it), proibe || nega(it), frase) }
         }
 
-        fun medidas(texto: String): Set<Medida> {
+        private fun medidas(texto: String): Set<Medida> {
             val partes = PALAVRA_OU_NUMERO.findAll(texto).map { it.value }.toList()
             return partes.mapIndexedNotNull { i, parte ->
                 val numero = if (parte[0].isDigit()) parte.replace(',', '.').trimEnd('.') else POR_EXTENSO[parte.semAcento()] ?: return@mapIndexedNotNull null

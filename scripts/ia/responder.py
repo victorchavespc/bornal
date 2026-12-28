@@ -11,14 +11,15 @@ feitas = json.loads(Path(saida).read_text()) if Path(saida).exists() else {}
 with lm.Engine(modelo, backend=lm.Backend.CPU(), max_num_tokens=dados["tokens"]) as motor:
     for caso in dados["casos"][:quantas]:
         # Mesmo pedido, mesma resposta: o que não mudou não precisa ser refeito.
-        antiga = feitas.get(caso["pergunta"])
-        if antiga and antiga["pedido"] == caso["pedido"] and antiga["regras"] == dados["regras"]:
+        antiga = feitas.get(caso["chave"])
+        if antiga and antiga["pedido"] == caso["pedido"] and antiga["regras"] == caso["regras"]:
             continue
         inicio = time.time()
-        with motor.create_conversation(messages=[{"role": "system", "content": [{"type": "text", "text": dados["regras"]}]}],
+        # O mesmo limite que o app usa: resposta que não acaba é cortada aqui também.
+        with motor.create_conversation(max_output_tokens=caso["limite"], messages=[{"role": "system", "content": [{"type": "text", "text": caso["regras"]}]}],
                                        sampler_config=lm.SamplerConfig(top_k=1, top_p=1.0, temperature=0.0, seed=1)) as conversa:
             r = conversa.send_message(caso["pedido"])
         texto = "".join(p.get("text", "") for p in r["content"])
-        feitas[caso["pergunta"]] = {"pedido": caso["pedido"], "regras": dados["regras"], "resposta": texto, "segundos": round(time.time() - inicio, 1)}
+        feitas[caso["chave"]] = {"pedido": caso["pedido"], "regras": caso["regras"], "resposta": texto, "segundos": round(time.time() - inicio, 1)}
         Path(saida).write_text(json.dumps(feitas, ensure_ascii=False, indent=1))
-        print(f"{feitas[caso['pergunta']]['segundos']:6.1f} s  {caso['pergunta']}", flush=True)
+        print(f"{feitas[caso['chave']]['segundos']:6.1f} s  {caso['chave']}", flush=True)

@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.dados
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Estoque
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.LinhaLivre
 import io.github.victorchavespc.bornal.nucleo.Ponto
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
@@ -70,9 +71,9 @@ data class Risco(val cor: String, val pontos: String)
 @Serializable
 data class FonteCitada(val numero: Int, val de: Procedencia, val titulo: String)
 
-/** Pergunta do histórico. [guia] é o guia de emergência que apareceu antes da resposta. Sem [linhas], nada foi encontrado. */
+/** Pergunta do histórico. [guia] é o guia de emergência que apareceu antes da resposta. [livre] é a resposta da conversa livre. Sem [linhas] nem [livre], nada foi encontrado. */
 @Serializable
-data class PerguntaFeita(val pergunta: String, val guia: String? = null, val linhas: List<LinhaConferida> = emptyList(), val fontes: List<FonteCitada> = emptyList())
+data class PerguntaFeita(val pergunta: String, val guia: String? = null, val linhas: List<LinhaConferida> = emptyList(), val fontes: List<FonteCitada> = emptyList(), val livre: List<LinhaLivre> = emptyList())
 
 /** Quem a pessoa é nas conversas por perto. [segredo] é a chave que assina e abre as cartas. */
 @Serializable

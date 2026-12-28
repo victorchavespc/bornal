@@ -150,7 +150,7 @@ class Ajustes(contexto: Context) {
 
     companion object {
         /** Sobe quando `riscos.md` muda no que importa, e aí o aceite é pedido de novo. */
-        const val RISCOS = 1L
+        const val RISCOS = 2L
         private const val PDFS_LEMBRADOS = 200
         /** Preferências que alguma versão já gravou e esta não lê mais: saem na abertura. */
         val APOSENTADAS = listOf("ditado_do_aparelho")

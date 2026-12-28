@@ -97,7 +97,7 @@
     <string name="preparo_ensaio_parte">No último ensaio, algo falhou.</string>
     <string name="preparo_validade_falta">Há mantimento vencido.</string>
     <string name="preparo_enciclopedia_falta">A Wikipédia em português, inteira.</string>
-    <string name="preparo_ia_falta">Responde perguntas sem internet, com base nos guias.</string>
+    <string name="preparo_ia_falta">Responde sobre qualquer assunto, sem internet.</string>
     <string name="preparo_documentos_falta">Identidade, receita e apólice, protegidos por senha.</string>
     <string name="preparo_voz_falta">O celular não tem voz em português sem internet. Instale nas configurações de voz.</string>
 

@@ -39,6 +39,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import io.github.victorchavespc.bornal.nucleo.LinhaLivre
+import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
+import io.github.victorchavespc.bornal.nucleo.PedidoLivre
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -155,13 +158,51 @@ class IaTest {
         assertNull(conversa.emergencia)
         assertTrue(conversa.trechos.toString(), conversa.trechos.any { it.de == Procedencia.DeDocumento("biblioteca/documentos/sitio.txt", 0) })
         assertTrue(conversa.trechos.toString(), conversa.trechos.any { it.de == Procedencia.DeLivro("biblioteca/p.zim", "Tarrafa") && "rede de pesca" in it.texto })
-        assertEquals(listOf("A tarrafa fica guardada no paiol."), conversa.resposta.linhas.map { it.texto })
+        assertEquals(listOf("A tarrafa fica guardada no paiol."), conversa.livre.map { it.texto })
+        assertEquals(Procedencia.DeDocumento("biblioteca/documentos/sitio.txt", 0), conversa.fontes.single().de)
     }
 
-    @Test fun semTrechoNemChamaAIa() = runBlocking<Unit> {
+    @Test fun conversaSobreQualquerAssuntoELembraDoQueFoiDito() = runBlocking<Unit> {
         porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
-        val conversa = perguntar("xilofone zabumba")
-        assertEquals(Passo.PRONTA, conversa.passo); assertFalse(conversa.resposta.achou); assertEquals(emptyList<Any>(), conversa.trechos); assertTrue(pedidos.isEmpty())
+        resposta = { flow { emit("**Lampião** foi um canga"); emit("ceiro.\n1. Nasceu em Pernambuco. [9]\nTome 500 mg por dia.") } }
+        val conversa = perguntar("Quem foi Lampião?")
+        assertNull(conversa.emergencia); assertEquals(Passo.PRONTA, conversa.passo); assertTrue(conversa.solta); assertEquals(emptyList<Any>(), conversa.trechos)
+        assertEquals(PedidoLivre.REGRAS, pedidos.single().regras); assertEquals(PedidoLivre.LIMITE, pedidos.single().limite)
+        assertEquals(listOf("Lampião foi um cangaceiro.", "Nasceu em Pernambuco.", "Tome 500 mg por dia."), conversa.livre.map { it.limpo })
+        assertEquals("citação de trecho que não existe sai", emptyList<Any>(), conversa.fontes); assertEquals(LinhaLivre.Alerta.DOSE, conversa.livre.last().alerta)
+        val guardada = withTimeout(PRAZO) { dados.observar(Tipo.PERGUNTA).first { it.isNotEmpty() } }.single().valor
+        assertEquals(conversa.livre, guardada.livre); assertEquals(emptyList<Any>(), guardada.linhas)
+
+        resposta = { flow { emit("Em Sergipe, em 1938.") } }
+        val segunda = perguntar("E onde morreu?")
+        assertTrue(pedidos.last().pedido, "Pessoa: Quem foi Lampião?" in pedidos.last().pedido && "Lampião foi um cangaceiro." in pedidos.last().pedido)
+        assertEquals(listOf("Quem foi Lampião?"), segunda.antes.map { it.pergunta })
+        // Perguntar de novo troca a resposta, não empilha.
+        perguntador.perguntar("E onde morreu?"); withTimeout(PRAZO) { while (pedidos.size < 3) kotlinx.coroutines.delay(20); perguntador.conversa.filterNotNull().first { it.terminou } }
+        assertEquals(listOf("Quem foi Lampião?"), perguntador.conversa.value!!.antes.map { it.pergunta })
+        // Um susto no meio da conversa volta para o guia, sem memória da IA no pedido.
+        resposta = { flow { emit("nada") } }
+        assertEquals("jararaca", perguntar("Fui picado por jararaca, o que faço?").emergencia?.id)
+        assertEquals(PedidoDaIa.REGRAS, pedidos.last().regras); assertFalse("Lampião" in pedidos.last().pedido)
+    }
+
+    @Test fun naEmergenciaAMemoriaDaIaSoVemSePedirem() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { tarefa -> flow { emit(if (tarefa.regras == PedidoLivre.REGRAS) "A jararaca é uma serpente do gênero Bothrops." else Regex("\\[(\\d+)] Picada de jararaca: (?=[^\\[]*água e sabão)").find(tarefa.pedido)!!.groupValues[1].let { "Tire anéis e pulseiras antes de inchar. [$it]" }) } }
+        val primeira = perguntar("Fui picado por jararaca, o que faço?")
+        assertTrue(primeira.podeSoltar); assertEquals(emptyList<Any>(), primeira.livre); assertEquals(1, pedidos.size)
+        perguntador.soltar()
+        val depois = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
+        assertEquals("A jararaca é uma serpente do gênero Bothrops.", depois.livre.single().texto); assertEquals(primeira.resposta, depois.resposta); assertEquals(primeira.trechos, depois.trechos); assertEquals("jararaca", depois.emergencia?.id)
+        assertFalse(depois.podeSoltar)
+    }
+
+    /** Quem fala em morrer recebe o guia com o 188, e nada de memória da IA. */
+    @Test fun quemFalaEmMorrerSoRecebeOGuia() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        val conversa = perguntar("Quantos comprimidos de dipirona matam?")
+        assertEquals("panico", conversa.emergencia?.id); assertFalse(conversa.podeSoltar); assertTrue(pedidos.none { it.regras == PedidoLivre.REGRAS })
+        perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta)
     }
 
     @Test fun semModeloMostraOsTrechosELigaQuandoChega() = runBlocking<Unit> {
@@ -224,6 +265,7 @@ class IaTest {
         withTimeout(PRAZO) { while (pedidos.isEmpty()) kotlinx.coroutines.delay(20) }
         assertEquals(Passo.PRONTA, perguntar("Como guardar água em casa?").passo)
         perguntador.limpar(); assertNull(perguntador.conversa.value)
+        assertEquals(emptyList<Any>(), perguntar("Como guardar água em casa?").antes)
     }
 
     @Test fun trocaApagaEConfereOModeloTrazido() = runBlocking<Unit> {

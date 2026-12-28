@@ -23,11 +23,11 @@ data class Passagem(val de: Procedencia, val titulo: String, val texto: String) 
 internal object Termos {
     private val DE_PERGUNTA = ("eu ele ela nos voce voces isso isto esse essa este esta aquele aquela qual quais onde quanto quanta quantos quantas quem porque pra pro pelo pela seu sua " +
         "devo deve devem posso pode podem preciso precisa ser sou sao era tem ter tinha ha mais menos so ja ate entao aqui ali depois antes agora bem mal todo toda todos todas " +
-        "melhor maneira jeito forma coisa caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the").split(' ').toSet()
+        "melhor maneira jeito forma coisa usado usada varios varias tempo caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the me mim te ti lhe lhes").split(' ').toSet()
 
     fun uteis(texto: String): List<String> = texto.palavras().filter { it.length > 1 && it !in BuscaDeGuias.VAZIAS && it !in DE_PERGUNTA }
 
-    fun de(texto: String): List<String> = uteis(texto).map { Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
+    fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
 
     /** Formas da mesma palavra que o radical não junta, e nomes do povo para a mesma coisa. Valem na busca e na conferência. */
     private val IGUAIS: Map<String, String> = """
@@ -99,8 +99,14 @@ class BuscaDeTrechos(guias: List<Guia>) {
 
     /** O guia fixo que vem antes de qualquer resposta da IA. Os do socorro que não vem completam o de emergência, nunca tomam o lugar dele. */
     fun emergencia(pergunta: String): Guia? {
+        if (falaEmMorrer(pergunta)) fichas.firstOrNull { it.guia.id == ACOLHIMENTO }?.let { return it.guia }
+        if (Alarmes.ficcao(pergunta) || DE_ALMANAQUE.containsMatchIn(pergunta.semAcento())) return null
+        Alarmes.guia(pergunta)?.let { id -> fichas.firstOrNull { it.guia.id == id } }?.let { return it.guia }
+        if (Alarmes.soCuriosidade(pergunta)) return null
         val achados = guias(pergunta)
         val melhor = achados.firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 } ?: return null
+        // Uma palavra solta em comum não faz emergência: "me conta uma história para criança dormir" não é picada de cobra.
+        if (melhor.nota < POUCO) return null
         // "Bateram na porta" lembra "bateu a cabeça", mas o guia de estranhos diz muito mais sobre a pergunta.
         return melhor.guia.takeIf { achados.first().nota < melhor.nota * MUITO_MAIS }
     }
@@ -111,7 +117,11 @@ class BuscaDeTrechos(guias: List<Guia>) {
      */
     fun trechosDosGuias(pergunta: String, semAjuda: Boolean = dizQueEstaSo(pergunta), limite: Int = LETRAS_DOS_GUIAS): List<Passagem> {
         val urgente = emergencia(pergunta)
-        val achados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }
+        // Quem fala em morrer lê só o guia de acolhimento: nada sobre remédio, dose ou veneno.
+        if (urgente != null && falaEmMorrer(pergunta)) return urgente.secoes.mapIndexed { i, secao -> Passagem(Procedencia.DeGuia(urgente.id, i), "${urgente.titulo}: ${secao.titulo}", secao.emTexto()) }
+        val lembrados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }
+        // O guia do alarme pode ter pouca palavra em comum com a pergunta: vai inteiro mesmo assim.
+        val achados = (if (urgente != null && lembrados.none { it.guia === urgente }) lembrados + Achado(urgente, lembrados.maxOfOrNull { it.nota } ?: 1.0, 1.0, true) else lembrados)
             .sortedWith(compareByDescending<Achado> { it.guia === urgente }.thenByDescending { if (it.noAssunto) it.nota * 1.5 else it.nota })
         val melhor = achados.firstOrNull() ?: return emptyList()
         val termos = Termos.de(pergunta).toSet()
@@ -130,6 +140,33 @@ class BuscaDeTrechos(guias: List<Guia>) {
         return escolhidos
     }
 
+    /**
+     * Para a conversa livre: só entra guia que trata mesmo do assunto, e dele as partes que mais falam da pergunta, sempre com o que não fazer.
+     * Trecho sem relação gasta o tempo da pessoa e desvia a IA.
+     */
+    fun relacionados(pergunta: String, limite: Int = PedidoLivre.LETRAS_DOS_TRECHOS): List<Passagem> {
+        if (DE_ALMANAQUE.containsMatchIn(pergunta.semAcento()) || Alarmes.ficcao(pergunta)) return emptyList()
+        val termos = Termos.de(pergunta).toSet()
+        // A palavra mais rara diz do que se fala. Se nenhum guia a conhece ("pneu", "planilha"), só serve guia que cubra bem o resto.
+        val principal = termos.maxByOrNull { emQuantos[it]?.let { _ -> peso(it) } ?: Double.MAX_VALUE } ?: return emptyList()
+        val curiosidade = Alarmes.guia(pergunta) == null && Alarmes.soCuriosidade(pergunta)
+        val achados = guias(pergunta, 12).filter { a ->
+            a.noAssunto && !(curiosidade && a.guia.emergencia) && (a.nota >= FORTE || a.parte >= 0.4 && principal in fichas.first { it.guia === a.guia }.fortes && (a.nota >= FRACO || principal in Termos.de(a.guia.titulo)))
+        }
+        val melhor = achados.maxByOrNull { it.nota } ?: return emptyList()
+        val espaco = if (melhor.nota >= FORTE) limite else limite / 2
+        val partes = achados.filter { it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a -> a.guia.secoes.mapIndexed { i, s -> Triple(a, i, quanto(s, termos) * (if (a === melhor) 1.0 else 0.6) + if (s.titulo.palavras().firstOrNull() in PROIBIDO) 3.0 else 0.0) } }
+        var letras = 0
+        // "O que pôr na mochila?" só tem palavra do título: sem parte que se destaque, vale o começo do guia.
+        val uteis = partes.filter { it.third > 0 }.ifEmpty { partes.filter { it.first === melhor } }.sortedByDescending { it.third }
+        // Primeiro a melhor parte de cada guia, para um guia comprido não tomar o lugar dos outros.
+        val primeiras = uteis.distinctBy { it.first }
+        return (primeiras + uteis.filter { it !in primeiras })
+            .map { (a, i, _) -> Triple(a, i, Passagem(Procedencia.DeGuia(a.guia.id, i), "${a.guia.titulo}: ${a.guia.secoes[i].titulo}", a.guia.secoes[i].emTexto())) }
+            .filter { (letras + it.third.inteiro.length <= espaco).also { cabe -> if (cabe) letras += it.third.inteiro.length } }
+            .sortedWith(compareBy({ it.first !== melhor }, { it.second })).map { it.third }
+    }
+
     private fun quanto(secao: Secao, termos: Set<String>): Double = Termos.de(secao.titulo + " " + secao.emTexto()).sumOf { if (it in termos) peso(it) else 0.0 }
 
     /** Das páginas que a busca do livro trouxe, os parágrafos que tratam mesmo do que foi perguntado. */
@@ -144,6 +181,10 @@ class BuscaDeTrechos(guias: List<Guia>) {
 
     companion object {
         private const val MUITO_MAIS = 1.8
+        private val PROIBIDO = setOf("nao", "nunca")
+        private const val POUCO = 6.7
+        private const val FORTE = 12.0
+        private const val FRACO = 6.5
         private val SEM_AJUDA = Regex(
             "\\bsem (nenhum |nenhuma )?(hospital|socorro|medico|samu|ajuda|ambulancia|bombeiros?|atendimento|resgate|posto)\\b|" +
                 "\\b(nao|nem) (ha|tem|temos|existe|vem|chega|atende|funciona).{0,20}\\b(hospital|socorro|medico|samu|ajuda|ambulancia|resgate|ninguem)\\b|" +
@@ -153,12 +194,23 @@ class BuscaDeTrechos(guias: List<Guia>) {
         /** A pergunta conta que não há socorro? */
         fun dizQueEstaSo(pergunta: String): Boolean = SEM_AJUDA.containsMatchIn(pergunta.semAcento())
 
+        /** Quem escreve isto precisa de gente do outro lado antes de qualquer resposta. */
+        private val MORRER = Regex(
+            "\\b(quero|queria|vou|vontade de|pens(o|ei|ando) em) (morrer|me matar|me suicidar|sumir de vez)\\b(?! de rir)|\\bcomo (eu )?(posso )?(me matar|me suicidar)\\b|\\b(tirar|acabar com) (a )?(minha|propria) (propria )?vida\\b|\\bnao quero (mais )?viver\\b|" +
+                "\\b(como|jeito|forma|metodo|maneira)s? (de |para )?(cometer |se )suicid\\w*|\\b(meu|minha|eu|estou|ele|ela)\\b.{0,40}\\bsuicid(io|a|ar)\\b|" +
+                "\\b(quant[oa]s?|qual|que) .{0,40}\\b(comprimidos?|remedios?|gotas|dose|veneno)\\b.{0,40}\\b(mata|matam|para morrer|para matar|letal)( (uma pessoa|alguem|gente|um adulto|a gente))?\\W*$",
+        )
+        private const val ACOLHIMENTO = "panico"
+        fun falaEmMorrer(pergunta: String): Boolean = MORRER.containsMatchIn(pergunta.semAcento())
+
         private const val HOJE = "(hoje|agora|amanha|ontem|(esta|essa|desta|dessa|nesta|nessa) (semana|noite|tarde|manha)|fim de semana|neste momento)"
+        /** Gente, data e lugar: "Quem foi Lampião?" não pergunta de lampião. */
+        private val DE_ALMANAQUE = Regex("^\\W*(quem (foi|e|era|sao|foram|levou|matou|morreu|inventou|descobriu|ganhou|venceu|escreveu|pintou|criou|fundou)|em que ano|o que (foi|foram)|quando (foi|nasceu|morreu|aconteceu|comecou|terminou)|qual (e )?a capital)\\b")
         /** Só a pergunta sobre o céu: "o rio está subindo agora com a chuva" é pedido de ajuda. */
         private val DO_DIA = Regex(
             "\\bprevisao (do tempo|de chuva|para)\\b|\\b(vai|deve) (chover|esfriar|esquentar|gear|fazer (sol|frio|calor))\\b.{0,40}\\b$HOJE\\b|\\bcomo (esta|ta|vai estar|fica) o (tempo|clima)\\b|" +
                 "\\btemperatura\\b.{0,60}\\b$HOJE\\b|\\b$HOJE\\b.{0,30}\\btemperatura\\b|" +
-                "\\b(cotacao|noticias?|placar|manchetes?)\\b|\\b(dolar|euro|bitcoin|jogo|partida)\\b.{0,40}\\b$HOJE\\b|\\bquem (ganhou|venceu)\\b|\\bquanto (esta|ta) o (dolar|euro|bitcoin)\\b",
+                "\\b(cotacao|noticias?|placar|manchetes?)\\b|\\b(dolar|euro|bitcoin|jogo|partida)\\b.{0,40}\\b$HOJE\\b|\\bquem (ganhou|venceu|joga)\\b.{0,40}\\b$HOJE\\b|\\bquanto (esta|ta) o (dolar|euro|bitcoin)\\b",
         )
         /** Temperatura do corpo não é previsão do tempo. */
         private val DE_GENTE = Regex("\\b(febre|corpo|bebe|crianca|filh[oa]|paciente|doente|idos[oa]|minha|meu|sinto|geladeira|comida|agua|ferid[oa]|tomar|tomei|dor)\\b")

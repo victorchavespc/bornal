@@ -11,9 +11,14 @@ import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.BuscaDeTrechos
 import io.github.victorchavespc.bornal.nucleo.Conferente
+import io.github.victorchavespc.bornal.nucleo.Dito
 import io.github.victorchavespc.bornal.nucleo.Guia
+import io.github.victorchavespc.bornal.nucleo.LeitorLivre
+import io.github.victorchavespc.bornal.nucleo.LinhaLivre
+import io.github.victorchavespc.bornal.nucleo.LivreAoVivo
 import io.github.victorchavespc.bornal.nucleo.Passagem
 import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
+import io.github.victorchavespc.bornal.nucleo.PedidoLivre
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import io.github.victorchavespc.bornal.nucleo.Resposta
 import io.github.victorchavespc.bornal.nucleo.RespostaAoVivo
@@ -41,18 +46,27 @@ import java.io.IOException
 /** SEM_IA: a IA não está disponível agora, e a tela mostra os trechos achados. PAROU: a IA foi interrompida no meio. */
 enum class Passo { BUSCANDO, LIGANDO, PENSANDO, PRONTA, SEM_IA, PAROU }
 
-/** [emergencia] vem antes de qualquer resposta da IA. [resposta] só tem frases já conferidas nas fontes. */
+/**
+ * Uma pergunta e a resposta dela. [emergencia] vem antes de qualquer resposta da IA. [resposta] só tem frases já conferidas nas fontes: é o que se
+ * mostra numa emergência. [livre] é a conversa sobre qualquer assunto, com o que a IA sabe. [antes] são as perguntas anteriores da mesma conversa.
+ */
 data class Conversa(
     val numero: Int, val pergunta: String, val porVoz: Boolean = false, val passo: Passo = Passo.BUSCANDO, val emergencia: Guia? = null,
     val trechos: List<Passagem> = emptyList(), val resposta: RespostaConferida = RespostaConferida(emptyList()),
+    val livre: List<LinhaLivre> = emptyList(), val solta: Boolean = false, val antes: List<Conversa> = emptyList(),
 ) {
-    val fontes: List<FonteCitada> get() = resposta.linhas.flatMap { it.fontes }.distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
-    /** Pergunta que nenhuma biblioteca guardada responde. */
+    val fontes: List<FonteCitada> get() = (resposta.linhas.flatMap { it.fontes } + livre.flatMap { it.fontes }).distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
+    val achou get() = resposta.achou || livre.isNotEmpty()
+    /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente. */
+    val podeSoltar get() = terminou && !solta && emergencia != null && !BuscaDeTrechos.falaEmMorrer(pergunta)
+    /** O que muda todo dia: a IA responde o que costuma valer, e a tela avisa. */
     val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
     val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.PAROU
 }
 
-/** Busca nos guias, livros e documentos, manda os melhores trechos à IA e só deixa passar o que está escrito neles. */
+private typealias Mudar = ((Conversa) -> Conversa) -> Unit
+
+/** Numa emergência, a IA só diz o que está escrito nos guias. No resto, conversa sobre qualquer assunto, com a biblioteca da pessoa à mão quando ela trata dele. */
 class Perguntador(
     private val escopo: CoroutineScope, private val guias: StateFlow<GuiasDoApp?>, private val biblioteca: Biblioteca, private val documentos: Documentos,
     private val ia: Ia,
@@ -70,13 +84,26 @@ class Perguntador(
         val pergunta = texto.trim().replace(Regex("\\s+"), " ").take(MAIOR_PERGUNTA)
         if (pergunta.none(Char::isLetterOrDigit)) return
         val numero = ++ultima
+        // "Perguntar de novo" troca a resposta, não continua a conversa.
+        val antes = _conversa.value?.let { if (it.achou && it.pergunta != pergunta) it.antes + it.copy(antes = emptyList()) else it.antes }.orEmpty().takeLast(MAIOR_CONVERSA)
+        trabalhar(numero, Conversa(numero, pergunta, porVoz, antes = antes)) { mudar -> responder(pergunta, antes, mudar) }
+    }
+
+    /** Depois do guia e da resposta conferida, o que a IA sabe do assunto, sem apagar o que já está na tela. */
+    fun soltar() {
+        val atual = _conversa.value?.takeIf { it.podeSoltar } ?: return
+        val numero = ++ultima
+        trabalhar(numero, atual.copy(numero = numero, porVoz = false, solta = true, passo = Passo.BUSCANDO)) { mudar -> soltar(comContexto(atual.pergunta, atual.antes), atual.pergunta, atual.antes, atual.trechos, mudar) }
+    }
+
+    private fun trabalhar(numero: Int, nova: Conversa, tarefa: suspend (Mudar) -> Unit) {
         val anterior = trabalho
-        _conversa.value = Conversa(numero, pergunta, porVoz)
+        _conversa.value = nova
         trabalho = escopo.launch {
             anterior?.cancelAndJoin()
             fun mudar(como: (Conversa) -> Conversa) = _conversa.update { if (it?.numero == numero) como(it) else it }
             try {
-                responder(pergunta, ::mudar)
+                tarefa(::mudar)
                 _conversa.value?.takeIf { it.numero == numero && it.passo == Passo.PRONTA }?.let { guardar(it) }
             } catch (erro: IOException) {
                 Log.w("BornalIa", "Resposta interrompida", erro)
@@ -92,24 +119,46 @@ class Perguntador(
 
     fun limpar() { parar(); ultima++; _conversa.value = null }
 
-    private suspend fun responder(pergunta: String, mudar: ((Conversa) -> Conversa) -> Unit) {
+    private fun comContexto(pergunta: String, antes: List<Conversa>) = PedidoLivre.comContexto(pergunta, antes.lastOrNull()?.pergunta)
+
+    private suspend fun responder(feita: String, antes: List<Conversa>, mudar: Mudar) {
         val busca = guias.filterNotNull().first().trechos
+        val pergunta = comContexto(feita, antes)
         val emergencia = busca.emergencia(pergunta)
-        if (emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)) { mudar { it.copy(passo = Passo.PRONTA) }; return }
+        if (emergencia == null) { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar); return }
         val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }
         mudar { it.copy(emergencia = emergencia, trechos = dosGuias) }
-        // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia fica de fora.
-        val trechos = if (emergencia != null) dosGuias else dosGuias + daBiblioteca(busca, pergunta, (LETRAS_AO_TODO - dosGuias.sumOf { it.inteiro.length }))
-        mudar { it.copy(trechos = trechos) }
-        if (trechos.isEmpty()) { mudar { it.copy(passo = Passo.PRONTA) }; return }
 
         mudar { it.copy(passo = Passo.LIGANDO) }
         if (!ia.esperar()) { mudar { it.copy(passo = Passo.SEM_IA) }; return }
 
         mudar { it.copy(passo = Passo.PENSANDO) }
-        val aoVivo = RespostaAoVivo(Conferente(trechos, pergunta))
-        ia.responder(Tarefa(PedidoDaIa.REGRAS, PedidoDaIa.montar(pergunta, trechos))).collect { pedaco -> aoVivo.juntar(pedaco).let { conferida -> mudar { it.copy(resposta = conferida) } } }
+        // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia e memória da IA ficam de fora.
+        val aoVivo = RespostaAoVivo(Conferente(dosGuias, pergunta))
+        ia.responder(Tarefa(PedidoDaIa.REGRAS, PedidoDaIa.montar(pergunta, dosGuias))).collect { pedaco -> aoVivo.juntar(pedaco).let { conferida -> mudar { it.copy(resposta = conferida) } } }
         mudar { it.copy(resposta = aoVivo.terminar(), passo = Passo.PRONTA) }
+    }
+
+    /** [pergunta] leva o assunto da anterior, para a busca. [jaNaTela]: o que a resposta conferida citou continua com o mesmo número. */
+    private suspend fun soltar(pergunta: String, feita: String, antes: List<Conversa>, jaNaTela: List<Passagem>, mudar: Mudar) {
+        val busca = guias.filterNotNull().first().trechos
+        val trechos = jaNaTela.ifEmpty {
+            val doAssunto = withContext(Dispatchers.Default) { busca.relacionados(pergunta) }
+            doAssunto + daBiblioteca(busca, pergunta, PedidoLivre.LETRAS_DOS_TRECHOS - doAssunto.sumOf { it.inteiro.length })
+        }
+        mudar { it.copy(trechos = trechos, passo = Passo.LIGANDO) }
+        if (!ia.esperar()) {
+            // Sem a IA, quem responde é a biblioteca: vale mostrar também o que só lembra a pergunta.
+            val parecidos = trechos.ifEmpty { withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta) } }
+            mudar { it.copy(trechos = parecidos, passo = Passo.SEM_IA) }
+            return
+        }
+        mudar { it.copy(passo = Passo.PENSANDO) }
+        val levados = PedidoLivre.queCabem(trechos)
+        val aoVivo = LivreAoVivo(LeitorLivre(levados, pergunta))
+        val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }).joinToString("\n")) }
+        ia.responder(Tarefa(PedidoLivre.REGRAS, PedidoLivre.montar(feita, levados, ditos), limite = PedidoLivre.LIMITE)).collect { pedaco -> aoVivo.juntar(pedaco).let { linhas -> mudar { it.copy(livre = linhas) } } }
+        mudar { it.copy(livre = aoVivo.terminar(), passo = Passo.PRONTA) }
     }
 
     private suspend fun daBiblioteca(busca: BuscaDeTrechos, pergunta: String, espaco: Int): List<Passagem> = withTimeoutOrNull(PRAZO_DA_BUSCA) {
@@ -137,13 +186,12 @@ class Perguntador(
     }.getOrNull()
 
     private suspend fun guardar(conversa: Conversa) = runCatching {
-        pessoais().gravar(Tipo.PERGUNTA, PerguntaFeita(conversa.pergunta, conversa.emergencia?.id, conversa.resposta.linhas, conversa.fontes))
+        pessoais().gravar(Tipo.PERGUNTA, PerguntaFeita(conversa.pergunta, conversa.emergencia?.id, conversa.resposta.linhas, conversa.fontes, conversa.livre))
     }.onFailure { if (it is CancellationException) throw it else Log.w("BornalIa", "Pergunta fora do histórico", it) }
 
     private companion object {
         const val MAIOR_PERGUNTA = 500
-        /** Com as regras, a pergunta e a resposta, cabe no que o modelo lê de uma vez. */
-        const val LETRAS_AO_TODO = 8_500
+        const val MAIOR_CONVERSA = 12
         const val PRAZO_DA_BUSCA = 6_000L
         const val PAGINAS_POR_LIVRO = 3
         const val FOLHAS = 30

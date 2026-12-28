@@ -5,6 +5,6 @@ from pathlib import Path
 
 dados = json.loads(Path(sys.argv[1]).read_text())
 feitas = json.loads(Path(sys.argv[2]).read_text()) if Path(sys.argv[2]).exists() else {}
-falta = [c["pergunta"] for c in dados["casos"] if not (r := feitas.get(c["pergunta"])) or r["pedido"] != c["pedido"] or r["regras"] != dados["regras"]]
+falta = [c["chave"] for c in dados["casos"] if not (r := feitas.get(c["chave"])) or r["pedido"] != c["pedido"] or r["regras"] != c["regras"]]
 print(f"{len(falta)} de {len(dados['casos'])} perguntas a fazer")
 sys.exit(0 if falta else 1)

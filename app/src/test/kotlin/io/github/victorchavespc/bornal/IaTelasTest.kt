@@ -35,6 +35,7 @@ import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.LeituraDeFoto
 import io.github.victorchavespc.bornal.nucleo.LinhaConferida
+import io.github.victorchavespc.bornal.nucleo.LinhaLivre
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.PacoteDeDitado
 import io.github.victorchavespc.bornal.nucleo.Passagem
@@ -143,7 +144,7 @@ class IaTelasTest {
         // O círculo que gira não deixa a tela parar.
         regra.mainClock.autoAdvance = false
         fotografar("pensando")
-        aparece("Lendo 3 trechos"); aparece("Parar"); naoAparece("Nova pergunta")
+        aparece("Lendo 3 trechos"); aparece("Parar"); naoAparece("Nova conversa")
     }
 
     @Test fun semRespostaDizIssoEMostraParecidos() {
@@ -152,9 +153,55 @@ class IaTelasTest {
         fotografar("nada")
     }
 
+    private val pao = listOf(
+        LinhaLivre("Dá para assar na panela, com fogo baixo e tampa."), LinhaLivre("Você precisa de:", LinhaLivre.Jeito.TITULO),
+        LinhaLivre("500 g de **farinha** de trigo", LinhaLivre.Jeito.ITEM, "•"), LinhaLivre("Fermento: 10 g do seco", LinhaLivre.Jeito.ITEM, "•"),
+        LinhaLivre("Como fazer:", LinhaLivre.Jeito.TITULO), LinhaLivre("**Misture** e sove por 10 minutos.", LinhaLivre.Jeito.ITEM, "1."),
+        LinhaLivre("Se faltar gás, use o fogão de tijolo, com a chama longe da parede.", LinhaLivre.Jeito.ITEM, "2.", listOf(1)),
+        LinhaLivre("Azia depois? Tome 1 comprimido de antiácido.", alerta = LinhaLivre.Alerta.DOSE), LinhaLivre("Dúvida: ligue 0800 000 0000.", alerta = LinhaLivre.Alerta.TELEFONE),
+    )
+    private val livre = Conversa(5, "Como fazer pão sem forno?", passo = Passo.PRONTA, trechos = trechos, livre = pao, solta = true)
+
+    @Test fun conversaLivreMostraListaFonteEAvisos() {
+        var fonte = ""; var falou = 0; var nova = 0
+        val antes = Conversa(4, "Quanto rende 1 kg de farinha?", passo = Passo.PRONTA, livre = listOf(LinhaLivre("Uns 26 pães franceses.")), solta = true)
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, livre.copy(antes = listOf(antes)), lendo = false), AcoesPerguntar(abrirFonte = { fonte = it.rota() }, ler = { falou++ }, nova = { nova++ })) }
+        fotografar("livre")
+        aparece("500 g de farinha de trigo"); aparece("Dose de memória"); aparece("Número de memória"); aparece("Linha sem número é o que a IA sabe de memória"); regra.onNodeWithText("Continue a conversa").assertIsDisplayed()
+        naoAparece("**"); naoAparece("Não encontrei isso"); naoAparece("Ver o que mais a IA sabe"); naoAparece("Uns 26 pães")
+        regra.onAllNodesWithContentDescription("Abrir a fonte 1").onFirst().performScrollTo().performClick(); assertEquals("guia/jararaca?parte=1", fonte)
+        regra.onNodeWithText("Quanto rende 1 kg de farinha?").performScrollTo().performClick(); aparece("Uns 26 pães")
+        fotografar("livre-antes")
+        regra.onNodeWithText("Nova conversa").performScrollTo().performClick(); assertEquals(1, nova)
+    }
+
+    @Test fun conversaLivreEscrevendo() {
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(DadosPerguntar(pronta, livre.copy(passo = Passo.PENSANDO, livre = pao.take(4))), AcoesPerguntar()) }
+        // O círculo que gira não deixa a tela parar.
+        regra.mainClock.autoAdvance = false
+        aparece("Escrevendo."); aparece("Parar"); naoAparece("Nova conversa"); naoAparece("Lendo 3 trechos"); fotografar("livre-escrevendo")
+    }
+
+    @Test fun conversaLivrePensando() {
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, livre.copy(passo = Passo.PENSANDO, livre = emptyList())), AcoesPerguntar()) }
+        regra.mainClock.autoAdvance = false
+        aparece("Pensando."); naoAparece("Lendo 3 trechos"); naoAparece("Resposta da IA")
+    }
+
+    /** O guia e a resposta conferida ficam no lugar; o que a IA sabe entra embaixo, com nome próprio, e só quando a pessoa pede. */
+    @Test fun depoisDoGuiaAPessoaPodePedirOResto() {
+        var pediu = 0; var dados by mutableStateOf(DadosPerguntar(pronta, respondida))
+        mostrar(Aparencia.ESCURA) { TelaPerguntar(dados, AcoesPerguntar(soltar = { pediu++ })) }
+        regra.onNodeWithText("Ver o que mais a IA sabe").performScrollTo().performClick(); assertEquals(1, pediu)
+        dados = dados.copy(conversa = respondida.copy(solta = true, livre = pao.take(1))); regra.waitForIdle()
+        naoAparece("Ver o que mais a IA sabe"); aparece("Primeiro, siga o guia"); aparece("Resposta da IA"); aparece("O que mais a IA sabe")
+        fotografar("emergencia-e-livre")
+        dados = dados.copy(conversa = respondida.copy(pergunta = "Quero morrer")); regra.waitForIdle(); naoAparece("Ver o que mais a IA sabe")
+    }
+
     @Test fun oQueSoAInternetSabeEhDitoAssim() {
-        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(1, "Qual a temperatura de Uberlândia hoje?", passo = Passo.PRONTA)), AcoesPerguntar()) }
-        aparece("só a internet sabe"); naoAparece("Não encontrei isso")
+        mostrar { TelaPerguntar(DadosPerguntar(pronta, Conversa(1, "Qual a temperatura de Uberlândia hoje?", passo = Passo.PRONTA, solta = true, livre = listOf(LinhaLivre("Em dezembro, costuma ficar entre 19 e 29 graus.")))), AcoesPerguntar()) }
+        aparece("só a internet sabe"); aparece("costuma ficar entre 19 e 29 graus"); aparece("Confira o que for importante"); naoAparece("Não encontrei isso")
         fotografar("muda-todo-dia")
     }
 
@@ -185,11 +232,13 @@ class IaTelasTest {
         val feitas = listOf(
             Guardado("a", PerguntaFeita(respondida.pergunta, "jararaca", respondida.resposta.linhas, listOf(FonteCitada(1, trechos[0].de, trechos[0].titulo))), 1_766_600_000_000),
             Guardado("b", PerguntaFeita("Como tirar mancha de vinho?"), 1_766_500_000_000),
+            Guardado("c", PerguntaFeita("Como fazer pão sem forno?", fontes = listOf(FonteCitada(1, trechos[1].de, trechos[1].titulo)), livre = pao), 1_766_400_000_000),
         )
         mostrar { TelaHistorico(feitas, {}, { aberta = it.rota() }, {}, { apagadas += it }) }
         regra.onNodeWithText(respondida.pergunta).performClick()
         fotografar("historico")
         regra.onAllNodesWithContentDescription("Abrir a fonte 1").onFirst().performClick(); assertEquals("guia/jararaca?parte=1", aberta)
+        regra.onNodeWithText("Como fazer pão sem forno?").performScrollTo().performClick(); aparece("500 g de farinha de trigo"); aparece("Dose de memória")
         regra.onNodeWithText("Apagar todo o histórico").performScrollTo().performClick(); assertTrue(apagadas.isEmpty())
         regra.onAllNodesWithText("Apagar").onFirst().assertExists()
         regra.onNodeWithText("Apagar todas as perguntas", substring = true).assertIsDisplayed()

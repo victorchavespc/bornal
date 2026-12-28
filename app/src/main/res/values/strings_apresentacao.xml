@@ -33,8 +33,8 @@
     <string name="apresentacao_ate_abrigo">Caminho até o abrigo. Tente outro lugar.</string>
     <string name="apresentacao_mapa_exemplo">Vila de exemplo. No app, o mapa é o de verdade.</string>
 
-    <string name="apresentacao_pergunte">Pergunte e veja de onde saiu</string>
-    <string name="apresentacao_pergunte_texto">A IA do celular lê os guias, os livros e os seus documentos. Ela mostra a fonte de cada resposta.</string>
+    <string name="apresentacao_pergunte">Pergunte qualquer coisa</string>
+    <string name="apresentacao_pergunte_texto">A IA do celular conversa sobre qualquer assunto. O que ela tira dos guias, dos livros e dos seus documentos vem com a fonte.</string>
     <string name="apresentacao_toque_pergunta">Toque numa pergunta.</string>
     <string name="apresentacao_fonte">Guia: %1$s</string>
     <string-array name="apresentacao_perguntas">

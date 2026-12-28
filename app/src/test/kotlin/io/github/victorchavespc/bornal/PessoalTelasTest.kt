@@ -330,7 +330,7 @@ class PessoalTelasTest {
         regra.onNodeWithText("Toque no hospital", substring = true).assertIsDisplayed()
         regra.onNodeWithContentDescription("Hospital").performClick(); regra.waitForIdle(); fotografar("apresentacao-3-rota")
         regra.onNodeWithText("Caminho até o hospital", substring = true).assertIsDisplayed()
-        seguir("Pergunte e veja de onde saiu"); fotografar("apresentacao-4")
+        seguir("Pergunte qualquer coisa"); fotografar("apresentacao-4")
         regra.onNodeWithText("Quanta água guardar para 4 pessoas?").performClick(); regra.waitForIdle(); fotografar("apresentacao-4-resposta")
         regra.onNodeWithText("Guia: Quanta água guardar").assertIsDisplayed()
         seguir("O que vai dentro"); fotografar("apresentacao-5")

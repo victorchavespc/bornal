@@ -41,7 +41,7 @@ class SemPermissao {
         fotografar("00-apresentacao-1")
         tocar("Acender o lampião")
         ver("continua aceso")
-        listOf("Um passo por vez", "O mapa acha o caminho", "Pergunte e veja de onde saiu", "O que vai dentro", "Encha antes de precisar").forEachIndexed { i, folha ->
+        listOf("Um passo por vez", "O mapa acha o caminho", "Pergunte qualquer coisa", "O que vai dentro", "Encha antes de precisar").forEachIndexed { i, folha ->
             tocar("Continuar")
             ver(folha)
             if (i == 1) { tocarNoIcone("Hospital"); ver("Caminho até o hospital") }
@@ -944,19 +944,28 @@ class UsaIa {
         escrever(0, "Fui picado por jararaca, o que faço?")
         tocarNoIcone("Perguntar")
         ver("Primeiro, siga o guia")
-        verEm("Nova pergunta", 180_000)
+        verEm("Nova conversa", 180_000)
         fotografar("97-resposta")
         verRespostaSoDosGuias()
         tocar("Abrir: Picada de jararaca")
         ver("Passo 1 de")
         voltar()
         // A conversa continua lá, e o histórico guarda a pergunta.
-        ver("Nova pergunta")
+        ver("Nova conversa")
         tocar("Histórico de perguntas")
         ver("Só neste celular, cifrado")
         ver("Fui picado por jararaca")
         voltar()
-        tocar("Nova pergunta")
+        tocar("Nova conversa")
+
+        // Assunto que não está em guia nenhum: a IA responde de memória, e a tela diz isso.
+        escrever(0, "Quem foi Lampião?")
+        tocarNoIcone("Perguntar")
+        verEm("Nova conversa", 180_000)
+        // O modelo minúsculo pode não escrever palavra nenhuma: aí a tela diz isso.
+        if (!haNaTela("A IA não respondeu")) { ver("Resposta da IA"); ver("de memória") }
+        fotografar("97b-conversa-livre")
+        tocar("Nova conversa")
 
         tocar("Traduzir")
         escrever(0, "Onde fica o hospital?")

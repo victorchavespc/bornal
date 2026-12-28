@@ -71,6 +71,10 @@ internal object Termos {
 
 /** Acha, nos guias e nas páginas dos livros, os trechos que respondem a uma pergunta feita com palavras do dia a dia. */
 class BuscaDeTrechos(guias: List<Guia>) {
+    private val deSaude = guias.filter { it.tema in setOf(Tema.PRIMEIROS_SOCORROS, Tema.SEM_SOCORRO, Tema.BRASIL) }.map { it.id }.toSet()
+    /** Algum dos trechos é de doença, ferida, remédio ou de se virar sem hospital: ali, quem lê errado machuca. */
+    fun falaDeSaude(trechos: List<Passagem>) = trechos.any { (it.de as? Procedencia.DeGuia)?.guia in deSaude }
+
     /** As doses dos guias, para conferir a conversa livre. */
     val doses by lazy { Doses(guias) }
 

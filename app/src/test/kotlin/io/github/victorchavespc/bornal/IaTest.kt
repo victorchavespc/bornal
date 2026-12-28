@@ -311,6 +311,9 @@ class IaTest {
         perguntador.soltar()
         val insistiu = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
         assertEquals(listOf("Certo."), insistiu.livre.map { it.limpo }); assertTrue("2 gotas" in pedidos.single().pedido)
+        // A LFM3 leu errado a idade em que o bebê pode comer carne: em saúde, nem insistindo.
+        val bebe = perguntar("Acabou a fórmula e a mãe não tem leite, o que dou pro bebê de 2 meses?")
+        assertEquals(Passo.DO_GUIA, bebe.passo); assertFalse(bebe.podeSoltar); perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta)
         val livre = perguntar("Quem foi Lampião?")
         assertEquals(Passo.PRONTA, livre.passo); assertEquals(listOf("Certo."), livre.livre.map { it.limpo })
     }

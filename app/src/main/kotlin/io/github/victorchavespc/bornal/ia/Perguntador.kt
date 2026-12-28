@@ -58,11 +58,13 @@ data class Conversa(
     val livre: List<LinhaLivre> = emptyList(), val solta: Boolean = false, val antes: List<Conversa> = emptyList(),
     /** O modelo que respondeu passou na avaliação para falar com as próprias palavras depois de um guia de emergência. */
     val falaDepoisDoGuia: Boolean = false,
+    /** A IA em uso é das leves e o assunto é de saúde: nem insistindo ela responde. */
+    val soOGuia: Boolean = false,
 ) {
     val fontes: List<FonteCitada> get() = (resposta.linhas.flatMap { it.fontes } + livre.flatMap { it.fontes }).distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
     val achou get() = resposta.achou || livre.isNotEmpty()
     /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente, e em emergência a IA leve não opina. */
-    val podeSoltar get() = terminou && !solta && (if (emergencia != null) falaDepoisDoGuia else passo == Passo.DO_GUIA) && !BuscaDeTrechos.falaEmMorrer(pergunta)
+    val podeSoltar get() = terminou && !solta && (if (emergencia != null) falaDepoisDoGuia else passo == Passo.DO_GUIA && !soOGuia) && !BuscaDeTrechos.falaEmMorrer(pergunta)
     /** O que muda todo dia: a IA responde o que costuma valer, e a tela avisa. */
     val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
     val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.DO_GUIA || passo == Passo.PAROU
@@ -133,7 +135,7 @@ class Perguntador(
         val soConversa = ia.emUso?.let { ModelosDeIa.alcance(it.pacote) } == Alcance.CONVERSA
         if (emergencia == null) {
             val doAssunto = if (soConversa) withContext(Dispatchers.Default) { busca.relacionados(pergunta) } else emptyList()
-            if (doAssunto.isNotEmpty()) mudar { it.copy(trechos = doAssunto, passo = Passo.DO_GUIA) } else { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar) }
+            if (doAssunto.isNotEmpty()) mudar { it.copy(trechos = doAssunto, passo = Passo.DO_GUIA, soOGuia = busca.falaDeSaude(doAssunto)) } else { mudar { it.copy(solta = true) }; soltar(pergunta, feita, antes, emptyList(), mudar) }
             return
         }
         val dosGuias = withContext(Dispatchers.Default) { busca.trechosDosGuias(pergunta, semAjuda() || BuscaDeTrechos.dizQueEstaSo(pergunta)) }

@@ -963,7 +963,7 @@ class UsaIa {
         tocarNoIcone("Perguntar")
         verEm("Nova conversa", 180_000)
         // O modelo minúsculo pode não escrever palavra nenhuma: aí a tela diz isso.
-        if (!haNaTela("A IA não respondeu")) { ver("Resposta da IA"); ver("de memória") }
+        if (!haNaTela("A IA não respondeu")) { ver("de memória"); verAcima("Resposta da IA", 120_000) }
         fotografar("97b-conversa-livre")
         tocar("Nova conversa")
 

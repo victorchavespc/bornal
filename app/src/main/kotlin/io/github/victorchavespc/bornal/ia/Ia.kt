@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.util.Log
 import io.github.victorchavespc.bornal.Ajustes
+import io.github.victorchavespc.bornal.nucleo.Repeticao
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transformWhile
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -217,9 +219,12 @@ class Ia(
             val ligado = cerebro ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
             val modo = (_estado.value as? EstadoDaIa.Pronta)?.modo ?: throw FalhaDaIa(IllegalStateException("Sem modelo"))
             respondendo = currentCoroutineContext().job
-            try { marcado(if (tarefa.som != null) SOM else modo.name) { emitAll(ligado.responder(tarefa)) } } finally { respondendo = null }
+            try { marcado(if (tarefa.som != null) SOM else modo.name) { emitAll(ligado.responder(tarefa).semVoltas()) } } finally { respondendo = null }
         }
     }
+
+    /** Quem trava repetindo não se cala sozinho antes do limite. */
+    private fun Flow<String>.semVoltas(): Flow<String> { val escrito = StringBuilder(); return transformWhile { pedaco -> escrito.append(pedaco); emit(pedaco); Repeticao.primeiraVolta(escrito) == null } }
 
     private fun vigiar(ligar: Boolean) {
         if (ligar == vigiando) return

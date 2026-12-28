@@ -112,6 +112,15 @@ class Robo {
         }
     }
 
+    /** O começo de uma resposta comprida, que pode estar muitas telas acima do fim dela. */
+    fun verAcima(texto: String, prazo: Long) {
+        val fim = SystemClock.uptimeMillis() + prazo
+        while (!haNaTela(texto)) {
+            rolar(paraBaixo = false)
+            if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-acima"); error("Não achei em ${prazo / 1000} segundos, voltando ao começo: $texto") }
+        }
+    }
+
     /** Sem rolar: o resultado do que a pessoa pediu tem de aparecer à vista dela, onde quer que ela esteja na tela. */
     fun verNaHora(texto: String, prazo: Long) {
         if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), prazo)) { fotografar("falhou-resultado"); error("Não apareceu à vista em ${prazo / 1000} segundos: $texto") }

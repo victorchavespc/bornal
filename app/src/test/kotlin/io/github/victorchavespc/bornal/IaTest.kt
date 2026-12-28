@@ -228,6 +228,18 @@ class IaTest {
         assertEquals(listOf("Eu não tenho informações sobre isso."), perguntar("Como fazer sabão de coco no fogão de lenha?").livre.map { it.limpo }); assertEquals(4, pedidos.size)
     }
 
+    /** Nos emuladores, o modelo de prova escreveu a mesma linha até o limite. */
+    @Test fun iaQueTravaRepetindoParaSozinha() = runBlocking<Unit> {
+        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        var escritos = 0
+        resposta = { flow { emit("Lampião foi um cangaceiro.\n"); repeat(500) { escritos++; emit("* Para usar lista de negrito.\n") } } }
+        val conversa = perguntar("Quem foi Lampião?")
+        assertEquals(Passo.PRONTA, conversa.passo); assertEquals(listOf("Lampião foi um cangaceiro.", "Para usar lista de negrito."), conversa.livre.map { it.limpo }); assertTrue("$escritos", escritos < 20)
+        // E ela continua inteira para a próxima.
+        resposta = { flow { emit("Certo.") } }
+        assertEquals("Certo.", perguntar("Quem foi Zumbi?").livre.single().limpo)
+    }
+
     /** O modelo menor trocou passos ao falar com as próprias palavras depois do guia: nele, e no que veio de fora, só vale o que os guias dizem. */
     @Test fun modeloMenorNaEmergenciaSoFalaPelosGuias() = runBlocking<Unit> {
         porModelo(pacote = ModelosDeIa.E2B.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }

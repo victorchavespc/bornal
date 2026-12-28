@@ -165,6 +165,6 @@ class LivreAoVivo(private val leitor: LeitorLivre) {
         if (fim > ate) { ate = fim; prontas = leitor.ler(texto.substring(0, fim)); assunto = leitor.assunto }
         return prontas + leitor.ler(texto.substring(ate).replace(CITACAO_ABERTA, ""), assunto)
     }
-    fun terminar(): List<LinhaLivre> = leitor.ler(texto.toString())
+    fun terminar(): List<LinhaLivre> = leitor.ler(Repeticao.aparar(texto.toString()))
     private companion object { val CITACAO_ABERTA = Regex("\\s*\\[[^\\]]*$") }
 }

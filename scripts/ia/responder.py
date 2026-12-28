@@ -8,8 +8,10 @@ modelo, pedidos, saida = sys.argv[1:4]
 quantas = int(sys.argv[4]) if len(sys.argv) > 4 else None
 dados = json.loads(Path(pedidos).read_text())
 feitas = json.loads(Path(saida).read_text()) if Path(saida).exists() else {}
+modelo_curto = Path(saida).stem.rsplit("-", 1)[-1]
 with lm.Engine(modelo, backend=lm.Backend.CPU(), max_num_tokens=dados["tokens"]) as motor:
-    for caso in dados["casos"][:quantas]:
+    # Só o que o app perguntaria a este modelo.
+    for caso in [c for c in dados["casos"] if modelo_curto in c["so"]][:quantas]:
         # Mesmo pedido, mesma resposta: o que não mudou não precisa ser refeito.
         antiga = feitas.get(caso["chave"])
         if antiga and antiga["pedido"] == caso["pedido"] and antiga["regras"] == caso["regras"]:

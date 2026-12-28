@@ -71,6 +71,9 @@ internal object Termos {
 
 /** Acha, nos guias e nas páginas dos livros, os trechos que respondem a uma pergunta feita com palavras do dia a dia. */
 class BuscaDeTrechos(guias: List<Guia>) {
+    /** As doses dos guias, para conferir a conversa livre. */
+    val doses by lazy { Doses(guias) }
+
     private class Ficha(val guia: Guia, val vezes: Map<String, Double>, val titulo: Set<String>, val fortes: Set<String>, val tamanho: Double, val secoes: List<Set<String>>)
 
     /** [parte]: quanto da pergunta o guia cobre, de 0 a 1. [noAssunto]: alguma palavra está no título ou nas palavras do guia. [noTitulo]: quanto da pergunta está no título. */
@@ -139,7 +142,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         val corte = maxOf(melhor.nota, if (urgente != null) achados.maxOf { it.nota } else 0.0)
         val publico = Publico.da(pergunta)
         for (achado in achados.filter { it === melhor || it.nota >= corte * if (it.noAssunto) (if (urgente != null) 0.5 else 0.35) else 0.6 }.take(3)) {
-            val ficha = fichas.first { it.guia === achado.guia }; val outros = Publico.deOutraIdade(achado.guia, publico)
+            val ficha = fichas.first { it.guia === achado.guia }; val outros = Publico.deOutraIdade(achado.guia, publico) + Doses.deOutroRemedio(achado.guia, pergunta)
             achado.guia.secoes.forEachIndexed { i, secao ->
                 if (secao in outros) return@forEachIndexed
                 if (secao.sozinho && !semAjuda && quanto(secao, termos) <= achado.guia.secoes.filter { it !== secao }.maxOf { quanto(it, termos) }) return@forEachIndexed
@@ -176,7 +179,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         val espaco = if (melhor.nota >= FORTE) limite else limite / 2
         val publico = Publico.da(pergunta)
         val partes = achados.filter { it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a ->
-            val outros = Publico.deOutraIdade(a.guia, publico)
+            val outros = Publico.deOutraIdade(a.guia, publico) + Doses.deOutroRemedio(a.guia, pergunta)
             a.guia.secoes.mapIndexed { i, s -> Triple(a, i, quanto(s, termos) * (if (a === melhor) 1.0 else 0.6) + if (s.titulo.palavras().firstOrNull() in PROIBIDO) 3.0 else 0.0) }
                 // "O que pôr na mochila?" só tem palavra do título: do guia que é mesmo sobre isso, vai também o que não repete a palavra, do começo em diante.
                 .let { deste -> if (deste.all { it.third <= 0 } || a === melhor && a.noTitulo >= 0.25) deste.map { (x, y, z) -> Triple(x, y, z + 0.5 / (y + 1)) } else deste }

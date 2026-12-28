@@ -63,6 +63,7 @@
     <string name="resposta_pensando">Pensando.</string>
     <string name="resposta_escrevendo">Escrevendo.</string>
     <string name="resposta_dose">Dose de memória: confira na bula antes de dar.</string>
+    <string name="resposta_dose_errada">Tirei daqui uma dose que não bate com os guias. Veja a dose certa no guia ou na bula.</string>
     <string name="resposta_telefone">Número de memória: confira antes de contar com ele.</string>
     <string name="resposta_livre_nada">A IA não respondeu. Tente com outras palavras.</string>
     <string name="resposta_livre_parou">A resposta foi interrompida aqui.</string>
@@ -96,7 +97,7 @@
     <string name="modelos_memoria">Este celular tem %1$s de memória. Recomendado: %2$s.</string>
     <string name="modelos_apertado">Este celular tem pouca memória para a IA. Pode ficar muito lenta ou não abrir.</string>
     <string name="modelo_e4b">O maior, e o melhor para conversar sobre qualquer assunto. Pede celular de 12 GB de memória.</string>
-    <string name="modelo_e2b">Menor e mais rápido. Com os guias, acerta quase como o maior. Em assunto geral, erra e inventa mais.</string>
+    <string name="modelo_e2b">Menor e mais rápido. Em emergência, responde só com os guias, e acerta quase como o maior. Em assunto geral, erra e inventa mais.</string>
     <string name="modelo_de_fora">Trazido por você. Não passou pelos testes do Bornal e pode errar mais.</string>
     <string name="modelo_recomendado">Recomendado para este celular</string>
     <string name="modelo_em_uso">Em uso</string>

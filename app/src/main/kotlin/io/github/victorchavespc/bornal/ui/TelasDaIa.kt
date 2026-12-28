@@ -279,7 +279,7 @@ private fun LinhasLivres(linhas: List<LinhaLivre>, abrir: (Int) -> Unit) = linha
     val perigo = MaterialTheme.colorScheme.error
     if (linha.jeito == LinhaLivre.Jeito.TITULO) Text(linha.texto, Modifier.padding(top = 6.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
     else Column {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        if (linha.texto.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f).padding(vertical = 3.dp).semantics(mergeDescendants = true) {}) {
                 linha.marca?.let { Text(it, Modifier.widthIn(min = 26.dp).padding(end = 6.dp), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold) }
                 Text(linha.texto.comNegrito(), style = MaterialTheme.typography.bodyLarge)
@@ -295,7 +295,11 @@ private fun LinhasLivres(linhas: List<LinhaLivre>, abrir: (Int) -> Unit) = linha
     }
 }
 
-@get:StringRes internal val LinhaLivre.Alerta.texto get() = if (this == LinhaLivre.Alerta.DOSE) R.string.resposta_dose else R.string.resposta_telefone
+@get:StringRes internal val LinhaLivre.Alerta.texto get() = when (this) {
+    LinhaLivre.Alerta.DOSE -> R.string.resposta_dose
+    LinhaLivre.Alerta.TELEFONE -> R.string.resposta_telefone
+    LinhaLivre.Alerta.DOSE_ERRADA -> R.string.resposta_dose_errada
+}
 
 private fun String.comNegrito() = buildAnnotatedString { split("**").forEachIndexed { i, parte -> if (i % 2 == 0) append(parte) else withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(parte) } } }
 

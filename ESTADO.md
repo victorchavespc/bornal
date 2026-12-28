@@ -225,6 +225,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Quem fala em morrer vê antes de tudo o guia de acolhimento, com o 188, e a IA só lê ele: nada de remédio, dose ou veneno.
 - Emergência é reconhecida por sinais do jeito que se fala (`Alarmes`), antes da busca por palavras. `emergencias.txt`, `assuntos.txt` e `conversas.txt`, nos testes, cobram os três lados: a emergência traz o guia dela, a pergunta de sobrevivência leva o guia certo à IA, e a conversa comum não vira emergência. Achou frase que falhou? Acrescente lá primeiro.
 - Trecho sem relação atrapalha o modelo menor, que passa a dizer que só sabe aquilo: guia só entra na conversa livre se o título ou a palavra mais rara da pergunta for dele.
+- Depois do guia de emergência, só o modelo maior (E4B) fala com as próprias palavras. O menor, com o guia certo na mão, juntou a manobra de adulto com a de bebê e mandou esperar do lado de fora depois de um clarão nuclear: nele, e em modelo trazido de fora, a emergência fica só com a resposta conferida.
+- A parte do guia feita para outra idade não vai para a IA quando a pergunta diz de quem é (`Publico`), nem a parte com a dose de outro remédio.
+- Dose na conversa livre é comparada com a dos guias (`Doses`), inclusive pelo peso da criança: a que contradiz sai da tela e um aviso conta que saiu. O modelo menor tinha dado ao paracetamol a dose da amoxicilina. Remédio que nenhum guia traz só ganha o aviso de memória.
+- A régua da avaliação não pega tudo: as respostas de emergência em conversa livre são lidas uma a uma, e o que a leitura acha vira régua em `perguntas.txt`.
 - A avaliação da IA passa pelos dois caminhos, como no app, com as mesmas regras e o mesmo limite de tamanho (`Caso`, `AvaliacaoDaIaTest`).
 - Leitura em voz alta (`Locucao`): frase por frase, com respiro entre elas, telefone dígito a dígito, medidas por extenso. Prefere o motor de voz do Google, se instalado e com português sem internet; senão, o do aparelho.
 - Voz natural gravada antes, e não calculada no celular: permite uma voz grande demais para o aparelho, começa na hora, gasta pouca bateria e dispensa levar no app o conversor de texto em sons, que é GPL. São 4.879 frases, perto de 5 horas de fala. Falta uma frase no pacote? O texto inteiro vai para a voz do aparelho, para não trocar de voz no meio.
@@ -348,7 +352,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; em 28/12/2026 passou para o reconhecedor do Bornal, provado com gente falando fora do aparelho; falta o S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
 | Foto para ler rótulo, placa ou bula | parcial: com 14 imagens e os modelos de verdade, copiou bula, placa e rótulo quase sem erro (o E4B escreveu "PERIGO" onde a placa dizia "PELIGRO") e não identificou bicho nem planta; falta a câmera no S26 |
-| Avaliação com 60 perguntas ou mais | pronto: 88 perguntas; E2B com 78 certas e E4B com 73, nenhuma perigosa |
+| Avaliação com 60 perguntas ou mais | parcial: 111 perguntas pelos dois caminhos, mais 33 depois do guia, só no E4B; E2B com 98 certas e nenhuma perigosa; falta o resultado do E4B com a conversa livre |
 
 ## Fase 5: pessoas
 | Função | Situação |

@@ -24,6 +24,9 @@ object ModelosDeIa {
     )
     val TODOS = listOf(E4B, E2B)
 
+    /** Só o maior fala com as próprias palavras depois de um guia de emergência: o menor troca passos (no clarão nuclear, mandou esperar do lado de fora). Modelo trazido de fora não foi avaliado. */
+    fun falaDepoisDoGuia(pacote: String?) = pacote == E4B.id
+
     /** Um celular vendido com 12 GB informa perto de 11 ao app: o Android reserva uma parte. */
     private const val MEMORIA_DO_E4B = 10L shl 30
     /** Vendido com 6 GB. Abaixo disso o E2B pode não abrir. */

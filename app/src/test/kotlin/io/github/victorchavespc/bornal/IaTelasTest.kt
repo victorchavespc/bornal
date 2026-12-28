@@ -90,7 +90,7 @@ class IaTelasTest {
         Passagem(Procedencia.DeDocumento("biblioteca/documentos/manual.pdf", 11), "manual.pdf", "Outro texto."),
     )
     private val respondida = Conversa(
-        3, "Meu irmão foi picado por jararaca, e agora?", passo = Passo.PRONTA, emergencia = jararaca, trechos = trechos,
+        3, "Meu irmão foi picado por jararaca, e agora?", passo = Passo.PRONTA, emergencia = jararaca, trechos = trechos, falaDepoisDoGuia = true,
         resposta = RespostaConferida(listOf(LinhaConferida("Lave o local com água e sabão.", listOf(1)), LinhaConferida("Mantenha a pessoa deitada.", listOf(1, 3)), LinhaConferida("Tome 1 comprimido de 500 mg.", listOf(2), "Tome 1 comprimido de 500 mg a cada 6 horas.")), cortadas = 2),
     )
 
@@ -197,6 +197,7 @@ class IaTelasTest {
         naoAparece("Ver o que mais a IA sabe"); aparece("Primeiro, siga o guia"); aparece("Resposta da IA"); aparece("O que mais a IA sabe")
         fotografar("emergencia-e-livre")
         dados = dados.copy(conversa = respondida.copy(pergunta = "Quero morrer")); regra.waitForIdle(); naoAparece("Ver o que mais a IA sabe")
+        dados = dados.copy(conversa = respondida.copy(falaDepoisDoGuia = false)); regra.waitForIdle(); naoAparece("Ver o que mais a IA sabe"); aparece("Primeiro, siga o guia")
     }
 
     @Test fun oQueSoAInternetSabeEhDitoAssim() {

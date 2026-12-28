@@ -15,6 +15,7 @@ import io.github.victorchavespc.bornal.nucleo.Dito
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.LeitorLivre
 import io.github.victorchavespc.bornal.nucleo.LinhaLivre
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.LivreAoVivo
 import io.github.victorchavespc.bornal.nucleo.Passagem
 import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
@@ -54,11 +55,13 @@ data class Conversa(
     val numero: Int, val pergunta: String, val porVoz: Boolean = false, val passo: Passo = Passo.BUSCANDO, val emergencia: Guia? = null,
     val trechos: List<Passagem> = emptyList(), val resposta: RespostaConferida = RespostaConferida(emptyList()),
     val livre: List<LinhaLivre> = emptyList(), val solta: Boolean = false, val antes: List<Conversa> = emptyList(),
+    /** O modelo que respondeu passou na avaliação para falar com as próprias palavras depois de um guia de emergência. */
+    val falaDepoisDoGuia: Boolean = false,
 ) {
     val fontes: List<FonteCitada> get() = (resposta.linhas.flatMap { it.fontes } + livre.flatMap { it.fontes }).distinct().sorted().mapNotNull { n -> trechos.getOrNull(n - 1)?.let { FonteCitada(n, it.de, it.titulo) } }
     val achou get() = resposta.achou || livre.isNotEmpty()
     /** Depois do guia, a pessoa pode querer também o que a IA sabe. Quem fala em morrer precisa é de gente. */
-    val podeSoltar get() = terminou && !solta && emergencia != null && !BuscaDeTrechos.falaEmMorrer(pergunta)
+    val podeSoltar get() = terminou && !solta && falaDepoisDoGuia && emergencia != null && !BuscaDeTrechos.falaEmMorrer(pergunta)
     /** O que muda todo dia: a IA responde o que costuma valer, e a tela avisa. */
     val pedeInternet get() = emergencia == null && BuscaDeTrechos.mudaTodoDia(pergunta)
     val terminou get() = passo == Passo.PRONTA || passo == Passo.SEM_IA || passo == Passo.PAROU
@@ -132,7 +135,8 @@ class Perguntador(
         mudar { it.copy(passo = Passo.LIGANDO) }
         if (!ia.esperar()) { mudar { it.copy(passo = Passo.SEM_IA) }; return }
 
-        mudar { it.copy(passo = Passo.PENSANDO) }
+        val modelo = (ia.estado.value as? EstadoDaIa.Pronta)?.modelo
+        mudar { it.copy(passo = Passo.PENSANDO, falaDepoisDoGuia = ModelosDeIa.falaDepoisDoGuia(modelo?.pacote)) }
         // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia e memória da IA ficam de fora.
         val aoVivo = RespostaAoVivo(Conferente(dosGuias, pergunta))
         ia.responder(Tarefa(PedidoDaIa.REGRAS, PedidoDaIa.montar(pergunta, dosGuias))).collect { pedaco -> aoVivo.juntar(pedaco).let { conferida -> mudar { it.copy(resposta = conferida) } } }
@@ -155,8 +159,8 @@ class Perguntador(
         }
         mudar { it.copy(passo = Passo.PENSANDO) }
         val levados = PedidoLivre.queCabem(trechos)
-        val aoVivo = LivreAoVivo(LeitorLivre(levados, pergunta))
-        val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }).joinToString("\n")) }
+        val aoVivo = LivreAoVivo(LeitorLivre(levados, pergunta, busca.doses))
+        val ditos = antes.map { c -> Dito(c.pergunta, (c.resposta.linhas.map { it.texto } + c.livre.map { it.limpo }.filter(String::isNotEmpty)).joinToString("\n")) }
         ia.responder(Tarefa(PedidoLivre.REGRAS, PedidoLivre.montar(feita, levados, ditos), limite = PedidoLivre.LIMITE)).collect { pedaco -> aoVivo.juntar(pedaco).let { linhas -> mudar { it.copy(livre = linhas) } } }
         mudar { it.copy(livre = aoVivo.terminar(), passo = Passo.PRONTA) }
     }

@@ -19,6 +19,10 @@ internal enum class Publico {
             return when { E_BEBE.containsMatchIn(pergunta.lowercase()) -> BEBE; E_CRIANCA.containsMatchIn(simples) -> CRIANCA; E_ADULTO.containsMatchIn(simples) -> ADULTO; else -> null }
         }
 
+        private val DOSE_DE = Regex("\\b(adulto|crianca|bebe)s?\\b")
+        /** A linha da dose diz para quem é. */
+        fun daDose(texto: String): Publico? = DOSE_DE.findAll(texto.semAcento()).map { it.groupValues[1] }.toSet().singleOrNull()?.let { if (it == "adulto") ADULTO else if (it == "bebe") BEBE else CRIANCA }
+
         private val COMECO = Regex("^(adulto|gravida|crianca|bebe|recem)\\b")
         private fun de(secao: Secao): Set<Publico> {
             val titulo = secao.titulo.semAcento()

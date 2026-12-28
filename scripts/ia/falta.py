@@ -5,6 +5,8 @@ from pathlib import Path
 
 dados = json.loads(Path(sys.argv[1]).read_text())
 feitas = json.loads(Path(sys.argv[2]).read_text()) if Path(sys.argv[2]).exists() else {}
-falta = [c["chave"] for c in dados["casos"] if not (r := feitas.get(c["chave"])) or r["pedido"] != c["pedido"] or r["regras"] != c["regras"]]
-print(f"{len(falta)} de {len(dados['casos'])} perguntas a fazer")
+modelo = Path(sys.argv[2]).stem.rsplit("-", 1)[-1]
+dele = [c for c in dados["casos"] if modelo in c["so"]]
+falta = [c["chave"] for c in dele if not (r := feitas.get(c["chave"])) or r["pedido"] != c["pedido"] or r["regras"] != c["regras"]]
+print(f"{len(falta)} de {len(dele)} perguntas a fazer")
 sys.exit(0 if falta else 1)

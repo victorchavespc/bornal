@@ -180,7 +180,7 @@ internal fun Servicos.acoesDeBaixa() = AcoesBiblioteca(
 private fun Conversa.emVoz(contexto: Context) = buildList {
     emergencia?.let { add(contexto.getString(R.string.resposta_primeiro) + ": " + it.titulo); add(it.resumo) }
     resposta.linhas.forEach { add(it.texto) }
-    livre.forEach { linha -> add(listOfNotNull(linha.marca?.takeIf { it != "•" }, linha.limpo).joinToString(" ")); linha.alerta?.let { add(contexto.getString(it.texto)) } }
+    livre.forEach { linha -> if (linha.texto.isNotEmpty()) add(listOfNotNull(linha.marca?.takeIf { it != "•" }, linha.limpo).joinToString(" ")); linha.alerta?.let { add(contexto.getString(it.texto)) } }
     if (!achou && passo == Passo.PRONTA && emergencia == null) add(contexto.getString(R.string.resposta_livre_nada))
 }.joinToString("\n")
 

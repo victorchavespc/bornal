@@ -39,7 +39,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
+import io.github.victorchavespc.bornal.nucleo.ItemIndice
+import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.LinhaLivre
+import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
 import io.github.victorchavespc.bornal.nucleo.PedidoLivre
 import kotlinx.coroutines.withTimeout
@@ -101,8 +104,10 @@ class IaTest {
 
     private fun bateria(nivel: Int) = app.sendStickyBroadcast(Intent(Intent.ACTION_BATTERY_CHANGED).putExtra(BatteryManager.EXTRA_LEVEL, nivel).putExtra(BatteryManager.EXTRA_SCALE, 100).putExtra(BatteryManager.EXTRA_PLUGGED, 0))
 
-    private suspend fun porModelo(nome: String = "teste") {
-        servicos.armazenamento.pasta().arquivos.gravar("ia/$nome.litertlm") { it.write("LITERTLM de mentira".toByteArray()) }
+    /** [pacote] vazio é o modelo trazido de fora. */
+    private suspend fun porModelo(nome: String = "teste", pacote: String = "") {
+        val gravado = servicos.armazenamento.pasta().arquivos.gravar("ia/$nome.litertlm") { it.write("LITERTLM de mentira".toByteArray()) }
+        if (pacote.isNotEmpty()) servicos.armazenamento.incluir(ItemIndice("ia/$nome.litertlm", TipoItem.IA, "1", nome, gravado.tamanho, gravado.sha256, pacote))
         servicos.armazenamento.medir()
         withTimeout(PRAZO) { modelos.naPasta.first { m -> m?.todos.orEmpty().any { nome in it.caminho } } }
     }
@@ -162,6 +167,18 @@ class IaTest {
         assertEquals(Procedencia.DeDocumento("biblioteca/documentos/sitio.txt", 0), conversa.fontes.single().de)
     }
 
+    @Test fun doseQueContradizOGuiaNaoChegaATela() = runBlocking<Unit> {
+        porModelo(pacote = ModelosDeIa.E4B.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { flow { emit("Febre no adulto se trata com paracetamol.\n- Paracetamol, adulto: 3 g"); emit(" de uma vez.\nBeba água.") } }
+        perguntar("Quanto paracetamol um adulto toma para febre?"); perguntador.soltar()
+        val conversa = withTimeout(PRAZO) { perguntador.conversa.filterNotNull().first { it.solta && it.terminou } }
+        assertEquals(listOf(null, LinhaLivre.Alerta.DOSE_ERRADA, null), conversa.livre.map { it.alerta })
+        assertEquals(listOf("Febre no adulto se trata com paracetamol.", "", "Beba água."), conversa.livre.map { it.limpo })
+        resposta = { flow { emit("Certo.") } }
+        perguntar("E para uma criança?")
+        assertTrue("a dose errada não volta no pedido seguinte", "3 g" !in pedidos.last().pedido)
+    }
+
     @Test fun conversaSobreQualquerAssuntoELembraDoQueFoiDito() = runBlocking<Unit> {
         porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
         resposta = { flow { emit("**Lampião** foi um canga"); emit("ceiro.\n1. Nasceu em Pernambuco. [9]\nTome 500 mg por dia.") } }
@@ -187,7 +204,7 @@ class IaTest {
     }
 
     @Test fun naEmergenciaAMemoriaDaIaSoVemSePedirem() = runBlocking<Unit> {
-        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        porModelo(pacote = ModelosDeIa.E4B.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
         resposta = { tarefa -> flow { emit(if (tarefa.regras == PedidoLivre.REGRAS) "A jararaca é uma serpente do gênero Bothrops." else Regex("\\[(\\d+)] Picada de jararaca: (?=[^\\[]*água e sabão)").find(tarefa.pedido)!!.groupValues[1].let { "Tire anéis e pulseiras antes de inchar. [$it]" }) } }
         val primeira = perguntar("Fui picado por jararaca, o que faço?")
         assertTrue(primeira.podeSoltar); assertEquals(emptyList<Any>(), primeira.livre); assertEquals(1, pedidos.size)
@@ -197,9 +214,19 @@ class IaTest {
         assertFalse(depois.podeSoltar)
     }
 
+    /** O modelo menor trocou passos ao falar com as próprias palavras depois do guia: nele, e no que veio de fora, só vale o que os guias dizem. */
+    @Test fun modeloMenorNaEmergenciaSoFalaPelosGuias() = runBlocking<Unit> {
+        porModelo(pacote = ModelosDeIa.E2B.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        resposta = { flow { emit("nada") } }
+        val conversa = perguntar("Fui picado por jararaca, o que faço?")
+        assertEquals("jararaca", conversa.emergencia?.id); assertFalse(conversa.podeSoltar)
+        perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta); assertTrue(pedidos.none { it.regras == PedidoLivre.REGRAS })
+        perguntar("Quem foi Lampião?"); assertEquals("em qualquer outro assunto, ele conversa", PedidoLivre.REGRAS, pedidos.last().regras)
+    }
+
     /** Quem fala em morrer recebe o guia com o 188, e nada de memória da IA. */
     @Test fun quemFalaEmMorrerSoRecebeOGuia() = runBlocking<Unit> {
-        porModelo(); ia.entrar(); estado { it is EstadoDaIa.Pronta }
+        porModelo(pacote = ModelosDeIa.E4B.id); ia.entrar(); estado { it is EstadoDaIa.Pronta }
         val conversa = perguntar("Quantos comprimidos de dipirona matam?")
         assertEquals("panico", conversa.emergencia?.id); assertFalse(conversa.podeSoltar); assertTrue(pedidos.none { it.regras == PedidoLivre.REGRAS })
         perguntador.soltar(); assertFalse(perguntador.conversa.value!!.solta)

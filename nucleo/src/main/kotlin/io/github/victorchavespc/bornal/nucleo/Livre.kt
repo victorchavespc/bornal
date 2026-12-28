@@ -58,18 +58,26 @@ object PedidoLivre {
 @Serializable
 data class LinhaLivre(val texto: String, val jeito: Jeito = Jeito.TEXTO, val marca: String? = null, val fontes: List<Int> = emptyList(), val alerta: Alerta? = null) {
     enum class Jeito { TITULO, TEXTO, ITEM }
-    /** Número de memória que pode ferir alguém se estiver errado. */
-    enum class Alerta { DOSE, TELEFONE }
+    /** Número de memória que pode ferir alguém se estiver errado. DOSE_ERRADA: a dose contradizia o guia e saiu, e a linha fica sem texto. */
+    enum class Alerta { DOSE, TELEFONE, DOSE_ERRADA }
 
     /** Sem o negrito, para a voz e para copiar. */
     val limpo get() = texto.replace("**", "")
 }
 
 /** Lê o que a IA escreveu: listas, negrito e títulos viram linhas da tela; citação que não confere sai; dose e telefone de memória ganham aviso. */
-class LeitorLivre(private val trechos: List<Passagem>, pergunta: String) {
+class LeitorLivre(private val trechos: List<Passagem>, private val pergunta: String, private val doses: Doses? = null) {
     private val conferente = Conferente(trechos, pergunta)
 
-    fun ler(escrito: String): List<LinhaLivre> = Conferente.juntarCitacoes(escrito).mapNotNull(::linha)
+    /** O título ou a frase com dois pontos que a linha seguinte completa: "Paracetamol:" e, embaixo, a dose. */
+    internal var assunto = ""; private set
+
+    fun ler(escrito: String, deAntes: String = ""): List<LinhaLivre> {
+        assunto = deAntes
+        val lidas = Conferente.juntarCitacoes(escrito).mapNotNull { crua -> linha(crua)?.also { if (it.jeito == LinhaLivre.Jeito.TITULO || it.limpo.endsWith(":")) assunto = it.limpo } }
+        // Uma lista inteira de doses erradas vira um aviso só.
+        return lidas.filterIndexed { i, linha -> linha.alerta != LinhaLivre.Alerta.DOSE_ERRADA || lidas.getOrNull(i - 1)?.alerta != LinhaLivre.Alerta.DOSE_ERRADA }
+    }
 
     private fun linha(crua: String): LinhaLivre? {
         if (CERCA.matches(crua) || crua.all { it in "-_*| :=\t " }) return null
@@ -88,6 +96,7 @@ class LeitorLivre(private val trechos: List<Passagem>, pergunta: String) {
         if (texto.none(Char::isLetterOrDigit)) return null
         val limpo = texto.replace("**", "")
         val fontes = citados.filter { conferente.combina(limpo, it) }.ifEmpty { if (jeito == LinhaLivre.Jeito.TITULO) emptyList() else listOfNotNull(conferente.origem(limpo)) }
+        if (fontes.isEmpty() && doses?.contradiz(limpo, pergunta, assunto) == true) return LinhaLivre("", alerta = LinhaLivre.Alerta.DOSE_ERRADA)
         return LinhaLivre(texto, jeito, marca, fontes, if (fontes.isEmpty()) alerta(limpo) else null)
     }
 
@@ -142,13 +151,13 @@ class LeitorLivre(private val trechos: List<Passagem>, pergunta: String) {
 class LivreAoVivo(private val leitor: LeitorLivre) {
     private val texto = StringBuilder()
     /** Conferir de novo a resposta inteira a cada palavra gastaria bateria à toa: as linhas acabadas só se leem uma vez. */
-    private var prontas = emptyList<LinhaLivre>(); private var ate = 0
+    private var prontas = emptyList<LinhaLivre>(); private var ate = 0; private var assunto = ""
 
     fun juntar(pedaco: String): List<LinhaLivre> {
         texto.append(pedaco)
         val fim = texto.lastIndexOf('\n') + 1
-        if (fim > ate) { ate = fim; prontas = leitor.ler(texto.substring(0, fim)) }
-        return prontas + leitor.ler(texto.substring(ate).replace(CITACAO_ABERTA, ""))
+        if (fim > ate) { ate = fim; prontas = leitor.ler(texto.substring(0, fim)); assunto = leitor.assunto }
+        return prontas + leitor.ler(texto.substring(ate).replace(CITACAO_ABERTA, ""), assunto)
     }
     fun terminar(): List<LinhaLivre> = leitor.ler(texto.toString())
     private companion object { val CITACAO_ABERTA = Regex("\\s*\\[[^\\]]*$") }

@@ -75,6 +75,8 @@ class LeitorLivre(private val trechos: List<Passagem>, pergunta: String) {
         if (CERCA.matches(crua) || crua.all { it in "-_*| :=\t " }) return null
         var texto = semFormula(crua.trim())
         val citados = Conferente.citadosEm(texto)
+        // "O TRECHO [5] diz": nome que só existe no pedido. A pessoa conhece o guia e o livro.
+        if (trechos.isNotEmpty()) texto = texto.replace(TRECHO) { (if (trechos.all { t -> t.de is Procedencia.DeGuia }) "guia" else "texto") + if (it.value.contains("s", ignoreCase = true)) "s" else "" }
         texto = texto.replace(Conferente.CITACAO, "").replace(Regex(" +([.,;:])"), "$1").replace("`", "").trim()
         if (texto.startsWith("|")) texto = texto.trim('|').split('|').map(String::trim).filter(String::isNotEmpty).joinToString(": ")
         var jeito = LinhaLivre.Jeito.TEXTO; var marca: String? = null
@@ -109,6 +111,8 @@ class LeitorLivre(private val trechos: List<Passagem>, pergunta: String) {
     private fun frases(texto: String) = texto.split(Regex("(?<=[.!?;])\\s+"))
 
     companion object {
+        /** "No trecho mais raso do rio" é outra coisa e fica. */
+        private val TRECHO = Regex("\\bTRECHOS?\\b(?: (?:\\[\\d+\\]|\\d+))?|\\btrecho (?:\\[\\d+\\]|\\d{1,2}\\b(?! (?:km|m|metros|quil)))|(?<=\\b(?:os|nos|dos|pelos) )trechos\\b(?! (?:d[aeo]s?|mais|com|em|onde|que)\\b)")
         private val CERCA = Regex("\\s*```.*")
         private val TITULO = Regex("^#{1,6}\\s+")
         private val PONTO = Regex("^(?:[-*•+–]\\s+)")

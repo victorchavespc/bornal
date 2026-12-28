@@ -27,6 +27,16 @@ class LivreTest {
         assertEquals("2 * 3 * 4 = 24", ler("2 * 3 * 4 = 24").single().texto)
     }
 
+    /** "Trecho" é nome do pedido, não da tela. */
+    @Test fun nomeDoPedidoNaoAparece() {
+        mapOf(
+            "O TRECHO [1] diz para ferver." to "O guia diz para ferver.", "Segundo o trecho 1, ferva." to "Segundo o guia, ferva.", "Siga os passos sugeridos nos trechos." to "Siga os passos sugeridos nos guias.",
+            "Como dizem os TRECHOS, ferva." to "Como dizem os guias, ferva.", "Atravesse no trecho mais raso do rio." to "Atravesse no trecho mais raso do rio.", "Evite os trechos de correnteza." to "Evite os trechos de correnteza.",
+        ).forEach { (escrito, lido) -> assertEquals(lido, ler(escrito, agua).single().texto) }
+        val livro = Passagem(Procedencia.DeLivro("wiki", "A/Rio"), "Rio", "Um rio é um curso de água.")
+        assertEquals("O texto diz que é um curso de água.", ler("O trecho [2] diz que é um curso de água.", agua, livro).single().texto)
+    }
+
     /** Citação dá autoridade à frase: só fica se o trecho diz aquilo. */
     @Test fun citacaoSoFicaQuandoOTrechoDizIsso() {
         assertEquals(listOf(1), ler("Ferva por 1 minuto depois de levantar bolhas. [1]", agua).single().fontes)

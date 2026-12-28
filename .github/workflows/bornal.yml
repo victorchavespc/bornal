@@ -26,7 +26,7 @@ jobs:
   emulador:
     needs: verificar
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:

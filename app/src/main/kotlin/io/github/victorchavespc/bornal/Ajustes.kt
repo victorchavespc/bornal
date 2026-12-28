@@ -58,7 +58,7 @@ class Ajustes(contexto: Context) {
         get() = guardado.getString("ia_tentando", null)
         set(valor) { if (valor != iaTentando) guardado.edit(commit = true) { putString("ia_tentando", valor) } }
 
-    /** Os jeitos de rodar o modelo anteriores a este derrubaram o app neste aparelho. Zero: nenhum. O que derruba com um modelo pode servir para outro. */
+    /** Os jeitos de rodar o modelo anteriores a este derrubaram o app neste aparelho. Zero: nenhum. O que derruba com um modelo pode servir para outro. Passou do último: nenhum jeito serve. */
     fun iaPrimeiroModo(caminho: String): Int = guardado.getInt(PRIMEIRO_MODO + caminho, 0)
     fun mudarIaPrimeiroModo(caminho: String, modo: Int) = guardado.edit(commit = true) { if (modo == 0) remove(PRIMEIRO_MODO + caminho) else putInt(PRIMEIRO_MODO + caminho, modo) }
 

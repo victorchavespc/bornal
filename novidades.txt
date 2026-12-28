@@ -2,5 +2,5 @@ O Bornal agora diz que está em beta: ainda em construção, até a versão 1.0.
 Quatro IAs para escolher, da mais leve à mais forte, em Modelos de IA. O app diz o que cada uma pede de memória, quanto acertou nos testes e qual combina com o seu celular.
 Celular simples também conversa com a IA: a LFM3 tem 1,4 GB. Como ela erra mais, o que está nos guias quem responde é o próprio guia.
 Em emergência, a IA não mistura mais passos feitos para quem está sem hospital por perto, e dose só aparece junto da condição escrita no guia.
-Se uma IA fechar o app, só ela passa a rodar de outro jeito. As outras continuam como estavam.
+Se uma IA for pesada demais e fechar o app, ele não insiste: avisa e espera você escolher outra ou mandar tentar de novo.
 O aviso de riscos mudou e será mostrado de novo.

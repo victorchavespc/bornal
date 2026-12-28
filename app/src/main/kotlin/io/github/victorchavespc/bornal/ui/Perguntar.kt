@@ -40,6 +40,7 @@ import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ia.Conversa
 import io.github.victorchavespc.bornal.ia.EstadoDaIa
 import io.github.victorchavespc.bornal.ia.Medida
+import io.github.victorchavespc.bornal.ia.Modo
 import io.github.victorchavespc.bornal.ia.Passo
 import io.github.victorchavespc.bornal.ia.Tarefa
 import io.github.victorchavespc.bornal.ia.medir
@@ -223,7 +224,7 @@ private fun UsarPerguntar(abrir: (String) -> Unit) {
             ouvir = { aEnviar = false; microfone.alternar(texto) }, parar = servicos.perguntador::parar, nova = { fala.calar(); servicos.perguntador.limpar() }, soltar = { fala.calar(); servicos.perguntador.soltar() },
             ler = { if (falando) fala.calar() else conversa?.let { fala.falar(it.emVoz(contexto)) } },
             abrirFonte = { abrir(it.rota()) }, seguirGuia = { abrir(if (it.emergencia) "${Rota.PASSOS}/${it.id}" else rotaDoGuia(it.id)) }, ligar = contexto::discar,
-            baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, tentar = servicos.ia::recomecar,
+            baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, tentar = servicos.ia::tentar,
             historico = { abrir(Rota.PERGUNTAS) }, modelos = { abrir(Rota.MODELOS) }, traduzir = { abrir(Rota.TRADUTOR) }, foto = { abrir(Rota.FOTO) }, baixas = servicos.acoesDeBaixa(),
         ),
     )
@@ -262,7 +263,7 @@ private fun UsarModelos(voltar: () -> Unit) {
     TelaModelos(
         DadosModelos(
             naPasta?.todos.orEmpty(), naPasta?.emUso, servicos.modelos.memoria, servicos.modelos.recomendado, livre, ia, fila.filter { ModelosDeIa.ehModelo(it.pacote) }, soWifi,
-            desta?.parte, desta?.erro, medindo, medida, falhou, naPasta?.emUso?.let { servicos.ajustes.iaPrimeiroModo(it.caminho) > 0 } == true, lembrarOuvido(),
+            desta?.parte, desta?.erro, medindo, medida, falhou, naPasta?.emUso?.let { servicos.ajustes.iaPrimeiroModo(it.caminho) in 1..Modo.entries.lastIndex } == true, lembrarOuvido(),
         ),
         AcoesModelos(
             voltar = voltar, baixar = { avisos(); servicos.downloads.pedir(listOf(it)) }, usar = { medida = null; servicos.modelos.escolher(it) },

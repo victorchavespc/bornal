@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
+import android.system.OsConstants
 import android.util.Log
 import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
@@ -50,6 +51,8 @@ sealed interface EstadoDaIa {
     data class Descansando(val motivo: Motivo) : EstadoDaIa
     /** O modelo não abriu de jeito nenhum neste aparelho. */
     data object Falhou : EstadoDaIa
+    /** Mesmo do jeito mais leve, este modelo fechou o app. Só volta a tentar se a pessoa pedir: sozinho, fecharia de novo a cada abertura. */
+    data object Pesada : EstadoDaIa
 
     enum class Motivo { BATERIA, QUENTE }
 }
@@ -113,7 +116,10 @@ class Ia(
         if (telas > 0 && motivoParaDescansar() == null) irPara(EstadoDaIa.Ligando, obrigar = true) else { irPara(EstadoDaIa.Desligada, obrigar = true); reavaliar() }
     }
 
-    /** A pessoa quer dar outra chance à placa de vídeo. */
+    /** A pessoa tocou em tentar de novo. */
+    fun tentar() = if (_estado.value == EstadoDaIa.Pesada) tentarPlaca() else recomecar()
+
+    /** A pessoa quer dar outra chance à placa de vídeo, ou ao modelo que fechou o app. */
     fun tentarPlaca() { modelos.naPasta.value?.emUso?.let { ajustes.mudarIaPrimeiroModo(it.caminho, 0) }; recomecar() }
 
     init {
@@ -174,7 +180,8 @@ class Ia(
         _estado.value = EstadoDaIa.Ligando
         aprenderComQueda()
         val arquivo = armazenamento.pasta().arquivos.resolver(modelo.caminho)
-        val primeiro = if (ModelosDeIa.soNoProcessador(modelo.pacote)) Modo.PROCESSADOR.ordinal else ajustes.iaPrimeiroModo(modelo.caminho).coerceIn(0, Modo.entries.lastIndex)
+        val primeiro = maxOf(if (ModelosDeIa.soNoProcessador(modelo.pacote)) Modo.PROCESSADOR.ordinal else 0, ajustes.iaPrimeiroModo(modelo.caminho))
+        if (primeiro > Modo.entries.lastIndex) { _estado.value = EstadoDaIa.Pesada; return }
         for (modo in Modo.entries.drop(primeiro)) {
             currentCoroutineContext().ensureActive()
             try {
@@ -204,16 +211,29 @@ class Ia(
         val marca = ajustes.iaTentando
         ajustes.iaTentando = null
         // Foi escrevendo a fala: a IA continua do mesmo jeito, e quem escreve a fala passa a ser o aparelho.
-        if (marca == SOM) { if (caiu()) { Log.w(MARCA, "O app caiu ao escrever a fala"); ajustes.iaSurda = true }; return }
+        if (marca == SOM) { if (comoCaiu() == Queda.DEFEITO) { Log.w(MARCA, "O app caiu ao escrever a fala"); ajustes.iaSurda = true }; return }
         val tentava = Modo.entries.firstOrNull { it.name == marca?.substringBefore('|') }
-        if (tentava != null && tentava != Modo.PROCESSADOR && caiu()) { Log.w(MARCA, "O app caiu em $tentava"); ajustes.mudarIaPrimeiroModo(marca!!.substringAfter('|'), tentava.ordinal + 1) }
+        val queda = tentava?.let { comoCaiu() } ?: return
+        Log.w(MARCA, "O app caiu em $tentava: $queda")
+        // Faltou memória: as duas formas de usar a placa pedem quase o mesmo, então vai direto ao processador, que lê o modelo do arquivo.
+        val seguinte = if (queda == Queda.MEMORIA && tentava != Modo.PROCESSADOR) Modo.PROCESSADOR.ordinal else tentava.ordinal + 1
+        ajustes.mudarIaPrimeiroModo(marca!!.substringAfter('|'), seguinte)
     }
 
     private fun marca(modo: Modo, modelo: Modelo) = "${modo.name}|${modelo.caminho}"
 
-    private fun caiu(): Boolean {
-        val ultima = runCatching { contexto.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(contexto.packageName, 0, 1).firstOrNull() }.getOrNull() ?: return false
-        return ultima.reason == ApplicationExitInfo.REASON_CRASH_NATIVE || ultima.reason == ApplicationExitInfo.REASON_ANR
+    private enum class Queda { DEFEITO, MEMORIA }
+
+    private fun comoCaiu(): Queda? {
+        val ultima = runCatching { contexto.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(contexto.packageName, 0, 1).firstOrNull() }.getOrNull() ?: return null
+        val semMemoria = ultima.reason == ApplicationExitInfo.REASON_LOW_MEMORY ||
+            !ActivityManager.isLowMemoryKillReportSupported() && ultima.reason == ApplicationExitInfo.REASON_SIGNALED && ultima.status == OsConstants.SIGKILL
+        return when {
+            ultima.reason == ApplicationExitInfo.REASON_CRASH_NATIVE || ultima.reason == ApplicationExitInfo.REASON_ANR -> Queda.DEFEITO
+            // Atrás de outro app, o Android fecha qualquer um. Só conta se o Bornal estava na tela.
+            semMemoria && ultima.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND -> Queda.MEMORIA
+            else -> null
+        }
     }
 
     /** Espera o modelo carregar. Falso quando ele não vai ligar agora. */

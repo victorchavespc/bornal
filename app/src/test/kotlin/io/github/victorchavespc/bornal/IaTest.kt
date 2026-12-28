@@ -1,6 +1,7 @@
 package io.github.victorchavespc.bornal
 
 import android.app.ActivityManager
+import android.app.ActivityManager.RunningAppProcessInfo
 import android.app.ApplicationExitInfo
 import android.content.Intent
 import android.net.Uri
@@ -58,6 +59,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowActivityManager
 
 /** O caminho inteiro da pergunta, com os guias e a pasta de verdade. Só o modelo é de mentira: ele diz o que o teste mandar. */
 @RunWith(AndroidJUnit4::class)
@@ -275,6 +277,27 @@ class IaTest {
         porModelo("outro"); modelos.escolher(modelos.naPasta.value!!.todos.first { "outro" in it.caminho })
         assertEquals(Modo.PLACA_COM_RASCUNHO, (estado { (it as? EstadoDaIa.Pronta)?.modelo?.caminho == "ia/outro.litertlm" } as EstadoDaIa.Pronta).modo)
         servicos.ajustes.esquecerModosDaIa(setOf("ia/outro.litertlm")); assertEquals(0, servicos.ajustes.iaPrimeiroModo("ia/pesado.litertlm"))
+    }
+
+    private fun cairPor(motivo: Int, importancia: Int) = app.getSystemService(ActivityManager::class.java).let {
+        shadowOf(it).addApplicationExitInfo(ShadowActivityManager.ApplicationExitInfoBuilder.newBuilder().setProcessName(app.packageName).setReason(motivo).setImportance(importancia).build())
+    }
+
+    /** Sem memória, o Android fecha o app. Abrir a mesma IA sozinha, do mesmo jeito, fecharia de novo para sempre. */
+    @Test fun iaQueNaoCabeNaMemoriaNaoFechaOAppDeNovo() = runBlocking<Unit> {
+        porModelo("pesado"); cairPor(ApplicationExitInfo.REASON_LOW_MEMORY, RunningAppProcessInfo.IMPORTANCE_FOREGROUND)
+        servicos.ajustes.iaTentando = "PLACA_COM_RASCUNHO|ia/pesado.litertlm"
+        ia.entrar(); assertEquals("a placa cheia não se repete", Modo.PROCESSADOR, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
+        servicos.ajustes.iaTentando = "PROCESSADOR|ia/pesado.litertlm"; ligados.clear()
+        ia.recomecar(); estado { it == EstadoDaIa.Pesada }; assertTrue("$ligados", ligados.isEmpty())
+        assertEquals("o guia continua respondendo", Passo.SEM_IA, perguntar("Fui picado por jararaca, o que faço?").passo)
+        ia.tentar(); estado { it is EstadoDaIa.Pronta }; assertEquals(Modo.PLACA_COM_RASCUNHO, ligados.first())
+    }
+
+    @Test fun fechadoAtrasDeOutroAppNaoRebaixaAIa() = runBlocking<Unit> {
+        porModelo("pesado"); cairPor(ApplicationExitInfo.REASON_LOW_MEMORY, RunningAppProcessInfo.IMPORTANCE_CACHED)
+        servicos.ajustes.iaTentando = "PLACA_COM_RASCUNHO|ia/pesado.litertlm"
+        ia.entrar(); assertEquals(Modo.PLACA_COM_RASCUNHO, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
     }
 
     /** Sobre o que está nos guias, a IA leve só fala se a pessoa insistir, e numa emergência nem assim. No resto, conversa. */

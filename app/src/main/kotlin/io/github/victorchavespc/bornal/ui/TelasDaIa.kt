@@ -184,8 +184,8 @@ private fun SituacaoDaIa(dados: DadosPerguntar, acoes: AcoesPerguntar) {
         }
         EstadoDaIa.Ligando -> Trabalhando(stringResource(R.string.ia_ligando))
         is EstadoDaIa.Descansando -> Cartao(tom = Tom.AVISO) { Text(stringResource(ia.texto())) }
-        EstadoDaIa.Falhou -> Cartao(tom = Tom.ERRO) {
-            Text(stringResource(R.string.ia_falhou))
+        EstadoDaIa.Falhou, EstadoDaIa.Pesada -> Cartao(tom = Tom.ERRO) {
+            Text(stringResource(ia.porQueNao()))
             PeDoCartao {
                 BotaoLeve(stringResource(R.string.ia_tentar), icone = R.drawable.ic_atualizar, aoTocar = acoes.tentar)
                 BotaoLeve(stringResource(R.string.ia_ver_modelos), icone = R.drawable.ic_ia, aoTocar = acoes.modelos)
@@ -195,6 +195,7 @@ private fun SituacaoDaIa(dados: DadosPerguntar, acoes: AcoesPerguntar) {
     }
 }
 
+@StringRes private fun EstadoDaIa.porQueNao() = if (this == EstadoDaIa.Pesada) R.string.ia_pesada else R.string.ia_falhou
 @StringRes private fun EstadoDaIa.Descansando.texto() = if (motivo == EstadoDaIa.Motivo.BATERIA) R.string.ia_bateria else R.string.ia_quente
 
 @Composable
@@ -446,7 +447,8 @@ fun TelaModelos(dados: DadosModelos, acoes: AcoesModelos) = Tela(titulo = string
                 if (dados.medindo) Trabalhando(stringResource(R.string.modelos_medindo)) else BotaoContorno(stringResource(R.string.modelos_medir), icone = R.drawable.ic_velocidade, aoTocar = acoes.medir)
             }
             is EstadoDaIa.Descansando -> Text(stringResource(ia.texto()))
-            EstadoDaIa.Falhou -> Text(stringResource(R.string.ia_falhou), color = MaterialTheme.colorScheme.error)
+            EstadoDaIa.Falhou -> Text(stringResource(ia.porQueNao()), color = MaterialTheme.colorScheme.error)
+            EstadoDaIa.Pesada -> { Text(stringResource(ia.porQueNao()), color = MaterialTheme.colorScheme.error); BotaoContorno(stringResource(R.string.ia_tentar), icone = R.drawable.ic_atualizar, aoTocar = acoes.tentarPlaca) }
             else -> Trabalhando(stringResource(R.string.ia_ligando))
         }
         if (dados.semPlaca) BotaoContorno(stringResource(R.string.modo_tentar_placa), icone = R.drawable.ic_atualizar, aoTocar = acoes.tentarPlaca)
@@ -602,7 +604,7 @@ private fun IaPronta(ia: EstadoDaIa, @StringRes semModelo: Int, verModelos: () -
         is EstadoDaIa.Pronta -> return true
         EstadoDaIa.SemModelo -> Vazio(R.drawable.gravura_lampiao, stringResource(semModelo)) { BotaoCheio(stringResource(R.string.ia_ver_modelos), icone = R.drawable.ic_baixar, aoTocar = verModelos) }
         is EstadoDaIa.Descansando -> Cartao(tom = Tom.AVISO) { Text(stringResource(ia.texto())) }
-        EstadoDaIa.Falhou -> Cartao(tom = Tom.ERRO) { Text(stringResource(R.string.ia_falhou)); PeDoCartao { BotaoLeve(stringResource(R.string.ia_ver_modelos), icone = R.drawable.ic_ia, aoTocar = verModelos) } }
+        EstadoDaIa.Falhou, EstadoDaIa.Pesada -> Cartao(tom = Tom.ERRO) { Text(stringResource(ia.porQueNao())); PeDoCartao { BotaoLeve(stringResource(R.string.ia_ver_modelos), icone = R.drawable.ic_ia, aoTocar = verModelos) } }
         EstadoDaIa.Desligada, EstadoDaIa.Ligando -> Trabalhando(stringResource(R.string.ia_ligando))
     }
     return false

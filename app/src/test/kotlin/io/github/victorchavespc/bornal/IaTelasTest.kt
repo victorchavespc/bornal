@@ -288,6 +288,18 @@ class IaTelasTest {
         dados = dados.copy(ditado = null); regra.waitForIdle(); naoAparece("Ditado do Bornal")
     }
 
+    /** A IA que fechou o app explica por quê, e só tenta de novo se a pessoa pedir. */
+    @Test fun iaPesadaDemaisExplicaEEsperaAPessoa() {
+        var tentou = 0; var tela by mutableStateOf(0)
+        mostrar {
+            if (tela == 0) TelaPerguntar(DadosPerguntar(EstadoDaIa.Pesada, null), AcoesPerguntar(tentar = { tentou++ }))
+            else TelaModelos(DadosModelos(listOf(e4b), e4b, 5_600_000_000, ModelosDeIa.para(5_600_000_000), 90_000_000_000, EstadoDaIa.Pesada), AcoesModelos(tentarPlaca = { tentou++ }))
+        }
+        fotografar("pesada")
+        aparece("Esta IA fechou o app"); regra.onNodeWithText("Tentar de novo").performScrollTo().performClick(); assertEquals(1, tentou)
+        tela = 1; regra.waitForIdle(); aparece("Esta IA fechou o app"); regra.onNodeWithText("Tentar de novo").performScrollTo().performClick(); assertEquals(2, tentou); naoAparece("Medir a velocidade")
+    }
+
     @Test fun poucoEspacoEPoucaMemoria() {
         mostrar(Aparencia.ESCURA) { TelaModelos(DadosModelos(emptyList(), null, 2_800_000_000, ModelosDeIa.para(2_800_000_000), 700_000_000, EstadoDaIa.SemModelo, erro = R.string.modelos_nao_serve), AcoesModelos()) }
         fotografar("modelos-apertado")

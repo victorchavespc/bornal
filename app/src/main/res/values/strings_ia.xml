@@ -46,7 +46,8 @@
     <string name="ia_ligando">Preparando a IA. Leva alguns segundos.</string>
     <string name="ia_bateria">Bateria em 15% ou menos: a IA descansa até você ligar o celular na tomada. Os trechos dos guias continuam aparecendo.</string>
     <string name="ia_quente">O celular está quente demais: a IA volta quando ele esfriar. Os trechos dos guias continuam aparecendo.</string>
-    <string name="ia_falhou">A IA não abriu neste celular. Tente o modelo menor.</string>
+    <string name="ia_falhou">Esta IA não abriu neste celular. Escolha uma mais leve em Modelos de IA.</string>
+    <string name="ia_pesada">Esta IA fechou o app: pede mais do que este celular aguenta agora. Escolha uma mais leve em Modelos de IA, ou feche outros apps e tente de novo.</string>
     <string name="ia_tentar">Tentar de novo</string>
 
     <string name="resposta_buscando">Procurando nos guias e livros.</string>

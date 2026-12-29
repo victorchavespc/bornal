@@ -1,6 +1,8 @@
 package io.github.victorchavespc.bornal.ui
 
 import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.view.PixelCopy
 import android.view.SurfaceView
@@ -146,12 +148,12 @@ internal fun Cortina(cortina: CortinaDoMapa, modifier: Modifier = Modifier) {
 /** Copia o que a folha do mapa mostra. Só a entrega é na linha da tela. */
 internal fun SurfaceView.fotografar(entregar: (ImageBitmap) -> Unit) {
     if (width <= 0 || height <= 0 || !holder.surface.isValid) return
-    val pedido = PixelCopy.Request.Builder.ofSurface(this).setDestinationBitmap(createBitmap(width, height, Bitmap.Config.RGB_565)).build()
-    PixelCopy.request(pedido, Dispatchers.Default.asExecutor()) { resposta ->
-        if (resposta.status != PixelCopy.SUCCESS) return@request
-        val copia = resposta.bitmap
-        // Já na memória da placa de vídeo, o primeiro quadro da volta não espera a figura subir.
-        val figura = copia.copy(Bitmap.Config.HARDWARE, false)?.also { copia.recycle() } ?: copia
-        context.mainExecutor.execute { entregar(figura.asImageBitmap()) }
-    }
+    val copia = createBitmap(width, height, Bitmap.Config.RGB_565)
+    PixelCopy.request(this, copia, { resposta ->
+        if (resposta == PixelCopy.SUCCESS) Dispatchers.Default.asExecutor().execute {
+            // Já na memória da placa de vídeo, o primeiro quadro da volta não espera a figura subir.
+            val figura = copia.copy(Bitmap.Config.HARDWARE, false)?.also { copia.recycle() } ?: copia
+            context.mainExecutor.execute { entregar(figura.asImageBitmap()) }
+        }
+    }, Handler(Looper.getMainLooper()))
 }

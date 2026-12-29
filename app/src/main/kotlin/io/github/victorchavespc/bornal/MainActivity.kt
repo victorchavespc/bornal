@@ -4,8 +4,9 @@ import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.os.Bundle
 import android.media.AudioManager
+import android.os.Build
+import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -97,8 +98,8 @@ abstract class Janela : ComponentActivity() {
             else -> SystemBarStyle.dark(claro)
         }
         enableEdgeToEdge(barra, barra)
-        // O Android guarda esta escolha: da próxima vez a janela já abre na cor certa, sem clarão.
-        getSystemService(UiModeManager::class.java).setApplicationNightMode(
+        // O Android guarda esta escolha: da próxima vez a janela já abre na cor certa, sem clarão. Antes do 12 ele não sabe fazer isso.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) getSystemService(UiModeManager::class.java).setApplicationNightMode(
             when (aparencia) {
                 Aparencia.AUTOMATICA -> UiModeManager.MODE_NIGHT_AUTO
                 Aparencia.SOL_FORTE -> UiModeManager.MODE_NIGHT_NO

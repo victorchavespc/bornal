@@ -1,6 +1,5 @@
 package io.github.victorchavespc.bornal.ui
 
-import android.Manifest
 import android.os.SystemClock
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -147,7 +146,7 @@ fun UsarAgua(aoVoltar: () -> Unit, aoGuia: () -> Unit) {
         comecar = { tipo, minutos ->
             cronometros.comecar(tipo, minutos)
             // Sem o aviso, a contagem só aparece com o app aberto: por isso a permissão é pedida aqui.
-            if (!Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
+            if (!Avisos.permitidos(contexto)) pedir.launch(Avisos.PERMISSAO)
         },
         cancelar = cronometros::cancelar, guia = aoGuia,
     ))
@@ -307,7 +306,7 @@ fun UsarBarometro(aoVoltar: () -> Unit) {
             aoVoltar,
             vigiar = {
                 vigia.ligar(it)
-                if (it && !Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS)
+                if (it && !Avisos.permitidos(contexto)) pedir.launch(Avisos.PERMISSAO)
             },
             calibrar = { metros -> pressao?.let { noMar = Barometro.noNivelDoMar(it.toDouble(), metros); vigia.noMar = noMar } },
         ),

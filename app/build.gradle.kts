@@ -35,7 +35,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.victorchavespc.bornal"
-        minSdk = 35
+        minSdk = 29
         targetSdk = 37
         // Na publicação, o Actions passa um número maior que o da última versão.
         versionCode = (findProperty("bornal.versionCode") as String?)?.toInt() ?: 1
@@ -169,7 +169,7 @@ abstract class EmbutirPerfil : DefaultTask() {
         val (arquivo, tipo, senha, nome, senhaDaChave) = assinatura.get()
         val guarda = KeyStore.getInstance(tipo).apply { File(arquivo).inputStream().use { load(it, senha.toCharArray()) } }
         val quem = ApkSigner.SignerConfig.Builder(nome, guarda.getKey(nome, senhaDaChave.toCharArray()) as PrivateKey, guarda.getCertificateChain(nome).map { it as X509Certificate }).build()
-        ApkSigner.Builder(listOf(quem)).setInputApk(apk).setOutputApk(pronto).setMinSdkVersion(35).setV1SigningEnabled(false).setV2SigningEnabled(true).setV3SigningEnabled(false).build().sign()
+        ApkSigner.Builder(listOf(quem)).setInputApk(apk).setOutputApk(pronto).setMinSdkVersion(29).setV1SigningEnabled(false).setV2SigningEnabled(true).setV3SigningEnabled(false).build().sign()
     }
 }
 

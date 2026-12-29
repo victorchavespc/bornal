@@ -37,7 +37,7 @@ class ServicoAtivo : Service() {
             ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), tipo(ativas))
         } catch (_: SecurityException) {
             // Voltando sozinho depois de reiniciar o celular, o Android não deixa usar a posição até a pessoa abrir o app.
-            ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            ServiceCompat.startForeground(this, Avisos.ID_TAREFA, aviso(ativas), semPosicao())
         }
         if (ativas.isEmpty()) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -72,8 +72,10 @@ class ServicoAtivo : Service() {
         if (ativas.any { it.comSom }) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
         // Sem este tipo, o GPS para quando a tela apaga. O Android recusa se a pessoa tirou a permissão no meio do caminho.
         if (ativas.any { it.comPosicao } && servicos.localizacao.permitida()) tipo = tipo or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-        return if (tipo != 0) tipo else ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        return if (tipo != 0) tipo else semPosicao()
     }
+
+    private fun semPosicao() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else ServiceInfo.FOREGROUND_SERVICE_TYPE_NONE
 
     companion object {
         private const val PARAR = "parar"

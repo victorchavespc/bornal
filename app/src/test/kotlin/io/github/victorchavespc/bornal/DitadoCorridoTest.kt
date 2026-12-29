@@ -27,7 +27,7 @@ import org.robolectric.annotation.Config
 /** O ditado do Bornal. Cada segundo de fala do roteiro é uma palavra; o reconhecedor de mentira devolve as que ouviu inteiras. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [29, 36], application = android.app.Application::class)
 class DitadoCorridoTest {
     private val fatos = mutableListOf<String>()
     private val textos = mutableListOf<String>()

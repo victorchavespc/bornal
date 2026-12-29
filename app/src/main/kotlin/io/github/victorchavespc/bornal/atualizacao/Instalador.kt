@@ -5,15 +5,17 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInstaller
+import android.os.Build
 import android.util.Log
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.StringRes
 import androidx.core.content.IntentCompat
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.servicos
-import kotlinx.coroutines.launch
 import java.io.File
 import java.io.IOException
+import kotlinx.coroutines.launch
 
 /** Por que a atualização não entrou, em linguagem simples, e o que fazer. */
 enum class Falha(@StringRes val motivo: Int, @StringRes val caminho: Int) {
@@ -34,7 +36,9 @@ class Instalador(private val contexto: Context) {
         val parametros = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(contexto.packageName)
             setSize(apk.length())
-            setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            if (semConfirmar) {
+                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+            }
         }
         var numero = -1
         try {
@@ -60,9 +64,9 @@ class Instalador(private val contexto: Context) {
             contexto, numero,
             Intent(contexto, RecebeResultado::class.java).setPackage(contexto.packageName),
             // O sistema acrescenta o resultado ao aviso, por isso ele precisa ser mutável.
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
+            PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0,
         ).intentSender
-        if (souOInstaladorRegistrado() && !contexto.servicos.presenca.naTela) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && souOInstaladorRegistrado() && !contexto.servicos.presenca.naTela) {
             try {
                 instalador.commitSessionAfterInstallConstraintsAreMet(
                     numero, retorno, PackageInstaller.InstallConstraints.GENTLE_UPDATE, ESPERA_MAXIMA,
@@ -76,15 +80,17 @@ class Instalador(private val contexto: Context) {
         sessao.commit(retorno)
     }
 
-    private fun souOInstaladorRegistrado(): Boolean =
+    private fun souOInstaladorRegistrado(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
         runCatching { contexto.packageManager.getInstallSourceInfo(contexto.packageName).installingPackageName }.getOrNull() == contexto.packageName
 
     private fun abandonar(instalador: PackageInstaller, numero: Int) {
         if (numero >= 0) runCatching { instalador.abandonSession(numero) }
     }
 
-    private companion object {
-        const val ESPERA_MAXIMA = 10 * 60 * 1000L
+    companion object {
+        private const val ESPERA_MAXIMA = 10 * 60 * 1000L
+        /** Do Android 12 em diante, o app troca de versão sem perguntar. Antes, a pessoa sempre confirma com um toque. */
+        val semConfirmar: Boolean @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S) get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     }
 }
 
@@ -103,11 +109,13 @@ class RecebeResultado : BroadcastReceiver() {
                 confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 if (contexto.servicos.presenca.naTela) contexto.startActivity(confirmar) else Avisos.confirmar(contexto, confirmar)
             }
-            else -> if (status == PackageInstaller.STATUS_FAILURE_TIMEOUT) atualizador.adiar() else atualizador.falhou(interpretar(status, mensagem, intent))
+            else -> if (status == ESGOTOU_ESPERA) atualizador.adiar() else atualizador.falhou(interpretar(status, mensagem, intent))
         }
     }
 
     companion object {
+        /** STATUS_FAILURE_TIMEOUT, que só existe a partir do Android 14. */
+        private const val ESGOTOU_ESPERA = 8
         private const val MOTIVO_DESENVOLVEDOR = "android.content.pm.extra.DEVELOPER_VERIFICATION_FAILURE_REASON"
         private const val DESENVOLVEDOR_SEM_REDE = 1
 

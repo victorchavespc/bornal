@@ -235,8 +235,11 @@ class Atualizador(
     /** O arquivo tem de ser do Bornal, mais novo e assinado com a mesma chave do app instalado. */
     private fun conferirAssinatura(apk: File) {
         val gerente = contexto.packageManager
-        val novo = gerente.getPackageArchiveInfo(apk.path, PackageManager.GET_SIGNING_CERTIFICATES)
-        val atual = gerente.getPackageInfo(contexto.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+        // O Android 10 só lê a assinatura de um arquivo se o pedido antigo também vier junto.
+        @Suppress("DEPRECATION")
+        val marca = PackageManager.GET_SIGNING_CERTIFICATES or PackageManager.GET_SIGNATURES
+        val novo = gerente.getPackageArchiveInfo(apk.path, marca)
+        val atual = gerente.getPackageInfo(contexto.packageName, marca)
         val chaves = { info: android.content.pm.PackageInfo -> info.signingInfo?.apkContentsSigners?.map { it.toCharsString() }?.toSet().orEmpty() }
         if (novo == null || novo.packageName != contexto.packageName || novo.longVersionCode <= atual.longVersionCode ||
             chaves(novo).isEmpty() || chaves(novo) != chaves(atual)

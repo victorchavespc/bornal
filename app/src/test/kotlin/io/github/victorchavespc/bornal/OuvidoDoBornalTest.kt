@@ -25,7 +25,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = AppDeTeste::class)
+@Config(sdk = [29, 36], application = AppDeTeste::class)
 class OuvidoDoBornalTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos

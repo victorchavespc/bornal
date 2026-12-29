@@ -334,6 +334,14 @@ fun InputStream.lerAte(limite: Int): ByteArray {
     }
 }
 
+/** Os primeiros [quantos] bytes, ou menos, se acabar antes. O readNBytes do Java só existe do Android 13 em diante. */
+fun InputStream.lerComeco(quantos: Int): ByteArray {
+    val comeco = ByteArray(quantos)
+    var lidos = 0
+    while (lidos < quantos) lidos += read(comeco, lidos, quantos - lidos).also { if (it < 0) return comeco.copyOf(lidos) }
+    return comeco
+}
+
 /** Um pedaço de [Bytes] lido em sequência. */
 class Corrente(private val dados: Bytes, private var posicao: Long = 0, private val fim: Long = dados.tamanho) : InputStream() {
     override fun read(): Int = ByteArray(1).let { if (read(it, 0, 1) < 0) -1 else it[0].toInt() and 0xff }

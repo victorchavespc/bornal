@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowSystemClock
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = Application::class, qualifiers = "pt-rBR")
+@Config(sdk = [29, 36], application = Application::class, qualifiers = "pt-rBR")
 class FluidezTest {
     private val app = ApplicationProvider.getApplicationContext<Application>()
     private val bateria = shadowOf(app.getSystemService(BatteryManager::class.java))

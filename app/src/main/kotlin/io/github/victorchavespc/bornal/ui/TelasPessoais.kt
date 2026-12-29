@@ -1,6 +1,5 @@
 package io.github.victorchavespc.bornal.ui
 
-import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -383,7 +382,7 @@ fun UsarMantimento(id: String?, aoVoltar: () -> Unit) {
         aoSalvar = { novo ->
             servicos.escopo.launch { servicos.pessoais.gravar(Tipo.MANTIMENTO, novo, id) }
             if (novo.validade != null) VigiaDeValidade.ligar(contexto)
-            if (novo.validade != null && !Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) else aoVoltar()
+            if (novo.validade != null && !Avisos.permitidos(contexto)) pedir.launch(Avisos.PERMISSAO) else aoVoltar()
         },
         aoApagar = { servicos.escopo.launch { servicos.pessoais.apagar(id!!) }; aoVoltar() },
     )

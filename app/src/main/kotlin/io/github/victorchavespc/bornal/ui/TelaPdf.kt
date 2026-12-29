@@ -3,8 +3,10 @@ package io.github.victorchavespc.bornal.ui
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
+import android.os.Build
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.BackHandler
+import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -95,6 +97,8 @@ interface Folhas {
     suspend fun formato(numero: Int): Float
     /** Só o [pedaco] da folha, que mede 1 por 1, com ela inteira ocupando [largura] pontos. */
     suspend fun desenhar(numero: Int, largura: Float, pedaco: Rect = INTEIRA): Bitmap?
+    /** O Android só lê o que está escrito num PDF da versão 15 em diante. Nos outros, a folha aparece igual, sem procura. */
+    val leTexto: Boolean get() = true
     /** Onde o texto aparece, com a folha medindo 1 por 1. */
     suspend fun procurar(numero: Int, texto: String): List<Rect>
     suspend fun texto(numero: Int): String
@@ -130,12 +134,15 @@ class PdfAberto(descritor: ParcelFileDescriptor) : Folhas, Closeable {
         imagem.apply { prepareToDraw() }
     }
 
-    override suspend fun procurar(numero: Int, texto: String): List<Rect> = naFolha(numero) { folha ->
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.VANILLA_ICE_CREAM)
+    override val leTexto get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+
+    override suspend fun procurar(numero: Int, texto: String): List<Rect> = if (!leTexto) emptyList() else naFolha(numero) { folha ->
         val largura = folha.width.toFloat(); val altura = folha.height.toFloat()
         folha.searchText(texto).flatMap { it.bounds }.map { Rect(it.left / largura, it.top / altura, it.right / largura, it.bottom / altura) }
     }.orEmpty()
 
-    override suspend fun texto(numero: Int): String = naFolha(numero) { folha -> folha.textContents.joinToString("\n") { it.text } }.orEmpty()
+    override suspend fun texto(numero: Int): String = if (!leTexto) "" else naFolha(numero) { folha -> folha.textContents.joinToString("\n") { it.text } }.orEmpty()
 
     /** Espera a folha que está sendo desenhada: fechar no meio derruba o app. */
     @OptIn(DelicateCoroutinesApi::class)
@@ -199,7 +206,7 @@ fun TelaPdf(titulo: String, pdf: Folhas, primeira: Int, aoVoltar: () -> Unit, ao
     TelaLivre(
         titulo, aoVoltar,
         acoes = {
-            if (!procurando) BotaoRedondo(R.drawable.ic_buscar, stringResource(R.string.pdf_procurar)) { procurando = true }
+            if (!procurando && pdf.leTexto) BotaoRedondo(R.drawable.ic_buscar, stringResource(R.string.pdf_procurar)) { procurando = true }
             acoes()
         },
         rodape = if (!procurando) null else ({

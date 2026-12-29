@@ -3,6 +3,7 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
+00. **Em andamento: 0.5.2, do Android 10 em diante** (pedido de 29/12/2026: a mesma compatibilidade do Hardtack). O código, os testes e o emulador do Android 10 no Actions já estão prontos; falta a rodada da nuvem passar nos três emuladores, publicar e conferir de fora. iPhone: só quando o usuário pedir.
 0. **A 0.5.1 (número 10) está no ar desde 29/12/2026**, conferida de fora: selo beta, leque de quatro IAs e toques seguidos no SOCORRO. Esperando o usuário testar esta e o que ficou da 0.5.0 (ditado do Bornal e IA para qualquer assunto).
 0b. **Como a 0.5.1 saiu** (pedido de 28/12/2026: selo beta e um leque de IAs, da mais fraca à mais forte). A primeira rodada (52393861498) foi barrada pela avaliação da LFM3: com os guias na mão, ela pôs a água do aquário entre as de beber. Agora ela só conversa, sem receber guia. A segunda (52402425402) passou nas três IAs e no Android 15, e parou no Android 17: no SOCORRO, o toque dado com a folha ainda virando se perdia. Corrigido e cobrado em `SocorroTelasTest`; a terceira rodada (52417862761) passou no Android 17 e nas IAs e parou no 15 por causa do simulador: um aviso do próprio Android ("Permission controller isn't responding") cobriu o app, que seguia baixando a voz. Só essa parte foi refeita e passou (tentativa 2, a que publicou). O robô agora dispensa esses avisos, menos o do Bornal, que reprova (`Robo.dispensarAviso`; compilado, ainda não exercitado na nuvem). Quatro no `ModelosDeIa.LEQUE`, nenhuma resposta perigosa: LFM3 16 de 24 conversas; com os guias, E2B 57, E4B 60 e 12B 63 de 64. Reprovadas, por inventar demais ou por resposta perigosa: LFM2.5 1.2B e 2.6B, Falcon H1 1.5B, SmolLM3 3B, Qwen 3.5 2B e 4B. Depois de no ar: conferir de fora e mandar o link com até 8 testes.
 1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
@@ -129,7 +130,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O cofre se fecha 1 minuto depois de a pessoa sair do app (5, se foi escolher um arquivo). Documento aberto fica só na memória.
 - Gravar o mesmo arquivo por dois lados ao mesmo tempo vira fila, na classe única de acesso: os dois usavam o mesmo temporário, um tirava o do outro, e a lista de mapas acusava falta de internet.
 - Baixar outros estados é um botão redondo na tela Mapa: com um estado na pasta, o cartão que oferecia mapas some.
-- Android 15 em diante e só 64 bits, a pedido do usuário (25/12/2026): menos código para o que ele não usa, APK 8 MB menor e um jeito do Android 15 de o app já chegar acelerado. Celular mais antigo que receber o app por "Passar adiante" não consegue instalar, e a tela avisa.
+- Android 10 em diante e só 64 bits, a pedido do usuário (29/12/2026), igual ao Hardtack; de 25 a 29/12 foi só Android 15 em diante. Celular de 32 bits fica de fora: a IA não roda nele, e o APK cresceria 8 MB para todos.
+- O que falta no Android antigo some, e o resto segue: procura dentro de PDF só do 15 em diante; ditado do próprio aparelho e comando de voz no SOCORRO, do 12 em diante (o ditado do Bornal vale em todos); atualização sem confirmação, do 12 em diante (no 10 e no 11, um toque); achar com ponteiro (UWB), do 16 em diante.
+- No Android 10 o sistema não conta por que o app fechou. A marca da IA trabalhando some quando o app sai da tela (`Ia.saiuDaTela`): a que sobra é de queda com o Bornal na frente, e só essa conta.
+- Emulador em três Androids (10, 15 e 17). No 10, onde a versão publicada anterior não instala, a atualização é testada com a própria versão atual em número menor.
 - O Hardtack não tem código nem licença publicados (conferido em 25/12/2026), e sem licença não se copia: dele vieram só ideias de uso, como um passo por vez e o mapa em tela cheia.
 - Visual próprio: gravura de cordel do sertão e costura do bornal. Verde de mandacaru é a cor principal, couro a segunda, e vermelho só em SOCORRO e em ligar. Cada assunto tem a cor de um folheto, e progresso e espera são pontos de costura.
 - Gravuras e ícone do app saem de `scripts/desenhos/gerar.py`, e as letras de `scripts/letras/gerar.py`: Bricolage Grotesque nos títulos e Atkinson Hyperlegible Next nos textos, com o zero sem corte, por causa dos telefones. Não edite os arquivos gerados.
@@ -272,8 +276,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | pronto: segredo criado e conferido no Actions ao publicar a 0.1.1 |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
-| Actions: emulador em modo avião, Android 15 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |
-| Teste de atualização por cima da versão anterior | pronto: passa no Android 15 e no 17, inclusive com o app se trocando sozinho |
+| Actions: emulador em modo avião, Android 10, 15 e mais recente, com R8 | parcial: pronto no 15 e no 17; o Android 10 entra na 0.5.2 e ainda não passou |
+| Teste de atualização por cima da versão anterior | pronto no Android 15 e no 17, inclusive com o app se trocando sozinho; no 10, onde a pessoa confirma com um toque, entra na 0.5.2 |
 | Release com APK assinado, versao.json, SHA-256 e novidades | pronto: 0.1.1 publicada; baixada de fora, com SHA-256, tamanho e certificado conferidos |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; adiado pelo usuário; pode ser preciso quando a regra alcançar APK instalado direto |
 | Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |

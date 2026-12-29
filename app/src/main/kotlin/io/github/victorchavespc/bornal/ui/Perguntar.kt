@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
 import android.net.Uri
+import android.os.Build
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -138,7 +139,11 @@ private fun lembrarMicrofone(idioma: String, aoOuvir: (String) -> Unit, aoTermin
                 aviso = when (motivo) { Ditado.Motivo.NAO_OUVI -> R.string.perguntar_nao_ouvi; Ditado.Motivo.SEM_IDIOMA -> R.string.perguntar_sem_idioma; Ditado.Motivo.FALHOU -> R.string.perguntar_voz_falhou }
             }
         }
-        mapOf(Escritor.BORNAL to DitadoCorrido(escopo, ouvinte, servicos.ouvido::escrever), Escritor.APARELHO to Ditado(contexto, ouvinte), Escritor.IA to DitadoDaIa(escopo, ouvinte, servicos.ia::responder))
+        buildMap {
+            put(Escritor.BORNAL, DitadoCorrido(escopo, ouvinte, servicos.ouvido::escrever))
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) put(Escritor.APARELHO, Ditado(contexto, ouvinte))
+            put(Escritor.IA, DitadoDaIa(escopo, ouvinte, servicos.ia::responder))
+        }
     }
     val ditado = escritores.getValue(usando)
     val largar = { escritores.values.forEach { it.desligar() }; estado = null }

@@ -8,6 +8,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PointF
 import android.graphics.RectF
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import android.view.MotionEvent
@@ -363,7 +364,8 @@ fun MapaDesenhado(
     // Acompanhando a pessoa, o mapa corre sem parar: 60 quadros por segundo bastam e poupam bateria. No toque, o Android volta sozinho ao máximo.
     LaunchedEffect(controle.pessoa != null) {
         val folha = (moldura.visao.renderView as? SurfaceView)?.holder?.surface?.takeIf { it.isValid } ?: return@LaunchedEffect
-        if (controle.pessoa != null) folha.setFrameRate(60f, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT) else folha.clearFrameRate()
+        // Zero devolve a escolha ao Android.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) folha.setFrameRate(if (controle.pessoa != null) 60f else 0f, Surface.FRAME_RATE_COMPATIBILITY_DEFAULT)
     }
     Box(modifier) {
         AndroidView({ moldura }, Modifier.fillMaxSize()) {

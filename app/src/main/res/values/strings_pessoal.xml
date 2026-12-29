@@ -116,6 +116,7 @@
     <string name="widget_texto">Abre SOCORRO, lanterna e ficha médica sem desbloquear o celular.</string>
     <string name="acesso_titulo">Acesso rápido</string>
     <string name="acesso_texto">SOCORRO, lanterna e ficha médica nas Configurações Rápidas, mesmo com o celular bloqueado.</string>
+    <string name="acesso_a_mao">Neste Android, você mesmo põe os blocos: abra as Configurações Rápidas, toque em editar e arraste os do Bornal.</string>
     <string name="acesso_bloco">Pôr o bloco: %1$s</string>
     <string name="acesso_widget">Pôr o widget na tela inicial</string>
 

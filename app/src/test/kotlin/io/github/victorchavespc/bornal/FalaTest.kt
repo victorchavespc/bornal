@@ -38,7 +38,7 @@ import org.robolectric.shadows.ShadowMediaPlayer
 import org.robolectric.shadows.ShadowTextToSpeech
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [29, 36], application = android.app.Application::class)
 class FalaTest {
     private val contexto = ApplicationProvider.getApplicationContext<Context>()
     private val ajustes = Ajustes(contexto)

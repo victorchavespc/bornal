@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.os.Build
 import android.os.Looper
 import android.util.SizeF
 import android.view.View
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.os.bundleOf
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -55,7 +57,7 @@ class AppDeTeste : BornalApp(), Configuration.Provider {
 }
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35, 36], application = AppDeTeste::class, qualifiers = "pt-rBR-w412dp-h900dp-420dpi")
+@Config(sdk = [29, 31, 33, 34, 36], application = AppDeTeste::class, qualifiers = "pt-rBR-w412dp-h900dp-420dpi")
 class AcessoTest {
     @get:Rule val regra = createEmptyComposeRule()
     private val app = ApplicationProvider.getApplicationContext<Application>()
@@ -73,19 +75,22 @@ class AcessoTest {
 
     /** Do mais baixo e estreito ao de duas fileiras, no claro e no escuro: nada cortado, espremido nem pequeno para o dedo. */
     @Test fun widgetCabeEmTodosOsTamanhos() {
-        val aplicar = RemoteViews::class.java.methods.single { it.name == "apply" && it.parameterCount == 4 && it.parameterTypes.last() == SizeF::class.java }
+        // Do Android 12 em diante é o sistema que escolhe o desenho para o lugar; antes dele, o app.
+        val antigo = Build.VERSION.SDK_INT < Build.VERSION_CODES.S
+        val aplicar = RemoteViews::class.java.methods.singleOrNull { it.name == "apply" && it.parameterCount == 4 && it.parameterTypes.last() == SizeF::class.java }
         val erros = mutableListOf<String>()
         for ((tema, letra) in listOf("notnight" to 1f, "night" to 1f, "night" to 2f)) for ((largura, altura) in listOf(208 to 64, 208 to 100, 276 to 212, 300 to 64, 372 to 100, 372 to 212)) {
             RuntimeEnvironment.setQualifiers("+$tema"); RuntimeEnvironment.setFontScale(letra)
             val dp = app.resources.displayMetrics.density; val nome = "$largura x $altura $tema, letra $letra"
             val casa = FrameLayout(app)
-            val vista = aplicar.invoke(Atalhos.paraTodosOsTamanhos(app), app, casa, null, SizeF(largura.toFloat(), altura.toFloat())) as ViewGroup
+            val vista = if (antigo) Atalhos.paraOLugar(app, bundleOf(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH to largura, AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT to altura)).apply(app, casa) as ViewGroup
+                else aplicar!!.invoke(Atalhos.paraTodosOsTamanhos(app), app, casa, null, SizeF(largura.toFloat(), altura.toFloat())) as ViewGroup
             casa.addView(vista)
             val w = (largura * dp).toInt(); val h = (altura * dp).toInt()
             casa.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)); casa.layout(0, 0, w, h)
             val foto = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.GRAY) }
             casa.draw(Canvas(foto))
-            File("build/telas/widget").apply { mkdirs() }.resolve("$largura-$altura-$tema${if (letra > 1) "-grande" else ""}.png").outputStream().use { foto.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            File("build/telas/widget").apply { mkdirs() }.resolve("$largura-$altura-$tema${if (letra > 1) "-grande" else ""}${if (antigo) "-android10" else ""}.png").outputStream().use { foto.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
             fun conferir(parte: View) {
                 if (parte.visibility != View.VISIBLE || parte.id == R.id.cena) return

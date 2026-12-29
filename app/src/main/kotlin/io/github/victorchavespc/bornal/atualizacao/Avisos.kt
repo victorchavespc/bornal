@@ -1,6 +1,5 @@
 package io.github.victorchavespc.bornal.atualizacao
 
-import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -60,7 +59,11 @@ object Avisos {
         ),
     )
 
-    fun permitidos(contexto: Context) = contexto.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    /** Só existe do Android 13 em diante. Pedida num mais antigo, ele responde na hora, sem mostrar nada. */
+    const val PERMISSAO = "android.permission.POST_NOTIFICATIONS"
+
+    fun permitidos(contexto: Context) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) contexto.checkSelfPermission(PERMISSAO) == PackageManager.PERMISSION_GRANTED
+        else contexto.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
     fun novidades(contexto: Context, versao: String, itens: List<String>) = mostrar(
         contexto, ID_NOVIDADES, contexto.getString(R.string.aviso_atualizado, versao), itens.joinToString("\n"), abrirApp(contexto),

@@ -109,7 +109,8 @@ class Servicos(app: Application) {
     val guardador by lazy { Guardador(app, escopo, arquivos, armazenamento, presenca) }
     val documentos by lazy { Documentos(app, biblioteca, arquivos) }
     val modelos by lazy { Modelos(app, armazenamento, ajustes, escopo) }
-    val ia by lazy { Ia(app, escopo, armazenamento, modelos, ajustes) }
+    private val iaSobDemanda = lazy { Ia(app, escopo, armazenamento, modelos, ajustes) }
+    val ia by iaSobDemanda
     val perguntador by lazy { Perguntador(escopo, guias, biblioteca, documentos, ia, { pane.estado.value.ligado }) { pessoais } }
     val catalogo by lazy { Catalogo(app) }
     val downloads by lazy { Downloads(app, ajustes, armazenamento) }
@@ -159,6 +160,7 @@ class Servicos(app: Application) {
         presenca.aoSairDaTela = {
             atualizador.tentarInstalarDepois()
             cofreDeDocumentos.saiuDaTela()
+            if (iaSobDemanda.isInitialized()) ia.saiuDaTela()
             escopo.launch { copiaPessoal.gravarSeMudou() }
         }
         pane.aoAbrir()

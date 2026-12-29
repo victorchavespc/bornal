@@ -24,7 +24,7 @@ import org.robolectric.shadows.ShadowLooper
 
 /** A página do livro para quem usa leitor de tela. Se o navegador do Android a lê de fato, quem prova é o robô, no emulador. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [29, 36], application = android.app.Application::class)
 class FolhaDoLivroTest {
     private val contexto = ApplicationProvider.getApplicationContext<Context>()
 

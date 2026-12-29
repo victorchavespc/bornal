@@ -18,6 +18,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.
 - Publica quando `versao.properties` traz um nome ainda não publicado; o versionCode é o da última versão mais um.
 - O SDK é baixado direto do Google em `scripts/ambiente.sh`: o sdkmanager levava 2 minutos e envia estatísticas.
+- `scripts/ambiente.sh` grava o `package.xml` de cada pacote, com os dados do repositório do Google: o zip não o traz, e sem ele o Gradle não reconhecia a plataforma 37.2 e parava pedindo licença. Conserta também SDK já baixado; nenhuma licença é aceita pelo script.
 - FAT32 é detectado pedindo ao disco um arquivo de 4 GB vazio: o Android não informa o formato ao app.
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
 - Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android, sem biblioteca extra.
@@ -269,7 +270,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Função | Situação |
 |---|---|
 | Acesso à rede do ambiente de trabalho | pronto: rede em Full, todos os endereços da lista respondem |
-| scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
+| scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos; depois dele, em pasta vazia, `app` e `aparelho` compilam; em SDK antigo sem `package.xml`, o `aparelho` |
 | Chave de assinatura definitiva | pronto: segredo criado e conferido no Actions ao publicar a 0.1.1 |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
 | Actions: emulador em modo avião, Android 15 e mais recente, com R8 | pronto: percorre o app nos dois, com R8; reprova a rodada se algo falhar |

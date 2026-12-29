@@ -11,6 +11,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.victorchavespc.bornal.ui.CapaDoLivro
 import io.github.victorchavespc.bornal.ui.FimDaPagina
 import io.github.victorchavespc.bornal.ui.FolhaDoLivro
+import io.github.victorchavespc.bornal.ui.VIDA_DO_FIM
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
@@ -42,27 +43,33 @@ class FolhaDoLivroTest {
     /** O fim entra e sai da lista, mas não se vê, não ocupa lugar e não tem nada para ser lido. */
     @Test fun oFimNaoSeVeNemSeLe() {
         leitorDeTela(true)
-        val pagina = FolhaDoLivro(contexto).comFim("<p>Ferva a água.</p>".byteInputStream()).reader().readText()
-        assertEquals("<p>Ferva a água.</p>" + FimDaPagina.CODIGO, pagina)
-        assertEquals("", FimDaPagina.CODIGO.replace(Regex("<style>.*?</style>|<[^>]+>"), ""))
-        assertTrue(FimDaPagina.CODIGO, "position:absolute" in FimDaPagina.CODIGO && "opacity:0" in FimDaPagina.CODIGO && "animation:bornal-fim ${FimDaPagina.VIDA}ms" in FimDaPagina.CODIGO)
+        for ((antigo, fim) in listOf(true to FimDaPagina.ANTIGO, false to FimDaPagina.NOVO)) {
+            assertEquals("<p>Ferva a água.</p>" + fim.codigo, FolhaDoLivro(contexto, antigo).comFim("<p>Ferva a água.</p>".byteInputStream()).reader().readText())
+            assertEquals("", fim.codigo.replace(Regex("<style>.*?</style>|<[^>]+>"), ""))
+            assertTrue(fim.codigo, "position:absolute" in fim.codigo && "opacity:0" in fim.codigo && "animation:bornal-fim ${VIDA_DO_FIM}ms" in fim.codigo)
+        }
     }
 
     /** O leitor de tela não ouve nada da página que chega; a mudança no grupo do fim é a senha para ela se mostrar, e esse vaivém ele nunca ouve. */
-    @Test fun aPaginaSoSeMostraDepoisDeConferida() {
+    @Test fun aPaginaSoSeMostraDepoisDeConferida() = conferir(FimDaPagina.NOVO)
+
+    /** No navegador antigo, a senha tem outro nome. */
+    @Test fun noNavegadorAntigoTambem() = conferir(FimDaPagina.ANTIGO)
+
+    private fun conferir(fim: FimDaPagina) {
         leitorDeTela(true)
-        val (folha, capa, ouvidos) = naJanela()
+        val (folha, capa, ouvidos) = naJanela(antigo = fim == FimDaPagina.ANTIGO)
         folha.comFim("<p>Ferva a água.</p>".byteInputStream()); folha.chegando()
         capa.requestSendAccessibilityEvent(folha, aviso("android.view.View")); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
         assertEquals("mostrou antes da prova", emptyList<CharSequence>(), ouvidos)
-        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO)); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
+        capa.requestSendAccessibilityEvent(folha, aviso(fim.grupo)); ShadowLooper.idleMainLooper(1, TimeUnit.SECONDS)
         assertEquals(listOf<CharSequence>("android.webkit.WebView"), ouvidos)
-        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO)); capa.requestSendAccessibilityEvent(folha, aviso("android.view.View"))
+        capa.requestSendAccessibilityEvent(folha, aviso(fim.grupo)); capa.requestSendAccessibilityEvent(folha, aviso("android.view.View"))
         assertEquals(listOf<CharSequence>("android.webkit.WebView", "android.view.View"), ouvidos)
         // Passado o tempo do fim, um grupo de opções é do próprio livro.
         ShadowLooper.idleMainLooper(20, TimeUnit.SECONDS)
-        capa.requestSendAccessibilityEvent(folha, aviso(FimDaPagina.GRUPO))
-        assertEquals(FimDaPagina.GRUPO, ouvidos.last())
+        capa.requestSendAccessibilityEvent(folha, aviso(fim.grupo))
+        assertEquals(fim.grupo, ouvidos.last())
     }
 
     /** Página que nunca termina de chegar também é lida, do jeito que estiver. */
@@ -75,8 +82,8 @@ class FolhaDoLivroTest {
     }
 
     /** A página dentro da moldura, numa janela, e o que passa da moldura para fora. */
-    private fun naJanela(): Triple<FolhaDoLivro, CapaDoLivro, List<CharSequence>> {
-        val folha = FolhaDoLivro(contexto); val capa = CapaDoLivro(folha); val ouvidos = mutableListOf<CharSequence>()
+    private fun naJanela(antigo: Boolean = false): Triple<FolhaDoLivro, CapaDoLivro, List<CharSequence>> {
+        val folha = FolhaDoLivro(contexto, antigo); val capa = CapaDoLivro(folha); val ouvidos = mutableListOf<CharSequence>()
         val fora = object : FrameLayout(contexto) { override fun onRequestSendAccessibilityEvent(filha: View, aviso: AccessibilityEvent): Boolean { if (filha === capa) ouvidos += aviso.className!!; return false } }
         fora.addView(capa)
         Robolectric.buildActivity(Activity::class.java).setup().get().setContentView(fora)

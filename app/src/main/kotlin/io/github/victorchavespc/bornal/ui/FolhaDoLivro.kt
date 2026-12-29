@@ -22,7 +22,8 @@ import java.io.SequenceInputStream
  * O navegador só avisa quando há um leitor de tela instalado e ligado. O robô dos testes não conta como um: com ele, a página se mostra ao fim do prazo [SEM_PROVA].
  */
 @SuppressLint("ViewConstructor")
-internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {
+internal class FolhaDoLivro(contexto: Context, antigo: Boolean = RoupaDoLivro.navegadorAntigo(contexto)) : WebView(contexto) {
+    private val fim = if (antigo) FimDaPagina.ANTIGO else FimDaPagina.NOVO
     private val acessibilidade = contexto.getSystemService(AccessibilityManager::class.java)
     private var pronta = false
     private var provada = false
@@ -38,7 +39,7 @@ internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {
     /** Chamado fora da linha da tela, quando o navegador pede a página. Sem leitor de tela ligado, ela segue como veio. */
     fun comFim(pagina: InputStream): InputStream {
         temFim = acessibilidade.isEnabled
-        return if (temFim) SequenceInputStream(pagina, FimDaPagina.CODIGO.byteInputStream()) else pagina
+        return if (temFim) SequenceInputStream(pagina, fim.codigo.byteInputStream()) else pagina
     }
 
     /** O navegador só começa a montar a lista quando alguém a pede: aqui ela é pedida cedo, para já existir quando o fim da página se mexer. */
@@ -54,7 +55,7 @@ internal class FolhaDoLivro(contexto: Context) : WebView(contexto) {
 
     /** Falso para o que o leitor de tela não precisa ouvir: a página que ainda não está pronta e o vaivém do fim dela. */
     fun avisou(aviso: AccessibilityEvent): Boolean {
-        val doFim = temFim && aviso.className == FimDaPagina.GRUPO && SystemClock.uptimeMillis() - comecou < FimDaPagina.VIDA + PRAZO
+        val doFim = temFim && aviso.className == fim.grupo && SystemClock.uptimeMillis() - comecou < VIDA_DO_FIM + PRAZO
         if (doFim && !pronta && !provada) { provada = true; mostrarEm(FOLGA) }
         return pronta && !doFim
     }
@@ -87,17 +88,21 @@ internal class CapaDoLivro(val folha: FolhaDoLivro) : FrameLayout(folha.context)
     override fun onRequestSendAccessibilityEvent(filha: View, aviso: AccessibilityEvent): Boolean = folha.avisou(aviso) && super.onRequestSendAccessibilityEvent(filha, aviso)
 }
 
+/** Em milissegundos. */
+internal const val VIDA_DO_FIM = 10_000L
+
 /**
  * O fim que a página ganha para quem usa leitor de tela: um grupo com um traço que entra e sai da lista por alguns segundos, e depois some.
  * Não aparece na tela, não ocupa lugar e não tem nada para ser lido. É só estilo, porque o código da maioria dos livros fica desligado.
  * O item é um traço porque parágrafo vazio nem entra na lista.
+ *
+ * [grupo] é o nome que o Android dá a esse tipo de grupo. Página de livro quase nenhuma tem um. O de opções não tem nome no navegador de 2019, e o de abas não avisa no de hoje.
  */
-internal object FimDaPagina {
-    /** O nome que o Android dá a esse tipo de grupo, igual no navegador de 2019 e no de hoje. Página de livro quase nenhuma tem um. */
-    const val GRUPO = "android.widget.TabWidget"
-    const val VIDA = 10_000L
-    const val CODIGO = "<style>@keyframes bornal-fim{0%,to{visibility:visible}}@keyframes bornal-pisca{0%{visibility:visible}50%{visibility:hidden}}" +
-        "#bornal-fim{position:absolute;top:0;left:0;opacity:0;pointer-events:none;visibility:hidden;animation:bornal-fim ${VIDA}ms!important}" +
+internal enum class FimDaPagina(papel: String, val grupo: String) {
+    ANTIGO("tablist", "android.widget.TabWidget"), NOVO("radiogroup", "android.widget.RadioGroup");
+
+    val codigo = "<style>@keyframes bornal-fim{0%,to{visibility:visible}}@keyframes bornal-pisca{0%{visibility:visible}50%{visibility:hidden}}" +
+        "#bornal-fim{position:absolute;top:0;left:0;opacity:0;pointer-events:none;visibility:hidden;animation:bornal-fim ${VIDA_DO_FIM}ms!important}" +
         "#bornal-fim>hr{margin:0;border:0;visibility:hidden;animation:bornal-pisca .5s step-end 20!important}</style>" +
-        """<div role="tablist" id="bornal-fim"><hr></div>"""
+        """<div role="$papel" id="bornal-fim"><hr></div>"""
 }

@@ -679,7 +679,6 @@ class Robo {
      * No lugar dos gestos pode haver três botões, sobre um véu do próprio Android: a letra fica apagada, mas ainda se vê à esquerda do primeiro.
      */
     fun verLetrasNoPe(tinta: Int) {
-        val deBotoes = contexto.resources.run { getInteger(getIdentifier("config_navBarInteractionMode", "integer", "android")) } != SO_GESTOS
         val (altura, largura) = if (deBotoes) ALTURA_DOS_BOTOES to 15 else ALTURA_DOS_GESTOS to 30
         val fim = SystemClock.uptimeMillis() + 30_000
         do {
@@ -702,8 +701,8 @@ class Robo {
         // O lugar do texto na árvore chega um pouco depois da rolagem.
         val fim = SystemClock.uptimeMillis() + 2 * ESPERA
         var pe = ver(texto).visibleBounds.bottom
-        while (pe >= aparelho.displayHeight - pontos(FAIXA_DE_GESTOS) && SystemClock.uptimeMillis() < fim) { SystemClock.sleep(500); pe = ver(texto).visibleBounds.bottom }
-        check(pe < aparelho.displayHeight - pontos(FAIXA_DE_GESTOS)) { "A última linha da página parou em $pe, atrás da barra de gestos" }
+        while (pe >= aparelho.displayHeight - faixaDoAndroid && SystemClock.uptimeMillis() < fim) { SystemClock.sleep(500); pe = ver(texto).visibleBounds.bottom }
+        check(pe < aparelho.displayHeight - faixaDoAndroid) { "A última linha da página parou em $pe, atrás da barra de gestos" }
     }
 
     /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. Devolve onde ela estava no fim. */
@@ -995,12 +994,16 @@ class Robo {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) Desde34.esquecerATela(automacao) else automacao.serviceInfo = automacao.serviceInfo
     }
 
-    /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */
+    /** A barra do Android no pé da tela: um risco para os gestos ou, no Android 10 de fábrica, três botões. */
+    private val deBotoes = contexto.resources.run { getInteger(getIdentifier("config_navBarInteractionMode", "integer", "android")) } != SO_GESTOS
+    private val faixaDoAndroid = pontos(if (deBotoes) ALTURA_DOS_BOTOES else FAIXA_DE_GESTOS)
+
+    /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da barra do Android: ali o toque é dele, não do app. */
     private fun altoDaBarra(): Int = try {
         aparelho.findObjects(By.pkg(PACOTE).text(ABAS.last())).map { it.visibleBounds.top }.filter { it > aparelho.displayHeight * 3 / 4 }.maxOrNull()
     } catch (_: StaleObjectException) {
         null
-    } ?: (aparelho.displayHeight - pontos(FAIXA_DE_GESTOS))
+    } ?: (aparelho.displayHeight - faixaDoAndroid)
 
     /** A barra do relógio cobre o alto das telas que rolam por baixo dela. O toque ali é do Android: um botão que parou no meio do caminho não o recebe. */
     private fun peDoRelogio(): Int = automacao.windows.filter { it.type == AccessibilityWindowInfo.TYPE_SYSTEM }

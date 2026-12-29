@@ -70,6 +70,11 @@ class CofreDoApp(
     private val _recado = MutableStateFlow<Recado?>(null)
     val recado: StateFlow<Recado?> = _recado
 
+    init {
+        // Se o app caiu bem na hora de abrir um documento, a cópia sem senha sai assim que ele volta.
+        try { temporarios().run { raiz.list()?.forEach(::apagar) } } catch (erro: IOException) { Log.w("BornalCofre", "Sobrou um temporário", erro) }
+    }
+
     fun lido() { _recado.value = null }
 
     /** Olha a pasta: um cofre pode chegar com ela, de outro celular ou de uma instalação antiga. */
@@ -204,7 +209,7 @@ class CofreDoApp(
             }
         }
         // No Android 10, o arquivo perde o nome assim que é aberto: ninguém mais o acha, e o espaço volta quando o leitor fecha.
-        val temporarios = RaizSegura(File(contexto.cacheDir, "cofre").apply { mkdirs() })
+        val temporarios = temporarios()
         try {
             temporarios.gravar(TEMPORARIO) { conteudo.copyTo(it) }
             return ParcelFileDescriptor.open(temporarios.resolver(TEMPORARIO), ParcelFileDescriptor.MODE_READ_ONLY)
@@ -212,6 +217,8 @@ class CofreDoApp(
             temporarios.apagar(TEMPORARIO)
         }
     }
+
+    private fun temporarios() = RaizSegura(File(contexto.cacheDir, "cofre").apply { mkdirs() })
 
     /** Só quando a pessoa pede: grava o documento sem proteção no lugar que ela escolheu. */
     suspend fun salvarAberto(id: String, destino: Uri) = fazer(R.string.cofre_guardando) {

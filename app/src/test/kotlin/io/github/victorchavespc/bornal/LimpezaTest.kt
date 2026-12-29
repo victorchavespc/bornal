@@ -55,9 +55,9 @@ class LimpezaTest {
         File(rascunhos, "velho.litertlm_mldrift_program_cache.bin").writeText("x".repeat(500))
         val doVelho = File(rascunhos, RascunhosDaIa.nome(pasta.arquivos.resolver("ia/velho.litertlm"))).apply { mkdirs(); resolve("a.bin").writeText("a") }
         val doNovo = File(rascunhos, RascunhosDaIa.nome(pasta.arquivos.resolver("ia/novo.litertlm"))).apply { mkdirs(); resolve("a.bin").writeText("a") }
-        val aposentado = File(app.cacheDir, "cofre").apply { mkdirs(); resolve("a").writeText("a") }
+        val aposentado = File(app.cacheDir, "velharia").apply { mkdirs(); resolve("a").writeText("a") }
 
-        val limpeza = Limpeza(app, servicos.armazenamento, { emptyList() }, { setOf("mapas/na-fila.pmtiles") }) { 1_800_000_000_000 }
+        val limpeza = Limpeza(app, servicos.armazenamento, { emptyList() }, { setOf("mapas/na-fila.pmtiles") }, listOf("cache/velharia")) { 1_800_000_000_000 }
         assertNull(limpeza.ultima.value)
         limpeza.fazer()
 

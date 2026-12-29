@@ -123,7 +123,8 @@ class Robo {
 
     /** Sem rolar: o resultado do que a pessoa pediu tem de aparecer à vista dela, onde quer que ela esteja na tela. */
     fun verNaHora(texto: String, prazo: Long) {
-        if (!aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), prazo)) { fotografar("falhou-resultado"); error("Não apareceu à vista em ${prazo / 1000} segundos: $texto") }
+        val fim = SystemClock.uptimeMillis() + prazo
+        while (!haNaTela(texto)) if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-resultado"); error("Não apareceu à vista em ${prazo / 1000} segundos: $texto") }
     }
 
     /** Desiste da pergunta e espera ela sair: um "voltar" dado antes disso só a fecharia de novo. */
@@ -281,6 +282,7 @@ class Robo {
         val sim = Until.findObject(By.res(Pattern.compile(".*:id/permission_allow(_foreground_only)?_button")))
         var tocou = false
         repeat(5) {
+            dispensarAviso()
             // Com a máquina ocupada, passam segundos entre o Android abrir o pedido e deixar que ele seja lido.
             val botao = aparelho.wait(sim, espera) ?: if (pedidoAberto()) aparelho.wait(sim, 30_000) else return tocou
             if (botao == null) { fotografar("falhou-permissao"); error("O pedido de permissão abriu, mas sem o botão de aceitar") }
@@ -349,7 +351,20 @@ class Robo {
         return automacao.takeScreenshot()!!.copy(Bitmap.Config.ARGB_8888, false).getPixel(lugar.left - 6, lugar.centerY())
     }
 
-    fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000)
+    fun haNaTela(texto: String): Boolean = aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains(texto)), 3_000).also { if (!it) dispensarAviso() }
+
+    /**
+     * "Fulano não está respondendo": com a máquina lenta, o Android põe esse aviso por cima de tudo por causa de um programa dele, e o robô deixa de ver o app.
+     * O de outro programa é dispensado e fica no registro. O do Bornal é defeito, e a prova falha ali.
+     */
+    private fun dispensarAviso() {
+        val botao = listOf("aerr_wait", "aerr_close").firstNotNullOfOrNull { aparelho.findObject(By.res("android", it)) } ?: return
+        val titulo = try { aparelho.findObject(By.res("android", "alertTitle"))?.text } catch (_: StaleObjectException) { return }.orEmpty()
+        if (titulo.contains("bornal", ignoreCase = true)) { fotografar("falhou-travou"); error("O Android avisou: $titulo") }
+        Log.w("Robo", "Aviso do Android dispensado: $titulo")
+        try { botao.click() } catch (_: StaleObjectException) { return }
+        aparelho.wait(Until.gone(By.res("android", "alertTitle")), ESPERA)
+    }
 
     /**
      * Se a IA respondeu, toda palavra da resposta tem de estar em algum guia do app instalado.
@@ -866,7 +881,7 @@ class Robo {
                 if (servem.isNotEmpty()) return null
             }
             // O Android guarda uma cópia do que há na tela, e o leitor de páginas nem sempre avisa que ela mudou: o texto está à vista e a cópia segue sem ele.
-            if (SystemClock.uptimeMillis() > lerDeNovo) { lerDeNovo += 1_000; esquecerATela() }
+            if (SystemClock.uptimeMillis() > lerDeNovo) { lerDeNovo += 1_000; esquecerATela(); dispensarAviso() }
             SystemClock.sleep(100)
         } while (SystemClock.uptimeMillis() < fim)
         return null

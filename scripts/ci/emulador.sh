@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Usa o app no emulador, em modo avião, na versão final do R8. Uso: emulador.sh antigo|recente
+# Usa o app no emulador, em modo avião, na versão final do R8. Uso: emulador.sh antigo|meio|recente
 # Percorre as telas, confere a pasta única e testa a atualização por cima da versão anterior.
 source "$(dirname "$0")/comum.sh"
 case "$1" in
-  antigo)  API=35;   IMAGEM="system-images;android-35;google_apis;x86_64" ;;
+  antigo)  API=29;   IMAGEM="system-images;android-29;google_apis;x86_64" ;;
+  meio)    API=35;   IMAGEM="system-images;android-35;google_apis;x86_64" ;;
   recente) API=37;   IMAGEM="system-images;android-37.2;google_apis;x86_64" ;;
-  *) falha "Uso: emulador.sh antigo|recente" ;;
+  *) falha "Uso: emulador.sh antigo|meio|recente" ;;
 esac
 PACOTE=io.github.victorchavespc.bornal
 PASTA=/storage/emulated/0/Bornal
@@ -37,17 +38,18 @@ compilar "$RAIZ" 1001 "$APKS/nova"
 # A mesma, com o número 1: para ela, a versão publicada na internet é sempre novidade.
 if quer_passo segundo_plano; then compilar "$RAIZ" 1 "$APKS/primeira"; fi
 
-# A versão anterior é a última publicada. Antes da primeira publicação, a própria versão atual com número menor.
+# A versão anterior é a última publicada. Se ela não entra neste Android, ou antes da primeira publicação, a própria versão atual com número menor.
 ANTERIOR="$(git tag --list 'v[0-9]*' --sort=-v:refname | head -1)"
+MINIMO="$([ -z "$ANTERIOR" ] || git show "$ANTERIOR:app/build.gradle.kts" | sed -n 's/.*minSdk = \([0-9]*\).*/\1/p')"
 if ! quer_passo atualizar && ! quer_passo sozinho; then
   aviso "Rodada curta, só com: $SO"
-elif [ -n "$ANTERIOR" ]; then
+elif [ -n "$ANTERIOR" ] && [ "$MINIMO" -le "$API" ]; then
   aviso "Versão anterior: $ANTERIOR"
   git worktree add -q --detach "$APKS/codigo-antigo" "$ANTERIOR"
   cp local.properties "$APKS/codigo-antigo/"
   compilar "$APKS/codigo-antigo" 1000 "$APKS/antiga"
 else
-  aviso "Ainda não há versão publicada: a anterior é esta mesma, com número menor"
+  aviso "Nenhuma versão publicada entra neste Android${ANTERIOR:+ (a $ANTERIOR pede o API $MINIMO)}: a anterior é esta mesma, com número menor"
   compilar "$RAIZ" 1000 "$APKS/antiga"
 fi
 ./gradlew --stop >/dev/null
@@ -152,7 +154,8 @@ passo() { quer_passo "$2" || return 0; aviso "$1"; ( "$2" ) || anotar "Parou no 
 instalar() { adb install -r -t "$1" >/dev/null || falha "Não instalou: $1"; }
 versao() { adb shell dumpsys package $PACOTE | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1; }
 liberar() {
-  adb shell appops set --uid $PACOTE MANAGE_EXTERNAL_STORAGE allow
+  if [ "$API" -ge 30 ]; then adb shell appops set --uid $PACOTE MANAGE_EXTERNAL_STORAGE allow
+  else adb shell pm grant $PACOTE android.permission.WRITE_EXTERNAL_STORAGE; fi
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
@@ -320,25 +323,26 @@ arquivos() {
   sleep 3; adb shell am force-stop $PACOTE
 }
 
+# Do Android 14 em diante, o download pedido pela pessoa vence até o sono profundo, que corta a rede dos outros apps. Antes dele, o app não promete isso.
+sono_profundo() { [ "$API" -ge 34 ]; }
 acordar() {
-  adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset
+  if sono_profundo; then adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle unforce >/dev/null; adb shell dumpsys battery reset; fi
   adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 }
 apagada() { if adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null; then falha "$1"; fi; }
 recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
 chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
-# O pedido da pessoa vence até o sono profundo, que corta a rede dos outros apps.
-adormecer() { adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; }
+adormecer() { if sono_profundo; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi; }
 # No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar.
 # Da segunda tentativa em diante, sai do sono só até achar a rede, com a tela sempre apagada, e volta a dormir na hora.
 # Para sair é preciso "disable": com a tela apagada e sem carregador, "unforce" retira a ordem, mas o aparelho continua dormindo.
 religar_a_rede() {
   local vez t
   for vez in 1 2 3 4 5 6; do
-    [ "$vez" = 1 ] || adb shell dumpsys deviceidle disable >/dev/null
+    [ "$vez" = 1 ] || ! sono_profundo || adb shell dumpsys deviceidle disable >/dev/null
     adb shell svc wifi enable
     for t in $(seq 1 15); do
-      if com_rede; then adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle force-idle deep; echo "a rede voltou na tentativa $vez"; return; fi
+      if com_rede; then ! sono_profundo || { adb shell dumpsys deviceidle enable >/dev/null; adb shell dumpsys deviceidle force-idle deep; }; echo "a rede voltou na tentativa $vez"; return; fi
       [ "$vez" = 1 ] || [ $((t % 4)) != 2 ] || adb shell cmd wifi start-scan >/dev/null 2>&1 || true
       sleep 2
     done
@@ -508,10 +512,14 @@ sozinho() {
   adb shell mkdir -p $DADOS/atualizacao
   adb push "$APKS/nova/app.apk" $DADOS/atualizacao/bornal-1001.apk >/dev/null
   adb shell "chown -R $DONO:$DONO $DADOS && restorecon -R $DADOS"
-  adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
-  sleep 5
-  [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
-  adb shell input keyevent KEYCODE_HOME
+  if [ "$API" -ge 31 ]; then
+    adb shell am start -W -n $PACOTE/.MainActivity >/dev/null
+    sleep 5
+    [ "$(versao)" = 1000 ] || falha "Atualizou com o app na tela"
+    adb shell input keyevent KEYCODE_HOME
+  else
+    testar ConfirmaAtualizacao
+  fi
   inicio=$SECONDS
   until [ "$(versao)" = 1001 ]; do
     [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }

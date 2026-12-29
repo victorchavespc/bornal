@@ -1,7 +1,9 @@
 package io.github.victorchavespc.bornal.som
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -9,6 +11,7 @@ import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
+import androidx.annotation.RequiresApi
 import io.github.victorchavespc.bornal.nucleo.Transcricao
 
 /** Quem escreve o que a pessoa fala: o reconhecimento do aparelho ou a IA do Bornal. */
@@ -25,7 +28,7 @@ interface QuemEscreve {
  * Escreve o que a pessoa fala, com o reconhecimento do próprio aparelho. Nada sai do celular.
  * Pausa para pensar não encerra: o reconhecimento recomeça sozinho e os pedaços se juntam, até a pessoa parar ou ficar calada por muito tempo.
  */
-class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) : QuemEscreve {
+class Ditado @RequiresApi(Build.VERSION_CODES.S) constructor(private val contexto: Context, private val ouvinte: Ouvinte) : QuemEscreve {
     enum class Estado { PREPARANDO, OUVINDO, TERMINANDO }
     enum class Motivo { NAO_OUVI, SEM_IDIOMA, FALHOU }
 
@@ -74,6 +77,7 @@ class Ditado(private val contexto: Context, private val ouvinte: Ouvinte) : Quem
         motor = null
     }
 
+    @SuppressLint("NewApi", "InlinedApi") // Só se cria um [Ditado] do Android 12 em diante, e pedido que o aparelho não conhece ele ignora.
     private fun ouvir() {
         val atual = motor ?: SpeechRecognizer.createOnDeviceSpeechRecognizer(contexto).also { motor = it; it.setRecognitionListener(Respostas(it)) }
         atual.startListening(

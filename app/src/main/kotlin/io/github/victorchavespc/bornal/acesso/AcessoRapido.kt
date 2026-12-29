@@ -8,12 +8,15 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
+import android.os.Build
+import android.os.Bundle
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.DrawableRes
+import androidx.annotation.RequiresApi
 import androidx.annotation.StringRes
 import io.github.victorchavespc.bornal.MainActivity
 import io.github.victorchavespc.bornal.R
@@ -37,7 +40,9 @@ abstract class BlocoDeTela(private val destino: SemDesbloquear.Destino) : TileSe
     }
 
     override fun onClick() {
-        startActivityAndCollapse(PendingIntent.getActivity(this, destino.ordinal, SemDesbloquear.tela(this, destino), PendingIntent.FLAG_IMMUTABLE))
+        val tela = SemDesbloquear.tela(this, destino)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) startActivityAndCollapse(PendingIntent.getActivity(this, destino.ordinal, tela, PendingIntent.FLAG_IMMUTABLE))
+        else @Suppress("DEPRECATION", "StartActivityAndCollapseDeprecated") startActivityAndCollapse(tela)
     }
 }
 
@@ -70,7 +75,13 @@ class Atalhos : AppWidgetProvider() {
         if (pedido.action == LANTERNA) contexto.servicos.lanterna.alternar() else super.onReceive(contexto, pedido)
     }
 
-    override fun onUpdate(contexto: Context, gerente: AppWidgetManager, ids: IntArray) = gerente.updateAppWidget(ids, paraTodosOsTamanhos(contexto))
+    override fun onUpdate(contexto: Context, gerente: AppWidgetManager, ids: IntArray) =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) gerente.updateAppWidget(ids, paraTodosOsTamanhos(contexto))
+        else ids.forEach { gerente.updateAppWidget(it, paraOLugar(contexto, gerente.getAppWidgetOptions(it))) }
+
+    override fun onAppWidgetOptionsChanged(contexto: Context, gerente: AppWidgetManager, id: Int, lugar: Bundle) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) gerente.updateAppWidget(id, paraOLugar(contexto, lugar))
+    }
 
     internal companion object {
         private const val LANTERNA = "io.github.victorchavespc.bornal.LANTERNA"
@@ -80,10 +91,21 @@ class Atalhos : AppWidgetProvider() {
         private const val BAIXO = 64f; private const val MEDIO = 86f; private const val ALTO = 150f
 
         /** O Android escolhe a maior destas que cabe no espaço que a pessoa deu, e troca sozinho quando ela estica. */
+        @RequiresApi(Build.VERSION_CODES.S)
         fun paraTodosOsTamanhos(contexto: Context) = RemoteViews(
-            listOf(ESTREITO, LARGO).flatMap { largura -> listOf(BAIXO, MEDIO, ALTO).map { SizeF(largura, it) } }
-                .associateWith { vista(contexto, it.width >= LARGO, it.height >= MEDIO, it.height >= ALTO) },
+            listOf(ESTREITO, LARGO).flatMap { largura -> listOf(BAIXO, MEDIO, ALTO).map { SizeF(largura, it) } }.associateWith { vista(contexto, it.width, it.height) },
         )
+
+        /** Até o Android 11 quem escolhe é o app, de novo a cada vez que a pessoa estica. O [lugar] traz as medidas com o celular em pé e deitado. */
+        fun paraOLugar(contexto: Context, lugar: Bundle): RemoteViews {
+            fun medida(qual: String) = lugar.getInt(qual).toFloat()
+            return RemoteViews(
+                vista(contexto, medida(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH), medida(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)),
+                vista(contexto, medida(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH), medida(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)),
+            )
+        }
+
+        private fun vista(contexto: Context, largura: Float, altura: Float) = vista(contexto, largura >= LARGO, altura >= MEDIO, altura >= ALTO)
 
         private fun vista(contexto: Context, largo: Boolean, comNomes: Boolean, comPaisagem: Boolean) = RemoteViews(contexto.packageName, R.layout.atalhos).apply {
             fun mostrar(parte: Int, sim: Boolean) = setViewVisibility(parte, if (sim) View.VISIBLE else View.GONE)
@@ -101,7 +123,10 @@ class Atalhos : AppWidgetProvider() {
 private fun Lanterna.alternar() = if (modo.value == null) ligar(Lanterna.Modo.FIXA) else desligar()
 
 object AcessoRapido {
+    fun podePedirBloco() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
     fun pedirBloco(contexto: Context, bloco: Bloco) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         contexto.getSystemService(StatusBarManager::class.java)
             .requestAddTileService(ComponentName(contexto, bloco.servico), contexto.getString(bloco.nome), Icon.createWithResource(contexto, bloco.icone), contexto.mainExecutor) { }
     }

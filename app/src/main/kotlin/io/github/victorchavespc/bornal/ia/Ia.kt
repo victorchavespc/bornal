@@ -202,8 +202,8 @@ class Ia(
 
     /** Um defeito no programa da placa de vídeo derruba o app inteiro: a marca fica gravada durante o trabalho, para a próxima abertura saber. */
     private inline fun <T> marcado(marca: String, tarefa: () -> T): T {
-        ajustes.iaTentando = marca
-        try { return tarefa() } finally { ajustes.iaTentando = null }
+        ajustes.iaTentando = marca; trabalhando = true
+        try { return tarefa() } finally { trabalhando = false; ajustes.iaTentando = null }
     }
 
     /** Se o app caiu no meio do trabalho da IA, daqui em diante começa pelo jeito seguinte, mais garantido. */
@@ -220,11 +220,21 @@ class Ia(
         ajustes.mudarIaPrimeiroModo(marca!!.substringAfter('|'), seguinte)
     }
 
+    /**
+     * O Android 10 não conta por que o app fechou. Lá, a marca só vale com o Bornal na tela: quem fecha o app passa antes por aqui, e a que sobra
+     * é de queda de verdade.
+     */
+    fun saiuDaTela() { if (trabalhando && Build.VERSION.SDK_INT < Build.VERSION_CODES.R) ajustes.iaTentando = null }
+
+    /** Há uma marca posta por esta abertura do app. A de uma queda anterior ainda está por ler. */
+    @Volatile private var trabalhando = false
+
     private fun marca(modo: Modo, modelo: Modelo) = "${modo.name}|${modelo.caminho}"
 
     private enum class Queda { DEFEITO, MEMORIA }
 
     private fun comoCaiu(): Queda? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return Queda.DEFEITO // A marca que sobrou é a prova: ver [saiuDaTela].
         val ultima = runCatching { contexto.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(contexto.packageName, 0, 1).firstOrNull() }.getOrNull() ?: return null
         val semMemoria = ultima.reason == ApplicationExitInfo.REASON_LOW_MEMORY ||
             !ActivityManager.isLowMemoryKillReportSupported() && ultima.reason == ApplicationExitInfo.REASON_SIGNALED && ultima.status == OsConstants.SIGKILL

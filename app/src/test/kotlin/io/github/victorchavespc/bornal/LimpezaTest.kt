@@ -28,7 +28,7 @@ import java.io.File
 
 /** O que versões antigas deixaram sai sozinho; o que é da pessoa fica. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = AppDeTeste::class)
+@Config(sdk = [29, 36], application = AppDeTeste::class)
 class LimpezaTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val servicos get() = app.servicos

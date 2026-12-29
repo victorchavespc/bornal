@@ -47,7 +47,7 @@ import org.robolectric.shadows.ShadowSystemClock
 
 /** O retrato que cobre o mapa vivo. Aqui o mapa vivo é um fundo verde, e cada retrato sai de uma cor. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h832dp-160dpi")
+@Config(sdk = [29, 36], application = android.app.Application::class, qualifiers = "pt-rBR-w384dp-h832dp-160dpi")
 class CortinaTest {
     @get:Rule val regra = createComposeRule()
 

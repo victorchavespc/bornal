@@ -29,6 +29,7 @@ import io.github.victorchavespc.bornal.nucleo.LivroDeProva
 import io.github.victorchavespc.bornal.nucleo.Procedencia
 import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -292,6 +293,20 @@ class IaTest {
         ia.recomecar(); estado { it == EstadoDaIa.Pesada }; assertTrue("$ligados", ligados.isEmpty())
         assertEquals("o guia continua respondendo", Passo.SEM_IA, perguntar("Fui picado por jararaca, o que faço?").passo)
         ia.tentar(); estado { it is EstadoDaIa.Pronta }; assertEquals(Modo.PLACA_COM_RASCUNHO, ligados.first())
+    }
+
+    /** O Android 10 não conta por que o app fechou: a marca que sobrou é a prova, e quem fecha o app a apaga ao sair da tela. */
+    @Test @Config(sdk = [29]) fun noAndroid10AMarcaSoValeComOAppNaTela() = runBlocking<Unit> {
+        porModelo("pesado")
+        servicos.ajustes.iaTentando = "PLACA_COM_RASCUNHO|ia/pesado.litertlm"
+        ia.saiuDaTela(); assertEquals("a queda de antes ainda não foi lida", "PLACA_COM_RASCUNHO|ia/pesado.litertlm", servicos.ajustes.iaTentando)
+        ia.entrar(); assertEquals(Modo.PLACA, (estado { it is EstadoDaIa.Pronta } as EstadoDaIa.Pronta).modo)
+        val escrevendo = CompletableDeferred<String?>()
+        resposta = { flow { escrevendo.complete(servicos.ajustes.iaTentando); awaitCancellation() } }
+        perguntador.perguntar("Receita de arroz para 2 pessoas")
+        assertEquals("PLACA|ia/pesado.litertlm", withTimeout(PRAZO) { escrevendo.await() })
+        ia.saiuDaTela(); assertNull(servicos.ajustes.iaTentando)
+        perguntador.parar()
     }
 
     @Test fun fechadoAtrasDeOutroAppNaoRebaixaAIa() = runBlocking<Unit> {

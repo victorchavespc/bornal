@@ -3,7 +3,8 @@ Construa neste repositório o Bornal: um app Android nativo de sobrevivência, e
 
 
 # MUDANÇAS PEDIDAS DEPOIS (valem no lugar do texto original)
-- 25/12/2026: Android 15 em diante. Onde o texto abaixo diz minSdk 29, Android 10 ou 32 bits, leia minSdk 35, Android 15 e só 64 bits.
+- 25/12/2026: Android 15 em diante. (Trocado em 29/12/2026.)
+- 29/12/2026: Android 10 em diante, só 64 bits, como o Hardtack. Vale o minSdk 29 do texto abaixo; onde ele fala em armeabi-v7a ou 32 bits, não vale. A versão para iPhone fica para o futuro, quando o usuário pedir.
 - 25/12/2026: melhorar a fluidez e o visual, com inspiração no que o Hardtack tem de bom. O pedido supunha que ele fosse de código aberto; não foi achada licença que permita copiar, então a identidade segue própria: ideias podem inspirar; nome, ícone, textos, visual e código, não.
 
 # DECISÕES JÁ TOMADAS

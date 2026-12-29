@@ -4,7 +4,9 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
@@ -244,7 +246,7 @@ private const val LUGARES_NO_INICIO = 5
 fun lembrarPedidoDeAvisos(): () -> Unit {
     val contexto = LocalContext.current
     val pedir = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
-    return { if (!Avisos.permitidos(contexto)) pedir.launch(Manifest.permission.POST_NOTIFICATIONS) }
+    return { if (!Avisos.permitidos(contexto)) pedir.launch(Avisos.PERMISSAO) }
 }
 
 /** Abre a tela do sistema que libera a pasta e reavalia tudo na volta. */
@@ -254,8 +256,19 @@ private fun lembrarPedidoDaPasta(): () -> Unit {
     val escopo = contexto.servicos.escopo
     val reavaliar: () -> Unit = { escopo.launch { contexto.servicos.armazenamento.reavaliar() } }
     val tela = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { reavaliar() }
-    // Alguns aparelhos não têm a tela direta; a segunda é a lista geral.
-    return { Armazenamento.telasDePermissao(contexto).any { runCatching { tela.launch(it) }.isSuccess } }
+    val janela = LocalActivity.current
+    val permissao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { liberada ->
+        // Negada uma vez, a pessoa segue sem ela. Negada de vez, o Android nem pergunta mais: só a tela do app nas configurações resolve.
+        if (liberada) reavaliar() else if (janela?.shouldShowRequestPermissionRationale(Manifest.permission.WRITE_EXTERNAL_STORAGE) == false) tela.launch(contexto.telaDoApp())
+    }
+    return {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            // Alguns aparelhos não têm a tela direta; a segunda é a lista geral.
+            Armazenamento.telasDePermissao(contexto).any { runCatching { tela.launch(it) }.isSuccess }
+        } else {
+            permissao.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        }
+    }
 }
 
 @Composable
@@ -388,9 +401,9 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVoz: () -> 
         servicos.escopo.launch { servicos.armazenamento.medir() }
         onPauseOrDispose { }
     }
-    val pedirAvisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permitido ->
-        avisos = permitido
-        if (!permitido) contexto.abrir(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName))
+    val pedirAvisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        avisos = Avisos.permitidos(contexto)
+        if (!avisos) contexto.abrir(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, contexto.packageName))
     }
     val avisosDoDownload = lembrarPedidoDeAvisos()
     val removido = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -416,7 +429,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVoz: () -> 
             mudarAtualizarSozinho = servicos.atualizador::mudarAutomatica,
             procurar = { servicos.atualizador.pedir(naTela = false); avisosDoDownload() },
             atualizar = { contexto.atualizarAgora(avisosDoDownload) },
-            ligarAvisos = { pedirAvisos.launch(Manifest.permission.POST_NOTIFICATIONS) },
+            ligarAvisos = { pedirAvisos.launch(Avisos.PERMISSAO) },
             definirSenha = { senha ->
                 // No escopo do app: sair da tela no meio não pode deixar a pessoa sem a cópia que ela pediu.
                 servicos.escopo.launch {
@@ -433,7 +446,7 @@ private fun Ajustes(voltar: () -> Unit, abrirCopia: () -> Unit, abrirVoz: () -> 
                 }
             },
             mudarAparencia = servicos.ajustes::mudarAparencia,
-            porBloco = { bloco -> AcessoRapido.pedirBloco(contexto, bloco) },
+            porBloco = if (AcessoRapido.podePedirBloco()) { bloco -> AcessoRapido.pedirBloco(contexto, bloco) } else null,
             porWidget = if (AcessoRapido.podePedirWidget(contexto)) { { AcessoRapido.pedirWidget(contexto) } } else null,
             abrirBateria = { contexto.abrir(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)) },
             velocidade = abrirVelocidade,

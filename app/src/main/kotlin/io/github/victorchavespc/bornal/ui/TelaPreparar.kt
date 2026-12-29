@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.ui
 
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
+import io.github.victorchavespc.bornal.atualizacao.Instalador
 
 /** Primeira abertura: pede só a pasta e a instalação das próprias atualizações. */
 @Composable
@@ -40,8 +42,8 @@ fun TelaPreparar(
     ) {
         Gravura(R.drawable.gravura_bornal, MaterialTheme.colorScheme.secondary, 108.dp, Modifier.align(Alignment.CenterHorizontally).padding(top = 8.dp))
         Text(stringResource(R.string.preparar_texto), Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-        Passo(1, R.string.preparar_pasta_titulo, R.string.preparar_pasta_texto, R.string.preparar_pasta_botao, pastaLiberada, aoLiberarPasta)
-        Passo(2, R.string.preparar_instalar_titulo, R.string.preparar_instalar_texto, R.string.preparar_instalar_botao, instalacaoLiberada, aoLiberarInstalacao)
+        Passo(1, R.string.preparar_pasta_titulo, if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) R.string.preparar_pasta_texto else R.string.preparar_pasta_texto_antigo, R.string.preparar_pasta_botao, pastaLiberada, aoLiberarPasta)
+        Passo(2, R.string.preparar_instalar_titulo, if (Instalador.semConfirmar) R.string.preparar_instalar_texto else R.string.preparar_instalar_texto_antigo, R.string.preparar_instalar_botao, instalacaoLiberada, aoLiberarInstalacao)
     }
 }
 

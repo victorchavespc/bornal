@@ -39,7 +39,7 @@ internal class CofreDeTeste(private val chave: Byte) : Cofre {
 }
 
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [29, 36], application = android.app.Application::class)
 class DadosTest {
     private val contexto = ApplicationProvider.getApplicationContext<android.app.Application>()
     private val bancos = mutableListOf<Banco>()

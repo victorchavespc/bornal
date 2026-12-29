@@ -189,6 +189,13 @@ class FolhasTelasTest {
         regra.waitForIdle(); assertTrue("parou na $paginaAtual", paginaAtual > 4)
     }
 
+    /** Antes do Android 15, o sistema só desenha a folha, não lê o texto dela: sem lupa, e o resto igual. */
+    @Test fun semTextoNaoOfereceProcura() {
+        val soDesenha = object : Folhas by manual { override val leTexto = false }
+        mostrar("pdf-sem-procura") { TelaPdf("Manual do posto.pdf", soDesenha, 3, {}) }
+        regra.onNodeWithText("Página 4 de 40").assertExists(); regra.onNodeWithContentDescription("Procurar no PDF").assertDoesNotExist()
+    }
+
     @Test fun procurarNoPdf() {
         mostrar("pdf-procura-antes") { TelaPdf("Manual do posto.pdf", manual, 5, {}) }
         regra.onNodeWithContentDescription("Procurar no PDF").performClick()

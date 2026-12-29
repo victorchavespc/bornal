@@ -41,7 +41,7 @@ private const val COMECO_DA_PAGINA = 262_144L
  */
 fun Resposta.Pagina.noCelular(estilo: String = ""): Resposta.Pagina {
     if (!tipo.startsWith("text/html")) return this
-    val comeco = abrir().use { it.readNBytes(minOf(tamanho, COMECO_DA_PAGINA).toInt()) }
+    val comeco = abrir().use { it.lerComeco(minOf(tamanho, COMECO_DA_PAGINA).toInt()) }
     val texto = String(comeco, Charsets.ISO_8859_1)
     val corte = texto.indexOf("</head>", ignoreCase = true)
     val temLargura = (if (corte < 0) texto else texto.substring(0, corte)).contains("viewport", ignoreCase = true)
@@ -49,7 +49,7 @@ fun Resposta.Pagina.noCelular(estilo: String = ""): Resposta.Pagina {
     if (acrescimo.isEmpty()) return this
     return Resposta.Pagina(tipo, tamanho + acrescimo.size) {
         if (corte < 0) SequenceInputStream(abrir(), acrescimo.inputStream())
-        else SequenceInputStream(SequenceInputStream(ByteArrayInputStream(comeco, 0, corte), acrescimo.inputStream()), abrir().apply { skipNBytes(corte.toLong()) })
+        else SequenceInputStream(SequenceInputStream(ByteArrayInputStream(comeco, 0, corte), acrescimo.inputStream()), abrir().apply { lerComeco(corte) })
     }
 }
 

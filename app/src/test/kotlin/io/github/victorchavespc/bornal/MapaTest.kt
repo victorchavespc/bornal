@@ -51,7 +51,7 @@ import org.robolectric.shadows.ShadowSystemClock
 
 /** Lugares, navegação e trilha com a pasta de verdade, um banco pequeno e um GPS de mentira. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35, 36], application = AppDeTeste::class)
+@Config(sdk = [29, 36], application = AppDeTeste::class)
 class MapaTest {
     private val app get() = ApplicationProvider.getApplicationContext<AppDeTeste>()
     private val centro = Lugar(-12.5276, -40.3070)

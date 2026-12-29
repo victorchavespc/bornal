@@ -1,10 +1,14 @@
 package io.github.victorchavespc.bornal.pasta
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Environment
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
@@ -48,7 +52,8 @@ class Armazenamento(private val contexto: Context) {
 
     fun permitido(): Boolean =
         // Sem armazenamento montado, o sistema lança erro em vez de responder: conta como não liberado.
-        runCatching { Environment.isExternalStorageManager() }.getOrDefault(false)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching { Environment.isExternalStorageManager() }.getOrDefault(false)
+        else contexto.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
 
     /** Refaz tudo: escolhe o lugar, cria a estrutura, traz o que estava na área interna e confere o índice. */
     suspend fun reavaliar() = withContext(Dispatchers.IO) {
@@ -188,6 +193,7 @@ class Armazenamento(private val contexto: Context) {
         private val GERADOS = setOf(PastaBornal.INDICE, PastaBornal.LEIA_ME, PastaBornal.SEM_GALERIA, PastaBornal.INSTALADOR)
 
         /** Telas do sistema que liberam a pasta, da mais direta para a mais geral. */
+        @RequiresApi(Build.VERSION_CODES.R)
         fun telasDePermissao(contexto: Context): List<Intent> = listOf(
             Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, "package:${contexto.packageName}".toUri()),
             Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION),

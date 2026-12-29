@@ -10,15 +10,15 @@ if gh release view "$ETIQUETA" --repo "$REPO" >/dev/null 2>&1; then
   echo "::notice::A versão $NOME já foi publicada. Para publicar outra, mude versao.properties."
   exit 0
 fi
-# Prova de que os dois emuladores foram até o fim neste mesmo commit, com os testes de atualização.
+# Prova de que os três emuladores foram até o fim neste mesmo commit, com os testes de atualização.
 provas="$(mktemp -d)"
-for android in antigo recente; do
+for android in antigo meio recente; do
   numero="$(gh api "repos/$REPO/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq "[.artifacts[]|select(.name==\"emulador-$android\" and (.expired|not))]|max_by(.id).id // empty")"
   [ -n "$numero" ] || falha "Não achei o registro do emulador $android: não publico."
   gh api "repos/$REPO/actions/artifacts/$numero/zip" >"$provas/$android.zip"
   [ "$(unzip -p "$provas/$android.zip" aprovado.txt 2>/dev/null || true)" = "$GITHUB_SHA" ] || falha "O emulador $android não terminou os testes de atualização neste commit: não publico."
 done
-echo "Testes de atualização conferidos nos dois emuladores."
+echo "Testes de atualização conferidos nos três emuladores."
 if [ -z "${ASSINATURA:-}" ]; then
   echo "::warning::Versão $NOME pronta, mas não publicada: falta o segredo ASSINATURA."
   exit 0
@@ -60,7 +60,7 @@ import hashlib, json, os, sys
 apk, codigo, nome, repo = sys.argv[1:]
 novidades = [l.strip() for l in open('novidades.txt', encoding='utf-8') if l.strip()]
 print(json.dumps({
-    'pacote': 'io.github.victorchavespc.bornal', 'versionCode': int(codigo), 'versionName': nome, 'minSdk': 35,
+    'pacote': 'io.github.victorchavespc.bornal', 'versionCode': int(codigo), 'versionName': nome, 'minSdk': 29,
     'url': f'https://github.com/{repo}/releases/download/v{nome}/{os.path.basename(apk)}',
     'tamanho': os.path.getsize(apk), 'sha256': hashlib.file_digest(open(apk, 'rb'), 'sha256').hexdigest(),
     'novidades': novidades,

@@ -15,8 +15,9 @@ import com.google.ai.edge.litertlm.SamplerConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingConfig
 import com.google.ai.edge.litertlm.SpeculativeDecodingMode
 import com.google.ai.edge.litertlm.ThinkingConfig
-import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
 import io.github.victorchavespc.bornal.BuildConfig
+import io.github.victorchavespc.bornal.nucleo.PedidoDaIa
+import io.github.victorchavespc.bornal.nucleo.lerComeco
 import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -100,7 +101,7 @@ class CerebroLiteRt private constructor(private val motor: Engine, override val 
 data class PartesDoModelo(val ouve: Boolean, val ve: Boolean, val rascunha: Boolean) {
     companion object {
         fun ler(modelo: File): PartesDoModelo {
-            val lista = modelo.inputStream().use { it.readNBytes(LISTA) }.toString(Charsets.ISO_8859_1)
+            val lista = modelo.inputStream().use { it.lerComeco(LISTA) }.toString(Charsets.ISO_8859_1)
             return PartesDoModelo("tf_lite_audio_encoder" in lista, "tf_lite_vision_encoder" in lista, "tf_lite_mtp_drafter" in lista)
         }
         private const val LISTA = 64 shl 10

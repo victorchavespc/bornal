@@ -82,6 +82,19 @@ class TelasTest {
 
     @Test fun prepararVazio() = mostrar("preparar", escuro = false) { TelaPreparar(false, false, {}, {}, {}) }
 
+    /** Lá o pedido da pasta tem outro nome, e cada atualização pede um toque: o app diz as duas coisas antes. */
+    @Test @Config(sdk = [29]) fun prepararNoAndroid10() {
+        mostrar("preparar-android10", escuro = false) { TelaPreparar(false, false, {}, {}, {}) }
+        regra.onNodeWithText("fotos, mídia e arquivos", substring = true).assertExists(); regra.onNodeWithText("confirma com um toque", substring = true).assertExists()
+    }
+
+    /** Sem como oferecer os blocos, o app ensina a pôr. */
+    @Test @Config(sdk = [29]) fun ajustesNoAndroid10() {
+        mostrar("ajustes-android10") { TelaAjustes(ajustes, AcoesAjustes(porBloco = null)) }
+        regra.onNodeWithText("arraste os do Bornal", substring = true).assertExists(); regra.onNodeWithText("Pôr o bloco", substring = true).assertDoesNotExist()
+        regra.onNodeWithText("você confirma com um toque", substring = true).assertExists()
+    }
+
     @Test fun prepararMeioFeito() = mostrar("preparar-meio") { TelaPreparar(true, false, {}, {}, {}) }
 
     @Test fun inicioEmDia() = mostrar("inicio") { TelaInicio(inicio, AcoesInicio()) }

@@ -3,6 +3,7 @@ package io.github.victorchavespc.bornal.aparelho
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -358,11 +359,16 @@ class LeBiblioteca {
         ver("Página 1 de 2")
         verFolha()
         fotografar("65-pdf")
-        tocar("Procurar no PDF")
-        escrever(0, "gerador")
-        ver("1 página com este texto")
-        verPalavraNoPdf("65-pdf-achado")
-        fecharProcura("Procurar no PDF")
+        // Antes do Android 15, o sistema não lê o que está escrito no PDF: o app não oferece o que não sabe fazer.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            tocar("Procurar no PDF")
+            escrever(0, "gerador")
+            ver("1 página com este texto")
+            verPalavraNoPdf("65-pdf-achado")
+            fecharProcura("Procurar no PDF")
+        } else {
+            assertFalse("há um botão de procura que não funciona", haNaTela("Procurar no PDF"))
+        }
         voltar()
         tocar("projeto.zip")
         tocar("fonte")
@@ -438,7 +444,8 @@ class LeBiblioteca {
             assertEquals(1, chegadas.get())
             escrever(0, "red")
             tocar("Rede")
-            ver("Tentativas feitas")
+            // O navegador embutido que vem no Android 10 não deixa tirar voz e vídeo da página: nele o app não roda código nenhum.
+            ver(if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) "Tentativas feitas" else "Código parado")
             SystemClock.sleep(8_000)
             fotografar("64-tentou-sair")
             assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())
@@ -829,6 +836,21 @@ class RestauraDados {
     }
 }
 
+/** Android 10 e 11 sempre pedem confirmação: a pessoa toca no app e depois no aviso do sistema. */
+@RunWith(AndroidJUnit4::class)
+class ConfirmaAtualizacao {
+    @Test fun comUmToque() = Robo().run {
+        abrir()
+        tocar("Atualizar agora")
+        val instalar = By.res("android:id/button1")
+        assertTrue("o sistema não pediu a confirmação", aparelho.wait(Until.hasObject(instalar), 30_000))
+        fotografar("12-confirmar")
+        aparelho.findObject(instalar).click()
+        aparelho.waitForIdle()
+        Unit
+    }
+}
+
 /** Pede um mapa e a versão nova, perde a internet, fecha o app e apaga a tela. Quem devolve a internet e confere se tudo chega é emulador.sh. */
 @RunWith(AndroidJUnit4::class)
 class PedeDownloadEFecha {
@@ -845,7 +867,7 @@ class PedeDownloadEFecha {
         tocar("Espírito Santo")
         comecarABaixar("Baixar ruas, lugares", "ruas-es")
         cortarAInternet()
-        // O app pede para mostrar o andamento nos avisos.
+        // Do Android 13 em diante, o app pede para mostrar o andamento nos avisos.
         permitir()
         fotografar("97-baixando-mapa")
         voltar()

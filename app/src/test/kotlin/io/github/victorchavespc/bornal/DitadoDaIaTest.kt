@@ -26,7 +26,7 @@ import org.robolectric.annotation.Config
 /** O ditado escrito pela IA, com microfone e IA de mentira. O corte do som tem os próprios testes no núcleo. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], application = android.app.Application::class)
+@Config(sdk = [29, 36], application = android.app.Application::class)
 class DitadoDaIaTest {
     private val fatos = mutableListOf<String>()
     private val textos = mutableListOf<String>()

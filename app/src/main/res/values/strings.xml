@@ -15,9 +15,11 @@
     <string name="preparar_texto">Depois disso, o Bornal cuida do resto sozinho.</string>
     <string name="preparar_pasta_titulo">Liberar a pasta Bornal</string>
     <string name="preparar_pasta_texto">Tudo fica numa pasta só, que você copia ou apaga de uma vez. O Android chama isso de acesso a todos os arquivos, mas o Bornal só usa a pasta dele.</string>
+    <string name="preparar_pasta_texto_antigo">Tudo fica numa pasta só, que você copia ou apaga de uma vez. O Android vai perguntar se o Bornal pode acessar fotos, mídia e arquivos, mas ele só usa a pasta dele.</string>
     <string name="preparar_pasta_botao">Liberar a pasta</string>
     <string name="preparar_instalar_titulo">Permitir que ele se atualize</string>
     <string name="preparar_instalar_texto">Assim cada versão nova entra sozinha, por cima da atual, sem apagar nada. Na tela que abrir, ligue a chave ao lado de Bornal.</string>
+    <string name="preparar_instalar_texto_antigo">Assim cada versão nova entra por cima da atual, sem apagar nada. Neste Android, ele avisa quando ela chega e você confirma com um toque. Na tela que abrir, ligue a chave ao lado de Bornal.</string>
     <string name="preparar_instalar_botao">Permitir atualizações</string>
     <string name="preparar_continuar">Continuar</string>
     <string name="preparar_sem_isto">Continuar sem liberar tudo</string>
@@ -66,6 +68,7 @@
     <string name="ajustes_beta">Ainda em construção: algo pode falhar ou mudar de lugar de uma versão para outra. O beta termina na versão 1.0.</string>
     <string name="ajustes_atualizar_sozinho">Atualizar sozinho</string>
     <string name="ajustes_atualizar_sozinho_texto">Baixa em Wi-Fi e entra quando o app não estiver em uso.</string>
+    <string name="ajustes_atualizar_sozinho_texto_antigo">Baixa em Wi-Fi e avisa. Neste Android, você confirma com um toque.</string>
     <string name="ajustes_procurar">Procurar agora</string>
     <string name="ajustes_avisar">Avisar quando atualizar</string>
     <string name="atualizacao_parada">Ainda não consultei hoje.</string>

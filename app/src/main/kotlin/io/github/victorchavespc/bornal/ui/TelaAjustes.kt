@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.acesso.Bloco
 import io.github.victorchavespc.bornal.atualizacao.EstadoAtualizacao
+import io.github.victorchavespc.bornal.atualizacao.Instalador
 import io.github.victorchavespc.bornal.dados.CopiaPessoal
 import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.EstadoCopia
@@ -78,7 +79,7 @@ data class AcoesAjustes(
     val removerTudo: () -> Unit = {},
     val mudarAparencia: (Aparencia) -> Unit = {},
     /** Nulo onde o Android não deixa o app oferecer: a pessoa põe à mão. */
-    val porBloco: (Bloco) -> Unit = {},
+    val porBloco: ((Bloco) -> Unit)? = {},
     val porWidget: (() -> Unit)? = null,
     val abrirBateria: () -> Unit = {},
     val velocidade: () -> Unit = {},
@@ -100,8 +101,9 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
         Aparencias(dados.aparencia, acoes.mudarAparencia)
         Parte(stringResource(R.string.acesso_titulo))
         Text(stringResource(R.string.acesso_texto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Grupo {
-            Bloco.entries.forEach { bloco -> Linha(stringResource(R.string.acesso_bloco, stringResource(bloco.nome)), icone = bloco.icone, papel = Papel.SOL) { acoes.porBloco(bloco) } }
+        if (acoes.porBloco == null) Text(stringResource(R.string.acesso_a_mao), style = MaterialTheme.typography.bodyMedium)
+        if (acoes.porBloco != null || acoes.porWidget != null) Grupo {
+            acoes.porBloco?.let { por -> Bloco.entries.forEach { bloco -> Linha(stringResource(R.string.acesso_bloco, stringResource(bloco.nome)), icone = bloco.icone, papel = Papel.SOL) { por(bloco) } } }
             if (acoes.porWidget != null) Linha(stringResource(R.string.acesso_widget), icone = R.drawable.ic_kit, papel = Papel.SOL, aoTocar = acoes.porWidget)
         }
         Cartao(stringResource(R.string.ajustes_atualizacao)) {
@@ -111,7 +113,7 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
             }
             Text(stringResource(R.string.ajustes_beta), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             SituacaoAtualizacao(dados.atualizacao, acoes.atualizar)
-            Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(R.string.ajustes_atualizar_sozinho_texto), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
+            Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(if (Instalador.semConfirmar) R.string.ajustes_atualizar_sozinho_texto else R.string.ajustes_atualizar_sozinho_texto_antigo), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
             BotaoContorno(stringResource(R.string.ajustes_procurar), icone = R.drawable.ic_atualizar, aoTocar = acoes.procurar)
             if (!dados.avisosLigados) BotaoContorno(stringResource(R.string.ajustes_avisar), aoTocar = acoes.ligarAvisos)
         }

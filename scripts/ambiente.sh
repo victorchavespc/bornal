@@ -21,7 +21,8 @@ fi
 
 falta=()
 for pacote in "${!DESTINO[@]}"; do
-  [ -f "$SDK/${DESTINO[$pacote]}/source.properties" ] || falta+=("$pacote")
+  # Sem o package.xml, o Gradle pode não reconhecer o pacote e pedir para baixá-lo outra vez.
+  [ -f "$SDK/${DESTINO[$pacote]}/source.properties" ] && [ -f "$SDK/${DESTINO[$pacote]}/package.xml" ] || falta+=("$pacote")
 done
 
 if [ "${#falta[@]}" -gt 0 ]; then
@@ -32,16 +33,24 @@ if [ "${#falta[@]}" -gt 0 ]; then
   baixar() { # pacote
     local pacote="$1" destino="$SDK/${DESTINO[$1]}" pasta arquivo soma
     pasta="$(mktemp -d -p "$temp")"
-    read -r arquivo soma < <(python3 -I - "$temp/repo.xml" "$pacote" <<'PY'
-import sys, xml.etree.ElementTree as E
-for p in E.parse(sys.argv[1]).getroot().iter('remotePackage'):
-    if p.get('path') != sys.argv[2]: continue
+    # Diz o que baixar e escreve o package.xml, que o sdkmanager deixaria: o source.properties da plataforma 37.2 vem do Google mal preenchido,
+    # e só por ele o Gradle não a reconhece. A licença fica de fora: aqui ninguém a aceitou.
+    read -r arquivo soma < <(python3 -I - "$temp/repo.xml" "$pacote" "$pasta/package.xml" <<'PY'
+import re, sys, xml.etree.ElementTree as E
+lista, pacote, descricao = sys.argv[1:]
+texto = open(lista, encoding='utf-8').read()
+raiz = re.search(r'<sdk:sdk-repository\b[^>]*>', texto).group()
+for bloco in re.findall(r'<remotePackage path="%s".*?</remotePackage>' % re.escape(pacote), texto, re.S):
+    p = E.fromstring(raiz + bloco + '</sdk:sdk-repository>').find('remotePackage')
     canal = p.find('channelRef')
     if canal is not None and canal.get('ref') != 'channel-0': continue
     for a in p.iter('archive'):
         if a.findtext('host-os') in (None, 'linux'):
+            partes = ''.join(re.search(r'<%s\b(?:[^>]*/>|.*?</%s>)' % (nome, nome), bloco, re.S).group() for nome in ('type-details', 'revision', 'display-name'))
+            with open(descricao, 'w', encoding='utf-8') as saida:
+                saida.write(f'<?xml version="1.0" encoding="UTF-8"?>\n{raiz}<localPackage path="{pacote}" obsolete="false">{partes}</localPackage></sdk:sdk-repository>\n')
             print(a.findtext('complete/url'), a.findtext('complete/checksum')); sys.exit()
-sys.exit('pacote não encontrado: ' + sys.argv[2])
+sys.exit('pacote não encontrado: ' + pacote)
 PY
 )
     curl -fsSL --retry 4 "$BASE/$arquivo" -o "$pasta/pacote.zip"
@@ -50,6 +59,7 @@ PY
     unzip -q "$pasta/pacote.zip" -d "$pasta/conteudo"
     mkdir -p "$(dirname "$destino")"
     rm -rf "$destino"
+    mv "$pasta/package.xml" "$pasta/conteudo"/*/
     mv "$pasta/conteudo"/* "$destino"
     echo "Instalado: $pacote"
   }

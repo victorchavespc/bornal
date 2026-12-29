@@ -17,6 +17,7 @@ import io.github.victorchavespc.bornal.autonomia.Ensaio
 import io.github.victorchavespc.bornal.autonomia.Guardiao
 import io.github.victorchavespc.bornal.autonomia.ModoPane
 import io.github.victorchavespc.bornal.autonomia.Preparacao
+import io.github.victorchavespc.bornal.ferramentas.RecebeAlarme
 import io.github.victorchavespc.bornal.nucleo.Conexao
 import io.github.victorchavespc.bornal.nucleo.Defeito
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
@@ -110,13 +111,14 @@ class AutonomiaTest {
     }
 
     @Test fun paneLigadaEscureceLembraEDevolveTudoNoFim() = runBlocking<Unit> {
-        val alarmes = shadowOf(app.getSystemService(AlarmManager::class.java))
+        // Até o Android 10, o WorkManager põe um alarme dele, quando quer: só contam os do Bornal.
+        fun lembretes() = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.count { shadowOf(it.operation).savedIntent.component?.className == RecebeAlarme::class.java.name }
         servicos.ajustes.mudarAparencia(Aparencia.AUTOMATICA)
         val pane = pane()
         hora = System.currentTimeMillis()
         pane.ligar()
         assertEquals(Aparencia.ESCURA, servicos.ajustes.aparencia.value); assertTrue(Ocupacao.MODO_PANE in servicos.presenca.ocupacoes.value)
-        assertEquals("Um lembrete por etapa que ainda vem", pane.etapas.size - 1, alarmes.scheduledAlarms.size)
+        assertEquals("Um lembrete por etapa que ainda vem", pane.etapas.size - 1, lembretes())
         val passo = pane.etapas.first().passos.first()
         pane.marcar(passo, true)
         val reaberta = pane()
@@ -126,7 +128,7 @@ class AutonomiaTest {
         internet = true; reaberta.conferir(); assertTrue(reaberta.estado.value.voltou); assertTrue(reaberta.estado.value.ligado)
         reaberta.desligar()
         assertEquals(Aparencia.AUTOMATICA, servicos.ajustes.aparencia.value); assertFalse(Ocupacao.MODO_PANE in servicos.presenca.ocupacoes.value)
-        assertTrue(alarmes.scheduledAlarms.isEmpty()); assertTrue(reaberta.estado.value.feitos.isEmpty())
+        assertEquals(0, lembretes()); assertTrue(reaberta.estado.value.feitos.isEmpty())
     }
 
     @Test fun lembreteDaPaneViraAviso() {
@@ -282,6 +284,12 @@ class AutonomiaTest {
         cofre.renomear(rg.id, "Identidade"); assertEquals(listOf("Identidade", "receita.txt"), cofre.abertos.map { it.nome })
         cofre.trocarSenha("outra senha"); cofre.apagar(rg.id); assertEquals(1, cofre.abertos.size)
         val reaberto = cofre(); reaberto.abrirComSenha("outra senha"); assertEquals(1, reaberto.abertos.size)
+    }
+
+    /** Só acontece se o app cair no meio da leitura, no Android 10: lá o documento passa por um arquivo antes de chegar ao leitor. */
+    @Test fun copiaSemSenhaQueSobrouSaiAoAbrirOApp() {
+        val sobra = File(app.cacheDir, "cofre").apply { mkdirs() }.resolve("documento.parcial").apply { writeText("conteudo secreto") }
+        cofre(); assertFalse(sobra.exists())
     }
 
     @Test fun leitorDePdfRecebeArquivoSemRastro() = runBlocking<Unit> {

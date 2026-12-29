@@ -25,9 +25,10 @@ class FluidezTest {
 
     private fun carga(microampere: Int) = bateria.setIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER, microampere)
 
+    /** No Android 10 saía "KB"; o app escreve sempre "kB", como os mais novos. */
     @Test fun tamanhoDeArquivoSaiComoOAndroidEscreve() =
         listOf(0L, 1, 900, 901, 950, 999, 1_000, 1_049, 5_400, 9_940, 10_000, 99_400, 99_600, 900_000, 950_000, 5_400_000, 12_345_678, 294_000_000, 7_430_000_000, 25_000_000_000, 1_500_000_000_000)
-            .forEach { assertEquals(Formatter.formatShortFileSize(app, it), app.tamanhoLegivel(it)) }
+            .forEach { assertEquals(Formatter.formatShortFileSize(app, it).replace("KB", "kB"), app.tamanhoLegivel(it)) }
 
     @Test fun semUsoNaoInventaMedida() = assertEquals("", Fluidez(app).texto())
 

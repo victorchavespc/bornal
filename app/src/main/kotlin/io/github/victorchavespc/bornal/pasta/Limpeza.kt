@@ -24,7 +24,8 @@ data class UltimaLimpeza(val em: Long, val liberado: Long)
  */
 class Limpeza(
     private val contexto: Context, private val armazenamento: Armazenamento,
-    private val mapas: suspend () -> List<Pacote>, private val naFila: () -> Set<String>, private val agora: () -> Long = System::currentTimeMillis,
+    private val mapas: suspend () -> List<Pacote>, private val naFila: () -> Set<String>,
+    private val aposentados: List<String> = APOSENTADOS, private val agora: () -> Long = System::currentTimeMillis,
 ) {
     private val guardado = contexto.getSharedPreferences("limpeza", Context.MODE_PRIVATE)
     private val _ultima = MutableStateFlow(guardado.getLong(EM, 0).takeIf { it > 0 }?.let { UltimaLimpeza(it, guardado.getLong(LIBERADO, 0)) })
@@ -50,7 +51,7 @@ class Limpeza(
         return rascunhos.raiz.list().orEmpty().filter { it !in emUso }.sumOf { apagar(rascunhos, it) }
     }
 
-    private fun limparAreaInterna(): Long { val area = RaizSegura(contexto.dataDir); return APOSENTADOS.filter(area::existe).sumOf { apagar(area, it) } }
+    private fun limparAreaInterna(): Long { val area = RaizSegura(contexto.dataDir); return aposentados.filter(area::existe).sumOf { apagar(area, it) } }
 
     private fun apagar(raiz: RaizSegura, caminho: String): Long = try {
         raiz.tamanho(caminho).also { raiz.apagar(caminho) }
@@ -68,6 +69,6 @@ class Limpeza(
          * O que alguma versão já gravou na área interna e esta não usa mais, a partir da pasta de dados do app.
          * Ao trocar um nome no código, o antigo vem para cá: o LimpezaTest cobra.
          */
-        val APOSENTADOS = listOf("cache/cofre")
+        val APOSENTADOS = emptyList<String>()
     }
 }

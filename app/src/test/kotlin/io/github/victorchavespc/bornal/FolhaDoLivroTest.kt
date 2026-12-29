@@ -30,7 +30,8 @@ class FolhaDoLivroTest {
 
     private fun leitorDeTela(ligado: Boolean) = shadowOf(contexto.getSystemService(AccessibilityManager::class.java)).setEnabled(ligado)
 
-    private fun aviso(classe: String) = AccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED).apply { className = classe }
+    @Suppress("DEPRECATION") // O construtor só existe do Android 11 em diante.
+    private fun aviso(classe: String) = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED).apply { className = classe }
 
     @Test fun semLeitorDeTelaAPaginaSegueComoVeio() {
         leitorDeTela(false)

@@ -18,7 +18,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Um registro cifrado por linha, com tipo e JSON: função nova com dado pessoal não exige migrar o banco.
 - Variante `emulador`: mesmo R8 da final, com x86_64 e chave de teste. O módulo `aparelho` usa o app pela tela.
 - Publica quando `versao.properties` traz um nome ainda não publicado; o versionCode é o da última versão mais um.
-- O SDK é baixado direto do Google em `scripts/ambiente.sh`: o sdkmanager levava 2 minutos e envia estatísticas.
+- O SDK é baixado direto do Google em `scripts/ambiente.sh`: o sdkmanager levava 2 minutos e envia estatísticas. O script grava também o `package.xml` de cada pacote, tirado da mesma lista: a plataforma 37.2 (revisão 2) vem do Google com um `source.properties` mal preenchido, e só por ele o Gradle não a reconhecia numa sessão nova.
 - FAT32 é detectado pedindo ao disco um arquivo de 4 GB vazio: o Android não informa o formato ao app.
 - Módulo `nucleo` em Kotlin puro: regras de arquivo, atualização e cifra são testadas sem emulador.
 - Cópia pessoal com PBKDF2-SHA256 (600 mil repetições) e AES-256-GCM: já vêm no Android, sem biblioteca extra.

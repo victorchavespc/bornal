@@ -542,7 +542,7 @@ class UsaMapa {
         // A seta fica parada na tela, e o mapa corre por baixo dela.
         assertNotNull("o mapa não prendeu a pessoa na tela", aparelho.wait(Until.findObject(By.pkg(PACOTE).desc("Você está aqui")), 30_000))
         fotografar("85-navegando")
-        andando(CAMINHO, 5f) {
+        val paradaEm = andando(CAMINHO, 5f) {
             fun seta() = aparelho.findObject(By.pkg(PACOTE).desc("Você está aqui"))?.visibleBounds
             val parada = checkNotNull(seta()) { "a seta sumiu do mapa" }
             // As ruas são as de verdade: depois de cada esquina, a instrução é a da próxima.
@@ -556,6 +556,7 @@ class UsaMapa {
         }
         // Sem guia, o mapa volta a ficar deitado e com o norte para cima.
         verMapaDesenhado()
+        verMapaDeitado(paradaEm)
         fotografar("86-depois-de-parar")
     }
 

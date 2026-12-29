@@ -10,6 +10,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Point
+import android.graphics.PointF
 import android.graphics.Rect
 import android.location.Criteria
 import android.location.Location
@@ -33,13 +34,16 @@ import androidx.test.uiautomator.Until
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.RotaPronta
 import io.github.victorchavespc.bornal.nucleo.Transporte
+import io.github.victorchavespc.bornal.nucleo.aFrente
 import java.io.File
 import java.io.OutputStream
 import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import java.util.regex.Pattern
 import kotlin.math.abs
+import kotlin.math.hypot
 
 const val PACOTE = "io.github.victorchavespc.bornal"
 const val NOTA = "Nota criada antes da atualização"
@@ -561,6 +565,64 @@ class Robo {
     /** O mapa é uma figura só para o leitor de tela: confere pela foto se há desenho nele, e não um fundo liso. */
     fun verMapaDesenhado() = verNaFoto("mapa", 25..50, 10..70) { it.size >= 12 }
 
+    /**
+     * Deitado e com o norte para cima, medido na tela, com o mapa já solto da pessoa. O GPS a põe em três pontos à volta de [perto]: na foto, quem foi
+     * para o norte tem de ter subido reto, quem foi para o oeste tem de ter ido reto para a esquerda, e os mesmos metros têm de dar a mesma distância.
+     * O emulador passa até 3 segundos sem pintar o mapa, e a foto ainda mostra o de antes: a medida se repete até dar certo ou acabar o prazo.
+     */
+    fun verMapaDeitado(perto: Lugar) {
+        // Ela estava perto do pé da tela: um pouco ao norte, os três pontos ficam longe dos cartões e dos botões.
+        val centro = perto.aFrente(30.0, 0.0)
+        val pontos = listOf(centro, centro.aFrente(PASSO_DA_MEDIDA, 0.0), centro.aFrente(PASSO_DA_MEDIDA, 270.0))
+        val aqui = AtomicReference(centro)
+        comGpsDeProva({ aqui.get().let { latitude = it.latitude; longitude = it.longitude }; speed = 0f }) {
+            val fim = SystemClock.uptimeMillis() + 90_000
+            var ultimo: PointF? = null
+            while (true) {
+                val (meio, norte, oeste) = pontos.map { lugar -> aqui.set(lugar); pessoaNoMapa(ultimo)?.also { ultimo = it } }
+                val medida = "a pessoa apareceu em $meio, ao norte em $norte e a oeste em $oeste"
+                Log.i("Medida", "mapa deitado: $medida")
+                if (meio != null && norte != null && oeste != null) {
+                    val subiu = meio.y - norte.y; val andou = meio.x - oeste.x; val folga = andou * 0.03f
+                    if (listOf(subiu - andou, norte.x - meio.x, oeste.y - meio.y).all { abs(it) <= folga }) return@comGpsDeProva
+                }
+                if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-mapa-deitado"); error("O mapa não ficou deitado e com o norte para cima: $medida") }
+            }
+        }
+    }
+
+    /**
+     * O meio da bola que marca a pessoa parada, quando ela está no mesmo lugar em duas fotos seguidas e já saiu de [antes]. Nulo se não aparece inteira.
+     * A bandeira da chegada e a seta de quem anda têm a mesma cor, mas são maiores.
+     */
+    private fun pessoaNoMapa(antes: PointF?): PointF? {
+        val lado = pontos(LADO_DA_BOLA)
+        fun distancia(a: PointF, b: PointF) = hypot(a.x - b.x, a.y - b.y)
+        fun achar(): PointF? {
+            val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false) ?: return null
+            // Entre os filtros e o botão da lista, e longe dos botões redondos da direita: ali só há mapa.
+            val alto = foto.height / 5; val altura = foto.height * 74 / 100 - alto; val largura = foto.width * 3 / 4
+            val cores = IntArray(largura * altura).also { foto.getPixels(it, 0, largura, 0, alto, largura, altura) }
+            val verdes = cores.indices.filter { cores[it].parece(COR_DA_CHEGADA) }.map { it % largura to it / largura }
+            if (verdes.isEmpty()) return null
+            // Um ponto solto da mesma cor, na beira de outra figura, não conta.
+            val (x, y) = verdes.map { it.first }.sorted()[verdes.size / 2] to verdes.map { it.second }.sorted()[verdes.size / 2]
+            val bola = verdes.filter { abs(it.first - x) < lado && abs(it.second - y) < lado }
+            val medidas = listOf(bola.maxOf { it.first } - bola.minOf { it.first }, bola.maxOf { it.second } - bola.minOf { it.second })
+            if (medidas.any { abs(it - lado) > lado / 6 } || bola.size < lado * lado * 0.6) return null
+            return PointF(bola.map { it.first }.average().toFloat(), alto + bola.map { it.second }.average().toFloat())
+        }
+        val fim = SystemClock.uptimeMillis() + 10_000
+        var anterior: PointF? = null
+        while (SystemClock.uptimeMillis() < fim) {
+            val agora = achar()
+            if (agora != null && anterior != null && distancia(anterior, agora) <= 2 && (antes == null || distancia(antes, agora) > lado)) return agora
+            anterior = agora
+            SystemClock.sleep(300)
+        }
+        return null
+    }
+
     /** O mapa-múndi: mar e terra, cada um com um bom pedaço da tela, e por cima os nomes e as divisas, que dependem de outra parte da placa de vídeo. */
     fun verMundo() = verNaFoto("mundo", 12..38, 2..98) { cores ->
         val chao = cores.values.sorted().takeLast(2)
@@ -633,25 +695,32 @@ class Robo {
         check(pe < aparelho.displayHeight - pontos(FAIXA_DE_GESTOS)) { "A última linha da página parou em $pe, atrás da barra de gestos" }
     }
 
-    /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. */
-    fun andando(caminho: List<Lugar>, velocidade: Float, acao: () -> Unit) {
+    /** Enquanto [acao] roda, o GPS do aparelho diz que a pessoa anda por este caminho, em m/s, com uma leitura por segundo. Devolve onde ela estava no fim. */
+    fun andando(caminho: List<Lugar>, velocidade: Float, acao: () -> Unit): Lugar {
+        val rota = RotaPronta(Transporte.PE, caminho, emptyList(), FloatArray(caminho.size), 0)
+        val saida = SystemClock.elapsedRealtime()
+        fun andado() = ((SystemClock.elapsedRealtime() - saida) / 1_000.0 * velocidade).coerceAtMost(rota.total)
+        comGpsDeProva({
+            val metros = andado()
+            val (lugar, rumo) = rota.lugarEm(metros)!!
+            latitude = lugar.latitude; longitude = lugar.longitude; bearing = rumo.toFloat(); speed = if (metros < rota.total) velocidade else 0f
+        }, acao)
+        return rota.lugarEm(andado())!!.first
+    }
+
+    /** Enquanto [acao] roda, o GPS do aparelho responde, uma vez por segundo, o que [dizer] puser na leitura. */
+    private fun comGpsDeProva(dizer: Location.() -> Unit, acao: () -> Unit) {
         aparelho.executeShellCommand("appops set ${contexto.packageName} android:mock_location allow")
         val gerente = contexto.getSystemService(LocationManager::class.java)
         val gps = LocationManager.GPS_PROVIDER
         porGpsDeProva(gerente, gps)
         gerente.setTestProviderEnabled(gps, true)
-        val rota = RotaPronta(Transporte.PE, caminho, emptyList(), FloatArray(caminho.size), 0)
-        val saida = SystemClock.elapsedRealtime()
         val relogio = Executors.newSingleThreadScheduledExecutor()
         relogio.scheduleAtFixedRate({
-            val andado = ((SystemClock.elapsedRealtime() - saida) / 1_000.0 * velocidade).coerceAtMost(rota.total)
-            val (lugar, rumo) = rota.lugarEm(andado)!!
-            val leitura = Location(gps).apply {
-                latitude = lugar.latitude; longitude = lugar.longitude; accuracy = 3f; bearing = rumo.toFloat(); speed = if (andado < rota.total) velocidade else 0f
-                time = System.currentTimeMillis(); elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
-            }
             // O relógio engole o erro e para de bater: sem isto, só se veria que a pessoa não andou.
-            runCatching { gerente.setTestProviderLocation(gps, leitura) }.onFailure { Log.e("Robo", "O GPS de prova não aceitou a leitura", it) }
+            runCatching {
+                gerente.setTestProviderLocation(gps, Location(gps).apply { accuracy = 3f; time = System.currentTimeMillis(); elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos(); dizer() })
+            }.onFailure { Log.e("Robo", "O GPS de prova não aceitou a leitura", it) }
         }, 0, 1, TimeUnit.SECONDS)
         try {
             acao()
@@ -969,6 +1038,10 @@ class Robo {
         val COR_DAS_DIVISAS = Color.rgb(0x8B, 0x7F, 0x98)
         /** O botão SOCORRO do widget: "socorro", em cores.xml. */
         val COR_DO_SOCORRO = Color.rgb(0xC4, 0x21, 0x1A)
+        /** Em dp, a bola de Pinos.pessoa, sem a borda: 0,4 de 44. */
+        const val LADO_DA_BOLA = 18
+        /** Em metros: a pé, o mapa mostra 0,58 m por dp, e o passo dá um terço da largura da tela. */
+        const val PASSO_DA_MEDIDA = 80.0
         /** O marca-texto da busca no PDF: Papel.MILHO, em Gravura.kt. */
         val COR_DA_MARCA = Color.rgb(0xF6, 0xE0, 0xA8)
     }

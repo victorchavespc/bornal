@@ -265,7 +265,7 @@ class DispensaAviso {
             assertFalse("o robô viu o app sem dispensar o aviso", aparelho.hasObject(aviso))
             // Não basta ver: o toque também tem de chegar ao app.
             tocar("Ferramentas")
-            ver("Notas")
+            ver("Emergência em outros países")
             fotografar("29-aviso-dispensado")
         } finally {
             aparelho.executeShellCommand("settings delete global $AVISAR_LOGO")

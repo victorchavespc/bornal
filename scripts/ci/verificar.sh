@@ -29,21 +29,18 @@ done
 [ "$resultado" = 0 ] || exit "$resultado"
 
 aviso "Nada que falte no Android mais antigo que o app aceita"
-# O lint confere o app. O nucleo e o roteador, feitos sem Android, e o robô, que o lint não olha, só assim.
+# O lint confere o app. O nucleo e o roteador, feitos sem Android, e o robô, que não tem lint, só assim.
 minimo="$(sed -n 's/.*minSdk = \([0-9]*\).*/\1/p' app/build.gradle.kts)"
 sdk="$(sed -n 's/^sdk.dir=//p' local.properties)"
+dex="$(mktemp -d)"
+(cd nucleo/build/classes/kotlin/main && zip -qr "$dex/nucleo.jar" .); (cd roteador/build/classes/java/main && zip -qr "$dex/roteador.jar" .)
+(cd aparelho/build/intermediates/built_in_kotlinc/emulador/compileEmuladorKotlin/classes && zip -qr "$dex/aparelho.jar" .)
 plataforma="$(ls -d "$sdk"/platforms/android-* | sort -V | tail -1)"
-d8="$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)/d8"
-serve() { # nome, pasta das classes, exceções
-  local nome="$1" classes="$2" dex; dex="$(mktemp -d)"; shift 2
-  (cd "$classes" && zip -qr "$dex/tudo.jar" .)
-  "$d8" --min-api "$minimo" --lib "$plataforma/android.jar" --output "$dex" "$dex/tudo.jar" >"$dex/d8.txt" 2>&1 || { cat "$dex/d8.txt"; falha "Não montei o $nome para conferir"; }
-  python3 scripts/ci/android_minimo.py "$minimo" "$plataforma/data/api-versions.xml" "$@" "$dex"/classes*.dex || falha "O $nome usa o que não existe no Android API $minimo"
-  echo "$nome serve do API $minimo em diante."
-}
-serve nucleo nucleo/build/classes/kotlin/main
-serve roteador roteador/build/classes/java/main
-serve robô aparelho/build/intermediates/built_in_kotlinc/emulador/compileEmuladorKotlin/classes --visto android/app/UiAutomation.clearCache
+# Um .dex por classe: é pelo nome dele que o verificador reconhece os objetos Desde31, Desde34...
+"$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)/d8" --file-per-class-file --min-api "$minimo" --lib "$plataforma/android.jar" --output "$dex" "$dex"/{nucleo,roteador,aparelho}.jar >"$dex/d8.txt" 2>&1 || { cat "$dex/d8.txt"; falha "Não montei o nucleo, o roteador e o robô para conferir"; }
+for classe in nucleo/Lugar aparelho/Robo; do [ -f "$dex/io/github/victorchavespc/bornal/$classe.dex" ] || falha "A conferência ficou sem a classe $classe"; done
+find "$dex" -name '*.dex' -print0 | xargs -0 python3 scripts/ci/android_minimo.py "$minimo" "$plataforma/data/api-versions.xml" || falha "O nucleo, o roteador ou o robô usa o que não existe no Android API $minimo"
+echo "nucleo, roteador e robô servem do API $minimo em diante."
 
 aviso "Nenhuma biblioteca que conte o uso do app"
 # O ONNX Runtime traz coleta de dados da Microsoft nas versões mais novas, e ela entra sozinha pelo manifesto.

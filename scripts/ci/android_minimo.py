@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Acha, em arquivos .dex, o que só existe em Android mais novo que o mínimo do app.
 
-Uso: android_minimo.py MINIMO api-versions.xml [--visto classe.membro]... arquivo.dex...
+Uso: android_minimo.py MINIMO api-versions.xml arquivo.dex...
 
---visto: o que o código só chama depois de conferir a versão do Android. O .dex não conta isso.
+O lint confere o módulo app, mas não olha o nucleo nem o roteador, que são Java e Kotlin puros: ali, um readNBytes
+compila, passa em todos os testes no computador e derruba o app no Android 10. O robô (aparelho) também não tem lint.
 
-O lint confere o módulo app, mas não olha o robô nem o nucleo e o roteador, que são Java e Kotlin puros: ali, um readNBytes
-compila, passa em todos os testes no computador e derruba o app no Android 10.
+Este verificador não entende "if (Build.VERSION.SDK_INT >= 31)". O que é protegido assim fica num objeto chamado
+Desde31, num .dex só dele (d8 --file-per-class-file), e ali o limite é 31. No resto, vale o MINIMO.
 """
+import os
+import re
 import struct
 import sys
 import xml.etree.ElementTree as ET
@@ -73,30 +76,29 @@ def referencias(caminho):
         yield nome(tipos[classe]), texto(qual) + proto(p)
 
 
+def limite(caminho, minimo):
+    """O MINIMO ou, no objeto Desde31 e no que há dentro dele, 31."""
+    desde = re.search(r"(?:^|\$)Desde(\d+)(?:\$|\.dex$)", os.path.basename(caminho))
+    return max(minimo, int(desde[1])) if desde else minimo
+
+
 def main():
     minimo, classes = int(sys.argv[1]), tabela(sys.argv[2])
-    resto, vistos, arquivos = iter(sys.argv[3:]), set(), []
-    for item in resto:
-        if item == "--visto":
-            vistos.add(next(resto))
-        else:
-            arquivos.append(item)
-    assert arquivos, "faltou dizer os arquivos .dex"
     achados = set()
-    for dex in arquivos:
+    for dex in sys.argv[3:]:
+        teto, onde = limite(dex, minimo), os.path.basename(dex)[:-len(".dex")]
         for classe, membro in referencias(dex):
             if classe not in classes:
                 continue
             if membro is None:
-                if classes[classe][0] > minimo:
-                    achados.add((classes[classe][0], classe, ""))
+                if classes[classe][0] > teto:
+                    achados.add((classes[classe][0], classe, "", onde))
                 continue
             quando = niveis(classes, classe, membro)
-            if quando and min(quando) > minimo:
-                achados.add((min(quando), classe, membro))
-    achados = {a for a in achados if f"{a[1]}.{a[2].split('(')[0]}" not in vistos}
-    for nivel, classe, membro in sorted(achados):
-        print(f"API {nivel}: {classe}{'.' if membro else ''}{membro}")
+            if quando and min(quando) > teto:
+                achados.add((min(quando), classe, membro, onde))
+    for nivel, classe, membro, onde in sorted(achados):
+        print(f"API {nivel}: {classe}{'.' if membro else ''}{membro} em {onde}")
     sys.exit(1 if achados else 0)
 
 

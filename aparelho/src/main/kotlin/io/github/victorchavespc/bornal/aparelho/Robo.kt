@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.aparelho
 
+import android.app.UiAutomation
 import android.bluetooth.BluetoothManager
 import android.content.ContentValues
 import android.content.Context
@@ -13,6 +14,7 @@ import android.graphics.Rect
 import android.location.Criteria
 import android.location.Location
 import android.location.LocationManager
+import android.location.provider.ProviderProperties
 import android.os.Build
 import android.os.SystemClock
 import android.provider.MediaStore
@@ -42,6 +44,19 @@ import kotlin.math.abs
 const val PACOTE = "io.github.victorchavespc.bornal"
 const val NOTA = "Nota criada antes da atualização"
 const val SENHA = "senha-da-familia"
+
+/**
+ * O que o Android 10 não tem fica em objetos como estes, com o API no nome: `scripts/ci/android_minimo.py` aceita neles até aquele número, e só neles.
+ * Quem chama confere antes o Android em que está.
+ */
+private object Desde31 {
+    fun porGpsDeProva(gerente: LocationManager, nome: String) =
+        gerente.addTestProvider(nome, ProviderProperties.Builder().setHasSpeedSupport(true).setHasBearingSupport(true).setAccuracy(ProviderProperties.ACCURACY_FINE).build())
+}
+
+private object Desde34 {
+    fun esquecerATela(automacao: UiAutomation) = automacao.clearCache()
+}
 
 /** Usa o app pela tela, com os mesmos textos que a pessoa vê. */
 class Robo {
@@ -623,8 +638,7 @@ class Robo {
         aparelho.executeShellCommand("appops set ${contexto.packageName} android:mock_location allow")
         val gerente = contexto.getSystemService(LocationManager::class.java)
         val gps = LocationManager.GPS_PROVIDER
-        // Este jeito de criar o GPS de prova vale em todos; o mais novo só existe do Android 12 em diante.
-        gerente.addTestProvider(gps, false, false, false, false, false, true, true, Criteria.POWER_LOW, Criteria.ACCURACY_FINE)
+        porGpsDeProva(gerente, gps)
         gerente.setTestProviderEnabled(gps, true)
         val rota = RotaPronta(Transporte.PE, caminho, emptyList(), FloatArray(caminho.size), 0)
         val saida = SystemClock.elapsedRealtime()
@@ -646,6 +660,13 @@ class Robo {
             relogio.awaitTermination(5, TimeUnit.SECONDS)
             gerente.removeTestProvider(gps)
         }
+    }
+
+    /** Diz rumo e velocidade, e é preciso como um GPS. */
+    private fun porGpsDeProva(gerente: LocationManager, nome: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) Desde31.porGpsDeProva(gerente, nome)
+        // Rede, satélite, antena, custo e altitude: não. Velocidade e rumo: sim.
+        else gerente.addTestProvider(nome, false, false, false, false, false, true, true, Criteria.POWER_LOW, Criteria.ACCURACY_FINE)
     }
 
     /** Quantas vezes o desenho do mapa mudou neste prazo. Mudar só uma vez por leitura do GPS seria andar aos pulos. */
@@ -891,7 +912,7 @@ class Robo {
 
     /** O pedido direto só existe do Android 14 em diante. Antes dele, o Android larga a cópia quando o robô se apresenta de novo (UiAutomation.setServiceInfo). */
     private fun esquecerATela() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automacao.clearCache() else automacao.serviceInfo = automacao.serviceInfo
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) Desde34.esquecerATela(automacao) else automacao.serviceInfo = automacao.serviceInfo
     }
 
     /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */

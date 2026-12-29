@@ -247,6 +247,37 @@ class PoeWidget {
     }
 }
 
+/** "Fulano parou", o aviso do Android por cima de tudo: com ele na tela o robô não vê o app, e tem de dispensá-lo sozinho. Quem cai aqui é o Ajustes do Android. */
+@RunWith(AndroidJUnit4::class)
+class DispensaAviso {
+    @Test fun deOutroPrograma() = Robo().run {
+        val aviso = By.res("android", "aerr_close")
+        abrir()
+        ver("Ferramentas")
+        // Sem isto, do Android 10 ao 17 o aviso só vem quando o programa cai de novo em pouco tempo (AppErrors.java). Em "secure", este nome não vale.
+        aparelho.executeShellCommand("settings put global $AVISAR_LOGO 1")
+        try {
+            // Aberto por cima do Bornal, e não atrás dele: lá o Android pode congelar o programa, e congelado ele não cai.
+            aparelho.executeShellCommand("am start -W -a android.settings.SETTINGS")
+            val processo = aparelho.executeShellCommand("pidof com.android.settings").trim().substringBefore(' ')
+            assertTrue("o Ajustes do Android não abriu", processo.isNotEmpty())
+            aparelho.executeShellCommand("am crash $processo")
+            assertTrue("o aviso do Android não apareceu: assim a prova não prova nada", aparelho.wait(Until.hasObject(aviso), 30_000))
+            fotografar("29-aviso-do-android")
+            ver("Ferramentas")
+            assertFalse("o robô viu o app sem dispensar o aviso", aparelho.hasObject(aviso))
+            // Não basta ver: o toque também tem de chegar ao app.
+            tocar("Ferramentas")
+            ver("Emergência em outros países")
+            fotografar("29-aviso-dispensado")
+        } finally {
+            aparelho.executeShellCommand("settings delete global $AVISAR_LOGO")
+        }
+    }
+
+    private companion object { const val AVISAR_LOGO = "show_first_crash_dialog" }
+}
+
 /** Os livros com um leitor de tela ligado, como quem não enxerga usa: cada página tem de se mostrar por ter sido conferida, e não porque o prazo acabou. */
 @RunWith(AndroidJUnit4::class)
 class LivroNoLeitorDeTela {

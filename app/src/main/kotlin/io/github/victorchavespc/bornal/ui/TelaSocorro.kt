@@ -3,8 +3,8 @@ package io.github.victorchavespc.bornal.ui
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,11 +28,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -49,7 +50,9 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Opcao
 import io.github.victorchavespc.bornal.nucleo.Situacao
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
+import kotlin.math.abs
 
 @StringRes
 private fun servico(numero: String): Int? = when (numero) {
@@ -143,7 +146,8 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
         else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) { anterior(Modifier.weight(1f)); seguir(Modifier.weight(1f)) }
     },
 ) {
-    Column(Modifier.fillMaxSize().tocarNosLados { lado -> (estado.passo + lado).takeIf { it in guia.passos.indices }?.let(acoes.irPara) }, horizontalAlignment = Alignment.CenterHorizontally) {
+    val paraOLado = { lado: Int -> (estado.passo + lado).takeIf { it in guia.passos.indices }?.let(acoes.irPara); Unit }
+    Column(Modifier.fillMaxSize().arrastarParaOsLados(paraOLado).tocarNosLados(paraOLado), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Pontos(estado.passo + 1, guia.passos.size)
             Text(stringResource(R.string.passos_conta, estado.passo + 1, guia.passos.size), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -175,23 +179,36 @@ internal fun Modifier.tocarNosLados(aoTocar: (Int) -> Unit): Modifier {
     return pointerInput(Unit) { detectTapGestures { onde -> tocar(if (onde.x < size.width / 3f) -1 else 1) } }
 }
 
-/** Folhas lado a lado. Quem manda é [atual]; o dedo também vira a folha, e o celular confirma com um toque leve. */
+/** O arrasto que a folha não pegou, por ainda estar virando, vale um passo para o lado de sempre. */
+@Composable
+private fun Modifier.arrastarParaOsLados(aoArrastar: (Int) -> Unit): Modifier {
+    val arrastar by rememberUpdatedState(aoArrastar)
+    return pointerInput(Unit) {
+        var andou = 0f
+        detectHorizontalDragGestures(onDragStart = { andou = 0f }, onDragEnd = { if (abs(andou) > 48.dp.toPx()) arrastar(if (andou > 0) -1 else 1) }) { mudou, quanto -> mudou.consume(); andou += quanto }
+    }
+}
+
+/**
+ * Folhas lado a lado. Quem manda é [atual]; o dedo também vira a folha, e o celular confirma com um toque leve.
+ * Enquanto a folha vira sozinha, o dedo não a agarra: agarrada, ela engolia o toque seguinte de quem tem pressa. O gesto fica com [tocarNosLados] e [arrastarParaOsLados].
+ */
 @Composable
 private fun Folhas(quantas: Int, atual: Int, aoVirar: (Int) -> Unit, modifier: Modifier, folha: @Composable (Int) -> Unit) {
     val estado = rememberPagerState(atual) { quantas }
     val toque = LocalHapticFeedback.current
     val agora by rememberUpdatedState(atual); val virar by rememberUpdatedState(aoVirar)
-    // Só o dedo pode mudar o passo por aqui: a folha que ainda está virando por causa do botão não pode desfazer o toque seguinte.
-    var pelaMao by remember { mutableStateOf(false) }
+    // A folha em que as páginas estão paradas; -1 no meio do caminho, porque quem vai e volta depressa pede de novo a folha de onde saiu.
+    var parada by remember { mutableIntStateOf(atual) }
     LaunchedEffect(atual) {
-        pelaMao = false
-        if (estado.currentPage == atual && estado.currentPageOffsetFraction == 0f) return@LaunchedEffect
-        toque.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        estado.animateScrollToPage(atual, animationSpec = tween(320, easing = DESLIZAR))
+        var chegou = estado.currentPage == atual && estado.currentPageOffsetFraction == 0f
+        if (!chegou) { parada = -1; toque.performHapticFeedback(HapticFeedbackType.SegmentTick) }
+        // O passo pode mudar pela voz com o dedo ainda na folha, e o dedo tem preferência: tenta de novo, para o texto não ficar num passo e a conta em outro.
+        while (!chegou) chegou = try {
+            estado.animateScrollToPage(atual, animationSpec = tween(320, easing = DESLIZAR)); true
+        } catch (_: CancellationException) { ensureActive(); withFrameNanos {}; false }
+        parada = atual
     }
-    LaunchedEffect(estado) {
-        launch { estado.interactionSource.interactions.collect { if (it is DragInteraction.Start) pelaMao = true } }
-        snapshotFlow { estado.settledPage }.collect { if (pelaMao && it != agora) virar(it) }
-    }
-    HorizontalPager(estado, modifier, key = { it }) { folha(it) }
+    LaunchedEffect(estado) { snapshotFlow { estado.settledPage }.collect { if (parada == agora && it != agora) { parada = it; virar(it) } } }
+    HorizontalPager(estado, modifier, userScrollEnabled = parada == atual, key = { it }) { folha(it) }
 }

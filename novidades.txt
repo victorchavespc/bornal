@@ -3,4 +3,5 @@ Quatro IAs para escolher, da mais leve à mais forte, em Modelos de IA. O app di
 Celular simples também conversa com a IA: a LFM3 tem 1,4 GB. Como ela erra mais, o que está nos guias quem responde é o próprio guia.
 Em emergência, a IA não mistura mais passos feitos para quem está sem hospital por perto, e dose só aparece junto da condição escrita no guia.
 Se uma IA for pesada demais e fechar o app, ele não insiste: avisa e espera você escolher outra ou mandar tentar de novo.
+No SOCORRO, toques seguidos contam todos: antes, o segundo se perdia se a folha ainda estivesse virando.
 O aviso de riscos mudou e será mostrado de novo.

@@ -24,6 +24,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -113,6 +114,63 @@ class SocorroTelasTest {
         regra.onRoot().performTouchInput { swipeLeft(startX = width * 0.9f, endX = width * 0.2f) }
         regra.waitForIdle()
         assertEquals(listOf(2), idas)
+    }
+
+    /** "Próximo", dito com o dedo segurando a folha: o texto acompanha a conta, em vez de ficar no passo de antes. */
+    @Test fun passoPelaVozComODedoNaFolha() {
+        var passo by mutableIntStateOf(1); val idas = mutableListOf<Int>()
+        mostrar { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = true), AcoesPassos(irPara = { idas += it; passo = it })) }
+        regra.onRoot().performTouchInput { down(Offset(width * 0.9f, height * 0.4f)); repeat(5) { moveBy(Offset(-width * 0.04f, 0f)) } }
+        regra.mainClock.autoAdvance = false
+        passo = 2; regra.waitForIdle()
+        regra.mainClock.advanceTimeBy(1_000)
+        regra.onRoot().performTouchInput { up() }; regra.waitForIdle()
+        regra.mainClock.advanceTimeBy(1_000)
+        assertEquals(2, passo); assertEquals(emptyList<Int>(), idas)
+        regra.onNodeWithText(rcp.passos[2].comTelefoneInteiro()).assertIsDisplayed()
+        // E o dedo volta a virar a folha.
+        regra.mainClock.autoAdvance = true
+        regra.onRoot().performTouchInput { swipeRight(startX = width * 0.1f, endX = width * 0.8f) }
+        regra.waitForIdle()
+        assertEquals(1, passo)
+    }
+
+    /** Quem tem pressa toca de novo antes de a folha acabar de virar: nenhum toque se perde, e nenhum volta o passo sozinho. */
+    @Test fun toqueComAFolhaVirandoConta() {
+        var passo by mutableIntStateOf(0)
+        mostrar { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = false), AcoesPassos(irPara = { passo = it })) }
+        regra.mainClock.autoAdvance = false
+        // Com o relógio na mão, a tela só fica sabendo do passo novo depois de waitForIdle.
+        fun tocar(onde: Float) { regra.onRoot().performTouchInput { click(Offset(width * onde, height * 0.4f)) }; regra.waitForIdle() }
+        for (espera in listOf(0L, 32L, 100L, 250L)) {
+            tocar(0.9f); regra.mainClock.advanceTimeBy(espera); regra.mainClock.advanceTimeByFrame()
+            tocar(0.9f); regra.mainClock.advanceTimeBy(espera); regra.mainClock.advanceTimeByFrame()
+            assertEquals("Avançar, com $espera ms entre os toques", 2, passo)
+            tocar(0.1f); regra.mainClock.advanceTimeBy(1_000)
+            assertEquals(1, passo)
+            regra.onNodeWithText(rcp.passos[1].comTelefoneInteiro()).assertIsDisplayed()
+            tocar(0.1f); regra.mainClock.advanceTimeBy(1_000)
+            assertEquals(0, passo)
+            // Foi e voltou depressa: fica onde estava.
+            tocar(0.9f); regra.mainClock.advanceTimeBy(espera); regra.mainClock.advanceTimeByFrame()
+            tocar(0.1f); regra.mainClock.advanceTimeBy(1_000)
+            assertEquals(0, passo)
+            regra.onNodeWithText(rcp.passos[0].comTelefoneInteiro()).assertIsDisplayed()
+        }
+    }
+
+    /** O dedo que começa a arrastar com a folha ainda virando também vale, para o lado que arrastou. */
+    @Test fun arrastarComAFolhaVirandoConta() {
+        var passo by mutableIntStateOf(1)
+        mostrar { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = false), AcoesPassos(irPara = { passo = it })) }
+        regra.mainClock.autoAdvance = false
+        regra.onRoot().performTouchInput { click(Offset(width * 0.9f, height * 0.4f)) }; regra.waitForIdle()
+        regra.mainClock.advanceTimeBy(100)
+        assertEquals(2, passo)
+        regra.onRoot().performTouchInput { swipeRight(startX = width * 0.5f, endX = width * 0.95f, durationMillis = 100) }; regra.waitForIdle()
+        regra.mainClock.advanceTimeBy(1_500)
+        assertEquals("Arrastou para voltar", 1, passo)
+        regra.onNodeWithText(rcp.passos[1].comTelefoneInteiro()).assertIsDisplayed()
     }
 
     /** Cada figura citada num guia abre o desenho de mesmo nome. */

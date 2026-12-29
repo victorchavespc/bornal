@@ -164,11 +164,7 @@ class ControleDoMapa(private val densidade: Float) {
     fun norte() = fazer { m -> soltar(); m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(0.0).tilt(0.0).build()), 400) }
 
     /** Quem parou de guiar acha o mapa como antes: deitado e com o norte para cima. */
-    fun endireitar() = fazer { m ->
-        // CONTRAPROVA: errado de propósito. Android 10 não endireita nada; o 15 fica inclinado 20 graus; o 17 fica girado 5 graus.
-        val (rumo, inclinacao) = when { Build.VERSION.SDK_INT < 30 -> return@fazer soltar(); Build.VERSION.SDK_INT < 36 -> 0.0 to 20.0; else -> 5.0 to 0.0 }
-        soltar(); m.easeCamera(CameraUpdateFactory.newCameraPosition(CameraPosition.Builder(m.cameraPosition).bearing(rumo).tilt(inclinacao).build()), 400)
-    }
+    fun endireitar() { if ((mapa?.cameraPosition?.tilt ?: 0.0) > 0) norte() }
 
     /** O meio do que a pessoa vê do mapa, entre os cartões. */
     fun meio(): Lugar? = mapa?.let { m ->

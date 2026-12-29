@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Acha, em arquivos .dex, o que só existe em Android mais novo que o mínimo do app.
 
-Uso: android_minimo.py MINIMO api-versions.xml arquivo.dex...
+Uso: android_minimo.py MINIMO api-versions.xml [--visto classe.membro]... arquivo.dex...
 
-O lint confere o módulo app, mas não olha o nucleo nem o roteador, que são Java e Kotlin puros: ali, um readNBytes
+--visto: o que o código só chama depois de conferir a versão do Android. O .dex não conta isso.
+
+O lint confere o módulo app, mas não olha o robô nem o nucleo e o roteador, que são Java e Kotlin puros: ali, um readNBytes
 compila, passa em todos os testes no computador e derruba o app no Android 10.
 """
 import struct
@@ -73,8 +75,15 @@ def referencias(caminho):
 
 def main():
     minimo, classes = int(sys.argv[1]), tabela(sys.argv[2])
+    resto, vistos, arquivos = iter(sys.argv[3:]), set(), []
+    for item in resto:
+        if item == "--visto":
+            vistos.add(next(resto))
+        else:
+            arquivos.append(item)
+    assert arquivos, "faltou dizer os arquivos .dex"
     achados = set()
-    for dex in sys.argv[3:]:
+    for dex in arquivos:
         for classe, membro in referencias(dex):
             if classe not in classes:
                 continue
@@ -85,6 +94,7 @@ def main():
             quando = niveis(classes, classe, membro)
             if quando and min(quando) > minimo:
                 achados.add((min(quando), classe, membro))
+    achados = {a for a in achados if f"{a[1]}.{a[2].split('(')[0]}" not in vistos}
     for nivel, classe, membro in sorted(achados):
         print(f"API {nivel}: {classe}{'.' if membro else ''}{membro}")
     sys.exit(1 if achados else 0)

@@ -10,9 +10,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Point
 import android.graphics.Rect
+import android.location.Criteria
 import android.location.Location
 import android.location.LocationManager
-import android.location.provider.ProviderProperties
+import android.os.Build
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
@@ -622,7 +623,8 @@ class Robo {
         aparelho.executeShellCommand("appops set ${contexto.packageName} android:mock_location allow")
         val gerente = contexto.getSystemService(LocationManager::class.java)
         val gps = LocationManager.GPS_PROVIDER
-        gerente.addTestProvider(gps, ProviderProperties.Builder().setHasSpeedSupport(true).setHasBearingSupport(true).setAccuracy(ProviderProperties.ACCURACY_FINE).build())
+        // Este jeito de criar o GPS de prova vale em todos; o mais novo só existe do Android 12 em diante.
+        gerente.addTestProvider(gps, false, false, false, false, false, true, true, Criteria.POWER_LOW, Criteria.ACCURACY_FINE)
         gerente.setTestProviderEnabled(gps, true)
         val rota = RotaPronta(Transporte.PE, caminho, emptyList(), FloatArray(caminho.size), 0)
         val saida = SystemClock.elapsedRealtime()
@@ -887,7 +889,10 @@ class Robo {
         return null
     }
 
-    private fun esquecerATela() = automacao.clearCache()
+    /** O pedido direto só existe do Android 14 em diante. Antes dele, o Android larga a cópia quando o robô se apresenta de novo (UiAutomation.setServiceInfo). */
+    private fun esquecerATela() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) automacao.clearCache() else automacao.serviceInfo = automacao.serviceInfo
+    }
 
     /** A barra de abas flutua sobre o pé das telas. Sem ela, vale o começo da faixa de gestos: ali o toque é do Android, não do app. */
     private fun altoDaBarra(): Int = try {

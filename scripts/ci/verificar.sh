@@ -22,22 +22,28 @@ fi
 
 aviso "Testes de todos os módulos"
 resultado=0
-./gradlew --no-daemon --continue :nucleo:test :roteador:test :app:testDebugUnitTest :app:lintDebug || resultado=$?
+./gradlew --no-daemon --continue :nucleo:test :roteador:test :app:testDebugUnitTest :app:lintDebug :aparelho:compileEmuladorKotlin || resultado=$?
 for origem in app/build/telas app/build/reports/tests nucleo/build/reports/tests app/build/reports/lint-results-debug.html; do
   [ -e "$origem" ] && cp -r "$origem" "$SAIDA/$(echo "$origem" | tr / - | sed 's/-build//; s/-reports//')"
 done
 [ "$resultado" = 0 ] || exit "$resultado"
 
 aviso "Nada que falte no Android mais antigo que o app aceita"
-# O lint confere o app. O nucleo e o roteador, feitos sem Android, só assim.
+# O lint confere o app. O nucleo e o roteador, feitos sem Android, e o robô, que o lint não olha, só assim.
 minimo="$(sed -n 's/.*minSdk = \([0-9]*\).*/\1/p' app/build.gradle.kts)"
 sdk="$(sed -n 's/^sdk.dir=//p' local.properties)"
-dex="$(mktemp -d)"
-(cd nucleo/build/classes/kotlin/main && zip -qr "$dex/nucleo.jar" .); (cd roteador/build/classes/java/main && zip -qr "$dex/roteador.jar" .)
 plataforma="$(ls -d "$sdk"/platforms/android-* | sort -V | tail -1)"
-"$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)/d8" --min-api "$minimo" --lib "$plataforma/android.jar" --output "$dex" "$dex/nucleo.jar" "$dex/roteador.jar" >"$dex/d8.txt" 2>&1 || { cat "$dex/d8.txt"; falha "Não montei o nucleo para conferir"; }
-python3 scripts/ci/android_minimo.py "$minimo" "$plataforma/data/api-versions.xml" "$dex"/classes*.dex || falha "O nucleo usa o que não existe no Android API $minimo"
-echo "nucleo e roteador servem do API $minimo em diante."
+d8="$(ls -d "$sdk"/build-tools/* | sort -V | tail -1)/d8"
+serve() { # nome, pasta das classes, exceções
+  local nome="$1" classes="$2" dex; dex="$(mktemp -d)"; shift 2
+  (cd "$classes" && zip -qr "$dex/tudo.jar" .)
+  "$d8" --min-api "$minimo" --lib "$plataforma/android.jar" --output "$dex" "$dex/tudo.jar" >"$dex/d8.txt" 2>&1 || { cat "$dex/d8.txt"; falha "Não montei o $nome para conferir"; }
+  python3 scripts/ci/android_minimo.py "$minimo" "$plataforma/data/api-versions.xml" "$@" "$dex"/classes*.dex || falha "O $nome usa o que não existe no Android API $minimo"
+  echo "$nome serve do API $minimo em diante."
+}
+serve nucleo nucleo/build/classes/kotlin/main
+serve roteador roteador/build/classes/java/main
+serve robô aparelho/build/intermediates/built_in_kotlinc/emulador/compileEmuladorKotlin/classes --visto android/app/UiAutomation.clearCache
 
 aviso "Nenhuma biblioteca que conte o uso do app"
 # O ONNX Runtime traz coleta de dados da Microsoft nas versões mais novas, e ela entra sozinha pelo manifesto.

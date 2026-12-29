@@ -156,10 +156,11 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
             val rolagem = rememberScrollState()
             Column(Modifier.fillMaxSize().veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
                 Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(guia.passos[i].comTelefoneInteiro(), Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.headlineLarge)
+                    Text(guia.passos[i].comTelefoneInteiro(), Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.run { if (telaCurta()) headlineMedium else headlineLarge })
                     guia.explicacao(i)?.let { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    guia.figura(i)?.let { Quadro(it, guia.tema.papel) }
+                    // O ritmo vem antes da gravura: em tela curta, é ela que fica para rolar.
                     acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
+                    guia.figura(i)?.let { Quadro(it, guia.tema.papel) }
                     acoes.soro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
                     Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), if (estado.escuta == true) R.drawable.ic_microfone else R.drawable.ic_info)
                     if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)

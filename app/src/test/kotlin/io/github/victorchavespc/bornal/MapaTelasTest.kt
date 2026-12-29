@@ -263,6 +263,17 @@ class MapaTelasTest {
         assertEquals(listOf("ir", "(75) 0000-0000"), feito)
     }
 
+    /** Celular antigo, já sem a altura das barras do Android: o cartão rola por dentro, e os botões e o crédito do mapa continuam inteiros. */
+    @Test @Config(qualifiers = CURTA) fun lugarEmTelaCurta() {
+        mapa("lugar-curta", DadosMapa(escolhido = hospital, posicao = aqui, soro = true))
+        val densidade = regra.density.density
+        regra.onNodeWithContentDescription("Minha posição").fetchSemanticsNode().boundsInRoot.let { assertTrue("$it", it.height >= 47 * densidade && it.width >= 47 * densidade) }
+        regra.onNodeWithText("© OpenStreetMap").fetchSemanticsNode().run { assertTrue("$boundsInRoot, de $size", boundsInRoot.height >= size.height - 1) }
+        regra.onNodeWithText("Ir até lá").assertIsDisplayed()
+    }
+
+    @Test @Config(qualifiers = CURTA) fun caminhoEmTelaCurta() = mapa("caminho-curta", DadosMapa(viagem = viagem, posicao = aqui))
+
     @Test fun lugarComLetraGrande() = mapa("lugar-grande", DadosMapa(escolhido = hospital, posicao = aqui), aparencia = Aparencia.VERMELHA, fonte = 1.6f)
 
     @Test fun busca() {

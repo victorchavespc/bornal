@@ -57,7 +57,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
@@ -70,6 +72,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.mapa.LugarNoMapa
@@ -169,22 +172,47 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) ->
                     dados.desenho != null -> BarraDeDesenho(dados.desenho, acoes)
                     else -> {
                         Surface(shape = CircleShape, shadowElevation = if (procurando) 0.dp else 4.dp) { CampoDeBusca(dados.consulta, stringResource(R.string.mapa_busca), aoMudar = acoes.procurar) }
-                        // Deitado, quem já escolheu um lugar precisa mais da altura do que de outros filtros.
-                        if (!procurando && !dados.semMapa && !(deitado && (dados.escolhido != null || dados.viagem != null))) Filtros(dados, acoes)
+                        // Faltando altura, quem já escolheu um lugar precisa mais dela do que de outros filtros.
+                        if (!procurando && !dados.semMapa && !((deitado || telaCurta()) && (dados.escolhido != null || dados.viagem != null))) Filtros(dados, acoes)
                     }
                 }
             }
-            if (procurando) Achados(dados, acoes, Modifier.weight(1f)) else {
-                if (dados.desenho == null && !deitado) Box(Modifier.weight(1f).fillMaxWidth().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd)) }
-                else Box(Modifier.weight(1f))
-                Column(largura.padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) }
-                if (deitado) Spacer(Modifier.height(10.dp)) else Credito(dados, Modifier.align(Alignment.Start))
+            val cartoes = @Composable { Column(largura.padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) } }
+            if (procurando) Achados(dados, acoes, Modifier.weight(1f))
+            else if (deitado) { Box(Modifier.weight(1f)); cartoes(); Spacer(Modifier.height(10.dp)) }
+            else PeDoMapa(Modifier.weight(1f).fillMaxWidth(), credito = { Credito(dados, Modifier) }, cartoes = cartoes) {
+                if (dados.desenho == null) Box(Modifier.fillMaxSize().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd).seCouberem()) }
             }
         }
     }
 }
 
 private val MARGEM = 12.dp
+
+/** Uma fileira de botões redondos, com a folga em volta. */
+private val FILEIRA = 64.dp
+
+/** Do pé para o alto: o crédito, os cartões e, no que sobra do mapa, os botões. O cartão rola por dentro antes de tomar o lugar dos outros dois. */
+@Composable
+private fun PeDoMapa(modifier: Modifier, credito: @Composable () -> Unit, cartoes: @Composable () -> Unit, livre: @Composable () -> Unit) = Layout(listOf(credito, cartoes, livre), modifier) { (doCredito, dosCartoes, doLivre), limites ->
+    val solto = limites.copy(minWidth = 0, minHeight = 0)
+    val pe = doCredito.map { it.measure(solto) }; val alturaDoPe = pe.sumOf { it.height }
+    val cabe = limites.maxHeight - alturaDoPe
+    // Com letra enorme, o cartão precisa de tudo.
+    val cartao = dosCartoes.map { it.measure(solto.copy(maxHeight = if (cabe / fontScale > 360.dp.roundToPx()) cabe - FILEIRA.roundToPx() else cabe)) }
+    val resto = cabe - cartao.sumOf { it.height }
+    val mapa = doLivre.map { it.measure(Constraints.fixed(limites.maxWidth, resto)) }
+    layout(limites.maxWidth, limites.maxHeight) {
+        mapa.forEach { it.place(0, 0) }
+        cartao.forEach { it.place((limites.maxWidth - it.width) / 2, resto) }
+        pe.forEach { it.place(0, limites.maxHeight - alturaDoPe) }
+    }
+}
+
+/** Botão espremido não se lê nem se acerta: sem altura para uma fileira, eles saem até o cartão fechar. */
+private fun Modifier.seCouberem() = layout { medivel, limites ->
+    if (limites.maxHeight < FILEIRA.roundToPx()) layout(0, 0) { } else medivel.measure(limites).let { layout(it.width, it.height) { it.place(0, 0) } }
+}
 
 /** O crédito do mapa fica sempre à vista, no tamanho de letra que a pessoa usa. */
 @Composable
@@ -271,8 +299,8 @@ private fun Folha(titulo: String?, tom: Tom = Tom.NEUTRO, aoFechar: (() -> Unit)
                 if (aoFechar != null) IconButton(onClick = aoFechar, Modifier.offset(x = 10.dp)) { Icon(painterResource(R.drawable.ic_fechar), stringResource(fechar)) }
             }
             val rolagem = rememberScrollState()
-            // Deitado e com letra grande, só os botões já não caberiam: aí eles rolam junto.
-            val soltos = telaBaixa() && LocalDensity.current.fontScale > 1.3f
+            // Com pouca altura e letra grande, só os botões já não caberiam: aí eles rolam junto.
+            val soltos = (telaBaixa() || telaCurta()) && LocalDensity.current.fontScale > 1.3f
             Column(Modifier.weight(1f, fill = false).then(if (botoes != null) Modifier.veuNoPe(fundo, rolagem::resta) else Modifier).verticalScroll(rolagem).then(lados), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 conteudo()
                 if (soltos) botoes?.invoke(this)

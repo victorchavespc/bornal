@@ -31,6 +31,9 @@ import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 import org.junit.runners.model.Statement
 
+/** Celular de 5 polegadas, comum até 2019, descontadas as barras do Android. */
+const val CURTA = "pt-rBR-w360dp-h576dp-320dpi"
+
 /**
  * Mostra uma tela sem o app por trás e, quando o teste termina bem, refaz a mesma tela com a maior letra do Android e confere:
  * nada cortado, nada fora da tela, nenhuma palavra quebrada no meio e nenhum botão sem nome para o leitor de tela.

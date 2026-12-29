@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.click
@@ -205,18 +206,19 @@ class PessoalTelasTest {
     }
 
     /** Toda frase de todo idioma: inteira à vista, sem rolar e sem palavra partida, nem deitado. */
-    @Test fun fraseGrandeCabeEmTodoIdioma() {
+    @Test @Config(sdk = [29, 33, 34, 36]) fun fraseGrandeCabeEmTodoIdioma() {
         val frases = Idioma.ler(asset("frases.txt")).flatMap { idioma -> idioma.frases.map { idioma.codigo to it } }
         var qual by mutableStateOf(frases.first()); var deitado by mutableStateOf(false)
         regra.setContent { TemaBornal(Aparencia.ESCURA) { Box(if (deitado) Modifier.size(780.dp, 300.dp) else Modifier.size(344.dp, 700.dp)) { TextoEnorme(qual.second, qual.first, Modifier.fillMaxSize()) } } }
         val falhas = mutableListOf<String>()
         for (lado in listOf(false, true)) for (frase in frases) {
             regra.runOnUiThread { qual = frase; deitado = lado }; regra.waitForIdle()
-            val no = regra.onNodeWithText(frase.second); val desenho = no.desenho()
+            val no = regra.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult)); val desenho = no.desenho(); val escrito = desenho.layoutInput.text.text
+            assertEquals(frase.second, escrito.replace("\u2060", ""))
             val rola = no.fetchSemanticsNode().config.getOrNull(SemanticsProperties.VerticalScrollAxisRange)?.maxValue?.invoke() ?: 0f
             // Chinês, japonês e tailandês não põem espaço entre as palavras: lá, a linha muda no meio da frase.
-            val partida = frase.first !in setOf("zh", "ja", "th") && (0 until desenho.lineCount - 1).any { val fim = desenho.getLineEnd(it); frase.second[fim - 1].isLetter() && frase.second[fim].isLetter() }
-            if (rola > 0f || partida || desenho.layoutInput.style.fontSize.value < 30) falhas += "${frase.first}, deitado $lado, letra ${desenho.layoutInput.style.fontSize}: ${(0 until desenho.lineCount).joinToString("|") { frase.second.substring(desenho.getLineStart(it), desenho.getLineEnd(it)) }}"
+            val partida = frase.first !in setOf("zh", "ja", "th") && (0 until desenho.lineCount - 1).any { val fim = desenho.getLineEnd(it); listOf(fim - 1, fim).all { c -> escrito[c].isLetter() || escrito[c] == '\u2060' } }
+            if (rola > 0f || partida || desenho.layoutInput.style.fontSize.value < 30) falhas += "${frase.first}, deitado $lado, letra ${desenho.layoutInput.style.fontSize}: ${(0 until desenho.lineCount).joinToString("|") { escrito.substring(desenho.getLineStart(it), desenho.getLineEnd(it)) }}"
         }
         assertEquals("", falhas.joinToString("\n"))
     }

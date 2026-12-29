@@ -220,6 +220,23 @@ class SocorroTelasTest {
         assertTrue(comecou)
     }
 
+    /** Celular antigo, de 5 polegadas, já sem a altura das barras do Android: a orientação da RCP e o ritmo não podem ficar para rolar. */
+    @Test @Config(qualifiers = CURTA) fun rcpEmTelaCurta() {
+        var vitima by mutableStateOf(Vitima.ADULTO)
+        mostrar { TelaRcp(EstadoRcp(vitima, true, RitmoRcp.Momento.Comprimir(17), 75), AcoesRcp()) }
+        for ((qual, texto) in listOf(Vitima.ADULTO to R.string.rcp_como_adulto, Vitima.CRIANCA to R.string.rcp_como_crianca, Vitima.BEBE to R.string.rcp_como_bebe)) {
+            vitima = qual; regra.waitForIdle(); fotografar("rcp-curta-${qual.name.lowercase()}")
+            regra.onNodeWithText(ApplicationProvider.getApplicationContext<android.content.Context>().getString(texto)).assertInteiro()
+        }
+        regra.onNodeWithText("192 SAMU").assertInteiro(); regra.onNodeWithText("Parar").assertInteiro()
+    }
+
+    @Test @Config(qualifiers = CURTA) fun ritmoNaoFicaParaRolarEmTelaCurta() {
+        val passo = rcp.passos.indices.maxBy { rcp.passos[it].length }
+        mostrar(Aparencia.AUTOMATICA) { TelaPassos(rcp, EstadoPassos(passo, voz = true, escuta = false), AcoesPassos(rcp = {})) }
+        fotografar("passos-curta"); regra.onNodeWithText("Ritmo da RCP").assertInteiro()
+    }
+
     @Test fun rcpAndando() {
         mostrar { TelaRcp(EstadoRcp(Vitima.CRIANCA, true, RitmoRcp.Momento.Comprimir(17), 75), AcoesRcp()) }
         fotografar("rcp-andando")

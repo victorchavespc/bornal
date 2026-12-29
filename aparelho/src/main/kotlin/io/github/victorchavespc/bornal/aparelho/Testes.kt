@@ -151,6 +151,8 @@ class KitSemInternet {
             verTela(nome)
             // O emulador está em inglês, e o app não.
             if (nome == "Emergência em outros países") ver("Afeganistão")
+            // Em coreano, um sinal invisível mantém cada palavra inteira: a foto mostra se este Android o esconde mesmo.
+            if (nome == "Frases de emergência") { tocar("Idioma: Espanhol"); tocar("Coreano"); tocar("Mostrar"); assertTrue("a frase não abriu", aparelho.wait(Until.gone(By.pkg(PACOTE).text("Mostrar")), 10_000)); fotografar("29-frase-em-coreano"); voltar(); verTela(nome) }
             fotografar("%d-%s".format(30 + i, nome.lowercase().replace(Regex("[^a-z]+"), "-")))
             voltar()
             ver("Ferramentas")

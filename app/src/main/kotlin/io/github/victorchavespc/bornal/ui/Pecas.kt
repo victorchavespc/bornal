@@ -162,6 +162,10 @@ private val LARGURA_DO_LADO = 296.dp
 @Composable
 fun telaBaixa(): Boolean = LocalWindowInfo.current.containerDpSize.let { it.height < 480.dp && it.width >= 600.dp }
 
+/** Celular em pé e de tela curta, como os de 2019 para trás: o que é de emergência tem de caber sem rolar. */
+@Composable
+fun telaCurta(): Boolean = LocalWindowInfo.current.containerDpSize.let { it.height < 740.dp && it.height > it.width }
+
 /** Verdadeiro para os botões que estão na coluna do lado, onde dois não cabem um junto do outro. */
 val LocalNaColuna = compositionLocalOf { false }
 
@@ -793,13 +797,17 @@ fun TextoEnorme(texto: String, idioma: String, modifier: Modifier = Modifier) = 
     val densidade = LocalDensity.current
     val base = MaterialTheme.typography.displayLarge.deQualquerLado(idioma)
     val largura = constraints.maxWidth; val altura = constraints.maxHeight
+    val escrito = if (idioma == "ko") texto.semPartirPalavra() else texto
     val estilo = remember(texto, base, largura, altura, densidade) {
         fun de(tamanho: Int) = with(densidade) { tamanho.dp.toSp() }.let { base.copy(fontSize = it, lineHeight = it * 1.25f, letterSpacing = 0.sp) }
         val maior = texto.inseparaveis(idioma).maxOfOrNull { medidor.measure(it, de(100), softWrap = false).size.width } ?: 0
-        (152 downTo 24 step 4).firstOrNull { maior * it / 100 < largura * 98 / 100 && medidor.measure(texto, de(it), constraints = Constraints(maxWidth = largura)).size.height <= altura }.let { de(it ?: 24) }
+        (152 downTo 24 step 4).firstOrNull { maior * it / 100 < largura * 98 / 100 && medidor.measure(escrito, de(it), constraints = Constraints(maxWidth = largura)).size.height <= altura }.let { de(it ?: 24) }
     }
-    Text(texto, Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), style = estilo)
+    Text(escrito, Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), style = estilo)
 }
+
+/** O coreano põe espaço entre as palavras, mas o Android antigo muda a linha em qualquer sílaba. O sinal invisível entre as letras mantém cada palavra inteira. */
+private fun String.semPartirPalavra() = split(' ').joinToString(" ") { it.toList().joinToString("\u2060") }
 
 /** Árabe e hebraico começam pela direita, seja qual for o idioma do celular. */
 fun TextStyle.deQualquerLado(idioma: String) = copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start, localeList = LocaleList(idioma))

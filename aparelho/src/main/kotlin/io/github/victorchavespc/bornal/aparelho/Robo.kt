@@ -480,8 +480,10 @@ class Robo {
 
     /** Aceita o pedido de pôr o widget, que é da tela inicial do Android, e vai até a página em que ela o pôs. */
     fun porOWidget() {
-        // Conforme a versão do Android, o texto é o próprio botão ou está dentro dele.
-        val botao = aparelho.wait(Until.findObject(By.pkg(LANCADOR).text(Pattern.compile("(?i)add\\b.*"))), 3 * ESPERA)
+        // Conforme a versão do Android, o texto é o próprio botão ou está dentro dele. No 10, o título do pedido também começa assim: o botão é o de baixo.
+        val adicionar = By.pkg(LANCADOR).text(Pattern.compile("(?i)add\\b.*"))
+        aparelho.wait(Until.hasObject(adicionar), 3 * ESPERA)
+        val botao = aparelho.findObjects(adicionar).maxByOrNull { it.visibleBounds.top }
         if (botao == null) { fotografar("falhou-pedido-do-widget"); error("O Android não perguntou se pode pôr o widget") }
         fotografar("25-pedido-do-widget")
         botao.click()
@@ -672,12 +674,21 @@ class Robo {
     /** A página do livro com o papel e a tinta do app, e não as que o livro traz. */
     fun verPagina(papel: Int, tinta: Int) = verNaFoto("pagina", 15..60, 5..90) { cores -> cores.filterKeys { it.parece(papel) }.values.sum() >= cores.values.sum() / 2 && cores.keys.any { it.parece(tinta) } }
 
-    /** A página segue por trás da barra de gestos, sem faixa vazia no pé. O risco da barra fica no meio: conta só o lado esquerdo. */
+    /**
+     * A página segue por trás da barra do Android, sem faixa vazia no pé. O risco dos gestos fica no meio: conta só o lado esquerdo.
+     * No lugar dos gestos pode haver três botões, sobre um véu do próprio Android: a letra fica apagada, mas ainda se vê à esquerda do primeiro.
+     */
     fun verLetrasNoPe(tinta: Int) {
+        val deBotoes = contexto.resources.run { getInteger(getIdentifier("config_navBarInteractionMode", "integer", "android")) } != SO_GESTOS
+        val (altura, largura) = if (deBotoes) ALTURA_DOS_BOTOES to 15 else ALTURA_DOS_GESTOS to 30
         val fim = SystemClock.uptimeMillis() + 30_000
         do {
             val foto = automacao.takeScreenshot()?.copy(Bitmap.Config.ARGB_8888, false)
-            if (foto != null && (foto.height - pontos(ALTURA_DOS_GESTOS) until foto.height).any { y -> (0 until foto.width * 3 / 10).any { x -> foto.getPixel(x, y).parece(tinta) } }) return
+            if (foto != null) {
+                val pe = (foto.height - pontos(altura) until foto.height).flatMap { y -> (0 until foto.width * largura / 100).map { x -> foto.getPixel(x, y) } }
+                val fundo = Color.red(pe.groupingBy { it }.eachCount().maxBy { it.value }.key)
+                if (pe.any { if (deBotoes) fundo - Color.red(it) >= 14 else it.parece(tinta) }) return
+            }
             SystemClock.sleep(500)
         } while (SystemClock.uptimeMillis() < fim)
         fotografar("falhou-letras-no-pe")
@@ -1022,6 +1033,9 @@ class Robo {
         const val FAIXA_DE_GESTOS = 32
         /** Em dp, a barra do Android nos dois emuladores. */
         const val ALTURA_DOS_GESTOS = 24
+        const val ALTURA_DOS_BOTOES = 48
+        /** O número que o Android dá a esse jeito de navegar; nos outros há botões. */
+        const val SO_GESTOS = 2
         /** Em dp, a menor barra do relógio que o Android usa. */
         const val ALTURA_DO_RELOGIO = 24
         val ABAS = listOf("Kit", "Biblioteca", "Mapa", "Perguntar", "Ferramentas")

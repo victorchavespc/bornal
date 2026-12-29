@@ -112,31 +112,35 @@ internal class RoupaDaPagina(private val contexto: Context) {
     private companion object {
         const val ANDROID = "http://schemas.android.com/apk/res/android"
 
-        /** Medidas em rem e em em: a página cresce junto com a letra que a pessoa escolheu no navegador. */
+        /**
+         * Medidas em rem e em em: a página cresce junto com a letra que a pessoa escolheu no navegador.
+         * Quem visita o Farol pode ter um navegador de 2019, o de fábrica do Android 10: medida que ele não conhece vem depois de outra que ele entende,
+         * e o espaço entre ícone e texto é margem, porque `gap` ali só vale nas grades.
+         */
         const val FOLHA = """
             @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
             *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-            body{margin:0;background:var(--fundo);color:var(--letra);font:1.0625rem/1.5 Texto,system-ui,sans-serif;overflow-wrap:anywhere}
+            body{margin:0;background:var(--fundo);color:var(--letra);font:1.0625rem/1.5 Texto,system-ui,sans-serif;overflow-wrap:break-word;overflow-wrap:anywhere}
             main{max-width:42rem;margin:auto;padding:14px 16px 56px}
-            h1,h2,b,.resumo{text-wrap:balance}h1{font:800 min(2.3rem,10.5vw)/1.06 Cartaz,system-ui,sans-serif;margin:16px 4px 14px}
+            h1,h2,b,.resumo{text-wrap:balance}h1{font:800 2.3rem/1.06 Cartaz,system-ui,sans-serif;font-size:min(2.3rem,10.5vw);margin:16px 4px 14px}
             h2{font:700 1.3rem/1.25 Titulo,system-ui,sans-serif;margin:30px 4px 10px}p{margin:0 4px 12px}a{color:var(--marca)}svg{display:block;flex:none;fill:currentColor}
-            .ceu{position:relative;overflow:hidden;height:clamp(172px,44vw,236px)}.ceu svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
-            .ceu h1{position:relative;max-width:42rem;margin:auto;padding:18px 20px;font-size:min(2.9rem,13vw)}
-            .voltar{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px 8px 14px;border-radius:32px;background:var(--campo);color:var(--letra);font-weight:600;line-height:1.2;text-decoration:none}.voltar svg{width:1.4em;height:1.4em}
-            .busca{display:flex;align-items:center;gap:10px;background:var(--campo);border-radius:32px;padding:6px 6px 6px 18px;margin:0 0 14px}.busca svg{width:1.4em;height:1.4em;color:var(--marca)}
-            .busca input{flex:1;min-width:0;min-height:48px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit}.busca input:placeholder-shown{text-overflow:ellipsis}::placeholder{color:var(--fraca);opacity:1}.busca:focus-within{outline:3px solid var(--marca)}.busca button{width:auto;min-height:48px;border-radius:26px}
-            .botao,button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:10px 22px;border:0;border-radius:20px;background:var(--marca);color:var(--na-marca);font:600 1.0625rem/1.25 Texto,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
-            .botao{margin:0 0 14px}.botao svg{width:1.5em;height:1.5em}.socorro{background:var(--socorro);color:var(--no-socorro)}
-            .folheto{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:10rem;padding:16px 12px 12px 18px;border-radius:26px;background:var(--papel);color:var(--letra);text-decoration:none}
+            .ceu{position:relative;overflow:hidden;height:172px;height:clamp(172px,44vw,236px)}.ceu svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+            .ceu h1{position:relative;max-width:42rem;margin:auto;padding:18px 20px;font-size:2.9rem;font-size:min(2.9rem,13vw)}
+            .voltar{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px 8px 14px;border-radius:32px;background:var(--campo);color:var(--letra);font-weight:600;line-height:1.2;text-decoration:none}.voltar svg{width:1.4em;height:1.4em;margin-right:8px}
+            .busca{display:flex;align-items:center;background:var(--campo);border-radius:32px;padding:6px 6px 6px 18px;margin:0 0 14px}.busca svg{width:1.4em;height:1.4em;color:var(--marca)}
+            .busca input{flex:1;min-width:0;min-height:48px;margin:0 10px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit}.busca input:placeholder-shown{text-overflow:ellipsis}::placeholder{color:var(--fraca);opacity:1}.busca:focus-within{outline:3px solid var(--marca)}.busca button{width:auto;min-height:48px;border-radius:26px}
+            .botao,button{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:10px 22px;border:0;border-radius:20px;background:var(--marca);color:var(--na-marca);font:600 1.0625rem/1.25 Texto,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+            .botao{margin:0 0 14px}.botao svg{width:1.5em;height:1.5em;margin-right:10px}.socorro{background:var(--socorro);color:var(--no-socorro)}
+            .folheto{display:flex;flex-direction:column;justify-content:space-between;min-height:10rem;padding:16px 12px 12px 18px;border-radius:26px;background:var(--papel);color:var(--letra);text-decoration:none}
             .folheto b{display:block;font:700 1.25rem/1.2 Titulo,system-ui,sans-serif}.folheto small{display:block;margin-top:2px;color:var(--tinta);font-size:.95rem;font-weight:600;line-height:1.35}
-            .folheto svg{width:76px;height:76px;align-self:flex-end;color:var(--tinta)}
-            .largo,.capa{flex-direction:row;align-items:center;min-height:0;margin:0 0 10px;padding-left:20px}.largo>span,.capa>div{flex:1;min-width:0}.largo svg{width:88px;height:88px;align-self:center}
-            .capa{border-radius:32px;margin:14px 0 14px;padding:18px 16px 18px 20px}.capa h1{margin:0}.capa p{margin:6px 0 0;color:var(--tinta);font-weight:600;line-height:1.35}.capa svg{width:108px;height:108px;align-self:center}
-            .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:10px}
-            .lista{display:grid;gap:3px;margin:0 0 14px}.linha{display:flex;align-items:center;gap:14px;min-height:64px;padding:11px 20px 11px 18px;border-radius:6px;background:var(--cartao);color:var(--letra);text-decoration:none}
+            .folheto svg{width:76px;height:76px;margin-top:8px;align-self:flex-end;color:var(--tinta)}
+            .largo,.capa{flex-direction:row;align-items:center;min-height:0;margin:0 0 10px;padding-left:20px}.largo>span,.capa>div{flex:1;min-width:0}.largo svg{width:88px;height:88px;margin:0 0 0 8px;align-self:center}
+            .capa{border-radius:32px;margin:14px 0 14px;padding:18px 16px 18px 20px}.capa h1{margin:0}.capa p{margin:6px 0 0;color:var(--tinta);font-weight:600;line-height:1.35}.capa svg{width:108px;height:108px;margin:0 0 0 8px;align-self:center}
+            .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:10px}
+            .lista{display:grid;gap:3px;margin:0 0 14px}.linha{display:flex;align-items:center;min-height:64px;padding:11px 20px 11px 18px;border-radius:6px;background:var(--cartao);color:var(--letra);text-decoration:none}
             .linha:first-child{border-top-left-radius:26px;border-top-right-radius:26px}.linha:last-child{border-bottom-left-radius:26px;border-bottom-right-radius:26px}
             .linha>span{flex:1;min-width:0}.linha b{display:block;font-weight:600;line-height:1.3}.linha small{display:block;color:var(--fraca);font-size:.95rem;line-height:1.4}
-            .linha::after{content:'';flex:none;width:9px;height:9px;border:solid var(--traco);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
+            .linha>*+*,.linha::after{margin-left:14px}.linha::after{content:'';flex:none;width:9px;height:9px;border:solid var(--traco);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg)}
             .resumo{color:var(--marca);font:700 1.3rem/1.3 Titulo,system-ui,sans-serif}.nota{color:var(--fraca);font-size:.95rem}
             ol,ul{list-style:none;margin:0 4px;padding:0}li{position:relative;margin:0 0 14px}ol{counter-reset:passo}ol li{counter-increment:passo;min-height:2.1em;padding:.25em 0 0 3em}
             ol li::before{content:counter(passo);position:absolute;left:0;top:0;width:2.1em;height:2.1em;border-radius:.6em;background:var(--selo);color:var(--no-selo);font-weight:600;text-align:center;line-height:2.1em}

@@ -6,6 +6,7 @@ import android.webkit.WebResourceResponse
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
+import androidx.webkit.WebViewCompat
 import io.github.victorchavespc.bornal.R
 
 /** As letras do app, para as páginas que pedem pelo nome do arquivo: as dos livros e as do Farol. */
@@ -32,7 +33,11 @@ internal object RoupaDoLivro {
     /** Endereço das letras dentro do livro. Nome que nenhum livro usa. */
     const val PASTA = ".bornal/"
 
-    fun estilo(paleta: Paleta): String = buildString {
+    /** O navegador embutido se atualiza pela loja. No celular que ficou anos na gaveta ele é o de fábrica: no Android 10, de 2019. */
+    fun navegadorAntigo(contexto: Context): Boolean = (WebViewCompat.getCurrentWebViewPackage(contexto)?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0) < PRIMEIRO_COM_HAS
+
+    /** [antigo]: a mesma roupa, só com o que todo navegador entende. Para ele, uma palavra desconhecida anula a regra inteira. */
+    fun estilo(paleta: Paleta, antigo: Boolean = false): String = buildString {
         // A luz vermelha é um filtro do app por cima da página pronta: por baixo dele, a página é a escura.
         val cores = (if (paleta == Paleta.LUZ_VERMELHA) Paleta.ESCURA else paleta).esquema
         val escuro = cores.background.luminance() < 0.5f
@@ -44,10 +49,31 @@ internal object RoupaDoLivro {
             append(":root{--b-papel:${background.naPagina()};--b-tinta:${onBackground.naPagina()};--b-fraca:${onSurfaceVariant.naPagina()};--b-cartao:${surfaceContainer.naPagina()};")
             append("--b-campo:${surfaceContainerHigh.naPagina()};--b-traco:${outlineVariant.naPagina()};--b-marca:${primary.naPagina()}}")
         }
-        append(WIKI)
-        if (escuro) append(NOITE)
+        append(if (antigo) semNovidades(WIKI) + WIKI_ANTIGA else WIKI)
+        if (escuro) append(if (antigo) "html{background:${cores.background.css()}!important}" + semNovidades(NOITE_ANTIGA) else NOITE)
         append("</style>")
     }.replace(Regex("\n\\s*"), "")
+
+    /** Abre cada `:is(a,b)` em duas regras e deixa de fora a escolha que pede `:has()` ou um `:not()` com mais de uma peça. */
+    private fun semNovidades(folha: String): String = Regex("([^{}]+)(\\{[^}]*\\})").findAll(folha).joinToString("") { regra ->
+        val escolhas = separar(regra.groupValues[1].trim()).flatMap(::abrirEscolhas).filterNot { ":has(" in it || Regex(":not\\([^)]*[ ,]").containsMatchIn(it) }
+        if (escolhas.isEmpty()) "" else escolhas.joinToString(",") + regra.groupValues[2]
+    }
+
+    private fun abrirEscolhas(escolha: String): List<String> {
+        val comeco = escolha.indexOf(":is(")
+        if (comeco < 0) return listOf(escolha)
+        var abertos = 0
+        val fim = (comeco + 3 until escolha.length).first { i -> when (escolha[i]) { '(' -> abertos++; ')' -> abertos-- }; abertos == 0 }
+        return separar(escolha.substring(comeco + 4, fim)).flatMap { abrirEscolhas(escolha.take(comeco) + it + escolha.substring(fim + 1)) }
+    }
+
+    /** Pelas vírgulas de fora dos parênteses. */
+    private fun separar(lista: String): List<String> {
+        var abertos = 0
+        val cortes = lista.indices.filter { i -> when (lista[i]) { '(' -> abertos++; ')' -> abertos-- }; lista[i] == ',' && abertos == 0 }
+        return (listOf(-1) + cortes).zip(cortes + lista.length) { de, ate -> lista.substring(de + 1, ate).trim() }
+    }
 
     /** Nulo quando o pedido não é de uma letra do app. */
     @SuppressLint("ResourceType") // Letra é um arquivo como outro qualquer, mas a anotação do Android só espera "raw".
@@ -56,10 +82,19 @@ internal object RoupaDoLivro {
         return WebResourceResponse("font/ttf", null, contexto.resources.openRawResource(arquivo))
     }
 
+    /** O Chromium em que chegou o `:has()`, a mais nova das escolhas usadas aqui. */
+    private const val PRIMEIRO_COM_HAS = 105
+
     /** Figura de fundo transparente e traço preto, como fórmula química, sumiria no escuro: ganha um papel por trás. */
     private const val NOITE = """
         html{filter:invert(1) hue-rotate(180deg);background:#fff}
         img,video,svg image,.mwe-math-element{filter:invert(1) hue-rotate(180deg)}
+        body.mediawiki :is(figure,.infobox,.thumb,.gallerybox) img{background:#ece5d4}
+    """
+
+    /** Antes, o filtro da raiz não alcançava o papel atrás da página: em volta do texto, a noite ficava branca. Aqui só o corpo é trocado, e a raiz já nasce escura. */
+    private const val NOITE_ANTIGA = """
+        body,img,video,svg image,.mwe-math-element{filter:invert(1) hue-rotate(180deg)}
         body.mediawiki :is(figure,.infobox,.thumb,.gallerybox) img{background:#ece5d4}
     """
 
@@ -104,7 +139,7 @@ internal object RoupaDoLivro {
         body.mediawiki .mw-parser-output .thumb .thumbcaption{padding:8px 4px 0;color:var(--b-fraca);font-size:.92rem;line-height:1.4}
         body.mediawiki .mw-parser-output table{max-width:100%}
         body.mediawiki .mw-parser-output .infobox{float:none;box-sizing:border-box;width:100%!important;margin:0 0 20px!important;padding:12px;border:0;border-radius:24px;background:var(--b-cartao);color:inherit;font-size:.95rem;line-height:1.45}
-        body.mediawiki .mw-parser-output .infobox table{max-width:100%;margin-inline:0!important}
+        body.mediawiki .mw-parser-output .infobox table{max-width:100%;margin-left:0!important;margin-right:0!important}
         body.mediawiki .mw-parser-output .wikitable{display:block;width:fit-content;overflow-x:auto;border:0;border-radius:18px;background:var(--b-cartao);font-size:.9rem;line-height:1.4}
         body.mediawiki .mw-parser-output .wikitable :is(td,th){padding:.45em .6em;border-color:var(--b-traco)}
         body.mediawiki .mw-parser-output .ambox{box-sizing:border-box;width:100%!important;margin:0 0 16px!important;border-width:0 0 0 6px;border-radius:14px;background:var(--b-cartao);font-size:.95rem;line-height:1.45}
@@ -114,5 +149,14 @@ internal object RoupaDoLivro {
         body.mediawiki .mw-parser-output .navbox th{margin:.7em 0 .15em;font-weight:700}
         body.mediawiki .catlinks{margin:20px 0 0;padding:12px 16px;border:0;border-radius:18px;background:var(--b-cartao);font-size:.95rem;line-height:1.5}
         body.mediawiki .zim-footer{margin-top:28px;padding:16px 0 0;border-top:2px dashed var(--b-traco);color:var(--b-fraca);font-size:.92rem}
+    """
+
+    /** O que as regras de fora faziam, sem olhar o que há dentro da página: a folga é sempre do corpo, e as molduras de dentro ficam sem a delas. */
+    private const val WIKI_ANTIGA = """
+        body.mediawiki{padding:4px 16px 72px}
+        body.mediawiki .mw-page-container{padding:0}
+        body.mediawiki #content{margin:0;padding:0!important}
+        body.mediawiki .mw-parser-output img:not([class*=mwe-math]){max-width:100%;height:auto}
+        body.mediawiki .mw-parser-output table img{max-width:none}
     """
 }

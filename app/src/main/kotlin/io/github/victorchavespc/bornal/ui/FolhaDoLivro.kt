@@ -93,11 +93,11 @@ internal class CapaDoLivro(val folha: FolhaDoLivro) : FrameLayout(folha.context)
  * O item é um traço porque parágrafo vazio nem entra na lista.
  */
 internal object FimDaPagina {
-    /** O nome que o Android dá a esse tipo de grupo. Página de livro quase nenhuma tem um. */
-    const val GRUPO = "android.widget.RadioGroup"
+    /** O nome que o Android dá a esse tipo de grupo, igual no navegador de 2019 e no de hoje. Página de livro quase nenhuma tem um. */
+    const val GRUPO = "android.widget.TabWidget"
     const val VIDA = 10_000L
     const val CODIGO = "<style>@keyframes bornal-fim{0%,to{visibility:visible}}@keyframes bornal-pisca{0%{visibility:visible}50%{visibility:hidden}}" +
         "#bornal-fim{position:absolute;top:0;left:0;opacity:0;pointer-events:none;visibility:hidden;animation:bornal-fim ${VIDA}ms!important}" +
         "#bornal-fim>hr{margin:0;border:0;visibility:hidden;animation:bornal-pisca .5s step-end 20!important}</style>" +
-        """<div role="radiogroup" id="bornal-fim"><hr></div>"""
+        """<div role="tablist" id="bornal-fim"><hr></div>"""
 }

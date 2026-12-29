@@ -46,6 +46,27 @@ class RoupaDoLivroTest {
         assertFalse("\n" in estilo); assertFalse("$" in estilo)
     }
 
+    /** O navegador embutido de fábrica do Android 10 é de 2019: palavra que ele não conhece anula a regra inteira. */
+    @Test fun oNavegadorAntigoSoRecebeOQueEntende() {
+        for (paleta in listOf(Paleta.CLARA, Paleta.SOL, Paleta.ESCURA)) {
+            val nova = RoupaDoLivro.estilo(paleta); val antiga = RoupaDoLivro.estilo(paleta, antigo = true)
+            for (novidade in listOf(":is(", ":has(")) assertTrue(novidade in nova)
+            val escolhas = Regex("([^{}]+)\\{").findAll(antiga).joinToString("\n") { it.groupValues[1] }
+            for (novidade in listOf(":is(", ":has(", ":where(")) assertFalse(novidade, novidade in escolhas)
+            Regex(":not\\([^)]*\\)").findAll(escolhas).forEach { assertFalse(it.value, it.value.contains(',') || it.value.contains(' ')) }
+            assertEquals(antiga.count { it == '{' }, antiga.count { it == '}' }); assertEquals(antiga.count { it == '(' }, antiga.count { it == ')' })
+            assertFalse("escolha vazia", Regex(",\\s*[,{]|\\}\\s*[,{]").containsMatchIn(antiga))
+            // Cada título ganha a sua regra, e a folga em volta da página não depende do que há dentro dela.
+            for (titulo in listOf("h1.firstHeading", "#titleHeading", ".mw-parser-output h2", ".mw-parser-output h6")) assertTrue(titulo, "body.mediawiki $titulo" in escolhas)
+            assertTrue("body.mediawiki{padding:4px 16px 72px}" in antiga)
+        }
+        // À noite, quem troca de cor é o corpo: na raiz, o papel em volta dele ficaria branco.
+        val noite = RoupaDoLivro.estilo(Paleta.ESCURA, antigo = true)
+        assertTrue("html{background:#000000!important}" in noite && "body,img,video" in noite && "html{filter" !in noite)
+        // Sem saber qual é o navegador, vale a roupa que serve em todos.
+        assertTrue(RoupaDoLivro.navegadorAntigo(ApplicationProvider.getApplicationContext()))
+    }
+
     @Test fun soAsLetrasDoAppSaemPeloLivro() {
         val contexto = ApplicationProvider.getApplicationContext<android.content.Context>()
         // Toda letra que a folha pede existe, e nada além delas é entregue.

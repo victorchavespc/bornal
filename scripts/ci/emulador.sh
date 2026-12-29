@@ -331,7 +331,8 @@ acordar() {
   adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
 }
 apagada() { if adb shell dumpsys power | grep 'mWakefulness=Awake' >/dev/null; then falha "$1"; fi; }
-recebidas() { adb logcat -d -s BornalAtualiza | grep -c "Assinatura ou versão não confere" || true; }
+# Se a versão publicada não serve neste Android, o certo é recusá-la sem baixar.
+recebidas() { adb logcat -d -s BornalAtualiza | grep -c "$([ -n "$MINIMO" ] && [ "$MINIMO" -gt "$API" ] && echo "A versão nova precisa de um Android mais recente" || echo "Assinatura ou versão não confere")" || true; }
 chegou() { adb shell "ls $PASTA/$1" >/dev/null 2>&1; }
 adormecer() { if sono_profundo; then adb shell dumpsys battery unplug; adb shell dumpsys deviceidle force-idle deep; fi; }
 # No sono profundo o Android procura redes uma vez só, e às vezes o Wi-Fi do emulador ainda não está no ar.
@@ -521,12 +522,13 @@ sozinho() {
   else
     testar ConfirmaAtualizacao
   fi
+  jeito="$([ "$API" -ge 31 ] && echo sozinho || echo "com um toque")"
   inicio=$SECONDS
   until [ "$(versao)" = 1001 ]; do
     [ $((SECONDS - inicio)) -lt 300 ] || { adb logcat -d -s BornalAtualiza; falha "O app não se atualizou sozinho em 5 minutos"; }
     sleep 3
   done
-  echo "passou: atualizou sozinho em $((SECONDS - inicio)) segundos"
+  echo "passou: atualizou $jeito em $((SECONDS - inicio)) segundos"
   sleep 5
   conferir_depois
 }

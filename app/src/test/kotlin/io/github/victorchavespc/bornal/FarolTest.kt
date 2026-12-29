@@ -113,6 +113,11 @@ class FarolTest {
         pegar("/guia/${rcp.id}").second.let { pagina -> figuras.forEach { assertTrue(it.nome, "<div class='quadro barro' role='img' aria-label='${it.descricao.html()}'><svg" in pagina) } }
         // O cartão do início e a capa do assunto têm o mesmo nome: é o que faz um crescer até virar o outro.
         val inicio = pegar("/").second
+        // Num navegador de 2019, medida desconhecida anula só a linha dela: antes vem uma que ele entende. E "gap" ali só vale nas grades.
+        for (regra in Regex("\\{[^{}]*\\}").findAll(inicio.substringAfter("<style>").substringBefore("</style>")).map { it.value }) {
+            if ("gap:" in regra) assertTrue(regra, "display:grid" in regra)
+            for (medida in Regex("[{;]([a-z-]+):[^;}]*(?<![a-z])(?:min|max|clamp)\\(").findAll(regra).map { it.groupValues[1] }) assertEquals(regra, 2, Regex("[{;](?:$medida|${medida.substringBefore('-')}):").findAll(regra).count())
+        }
         Tema.entries.forEach { tema -> "view-transition-name:${tema.pasta}'".let { nome -> assertEquals(1, inicio.split(nome).size - 1); assertTrue(nome in pegar("/tema/${tema.pasta}").second) } }
         for (letra in Regex("url\\((/letras/[^)]+)\\)").findAll(inicio).map { it.groupValues[1] }.toList().also { assertEquals(3, it.size) }) (URI("$raiz$letra").toURL().openConnection() as HttpURLConnection).run {
             assertEquals("font/ttf", contentType); assertTrue("immutable" in getHeaderField("Cache-Control"))

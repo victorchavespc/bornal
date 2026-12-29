@@ -45,6 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
@@ -104,7 +105,9 @@ fun TelaLeitor(
     BackHandler(enabled = procurando) { fecharBusca() }
     val vermelha = LocalLuzVermelha.current
     val paleta = LocalPaleta.current
-    val roupa = remember(paleta) { RoupaDoLivro.estilo(paleta) }
+    val contexto = LocalContext.current
+    val antigo = remember { RoupaDoLivro.navegadorAntigo(contexto) }
+    val roupa = remember(paleta) { RoupaDoLivro.estilo(paleta, antigo) }
     val roupaDeAgora by rememberUpdatedState(roupa)
     val fundo = MaterialTheme.colorScheme.background.toArgb()
 

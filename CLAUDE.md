@@ -34,7 +34,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 
 ## Técnica
 - Versões fixas em `gradle/libs.versions.toml`. minSdk 29 (Android 10), targetSdk 37, compileSdk 37.2. Só 64 bits.
-- O que o Android antigo não tem se confere por código (`Build.VERSION.SDK_INT`) e some da tela, sem quebrar o resto. O lint cobra no `app`; no `nucleo` e no `roteador`, quem cobra é `scripts/ci/android_minimo.py`, chamado por `verificar.sh`.
+- O que o Android antigo não tem se confere por código (`Build.VERSION.SDK_INT`) e some da tela, sem quebrar o resto. O lint cobra no `app`; no `nucleo`, no `roteador` e no `aparelho`, quem cobra é `scripts/ci/android_minimo.py`, chamado por `verificar.sh`. Ele não entende o `if`: o que é protegido vai num objeto `Desde31` (o número é o API), e só ali passa.
 - `scripts/ambiente.sh` prepara qualquer sessão (SDK do Android e JDK 21).
 - O espelho `https://maven-central.storage-download.googleapis.com/maven2/` vem antes do Maven Central, que devolve 404 e 429 falsos na nuvem.
 - Os arquivos de `.github/workflows` são mínimos e só chamam `scripts/ci/*`. Mude os scripts, não os workflows.

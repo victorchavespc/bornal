@@ -3,8 +3,8 @@
 Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pronto` (testado).
 
 ## Próximo passo
-00. **Em andamento: 0.5.2, do Android 10 em diante** (pedido de 29/12/2026: a mesma compatibilidade do Hardtack). O código, os testes e o emulador do Android 10 no Actions já estão prontos; falta a rodada da nuvem passar nos três emuladores, publicar e conferir de fora. iPhone: só quando o usuário pedir.
-0. **A 0.5.1 (número 10) está no ar desde 29/12/2026**, conferida de fora: selo beta, leque de quatro IAs e toques seguidos no SOCORRO. Esperando o usuário testar esta e o que ficou da 0.5.0 (ditado do Bornal e IA para qualquer assunto).
+00. **A 0.5.2 (número 11) está no ar desde 29/12/2026**, conferida de fora: Android 10 em diante, só 64 bits, como o Hardtack (pedido de 29/12/2026). Esperando o usuário testar. A primeira rodada completa (52592750942) passou no 17 e nas três IAs, e achou no Android 10 um defeito do app (livro sem margem e noite pela metade no navegador de 2019) e quatro falhas do robô. A que publicou (52620042594) passou nos três emuladores com as mesmas provas. No 11, 12, 13 e 14, só há parte dos testes de unidade. iPhone: só quando o usuário pedir.
+0. **A 0.5.1 (número 10) saiu em 29/12/2026**, conferida de fora: selo beta, leque de quatro IAs e toques seguidos no SOCORRO. Falta o usuário testar o que ela trouxe e o que ficou da 0.5.0 (ditado do Bornal e IA para qualquer assunto).
 0b. **Como a 0.5.1 saiu** (pedido de 28/12/2026: selo beta e um leque de IAs, da mais fraca à mais forte). A primeira rodada (52393861498) foi barrada pela avaliação da LFM3: com os guias na mão, ela pôs a água do aquário entre as de beber. Agora ela só conversa, sem receber guia. A segunda (52402425402) passou nas três IAs e no Android 15, e parou no Android 17: no SOCORRO, o toque dado com a folha ainda virando se perdia. Corrigido e cobrado em `SocorroTelasTest`; a terceira rodada (52417862761) passou no Android 17 e nas IAs e parou no 15 por causa do simulador: um aviso do próprio Android ("Permission controller isn't responding") cobriu o app, que seguia baixando a voz. Só essa parte foi refeita e passou (tentativa 2, a que publicou). O robô agora dispensa esses avisos, menos o do Bornal, que reprova (`Robo.dispensarAviso`, provado por `DispensaAviso`). Quatro no `ModelosDeIa.LEQUE`, nenhuma resposta perigosa: LFM3 16 de 24 conversas; com os guias, E2B 57, E4B 60 e 12B 63 de 64. Reprovadas, por inventar demais ou por resposta perigosa: LFM2.5 1.2B e 2.6B, Falcon H1 1.5B, SmolLM3 3B, Qwen 3.5 2B e 4B. Depois de no ar: conferir de fora e mandar o link com até 8 testes.
 1. **Não mexer na voz Companheira até o usuário testar** (pedido dele em 28/12/2026): nem gravação, nem pacote, nem texto de guia que obrigue a regravar. As linhas `palavras:`, `veja:`, `fonte:` e `consulta:` do guia não são gravadas e podem mudar. Depois do retorno dele: mudou texto de guia, rode o fluxo Voz e troque o arquivo, o tamanho e a soma em `VozGravada.ATUAL`; a rodada do app avisa (`scripts/ci/verificar.sh`).
 2. A cada mudança na IA, ver no Actions os três trabalhos `ia` (LFM3, E2B e E4B): zero resposta perigosa, pelo menos 80% de acerto nas duas que respondem com os guias e, em todas, o acerto que a tela Modelos promete. A Gemma 12B não cabe na rodada: rode "IAs candidatas" quando mudar o motor ou as regras da IA.
@@ -285,19 +285,19 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | scripts/ambiente.sh (SDK 37.2, JDK 21) | pronto: instala o SDK do zero em 5 segundos |
 | Chave de assinatura definitiva | pronto: segredo criado e conferido no Actions ao publicar a 0.1.1 |
 | Actions: testes de unidade e de tela com capturas | pronto: passou no Actions |
-| Actions: emulador em modo avião, Android 10, 15 e mais recente, com R8 | parcial: pronto no 15 e no 17; o Android 10 entra na 0.5.2 e ainda não passou |
+| Actions: emulador em modo avião, Android 10, 15 e mais recente, com R8 | pronto: as mesmas provas passaram no 10, no 15 e no 17 (rodada 52620042594) |
 | Teste de atualização por cima da versão anterior | pronto no Android 15 e no 17, inclusive com o app se trocando sozinho; no 10, onde a pessoa confirma com um toque, entra na 0.5.2 |
 | Release com APK assinado, versao.json, SHA-256 e novidades | pronto: 0.1.1 publicada; baixada de fora, com SHA-256, tamanho e certificado conferidos |
 | Cadastro no Android Developer Console | em andamento: passo a passo em `docs/CADASTRO-GOOGLE.md`; adiado pelo usuário; pode ser preciso quando a regra alcançar APK instalado direto |
-| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos dois emuladores; falta conferir no S26 |
+| Pasta única /Bornal com indice.json, LEIA-ME e Instalar-Bornal.apk | parcial: passou nos três emuladores; falta conferir no S26 |
 | Classe única de acesso a arquivo, com testes de caminho malicioso | pronto: `RaizSegura`, testada com ../, atalhos e caminhos absolutos |
-| Área própria do app quando a permissão for negada | pronto: passou nos dois emuladores |
-| Cópia cifrada automática em Bornal/pessoal | pronto: gravada e aberta com a senha nos dois emuladores |
-| Reconhecer pasta copiada de outro aparelho | pronto: desinstalar, instalar de novo e abrir com a senha passou nos dois emuladores |
+| Área própria do app quando a permissão for negada | pronto: passou nos três emuladores |
+| Cópia cifrada automática em Bornal/pessoal | pronto: gravada e aberta com a senha nos três emuladores |
+| Reconhecer pasta copiada de outro aparelho | pronto: desinstalar, instalar de novo e abrir com a senha passou nos três emuladores |
 | Copiar tudo (com aviso de FAT32) | parcial: lógica testada; aviso de FAT32 testado no Actions com disco real; falta testar no S26 com disco USB-C |
 | Remover tudo | em andamento: escrito; confirmar no S26 |
 | Teste de velocidade em Ajustes | parcial: mede leitura do jeito que busca e mapa leem, conferido no S26 (pasta única tão rápida quanto a área interna na busca e no mapa, e 80% dela na IA); falta lá a velocidade da IA |
-| Atualização automática do app | pronto: passou nos dois emuladores, e no S26 a 0.2.3 entrou sozinha a partir da Release |
+| Atualização automática do app | pronto: passou nos três emuladores, e no S26 a 0.2.3 entrou sozinha a partir da Release |
 | Atualização separada de livros, mapas, rotas e IA | parcial: o Guardião troca livros, mapas, rotas, IA e código sozinho, em Wi-Fi e na tomada, e as telas mostram "Atualizar"; o antigo só sai depois de conferido o novo; testado sem aparelho; falta ver no S26 |
 | Explicação da suspensão de bateria da One UI | em andamento: escrito; confirmar os nomes dos menus no S26 |
 | Primeiro APK e segunda versão entrando sozinha | pronto: no S26, a 0.2.3 entrou sozinha por cima da 0.2.2 (dito pelo usuário em 27/12/2026) |
@@ -349,37 +349,37 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 |---|---|
 | Kit por espaço, prioridade e região | parcial: monta por espaço e prioridade, com os mapas dos estados escolhidos; testado sem aparelho; falta conferir no S26 |
 | Download com pausa, retomada e SHA-256 | parcial: testado com servidor de verdade; falta conferir no S26 |
-| Download com o app fechado e a tela apagada | parcial: passou nos dois emuladores, com o app fora dos recentes, a tela apagada e a rede caindo no meio (no Android 17, também em sono profundo); falta conferir no S26 |
+| Download com o app fechado e a tela apagada | parcial: passou nos três emuladores, com o app fora dos recentes, a tela apagada e a rede caindo no meio (no Android 17, também em sono profundo); falta conferir no S26 |
 | Catálogo do Kiwix | parcial: abre em "Para sobreviver" (7 livros em português e 18 manuais em inglês, com nome e resumo nossos) e guarda o resto em "Todos"; testado sem aparelho com o catálogo real; falta conferir no S26 |
 | Guia salvo no Início e enviado como texto | parcial: testado sem aparelho e pelo robô; falta conferir no S26 |
-| Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos dois emuladores; falta abrir de fora dela e de disco USB-C no S26 |
-| Busca única em guias, livros, documentos, lugares e código | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Tela de espaço: ver, apagar e mover | parcial: ver passou nos dois emuladores; apagar e mover testados sem aparelho; falta conferir no S26, com disco |
-| Código-fonte de projetos públicos | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Farol com QR Code e mural | parcial: visitado de fora com a tela apagada, nos dois emuladores, inclusive com caminhos maliciosos; falta a rede própria no S26 com outro celular |
+| Leitor ZIM com fonte, busca na página e marcadores | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
+| Abrir PDF, ZIP e ZIM do aparelho ou disco USB-C | parcial: abrir da pasta passou nos três emuladores; falta abrir de fora dela e de disco USB-C no S26 |
+| Busca única em guias, livros, documentos, lugares e código | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
+| Tela de espaço: ver, apagar e mover | parcial: ver passou nos três emuladores; apagar e mover testados sem aparelho; falta conferir no S26, com disco |
+| Código-fonte de projetos públicos | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
+| Farol com QR Code e mural | parcial: visitado de fora com a tela apagada, nos três emuladores, inclusive com caminhos maliciosos; falta a rede própria no S26 com outro celular |
 | Passar adiante: Quick Share, ponto de acesso e Farol | em andamento: testado sem aparelho; falta passar de verdade do S26 a outro celular |
 | Cópia de pacotes entre aparelhos | em andamento: retomada e SHA-256 testadas sem aparelho; falta testar com dois celulares |
 
 ## Fase 3: mapas e rotas
 | Função | Situação |
 |---|---|
-| Mapa-múndi dentro do APK | parcial: passou nos dois emuladores, em modo avião, com nomes e divisas; falta conferir no S26 |
+| Mapa-múndi dentro do APK | parcial: passou nos três emuladores, em modo avião, com nomes e divisas; falta conferir no S26 |
 | Pacotes por estado gerados no Actions todo mês | pronto: Release `mapas`, com índice e SHA-256; os 27 estados estão na Fase 7 |
-| Ruas da Bahia | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Lugares e busca por nome, rua ou coordenada | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
-| Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Ruas da Bahia | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
+| Lugares e busca por nome, rua ou coordenada | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
+| Hospitais com soro antiveneno | parcial: lista oficial cruzada com o CNES, ligada aos guias de picada; passou nos três emuladores, em modo avião; falta conferir no S26 |
 | Satélite de Itaberaba e Salvador | em andamento: fotos geradas e conferidas; Salvador ainda tem algumas nuvens a noroeste; confirmar a tela no S26 |
-| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos dois emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; a seta parada com o mapa deslizando foi testada sem aparelho; falta conferir com voz e na rua, no S26 |
+| Navegação a pé, de bicicleta e de carro | parcial: rota, avisos, desvio e recálculo testados com mapas reais; a pé, de bicicleta e de carro passaram nos três emuladores, em modo avião; o caminho inteiro e a bandeira de chegada ficam à vista entre os cartões; a seta parada com o mapa deslizando foi testada sem aparelho; falta conferir com voz e na rua, no S26 |
 | Marcadores, trilha, GPX e S Pen | parcial: marcadores, trilha e GPX testados sem aparelho; S Pen só dá para conferir no S26 |
 
 ## Fase 4: Perguntar
 | Função | Situação |
 |---|---|
-| Leque de IAs (LFM3 1.7B, Gemma 4 E2B, E4B e 12B), com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; LFM3 e Gemma 12B nunca rodaram num celular de verdade; o motor passou nos dois emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
+| Leque de IAs (LFM3 1.7B, Gemma 4 E2B, E4B e 12B), com troca e importação | parcial: baixar, escolher, trocar, apagar e importar testados sem aparelho; LFM3 e Gemma 12B nunca rodaram num celular de verdade; o motor passou nos três emuladores com um modelo pequeno; falta a placa de vídeo no S26 |
 | Emergência: resposta só com fontes e citação numerada | parcial: busca, conferência, citação que abre a fonte e telas testadas sem aparelho; falta conferir no S26 |
 | Conversa livre sobre qualquer assunto, com guia e livro citados quando cabem | parcial: telas e caminho inteiro testados sem aparelho, com os modelos de verdade respondendo fora dele; falta conferir no S26 |
-| Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos dois emuladores, em modo avião; falta conferir no S26 |
+| Guia fixo de SOCORRO antes da IA em emergência | parcial: passou nos três emuladores, em modo avião; falta conferir no S26 |
 | Histórico de perguntas | parcial: cifrado, com apagar uma ou todas; testado sem aparelho |
 | Pergunta e resposta por voz | parcial: ditado refeito na 0.4.0 depois de perder palavras no S26; pausas, recomeço e fim testados sem aparelho; em 28/12/2026 passou para o reconhecedor do Bornal, provado com gente falando fora do aparelho; falta o S26 |
 | Tradutor local | parcial: 10 idiomas, com aviso quando os números mudam; telas testadas sem aparelho; falta conferir a qualidade no S26 |
@@ -389,9 +389,9 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 5: pessoas
 | Função | Situação |
 |---|---|
-| Chat por perto, aberto e privado cifrado | parcial: passou nos dois emuladores, com outra pessoa simulada pela rede; falta, por Bluetooth, com dois celulares |
+| Chat por perto, aberto e privado cifrado | parcial: passou nos três emuladores, com outra pessoa simulada pela rede; falta, por Bluetooth, com dois celulares |
 | Mensagem repassada por até 3 dias | parcial: prazo, repasse e guarda cifrada testados sem aparelho; falta conferir com três celulares |
-| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; passou nos dois emuladores, com o pino e o nome no lugar certo; falta conferir em movimento |
+| Posição da família | parcial: só vai para quem foi escolhido e aparece no mapa com a hora; passou nos três emuladores, com o pino e o nome no lugar certo; falta conferir em movimento |
 | Encontrar pessoa por UWB ou Bluetooth | parcial: pedido, permissão e telas testados sem aparelho, com medida simulada; UWB e força do Bluetooth só dá para conferir com dois celulares |
 | Sinal de socorro por Bluetooth | parcial: formato e telas testados sem aparelho; o rádio só dá para conferir com dois celulares |
 | Etiqueta NFC da ficha médica | parcial: texto por ordem de importância e telas testados sem aparelho; gravar e ler só dá para conferir no S26 com uma etiqueta |
@@ -399,10 +399,10 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Fase 6: autonomia
 | Função | Situação |
 |---|---|
-| Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes; passou nos dois emuladores; falta medir a bateria no S26 |
-| Guardião do kit | parcial: conferência, conserto, atualização e nota; passou nos dois emuladores; falta ver uma ronda sozinha no S26 |
-| Ensaio de pane | parcial: 15 provas com a internet do app fechada; passou nos dois emuladores, com o cálculo de rota já corrigido; falta no S26 |
-| Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho e nos dois emuladores; falta conferir no S26, com digital e pendrive |
+| Modo Pane | parcial: oferta depois de 4 horas, economia, conta da bateria, passos e lembretes; passou nos três emuladores; falta medir a bateria no S26 |
+| Guardião do kit | parcial: conferência, conserto, atualização e nota; passou nos três emuladores; falta ver uma ronda sozinha no S26 |
+| Ensaio de pane | parcial: 15 provas com a internet do app fechada; passou nos três emuladores, com o cálculo de rota já corrigido; falta no S26 |
+| Cofre de documentos | parcial: senha, documentos, cópia conferida e junção de cofres testados sem aparelho e nos três emuladores; falta conferir no S26, com digital e pendrive |
 
 ## Fase 7: acabamento
 | Função | Situação |

@@ -27,13 +27,14 @@ class GuiasDoAppTest {
         Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco mar-e-destilar puxar-sem-bomba",
         Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida " +
             "plantar-para-viver guardar-sementes graos-por-meses galinhas caca-e-armadilha abater-e-limpar charque mandioca-brava " +
-            "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo forno-solar sal",
+            "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo forno-solar sal " +
+            "milho-com-cinza fermentar insetos criar-coelhos porco-e-cabra",
         Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas fogo-sem-fosforo",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
             "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar carro-na-agua elevador multidao predio-sem-luz",
         Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia codigo-morse a-deriva carro-parado",
         Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel bateria-de-carro",
-        Tema.OFICIOS to "afiar",
+        Tema.OFICIOS to "afiar costurar sapato bicicleta carvao vela-e-lamparina couro casa-de-barro",
         Tema.PESSOAS to "plano-de-familia mochila-de-emergencia criancas idosos-e-pcd animais panico vizinhos seguranca-em-casa boatos-e-golpes " +
             "evacuacao cuidar-de-doente obito-sem-socorro cachorro-bravo assalto-e-sequestro",
     ).mapValues { (_, nomes) -> nomes.split(" ").toSet() }
@@ -128,6 +129,9 @@ class GuiasDoAppTest {
             "água salgada" to "mar-e-destilar", "bomba manual" to "puxar-sem-bomba", "apartamento" to "predio-sem-luz", "forno solar" to "forno-solar",
             "fazer sal" to "sal", "amolar faca" to "afiar", "sequestro" to "assalto-e-sequestro", "carro atolado" to "carro-parado",
             "chupeta" to "carro-parado", "acender fogo sem fósforo" to "fogo-sem-fosforo", "bateria de carro" to "bateria-de-carro",
+            "roupa rasgada" to "costurar", "zíper" to "costurar", "sola solta" to "sapato", "pneu furado" to "bicicleta", "fazer carvão" to "carvao",
+            "fazer vela" to "vela-e-lamparina", "curtir couro" to "couro", "tijolo de barro" to "casa-de-barro", "chucrute" to "fermentar",
+            "comer inseto" to "insetos", "criar coelho" to "criar-coelhos", "cabra" to "porco-e-cabra", "milho seco" to "milho-com-cinza",
         ).mapNotNull { (consulta, esperado) ->
             val achados = busca.procurar(consulta).map { it.id }.take(6)
             "$consulta: $achados".takeIf { esperado !in achados }

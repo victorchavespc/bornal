@@ -67,6 +67,14 @@ class GuiaTest {
         assertEquals(listOf(false, false, true), guia.secoes.map { it.sozinho })
     }
 
+    /** O que nenhum órgão oficial confirma vai dito junto das fontes, e a voz e a busca não leem isso como passo. */
+    @Test fun praticaVaiJuntoDasFontes() {
+        val guia = ler(modelo.replace("ligar: 192", "ligar: 192\npratica: Prática difundida."))
+        assertEquals("Prática difundida.", guia.pratica); assertNull(ler(modelo).pratica)
+        assertTrue(guia.paraEnviar("Do Bornal").endsWith("\n\nPrática difundida.\nDo Bornal\nMinistério da Saúde: https://www.gov.br/saude"))
+        assertEquals(ler(modelo).textoCorrido(), guia.textoCorrido())
+    }
+
     @Test fun textoParaEnviarLevaTudoEAsFontes() {
         val texto = ler(modelo.replace("- Item.", "- Item.\n+ Vinte minutos.")).paraEnviar("Do Bornal")
         assertEquals("Título de prova\nResumo.\n\nFaça agora\n1. Primeiro.\n2. Segundo.\n\nNão faça\n- Item. Vinte minutos.\n\nSaiba mais\nTexto.\n\nDo Bornal\nMinistério da Saúde: https://www.gov.br/saude", texto)

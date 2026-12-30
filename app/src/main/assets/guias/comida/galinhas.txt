@@ -1,7 +1,7 @@
 titulo: Galinhas para ovo e carne
 resumo: Um galo, até 12 galinhas, cercado, água limpa e abrigo de noite. Carne e ovo sem geladeira.
 palavras: galo, ovo, pinto, choco, galinheiro, criação, caipira, frango, bicho
-veja: abater-e-limpar adubo-de-resto
+veja: abater-e-limpar adubo-de-resto criar-coelhos porco-e-cabra
 consulta: 2026-12-27
 fonte: Embrapa, Criação de galinhas caipiras | https://www.infoteca.cnptia.embrapa.br/bitstream/doc/126298/1/00081600.pdf
 ---

@@ -4,6 +4,7 @@ palavras: ligar gerador, usar gerador, gerador, gasolina, monóxido de carbono, 
 veja: monoxido-de-carbono combustivel energia-solar
 consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
+fonte: OSHA (Trabalho, EUA), Uso seguro de gerador | https://www.osha.gov/sites/default/files/publications/OSHA3286.pdf
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 ---
 # Faça assim
@@ -14,8 +15,10 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 5. Desligue e espere esfriar antes de pôr combustível.
 # Nunca
 - Dentro de casa, garagem, varanda fechada ou perto da janela do vizinho.
-- Na tomada da parede: ligue os aparelhos direto no gerador.
+- Na tomada da parede, com cabo de duas pontas macho: mata quem conserta a rede e quem encosta no cabo.
 - Com a mão molhada.
+- Para alimentar a casa toda, só com chave de transferência posta por eletricista: ela separa a casa da rua.
+- Deixe 1 metro livre em volta, também em cima, para o calor sair.
 # Combustível
 - Guarde em galão próprio, fora de casa, longe de chama e de crianças.
 # Fazer o combustível render

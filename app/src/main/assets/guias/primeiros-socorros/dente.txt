@@ -1,7 +1,7 @@
 titulo: Dente quebrado ou arrancado
 resumo: Segure pela coroa, não esfregue, recoloque ou guarde no leite, e corra para o dentista.
 palavras: dentista, dente caiu, boca, dor de dente, gengiva
-veja: antibiotico-sem-medico
+veja: antibiotico-sem-medico dor-de-dente
 consulta: 2026-12-30
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Dente quebrado ou arrancado | https://medlineplus.gov/ency/article/000058.htm

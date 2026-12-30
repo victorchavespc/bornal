@@ -1,0 +1,37 @@
+titulo: Couro: guardar, amaciar e fazer corda
+resumo: Raspe logo e seque à sombra. Pedra-ume e sal curtem pele pequena em 2 dias.
+palavras: couro, pele, curtir, curtume, pelego, pedra-ume, tira de couro, amarra, sola, tendão, couro cru
+veja: abater-e-limpar criar-coelhos nos-e-cordas sapato
+pratica: O couro de miolo e fumaça vem do relato de um criador. Os outros jeitos vêm de manuais da Embrapa, da Agromisa e do Exército dos EUA.
+consulta: 2026-12-30
+fonte: Agromisa, Criação de coelhos em quintais nos trópicos | https://cgspace.cgiar.org/server/api/core/bitstreams/fdf366d5-b2b2-44f8-8b3d-eb739ef9b962/content
+fonte: Embrapa, Curtimento de pele ovina | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/227192/1/it052000.pdf
+fonte: Embrapa, Conservação de peles de caprinos e ovinos | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/514279/1/DOC191.pdf
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Small Farmers Journal, Couro de miolo | https://smallfarmersjournal.com/brain-tanning-hides/
+---
+# Logo depois de abater
+1. Tire a pele empurrando com o punho. Faca só para começar: corte vira furo.
+2. Raspe toda a carne e a gordura do lado de dentro. É o que apodrece.
+3. Lave e estique à sombra, sem dobra. Sol estraga.
+- Vai demorar para curtir ou o ar é úmido: cubra o lado da carne de sal. Lave antes de usar.
+- Bicho achado morto ou doente: não aproveite a pele. Lave as mãos sempre.
+# Curtir com pedra-ume
+1. Para uma pele de coelho: 2 litros e meio de água morna, 150 gramas de pedra-ume e 60 de sal.
+2. Deixe esfriar e afunde a pele, com um peso que não seja de metal.
+3. Mexa várias vezes por dia, durante 48 horas.
+4. Lave, esprema e seque à sombra, com o pelo para fora.
+5. Quase seca, puxe e estique em cima de um pau redondo até ficar branca e macia.
+# Curtir com o miolo do bicho
+1. Sem pelo: deixe a pele 2 horas em água quente que a mão mal aguenta e raspe com madeira de quina reta.
+2. Amasse o miolo com um pouco de água morna. Espalhe do lado da carne, com a pele meio seca.
+3. Estique e esfregue num pau até secar de todo. Se parar antes, endurece.
+4. Pendure sobre fumaça de madeira podre, sem chama, por umas 2 horas. Assim aguenta mais a umidade.
+# Corda e amarra de couro cru
+1. Seque a pele raspada. Não precisa tirar o pelo.
+2. Corte uma tira de meio centímetro, em espiral, do meio para a borda.
+3. Deixe 2 a 4 horas na água, até amolecer.
+4. Amarre molhado e bem esticado. Ao secar, aperta e fica duro.
+- Serve para cabo de ferramenta, cerca e estrado. Molhou, afrouxa.
+# Contra o frio
+- Use a pele com o pelo para dentro.

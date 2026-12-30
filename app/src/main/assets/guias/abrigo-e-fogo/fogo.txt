@@ -1,7 +1,7 @@
 titulo: Fazer fogo
 resumo: Junte três tamanhos: mecha, gravetos e lenha. Acenda do lado de onde vem o vento.
 palavras: fogueira, isqueiro, fósforo, gravetos, lenha, pederneira, mecha
-veja: fogo-na-chuva fogao-de-tijolo cozinhar-sem-energia
+veja: fogo-na-chuva fogao-de-tijolo cozinhar-sem-energia fogo-sem-fosforo
 consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca

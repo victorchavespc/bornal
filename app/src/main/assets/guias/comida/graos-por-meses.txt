@@ -1,7 +1,7 @@
 titulo: Grão guardado por meses
 resumo: PET seca, cheia, batida e vedada. Milho ficou bom por mais de 7 meses assim.
 palavras: arroz, feijão, milho, garrafa PET, caruncho, gorgulho, estoque, rato, vedar, farinha
-veja: racionar guardar-sementes
+veja: racionar guardar-sementes milho-com-cinza
 consulta: 2026-12-27
 fonte: Embrapa, Proteção do milho depois da colheita | https://ainfo.cnptia.embrapa.br/digital/bitstream/item/259349/1/Recomendacoes-para-a-protecao-pos-colheita-de-graos-e-sementes-de-milho-organico.pdf
 fonte: Ministério da Agricultura, Ficha 31: insetos em grãos guardados | https://www.gov.br/agricultura/pt-br/assuntos/sustentabilidade/organicos/fichas-agroecologicas/arquivos-sanidade-vegetal/31-contrle-de-insetos-em-sementes-e-graos-armazenados-1.pdf

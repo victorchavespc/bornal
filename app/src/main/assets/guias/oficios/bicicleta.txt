@@ -1,0 +1,39 @@
+titulo: Consertar bicicleta
+resumo: Pneu furado e corrente que cai ou parte. É o transporte que não pede combustível.
+palavras: bicicleta, bike, pneu furado, câmara de ar, remendo, corrente, marcha, câmbio, pedal, roda
+veja: viajar-a-pe buscar-recursos sapato costurar
+consulta: 2026-12-30
+fonte: Park Tool, Remendo de câmara | https://www.parktool.com/en-us/blog/repair-help/inner-tube-repair
+fonte: Park Tool, Tirar e pôr pneu | https://www.parktool.com/en-us/blog/repair-help/tire-and-tube-removal-and-installation
+fonte: wikiHow, Pneu furado | https://www.wikihow.com/Fix-a-Bike-Tire
+fonte: wikiHow, Corrente partida | https://www.wikihow.com/Fix-a-Broken-Bicycle-Chain
+fonte: wikiHow, Corrente que caiu | https://www.wikihow.com/Fix-a-Slipped-Bike-Chain
+---
+# Pneu furado
+1. Vire a bicicleta de cabeça para baixo. Solte o freio e tire a roda.
++ Roda de trás: antes, ponha a corrente na engrenagem menor.
+2. Esvazie tudo. Empurre a borda do pneu para o meio do aro e levante com duas espátulas. Nada de faca ou chave de fenda.
+3. Puxe a câmara, começando do lado oposto à válvula.
+4. Encha até o dobro da largura. Ache o furo com o ouvido, com o lábio ou dentro da água. Marque.
+5. Passe um pano por dentro do pneu e tire espinho ou vidro. Se ficar, fura de novo.
+6. Lixe em volta do furo, limpe e passe uma camada fina de cola. Espere secar alguns minutos.
+7. Aperte o remendo por 1 minuto ou mais, também nas bordas. Não encha fora do pneu: descola.
+8. Encha só até dar forma. Ponha primeiro a válvula, depois a câmara e a borda do pneu, com a mão.
+9. Confira se nada ficou mordido e encha até o número escrito no pneu.
+# Sem remendo
+- Corte a câmara no furo, dê um nó em cada ponta e amarre uma na outra. Vá devagar: pode soltar de repente.
+- Câmara perdida: encha o pneu de capim, bem socado. Só para chegar.
+- Rasgo no pneu: um manchão por dentro, maior que o rasgo. Também é provisório.
+# Corrente caiu
+1. Empurre para a frente o braço do câmbio de trás: a corrente afrouxa.
+2. Encaixe nos dentes de trás e em 10 a 15 dentes da frente, por baixo.
+3. Gire o pedal para trás com a mão, uma volta. Depois, para a frente.
+- Sem marcha: afrouxe a roda de trás, leve para a frente, encaixe, puxe de volta e aperte.
+# Corrente partiu
+1. Com a chave de corrente, empurre o pino do elo quebrado até a metade, sem tirar.
+2. Retire o elo ruim e encaixe as pontas: a parte de dentro entra na de fora.
+3. Empurre o pino de volta. Mexa o elo para os lados até soltar.
+4. Não use as engrenagens maiores: ela ficou curta.
+# Manter
+- Pingue 10 a 15 gotas de óleo girando o pedal e enxugue a sobra com pano.
+- Leve sempre: remendo, cola, lixa, espátulas, bomba e chave de corrente.

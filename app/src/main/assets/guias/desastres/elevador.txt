@@ -1,7 +1,7 @@
 titulo: Preso no elevador
 resumo: Esperar é seguro. Aperte o alarme, peça ajuda e não force a porta.
 palavras: elevador parado, porta, alarme, interfone, prédio, condomínio, lugar fechado, faltou luz
-veja: panico falta-de-energia
+veja: panico falta-de-energia predio-sem-luz
 ferramenta: respiracao
 ligar: 193
 consulta: 2026-12-30

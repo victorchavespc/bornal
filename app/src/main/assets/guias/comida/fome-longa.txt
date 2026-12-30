@@ -1,7 +1,7 @@
 titulo: Pouca comida por muito tempo
 resumo: Menos esforço, porção igual, um pouco de tudo. Sinais de que a comida está errada, não só pouca.
 palavras: fome, desnutrição, magreza, vitamina, escorbuto, calorias, racionar, porção, jejum, criança magra
-veja: racionar plantas-do-quintal
+veja: racionar plantas-do-quintal milho-com-cinza insetos
 ferramenta: mantimentos
 consulta: 2026-12-30
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf

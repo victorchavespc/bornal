@@ -1,7 +1,7 @@
 titulo: Limpar a caça ou a criação
 resumo: Sangrar, esfolar e tirar a tripa sem furar. Mão protegida, água perto e carne cozida.
 palavras: abate, esfolar, pele, tripa, sangrar, carne, porco, cabrito, coelho, faca, açougue
-veja: charque sem-geladeira sabao-de-cinza
+veja: charque sem-geladeira sabao-de-cinza couro
 consulta: 2026-12-27
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Universidade da Geórgia (EUA), Tiras de carne seca | https://nchfp.uga.edu/how/dry/jerky/

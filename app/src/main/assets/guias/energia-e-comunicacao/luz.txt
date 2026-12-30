@@ -1,7 +1,7 @@
 titulo: Luz
 resumo: Lanterna de LED e pilhas. Garrafa com água em cima da lanterna ilumina a sala.
 palavras: lanterna, vela, lampião, pilha, escuro, apagão
-veja: energia-solar bateria-por-dias
+veja: energia-solar bateria-por-dias vela-e-lamparina
 consulta: 2026-12-27
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

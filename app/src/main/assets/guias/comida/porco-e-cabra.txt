@@ -1,0 +1,41 @@
+titulo: Criar porco e cabra
+resumo: Porco vira resto em carne e gordura. Cabra vira mato em leite por 6 meses.
+palavras: porco, leitão, porca, cabra, bode, cabrito, leite, banha, chiqueiro, criação, ordenha, lavagem
+veja: criar-coelhos galinhas abater-e-limpar charque
+consulta: 2026-12-30
+fonte: Agromisa, Criação de porcos nas regiões tropicais | https://cgspace.cgiar.org/server/api/core/bitstreams/fedbe90d-36a6-413e-ba65-61a250035d2b/content
+fonte: Embrapa, Cabras leiteiras | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/61156/1/CIT25.pdf
+fonte: Embrapa, Manejo de caprinos | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/70543/1/Manejodecaprinos0001.pdf
+fonte: Ministério da Saúde, Brucelose | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/b/brucelose-humana
+---
+# Qual escolher
+| Bicho | Porco | Cabra |
+| Come | Resto cozido, raiz, grão | Mato, folha, capim |
+| Dá | Carne e banha | Leite e carne |
+| Gestação | 114 dias | 150 dias |
+| Desmame | 6 semanas ou mais | 3 a 4 meses |
+# Porco: casa e comida
+- Um metro quadrado por animal, com sombra, vento e um canto seco para dormir.
+- Resto de cozinha só depois de ferver 30 minutos. Sem isso, passa peste e verme.
+- Longe de fezes de gente: é delas que o porco pega o verme que passa pela carne. Coma sempre bem cozida.
+- Come cerca de 1 quilo por dia com 20 quilos de peso, e 2 quilos e meio com 70. Leva uns 4 meses de um ao outro.
+- Porca com leitões bebe de 30 a 35 litros de água por dia.
+# Porca parindo
+1. Lugar limpo e seco, com palha. Fique por perto, sem mexer.
+2. Leitão que nasce: rasgue a pele fina se vier coberto, seque, corte o cordão a 5 centímetros e molhe a ponta com iodo.
+3. Todos mamam logo o primeiro leite. Sem ele, ficam sem defesa contra doença.
+4. Faça um canto quente que só os leitões alcancem. A mãe deita em cima deles sem querer.
+# Cabra: casa e comida
+- Chão seco e abrigo da chuva. Mude de pasto sempre: é o que mais segura verme.
+- Sal à vontade, com igual medida de farinha de osso queimada.
+- Apare o casco 3 vezes por ano.
+- Verme: diarreia, inchaço embaixo do queixo, pelo arrepiado e fraqueza.
+- Cruze só com 25 quilos ou mais.
+# Cabrito nascendo
+1. Mama o primeiro leite antes de 6 horas de vida.
+2. Corte o cordão a 2 centímetros com lâmina fervida. Mergulhe a ponta em iodo por 30 segundos, 2 a 3 dias seguidos.
+# Leite
+1. Ordenhe de manhã e à tarde, com mãos, balde e teta lavados.
+2. O primeiro jato vai para uma caneca escura: se veio com grumo ou cor estranha, não beba.
+3. Ferva antes de beber ou fazer queijo. Leite cru passa brucelose.
+- Conte cerca de 1 litro por dia, por 6 meses depois do parto.

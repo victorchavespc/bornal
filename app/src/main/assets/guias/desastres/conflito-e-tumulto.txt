@@ -1,7 +1,7 @@
 titulo: Conflito e tumulto
 resumo: Saia cedo e pelas beiradas. Com tiro: deite, longe da janela e atrás de parede.
 palavras: tiroteio, protesto, multidão, pisoteamento, guerra, atirador, bala perdida
-veja: vigia-e-defesa hemorragia nao-chamar-atencao
+veja: vigia-e-defesa hemorragia nao-chamar-atencao multidao
 ligar: 190
 consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Ataque em lugar público | https://www.ready.gov/public-spaces

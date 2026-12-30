@@ -1,7 +1,7 @@
 titulo: Buscar o que falta
 resumo: Aonde ir, em que ordem, o que trazer e como voltar inteiro. E o que a lei diz.
 palavras: saquear, procurar comida, loja abandonada, farmácia, casa vazia, coletar, expedição, suprimentos, recursos
-veja: predio-danificado lei-na-crise encontro-com-estranhos
+veja: predio-danificado lei-na-crise encontro-com-estranhos bicicleta
 consulta: 2026-12-27
 fonte: Cruz Vermelha (CICV), SAFE: segurança em zona de conflito | https://library.icrc.org/library/docs/DOC/icrc-4425-001.pdf
 fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.IG_.FINAL_.508c.pdf

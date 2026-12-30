@@ -1,0 +1,29 @@
+titulo: Fazer carvão
+resumo: Lenha dura assada dentro de lata fechada vira carvão em 3 horas. Só abra no dia seguinte.
+palavras: carvão, carvoaria, lenha, tambor, lata, brasa, combustível, queimar madeira, cozinhar
+veja: fogao-de-tijolo monoxido-de-carbono filtro-de-areia fogo
+consulta: 2026-12-30
+fonte: FAO, Métodos simples de fazer carvão: princípios | https://www.fao.org/4/x5328e/x5328e05.htm
+fonte: FAO, Métodos simples de fazer carvão: balão de terra | https://www.fao.org/4/x5328e/x5328e07.htm
+fonte: wikiHow, Carvão em tambor | https://www.wikihow.com/Make-Charcoal
+---
+# Perigo
+- Fazer e queimar carvão solta gás que mata sem cheiro. Só ao ar livre. Nunca dentro de casa, barraca ou carro.
+# Em lata ou tambor
+1. Lata grossa de metal com tampa, sem forro por dentro. Faça um furo no meio da tampa, para o gás sair.
+2. Lenha dura e bem seca, em pedaços iguais de 10 a 15 centímetros. Nunca pintada ou tratada.
+3. Encha até a boca, bem apertado, e tampe.
+4. Ponha num buraco de fogueira, cerque de lenha e mantenha fogo forte por 3 horas ou mais.
+5. Olhe o furo: fumaça branca é água saindo. Depois sai chama. Acabou a chama e quase não há fumaça: pronto.
+6. Deixe esfriar fechado até o dia seguinte. Aberto quente, pega fogo e vira cinza.
+# Muito de uma vez: monte de terra
+1. Limpe 6 metros de chão seco. No meio, faça uma grade de paus com 4 metros de largura.
+2. Apoie a lenha em pé, bem junta, até 1 metro e meio de altura. Feche os vãos com lenha fina.
+3. Cubra com folha ou capim e depois com 10 a 20 centímetros de terra arenosa.
+4. Deixe de 6 a 10 buracos embaixo e um de 20 centímetros no alto.
+5. Acenda pelo alto, com uma pá de brasa.
+6. Por alguns dias, tampe toda rachadura. Viu brasa por um buraco de baixo: feche esse.
+7. A fumaça vai de branca a azulada e some: feche tudo com pedra e barro.
+8. Espere 2 a 3 dias para esfriar. Abra com 100 litros de água por perto.
+# Quanto rende
+- De 4 a 6 quilos de lenha seca dão 1 de carvão. Lenha verde rende bem menos.

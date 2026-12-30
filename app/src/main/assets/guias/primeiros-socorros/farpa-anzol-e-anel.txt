@@ -6,6 +6,7 @@ consulta: 2026-12-30
 fonte: Academia Americana de Médicos de Família, Tirar anzol | https://www.aafp.org/pubs/afp/issues/2001/0601/p2231.html
 fonte: HealthLink BC (Canadá), Tirar farpa | https://www.healthlinkbc.ca/healthwise/removing-splinters
 fonte: Governo de Alberta (Canadá), Tirar anel de dedo inchado | https://myhealth.alberta.ca/Health/pages/conditions.aspx?hwid=tp9593
+fonte: Manual MSD, Cortar anel | https://www.msdmanuals.com/professional/injuries-poisoning/how-to-do-other-orthopedic-procedures/how-to-remove-a-ring-using-a-manual-ring-cutter
 fonte: NHS (Reino Unido), Unha encravada | https://www.nhs.uk/conditions/ingrown-toenail/
 ---
 # Não mexa se
@@ -33,7 +34,8 @@ fonte: NHS (Reino Unido), Unha encravada | https://www.nhs.uk/conditions/ingrown
 2. Mão para cima e gelo por alguns minutos. Sabão ou óleo, e gire como quem desparafusa.
 3. Não saiu: enrole fio dental bem junto e apertado, de depois da junta até encostar no anel.
 4. Passe a ponta do fio por baixo do anel e desenrole por esse lado. O anel anda junto com o fio.
-5. Dedo roxo, frio ou dormente: corte o anel com alicate ou serrinha, com uma lâmina de metal por baixo.
+5. Dedo roxo, frio ou dormente: corte o anel, com alicate de corte e olhos protegidos. Abra puxando cada ponta com um alicate.
++ Não abriu: corte também do lado oposto. Bombeiro e joalheiro têm cortador próprio.
 # Unha encravada
 1. Pé em água morna com sal, e depois seco o resto do dia.
 2. Calçado largo ou aberto. Não corte o canto nem cutuque.

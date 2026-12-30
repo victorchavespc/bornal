@@ -1,0 +1,35 @@
+titulo: Parede de barro: adobe e pau a pique
+resumo: Terra, areia, palha e água. Base de pedra embaixo e telhado largo em cima, ou a chuva desmancha.
+palavras: barro, adobe, taipa, pau a pique, tijolo, parede, construir casa, argila, reboco, sapé, tapume
+veja: abrigo vedar-comodo fogao-de-tijolo chagas
+pratica: A base oficial é uma cartilha universitária. Medidas do pau a pique e secagem do adobe vêm de enciclopédia, revista e relato de adobeiro.
+consulta: 2026-12-30
+fonte: Universidade Federal da Fronteira Sul, Cartilha de bioconstrução | https://rd.uffs.edu.br/handle/prefix/9377
+fonte: Confea, Construção com terra crua | https://www.confea.org.br/node/108289
+fonte: Clemente, Tijolo de adobe (2024) | https://deposita.ibict.br/bitstream/deposita/597/2/17%20TIJOLO%20DE%20ADOBE%202024.pdf
+fonte: Mother Earth News, Como fazer adobe | https://www.motherearthnews.com/green-homes/how-to-make-adobe-bricks-zbcz2002
+fonte: Wikipédia, Pau a pique | https://pt.wikipedia.org/wiki/Pau_a_pique
+---
+# Escolha a terra
+1. Cave mais de 40 centímetros em pontos diferentes. A terra de cima, com raiz, não serve.
+2. Molhe, faça uma bola de cada e deixe secar. Use a que rachar menos.
+3. O ideal é 7 partes de areia para 3 de argila. Rachou muito: junte areia.
+4. Aperte um punhado úmido e solte de 1 metro: deve partir em alguns pedaços, sem virar pó nem ficar inteiro.
+# Tijolo de adobe
+1. Faça uma forma de madeira sem fundo, com alça: 40 por 20 centímetros e de 6 a 10 de altura.
+2. Misture terra, água e palha picada. Pise até ficar por igual.
++ A palha segura as rachaduras.
+3. Molhe a forma. Jogue o barro com força, aperte nos cantos e alise.
+4. Puxe a forma para cima na hora. Se o tijolo desmanchar, há água demais.
+5. Seque de 7 a 10 dias. Vire a cada 1 ou 2 dias. Cubra se vier chuva ou sol muito forte.
+6. Espere mais uma semana e assente com o mesmo barro.
+# Pau a pique
+1. Finque madeira firme em pé, a cada 25 centímetros. Melhor apoiada na base do que enterrada: no chão, apodrece.
+2. Amarre varas ou bambu deitados, a cada 15 centímetros, com cipó ou arame.
+3. Massa: 2 carrinhos de terra, 1 de areia e 3 de palha. Pise até ficar macia. Deve grudar sem escorrer.
+4. Aperte o barro nos vãos pelos dois lados e alise.
+5. Secou e rachou: passe outra camada fina e alise.
+# O que faz durar
+- Base de pedra, com a parede começando a 30 centímetros do chão ou mais.
+- Telhado que passe bem da parede. Dias seguidos de chuva derrubam barro descoberto.
+- Reboque e tape toda fresta: é nela que o barbeiro, da doença de Chagas, se esconde.

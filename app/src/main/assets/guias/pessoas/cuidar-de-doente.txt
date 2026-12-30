@@ -28,6 +28,7 @@ fonte: NHS (Reino Unido), As últimas horas e dias | https://www.nhs.uk/conditio
 + Parado, o peso corta o sangue da pele. A ferida, chamada escara, pode começar em horas.
 2. Travesseiro entre os joelhos e embaixo da batata da perna, para o calcanhar ficar no ar.
 3. Olhe a pele uma vez por dia: calcanhar, tornozelo, quadril, fim das costas, cotovelo, ombro, nuca e orelha.
+> pontos_de_escara: Pessoa deitada de costas. As setas mostram onde o osso aperta a pele: nuca, ombro, cotovelo, fim das costas e calcanhar.
 4. Mancha que não some quando você aperta é começo de escara. Tire todo o peso de cima dela.
 5. Limpe e seque logo xixi e fezes. Lençol liso, sem dobra, botão nem migalha.
 6. Para subir na cama: duas pessoas puxam o lençol dobrado que está embaixo dela. Nunca pelas axilas.

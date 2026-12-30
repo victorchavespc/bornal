@@ -14,6 +14,7 @@ fonte: Polícia Montada do Canadá, Sair de um carro que afunda (2025) | https:/
 + Molhado, o vidro elétrico para. Com água do lado de fora, nenhum vidro desce mais.
 3. Não abriu? Quebre o vidro do lado: bata ou chute perto da borda da frente.
 4. Saia pela janela, com as crianças na sua frente.
+> carro_na_agua: Carro boiando de bico para baixo. A pessoa sai pela janela aberta, para o lado e para cima.
 5. Fora do carro, ligue 193.
 # Por que tanta pressa
 - Com os vidros fechados, o carro boia de 30 segundos a poucos minutos.

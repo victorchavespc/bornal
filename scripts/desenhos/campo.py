@@ -437,6 +437,59 @@ def torneira():
     return tinta, une([agua, separar(tinta, fio, 0.8)])
 
 
+def corrente():
+    """De cima: a faixa que puxa entre as ondas. O caminho sai de lado e só depois volta para a areia."""
+    onda = lambda x, y, c: une([parte([(x, y + 3), (x + c * 0.22, y - 1.6), (x + c * 0.5, y + 1.6), (x + c * 0.78, y - 1.6), (x + c, y + 3)], [0.8, 3.6, 4.6, 3.6, 0.8], 50), parte([(x + 4, y + 8.4), (x + c * 0.5, y + 6.2), (x + c - 4, y + 8.4)], [0.6, 1.7, 0.6], 30)])
+    ondas = une([onda(x, y, c) for x, y, c in ((-8, 14, 52), (-4, 36, 50), (-10, 58, 58), (120, 14, 54), (124, 62, 52))])
+    areia = talhar(mancha([(-8, 86), (22, 82), (56, 85), (84, 80), (112, 85), (146, 82), (176, 86), (176, 108), (-8, 108)], 160), [corte(a, b, a + 12, b + 0.3, 1.4) for a, b in ((10, 90), (40, 94), (72, 91), (104, 95), (136, 91), (26, 97))])
+    puxa = une([seta(x, y, 270, c, 4.0) for x, y, c in ((60, 54, 25), (86, 52, 25), (60, 5, 21), (100, 3, 16))])
+    gente = une([bola(86, 36, 4.6), faca(parte([(79, 37), (69, 38.6), (61, 38)], [6.4, 6.2, 4.6], 24), 4, 0.15), faca(dobrado([(79, 34), (84, 26), (93, 25)], [3.8, 3.4, 2.6]), 3, 0.12), faca(dobrado([(78, 40), (74, 46), (66, 47)], [3.8, 3.4, 2.6]), 3, 0.12)])
+    ida = une([pontilhado(95, 36, 134, 37, 2.6, 5, 4), pontilhado(136, 41, 144, 68, 2.6, 5, 4), seta(146.6, 80, 73, 13, 4.2)])
+    tinta = une([gente, ida])
+    return tinta, separar(tinta, une([ondas, areia, puxa]), 2.0)
+
+
+def carrapato():
+    """A pinça pega rente à pele, e não na barriga dele. Depois, puxar reto para cima."""
+    pele = talhar(mancha([(-8, 78), (30, 74), (64, 73), (100, 75), (140, 73), (176, 77), (176, 110), (-8, 110)], 160), [corte(a, b, a + 16, b + 0.4, 1.5) for a, b in ((6, 85), (40, 90), (84, 84), (118, 91), (146, 84))])
+    corpo = affinity.rotate(faca(bola(52, 50, 19, 13.4), 4, 0.25), 38, origin=(52, 50)).difference(une([parte([(41, 42), (50, 48), (58, 57)], [0.6, 1.8, 0.6], 24), parte([(48, 37), (57, 44), (65, 53)], [0.6, 1.6, 0.6], 24)]))
+    boca = parte([(63, 61), (67, 68), (69, 77)], [7.4, 5.4, 2.4], 20)
+    pernas = une([dobrado(ps, [2.6, 2.3, 1.5]) for ps in ([(56, 62), (48, 69), (44, 73)], [(50, 62), (39, 66), (34, 73)], [(66, 58), (75, 55), (80, 61)], [(65, 53), (76, 46), (84, 50)])])
+    cima = faca(parte([(176, 26), (138, 36), (104, 53), (72, 68.4)], [7.4, 8.4, 6.6, 2.8], 60), 7, 0.2); baixo = faca(parte([(176, 48), (142, 57), (108, 66), (72, 71.6)], [7.4, 8.0, 6.0, 2.6], 60), 7, 0.2)
+    pinca = une([cima, baixo]).difference(une([corte(146, 34, 124, 43, 1.4), corte(150, 55, 126, 61.6, 1.4)])).difference(boca.buffer(0.5))
+    bicho = une([corpo, separar(corpo, une([boca, pernas]), 0.2)])
+    tinta = une([pinca, seta(110, 9, 270, 25, 5.4)])
+    return tinta, une([separar(pinca, bicho, 1.3), separar(une([pinca, bicho]), pele, 1.4)])
+
+
+def carro_na_agua():
+    """O carro boia de bico para baixo. A pessoa sai pelo vidro aberto, e não pela porta."""
+    lataria = Polygon([(18, 62), (21, 50), (44, 46), (58, 28), (100, 27), (118, 45), (146, 50), (151, 63), (149, 69), (18, 69)])
+    vidros = une([Polygon([(50, 45), (61, 32.4), (76, 32), (76, 45)]), Polygon([(81, 45), (81, 32), (98, 31.6), (111, 45)])])
+    rodas = une([bola(45, 69, 11), bola(123, 69, 11)])
+    carro = une([talhar(lataria, [corte(78.5, 46, 78.5, 66, 1.3), corte(84, 51, 92, 51, 1.8), corte(24, 57, 40, 56.4, 1.4)], 8, 0.25).difference(une([vidros, rodas.buffer(1.8)])), rodas.difference(une([bola(45, 69, 4.4), bola(123, 69, 4.4)]))])
+    carro = affinity.translate(affinity.rotate(carro, 11, origin=(84, 55)), -4, 8)
+    rosto, cabelo = cabeca(98, 20, 8.6, -8)
+    corpo = faca(parte([(97, 30), (92, 38), (87, 52)], [12, 15, 14], 30), 5, 0.2)
+    braco = une([faca(dobrado([(98, 33), (112, 31), (121, 19)], [7.4, 6.4, 5]), 4, 0.2), bola(122.4, 16.4, 3.4)]); outro = une([faca(dobrado([(93, 34), (80, 38), (74, 47)], [7.4, 6.2, 5]), 4, 0.2), bola(73, 49.6, 3.4)])
+    gente = une([braco, outro, separar(une([braco, outro]), corpo, 1.0), cabelo, separar(une([braco, corpo]), rosto, 0.8)])
+    linha = mancha([(-8, 63), (18, 60.6), (42, 63.4), (68, 61), (94, 63.6), (120, 61), (146, 63.6), (176, 61), (176, 110), (-8, 110)], 200)
+    agua = linha.difference(une([parte([(a, b), (a + c * 0.4, b - 1.8), (a + c * 0.7, b + 1.4), (a + c, b)], [0.6, 1.8, 1.8, 0.6], 30) for a, b, c in ((4, 74, 26), (132, 74, 30), (16, 92, 34), (70, 93, 30), (118, 90, 36))]))
+    fora, dentro = carro.intersection(box(0, 0, 168, 62)), carro.intersection(box(0, 62, 168, 110))
+    gente = gente.intersection(box(0, 0, 168, 55))
+    return une([gente, seta(146, 12, -34, 24, 5.4)]), une([separar(gente, fora, 1.6), agua.difference(dentro.buffer(1.0)), dentro.difference(dentro.buffer(-1.8))])
+
+
+def pontos_de_escara():
+    """Deitado de costas: onde o osso aperta a pele contra a cama. Nuca, ombro, cotovelo, fim das costas e calcanhar."""
+    corpo, rosto, cabelo = de_costas(); gente = affinity.translate(une([corpo, rosto, cabelo]), 0, -29)
+    pontos = une([bola(x, y, 3.9) for x, y in ((14, 59), (33, 61.6), (57, 63.6), (88, 64), (149, 62.6))])
+    setas = une([seta(x, 73.5, 270, 17, 4.4) for x in (14, 33, 57, 88, 149)])
+    colchao = talhar(box(2, 66.6, 166, 70.6), [corte(a, 68.6, a + 18, 68.6, 1.2) for a in (8, 40, 72, 104, 136)], 9, 0.2)
+    return une([pontos, setas]), une([separar(pontos, gente, 1.5), colchao])
+
+
 DESENHOS = dict(fogo_cone=fogo_cone, fogo_base=fogo_base, abrigo_lona=abrigo_lona, abrigo_mato=abrigo_mato, cama_de_folhas=cama_de_folhas, luz_do_dia=luz_do_dia, sombra=sombra, cruzeiro=cruzeiro,
                 espelho=espelho, letras_no_chao=letras_no_chao, sinal_do_corpo=sinal_do_corpo, atravessar_rio=atravessar_rio, coar=coar, ferver=ferver, gotas=gotas, garrafa_ao_sol=garrafa_ao_sol, lona_de_chuva=lona_de_chuva,
-                rio_seco=rio_seco, curvas_de_nivel=curvas_de_nivel, terremoto=terremoto, fumaca=fumaca, tampa=tampa, garrafa_de_luz=garrafa_de_luz, torneira=torneira)
+                rio_seco=rio_seco, curvas_de_nivel=curvas_de_nivel, terremoto=terremoto, fumaca=fumaca, tampa=tampa, garrafa_de_luz=garrafa_de_luz, torneira=torneira,
+                corrente=corrente, carrapato=carrapato, carro_na_agua=carro_na_agua, pontos_de_escara=pontos_de_escara)

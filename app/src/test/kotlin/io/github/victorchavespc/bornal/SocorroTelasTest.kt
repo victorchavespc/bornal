@@ -340,13 +340,13 @@ class SocorroTelasTest {
     }
 
     @Test fun temaSemSocorro() {
-        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.SEM_SOCORRO, guias.doTema(Tema.SEM_SOCORRO), {}, {}) }
+        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.SEM_SOCORRO, guias.doTema(Tema.SEM_SOCORRO), {}) {} }
         fotografar("tema-sem-socorro")
         assertEquals("primeiro-dia-ao-primeiro-ano", guias.doTema(Tema.SEM_SOCORRO).first().id); assertEquals("primeiras-72-horas", guias.doTema(Tema.DESASTRES).first().id)
     }
 
     @Test fun tema() {
-        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.BRASIL, guias.doTema(Tema.BRASIL), {}, {}) }
+        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.BRASIL, guias.doTema(Tema.BRASIL), {}) {} }
         fotografar("tema")
     }
 

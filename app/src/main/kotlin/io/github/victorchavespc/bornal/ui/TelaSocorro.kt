@@ -70,16 +70,25 @@ fun ligarPara(numero: String): String = servico(numero)?.let { stringResource(R.
 
 @Composable
 fun TelaSocorro(situacoes: List<Situacao>, aoVoltar: () -> Unit, aoLigar: (String) -> Unit, aoRcp: () -> Unit, aoOutroPais: () -> Unit, aoSinal: (() -> Unit)? = null, aoEscolher: (Int) -> Unit) =
-    Tela(titulo = stringResource(R.string.socorro_titulo), aoVoltar = aoVoltar) {
-        listOf(listOf("192", "193"), listOf("190", "199")).forEach { par ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) { par.forEach { numero -> BotaoDeNumero(numero, Modifier.weight(1f)) { aoLigar(numero) } } }
+    cabemDuas().let { duas ->
+        Tela(titulo = stringResource(R.string.socorro_titulo), aoVoltar = aoVoltar, largura = if (duas) LARGURA_LARGA else LARGURA_MAXIMA) {
+            val telefones: @Composable () -> Unit = {
+                listOf(listOf("192", "193"), listOf("190", "199")).forEach { par ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) { par.forEach { numero -> BotaoDeNumero(numero, Modifier.weight(1f)) { aoLigar(numero) } } }
+                }
+            }
+            val situacao: @Composable () -> Unit = {
+                Text(stringResource(R.string.socorro_pergunta), Modifier.padding(start = 2.dp, top = if (duas) 0.dp else 12.dp), style = MaterialTheme.typography.headlineMedium)
+                Escolha(stringResource(R.string.socorro_rcp), destaque = true, icone = R.drawable.ic_rcp, aoTocar = aoRcp)
+                Grupo { situacoes.forEachIndexed { i, situacao -> Escolha(situacao.titulo) { aoEscolher(i) } } }
+            }
+            val outros: @Composable () -> Unit = {
+                // Só com o celular desbloqueado: o pedido leva a posição.
+                if (aoSinal != null) BotaoContorno(stringResource(R.string.socorro_sem_sinal), icone = R.drawable.ic_sinal, aoTocar = aoSinal)
+                BotaoContorno(stringResource(R.string.socorro_outro_pais), icone = R.drawable.ic_mundo, aoTocar = aoOutroPais)
+            }
+            if (duas) EmDuas({ telefones(); outros() }, { situacao() }, parteDaPrimeira = 0.42f) else { telefones(); situacao(); outros() }
         }
-        Text(stringResource(R.string.socorro_pergunta), Modifier.padding(start = 2.dp, top = 12.dp), style = MaterialTheme.typography.headlineMedium)
-        Escolha(stringResource(R.string.socorro_rcp), destaque = true, icone = R.drawable.ic_rcp, aoTocar = aoRcp)
-        Grupo { situacoes.forEachIndexed { i, situacao -> Escolha(situacao.titulo) { aoEscolher(i) } } }
-        // Só com o celular desbloqueado: o pedido leva a posição.
-        if (aoSinal != null) BotaoContorno(stringResource(R.string.socorro_sem_sinal), icone = R.drawable.ic_sinal, aoTocar = aoSinal)
-        BotaoContorno(stringResource(R.string.socorro_outro_pais), icone = R.drawable.ic_mundo, aoTocar = aoOutroPais)
     }
 
 /** O número grande, para reconhecer sem ler o resto. */
@@ -147,20 +156,26 @@ fun TelaPassos(guia: Guia, estado: EstadoPassos, acoes: AcoesPassos) = Moldura(
     },
 ) {
     val paraOLado = { lado: Int -> (estado.passo + lado).takeIf { it in guia.passos.indices }?.let(acoes.irPara); Unit }
+    // O contador tem a largura do passo mais largo, para não pular de lugar quando um deles não tem gravura.
+    val folgada = cabemDuas() && guia.passos.indices.any { guia.figura(it) != null }
     Column(Modifier.fillMaxSize().arrastarParaOsLados(paraOLado).tocarNosLados(paraOLado), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.widthIn(max = if (folgada) LARGURA_LARGA else LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Pontos(estado.passo + 1, guia.passos.size)
             Text(stringResource(R.string.passos_conta, estado.passo + 1, guia.passos.size), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Folhas(guia.passos.size, estado.passo, acoes.irPara, Modifier.weight(1f)) { i ->
             val rolagem = rememberScrollState()
             Column(Modifier.fillMaxSize().veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
-                Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(guia.passos[i].comTelefoneInteiro(), Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.run { if (telaCurta()) headlineMedium else headlineLarge })
-                    guia.explicacao(i)?.let { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                val figura = guia.figura(i)
+                val duas = figura != null && folgada
+                val dizer: @Composable () -> Unit = {
+                    Text(guia.passos[i].comTelefoneInteiro(), Modifier.semantics { if (i == estado.passo) liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.run { if (telaCurta()) headlineMedium else if (telaLarga()) displaySmall else headlineLarge })
+                    guia.explicacao(i)?.let { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.run { if (telaLarga()) headlineSmall else titleMedium }, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     // O ritmo vem antes da gravura: em tela curta, é ela que fica para rolar.
                     acoes.rcp?.let { BotaoCheio(stringResource(R.string.passos_ritmo), icone = R.drawable.ic_rcp, aoTocar = it) }
-                    guia.figura(i)?.let { Quadro(it, guia.tema.papel) }
+                }
+                Column(Modifier.widthIn(max = if (folgada) LARGURA_LARGA else LARGURA_MAXIMA).fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 14.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    if (duas) EmDuas({ dizer() }, { Quadro(figura, guia.tema.papel, ate = 560.dp) }, entre = 14.dp) else { dizer(); figura?.let { Quadro(it, guia.tema.papel) } }
                     acoes.soro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
                     Miudo(stringResource(if (estado.escuta == true) R.string.passos_dica_voz else R.string.passos_dica), if (estado.escuta == true) R.drawable.ic_microfone else R.drawable.ic_info)
                     if (estado.avisoEscuta) Text(stringResource(R.string.passos_escuta_falhou), color = MaterialTheme.colorScheme.error)

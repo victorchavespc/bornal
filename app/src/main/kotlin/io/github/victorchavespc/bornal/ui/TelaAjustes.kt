@@ -96,54 +96,57 @@ fun TelaAjustes(dados: DadosAjustes, acoes: AcoesAjustes) {
     val contexto = LocalContext.current
     var escolhendoSenha by rememberSaveable { mutableStateOf(false) }
     var removendo by rememberSaveable { mutableStateOf(false) }
-    Tela(titulo = stringResource(R.string.ajustes_titulo), aoVoltar = acoes.voltar) {
-        Parte(stringResource(R.string.ajustes_aparencia))
-        Aparencias(dados.aparencia, acoes.mudarAparencia)
-        Parte(stringResource(R.string.acesso_titulo))
-        Text(stringResource(R.string.acesso_texto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (acoes.porBloco == null) Text(stringResource(R.string.acesso_a_mao), style = MaterialTheme.typography.bodyMedium)
-        if (acoes.porBloco != null || acoes.porWidget != null) Grupo {
-            acoes.porBloco?.let { por -> Bloco.entries.forEach { bloco -> Linha(stringResource(R.string.acesso_bloco, stringResource(bloco.nome)), icone = bloco.icone, papel = Papel.SOL) { por(bloco) } } }
-            if (acoes.porWidget != null) Linha(stringResource(R.string.acesso_widget), icone = R.drawable.ic_kit, papel = Papel.SOL, aoTocar = acoes.porWidget)
-        }
-        Cartao(stringResource(R.string.ajustes_atualizacao)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text(stringResource(R.string.ajustes_versao, dados.versao), style = MaterialTheme.typography.titleSmall)
-                EtiquetaBeta()
+    Tela(titulo = stringResource(R.string.ajustes_titulo), aoVoltar = acoes.voltar, largura = if (cabemDuas()) LARGURA_LARGA else LARGURA_MAXIMA) {
+        EmDuas({
+            Parte(stringResource(R.string.ajustes_aparencia))
+            Aparencias(dados.aparencia, acoes.mudarAparencia)
+            Parte(stringResource(R.string.acesso_titulo))
+            Text(stringResource(R.string.acesso_texto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (acoes.porBloco == null) Text(stringResource(R.string.acesso_a_mao), style = MaterialTheme.typography.bodyMedium)
+            if (acoes.porBloco != null || acoes.porWidget != null) Grupo {
+                acoes.porBloco?.let { por -> Bloco.entries.forEach { bloco -> Linha(stringResource(R.string.acesso_bloco, stringResource(bloco.nome)), icone = bloco.icone, papel = Papel.SOL) { por(bloco) } } }
+                if (acoes.porWidget != null) Linha(stringResource(R.string.acesso_widget), icone = R.drawable.ic_kit, papel = Papel.SOL, aoTocar = acoes.porWidget)
             }
-            Text(stringResource(R.string.ajustes_beta), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            SituacaoAtualizacao(dados.atualizacao, acoes.atualizar)
-            Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(if (Instalador.semConfirmar) R.string.ajustes_atualizar_sozinho_texto else R.string.ajustes_atualizar_sozinho_texto_antigo), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
-            BotaoContorno(stringResource(R.string.ajustes_procurar), icone = R.drawable.ic_atualizar, aoTocar = acoes.procurar)
-            if (!dados.avisosLigados) BotaoContorno(stringResource(R.string.ajustes_avisar), aoTocar = acoes.ligarAvisos)
-        }
-        Cartao(stringResource(R.string.ajustes_copia)) {
-            Text(stringResource(R.string.ajustes_copia_texto))
-            if (dados.copiaLigada && dados.copiaFeitaEm != null) Text(stringResource(R.string.ajustes_copia_feita, dados.copiaFeitaEm), style = MaterialTheme.typography.titleSmall)
-            BotaoContorno(stringResource(if (dados.copiaLigada) R.string.ajustes_copia_trocar else R.string.ajustes_copia_criar), icone = R.drawable.ic_tranca) { escolhendoSenha = true }
-        }
-        Cartao(stringResource(R.string.ajustes_pasta)) {
-            Text(stringResource(R.string.ajustes_pasta_local, dados.caminhoPasta, contexto.tamanhoLegivel(dados.tamanhoPasta)), color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (dados.pastaUnica) {
-                Text(stringResource(R.string.copiar_texto))
-                BotaoContorno(stringResource(R.string.copiar_titulo), icone = R.drawable.ic_usb, aoTocar = acoes.copiarTudo)
+            Cartao(stringResource(R.string.ajustes_atualizacao)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(stringResource(R.string.ajustes_versao, dados.versao), style = MaterialTheme.typography.titleSmall)
+                    EtiquetaBeta()
+                }
+                Text(stringResource(R.string.ajustes_beta), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                SituacaoAtualizacao(dados.atualizacao, acoes.atualizar)
+                Chave(stringResource(R.string.ajustes_atualizar_sozinho), stringResource(if (Instalador.semConfirmar) R.string.ajustes_atualizar_sozinho_texto else R.string.ajustes_atualizar_sozinho_texto_antigo), dados.atualizarSozinho, acoes.mudarAtualizarSozinho)
+                BotaoContorno(stringResource(R.string.ajustes_procurar), icone = R.drawable.ic_atualizar, aoTocar = acoes.procurar)
+                if (!dados.avisosLigados) BotaoContorno(stringResource(R.string.ajustes_avisar), aoTocar = acoes.ligarAvisos)
             }
-            Text(stringResource(R.string.remover_texto), Modifier.padding(top = 6.dp))
-            BotaoContorno(stringResource(R.string.remover_titulo), perigo = true, icone = R.drawable.ic_apagar) { removendo = true }
-        }
-        Cartao(stringResource(R.string.bateria_titulo)) {
-            Text(stringResource(R.string.bateria_texto))
-            BotaoContorno(stringResource(R.string.bateria_botao), icone = R.drawable.ic_bateria, aoTocar = acoes.abrirBateria)
-        }
-        Grupo(Modifier.padding(top = 8.dp)) {
-            Linha(stringResource(R.string.voz_titulo), icone = R.drawable.ic_voz, aoTocar = acoes.voz)
-            Linha(stringResource(R.string.velocidade_titulo), icone = R.drawable.ic_velocidade, aoTocar = acoes.velocidade)
-            Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_alerta, aoTocar = acoes.riscos)
-            Linha(stringResource(R.string.privacidade_titulo), icone = R.drawable.ic_privacidade, aoTocar = acoes.privacidade)
-            Linha(stringResource(R.string.creditos_titulo), icone = R.drawable.ic_info, aoTocar = acoes.creditos)
-            Linha(stringResource(R.string.apresentacao_de_novo), icone = R.drawable.ic_noite, aoTocar = acoes.apresentacao)
-        }
-        CartaoDeQuemFez(acoes.seguir)
+        }, {
+            Cartao(stringResource(R.string.ajustes_copia)) {
+                Text(stringResource(R.string.ajustes_copia_texto))
+                if (dados.copiaLigada && dados.copiaFeitaEm != null) Text(stringResource(R.string.ajustes_copia_feita, dados.copiaFeitaEm), style = MaterialTheme.typography.titleSmall)
+                BotaoContorno(stringResource(if (dados.copiaLigada) R.string.ajustes_copia_trocar else R.string.ajustes_copia_criar), icone = R.drawable.ic_tranca) { escolhendoSenha = true }
+            }
+            Cartao(stringResource(R.string.ajustes_pasta)) {
+                Text(stringResource(R.string.ajustes_pasta_local, dados.caminhoPasta, contexto.tamanhoLegivel(dados.tamanhoPasta)), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (dados.pastaUnica) {
+                    Text(stringResource(R.string.copiar_texto))
+                    BotaoContorno(stringResource(R.string.copiar_titulo), icone = R.drawable.ic_usb, aoTocar = acoes.copiarTudo)
+                }
+                Text(stringResource(R.string.remover_texto), Modifier.padding(top = 6.dp))
+                BotaoContorno(stringResource(R.string.remover_titulo), perigo = true, icone = R.drawable.ic_apagar) { removendo = true }
+            }
+            Cartao(stringResource(R.string.bateria_titulo)) {
+                Text(stringResource(R.string.bateria_texto))
+                BotaoContorno(stringResource(R.string.bateria_botao), icone = R.drawable.ic_bateria, aoTocar = acoes.abrirBateria)
+            }
+            Grupo(Modifier.padding(top = 8.dp)) {
+                Linha(stringResource(R.string.voz_titulo), icone = R.drawable.ic_voz, aoTocar = acoes.voz)
+                Linha(stringResource(R.string.velocidade_titulo), icone = R.drawable.ic_velocidade, aoTocar = acoes.velocidade)
+                Linha(stringResource(R.string.riscos_titulo), icone = R.drawable.ic_alerta, aoTocar = acoes.riscos)
+                Linha(stringResource(R.string.privacidade_titulo), icone = R.drawable.ic_privacidade, aoTocar = acoes.privacidade)
+                Linha(stringResource(R.string.creditos_titulo), icone = R.drawable.ic_info, aoTocar = acoes.creditos)
+                Linha(stringResource(R.string.apresentacao_de_novo), icone = R.drawable.ic_noite, aoTocar = acoes.apresentacao)
+            }
+            CartaoDeQuemFez(acoes.seguir)
+        })
     }
     if (escolhendoSenha) DialogoSenha(aoCancelar = { escolhendoSenha = false }) {
         escolhendoSenha = false

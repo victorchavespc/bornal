@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
@@ -99,16 +100,18 @@ private val Ferramenta.Grupo.papel get() = when (this) {
 
 @Composable
 fun TelaFerramentas(aoAbrir: (Ferramenta) -> Unit) {
-    val porLinha = if (LocalDensity.current.fontScale > 1.3f) 1 else 2
+    val letra = LocalDensity.current.fontScale
+    val livre = minOf(LocalWindowInfo.current.containerDpSize.width - LocalEspacoDoTrilho.current, LARGURA_LARGA)
+    val porLinha = (livre / (200.dp * letra.coerceAtLeast(1f))).toInt().coerceIn(if (letra > 1.3f) 1 else 2, 4)
     val grupos = remember { Ferramenta.entries.groupBy { it.grupo }.toSortedMap() }
-    TelaLista(titulo = stringResource(R.string.aba_ferramentas), entre = 10.dp) {
+    TelaLista(titulo = stringResource(R.string.aba_ferramentas), entre = 10.dp, largura = if (telaDeTablet()) LARGURA_LARGA else LARGURA_MAXIMA) {
         grupos.forEach { (grupo, ferramentas) ->
             item(key = grupo.name, contentType = "parte") { NaLargura { Parte(stringResource(grupo.titulo)) } }
             items(ferramentas.chunked(porLinha), key = { it.first().name }, contentType = { "linha" }) { linha ->
                 NaLargura {
                     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         linha.forEach { Peca(it, Modifier.weight(1f).fillMaxHeight()) { aoAbrir(it) } }
-                        if (linha.size < porLinha) Spacer(Modifier.weight(1f))
+                        repeat(porLinha - linha.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }

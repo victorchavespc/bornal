@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -17,6 +20,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,8 +29,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -71,23 +78,36 @@ fun LinhaDeGuia(guia: Guia, aoTocar: () -> Unit) = Linha(guia.titulo, guia.resum
 
 /** O folheto aberto: a capa no alto e os guias embaixo. */
 @Composable
-fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
+fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aberto: String? = null, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
     item(contentType = "capa") { NaLargura(Modifier.zIndex(1f).padding(bottom = 11.dp)) { Capa(stringResource(tema.nome()), pluralStringResource(R.plurals.guias_quantos, guias.size, guias.size), tema.gravura(), tema.papel) } }
     itemsIndexed(guias, key = { _, guia -> guia.id }, contentType = { _, _ -> "guia" }) { i, guia ->
-        NaLargura(LocalPassagemDaCapa.current?.resto() ?: Modifier) { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size)) { aoAbrir(guia) } }
+        NaLargura(LocalPassagemDaCapa.current?.resto() ?: Modifier) { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size), aberta = aberto?.let { it == guia.id }) { aoAbrir(guia) } }
+    }
+}
+
+/** No tablet deitado, a lista fica à esquerda e o que ela abre, à direita. */
+@Composable
+fun ListaAoLado(lista: @Composable () -> Unit, aberto: @Composable () -> Unit) = Row(Modifier.fillMaxSize()) {
+    val largura = LocalWindowInfo.current.containerDpSize.width
+    val daLista = (largura * 0.36f).coerceIn(340.dp, 460.dp)
+    Box(Modifier.width(daLista).fillMaxHeight()) { CompositionLocalProvider(LocalLarguraLivre provides daLista, content = lista) }
+    val linha = MaterialTheme.colorScheme.outlineVariant
+    Box(Modifier.weight(1f).fillMaxHeight().drawWithContent { drawContent(); drawLine(linha, Offset.Zero, Offset(0f, size.height), 1.dp.toPx()) }) {
+        CompositionLocalProvider(LocalLarguraLivre provides largura - daLista, content = aberto)
     }
 }
 
 /** [lendo] é nulo quando o aparelho não tem voz em português sem internet. */
 @Composable
 fun TelaGuia(
-    guia: Guia, lendo: Boolean?, aoVoltar: () -> Unit, aoLer: () -> Unit, aoLigar: (String) -> Unit,
+    /** [aoVoltar] é nulo quando o guia está ao lado da lista: quem volta é ela. */
+    guia: Guia, lendo: Boolean?, aoVoltar: (() -> Unit)?, aoLer: () -> Unit, aoLigar: (String) -> Unit,
     aoSeguirPassos: () -> Unit, aoAbrirFonte: (String) -> Unit, aoVerSoro: (() -> Unit)? = null, parte: Int? = null,
     veja: List<Guia> = emptyList(), aoAbrirGuia: (Guia) -> Unit = {},
     /** Nulo onde não se salva nem se envia: com o celular bloqueado. */
     salvo: Boolean? = null, aoSalvar: () -> Unit = {}, aoEnviar: () -> Unit = {},
 ) = Tela(
-    titulo = guia.titulo, aoVoltar = aoVoltar,
+    titulo = guia.titulo, aoVoltar = aoVoltar, largura = if (cabemDuas()) LARGURA_LARGA else LARGURA_MAXIMA,
     acoes = {
         if (salvo != null) BotaoRedondo(if (salvo) R.drawable.ic_marcado else R.drawable.ic_marcador, stringResource(if (salvo) R.string.guia_dessalvar else R.string.guia_salvar), ligado = salvo, aoTocar = aoSalvar)
         if (lendo != null) BotaoRedondo(if (lendo) R.drawable.ic_parar else R.drawable.ic_voz, stringResource(if (lendo) R.string.parar_leitura else R.string.ler_em_voz_alta), aoTocar = aoLer)
@@ -106,7 +126,17 @@ fun TelaGuia(
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
     LembreteDeRiscos(if (guia.tema == Tema.PRIMEIROS_SOCORROS || guia.tema == Tema.SEM_SOCORRO) R.string.riscos_guia_de_saude else R.string.riscos_guia)
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
-    guia.secoes.forEachIndexed { i, secao -> if (i == parte) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) }
+    // Com duas colunas, o que não fazer fica à vista ao lado dos passos.
+    val duas = cabemDuas()
+    val aoLado = if (duas) guia.secoes.filter { it.titulo.proibe() } else emptyList()
+    val secoes: @Composable (List<Secao>) -> Unit = { delas -> delas.forEach { secao -> if (secao === parte?.let(guia.secoes::getOrNull)) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) } }
+    val resto: @Composable () -> Unit = { DepoisDasSecoes(guia, veja, aoAbrirGuia, aoAbrirFonte, aoEnviar.takeIf { salvo != null }) }
+    if (duas) EmDuas({ secoes(guia.secoes - aoLado.toSet()) }, { secoes(aoLado); resto() }, parteDaPrimeira = 0.58f)
+    else { secoes(guia.secoes); resto() }
+}
+
+@Composable
+private fun DepoisDasSecoes(guia: Guia, veja: List<Guia>, aoAbrirGuia: (Guia) -> Unit, aoAbrirFonte: (String) -> Unit, aoEnviar: (() -> Unit)?) {
     if (veja.isNotEmpty()) {
         Parte(stringResource(R.string.guia_veja))
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -117,7 +147,7 @@ fun TelaGuia(
         Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }
-    if (salvo != null) BotaoContorno(stringResource(R.string.guia_enviar), icone = R.drawable.ic_enviar, aoTocar = aoEnviar)
+    if (aoEnviar != null) BotaoContorno(stringResource(R.string.guia_enviar), icone = R.drawable.ic_enviar, aoTocar = aoEnviar)
 }
 
 /** O que não fazer vem num cartão de alerta, e o que fazer sem socorro, num de destaque: quem lê correndo não pode confundir com um passo. */

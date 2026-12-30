@@ -53,6 +53,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -127,6 +128,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -144,9 +146,11 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.takeOrElse
 import io.github.victorchavespc.bornal.R
 import java.text.DecimalFormatSymbols
 import kotlin.math.ceil
+import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 /** Quanto a barra de abas cobre do pé da tela. Zero nas telas de dentro, que não têm barra. */
@@ -154,6 +158,32 @@ val LocalEspacoDaBarra = compositionLocalOf { 0.dp }
 
 /** Em tela larga ou deitada, a linha de leitura para aqui. */
 val LARGURA_MAXIMA = 640.dp
+
+/** Em tela larga, o conteúdo que se reparte em colunas vai até aqui. */
+val LARGURA_LARGA = 1180.dp
+
+/** Até onde a coluna de leitura desta tela se abre. */
+val LocalLarguraMaxima = compositionLocalOf { LARGURA_MAXIMA }
+
+/** Quanto o trilho de abas cobre do lado esquerdo. Zero no celular e nas telas de dentro. */
+val LocalEspacoDoTrilho = compositionLocalOf { 0.dp }
+
+/** Tablet, dobrável aberto ou janela grande: as abas ficam de pé, ao lado, e não embaixo. */
+@Composable
+fun telaDeTablet(): Boolean = LocalWindowInfo.current.containerDpSize.let { it.width >= 600.dp && it.height >= 480.dp }
+
+/** Tablet deitado: cabem duas colunas de leitura, ou uma lista e o que ela abre. */
+@Composable
+fun telaLarga(): Boolean = LocalWindowInfo.current.containerDpSize.let { it.width >= 840.dp && it.height >= 480.dp }
+
+/** Quanto há de largura para esta tela, quando ela divide a janela com uma lista. */
+val LocalLarguraLivre = compositionLocalOf { Dp.Unspecified }
+
+/** O mesmo que [EmDuas] decide ao medir, para quem precisa mudar também a ordem das partes. */
+@Composable
+fun cabemDuas(): Boolean = telaLarga() && LocalLarguraLivre.current.takeOrElse { LocalWindowInfo.current.containerDpSize.width } - LocalEspacoDoTrilho.current - 32.dp >= DUAS_COLUNAS * LocalDensity.current.fontScale.coerceIn(1f, 1.6f)
+
+private val DUAS_COLUNAS = 760.dp
 
 /** A coluna dos botões com o celular deitado. */
 private val LARGURA_DO_LADO = 296.dp
@@ -184,8 +214,10 @@ fun Tela(
     novidade: Any? = null,
     /** Falso quando a altura faz falta: o título fica só na barra. */
     comTituloGrande: Boolean = true,
+    /** Maior que a de leitura só quando o conteúdo se reparte em colunas, com [EmDuas]. */
+    largura: Dp = LARGURA_MAXIMA,
     conteudo: @Composable ColumnScope.() -> Unit,
-) {
+) = CompositionLocalProvider(LocalLarguraMaxima provides largura) {
     val rolagem = rememberScrollState()
     // O que já estava lá quando a tela abriu não é novidade.
     val vista = remember { arrayOf(novidade) }
@@ -194,7 +226,7 @@ fun Tela(
     val grande = comTituloGrande && aoVoltar != null && !telaBaixa()
     Moldura(titulo, aoVoltar, acoes, { rolagem.value.toFloat() }, rodape, botoesAoLado, grande) {
         Column(Modifier.fillMaxSize().then(if (rodape != null) Modifier.veuNoPe(MaterialTheme.colorScheme.background, rolagem::resta) else Modifier).verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(Modifier.widthIn(max = largura).fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (grande) TituloGrande(titulo)
                 conteudo()
             }
@@ -214,8 +246,9 @@ fun TelaLista(
     entre: Dp = 12.dp,
     /** Falso quando a própria lista já começa com um título maior. */
     grande: Boolean = true,
+    largura: Dp = LARGURA_MAXIMA,
     conteudo: LazyListScope.() -> Unit,
-) {
+) = CompositionLocalProvider(LocalLarguraMaxima provides largura) {
     val comTitulo = aoVoltar != null && grande && !telaBaixa()
     Moldura(titulo, aoVoltar, acoes, { if (estado.firstVisibleItemIndex > 0) Float.MAX_VALUE else estado.firstVisibleItemScrollOffset.toFloat() }, rodape, comTitulo = comTitulo || !grande) {
         LazyColumn(
@@ -249,7 +282,29 @@ fun LazyListScope.parte(@StringRes titulo: Int) = item(contentType = "parte") { 
 /** Um item de lista na largura de leitura. */
 @Composable
 fun NaLargura(modifier: Modifier = Modifier, conteudo: @Composable ColumnScope.() -> Unit) =
-    Column(modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp), content = conteudo)
+    Column(modifier.widthIn(max = LocalLarguraMaxima.current).fillMaxWidth().padding(horizontal = 16.dp), content = conteudo)
+
+/**
+ * Duas partes da mesma tela: lado a lado quando cabem, uma embaixo da outra quando não, sempre na mesma ordem para o leitor de tela.
+ * Quem decide é a largura que há de verdade, e não o tipo de aparelho. Girar o tablet muda o lugar das partes, mas não refaz nenhuma.
+ */
+@Composable
+fun EmDuas(primeira: @Composable ColumnScope.() -> Unit, segunda: @Composable ColumnScope.() -> Unit, modifier: Modifier = Modifier, parteDaPrimeira: Float = 0.5f, entre: Dp = 12.dp) = Layout(
+    { Column(verticalArrangement = Arrangement.spacedBy(entre), content = primeira); Column(verticalArrangement = Arrangement.spacedBy(entre), content = segunda) }, modifier.fillMaxWidth(),
+) { partes, limites ->
+    val largura = limites.maxWidth; val vao = ENTRE_COLUNAS.roundToPx()
+    if (largura >= DUAS_COLUNAS.toPx() * fontScale.coerceIn(1f, 1.6f)) {
+        val daPrimeira = ((largura - vao) * parteDaPrimeira).roundToInt()
+        val a = partes[0].measure(Constraints(daPrimeira, daPrimeira)); val b = (largura - vao - daPrimeira).let { partes[1].measure(Constraints(it, it)) }
+        layout(largura, maxOf(a.height, b.height)) { a.place(0, 0); b.place(daPrimeira + vao, 0) }
+    } else {
+        val (a, b) = partes.map { it.measure(Constraints(largura, largura)) }
+        val meio = if (a.height > 0 && b.height > 0) entre.roundToPx() else 0
+        layout(largura, a.height + meio + b.height) { a.place(0, 0); b.place(0, a.height + meio) }
+    }
+}
+
+private val ENTRE_COLUNAS = 24.dp
 
 /**
  * Só a moldura: cada tela decide como o miolo rola. [comTitulo] diz que o miolo já traz um título grande: o do alto só aparece quando aquele sai de vista.
@@ -265,7 +320,7 @@ fun Moldura(
     // Vindo de um cartão, só a capa nasce inteira: o resto da tela aparece aos poucos em volta dela.
     val passagem = LocalPassagemDaCapa.current
     Surface(Modifier.fillMaxSize().then(passagem?.fundo(fundo) ?: Modifier), color = if (passagem == null) fundo else Color.Transparent, contentColor = MaterialTheme.colorScheme.onBackground) {
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(start = LocalEspacoDoTrilho.current), horizontalAlignment = Alignment.CenterHorizontally) {
             Alto(titulo, aoVoltar, passagem?.resto() ?: Modifier, rolado, comTitulo, acoes)
             // O teclado empurra o rodapé; sem teclado, ele fica acima da barra de abas.
             val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = barra)))
@@ -301,10 +356,12 @@ private fun CorpoEBotoes(modifier: Modifier, aoLado: Boolean, botoes: (@Composab
 fun Alto(titulo: String, aoVoltar: (() -> Unit)?, modifier: Modifier = Modifier, rolado: (() -> Float)? = null, comTitulo: Boolean = rolado != null, acoes: @Composable RowScope.() -> Unit = {}) {
     val quanto = rolado ?: { Float.MAX_VALUE }
     val linha = MaterialTheme.colorScheme.outlineVariant
+    // Em tela larga, o título da aba fica em cima do conteúdo dela, e não perdido no canto.
+    val alinhado = if (aoVoltar == null && LocalEspacoDoTrilho.current > 0.dp) Modifier.wrapContentWidth().widthIn(max = LocalLarguraMaxima.current) else Modifier
     Row(
         modifier.fillMaxWidth()
             .drawBehind { val parte = (quanto() / 24.dp.toPx()).coerceIn(0f, 1f); if (parte > 0f) costura(linha.copy(alpha = linha.alpha * parte), size.height - 1.dp.toPx()) }
-            .statusBarsPadding().defaultMinSize(minHeight = 64.dp).padding(horizontal = 12.dp, vertical = 6.dp),
+            .statusBarsPadding().then(alinhado).fillMaxWidth().defaultMinSize(minHeight = 64.dp).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (aoVoltar == null) Text(titulo, Modifier.weight(1f).padding(horizontal = 6.dp).semantics { heading() }, style = estiloDoTitulo())
@@ -553,9 +610,15 @@ fun formaEntre(comeca: Boolean, acaba: Boolean): Shape {
 
 /** Linha que abre outra tela: ícone, título e, se couber, uma explicação curta. Com [papel], o ícone vai num selo da cor do assunto. */
 @Composable
-fun Linha(titulo: String, texto: String? = null, @DrawableRes icone: Int? = null, papel: Papel? = null, forma: Shape = formaDaLinha, aoTocar: () -> Unit) {
+fun Linha(
+    titulo: String, texto: String? = null, @DrawableRes icone: Int? = null, papel: Papel? = null, forma: Shape = formaDaLinha,
+    /** Na lista que fica ao lado do que ela abre, diz qual está aberto. Nulo onde tocar leva a outra tela. */
+    aberta: Boolean? = null,
+    aoTocar: () -> Unit,
+) {
     val cores = MaterialTheme.colorScheme
-    Surface(onClick = aoTocar, shape = forma, color = cores.surfaceContainer, contentColor = cores.onSurface, modifier = Modifier.fillMaxWidth()) {
+    val fundo = if (aberta == true) cores.primaryContainer else cores.surfaceContainer
+    Surface(onClick = aoTocar, shape = forma, color = fundo, contentColor = if (aberta == true) cores.onPrimaryContainer else cores.onSurface, modifier = Modifier.fillMaxWidth().then(if (aberta != null) Modifier.semantics { selected = aberta } else Modifier)) {
         Row(Modifier.heightIn(min = 64.dp).padding(start = 16.dp, end = 10.dp, top = 11.dp, bottom = 11.dp), verticalAlignment = Alignment.CenterVertically) {
             if (icone != null) {
                 if (papel != null) Selo(icone, papel) else Icon(painterResource(icone), null, Modifier.size(26.dp), tint = cores.secondary)
@@ -563,7 +626,7 @@ fun Linha(titulo: String, texto: String? = null, @DrawableRes icone: Int? = null
             }
             Column(Modifier.weight(1f)) {
                 Text(titulo, style = MaterialTheme.typography.titleMedium)
-                if (texto != null) Text(texto, style = MaterialTheme.typography.bodyMedium, color = cores.onSurfaceVariant)
+                if (texto != null) Text(texto, style = MaterialTheme.typography.bodyMedium, color = if (aberta == true) cores.onPrimaryContainer else cores.onSurfaceVariant)
             }
             Icon(painterResource(R.drawable.ic_abrir), null, Modifier.padding(start = 6.dp).size(24.dp), tint = cores.outline)
         }

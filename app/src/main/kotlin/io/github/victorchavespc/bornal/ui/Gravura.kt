@@ -234,7 +234,7 @@ val LocalPintor = staticCompositionLocalOf<CoroutineContext> { Dispatchers.Defau
  * Um guia pode ter cinco destes, de alguns milissegundos cada: pintados todos antes do primeiro quadro, a passagem de tela engasgaria.
  */
 @Composable
-fun Quadro(@DrawableRes desenho: Int, descricao: String?, papel: Papel, modifier: Modifier = Modifier) {
+fun Quadro(@DrawableRes desenho: Int, descricao: String?, papel: Papel, modifier: Modifier = Modifier, ate: Dp = 400.dp) {
     val cores = papel.cores; val recursos = LocalResources.current; val pintor = LocalPintor.current
     var tamanho by remember { mutableStateOf(IntSize.Zero) }
     val figura by produceState<ImageBitmap?>(null, desenho, tamanho) {
@@ -242,13 +242,13 @@ fun Quadro(@DrawableRes desenho: Int, descricao: String?, papel: Papel, modifier
     }
     val lido = if (descricao == null) Modifier else Modifier.semantics { contentDescription = descricao; role = Role.Image }
     Spacer(
-        modifier.widthIn(max = 400.dp).fillMaxWidth().aspectRatio(PROPORCAO_DO_QUADRO).clip(MaterialTheme.shapes.large).background(cores.papel).then(lido)
+        modifier.widthIn(max = ate).fillMaxWidth().aspectRatio(PROPORCAO_DO_QUADRO).clip(MaterialTheme.shapes.large).background(cores.papel).then(lido)
             .onSizeChanged { tamanho = it }.drawBehind { figura?.let { drawImage(it, colorFilter = ColorFilter.tint(cores.tinta)) } },
     )
 }
 
 @Composable
-fun Quadro(figura: Figura, papel: Papel, modifier: Modifier = Modifier) = figura.desenho()?.let { Quadro(it, figura.descricao, papel, modifier) } ?: Unit
+fun Quadro(figura: Figura, papel: Papel, modifier: Modifier = Modifier, ate: Dp = 400.dp) = figura.desenho()?.let { Quadro(it, figura.descricao, papel, modifier, ate) } ?: Unit
 
 /** Ícone no quadradinho de papel da cor do assunto. */
 @Composable

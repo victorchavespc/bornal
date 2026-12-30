@@ -44,7 +44,7 @@ data class AcoesRcp(
 
 @Composable
 fun TelaRcp(estado: EstadoRcp, acoes: AcoesRcp) = Tela(
-    titulo = stringResource(R.string.rcp_titulo), aoVoltar = acoes.voltar, comTituloGrande = false,
+    titulo = stringResource(R.string.rcp_titulo), aoVoltar = acoes.voltar, comTituloGrande = false, largura = if (cabemDuas()) LARGURA_LARGA else LARGURA_MAXIMA,
     rodape = {
         // Em tela curta, com o ritmo andando, os dois dividem a linha: a altura fica para dizer onde e quanto afundar.
         if (estado.momento != null && telaCurta() && LocalDensity.current.fontScale <= 1.3f) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -57,13 +57,22 @@ fun TelaRcp(estado: EstadoRcp, acoes: AcoesRcp) = Tela(
         }
     },
 ) {
+    EmDuas({ AVitima(estado, acoes) }, { ComoFazer(estado, acoes) })
+}
+
+@Composable
+private fun AVitima(estado: EstadoRcp, acoes: AcoesRcp) {
     Seletor(
         Vitima.entries.map { stringResource(when (it) { Vitima.ADULTO -> R.string.rcp_adulto; Vitima.CRIANCA -> R.string.rcp_crianca; Vitima.BEBE -> R.string.rcp_bebe }) },
         estado.vitima.ordinal,
     ) { acoes.escolherVitima(Vitima.entries[it]) }
     if (estado.momento != null) Batida(estado.momento, estado.segundos)
     // Só enfeite para o leitor de tela: o texto logo abaixo diz o mesmo.
-    else Quadro(when (estado.vitima) { Vitima.ADULTO -> R.drawable.figura_rcp; Vitima.CRIANCA -> R.drawable.figura_rcp_crianca; Vitima.BEBE -> R.drawable.figura_rcp_bebe }, null, Papel.BARRO)
+    else Quadro(when (estado.vitima) { Vitima.ADULTO -> R.drawable.figura_rcp; Vitima.CRIANCA -> R.drawable.figura_rcp_crianca; Vitima.BEBE -> R.drawable.figura_rcp_bebe }, null, Papel.BARRO, ate = if (cabemDuas()) 560.dp else 400.dp)
+}
+
+@Composable
+private fun ComoFazer(estado: EstadoRcp, acoes: AcoesRcp) {
     Text(
         stringResource(when (estado.vitima) { Vitima.ADULTO -> R.string.rcp_como_adulto; Vitima.CRIANCA -> R.string.rcp_como_crianca; Vitima.BEBE -> R.string.rcp_como_bebe }),
         Modifier.padding(top = if (telaCurta()) 0.dp else 4.dp), style = MaterialTheme.typography.run { if (telaCurta()) titleLarge else headlineSmall },

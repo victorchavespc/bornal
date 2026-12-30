@@ -163,7 +163,8 @@ fun NavGraphBuilder.tela(rota: String, conteudo: @Composable AnimatedContentScop
 fun NavGraphBuilder.aba(aba: Aba, conteudo: @Composable () -> Unit) = composable(aba.rota) {
     val abas = LocalPassagem.current.abas; val lugar = lembrarLugar()
     DisposableEffect(lugar) { abas[aba] = lugar; onDispose { if (abas[aba] === lugar) abas.remove(aba) } }
-    Folha(lugar) { CompositionLocalProvider(LocalEspacoDaBarra provides ESPACO_DA_BARRA, content = conteudo) }
+    val deLado = telaDeTablet()
+    Folha(lugar) { CompositionLocalProvider(LocalEspacoDaBarra provides if (deLado) 0.dp else ESPACO_DA_BARRA, LocalEspacoDoTrilho provides if (deLado) ESPACO_DO_TRILHO else 0.dp, content = conteudo) }
 }
 
 @Composable

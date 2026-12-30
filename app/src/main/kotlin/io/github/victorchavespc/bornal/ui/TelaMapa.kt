@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.add
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -144,8 +145,9 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) ->
         if (dados.consulta.isNotEmpty()) acoes.procurar("") else if (dados.desenho != null) acoes.terminarDesenho() else acoes.fechar()
     }
     val procurando = dados.consulta.isNotEmpty() && !andando
-    // Com o celular deitado, os cartões ficam numa coluna à esquerda, e o mapa, livre do alto ao pé, à direita.
-    val deitado = telaBaixa() && !procurando && dados.desenho == null
+    // Com o celular deitado, e no tablet, os cartões ficam numa coluna à esquerda, e o mapa, livre do alto ao pé, à direita.
+    val largo = telaLarga()
+    val deitado = (telaBaixa() || largo) && !procurando && dados.desenho == null
     val quadro = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // A parte do mapa sem cartão por cima: é nela que o caminho tem de caber.
     val medir = Modifier.onGloballyPositioned { livre ->
@@ -154,18 +156,23 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) ->
         }
     }
     val coluna = if (LocalDensity.current.fontScale > 1.3f) 500.dp else 392.dp
-    val largura = if (deitado) Modifier.width(coluna) else Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth()
+    val largura = if (deitado || largo && procurando) Modifier.width(coluna) else Modifier.widthIn(max = LARGURA_MAXIMA).fillMaxWidth()
+    // Guiando, o trilho de abas também se recolhe.
+    val trilho = if (andando) 0.dp else LocalEspacoDoTrilho.current
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).onPlaced { quadro[0] = it }) {
         mapa(Modifier.fillMaxSize())
-        AnimatedVisibility(procurando, enter = fadeIn(tween(140)), exit = fadeOut(tween(140))) { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) }
+        // No tablet, o que se acha fica ao lado, e o mapa continua à vista.
+        AnimatedVisibility(procurando, enter = fadeIn(tween(140)), exit = fadeOut(tween(140))) { Box((if (largo) Modifier.width(trilho + coluna).fillMaxHeight() else Modifier.fillMaxSize()).background(MaterialTheme.colorScheme.background)) }
         // Guiando, a barra de abas sai e o pé da tela é todo do caminho.
         val pe = WindowInsets.ime.union(WindowInsets.navigationBars.add(WindowInsets(bottom = if (andando) 0.dp else LocalEspacoDaBarra.current)))
-        val bordas = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).then(if (procurando) Modifier.imePadding() else Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)))
+        val bordas = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).padding(start = trilho).then(if (procurando) Modifier.imePadding() else Modifier.windowInsetsPadding(pe.only(WindowInsetsSides.Bottom)))
         if (deitado) Box(bordas.padding(start = coluna).then(medir)) {
+            // Ao lado da busca há lugar para todos de uma vez.
+            if (largo && !dados.semMapa && dados.viagem == null) Box(Modifier.align(Alignment.TopStart).padding(top = 12.dp)) { Filtros(dados, acoes) }
             Credito(dados, Modifier.align(Alignment.BottomStart).padding(end = 72.dp))
             Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd))
         }
-        Column(bordas, horizontalAlignment = if (deitado) Alignment.Start else Alignment.CenterHorizontally) {
+        Column(bordas, horizontalAlignment = if (deitado || largo && procurando) Alignment.Start else Alignment.CenterHorizontally) {
             Column(largura.padding(start = MARGEM, end = MARGEM, top = 8.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 when {
                     andando -> FaixaDaManobra(dados.viagem)
@@ -173,12 +180,12 @@ fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) ->
                     else -> {
                         Surface(shape = CircleShape, shadowElevation = if (procurando) 0.dp else 4.dp) { CampoDeBusca(dados.consulta, stringResource(R.string.mapa_busca), aoMudar = acoes.procurar) }
                         // Faltando altura, quem já escolheu um lugar precisa mais dela do que de outros filtros.
-                        if (!procurando && !dados.semMapa && !((deitado || telaCurta()) && (dados.escolhido != null || dados.viagem != null))) Filtros(dados, acoes)
+                        if (!largo && !procurando && !dados.semMapa && !((telaBaixa() || telaCurta()) && (dados.escolhido != null || dados.viagem != null))) Filtros(dados, acoes)
                     }
                 }
             }
             val cartoes = @Composable { Column(largura.padding(horizontal = MARGEM), verticalArrangement = Arrangement.spacedBy(8.dp)) { Embaixo(dados, acoes) } }
-            if (procurando) Achados(dados, acoes, Modifier.weight(1f))
+            if (procurando) Achados(dados, acoes, Modifier.weight(1f).then(if (largo) Modifier.width(coluna) else Modifier.fillMaxWidth()))
             else if (deitado) { Box(Modifier.weight(1f)); cartoes(); Spacer(Modifier.height(10.dp)) }
             else PeDoMapa(Modifier.weight(1f).fillMaxWidth(), credito = { Credito(dados, Modifier) }, cartoes = cartoes) {
                 if (dados.desenho == null) Box(Modifier.fillMaxSize().then(medir)) { Botoes(dados, acoes, Modifier.align(Alignment.BottomEnd).seCouberem()) }
@@ -231,7 +238,7 @@ private fun Filtros(dados: DadosMapa, acoes: AcoesMapa) = FichasQueCorrem(margem
 @Composable
 private fun Achados(dados: DadosMapa, acoes: AcoesMapa, modifier: Modifier) {
     val achados = dados.achados
-    LazyColumn(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    LazyColumn(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
         if (achados == null) item { Costurando(Modifier.padding(24.dp)) }
         else if (achados.isEmpty()) item {
             NaLargura {
@@ -258,7 +265,7 @@ val TipoDeLugar.papel: Papel get() = when (this) {
 fun LinhaDeLugar(lugar: LugarNoMapa, de: Lugar?, forma: Shape = formaDaLinha, aoTocar: () -> Unit) = Linha(
     lugar.nome.ifEmpty { stringResource(lugar.tipo.nome) },
     listOfNotNull(stringResource(lugar.tipo.nome).takeIf { lugar.nome.isNotEmpty() && lugar.tipo != TipoDeLugar.OUTRO }, lugar.cidade.ifEmpty { null }, de?.let { distanciaLegivel(it.metrosAte(lugar.lugar)) }).joinToString(", ").ifEmpty { null },
-    if (lugar.soro != null) R.drawable.ic_soro else lugar.tipo.icone, lugar.tipo.papel, forma, aoTocar,
+    if (lugar.soro != null) R.drawable.ic_soro else lugar.tipo.icone, lugar.tipo.papel, forma, aoTocar = aoTocar,
 )
 
 @Composable

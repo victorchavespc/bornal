@@ -208,6 +208,10 @@ telas() {
   testar AbreAssunto
   adb shell settings put global animator_duration_scale 0
   conferir_pasta "$APKS/nova/app.apk"
+  # Tablet de 11 polegadas: 1280 por 800 dp.
+  adb shell wm size 2560x1600; adb shell wm density 320; sleep 3
+  testar EmTablet
+  adb shell wm size reset; adb shell wm density reset; sleep 3
 }
 
 biblioteca() {

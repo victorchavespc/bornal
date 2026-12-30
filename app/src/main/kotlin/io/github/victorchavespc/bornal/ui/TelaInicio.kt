@@ -93,7 +93,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 
-data class ResumoPasta(val unica: Boolean, val tamanho: Long, val porTipo: Map<TipoItem, Long>, val problemas: Int)
+data class ResumoPasta(val unica: Boolean, val tamanho: Long, val porTipo: Map<TipoItem, Long>, val problemas: Int) {
+    val emOrdem get() = unica && problemas == 0
+}
 
 data class DadosInicio(
     val versao: String,
@@ -162,12 +164,17 @@ fun TelaInicio(dados: DadosInicio, acoes: AcoesInicio) {
         Column(Modifier.fillMaxSize().veuNoAlto(MaterialTheme.colorScheme.background) { rolagem.value.toFloat() }.imePadding().verticalScroll(rolagem), horizontalAlignment = Alignment.CenterHorizontally) {
             Paisagem(procurando, acoes.abrirAjustes) { rolagem.value.toFloat() }
             Column(
-                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).widthIn(max = LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(ENTRE_CARTOES),
+                Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).padding(start = LocalEspacoDoTrilho.current)
+                    .widthIn(max = if (telaDeTablet()) LARGURA_LARGA else LARGURA_MAXIMA).fillMaxWidth().padding(horizontal = 16.dp),
             ) {
-                BotaoGrandeDeSocorro(procurando, acoes.socorro)
-                CampoDeBusca(consulta, stringResource(R.string.busca_dica), Modifier.onFocusChanged { noCampo = it.isFocused }) { consulta = it }
-                if (consulta.isNotBlank()) Resultados(consulta, dados.guias, dados.oQueHa, acoes) else Kit(dados, acoes)
+                // No tablet, o que é de agora fica à esquerda, e os guias, ou o que a busca achou, à direita.
+                EmDuas({
+                    BotaoGrandeDeSocorro(procurando, acoes.socorro)
+                    CampoDeBusca(consulta, stringResource(R.string.busca_dica), Modifier.onFocusChanged { noCampo = it.isFocused }) { consulta = it }
+                    if (consulta.isBlank()) Kit(dados, acoes)
+                }, {
+                    if (consulta.isNotBlank()) Resultados(consulta, dados.guias, dados.oQueHa, acoes) else OsGuias(dados, acoes)
+                }, parteDaPrimeira = 0.46f, entre = ENTRE_CARTOES)
             }
             FimDaTela(semRodape = true)
         }
@@ -198,7 +205,7 @@ private fun Paisagem(recolhida: Boolean, aoAjustes: () -> Unit, rolado: () -> Fl
     }) {
         if (aparece) Cena(alto + 172.dp, Modifier.graphicsLayer { alpha = ((altura.value - 72.dp) / 60.dp).coerceIn(0f, 1f) }, rolado)
         Row(
-            Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 8.dp),
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)).fillMaxWidth().padding(start = LocalEspacoDoTrilho.current + 18.dp, end = 12.dp, top = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(stringResource(R.string.app_nome), Modifier.semantics { heading() }, style = MaterialTheme.typography.displayMedium)
@@ -296,7 +303,7 @@ private const val FECHANDO = 420
 @Composable
 private fun RestoDoKit(dados: DadosInicio, acoes: AcoesInicio) {
     if (dados.haCopia) CartaoRestaurar(dados.senhaErrada, dados.abrindoCopia, acoes)
-    if (dados.pasta != null && (!dados.pasta.unica || dados.pasta.problemas > 0)) CartaoPasta(dados.pasta, acoes)
+    if (dados.pasta != null && !dados.pasta.emOrdem) CartaoPasta(dados.pasta, acoes)
     // Em dia ou sem internet não é notícia: só aparece aqui o que pede atenção.
     when (dados.atualizacao) {
         is EstadoAtualizacao.Baixando, is EstadoAtualizacao.Pronta, is EstadoAtualizacao.Instalando, is EstadoAtualizacao.Falhou ->
@@ -308,13 +315,19 @@ private fun RestoDoKit(dados: DadosInicio, acoes: AcoesInicio) {
     Atalhos(acoes.abrirFerramenta)
     dados.prontidao?.let { CartaoDaProntidao(it) { acoes.abrirFerramenta(Ferramenta.GUARDIAO) } }
     if (dados.quemFez) CartaoDeQuemFez(acoes.seguir, acoes.fecharQuemFez)
+    // Com duas colunas, a pasta em ordem fica desta, que sobra; numa só, vai para o fim, depois dos guias.
+    if (cabemDuas() && dados.pasta?.emOrdem == true) CartaoPasta(dados.pasta, acoes)
+}
+
+@Composable
+private fun OsGuias(dados: DadosInicio, acoes: AcoesInicio) {
     if (dados.salvos.isNotEmpty()) {
         Parte(stringResource(R.string.inicio_salvos))
         Grupo { dados.salvos.forEach { guia -> LinhaDeGuia(guia) { acoes.abrirGuia(guia) } } }
     }
     Parte(stringResource(R.string.inicio_guias))
     Folhetos(dados.guias, acoes.abrirTema)
-    if (dados.pasta != null && dados.pasta.unica && dados.pasta.problemas == 0) CartaoPasta(dados.pasta, acoes)
+    if (!cabemDuas() && dados.pasta?.emOrdem == true) CartaoPasta(dados.pasta, acoes)
 }
 
 /** Só as primeiras: quem abriu o app por outro motivo não precisa rolar por cima de todas. */

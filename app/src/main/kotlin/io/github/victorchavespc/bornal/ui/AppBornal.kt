@@ -16,10 +16,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -216,7 +218,14 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
 
         tela(ROTA_DO_TEMA) { entrada ->
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
-            CapaQueCresce(tema, navegacao) { TelaTema(tema, guias?.doTema(tema).orEmpty(), voltar) { abrir("${Rota.GUIA}/${it.id}") } }
+            val doTema = guias?.doTema(tema).orEmpty()
+            var aberto by rememberSaveable { mutableStateOf("") }
+            CapaQueCresce(tema, navegacao) {
+                if (telaLarga() && guias != null && doTema.isNotEmpty()) {
+                    val guia = doTema.firstOrNull { it.id == aberto } ?: doTema.first()
+                    ListaAoLado({ TelaTema(tema, doTema, voltar, guia.id) { aberto = it.id } }) { key(guia.id) { GuiaAoLado(guia, guias, abrir, { abrir(rotaDoSoro(it)) }) { aberto = it.id } } }
+                } else TelaTema(tema, doTema, voltar) { abrir("${Rota.GUIA}/${it.id}") }
+            }
         }
         tela(Ferramenta.FRASES.rota) { UsarFrases(voltar) }
         tela(Ferramenta.FICHA.rota) { UsarFichas(voltar) { id -> abrir("${Rota.FICHA}?id=${id.orEmpty()}") } }

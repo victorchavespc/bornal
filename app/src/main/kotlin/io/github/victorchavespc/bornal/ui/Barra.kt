@@ -8,7 +8,9 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -17,17 +19,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -94,6 +101,11 @@ val LocalControleDaBarra = staticCompositionLocalOf { ControleDaBarra() }
 /** O que a barra flutuante cobre do pé das telas de aba. */
 internal val ESPACO_DA_BARRA = ALTURA + FOLGA
 
+private val LARGURA_DO_TRILHO = 88.dp
+
+/** O que o trilho de abas do tablet cobre do lado esquerdo. */
+internal val ESPACO_DO_TRILHO = LARGURA_DO_TRILHO + FOLGA * 2
+
 /**
  * Fica por cima das telas, uma só para as cinco abas: na troca de aba ela não sai do lugar, e o fundo escolhido desliza de uma para a outra.
  * Quando outra tela cobre a aba, a barra é coberta junto, como se fosse parte dela.
@@ -109,6 +121,17 @@ fun BarraDeAbas(atual: Aba?, passagem: Passagem, controle: ControleDaBarra, modi
     val memoria = remember { booleanArrayOf(false) }
     val sozinha = recolhida || memoria[0] || passagem.jeito == Jeito.FOLHETO
     SideEffect { memoria[0] = recolhida }
+    if (telaDeTablet()) {
+        val fora = with(LocalDensity.current) { -ESPACO_DO_TRILHO.roundToPx() }
+        AnimatedVisibility(
+            aVista != null && !recolhida, Modifier.fillMaxSize().cobertaComA(ultima, atual != null, passagem),
+            enter = if (sozinha) slideInHorizontally(tween(340, easing = DESLIZAR)) { fora } else EnterTransition.None,
+            exit = if (sozinha) slideOutHorizontally(tween(200, easing = SAIR)) { fora } else ExitTransition.None,
+        ) {
+            Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).padding(start = FOLGA, top = FOLGA, bottom = FOLGA), contentAlignment = Alignment.CenterStart) { Trilho(ultima, aoEscolher) }
+        }
+        return
+    }
     AnimatedVisibility(
         aVista != null && !recolhida, modifier.cobertaComA(ultima, atual != null, passagem),
         enter = if (sozinha) slideInVertically(tween(340, easing = DESLIZAR)) { it } else EnterTransition.None,
@@ -184,22 +207,58 @@ internal fun Abas(atual: Aba, aoEscolher: (Aba) -> Unit) {
     }
 }
 
+/** As mesmas abas, de pé, para o polegar esquerdo de quem segura o tablet com as duas mãos. */
+@Composable
+internal fun Trilho(atual: Aba, aoEscolher: (Aba) -> Unit) {
+    val cores = MaterialTheme.colorScheme
+    val toque = LocalHapticFeedback.current
+    // Com letra grande e pouca altura, as cinco dividem o que houver.
+    BoxWithConstraints(contentAlignment = Alignment.Center) {
+        val altura = minOf(76.dp, (maxHeight - 12.dp) / Aba.entries.size)
+        Surface(
+            Modifier.width(LARGURA_DO_TRILHO), RoundedCornerShape(30.dp), cores.surfaceContainerHigh, shadowElevation = 6.dp,
+            border = if (LocalPaleta.current == Paleta.SOL) BorderStroke(1.5.dp, cores.outline) else BorderStroke(1.dp, cores.outlineVariant),
+        ) {
+            val nomes = Aba.entries.map { stringResource(it.nome) }
+            val letra = medirAbas(nomes, (LARGURA_DO_TRILHO - 12.dp) * nomes.size, iguais = true).first
+            val comeco = animateDpAsState(altura * atual.ordinal, MaterialTheme.motionScheme.defaultSpatialSpec(), label = "aba do trilho")
+            Column(
+                Modifier.padding(6.dp).selectableGroup()
+                    .drawBehind { drawRoundRect(cores.primaryContainer, Offset(0f, comeco.value.toPx()), Size(size.width, altura.toPx()), CornerRadius(24.dp.toPx())) },
+            ) {
+                Aba.entries.forEachIndexed { i, aba ->
+                    val escolhida = aba == atual
+                    val cor = if (escolhida) cores.onPrimaryContainer else cores.onSurfaceVariant
+                    Column(
+                        Modifier.fillMaxWidth().height(altura).clip(RoundedCornerShape(24.dp)).selectable(escolhida, role = Role.Tab) { if (!escolhida) { toque.performHapticFeedback(HapticFeedbackType.SegmentTick); aoEscolher(aba) } },
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
+                    ) {
+                        Icon(painterResource(aba.icone), null, Modifier.size(28.dp), tint = cor)
+                        Text(nomes[i], style = letra, color = cor, maxLines = 1, softWrap = false)
+                    }
+                }
+            }
+        }
+    }
+}
+
 /**
  * A letra e a largura de cada aba. Nome comprido ganha mais espaço que nome curto, e a folga que sobra é igual para todos;
  * se nem assim couber, em tela estreita ou com letra grande, a letra diminui o necessário.
  */
 @Composable
-private fun medirAbas(nomes: List<String>, largura: Dp): Pair<TextStyle, List<Dp>> {
+private fun medirAbas(nomes: List<String>, largura: Dp, iguais: Boolean = false): Pair<TextStyle, List<Dp>> {
     val medidor = rememberTextMeasurer()
     val medidas = LocalDensity.current
     val base = MaterialTheme.typography.labelMedium
-    return remember(nomes, largura, medidas, base) {
+    return remember(nomes, largura, medidas, base, iguais) {
         with(medidas) {
             val maior = minOf(12.5.sp.toPx(), 13.5.dp.toPx())
             fun ocupam(letra: Float) = nomes.map { medidor.measure(it, base.copy(fontSize = letra.toSp()), softWrap = false, maxLines = 1).size.width.toDp() }
             fun larguras(letra: Float) = ocupam(letra).map { (it + 14.dp).coerceAtLeast(50.dp) }
             var letra = maior
-            while (letra > maior * 0.7f && larguras(letra).fold(0.dp, Dp::plus) > largura) letra *= 0.97f
+            fun falta(letra: Float) = if (iguais) ocupam(letra).max() > largura / nomes.size else larguras(letra).fold(0.dp, Dp::plus) > largura
+            while (letra > maior * 0.7f && falta(letra)) letra *= 0.97f
             val precisam = larguras(letra); val sobra = (largura - precisam.fold(0.dp, Dp::plus)) / nomes.size
             base.copy(fontSize = letra.toSp(), lineHeight = (letra * 1.2f).toSp()) to precisam.map { it + sobra }
         }

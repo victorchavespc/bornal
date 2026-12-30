@@ -81,6 +81,11 @@ fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit,
     }
 }
 
+/** O guia aberto ao lado da lista do assunto, no tablet. Guia ligado do mesmo assunto troca aqui mesmo; de outro, abre tela. */
+@Composable
+fun GuiaAoLado(guia: Guia, guias: GuiasDoApp, abrir: (String) -> Unit, verSoro: (TipoDeSoro) -> Unit, trocar: (Guia) -> Unit) =
+    LerGuia(guia, null, guia.soro(verSoro), null, guias.ligados(guia), { if (it.tema == guia.tema) trocar(it) else abrir(rotaDoGuia(it.id)) }) { abrir("${Rota.PASSOS}/${guia.id}") }
+
 /** O botão dos hospitais com soro, só nos guias de picada que têm soro. */
 private fun Guia.soro(abrir: ((TipoDeSoro) -> Unit)?): (() -> Unit)? {
     val tipo = TipoDeSoro.de(if (id == "lonomia") "lagarta" else id) ?: return null
@@ -209,7 +214,7 @@ fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {
 
 @Composable
 fun LerGuia(
-    guia: Guia, voltar: () -> Unit, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, podeSalvar: Boolean = true,
+    guia: Guia, voltar: (() -> Unit)?, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, podeSalvar: Boolean = true,
     seguirPassos: () -> Unit,
 ) {
     val contexto = LocalContext.current

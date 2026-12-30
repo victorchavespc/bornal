@@ -50,6 +50,8 @@ internal object RoupaDoLivro {
             append("--b-campo:${surfaceContainerHigh.naPagina()};--b-traco:${outlineVariant.naPagina()};--b-marca:${primary.naPagina()}}")
         }
         append(if (antigo) semNovidades(WIKI) + WIKI_ANTIGA else WIKI)
+        // Vai à parte: a troca para o navegador antigo não entende uma regra dentro da outra.
+        append("@media(min-width:44rem){${if (antigo) semNovidades(WIKI_LARGA) else WIKI_LARGA}}")
         if (escuro) append(if (antigo) "html{background:${cores.background.css()}!important}" + semNovidades(NOITE_ANTIGA) else NOITE)
         append("</style>")
     }.replace(Regex("\n\\s*"), "")
@@ -138,8 +140,10 @@ internal object RoupaDoLivro {
         body.mediawiki .mw-parser-output .thumb .thumbinner{width:auto!important;max-width:100%!important;padding:0;border:0;background:none}
         body.mediawiki .mw-parser-output .thumb .thumbcaption{padding:8px 4px 0;color:var(--b-fraca);font-size:.92rem;line-height:1.4}
         body.mediawiki .mw-parser-output table{max-width:100%}
-        body.mediawiki .mw-parser-output .infobox{float:none;box-sizing:border-box;width:100%!important;margin:0 0 20px!important;padding:12px;border:0;border-radius:24px;background:var(--b-cartao);color:inherit;font-size:.95rem;line-height:1.45}
-        body.mediawiki .mw-parser-output .infobox table{max-width:100%;margin-left:0!important;margin-right:0!important}
+        body.mediawiki .mw-parser-output :is(.infobox,.toccolours){float:none!important;box-sizing:border-box;width:100%!important;margin:0 0 20px!important;padding:12px;border:0!important;border-radius:24px!important;background:var(--b-cartao)!important;color:inherit;font-size:.95rem!important;line-height:1.45;overflow-wrap:anywhere}
+        body.mediawiki .mw-parser-output :is(.infobox,.toccolours) table{max-width:100%;margin-left:0!important;margin-right:0!important}
+        body.mediawiki .mw-parser-output :is(.infobox,.toccolours) :is(th,td:first-child){overflow-wrap:break-word}
+        body.mediawiki .mw-parser-output .toccolours img{max-width:100%!important;height:auto}
         body.mediawiki .mw-parser-output .wikitable{display:block;width:fit-content;overflow-x:auto;border:0;border-radius:18px;background:var(--b-cartao);font-size:.9rem;line-height:1.4}
         body.mediawiki .mw-parser-output .wikitable :is(td,th){padding:.45em .6em;border-color:var(--b-traco)}
         body.mediawiki .mw-parser-output .ambox{box-sizing:border-box;width:100%!important;margin:0 0 16px!important;border-width:0 0 0 6px;border-radius:14px;background:var(--b-cartao);font-size:.95rem;line-height:1.45}
@@ -149,6 +153,12 @@ internal object RoupaDoLivro {
         body.mediawiki .mw-parser-output .navbox th{margin:.7em 0 .15em;font-weight:700}
         body.mediawiki .catlinks{margin:20px 0 0;padding:12px 16px;border:0;border-radius:18px;background:var(--b-cartao);font-size:.95rem;line-height:1.5}
         body.mediawiki .zim-footer{margin-top:28px;padding:16px 0 0;border-top:2px dashed var(--b-traco);color:var(--b-fraca);font-size:.92rem}
+    """
+
+    /** No tablet, a página fica no meio, com linha de tamanho bom de ler, e o quadro de resumo volta para o lado do texto. */
+    private const val WIKI_LARGA = """
+        body.mediawiki :is(#content,.mw-page-container){max-width:48rem;margin:0 auto!important}
+        body.mediawiki .mw-parser-output :is(.infobox,.toccolours[style*=float],.toccolours.float-right){float:right!important;width:20rem!important;margin:4px 0 20px 28px!important}
     """
 
     /** O que as regras de fora faziam, sem olhar o que há dentro da página: a folga é sempre do corpo, e as molduras de dentro ficam sem a delas. */

@@ -167,6 +167,42 @@ class KitSemInternet {
     }
 }
 
+/** Com a tela no tamanho de um tablet, que emulador.sh põe antes: abas ao lado, e a lista e o guia juntos, também depois de girar. */
+@RunWith(AndroidJUnit4::class)
+class EmTablet {
+    private fun Robo.meio(texto: String) = ver(texto).visibleCenter
+
+    @Test fun deitadoEEmPe() = Robo().run {
+        abrir()
+        ver("Buscar em tudo")
+        assertTrue("os guias não estão ao lado de SOCORRO", meio("Primeiros socorros").x > aparelho.displayWidth / 2 && meio("SOCORRO").x < aparelho.displayWidth / 2)
+        assertTrue("as abas não estão na lateral", meio("Ferramentas").x < aparelho.displayWidth / 8 && meio("Biblioteca").x < aparelho.displayWidth / 8)
+        fotografar("80-tablet-inicio")
+        tocar("Primeiros socorros")
+        verTela("Primeiros socorros")
+        tocar("Queimadura")
+        assertTrue("o guia não abriu ao lado da lista", meio("Não faça").x > aparelho.displayWidth / 2)
+        assertTrue("a lista saiu da tela", meio("AVC (derrame)").x < aparelho.displayWidth / 2)
+        fotografar("81-tablet-assunto")
+        voltar()
+        verInicio()
+        tocar("SOCORRO")
+        assertTrue("os telefones não estão ao lado das situações", meio("RCP: não respira").x > meio("Bombeiros").x)
+        fotografar("82-tablet-socorro")
+        tocar("Engasgou")
+        ver("Passo 1 de")
+        fotografar("83-tablet-passos")
+        voltar()
+        voltar()
+        for ((i, aba) in listOf("Biblioteca", "Mapa", "Perguntar", "Ferramentas").withIndex()) { tocar(aba); verInicio(); fotografar("%d-tablet-%s".format(84 + i, aba.lowercase())) }
+        tocar("Kit")
+        aparelho.executeShellCommand("wm size 1600x2560")
+        ver("Buscar em tudo")
+        assertTrue("em pé, os guias vão para baixo de SOCORRO", aparelho.wait(Until.hasObject(By.pkg(PACOTE).text("Primeiros socorros")), 10_000) && meio("Primeiros socorros").y > meio("SOCORRO").y)
+        fotografar("88-tablet-em-pe")
+    }
+}
+
 /** O mesmo passeio em qualquer versão. Quem lê a conta dos quadros é emulador.sh, para comparar a nova com a anterior na mesma máquina. */
 @RunWith(AndroidJUnit4::class)
 class Passeia {

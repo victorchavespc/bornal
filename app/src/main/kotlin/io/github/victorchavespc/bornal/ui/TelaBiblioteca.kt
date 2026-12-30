@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -99,23 +100,37 @@ fun TelaBiblioteca(dados: DadosBiblioteca, acoes: AcoesBiblioteca) {
     val acervo = dados.acervo.orEmpty()
     val semLivros = dados.acervo != null && acervo.none { it.tipo == TipoItem.BIBLIOTECA } && dados.fila.isEmpty()
     val baixando = dados.fila.any { it.situacao == Situacao.BAIXANDO }
-    TelaLista(titulo = stringResource(R.string.aba_biblioteca), acoes = { BotaoRedondo(R.drawable.ic_espaco, stringResource(R.string.espaco_titulo), aoTocar = acoes.verEspaco) }, entre = 3.dp) {
-        if (semLivros) item(contentType = "capa") {
-            NaLargura(Modifier.padding(top = 5.dp)) {
-                Capa(stringResource(R.string.biblioteca_vazia_titulo), stringResource(R.string.biblioteca_vazia), R.drawable.gravura_livros, Papel.MILHO) {
-                    BotaoCheio(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_baixar, aoTocar = acoes.montarKit)
+    val duas = cabemDuas()
+    TelaLista(titulo = stringResource(R.string.aba_biblioteca), acoes = { BotaoRedondo(R.drawable.ic_espaco, stringResource(R.string.espaco_titulo), aoTocar = acoes.verEspaco) }, entre = 3.dp, largura = if (cabemDuas()) LARGURA_LARGA else LARGURA_MAXIMA) {
+        // No tablet, o que já é da pessoa à esquerda, e o que ela pode baixar à direita.
+        if (duas) {
+            item(contentType = "duas") {
+                NaLargura(Modifier.padding(top = 5.dp)) {
+                    EmDuas({
+                        if (semLivros) SemLivros(acoes.montarKit)
+                        for ((tipo, titulo, icone) in ESTANTES) acervo.filter { it.tipo == tipo }.takeIf { it.isNotEmpty() }?.let { itens ->
+                            Parte(stringResource(titulo))
+                            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) { itens.forEachIndexed { i, livro -> key(livro.caminho) { Linha(livro.nome, livro.detalhe(), icone, tipo.papel, formaNaLista(i, itens.size)) { acoes.abrirLivro(livro) } } } }
+                        }
+                    }, {
+                        if (dados.fila.isNotEmpty()) Parte(stringResource(R.string.biblioteca_baixando))
+                        dados.fila.forEach { key(it.pacote.id) { CartaoDeBaixa(it, baixando, dados.soWifi, acoes) } }
+                        if (dados.novas.isNotEmpty()) LivrosNovos(dados.novas, acoes)
+                        Parte(stringResource(R.string.biblioteca_mais))
+                        MaisLivros(semLivros, acoes)
+                        Grupo { Chave(stringResource(R.string.so_wifi), stringResource(R.string.so_wifi_texto), dados.soWifi, acoes.mudarSoWifi) }
+                    })
                 }
             }
+            return@TelaLista
+        }
+        if (semLivros) item(contentType = "capa") {
+            NaLargura(Modifier.padding(top = 5.dp)) { SemLivros(acoes.montarKit) }
         }
         if (dados.fila.isNotEmpty()) parte(R.string.biblioteca_baixando)
         items(dados.fila, key = { "baixa ${it.pacote.id}" }, contentType = { "baixa" }) { NaLargura(Modifier.padding(bottom = 7.dp).animateItem()) { CartaoDeBaixa(it, baixando, dados.soWifi, acoes) } }
         if (dados.novas.isNotEmpty()) item(contentType = "novas") {
-            NaLargura(Modifier.padding(top = 9.dp)) {
-                Cartao(stringResource(R.string.biblioteca_novas), Tom.AVISO) {
-                    dados.novas.forEach { Text("${it.nome}: ${it.versao.mesEAno()}") }
-                    BotaoCheio(stringResource(R.string.biblioteca_atualizar, LocalContext.current.tamanhoLegivel(dados.novas.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { acoes.baixar(dados.novas) }
-                }
-            }
+            NaLargura(Modifier.padding(top = 9.dp)) { LivrosNovos(dados.novas, acoes) }
         }
         for ((tipo, titulo, icone) in ESTANTES) {
             val itens = acervo.filter { it.tipo == tipo }
@@ -127,17 +142,29 @@ fun TelaBiblioteca(dados: DadosBiblioteca, acoes: AcoesBiblioteca) {
         }
         parte(R.string.biblioteca_mais)
         item(contentType = "mais") {
-            NaLargura {
-                Grupo {
-                    if (!semLivros) Linha(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_kit, aoTocar = acoes.montarKit)
-                    Linha(stringResource(R.string.biblioteca_catalogo), icone = R.drawable.ic_buscar, aoTocar = acoes.verCatalogo)
-                    Linha(stringResource(R.string.biblioteca_abrir), icone = R.drawable.ic_pasta, aoTocar = acoes.abrirArquivo)
-                    Linha(stringResource(R.string.biblioteca_baixar_codigo), icone = R.drawable.ic_codigo, aoTocar = acoes.baixarCodigo)
-                }
-            }
+            NaLargura { MaisLivros(semLivros, acoes) }
         }
         item(contentType = "wifi") { NaLargura(Modifier.padding(top = 9.dp)) { Grupo { Chave(stringResource(R.string.so_wifi), stringResource(R.string.so_wifi_texto), dados.soWifi, acoes.mudarSoWifi) } } }
     }
+}
+
+@Composable
+private fun SemLivros(aoMontar: () -> Unit) = Capa(stringResource(R.string.biblioteca_vazia_titulo), stringResource(R.string.biblioteca_vazia), R.drawable.gravura_livros, Papel.MILHO) {
+    BotaoCheio(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_baixar, aoTocar = aoMontar)
+}
+
+@Composable
+private fun LivrosNovos(novas: List<Pacote>, acoes: AcoesBiblioteca) = Cartao(stringResource(R.string.biblioteca_novas), Tom.AVISO) {
+    novas.forEach { Text("${it.nome}: ${it.versao.mesEAno()}") }
+    BotaoCheio(stringResource(R.string.biblioteca_atualizar, LocalContext.current.tamanhoLegivel(novas.sumOf { it.tamanho })), icone = R.drawable.ic_baixar) { acoes.baixar(novas) }
+}
+
+@Composable
+private fun MaisLivros(semLivros: Boolean, acoes: AcoesBiblioteca) = Grupo {
+    if (!semLivros) Linha(stringResource(R.string.biblioteca_montar), icone = R.drawable.ic_kit, aoTocar = acoes.montarKit)
+    Linha(stringResource(R.string.biblioteca_catalogo), icone = R.drawable.ic_buscar, aoTocar = acoes.verCatalogo)
+    Linha(stringResource(R.string.biblioteca_abrir), icone = R.drawable.ic_pasta, aoTocar = acoes.abrirArquivo)
+    Linha(stringResource(R.string.biblioteca_baixar_codigo), icone = R.drawable.ic_codigo, aoTocar = acoes.baixarCodigo)
 }
 
 @Composable

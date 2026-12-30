@@ -71,13 +71,16 @@ data class Coberto(val alto: Int, val baixo: Int, val esquerda: Int = 0)
 
 /** Folga à esquerda, no alto, à direita e embaixo para um caminho caber inteiro na parte livre do mapa, com espaço para as figuras das pontas e o nome embaixo delas. */
 internal fun folgas(altura: Int, coberto: Coberto, densidade: Float): IntArray {
-    val beira = (36 * densidade).toInt()
     val nome = (52 * densidade).toInt()
-    val botoes = (76 * densidade).toInt()
-    val livre = altura - coberto.alto - coberto.baixo - beira - nome
-    // Com letra muito grande os cartões tomam quase tudo: aí o caminho passa por baixo deles, mas não vira um risco.
     val lado = coberto.esquerda + nome
-    return if (livre < 72 * densidade) intArrayOf(lado, beira, botoes, nome) else intArrayOf(lado, coberto.alto + beira, botoes, coberto.baixo + nome)
+    val botoes = (76 * densidade).toInt()
+    val livre = altura - coberto.alto - coberto.baixo
+    // Num vão estreito, as margens encolhem antes de o caminho encolher: a bandeira fica rente ao cartão, mas aparece.
+    for ((alto, baixo) in listOf(36 to 52, 24 to 24)) {
+        if (livre - (alto + baixo) * densidade >= 72 * densidade) return intArrayOf(lado, coberto.alto + (alto * densidade).toInt(), botoes, coberto.baixo + (baixo * densidade).toInt())
+    }
+    // Com letra muito grande os cartões tomam quase tudo: aí o caminho passa por baixo deles, mas não vira um risco.
+    return intArrayOf(lado, (36 * densidade).toInt(), botoes, nome)
 }
 
 /**

@@ -181,6 +181,8 @@ class MapaTelasTest {
     @Test fun caminhoCabeEntreOsCartoes() {
         // Tela do tamanho da do S26 Ultra, com os cartões que cobriam o caminho.
         assertArrayEquals(intArrayOf(182, 500 + 126, 266, 1000 + 182), folgas(2800, Coberto(500, 1000), 3.5f))
+        // O cartão da volta é mais alto: sobram 143 dp, e as margens encolhem para o caminho não ir parar atrás dele.
+        assertArrayEquals(intArrayOf(182, 700 + 84, 266, 1600 + 84), folgas(2800, Coberto(700, 1600), 3.5f))
         assertArrayEquals(intArrayOf(182, 126, 266, 182), folgas(2800, Coberto(900, 1500), 3.5f))
     }
 

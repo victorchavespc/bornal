@@ -277,7 +277,7 @@
     <string name="rota_de_onde_texto">Escreva um lugar na busca, toque num símbolo do mapa ou segure o dedo em qualquer ponto.</string>
     <string name="rota_daqui">De onde estou</string>
     <string name="rota_escolher_saida">Escolher de onde sair</string>
-    <string name="rota_longe_da_saida">Você não está no começo deste caminho. Para ser guiado, saia de onde você está.</string>
+    <string name="rota_longe_da_saida">Você não está no começo deste caminho.</string>
     <string name="rota_escrita">Passo a passo</string>
     <string name="rota_escrita_vazia">Nenhum caminho aberto no mapa.</string>
     <string name="rota_escrita_depois">Depois de %1$s</string>

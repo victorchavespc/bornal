@@ -2,12 +2,14 @@ package io.github.victorchavespc.bornal.aparelho
 
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Point
 import android.graphics.pdf.PdfDocument
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
 import io.github.victorchavespc.bornal.nucleo.Carta
 import io.github.victorchavespc.bornal.nucleo.Encontro
@@ -170,7 +172,11 @@ class KitSemInternet {
 /** Com a tela no tamanho de um tablet, que emulador.sh põe antes: abas ao lado, e a lista e o guia juntos, também depois de girar. */
 @RunWith(AndroidJUnit4::class)
 class EmTablet {
-    private fun Robo.meio(texto: String) = ver(texto).visibleCenter
+    /** O texto pode sair da tela entre achar e medir, quando o guia do lado está trocando. */
+    private fun Robo.meio(texto: String): Point {
+        repeat(5) { runCatching { return ver(texto).visibleCenter }.onFailure { if (it !is StaleObjectException) throw it }; aparelho.waitForIdle() }
+        return ver(texto).visibleCenter
+    }
 
     @Test fun deitadoEEmPe() = Robo().run {
         abrir()

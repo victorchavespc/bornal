@@ -2,11 +2,13 @@ titulo: Pouca comida por muito tempo
 resumo: Menos esforço, porção igual, um pouco de tudo. Sinais de que a comida está errada, não só pouca.
 palavras: fome, desnutrição, magreza, vitamina, escorbuto, calorias, racionar, porção, jejum, criança magra
 veja: racionar plantas-do-quintal
-consulta: 2026-12-27
+ferramenta: mantimentos
+consulta: 2026-12-30
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 fonte: Médicos Sem Fronteiras, Desnutrição grave | https://medicalguidelines.msf.org/en/viewport/CG/english/severe-acute-malnutrition-16689141.html
 fonte: Médicos Sem Fronteiras, Falta de vitamina C | https://medicalguidelines.msf.org/en/viewport/CG/english/stomatitis-from-scurvy-vitamin-c-deficiency-16689630.html
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Universidade de Nebraska (EUA), Brotos em casa | https://lancaster.unl.edu/growing-edible-sprouts-home/
 ---
 # Quanto
 - O necessário é perto de 2.100 calorias por pessoa por dia. De 10 a 12% devem ser proteína: feijão, ovo, peixe, carne, inseto.
@@ -21,6 +23,12 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.or
 - Gengiva que sangra, ferida que não fecha, dor nas pernas: falta vitamina C. Fruta azeda, folha fresca, broto, pimentão.
 + Remédio: 250 mg de vitamina C, 3 vezes por dia, por 2 semanas ou mais. Criança até 11 anos: 100 mg.
 - Broto de feijão ou de trigo germinado em pano úmido dá verdura quando não há horta.
+# Broto em 3 a 6 dias, sem terra e sem sol
+1. Pegue semente de comer, nunca a tratada para plantio: lentilha, ervilha, grão-de-bico, feijão-mungo, trigo.
+2. Lave, cubra com o dobro de água limpa e deixe de molho por 12 a 16 horas.
+3. Escorra tudo. Deixe num vidro deitado, com a boca coberta por um pano, no escuro.
+4. Enxágue e escorra de 2 a 4 vezes por dia. Água parada apodrece.
+5. Cozinhe antes de comer: o calor e a umidade que fazem o broto também criam micróbio.
 # Quem está perigosamente magro
 Criança com os dois pés inchados, ou só pele e osso, sem vontade de comer.
 Adulto que não levanta, com pé inchado.

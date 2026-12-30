@@ -3,19 +3,23 @@ resumo: Dê soro depois de cada evacuação e mantenha a comida. Muita sede ou m
 palavras: soro caseiro, vômito, sais de reidratação, dor de barriga, disenteria, cólera, sede
 veja: antibiotico-sem-medico tornar-potavel surto-e-isolamento
 ligar: 192
-consulta: 2026-12-27
+ferramenta: soro
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Ministério da Saúde e Secretaria da Saúde de Goiás, Manejo do paciente com diarreia | https://goias.gov.br/saude/wp-content/uploads/sites/34/2013/08/cartaz-do-manejo-de-paciente-com-diarreia-aguda-fb3.pdf
 fonte: Secretaria da Saúde do Rio Grande do Sul, Criança com diarreia | https://saude.rs.gov.br/pediatra-alerta-que-crianca-com-diarreia-deve-ser-avaliada-em-servico-de-saude
 fonte: Secretaria da Saúde do Rio Grande do Sul, Caderneta da criança | https://saude.rs.gov.br/upload/arquivos/202304/10162629-rs-nova-caderneta-da-crianca-2022-menina-rs-miolo.pdf
 fonte: Médicos Sem Fronteiras, Diarreia aguda | https://medicalguidelines.msf.org/en/viewport/CG/english/acute-diarrhoea-16689593.html
 fonte: Médicos Sem Fronteiras, Desidratação | https://medicalguidelines.msf.org/en/viewport/CG/english/dehydration-62194197.html
+fonte: NHS (Reino Unido), Diarreia e vômito | https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
 ---
 # Faça assim
 1. Dê soro de reidratação ou líquidos (água, água de arroz, sopa) depois de cada evacuação.
++ Vomitando, dê uma colher por vez. Aos poucos fica; de uma vez volta.
 2. Use de preferência o envelope de sais, grátis nos postos: dissolva em 1 litro de água tratada, como manda o envelope.
 3. Continue a comida normal e a amamentação.
 4. Lave as mãos e trate a água de beber.
++ Não cozinhe para os outros nem divida toalha até 2 dias depois de passar.
 5. Vá ao serviço de saúde se não melhorar em 2 dias ou se houver sinal de perigo.
 # Soro caseiro, só enquanto não tiver o envelope
 - Com a colher-medida: 1 copo de 200 ml de água tratada, 1 medida rasa de sal (o lado menor) e 2 medidas rasas de açúcar (o lado maior).
@@ -25,6 +29,12 @@ fonte: Médicos Sem Fronteiras, Desidratação | https://medicalguidelines.msf.o
 - Vômitos repetidos, sangue nas fezes, febre alta, recusa de comida.
 - Muito sono ou moleza, sem conseguir beber: é grave, ligue 192.
 - Criança e idoso desidratam depressa: procure atendimento com urgência.
+# Quanto falta de água no corpo
+| Sinal | Falta pouca | Falta muita |
+| Olhos | um pouco fundos | muito fundos |
+| Sede | bebe com vontade | não consegue beber |
+| Jeito | agitado, irritado | mole, dormindo demais |
+| O que fazer | soro em casa | 192 ou hospital, já |
 # Não faça
 - Não dê refrigerante nem adoce suco ou chá.
 - Não tome antibiótico sem médico.

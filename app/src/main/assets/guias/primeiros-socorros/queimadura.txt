@@ -3,16 +3,18 @@ resumo: Água corrente fresca por 20 minutos. Nada de gelo, manteiga, pasta de d
 palavras: queimado, fogo, água quente, óleo quente, vapor, escaldadura, bolha, produto químico, ácido
 veja: ferida-infectada curativo-improvisado choque
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: OMS, Queimaduras | https://www.who.int/news-room/fact-sheets/detail/burns
 fonte: Serviço de saúde britânico (NHS), Queimaduras | https://www.nhs.uk/conditions/burns-and-scalds/treatment/
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
 fonte: Médicos Sem Fronteiras, Queimaduras | https://medicalguidelines.msf.org/en/viewport/CG/english/burns-18482397.html
+fonte: NHS (Reino Unido), Queimadura por ácido e produto químico | https://www.nhs.uk/conditions/acid-and-chemical-burns/
 ---
 # Faça agora
 1. Afaste a pessoa do fogo, do líquido quente ou do produto. Roupa em chamas: deitar, rolar ou abafar com cobertor.
 2. Deixe água corrente fresca, não gelada, sobre a queimadura por 20 minutos. Vale começar até 3 horas depois.
++ Sem torneira: água de garrafa ou pano molhado, trocado sempre. Marque os 20 minutos no relógio: parar antes é o erro mais comum.
 > queimadura: Água da torneira escorrendo sobre a queimadura do braço, por 20 minutos.
 3. Enquanto isso, tire anéis, pulseiras, cinto e roupa próximos. O que estiver grudado na pele, não puxe.
 4. Mantenha o resto do corpo aquecido.
@@ -27,6 +29,7 @@ fonte: Médicos Sem Fronteiras, Queimaduras | https://medicalguidelines.msf.org/
 # Produto químico
 - Pó: escove para fora antes de molhar.
 - Lave com muita água corrente. Corte a roupa em vez de tirar pela cabeça.
+- Continue lavando por cerca de 1 hora, com luva, se tiver.
 - Nos olhos: água corrente sem parar até o atendimento.
 # Não faça
 - Não use gelo, manteiga, óleo, pasta de dente, pó de café nem receita caseira.

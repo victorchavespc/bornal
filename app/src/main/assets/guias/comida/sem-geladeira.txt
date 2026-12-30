@@ -2,7 +2,7 @@ titulo: Comida sem geladeira
 resumo: Porta fechada: 4 horas na geladeira, 48 no congelador cheio, 24 no meio cheio.
 palavras: faltou luz, freezer, estragou, carne, leite, validade, queda de energia
 veja: charque conservar cozinhar-sem-energia galinhas
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: CDC, Alimentos seguros depois de uma emergência | https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: Governo dos EUA (FoodSafety.gov), O que salvar e o que jogar fora | https://www.in.gov/localhealth/portercounty/files/Food-Safety-During-Power-Outage-_-FoodSafety.gov.pdf
@@ -14,13 +14,21 @@ fonte: Embrapa, Qualidade e segurança no consumo de ovos | https://www.infoteca
 - Congelador cheio: 48 horas. Pela metade: 24 horas.
 # Faça assim
 1. Não abra a porta. Anote a hora em que a luz caiu.
++ Decida o que vai pegar antes de abrir. Congelador meio vazio: junte tudo num canto, encostado.
 2. Coma primeiro o que está na geladeira, depois o do congelador, por fim o seco e enlatado.
 3. Passou de 4 horas: ponha carne, leite e sobras em caixa térmica com gelo.
 4. Congelado que ainda tem cristais de gelo pode voltar ao congelador ou ser cozido.
-# Pode ficar sem frio
-- Manteiga e margarina, queijo duro inteiro, como parmesão e provolone.
-- Pão, bolo sem recheio, fruta e verdura inteiras, fruta seca.
-- Mostarda, ketchup, molho de soja, vinagre, azeitona, picles, geleia e pasta de amendoim.
+# Passou de 4 horas: fica ou vai fora
+| Comida | O que fazer |
+| Carne, frango, peixe | fora |
+| Leite, iogurte, queijo mole | fora |
+| Ovo que estava na geladeira | fora |
+| Sobra, comida pronta, sopa | fora |
+| Fruta e verdura cortadas | fora |
+| Fruta e verdura inteiras | fica |
+| Queijo duro inteiro, manteiga, margarina | fica |
+| Pão e bolo sem recheio | fica |
+| Geleia, mostarda, ketchup, picles, azeitona | fica |
 # Se a luz não volta
 1. No primeiro dia, cozinhe a carne e coma. O que sobrar vira charque ou conserva com sal.
 2. Compre e cozinhe só o que se come no mesmo dia. Sobra não se guarda: vai para quem está perto.

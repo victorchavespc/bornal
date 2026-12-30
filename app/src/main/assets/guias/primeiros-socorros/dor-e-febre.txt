@@ -3,18 +3,38 @@ resumo: Descanso, líquidos e remédio na dose da bula. Suspeita de dengue: nada
 palavras: febre alta, dor de cabeça, dipirona, paracetamol, ibuprofeno, termômetro, dor no corpo
 veja: febre-e-tosse antibiotico-sem-medico dengue remedio-vencido
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: NHS (Reino Unido), Febre em adultos | https://www.nhs.uk/symptoms/fever-in-adults/
 fonte: NHS (Reino Unido), Febre em crianças | https://www.nhs.uk/symptoms/fever-in-children/
 fonte: Ministério da Saúde, Dengue | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dengue
 fonte: CDC, Tratamento da dengue | https://www.cdc.gov/dengue/treatment/index.html
 fonte: Médicos Sem Fronteiras, Febre | https://medicalguidelines.msf.org/en/viewport/CG/english/fever-16689066.html
+fonte: NHS (Reino Unido), Paracetamol | https://www.nhs.uk/medicines/paracetamol-for-adults/
+fonte: NHS (Reino Unido), Ibuprofeno | https://www.nhs.uk/medicines/ibuprofen-for-adults/
+fonte: FDA (governo dos EUA), Remédio depois de desastre | https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Febre | https://medlineplus.gov/ency/article/003090.htm
 ---
 # Faça assim
 1. Meça a temperatura, se tiver termômetro. A partir de 38 graus é febre.
++ Na axila, com o braço bem fechado, até apitar. Depois de banho ou de cobertor, espere alguns minutos.
 2. Descanse e beba bastante líquido.
++ Beba até a urina ficar clara. Criança: ofereça de pouco em pouco e continue o peito.
 3. Se incomodar, tome o remédio que você já conhece, na dose da bula.
++ Febre é defesa do corpo. O remédio é para o mal-estar, não para baixar o número.
 4. Observe se aparece algum sinal de perigo.
+# Quanto dar
+O frasco e a bula mandam. Antigripal também tem paracetamol: não some os dois.
+| Remédio | Por vez | No máximo |
+| Paracetamol, adulto | 500 mg a 1 g | 4 vezes em 24 horas |
+| Paracetamol, criança | 15 mg por quilo | 4 vezes em 24 horas |
+| Ibuprofeno, adulto | 200 a 400 mg | 3 vezes em 24 horas, com comida |
+# Quanto é, pelo peso da criança
+| Peso | Paracetamol, por vez |
+| 5 quilos | 75 mg |
+| 10 quilos | 150 mg |
+| 15 quilos | 225 mg |
+| 20 quilos | 300 mg |
+| 30 quilos | 450 mg |
 # Procure atendimento se
 - Bebê com menos de 3 meses tem 38 graus ou mais.
 - A febre não passa em alguns dias ou volta depois de melhorar.
@@ -26,6 +46,13 @@ fonte: Médicos Sem Fronteiras, Febre | https://medicalguidelines.msf.org/en/vie
 # Não faça
 - Não dê AAS a menores de 16 anos.
 - Não tome AAS nem anti-inflamatório, como ibuprofeno, com suspeita de dengue: aumenta o risco de sangramento.
+- Não dê ibuprofeno a bebê com menos de 3 meses ou 5 quilos, a criança com catapora ou desidratada.
+- Não dê banho frio nem esfregue álcool. Não agasalhe demais.
+- Não passe de 3 dias de paracetamol por conta própria.
+# Remédio que passou por enchente, calor ou falta de luz
+- Molhou na enchente: jogue fora, mesmo com a tampa fechada.
+- Passou por incêndio ou muito calor: troque. Mudou de cor, cheiro ou textura: não use.
+- Sem outro, e a vida depende dele: use o que parece intacto e troque na primeira chance.
 # Se o socorro não vem
 - Paracetamol, adulto: 500 mg a 1 grama, até 4 vezes por dia. Nunca mais de 4 gramas em 24 horas. Fígado doente ou quem bebe muito: 2 gramas.
 - Paracetamol, criança: 15 mg por quilo, até 4 vezes por dia. Pese a criança e leia quantos mg há em cada gota ou ml.

@@ -2,15 +2,18 @@ titulo: Ferimento nos olhos
 resumo: Produto químico: lave com água corrente por 15 minutos. Objeto cravado: não tire.
 palavras: cisco, olho, química no olho, soda, cal, pancada no olho, lente de contato
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências nos olhos | https://medlineplus.gov/ency/article/000054.htm
 fonte: Médicos Sem Fronteiras, Conjuntivite | https://medicalguidelines.msf.org/en/viewport/CG/english/conjunctivitis-16689724.html
+fonte: NHS (Reino Unido), Machucado no olho | https://www.nhs.uk/conditions/eye-injuries/
 ---
 # Produto químico
 1. Lave já com água corrente fresca, por 15 minutos no mínimo, segurando as pálpebras abertas.
++ Água de beber serve. Jato fraco, do nariz para fora. 20 minutos é melhor que 15.
 2. Incline a cabeça com o olho atingido para baixo, para não escorrer no outro.
 3. Se usa lente e ela não saiu com a água, tire depois da lavagem.
 4. Vá ao hospital na hora.
++ Leve a embalagem do produto.
 # Cisco
 - Lave as mãos. Pisque várias vezes. Se não sair, lave com água limpa.
 - Se ficar na pálpebra, tire com a ponta de um pano limpo.
@@ -21,6 +24,11 @@ fonte: Médicos Sem Fronteiras, Conjuntivite | https://medicalguidelines.msf.org
 - Vá ao hospital na hora.
 # Pancada ou corte
 - Ponha pano limpo e frio, sem apertar, e vá ao hospital.
+# Vá ao hospital na hora se
+- A vista mudou: embaçou, dobrou ou escureceu.
+- Algo bateu no olho em alta velocidade, como lasca de esmeril ou pedra de roçadeira.
+- Dor forte, sangue no olho, luz que incomoda muito, enjoo ou dor de cabeça.
+- O olho não abre ou não mexe.
 # Não faça
 - Não esfregue nem aperte.
 - Não use cotonete ou pinça na parte colorida do olho.

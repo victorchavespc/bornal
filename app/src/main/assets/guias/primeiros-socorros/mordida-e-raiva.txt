@@ -1,9 +1,9 @@
 titulo: Mordida e raiva
 resumo: Lave na hora com muita água e sabão e procure o posto. A raiva mata, mas a vacina evita.
-palavras: cachorro, gato, morcego, macaco, arranhão, lambida, vacina antirrábica, hidrofobia
+palavras: cachorro, gato, morcego no quarto, macaco, arranhão, lambida, vacina antirrábica, hidrofobia
 veja: ferida-infectada antibiotico-sem-medico
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Raiva | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/raiva
 fonte: NHS (Reino Unido), Mordidas | https://www.nhs.uk/conditions/animal-and-human-bites/
 fonte: OMS, Raiva | https://www.who.int/news-room/fact-sheets/detail/rabies
@@ -11,15 +11,23 @@ fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.o
 ---
 # Faça agora
 1. Lave a ferida imediatamente com muita água e sabão. Depois, passe um antisséptico.
++ Lave por 15 minutos no relógio, mesmo que seja pequena.
 2. Se sangra muito, aperte com pano limpo.
 > pressao: A mão aperta com força o pano dobrado sobre o ferimento.
 3. Cubra com curativo limpo.
++ Mordida que atravessa a pele infecciona fácil, mesmo quando o furo é pequeno.
 4. Vá ao serviço de saúde o mais rápido possível, mesmo em ferida pequena. Lá decidem sobre vacina e soro.
 5. Cão ou gato conhecido: observe por 10 dias. Se adoecer, morrer ou sumir, avise o serviço de saúde.
++ Anote onde ele vive e o telefone do dono. Desconhecido ou que fugiu: conte como se tivesse raiva.
 # Atenção
 - Lambida em ferida e arranhão também contam.
 - Contato com morcego ou outro animal silvestre: procure atendimento sempre, mesmo sem ver a mordida.
 - Depois que os sintomas aparecem, quase ninguém sobrevive. Não espere.
+# Vá ao hospital no mesmo dia se
+- Foi na mão, no pé, no rosto ou na cabeça.
+- Ficou dente, pelo ou terra dentro.
+- Está quente, inchada, com pus, ou você tem febre.
+- A última vacina contra tétano tem mais de 10 anos.
 # Não faça
 - Não toque em morcego, vivo ou morto.
 - Não mexa em animal ferido, com filhote ou comendo.

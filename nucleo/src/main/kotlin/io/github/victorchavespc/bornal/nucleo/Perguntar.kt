@@ -23,7 +23,7 @@ data class Passagem(val de: Procedencia, val titulo: String, val texto: String) 
 internal object Termos {
     private val DE_PERGUNTA = ("eu ele ela nos voce voces isso isto esse essa este esta aquele aquela qual quais onde quanto quanta quantos quantas quem porque pra pro pelo pela seu sua " +
         "devo deve devem posso pode podem preciso precisa ser sou sao era tem ter tinha ha mais menos so ja ate entao aqui ali depois antes agora bem mal todo toda todos todas " +
-        "melhor maneira jeito forma coisa usado usada varios varias tempo caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the me mim te ti lhe lhes vem vir uso usa num numa nuns numas dum duma").split(' ').toSet()
+        "melhor maneira jeito forma coisa usado usada varios varias tempo caso acontece aconteceu saber sei ajuda ajudar vou vai ir ficar fica alguem pessoa gente ou nao nem e o a um uns umas the me mim te ti lhe lhes vem vir uso usa coloco coloca colocar coloque num numa nuns numas dum duma").split(' ').toSet()
 
     fun uteis(texto: String): List<String> = texto.palavras().filter { it.length > 1 && it !in BuscaDeGuias.VAZIAS && it !in DE_PERGUNTA }
 

@@ -2,12 +2,13 @@ titulo: Cozinhar sem energia
 resumo: Fogareiro e churrasqueira só do lado de fora. Use pouca água e pouco fogo.
 palavras: fogareiro, churrasqueira, fogão a lenha, álcool, gás, sem luz
 veja: fogao-de-tijolo fogo sem-geladeira racionar
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 fonte: Cooperação alemã (GIZ), Manual do fogão de tijolo | https://energypedia.info/images/8/8d/En-GIZ_Kenya_brick-rocket-stove-builder%27s-manual-2011.pdf
 fonte: Practical Action, Cozinhar sem fogo | https://infohub.practicalaction.org/server/api/core/bitstreams/b435bc57-498a-4ead-b151-a7d8cd2f8d78/content
+fonte: Anvisa, Boas práticas para serviços de alimentação | https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/manuais-guias-e-orientacoes/cartilha-boas-praticas-para-servicos-de-alimentacao.pdf
 ---
 # Faça assim
 1. Fogão a gás: acenda com fósforo, com a janela aberta.
@@ -25,6 +26,11 @@ fonte: Practical Action, Cozinhar sem fogo | https://infohub.practicalaction.org
 5. Espere: comida mole, 25 minutos. Feijão e carne, de 2 horas a 2 horas e meia.
 6. Ferva de novo antes de comer. Não deixe a panela lá o dia todo: morna, cria bactéria.
 + O calor que ia embora fica preso e termina o serviço. Economiza perto de 40% do combustível.
+# Está cozido?
+- O meio do pedaço mais grosso precisa passar de 70 graus. Sem termômetro: corte e olhe. Nada rosa, caldo claro, fumegando por dentro.
+- Ovo: clara e gema firmes. Peixe: opaco e soltando em lascas.
+- Caldo, sopa e sobra: ferva de novo, com borbulha, antes de comer.
+- Cozinhou e não vai comer em 2 horas, sem geladeira: divida com os vizinhos. Não guarde.
 # Quando o gás acabar
 - Escreva no botijão o dia em que começou: você passa a saber quanto ele dura na sua casa e quando trocar de plano.
 - Depois dele: lenha seca, num fogão de tijolo. Junte lenha antes de precisar e guarde no seco.

@@ -2,16 +2,24 @@ titulo: Quanta água guardar
 resumo: No mínimo 4 litros por pessoa por dia. Comece com 3 dias e, se puder, chegue a 2 semanas.
 palavras: estoque de água, reserva, litros por pessoa, galão
 veja: armazenar chuva escondida-em-casa tornar-potavel
-consulta: 2026-12-27
+ferramenta: mantimentos
+consulta: 2026-12-30
 fonte: CDC, Guardar água para emergências | https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html
 fonte: Ready.gov (Defesa Civil dos EUA), Água | https://www.ready.gov/water
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: OMS, Quanta água é preciso na emergência | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-09-how-much-water-is-needed.pdf
 ---
 # A conta
 - 4 litros por pessoa por dia, para beber, cozinhar e higiene básica.
 - 3 dias: 12 litros por pessoa. 2 semanas: 56 litros por pessoa.
-- Uma família de 4 pessoas precisa de 48 litros para 3 dias e de 224 litros para 2 semanas.
+# Quanto dá para a sua casa
+| Pessoas | 3 dias | 2 semanas |
+| 1 | 12 litros | 56 litros |
+| 2 | 24 litros | 112 litros |
+| 3 | 36 litros | 168 litros |
+| 4 | 48 litros | 224 litros |
+| 6 | 72 litros | 336 litros |
 # Se durar meses
 - 15 litros por pessoa por dia é o que a ajuda humanitária usa como mínimo: beber, cozinhar, lavar corpo, louça e roupa.
 - Só para beber e na comida: de 2,5 a 3 litros. Cozinhar: de 3 a 6. Banho de caneca e mãos: de 2 a 6.

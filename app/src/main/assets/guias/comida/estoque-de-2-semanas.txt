@@ -2,7 +2,8 @@ titulo: Estoque para 2 semanas
 resumo: Compre um pouco a mais do que a família já come. Rode: o mais velho sai primeiro.
 palavras: despensa, guardar comida, quanto comprar, duas semanas, mantimentos, lata, arroz, feijão, validade, emergência
 veja: graos-por-meses racionar
-consulta: 2026-12-27
+ferramenta: mantimentos
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Comida | https://www.ready.gov/food
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
 fonte: Unicamp, Tabela Brasileira de Composição de Alimentos (TACO) | https://www.nescon.medicina.ufmg.br/biblioteca/imagem/1549.pdf
@@ -12,12 +13,21 @@ fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/
 1. Anote o que a família come em 3 dias.
 2. Multiplique por 5: dá para 2 semanas, com folga.
 3. Compre aos poucos, um item a mais por feira.
++ Só o que a família já come. Estoque de comida estranha estraga na prateleira.
 4. Escreva a validade bem grande. O novo vai para trás.
 5. Registre em Mantimentos, no Bornal: ele avisa o vencimento e os dias que restam.
-# Conta pronta, para uma pessoa
-- Guarde para 2 semanas: 4 kg de arroz, 1,5 de feijão, 1,5 de farinha, meio litro de óleo, meio quilo de açúcar, 100 g de sal.
-- Guarde também: 7 latas de peixe ou carne, 7 de legume ou fruta, 1 kg de leite em pó.
-- Guarde 56 litros de água de beber e cozinhar. É o que mais pesa e o que mais se esquece.
+# Conta pronta para 2 semanas
+| O quê | 1 pessoa | 4 pessoas |
+| Água de beber e cozinhar | 56 litros | 224 litros |
+| Arroz | 4 kg | 16 kg |
+| Feijão | 1,5 kg | 6 kg |
+| Farinha | 1,5 kg | 6 kg |
+| Óleo | meio litro | 2 litros |
+| Açúcar | meio quilo | 2 kg |
+| Sal | 100 g | 400 g |
+| Peixe ou carne em lata | 7 latas | 28 latas |
+| Legume ou fruta em lata | 7 latas | 28 latas |
+| Leite em pó | 1 kg | 4 kg |
 # De 2 semanas para 3 meses
 1. Dobre primeiro a água e o jeito de tratar mais água.
 2. Depois, grão e farinha: baratos, duram e enchem.

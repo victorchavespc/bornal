@@ -2,7 +2,7 @@ titulo: Aproveitar a água da chuva
 resumo: Jogue fora a primeira água do telhado, guarde o resto tampado e trate antes de beber.
 palavras: calha, telhado, cisterna, captação, balde, lona
 veja: tornar-potavel armazenar poco-e-cisterna
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Governo Federal, Cisterna de placas de 16 mil litros | https://www.gov.br/mds/pt-br/acoes-e-programas/acesso-a-alimentos-e-a-agua/programa-cisternas/tecnologias-sociais/modelo_01/copy_of_AnexoUnicoIN70_2026Cisternadeplacasde16millitros.pdf
@@ -15,7 +15,12 @@ fonte: Embrapa, Manejo da água em cisterna | https://www.infoteca.cnptia.embrap
 4. Ferva ou clore antes de beber.
 # A conta
 - 1 milímetro de chuva em 1 metro quadrado dá 1 litro.
-- Telhado de 40 metros quadrados com chuva de 10 milímetros: até 400 litros.
+# Quanto o telhado junta
+Já é muito; na prática perde-se um pouco no descarte e no vento.
+| Telhado | Chuva fraca, 5 mm | Chuva boa, 20 mm |
+| 20 metros quadrados | 100 litros | 400 litros |
+| 40 metros quadrados | 200 litros | 800 litros |
+| 80 metros quadrados | 400 litros | 1.600 litros |
 # Descarte que funciona sozinho
 1. Na descida da calha, ponha um T de cano e, embaixo dele, um pedaço de cano em pé, tampado no fundo.
 2. A primeira água enche esse cano. Cheio, a chuva passa direto para o tambor.

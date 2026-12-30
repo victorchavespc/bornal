@@ -2,16 +2,20 @@ titulo: Alergia grave
 resumo: Falta de ar ou rosto inchando depois de picada, comida ou remédio: use a adrenalina e ligue 192.
 palavras: anafilaxia, choque anafilático, alergia, inchaço, garganta fechando, urticária, epinefrina, caneta de adrenalina
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Anafilaxia | https://medlineplus.gov/ency/article/000844.htm
 fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas
 fonte: Médicos Sem Fronteiras, Choque | https://medicalguidelines.msf.org/en/viewport/CG/english/shock-16689371.html
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Adrenalina injetável | https://medlineplus.gov/druginfo/meds/a603002.html
+fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 ---
 # Faça agora
 1. Ligue 192.
 2. Se a pessoa tem caneta de adrenalina, ajude a aplicar na hora, conforme a instrução do aparelho.
++ Do lado de fora da coxa, até por cima da roupa. Sem melhora em 5 minutos e com outra caneta, aplique na outra perna.
 3. Se foi abelha, raspe o ferrão com um cartão ou a unha. Não use pinça.
 4. Deite a pessoa, eleve os pés uns 30 cm e cubra. Se ela respira mal ou se sente pior deitada, deixe sentar.
++ Não deixe levantar nem andar, mesmo que ela diga que melhorou.
 > pernas_elevadas: Pessoa deitada de costas, com as pernas apoiadas uns 30 cm acima do chão.
 5. Se parar de responder e de respirar normalmente, comece a RCP.
 # Sinais, em segundos ou minutos

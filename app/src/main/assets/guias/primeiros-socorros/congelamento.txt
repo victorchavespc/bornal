@@ -2,13 +2,16 @@ titulo: Congelamento da pele
 resumo: Raro no Brasil. Aqueça com água morna, nunca com fogo, e não esfregue.
 palavras: frostbite, dedos gelados, neve, serra, geada, frio extremo
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Congelamento | https://medlineplus.gov/ency/article/000057.htm
+fonte: NHS (Reino Unido), Congelamento da pele | https://www.nhs.uk/conditions/frostbite/
 ---
 # Faça agora
 1. Saia do frio. Tire roupa molhada e anéis. Trate primeiro a hipotermia, se houver.
++ Mão gelada: ponha embaixo da própria axila. Pé: na barriga de alguém.
 2. Se o hospital está perto, só cubra com pano limpo e seco, separe os dedos com gaze e vá.
 3. Sem socorro perto: ponha a parte em água morna, de 40 a 42 graus, por 15 a 30 minutos. Orelha, nariz e rosto: pano morno, várias vezes.
++ Teste a água com o cotovelo: morna, não quente.
 4. Seque, cubra com curativo limpo e separe os dedos.
 5. Mexa o mínimo possível e não deixe congelar de novo.
 # Não faça

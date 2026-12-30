@@ -2,26 +2,41 @@ titulo: Tornar a água potável
 resumo: Coe, depois ferva 5 minutos ou ponha 2 gotas de hipoclorito por litro e espere 30 minutos.
 palavras: tratar água, ferver, cloro, hipoclorito, água sanitária, filtro, sodis, pastilha, beber, purificar, limpar água
 veja: filtro-de-areia armazenar
-consulta: 2026-12-24
+ferramenta: agua
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/index.html
+fonte: EPA (governo dos EUA), Desinfetar água na emergência | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
+fonte: Sodis (Suíça), Desinfetar água no sol | https://www.sodis.ch/methode/anwendung/index_EN.html
 ---
 # Primeiro
 1. Escolha a água mais limpa que houver.
++ Água corrente é melhor que parada. Água escura, com cheiro forte ou com coisa boiando: procure outra.
 2. Deixe assentar a sujeira e passe a água de cima por filtro ou pano limpo.
++ Água barrenta esconde micróbio do cloro. Se continua turva depois de coar, use o dobro de gotas.
 > coar: A água de cima de uma vasilha é despejada em um pano limpo, preso na boca de um balde. A sujeira fica no fundo da vasilha.
 3. Trate por um dos modos abaixo.
 4. Guarde em vasilha limpa, tampada e de boca estreita.
 # Ferver, o modo mais seguro
 - Conte 5 minutos depois que levantar fervura.
 > ferver: Panela no fogo, com bolhas e vapor, e um relógio: 5 minutos.
+- Deixe esfriar tampada, na própria panela. Não ponha gelo de água sem tratar.
 - Para melhorar o gosto, passe a água de uma vasilha limpa para outra.
 # Hipoclorito a 2,5% ou água sanitária
 1. Pingue 2 gotas em cada litro de água, misture e espere 30 minutos antes de beber.
 > gotas: Duas gotas caem em uma garrafa com 1 litro de água. Um relógio marca a espera de 30 minutos.
-- Para mais água: 20 litros, 1 colher de chá (2 ml). 200 litros, 1 colher de sopa (15 ml). 1.000 litros, 100 ml.
 - Água sanitária: só com 2,0 a 2,5% de cloro ativo, sem perfume, corante nem alvejante. Confira o rótulo.
+- Depois da espera, deve ficar um cheiro leve de cloro. Sem cheiro nenhum: repita as gotas e espere mais 15 minutos.
+- Gosto forte: passe de uma vasilha limpa para outra e deixe parada, aberta, por algumas horas.
+# Quanto pôr de hipoclorito ou água sanitária
+Vale para produto de 2,0 a 2,5% de cloro. Espere sempre 30 minutos.
+| Água | Produto |
+| 1 litro | 2 gotas |
+| 5 litros, um galão | 10 gotas |
+| 20 litros, um garrafão | 1 colher de chá (2 ml) |
+| 200 litros, um tambor | 1 colher de sopa (15 ml) |
+| 1.000 litros, a caixa d'água | 100 ml, meio copo |
 # Pastilha
 - Siga a embalagem: a quantidade de água muda de marca para marca.
 # Sol, quando não há outro jeito
@@ -29,5 +44,7 @@ fonte: CDC, Água em emergências | https://www.cdc.gov/water-emergency/about/in
 > garrafa_ao_sol: Garrafa transparente deitada no sol forte, por 5 horas.
 - Deixe pelo menos 5 horas. Com nuvens não é confiável. Não serve para água turva ou muito suja.
 > garrafa_ao_sol: Garrafa transparente deitada no sol forte, por 5 horas.
+- Teste da turvação: ponha a garrafa em pé sobre um texto de letra grande e olhe pela boca. Não dá para ler? Coe mais.
+- Céu meio nublado: 6 horas. Nublado: 2 dias seguidos. Chovendo: junte a água da chuva.
 # Não resolve
 - Não beba água com gasolina, óleo, veneno, metal ou radiação, nem fervida, nem com cloro. Procure outra água.

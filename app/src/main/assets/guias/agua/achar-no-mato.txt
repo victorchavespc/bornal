@@ -1,9 +1,10 @@
 titulo: Achar água no mato
 resumo: Desça para vales, siga o verde e colha orvalho e chuva. Trate sempre antes de beber.
 palavras: riacho, orvalho, bambu, bananeira, cipó, nascente, sede, sobrevivência
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
+fonte: EPA (governo dos EUA), Desinfetar água na emergência | https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water
 ---
 # Onde procurar
 - Fundo de vale, pé de morro e curva de leito seco: cave na parte de fora da curva, onde houver areia úmida.
@@ -11,6 +12,13 @@ fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/sa
 - Mato mais verde que o resto e fila de árvores no meio do campo.
 - Abelhas ou formigas entrando em buraco de árvore podem indicar água dentro.
 - Fendas de pedra e forquilhas de árvore juntam chuva.
+# Qual escolher
+| Fonte | Cuidado |
+| Chuva colhida em lona limpa | a mais segura; trate se ficar guardada |
+| Nascente que sai da pedra | boa; trate |
+| Riacho correndo, longe de gente e de gado | coe e trate |
+| Açude, lagoa e poça | coe bem e trate com o dobro de gotas |
+| Perto de lavoura, mina, posto ou lixão | não use: veneno não sai |
 # Orvalho
 - Antes do sol nascer, amarre panos nas canelas, ande no capim molhado e torça em uma vasilha.
 # Plantas

@@ -1,0 +1,5 @@
+# De onde vem cada peça, com a versão e a soma. soma, nome do arquivo, endereço.
+b7b2bf6fbc95799e42630e394cf95803892ab447c1a8ab629dbc82fbeaf7dfef modelo.safetensors https://huggingface.co/imageomics/bioclip-2/resolve/2957b322090f9cb17ae72c71981c7218a28d81e0/open_clip_model.safetensors
+1bf947e96e943fe50efd5c3e26c37f843a2fa3c358967719a68c8a6d17ce68c8 modelo.json https://huggingface.co/imageomics/bioclip-2/resolve/2957b322090f9cb17ae72c71981c7218a28d81e0/open_clip_config.json
+4648928b006f85d83d28e5a27074ca9363465d82e778d708b369c5eaf54b8ef5 nomes.json https://huggingface.co/datasets/imageomics/TreeOfLife-200M/resolve/5f2dc493b3dc0e544438a04038ab15faa646b749/embeddings/txt_emb_species.json
+c72442de7b0cb7fcb55ab7ca08099d0f42fbd6769efe16ca64c1daa7a8b87db2 nomes.npy https://huggingface.co/datasets/imageomics/TreeOfLife-200M/resolve/5f2dc493b3dc0e544438a04038ab15faa646b749/embeddings/txt_emb_species.npy

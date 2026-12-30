@@ -3,7 +3,7 @@ package io.github.victorchavespc.bornal.nucleo
 /** Os modelos de IA que o Bornal conhece e testa. O tamanho e o SHA-256 são conferidos no download. */
 /** Tudo o que o próprio app escolhe e baixa, com endereço e soma fixos: os modelos de IA, a voz e o ditado. */
 object PacotesDoApp {
-    val TODOS: List<Pacote> = ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL) + PacoteDeDitado.ATUAL
+    val TODOS: List<Pacote> = ModelosDeIa.TODOS + listOfNotNull(VozGravada.ATUAL) + PacoteDeDitado.ATUAL + PacoteDePlantas.ATUAL
 
     /** O que hoje ocupa o lugar deste pacote: ele mesmo, a versão nova dele ou o que veio substituí-lo. */
     fun atual(id: String): Pacote? = TODOS.firstOrNull { it.id == id } ?: TODOS.firstOrNull { id in it.substitui }

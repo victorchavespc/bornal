@@ -1041,6 +1041,35 @@ class BaixaDitado {
     }
 }
 
+/** O reconhecedor baixado de verdade abre no Android, olha uma foto de mamona e avisa que ela mata. A foto é posta na galeria pelo emulador.sh. */
+@RunWith(AndroidJUnit4::class)
+class BaixaPlantas {
+    @Test fun eConheceAMamona() = Robo().run {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Que planta é esta?")
+        ver("Baixe o reconhecedor de plantas")
+        fotografar("99-planta-antes")
+        comecarABaixar("Baixar (3", "plantas", "ia", pequeno = true)
+        permitir()
+        verEm("Antes da primeira foto", 420_000)
+        fotografar("99-planta-aceite")
+        tocar("Entendi")
+        ver("Foto engana")
+        tocar("Escolher uma foto")
+        escolherAFoto("mamona")
+        fotografar("99-planta-enquadrar")
+        tocar("Ver que planta é")
+        verEm("venenosa", 240_000)
+        fotografar("99-planta-veneno")
+        ver("0800")
+        ver("Ricinus communis")
+        fotografar("99-planta-nome")
+        tocar("Outra planta")
+        ver("Fotografe de perto")
+    }
+}
+
 /** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
 @RunWith(AndroidJUnit4::class)
 class UsaIa {

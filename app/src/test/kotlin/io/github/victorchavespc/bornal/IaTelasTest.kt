@@ -351,11 +351,12 @@ class IaTelasTest {
 
     @Test fun fotoDePlantaRecusaELevaAoTelefone() {
         val numeros = mutableListOf<String>()
-        mostrar(Aparencia.ESCURA) { TelaFoto(DadosFoto(pronta, rotulo, lida = LeituraDeFoto.Lida("", true)), AcoesFoto(ligar = { numeros += it })) }
+        mostrar(Aparencia.ESCURA) { TelaFoto(DadosFoto(pronta, rotulo, lida = LeituraDeFoto.Lida("", true)), AcoesFoto(ligar = { numeros += it }, plantas = { numeros += "plantas" })) }
         fotografar("foto-recusa")
-        aparece("Não reconheço isto por foto"); naoAparece("O que está escrito"); naoAparece("Traduzir este texto")
+        aparece("Aqui só leio texto"); naoAparece("O que está escrito"); naoAparece("Traduzir este texto")
         regra.onAllNodesWithText("192 SAMU", substring = true).onFirst().performScrollTo().performClick()
         regra.onNodeWithText("Disque-Intoxicação: 0800\u00A0722\u00A06001").performScrollTo().performClick()
-        assertEquals(listOf("192", "0800 722 6001"), numeros)
+        regra.onNodeWithText("Que planta é esta?").performScrollTo().performClick()
+        assertEquals(listOf("192", "0800 722 6001", "plantas"), numeros)
     }
 }

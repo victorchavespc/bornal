@@ -3,7 +3,6 @@ package io.github.victorchavespc.bornal.nucleo
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
-import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
@@ -11,17 +10,12 @@ import java.nio.IntBuffer
 import java.nio.LongBuffer
 import java.nio.channels.FileChannel
 
-/**
- * O pacote do ditado: um arquivo só, com as quatro peças do reconhecedor de fala (som, ouvido, escrita e lista de sílabas).
- *
- * Formato, tudo em ordem de rede: marca, número de peças, e para cada uma o nome (1 byte de tamanho e as letras), o começo (8 bytes) e o tamanho (8).
- * Depois, as peças. O começo conta do início do arquivo. Quem monta é scripts/ditado/montar.py.
- */
+/** O pacote do ditado: um arquivo só, com as quatro peças do reconhecedor de fala (som, ouvido, escrita e lista de sílabas). */
 object PacoteDeDitado {
     const val EXTENSAO = ".ditado"
     const val CAMINHO = "${ModelosDeIa.PASTA}/ditado$EXTENSAO"
     const val SOM = "som"; const val OUVIDO = "ouvido"; const val ESCRITA = "escrita"; const val SILABAS = "silabas"
-    private val MARCA = "BORNALO1".toByteArray()
+    private val formato = PacoteDePecas("BORNALO1", "ditado", listOf(SOM, OUVIDO, ESCRITA, SILABAS))
 
     /** O pacote que esta versão do app baixa. Remontou? Troque a versão, o tamanho e a soma, que scripts/ci/ditado.sh confere. */
     val ATUAL = Pacote(
@@ -29,26 +23,10 @@ object PacoteDeDitado {
         sha256 = "7dcd13f757429d0ba2d4321aa570fc3bec560ac56a5f1349abbef0cd320e4207",
     )
 
-    fun ehDitado(dados: Bytes): Boolean = dados.tamanho > MARCA.size && ByteArray(MARCA.size).also { dados.ler(0, it, 0, it.size) }.contentEquals(MARCA)
+    fun ehDitado(dados: Bytes): Boolean = formato.ehDeste(dados)
 
-    /** As peças, direto do arquivo, sem copiar para a memória do app. Arquivo cortado ou mexido é recusado inteiro. */
-    fun abrir(canal: FileChannel): Map<String, ByteBuffer> {
-        val dados = BytesDeArquivo(canal)
-        if (!ehDitado(dados)) throw IOException("Não é um pacote de ditado")
-        val lista = ByteBuffer.wrap(ByteArray(minOf(LISTA.toLong(), dados.tamanho).toInt()).also { dados.ler(0, it, 0, it.size) }).position(MARCA.size)
-        try {
-            val pecas = List(lista.getInt().also { if (it !in 1..9) throw IOException("Pacote de ditado estragado") }) {
-                val nome = ByteArray(lista.get().toInt()).also(lista::get).decodeToString()
-                Triple(nome, lista.getLong(), lista.getLong())
-            }
-            return pecas.associate { (nome, comeco, tamanho) ->
-                if (comeco < lista.position() || tamanho !in 1..Int.MAX_VALUE.toLong() || comeco > dados.tamanho - tamanho) throw IOException("Pacote de ditado estragado")
-                nome to canal.map(FileChannel.MapMode.READ_ONLY, comeco, tamanho)
-            }.also { if (!it.keys.containsAll(listOf(SOM, OUVIDO, ESCRITA, SILABAS))) throw IOException("Pacote de ditado incompleto") }
-        } catch (erro: java.nio.BufferUnderflowException) { throw IOException("Pacote de ditado estragado", erro) }
-    }
-
-    private const val LISTA = 4096
+    /** As peças, direto do arquivo, sem copiar para a memória do app. */
+    fun abrir(canal: FileChannel): Map<String, ByteBuffer> = formato.abrir(canal)
 }
 
 /**

@@ -42,6 +42,7 @@ enum class Ferramenta(
     SORO("${Rota.PERTO}?soro=todos&tipos=", R.string.soro_titulo, R.string.soro_palavras, R.drawable.ic_soro, Grupo.SOCORRO),
     FRASES("frases", R.string.frases_titulo, R.string.frases_palavras, R.drawable.ic_frases, Grupo.SOCORRO, R.string.frases_curto),
     RESPIRACAO("respiracao", R.string.respiracao_titulo, R.string.respiracao_palavras, R.drawable.ic_respiracao, Grupo.SOCORRO),
+    PLANTA("planta", R.string.planta_titulo, R.string.planta_palavras, R.drawable.ic_planta, Grupo.SOCORRO),
     LANTERNA("lanterna", R.string.lanterna_titulo, R.string.lanterna_palavras, R.drawable.ic_lanterna, Grupo.SINAL),
     APITO("apito", R.string.apito_titulo, R.string.apito_palavras, R.drawable.ic_apito, Grupo.SINAL),
     MORSE("morse", R.string.morse_titulo, R.string.morse_palavras, R.drawable.ic_morse, Grupo.SINAL),

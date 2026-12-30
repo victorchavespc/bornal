@@ -414,10 +414,26 @@ ditado() {
   testar BaixaDitado
 }
 
+# O reconhecedor de plantas, com uma foto de verdade na galeria. A resposta tem de vir com o aviso de veneno.
+plantas() {
+  local foto=/storage/emulated/0/Pictures/mamona.jpg
+  acordar; sumir; adb shell rm -rf $PASTA
+  instalar "$APKS/nova/app.apk"; instalar "$APKS/nova/testes.apk"; liberar
+  adb shell dumpsys deviceidle disable >/dev/null; adb shell svc wifi enable
+  curl -fsSL --retry 5 --retry-all-errors -o "$APKS/mamona.jpg" "$(awk -F'\t' '/Ricinus communis/ { print $3; exit }' scripts/plantas/fotos.tsv)"
+  adb shell mkdir -p "${foto%/*}"; adb push "$APKS/mamona.jpg" "$foto" >/dev/null
+  if [ "$API" -ge 30 ]; then adb shell content call --uri content://media --method scan_file --arg "$foto" >/dev/null
+  else adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$foto" >/dev/null; fi
+  sleep 3
+  adb shell content query --uri content://media/external/images/media --projection _display_name | grep -q mamona || falha "A galeria não viu a foto de prova"
+  testar BaixaPlantas
+}
+
 # Vem primeiro: sem arquivos na pasta nem versão instalada, só o download pode ter trazido o que aparecer nela.
 passo "Download com o app fechado e a tela apagada" segundo_plano
 passo "Voz gravada, baixada da internet" voz_gravada
 passo "Ditado, baixado da internet" ditado
+passo "Planta por foto, com o reconhecedor baixado da internet" plantas
 # Mesmo se falhou: os passos seguintes começam de um aparelho aceso, sem internet e sem o Bornal.
 acordar; adb shell svc wifi disable
 sumir; adb shell rm -rf $PASTA

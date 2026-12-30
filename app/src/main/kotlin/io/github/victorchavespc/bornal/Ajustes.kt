@@ -130,6 +130,9 @@ class Ajustes(contexto: Context) {
     var viuApresentacao by Logico("viu_apresentacao")
     val novato: Boolean get() = riscosAceitos == 0L && !viuApresentacao
 
+    /** Leu, antes da primeira foto, o que o reconhecedor de plantas erra. */
+    var aceitouPlantas by Logico("aceitou_plantas")
+
     /** O cartão de quem faz o app, fechado no Início. Em Ajustes ele continua. */
     var fechouQuemFez by Logico("fechou_quem_fez")
 

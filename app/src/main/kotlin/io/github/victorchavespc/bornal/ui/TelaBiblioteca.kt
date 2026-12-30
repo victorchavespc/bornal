@@ -47,6 +47,7 @@ import io.github.victorchavespc.bornal.nucleo.Kit
 import io.github.victorchavespc.bornal.nucleo.ListaDeMapas
 import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.Pacote
+import io.github.victorchavespc.bornal.nucleo.PacoteDePlantas
 import io.github.victorchavespc.bornal.nucleo.Projeto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoItem
@@ -217,7 +218,7 @@ private fun SemCatalogo(estado: EstadoCatalogo, aoTentar: () -> Unit) {
 private const val GIGA = 1_000_000_000L
 
 @Composable
-fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, voz: Pacote? = null, ditado: Pacote? = null, aoBaixar: (List<Pacote>) -> Unit) {
+fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: () -> Unit, aoTentar: () -> Unit, mapas: ListaDeMapas? = null, onde: Lugar? = null, voz: Pacote? = null, extras: List<Pacote> = emptyList(), aoBaixar: (List<Pacote>) -> Unit) {
     val contexto = LocalContext.current
     val opcoes = remember(livre) { listOf(1L, 3L, 10L, 20L).map { it * GIGA }.filter { it < livre }.ifEmpty { listOf(GIGA) } }
     // Começa pelo kit padrão: 10 GB levam a Wikipédia inteira em texto.
@@ -228,7 +229,7 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
     val siglas = escolhidos ?: listOfNotNull(sugerido)
     val doMapa = mapas?.estados.orEmpty().filter { it.sigla in siglas }.flatMap { mapas!!.essencial(it) }.distinctBy { it.id }
     val pronto = estado as? EstadoCatalogo.Pronto
-    val cabe = remember(pronto, espaco, doMapa) { pronto?.let { Kit.montar(it.pacotes, espaco, doMapa, voz, ditado) }.orEmpty() }
+    val cabe = remember(pronto, espaco, doMapa) { pronto?.let { Kit.montar(it.pacotes, espaco, doMapa, voz, extras) }.orEmpty() }
     val faltam = cabe.filter { it.id !in jaTem }
     Tela(
         titulo = stringResource(R.string.kit_titulo), aoVoltar = aoVoltar,
@@ -251,8 +252,15 @@ fun TelaKit(estado: EstadoCatalogo, livre: Long, jaTem: Set<String>, aoVoltar: (
         }
         if (cabe.isEmpty()) Text(stringResource(R.string.kit_nada)) else Cartao(stringResource(R.string.kit_leva)) {
             val (mapasQueCabem, outros) = cabe.partition { it in doMapa }
-            val (falas, livros) = outros.partition { it == voz || it == ditado }
-            falas.forEach { ItemDoKit(stringResource(if (it == voz) R.string.kit_voz else R.string.kit_ditado), contexto.tamanhoLegivel(it.tamanho), if (it == voz) R.drawable.ic_voz else R.drawable.ic_microfone, TipoItem.IA.papel, it.id in jaTem) }
+            val (falas, livros) = outros.partition { it == voz || it in extras }
+            falas.forEach {
+                val (nome, icone) = when (it) {
+                    voz -> R.string.kit_voz to R.drawable.ic_voz
+                    PacoteDePlantas.ATUAL -> R.string.kit_plantas to R.drawable.ic_planta
+                    else -> R.string.kit_ditado to R.drawable.ic_microfone
+                }
+                ItemDoKit(stringResource(nome), contexto.tamanhoLegivel(it.tamanho), icone, TipoItem.IA.papel, it.id in jaTem)
+            }
             if (mapasQueCabem.isNotEmpty()) ItemDoKit(stringResource(R.string.kit_mapas_nome, mapas!!.estados.filter { it.sigla in siglas }.joinToString(", ") { it.nome }), contexto.tamanhoLegivel(mapasQueCabem.sumOf { it.tamanho }), R.drawable.ic_mapa, TipoItem.MAPA.papel, mapasQueCabem.all { it.id in jaTem })
             livros.forEach { ItemDoKit(it.nome, it.detalhe(), R.drawable.ic_biblioteca, TipoItem.BIBLIOTECA.papel, it.id in jaTem) }
         }

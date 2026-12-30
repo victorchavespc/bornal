@@ -905,6 +905,25 @@ class Robo {
         esperarAVolta()
     }
 
+    /** Escolhe a única foto da galeria. O Android 10 abre a tela de arquivos; os novos, a grade de fotos. */
+    fun escolherAFoto(nome: String) {
+        val foto = By.desc(Pattern.compile("(?i)(photo|foto|media item).*")).clickable(true)
+        val fim = SystemClock.uptimeMillis() + 30_000
+        while (SystemClock.uptimeMillis() < fim) {
+            if (aparelho.hasObject(By.pkg(Pattern.compile(".*documentsui")))) return escolherNoAndroid(nome)
+            // Fora do Bornal, para não tocar na foto da nossa própria tela.
+            val achada = try { aparelho.findObjects(foto).firstOrNull { it.applicationPackage != PACOTE } } catch (_: StaleObjectException) { null }
+            if (achada != null) {
+                fotografar("99-galeria")
+                achada.click()
+                check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains("Deixe no quadro")), ESPERA)) { "A foto não chegou ao Bornal" }
+                return
+            }
+            SystemClock.sleep(500)
+        }
+        fotografar("falhou-galeria"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-galeria.xml")); error("A foto não apareceu na galeria")
+    }
+
     /** Aceita o lugar e o nome que o Android sugere. */
     fun salvarNoAndroid() {
         val salvar = By.res("android:id/button1")

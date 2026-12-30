@@ -373,7 +373,7 @@ private fun Trecho(trecho: Passagem, abrir: (Procedencia) -> Unit) {
 
 private const val TRECHOS_SEM_IA = 5
 /** Disque-Intoxicação da Anvisa, o mesmo número dos guias de picada e de intoxicação. */
-private const val DISQUE_INTOXICACAO = "0800 722 6001"
+internal const val DISQUE_INTOXICACAO = "0800 722 6001"
 
 @Composable
 fun TelaHistorico(perguntas: List<Guardado<PerguntaFeita>>?, aoVoltar: () -> Unit, aoAbrirFonte: (Procedencia) -> Unit, aoPerguntar: (String) -> Unit, aoApagar: (List<String>) -> Unit) {
@@ -613,7 +613,7 @@ private fun IaPronta(ia: EstadoDaIa, @StringRes semModelo: Int, verModelos: () -
 data class DadosFoto(val ia: EstadoDaIa, val foto: ImageBitmap? = null, val lendo: Boolean = false, val lida: LeituraDeFoto.Lida? = null, @param:StringRes val erro: Int? = null, val voz: Boolean? = null)
 
 class AcoesFoto(
-    val voltar: () -> Unit = {}, val tirar: () -> Unit = {}, val escolher: () -> Unit = {}, val ouvir: () -> Unit = {}, val traduzir: (String) -> Unit = {}, val ligar: (String) -> Unit = {}, val modelos: () -> Unit = {},
+    val voltar: () -> Unit = {}, val tirar: () -> Unit = {}, val escolher: () -> Unit = {}, val ouvir: () -> Unit = {}, val traduzir: (String) -> Unit = {}, val ligar: (String) -> Unit = {}, val modelos: () -> Unit = {}, val plantas: () -> Unit = {},
 )
 
 @Composable
@@ -642,6 +642,7 @@ fun TelaFoto(dados: DadosFoto, acoes: AcoesFoto) {
                 Text(stringResource(R.string.foto_recusa))
                 BotaoSocorro(ligarPara("192")) { acoes.ligar("192") }
                 BotaoContorno(stringResource(R.string.foto_disque_intoxicacao), icone = R.drawable.ic_ligar) { acoes.ligar(DISQUE_INTOXICACAO) }
+                PeDoCartao { BotaoLeve(stringResource(R.string.planta_titulo), icone = R.drawable.ic_planta, aoTocar = acoes.plantas) }
             }
             if (lida.texto.isNotEmpty()) {
                 Cartao {
@@ -656,6 +657,6 @@ fun TelaFoto(dados: DadosFoto, acoes: AcoesFoto) {
             } else if (!lida.identificar) Text(stringResource(R.string.foto_nada))
         }
         dados.erro?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
-        if (dados.foto == null) Text(stringResource(R.string.foto_explica))
+        if (dados.foto == null) { Text(stringResource(R.string.foto_explica)); Ligacao(stringResource(R.string.planta_titulo), aoTocar = acoes.plantas) }
     }
 }

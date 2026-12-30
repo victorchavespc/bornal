@@ -149,15 +149,15 @@
 
     <string name="foto_titulo">Ler texto de uma foto</string>
     <string name="foto_texto_curto">Rótulo, placa ou bula. A IA copia o que está escrito.</string>
-    <string name="foto_explica">Fotografe de perto, com luz e sem tremer. A foto é lida no celular e a cópia é apagada em seguida. Não serve para reconhecer planta, cogumelo, bicho nem comprimido.</string>
+    <string name="foto_explica">Fotografe de perto, com luz e sem tremer. A foto é lida no celular e a cópia é apagada em seguida. Esta tela só lê texto. Para saber que planta é, use “Que planta é esta?”.</string>
     <string name="foto_tirar">Tirar uma foto</string>
     <string name="foto_escolher">Escolher uma foto</string>
     <string name="foto_lendo">Lendo o texto da foto.</string>
     <string name="foto_escrito">O que está escrito</string>
     <string name="foto_confira">Confira no papel. A IA pode ler uma letra ou um número errado, e dose errada faz mal.</string>
-    <string name="foto_nada">Não achei texto nesta foto. Tente mais de perto e com mais luz. Planta, cogumelo, bicho e comprimido o Bornal não reconhece por foto.</string>
-    <string name="foto_recusa_titulo">Não reconheço isto por foto</string>
-    <string name="foto_recusa">O Bornal não diz qual é a planta, o cogumelo, o bicho ou o comprimido de uma foto. Um engano aqui pode matar. Se alguém comeu, bebeu ou foi picado, ligue para o Disque-Intoxicação ou para o 192.</string>
+    <string name="foto_nada">Não achei texto nesta foto. Tente mais de perto e com mais luz. Cogumelo, bicho e comprimido o Bornal não reconhece por foto.</string>
+    <string name="foto_recusa_titulo">Aqui só leio texto</string>
+    <string name="foto_recusa">Cogumelo, bicho e comprimido o Bornal não reconhece por foto: um engano pode matar. Planta tem ferramenta própria. Se alguém comeu, bebeu ou foi picado, ligue para o Disque-Intoxicação ou para o 192.</string>
     <string name="foto_disque_intoxicacao">Disque-Intoxicação: 0800\u00A0722\u00A06001</string>
     <string name="foto_falhou">Não consegui ler esta foto. Tente de novo.</string>
     <string name="foto_sem_permissao">Sem a permissão da câmera, escolha uma foto já tirada. Para liberar: Configurações do celular, Apps, Bornal, Permissões.</string>

@@ -4,13 +4,11 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
@@ -31,7 +29,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
@@ -51,7 +48,6 @@ import io.github.victorchavespc.bornal.nucleo.ModelosDeIa
 import io.github.victorchavespc.bornal.nucleo.Ouvido
 import io.github.victorchavespc.bornal.nucleo.PacoteDeDitado
 import io.github.victorchavespc.bornal.nucleo.Procedencia
-import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.Tradutor
 import io.github.victorchavespc.bornal.servicos
 import io.github.victorchavespc.bornal.som.Ditado
@@ -60,7 +56,6 @@ import io.github.victorchavespc.bornal.som.DitadoDaIa
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.som.podeEscutarSemInternet
 import java.io.ByteArrayOutputStream
-import java.io.File
 import java.io.IOException
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
@@ -359,23 +354,6 @@ private fun UsarTradutor(inicial: String, voltar: () -> Unit, abrir: (String) ->
     )
 }
 
-/** A foto passa pela área temporária só enquanto é lida pela IA ou guardada no cofre. */
-internal class FotoTemporaria(private val contexto: Context) {
-    private val arquivo: File get() = RaizSegura(File(contexto.cacheDir, "fotos").apply { mkdirs() }).resolver("foto.jpg")
-
-    fun endereco(): Uri = FileProvider.getUriForFile(contexto, "${contexto.packageName}.fotos", arquivo)
-    fun apagar() { arquivo.delete() }
-
-    /** Reduzida: a IA não enxerga mais que isso, e a foto inteira não cabe na memória junto com o modelo. */
-    suspend fun reduzir(uri: Uri): Bitmap = withContext(Dispatchers.IO) {
-        ImageDecoder.decodeBitmap(ImageDecoder.createSource(contexto.contentResolver, uri)) { decodificador, info, _ ->
-            decodificador.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            val maior = maxOf(info.size.width, info.size.height)
-            if (maior > LADO_DA_FOTO) decodificador.setTargetSize((info.size.width * LADO_DA_FOTO / maior).coerceAtLeast(1), (info.size.height * LADO_DA_FOTO / maior).coerceAtLeast(1))
-        }
-    }
-}
-
 @Composable
 private fun UsarFoto(voltar: () -> Unit, abrir: (String) -> Unit) {
     val contexto = LocalContext.current
@@ -416,19 +394,14 @@ private fun UsarFoto(voltar: () -> Unit, abrir: (String) -> Unit) {
             aLer = null
         }
     }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { tirou -> if (tirou) ler(temporaria.endereco()) else temporaria.apagar() }
-    fun tirar() { erro = null; if (runCatching { camera.launch(temporaria.endereco()) }.isFailure) erro = R.string.foto_sem_camera }
-    // O Android exige a permissão até para abrir o app de câmera, porque o Bornal também lê códigos QR.
-    val pedirCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { sim -> if (sim) tirar() else erro = R.string.foto_sem_permissao }
-    val galeria = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) ler(uri) }
+    val pegar = lembrarPegarFoto(temporaria, { erro = it }, ::ler)
     TelaFoto(
         DadosFoto(ia, foto?.asImageBitmap(), aLer != null, lida, erro, falando.takeIf { voz != Fala.Estado.SEM_VOZ }),
         AcoesFoto(
             voltar = voltar,
-            tirar = { if (contexto.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) tirar() else pedirCamera.launch(Manifest.permission.CAMERA) },
-            escolher = { erro = null; galeria.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+            tirar = pegar.tirar, escolher = pegar.escolher,
             ouvir = { if (falando) fala.calar() else lida?.let { fala.falar(it.texto) } },
-            traduzir = { abrir("${Rota.TRADUTOR}?texto=${Uri.encode(it.take(Tradutor.MAIOR_TEXTO))}") }, ligar = contexto::discar, modelos = { abrir(Rota.MODELOS) },
+            traduzir = { abrir("${Rota.TRADUTOR}?texto=${Uri.encode(it.take(Tradutor.MAIOR_TEXTO))}") }, ligar = contexto::discar, modelos = { abrir(Rota.MODELOS) }, plantas = { abrir(Ferramenta.PLANTA.rota) },
         ),
     )
 }
@@ -436,4 +409,3 @@ private fun UsarFoto(voltar: () -> Unit, abrir: (String) -> Unit) {
 private const val MARCA = "BornalIa"
 private const val LIMITE_DA_TRADUCAO = 1_200
 private const val LIMITE_DA_FOTO = 1_000
-private const val LADO_DA_FOTO = 1_536

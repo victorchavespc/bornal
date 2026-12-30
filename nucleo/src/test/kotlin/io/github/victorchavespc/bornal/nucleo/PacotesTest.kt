@@ -41,8 +41,8 @@ class PacotesTest {
         assertEquals(voz, Kit.montar(tudo, giga * 3, mapas, voz).first()); assertTrue(voz !in Kit.montar(tudo, giga / 50, mapas, voz))
         for (espaco in listOf(0L, giga / 20, giga / 5, giga * 3)) assertTrue(Kit.montar(tudo, espaco, mapas, voz).sumOf { it.tamanho } <= espaco)
         val ditado = PacoteDeDitado.ATUAL
-        assertTrue(ditado in Kit.montar(tudo, giga * 10, mapas, voz, ditado)); assertTrue("Num kit pequeno, livro e mapa valem mais", ditado !in Kit.montar(tudo, giga * 3, mapas, voz, ditado))
-        for (espaco in listOf(giga * 3, giga * 4, giga * 10)) assertTrue(Kit.montar(tudo, espaco, mapas, voz, ditado).sumOf { it.tamanho } <= espaco)
+        assertTrue(ditado in Kit.montar(tudo, giga * 10, mapas, voz, listOf(ditado))); assertTrue("Num kit pequeno, livro e mapa valem mais", ditado !in Kit.montar(tudo, giga * 3, mapas, voz, listOf(ditado)))
+        for (espaco in listOf(giga * 3, giga * 4, giga * 10)) assertTrue(Kit.montar(tudo, espaco, mapas, voz, listOf(ditado)).sumOf { it.tamanho } <= espaco)
     }
 
     @Test fun projetosDoGitHub() {

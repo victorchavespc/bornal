@@ -30,6 +30,7 @@ saida/
 /avaliacao/
 *.voz
 *.ditado
+*.plantas
 *.onnx
 /voz-*/
 /todas.tsv

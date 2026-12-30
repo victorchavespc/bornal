@@ -16,14 +16,14 @@ Se você criar uma senha de cópia, seus dados vão cifrados para a pasta Bornal
 Trilhas, imagens e textos que você exporta ficam na pasta exportados, sem senha. Outros aplicativos com acesso aos arquivos conseguem ler.
 
 ## Quando o Bornal usa a internet
-- Para procurar versão nova e baixar mapas, a voz, o ditado ou código: GitHub.
+- Para procurar versão nova e baixar mapas, a voz, o ditado, o reconhecedor de plantas ou código: GitHub.
 - Para baixar livros: biblioteca Kiwix e os espelhos dela.
 - Para baixar a inteligência artificial: Hugging Face.
 O pedido leva só o nome do arquivo e a palavra "Bornal". Como em qualquer página da internet, esses serviços veem o endereço de rede (IP) do aparelho e seguem as regras de privacidade deles.
 A procura por versão nova é automática. Para desligar, vá em Ajustes, Atualizar sozinho.
 
 ## O que você pede à IA
-A pergunta, a voz, a foto e a resposta são tratadas dentro do celular. A foto é apagada logo depois da leitura.
+A pergunta, a voz, a foto e a resposta são tratadas dentro do celular. A foto é apagada logo depois da leitura. O mesmo vale para a foto de planta.
 A sua fala vira texto no ditado do Bornal, se você o baixou, no reconhecimento de fala do próprio aparelho ou na IA do Bornal, sempre dentro do celular. O som passa só pela memória e some em seguida. A leitura em voz alta é feita no celular, com a voz Companheira, se você a baixou, ou com a melhor voz sem internet que o aparelho tiver.
 
 ## O que sai do celular quando você manda
@@ -40,7 +40,7 @@ Na primeira abertura o Bornal pede só a pasta e a instalação das próprias at
 - Todos os arquivos: para guardar tudo numa pasta só, a Bornal. O aplicativo não lê outras pastas, a não ser o arquivo ou disco que você escolher.
 - Localização: mapa, trilha, bússola e posição da família. Fica no celular, a não ser que você mande a alguém.
 - Bluetooth, Wi-Fi por perto e NFC: conversas, Farol e etiqueta.
-- Câmera: código QR, documentos e foto para a IA.
+- Câmera: código QR, documentos, foto para a IA e foto de planta.
 - Microfone: avançar passos por voz e ditar perguntas. O som não é gravado.
 - Notificações e alarmes: avisos que você ligou.
 

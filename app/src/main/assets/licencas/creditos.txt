@@ -94,7 +94,22 @@ https://huggingface.co/moondream/parakeet-ultra
 https://huggingface.co/mrfakename/parakeet-ultra-ONNX
 https://creativecommons.org/licenses/by/4.0/deed.pt-br
 
-# Motor do ditado
+# Reconhecedor de plantas
+BioCLIP 2, do Imageomics Institute. Licença MIT. O Bornal usa só a parte que olha a imagem, reduzida a 8 bits. Não vem no app: é baixado só se você pedir.
+https://huggingface.co/imageomics/bioclip-2
+licença: bioclip
+
+# Nomes das plantas
+Flora e Funga do Brasil, do Jardim Botânico do Rio de Janeiro. Licença Creative Commons Atribuição (CC BY). Nomes populares também do Wikidata (domínio público, CC0). Quantas vezes cada planta foi vista no Brasil: contagem do GBIF, em dezembro de 2026.
+https://floradobrasil.jbrj.gov.br
+https://www.wikidata.org
+https://www.gbif.org
+
+# Plantas venenosas
+Os fatos vêm do Guia de Plantas Tóxicas no Rio Grande do Sul, do CIT/RS e da Secretaria da Saúde do estado, de um manual da Universidade Federal de Alfenas e de uma tese da Universidade Federal de Pernambuco. O texto é do Bornal.
+https://www.cit.rs.gov.br
+
+# Motor do ditado e das plantas
 ONNX Runtime, da Microsoft, na versão sem coleta de dados. Licença MIT. A lista traz também as bibliotecas que vêm dentro dela.
 licença: onnxruntime
 

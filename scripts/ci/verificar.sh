@@ -4,7 +4,7 @@ source "$(dirname "$0")/comum.sh"
 if curta; then echo "::notice::Rodada curta: os testes de unidade e de tela ficam para a rodada inteira."; exit 0; fi
 aviso "Nenhum arquivo proibido no repositório"
 # Os .pbf de assets/fontes são só as letras do mapa (Noto, licença livre).
-proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|onnx|pbf|voz|ditado)$' | grep -v '^app/src/main/assets/fontes/' || true)
+proibidos=$(git ls-files | grep -Ei '\.(apk|aab|p12|pfx|jks|keystore|zim|pmtiles|rd5|mbtiles|litertlm|onnx|pbf|voz|ditado|plantas)$' | grep -v '^app/src/main/assets/fontes/' || true)
 [ -z "$proibidos" ] || falha "Arquivo proibido no repositório: $proibidos"
 
 scripts/ambiente.sh
@@ -48,15 +48,20 @@ manifestos="$(find app/build/intermediates -name AndroidManifest.xml -path '*mer
 [ -n "$manifestos" ] || falha "Não achei o manifesto montado para conferir"
 if suspeitos="$(grep -liE 'telemetry|analytics|firebase|crashlytics' $manifestos)"; then falha "Coleta de dados no manifesto: $suspeitos"; fi
 
-aviso "O pacote do ditado no ar"
-fonte=nucleo/src/main/kotlin/io/github/victorchavespc/bornal/nucleo/Ouvido.kt
-arquivo="$(sed -n 's#.*/releases/download/ditado/\([a-z0-9-]*\)\$EXTENSAO.*#\1#p' "$fonte").ditado"; soma="$(sed -n 's/.*sha256 = "\([0-9a-f]\{64\}\)".*/\1/p' "$fonte")"
-if noar="$(curl -fsSL --retry 5 --retry-all-errors "https://github.com/${GITHUB_REPOSITORY:-victorchavespc/bornal}/releases/download/ditado/$arquivo" | sha256sum | cut -c1-64)"; then
-  [ "$noar" = "$soma" ] || falha "O pacote de ditado no ar não é o que o app espera: ninguém conseguiria baixar"
-  echo "$arquivo confere."
-else
-  falha "O pacote de ditado não está no ar: rode o fluxo Ditado antes de publicar"
-fi
+# $1: o fonte. $2: a Release, que é também a extensão. $3: o fluxo que publica.
+no_ar() {
+  local arquivo soma noar
+  arquivo="$(sed -n "s#.*/releases/download/$2/\([a-z0-9-]*\)\$EXTENSAO.*#\1#p" "$1").$2"; soma="$(sed -n 's/.*sha256 = "\([0-9a-f]\{64\}\)".*/\1/p' "$1")"
+  if noar="$(curl -fsSL --retry 5 --retry-all-errors "https://github.com/${GITHUB_REPOSITORY:-victorchavespc/bornal}/releases/download/$2/$arquivo" | sha256sum | cut -c1-64)"; then
+    [ "$noar" = "$soma" ] || falha "O pacote $arquivo no ar não é o que o app espera: ninguém conseguiria baixar"
+    echo "$arquivo confere."
+  else
+    falha "$arquivo não está no ar: rode o fluxo $3 antes de publicar"
+  fi
+}
+aviso "Os pacotes do ditado e das plantas no ar"
+no_ar nucleo/src/main/kotlin/io/github/victorchavespc/bornal/nucleo/Ouvido.kt ditado Ditado
+no_ar nucleo/src/main/kotlin/io/github/victorchavespc/bornal/nucleo/Plantas.kt plantas Plantas
 
 aviso "O que a voz gravada lê inteiro"
 fonte=nucleo/src/main/kotlin/io/github/victorchavespc/bornal/nucleo/VozGravada.kt

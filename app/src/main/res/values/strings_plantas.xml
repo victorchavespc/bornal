@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="planta_titulo">Que planta é esta?</string>
+    <string name="planta_palavras">planta mato árvore flor folha fruto identificar reconhecer foto venenosa tóxica veneno comestível jardim erva botânica nome</string>
+    <string name="planta_explica">Fotografe de perto e com luz a flor ou o fruto. Sem eles, a folha. O Bornal compara com mais de 39 mil espécies do Brasil e avisa se pode ser venenosa. A foto é lida no celular e a cópia é apagada em seguida.</string>
+    <string name="planta_oferta">Baixe o reconhecedor de plantas</string>
+    <string name="planta_oferta_texto">Uma vez no celular, funciona sem internet. Diz o nome da planta pela foto e avisa se ela pode ser venenosa.</string>
+    <string name="planta_apagar">Apagar o reconhecedor (%1$s)</string>
+    <string name="planta_apagar_pergunta">Apagar o reconhecedor de plantas? Sem ele, o Bornal não diz o nome da planta de uma foto.</string>
+
+    <string name="planta_aceite_titulo">Antes da primeira foto</string>
+    <string name="planta_aceite_erra">Ele erra. Nas nossas provas, acertou a espécie de primeira em 7 de cada 10 fotos.</string>
+    <string name="planta_aceite_comer">Nunca coma, faça chá, passe na pele nem dê a alguém ou a um bicho por causa desta resposta.</string>
+    <string name="planta_aceite_veneno">O aviso de veneno pode faltar. Nas provas, 1 em 139 fotos de planta que mata passou sem ele.</string>
+    <string name="planta_aceite_cogumelo">Cogumelo ele não reconhece. Os que matam se parecem com os de comer.</string>
+    <string name="planta_aceitar">Entendi</string>
+    <string name="riscos_planta">Foto engana. Não decida pelo Bornal o que comer, beber ou passar na pele. Quem decide, por sua conta e risco, é você.</string>
+
+    <string name="planta_enquadrar">Deixe no quadro só a planta: a flor, o fruto ou a folha.</string>
+    <string name="planta_enquadrar_gestos">Um dedo move a foto. Dois dedos aproximam.</string>
+    <string name="planta_quadro">A parte da foto que o Bornal vai olhar</string>
+    <string name="planta_perto">Aproximar</string>
+    <string name="planta_mover_esquerda">Mostrar mais à esquerda</string>
+    <string name="planta_mover_direita">Mostrar mais à direita</string>
+    <string name="planta_mover_acima">Mostrar mais acima</string>
+    <string name="planta_mover_abaixo">Mostrar mais abaixo</string>
+    <string name="planta_ver">Ver que planta é</string>
+    <string name="planta_trocar">Trocar a foto</string>
+    <string name="planta_olhando">Olhando a foto.</string>
+    <string name="planta_foto">Foto %1$d da planta</string>
+    <string name="planta_mais_uma">Mais uma foto dela</string>
+    <string name="planta_mais_uma_texto">Outra foto da mesma planta, da folha ou do fruto, ajuda a acertar.</string>
+    <string name="planta_outra">Outra planta</string>
+    <string name="planta_falhou">Não consegui olhar esta foto. Tente de novo.</string>
+
+    <string name="planta_quase_certo">Quase certo que é</string>
+    <string name="planta_parece">Parece ser</string>
+    <string name="planta_do_genero">É do grupo %1$s</string>
+    <string name="planta_da_familia">É da família %1$s</string>
+    <string name="planta_qual_nao_sei">Qual delas, só pela foto, não dá para dizer.</string>
+    <string name="planta_nao_sei">Não dá para dizer qual é</string>
+    <string name="planta_nao_sei_texto">Tente outra foto: de perto, com luz, da flor ou do fruto.</string>
+    <string name="planta_ciencia">%1$s, família %2$s</string>
+    <string name="planta_familia">Família %1$s</string>
+    <string name="planta_tambem">Também chamada de %1$s.</string>
+    <string name="planta_parecidas">As mais parecidas</string>
+    <string name="planta_chance">%1$d%%</string>
+    <string name="planta_chance_falada">%1$d em 100</string>
+    <string name="planta_chance_texto">O número é a chance de ser ela, conferida em fotos do Brasil.</string>
+    <string name="planta_marca_veneno">Venenosa</string>
+
+    <string name="planta_veneno">É venenosa</string>
+    <string name="planta_veneno_talvez">Pode ser venenosa</string>
+    <string name="planta_veneno_nao_coma">Não coma, não faça chá e não deixe criança nem bicho perto.</string>
+    <string name="planta_veneno_3">Pode matar</string>
+    <string name="planta_veneno_2">Faz passar mal</string>
+    <string name="planta_veneno_1">Irrita, ou faz mal em quantidade</string>
+    <string name="planta_veneno_onde">Onde: %1$s.</string>
+    <string name="planta_veneno_faz">O que faz: %1$s.</string>
+    <string name="planta_veneno_alguem">Alguém comeu, ou o leite dela caiu no olho? Ligue já, mesmo sem sentir nada. Leve um pedaço da planta.</string>
+    <string name="planta_ligar">Disque-Intoxicação 0800\u00A0722\u00A06001</string>
+    <string name="planta_guia_intoxicacao">O que fazer no envenenamento</string>
+    <string name="planta_parente_titulo">Tem parente venenosa</string>
+    <string name="planta_parente">%1$s é do mesmo grupo e faz mal. Trate esta como venenosa também.</string>
+    <string name="planta_sem_aviso">Não está na lista de venenosas do Bornal. Isso não quer dizer que seja segura.</string>
+    <string name="planta_guia_coleta">Comer planta do mato: o que saber antes</string>
+    <string name="planta_fontes">Nomes: Flora e Funga do Brasil. Veneno: %1$s.</string>
+    <string name="planta_fonte_cit">Centro de Informação Toxicológica do Rio Grande do Sul</string>
+    <string name="planta_fonte_unifal">Universidade Federal de Alfenas</string>
+    <string name="planta_fonte_ufpe">Universidade Federal de Pernambuco</string>
+
+    <string name="planta_cogumelo">Isto parece um cogumelo</string>
+    <string name="planta_cogumelo_texto">O Bornal não reconhece cogumelo. Os que matam se parecem com os de comer, e o pior pode vir dias depois. Não coma nenhum.</string>
+    <string name="planta_bicho">Isto parece um bicho</string>
+    <string name="planta_bicho_texto">O Bornal só reconhece plantas. Se alguém foi picado ou mordido, abra SOCORRO.</string>
+    <string name="planta_outra_coisa">Não vejo uma planta nesta foto</string>
+    <string name="planta_outra_coisa_texto">Chegue mais perto, com luz, e deixe no quadro só a planta.</string>
+</resources>

@@ -47,6 +47,7 @@ import io.github.victorchavespc.bornal.pasta.Limpeza
 import io.github.victorchavespc.bornal.pessoas.Conversas
 import io.github.victorchavespc.bornal.pessoas.PedidoPorRadio
 import io.github.victorchavespc.bornal.pessoas.RadioBluetooth
+import io.github.victorchavespc.bornal.plantas.OlhoDoBornal
 import io.github.victorchavespc.bornal.socorro.SessaoRcp
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.som.OuvidoDoBornal
@@ -119,6 +120,7 @@ class Servicos(app: Application) {
     val visita by lazy { Visita(app, escopo, armazenamento, presenca, atualizador) }
     val vozNatural by lazy { VozNatural(armazenamento, escopo) }
     val ouvido by lazy { OuvidoDoBornal(armazenamento, escopo) }
+    val olho by lazy { OlhoDoBornal(armazenamento, escopo) }
     val fala by lazy { Fala(app, ajustes, escopo, vozNatural.estado) }
     val rcp by lazy { SessaoRcp(app, escopo, presenca) }
     val sensores by lazy { Sensores(app) }

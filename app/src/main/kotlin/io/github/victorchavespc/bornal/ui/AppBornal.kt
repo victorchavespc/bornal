@@ -213,6 +213,7 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
         tela(Ferramenta.AGUA.rota) { UsarAgua(voltar) { abrir("${Rota.GUIA}/tornar-potavel") } }
         tela(Ferramenta.RAIO.rota) { UsarRaio(voltar) { abrir("${Rota.GUIA}/tempestade-e-raio") } }
         tela(Ferramenta.BAROMETRO.rota) { UsarBarometro(voltar) }
+        tela(Ferramenta.PLANTA.rota) { UsarPlanta(voltar, abrir) }
         tela(Ferramenta.NIVEL.rota) { UsarNivel(voltar) }
         tela(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
         tela(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }

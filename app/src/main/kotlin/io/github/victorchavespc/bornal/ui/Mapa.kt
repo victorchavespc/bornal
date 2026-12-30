@@ -85,6 +85,7 @@ fun NavGraphBuilder.telasDoMapa(voltar: () -> Unit, abrir: (String) -> Unit, abr
     }
     tela(Rota.BAIXAR_MAPAS) { UsarBaixarMapas(voltar) }
     tela(Rota.MEUS_LUGARES) { UsarMeusLugares(voltar, abrirMapa) }
+    tela(Rota.CAMINHO_ESCRITO) { UsarCaminhoEscrito(voltar) }
 }
 
 /** As figuras do mapa nas cores da aparência atual. Desenhar todas toma dois quadros da tela: o app as deixa prontas antes da primeira visita, e elas ficam guardadas para as outras. */
@@ -156,7 +157,7 @@ private fun UsarMapa(abrir: (String) -> Unit) {
     var comVoz by remember { mutableStateOf(!servicos.ajustes.rotaSemVoz) }
     var consulta by rememberSaveable { mutableStateOf("") }
     var marcando by remember { mutableStateOf<LugarNoMapa?>(null) }
-    var partida by remember { mutableStateOf<Lugar?>(null) }
+    var escolhendoSaida by rememberSaveable { mutableStateOf(false) }
     var desenhando by rememberSaveable { mutableStateOf(false) }
     var comDedo by rememberSaveable { mutableStateOf(false) }
     var cor by rememberSaveable { mutableStateOf(CORES_DA_CANETA.first().first) }
@@ -165,15 +166,20 @@ private fun UsarMapa(abrir: (String) -> Unit) {
     val pontoNoMapa = stringResource(R.string.mapa_ponto)
     val marcado = marcadores.firstOrNull { it.valor.lugar() == escolhido?.lugar }
 
-    fun planejar(de: Lugar, alvo: LugarNoMapa, transporte: Transporte = servicos.transporteAte(de.metrosAte(alvo.lugar))) {
-        partida = de
+    val pontoDePartida = stringResource(R.string.rota_partida)
+    fun planejar(de: Lugar, alvo: LugarNoMapa, transporte: Transporte = servicos.transporteAte(de.metrosAte(alvo.lugar)), deOnde: String? = null) {
         mesa.destino.value = null
-        seguindo = false
-        navegador.planejar(de, alvo.lugar, alvo.nome.ifEmpty { pontoNoMapa }, transporte)
+        seguindo = false; escolhendoSaida = false
+        navegador.planejar(de, alvo.lugar, alvo.nome.ifEmpty { pontoNoMapa }, transporte, deOnde)
+    }
+    fun Viagem.comoLugar() = LugarNoMapa(this.nome, TipoDeLugar.OUTRO, this.destino)
+    fun sairDe(lugar: LugarNoMapa) {
+        val alvo = viagem?.comoLugar() ?: destino ?: return
+        planejar(lugar.lugar, alvo, viagem?.transporte ?: servicos.transporteAte(lugar.lugar.metrosAte(alvo.lugar)), lugar.nome.ifEmpty { pontoNoMapa })
     }
     // Quem pediu o caminho antes de o GPS responder só espera: ele aparece sozinho.
-    LaunchedEffect(destino, posicao != null) {
-        val alvo = destino ?: return@LaunchedEffect
+    LaunchedEffect(destino, posicao != null, escolhendoSaida) {
+        val alvo = destino.takeUnless { escolhendoSaida } ?: return@LaunchedEffect
         if (posicao != null) planejar(posicao.lugar, alvo) else if (!local.permitida) pedirLocal()
     }
     // O que deve aparecer inteiro. Os cartões mudam de altura logo depois do pedido, e o quadro se ajeita com eles.
@@ -251,8 +257,9 @@ private fun UsarMapa(abrir: (String) -> Unit) {
     val caminhada = remember(trilha, gravando) { GeoJson.colecao(listOfNotNull(trilha, gravando?.trilha).flatMap { it.partes }.filter { it.size > 1 }.map { parte -> GeoJson.linha(parte.map { it.lugar }) }) }
     val rota = remember(viagem?.rota) { GeoJson.colecao(listOfNotNull(viagem?.rota?.let { GeoJson.linha(it.pontos) })) }
     val andado = remember(passo) { GeoJson.colecao(listOfNotNull(passo?.let { feito(guiado.rota!!, it.faltam, it.lugar) })) }
-    val alvo = remember(escolhido, viagem?.destino) {
-        GeoJson.colecao(listOfNotNull(escolhido?.let { GeoJson.ponto(it.lugar, mapOf("icone" to "escolhido", "nome" to it.nome)) }, viagem?.let { GeoJson.ponto(it.destino, mapOf("icone" to "chegada", "nome" to it.nome)) }))
+    val alvo = remember(escolhido, viagem?.destino, viagem?.saida, viagem?.deOnde) {
+        GeoJson.colecao(listOfNotNull(escolhido?.let { GeoJson.ponto(it.lugar, mapOf("icone" to "escolhido", "nome" to it.nome)) }, viagem?.let { GeoJson.ponto(it.destino, mapOf("icone" to "chegada", "nome" to it.nome)) },
+            viagem?.let { v -> v.deOnde?.let { nome -> GeoJson.ponto(v.saida!!, mapOf("icone" to "escolhido", "nome" to nome)) } }))
     }
     val rumoDaPessoa = passo?.rumo ?: posicao?.rumo?.takeIf { posicao.velocidade > 0.7f }?.toDouble()
     val noMapa = controle.pessoa == null
@@ -265,13 +272,13 @@ private fun UsarMapa(abrir: (String) -> Unit) {
             semMapa = mapas?.vazia == true, filtros = filtros, soro = comSoro, posicao = posicao?.lugar,
             gps = when { !local.permitida -> SituacaoDoGps.SEM_PERMISSAO; !local.ligada -> SituacaoDoGps.DESLIGADO; posicao == null -> SituacaoDoGps.PROCURANDO; else -> SituacaoDoGps.ACHOU },
             seguindo = seguindo, rumoDoMapa = vista.rumo, satelite = satelite.takeIf { mapas?.satelites?.isNotEmpty() == true },
-            escolhido = escolhido, marcado = marcado != null, viagem = viagem, esperandoGps = destino != null, comVoz = comVoz, gravando = gravando,
+            escolhido = escolhido, marcado = marcado != null, viagem = viagem, esperandoGps = destino != null, escolhendoSaida = escolhendoSaida && (viagem != null || destino != null), comVoz = comVoz, gravando = gravando,
             desenho = if (desenhando) Desenho(cor, comDedo, riscos.isNotEmpty()) else null, consulta = consulta, achados = achados, aproximar = lugares.second,
         ),
         AcoesMapa(
             procurar = { consulta = it },
-            escolher = { consulta = ""; mesa.mostrar(it) },
-            fechar = { if (viagem != null) navegador.parar() else if (destino != null) mesa.destino.value = null else mesa.escolhido.value = null },
+            escolher = { consulta = ""; if (escolhendoSaida) sairDe(it) else { navegador.parar(); mesa.mostrar(it) } },
+            fechar = { if (escolhendoSaida) escolhendoSaida = false else if (viagem != null) navegador.parar() else if (destino != null) mesa.destino.value = null else mesa.escolhido.value = null },
             filtrar = { tipo -> mesa.filtros.value = if (tipo in filtros) filtros - tipo else filtros + tipo },
             mudarSoro = { mesa.soro.value = !comSoro },
             verLista = { abrir(if (filtros.isEmpty()) rotaDoSoro() else rotaDosMaisPerto(filtros)) },
@@ -280,8 +287,12 @@ private fun UsarMapa(abrir: (String) -> Unit) {
             mudarSatelite = { satelite = !satelite; servicos.ajustes.vistaDeSatelite = satelite },
             baixar = { abrir(Rota.BAIXAR_MAPAS) },
             ir = mesa::irAte,
-            irDoCentro = { destino?.let { planejar(controle.meio() ?: vista.centro, it) } },
-            transporte = { novo -> servicos.ajustes.transporte = novo.name; viagem?.let { v -> partida?.let { planejar(it, LugarNoMapa(v.nome, TipoDeLugar.OUTRO, v.destino), novo) } } },
+            irDoCentro = { sairDe(LugarNoMapa("", TipoDeLugar.OUTRO, controle.meio() ?: vista.centro)) },
+            mudarSaida = { escolhendoSaida = true },
+            sairDaqui = { (viagem?.comoLugar() ?: destino)?.let { alvo -> escolhendoSaida = false; navegador.parar(); mesa.irAte(alvo) } },
+            inverter = { viagem?.let { v -> v.saida?.let { saida -> planejar(v.destino, LugarNoMapa(v.deOnde ?: pontoDePartida, TipoDeLugar.OUTRO, saida), v.transporte, v.nome.takeIf { it != pontoDePartida }) } } },
+            lerCaminho = { abrir(Rota.CAMINHO_ESCRITO) },
+            transporte = { novo -> servicos.ajustes.transporte = novo.name; viagem?.let { v -> v.saida?.let { planejar(it, v.comoLugar(), novo, v.deOnde) } } },
             comecar = { if (local.permitida && local.ligada) { pedirAvisos(); seguindo = true; navegador.comecar() } else pedirLocal() },
             parar = { seguindo = false; navegador.parar() },
             mudarVoz = { comVoz = !comVoz; navegador.mudarVoz(comVoz) },
@@ -307,8 +318,8 @@ private fun UsarMapa(abrir: (String) -> Unit) {
                 emTraco = if (terminou) emptyList() else pontos
                 if (terminou && pontos.size > 1) escopo.launch { servicos.pessoais.gravar(Tipo.RISCO, Risco(cor, Trilha(listOf(pontos.map { PontoDeTrilha(it) })).compactar())) }
             },
-            aoTocar = { _, id -> if (viagem == null && !desenhando) mesa.escolhido.value = id?.let(porId::get) },
-            aoSegurar = { lugar -> if (viagem == null && !desenhando) mesa.escolhido.value = LugarNoMapa(pontoNoMapa, TipoDeLugar.OUTRO, lugar) },
+            aoTocar = { _, id -> if (escolhendoSaida) id?.let(porId::get)?.let(::sairDe) else if (viagem == null && !desenhando) mesa.escolhido.value = id?.let(porId::get) },
+            aoSegurar = { lugar -> LugarNoMapa(pontoNoMapa, TipoDeLugar.OUTRO, lugar).let { if (escolhendoSaida) sairDe(it) else if (viagem == null && !desenhando) mesa.escolhido.value = it } },
             aoParar = { nova ->
                 // Acompanhando a pessoa, o mapa "para" a cada leitura do GPS: olhar em volta de vez em quando basta.
                 val agora = SystemClock.elapsedRealtime()
@@ -429,6 +440,14 @@ private fun UsarBaixarMapas(voltar: () -> Unit) {
         DadosBaixarMapas(lista, pasta?.indice?.itens.orEmpty(), fila, soWifi, local.posicao?.lugar), voltar, { escopo.launch { servicos.mapas.consultar(obrigar = true) } }, { servicos.downloads.pedir(it); avisos() },
         AcoesBiblioteca(pausar = servicos.downloads::pausar, continuar = servicos.downloads::continuar, desistir = { servicos.escopo.launch { servicos.downloads.cancelar(it) } }, mudarSoWifi = servicos.downloads::mudarSoWifi),
     )
+}
+
+/** As curvas por escrito, para ler antes de sair, mandar a alguém ou copiar em papel. */
+@Composable
+private fun UsarCaminhoEscrito(voltar: () -> Unit) {
+    val contexto = LocalContext.current
+    val viagem by contexto.servicos.navegador.viagem.collectAsStateWithLifecycle()
+    TelaCaminhoEscrito(viagem, voltar) { contexto.enviarTexto(it) }
 }
 
 @Composable

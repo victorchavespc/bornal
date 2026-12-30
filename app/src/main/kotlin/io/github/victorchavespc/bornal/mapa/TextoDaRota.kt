@@ -7,6 +7,7 @@ import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Aviso
 import io.github.victorchavespc.bornal.nucleo.Instrucao
 import io.github.victorchavespc.bornal.nucleo.Manobra
+import io.github.victorchavespc.bornal.nucleo.RotaPronta
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -49,6 +50,15 @@ class TextoDaRota(private val textos: Resources) {
     fun instrucao(i: Instrucao): String {
         val base = if (i.manobra == Manobra.ROTATORIA && i.saida > 0) textos.getString(R.string.manobra_rotatoria_saida, i.saida) else textos.getString(i.manobra.texto())
         return if (i.rua.isEmpty() || i.manobra == Manobra.CHEGADA) base else textos.getString(R.string.manobra_na_rua, base, i.rua)
+    }
+
+    /** Cada curva com o quanto se anda até ela, para ler sem GPS. */
+    fun porEscrito(rota: RotaPronta): List<Triple<Instrucao, String, String>> {
+        var antes = 0.0
+        return rota.instrucoes.map { i ->
+            val metros = rota.metros[i.ponto]
+            Triple(i, instrucao(i), textos.getString(R.string.rota_escrita_depois, distancia(metros - antes))).also { antes = metros }
+        }
     }
 
     fun falar(aviso: Aviso): String {

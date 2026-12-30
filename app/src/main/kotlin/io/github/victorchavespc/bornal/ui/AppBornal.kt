@@ -93,6 +93,7 @@ object Rota {
     const val PERTO = "mais-perto"
     const val BAIXAR_MAPAS = "baixar-mapas"
     const val MEUS_LUGARES = "meus-lugares"
+    const val CAMINHO_ESCRITO = "caminho-escrito"
     const val PERGUNTAR = "perguntar"
     const val PERGUNTAS = "perguntas-feitas"
     const val MODELOS = "modelos-de-ia"

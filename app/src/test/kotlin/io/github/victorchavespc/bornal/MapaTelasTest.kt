@@ -78,6 +78,7 @@ import io.github.victorchavespc.bornal.ui.Desenho
 import io.github.victorchavespc.bornal.ui.Partida
 import io.github.victorchavespc.bornal.ui.PessoaParada
 import io.github.victorchavespc.bornal.ui.TelaBaixarMapas
+import io.github.victorchavespc.bornal.ui.TelaCaminhoEscrito
 import io.github.victorchavespc.bornal.ui.TelaMapa
 import io.github.victorchavespc.bornal.ui.TelaMeusLugares
 import io.github.victorchavespc.bornal.ui.TelaPerto
@@ -111,7 +112,7 @@ class MapaTelasTest {
     private val farmacia = LugarNoMapa("Farmácia de Exemplo", TipoDeLugar.FARMACIA, Lugar(-12.5290, -40.3050), "Itaberaba", horario = "Seg a sáb, 7h às 20h")
     private val pontos = listOf(aqui, Lugar(-12.5300, -40.3030), hospital.lugar)
     private val rota = RotaPronta(Transporte.CARRO, pontos, listOf(Instrucao(1, Manobra.DIREITA, rua = "Avenida do Exemplo"), Instrucao(2, Manobra.CHEGADA)), floatArrayOf(0f, 90f, 260f), 42)
-    private val viagem = Viagem(hospital.lugar, hospital.nome, Transporte.CARRO, rota)
+    private val viagem = Viagem(hospital.lugar, hospital.nome, Transporte.CARRO, rota, saida = aqui)
 
     private fun mostrar(nome: String, aparencia: Aparencia = Aparencia.AUTOMATICA, fonte: Float = 1f, tela: @Composable () -> Unit) {
         vitrine.mostrar(aparencia, fonte, tela)
@@ -138,6 +139,43 @@ class MapaTelasTest {
         val dentroDoTerreno = Lugar(-12.5312, -40.3101)
         assertEquals(pontos + dentroDoTerreno, viagem.copy(destino = dentroDoTerreno).aVista)
         assertEquals(emptyList<Lugar>(), viagem.copy(rota = null).aVista)
+    }
+
+    private val deLonge = viagem.copy(saida = Lugar(-12.9700, -38.5000), deOnde = "Rodoviária de Salvador")
+
+    /** Sai de onde a pessoa está, e um toque troca a partida ou inverte a ida e a volta. */
+    @Test fun aPartidaTrocaEInverte() {
+        val pedidos = mutableListOf<String>()
+        mapa("caminho-daqui", DadosMapa(viagem = viagem, posicao = aqui), AcoesMapa(mudarSaida = { pedidos += "saida" }, inverter = { pedidos += "inverter" }, lerCaminho = { pedidos += "ler" }, comecar = { pedidos += "comecar" }))
+        regra.onNodeWithText("Saindo de onde estou").performClick()
+        regra.onNodeWithContentDescription("Inverter a ida e a volta").performClick()
+        regra.onNodeWithText("Passo a passo").performClick()
+        regra.onNodeWithText("Começar").performClick()
+        assertEquals(listOf("saida", "inverter", "ler", "comecar"), pedidos)
+    }
+
+    /** De outro lugar dá para ver e ler o caminho, mas não para ser guiado. */
+    @Test fun deLongeNaoComecaAGuiar() {
+        mapa("caminho-de-longe", DadosMapa(viagem = deLonge, posicao = aqui))
+        regra.onNodeWithText("Saindo de Rodoviária de Salvador").assertIsDisplayed()
+        regra.onNodeWithText("Passo a passo").assertIsDisplayed()
+        regra.onNodeWithText("Começar").assertDoesNotExist()
+        assertTrue(deLonge.naSaida(deLonge.saida)); assertTrue(!deLonge.naSaida(null)); assertTrue(viagem.naSaida(null))
+    }
+
+    @Test fun escolheDeOndeSai() {
+        val pedidos = mutableListOf<String>()
+        mapa("caminho-escolhendo", DadosMapa(viagem = deLonge, posicao = aqui, escolhendoSaida = true), AcoesMapa(sairDaqui = { pedidos += "daqui" }, irDoCentro = { pedidos += "centro" }, fechar = { pedidos += "fechar" }))
+        regra.onNodeWithText("De onde estou").performClick(); regra.onNodeWithText("Sair do meio do mapa").performClick(); regra.onNodeWithContentDescription("Cancelar").performClick()
+        assertEquals(listOf("daqui", "centro", "fechar"), pedidos)
+    }
+
+    @Test fun caminhoEscrito() {
+        var mandado = ""
+        mostrar("caminho-escrito") { TelaCaminhoEscrito(deLonge, {}) { mandado = it } }
+        regra.onNodeWithText("Vire à direita, Avenida do Exemplo", useUnmergedTree = true).assertIsDisplayed()
+        regra.onNodeWithText("Enviar este caminho").performScrollTo().performClick()
+        assertTrue(mandado, mandado.startsWith("Até Hospital Regional de Exemplo\nSaindo de Rodoviária de Salvador. ") && "\n1. Depois de " in mandado && "vire à direita, Avenida do Exemplo" in mandado)
     }
 
     @Test fun caminhoCabeEntreOsCartoes() {

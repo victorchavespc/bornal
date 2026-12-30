@@ -65,6 +65,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -116,6 +117,8 @@ data class DadosMapa(
     val viagem: Viagem? = null,
     /** A pessoa pediu um caminho e o GPS ainda não respondeu. */
     val esperandoGps: Boolean = false,
+    /** A pessoa vai apontar de onde sai, em vez de sair de onde está. */
+    val escolhendoSaida: Boolean = false,
     val comVoz: Boolean = true,
     val gravando: TrilhaEmCurso? = null,
     val desenho: Desenho? = null,
@@ -128,7 +131,8 @@ class AcoesMapa(
     val procurar: (String) -> Unit = {}, val escolher: (LugarNoMapa) -> Unit = {}, val fechar: () -> Unit = {},
     val filtrar: (TipoDeLugar) -> Unit = {}, val mudarSoro: () -> Unit = {}, val verLista: () -> Unit = {},
     val minhaPosicao: () -> Unit = {}, val norte: () -> Unit = {}, val mudarSatelite: () -> Unit = {}, val baixar: () -> Unit = {},
-    val ir: (LugarNoMapa) -> Unit = {}, val irDoCentro: () -> Unit = {}, val transporte: (Transporte) -> Unit = {}, val comecar: () -> Unit = {}, val parar: () -> Unit = {}, val mudarVoz: () -> Unit = {},
+    val ir: (LugarNoMapa) -> Unit = {}, val irDoCentro: () -> Unit = {}, val mudarSaida: () -> Unit = {}, val sairDaqui: () -> Unit = {}, val inverter: () -> Unit = {}, val lerCaminho: () -> Unit = {},
+    val transporte: (Transporte) -> Unit = {}, val comecar: () -> Unit = {}, val parar: () -> Unit = {}, val mudarVoz: () -> Unit = {},
     val ligar: (String) -> Unit = {}, val marcar: (LugarNoMapa) -> Unit = {}, val enviar: (LugarNoMapa) -> Unit = {}, val ligarGps: () -> Unit = {},
     val meusLugares: () -> Unit = {}, val gravar: () -> Unit = {}, val pausarTrilha: () -> Unit = {}, val terminarTrilha: () -> Unit = {},
     val desenhar: () -> Unit = {}, val mudarCor: (String) -> Unit = {}, val mudarDedo: () -> Unit = {}, val desfazer: () -> Unit = {}, val terminarDesenho: () -> Unit = {},
@@ -141,7 +145,7 @@ val CORES_DA_CANETA = listOf("#d81b8c" to R.string.cor_rosa, "#1769c9" to R.stri
 @Composable
 fun TelaMapa(dados: DadosMapa, acoes: AcoesMapa, mapa: @Composable (Modifier) -> Unit) {
     val andando = dados.viagem?.andando == true
-    BackHandler(enabled = dados.consulta.isNotEmpty() || dados.escolhido != null || dados.viagem != null || dados.desenho != null) {
+    BackHandler(enabled = dados.consulta.isNotEmpty() || dados.escolhido != null || dados.viagem != null || dados.escolhendoSaida || dados.desenho != null) {
         if (dados.consulta.isNotEmpty()) acoes.procurar("") else if (dados.desenho != null) acoes.terminarDesenho() else acoes.fechar()
     }
     val procurando = dados.consulta.isNotEmpty() && !andando
@@ -328,10 +332,17 @@ private fun ColumnScope.Embaixo(dados: DadosMapa, acoes: AcoesMapa) {
             BotaoCheio(stringResource(R.string.fechar), aoTocar = acoes.parar)
         }
         viagem?.andando == true -> PainelDaNavegacao(viagem, acoes)
-        viagem != null -> CartaoDoCaminho(viagem, acoes)
+        dados.escolhendoSaida -> Folha(stringResource(R.string.rota_de_onde), aoFechar = acoes.fechar, fechar = R.string.cancelar) {
+            Text(stringResource(R.string.rota_de_onde_texto))
+            LadoALado(
+                { BotaoCheio(stringResource(R.string.rota_daqui), icone = R.drawable.ic_posicao, aoTocar = acoes.sairDaqui) },
+                { BotaoContorno(stringResource(R.string.rota_do_centro), aoTocar = acoes.irDoCentro) },
+            )
+        }
+        viagem != null -> CartaoDoCaminho(viagem, dados.posicao, acoes)
         dados.esperandoGps -> Folha(stringResource(if (dados.gps == SituacaoDoGps.SEM_PERMISSAO) R.string.gps_sem_permissao else R.string.gps_procurando), aoFechar = acoes.fechar, fechar = R.string.cancelar) {
             Text(stringResource(R.string.gps_procurando_texto))
-            BotaoContorno(stringResource(R.string.rota_do_centro), aoTocar = acoes.irDoCentro)
+            BotaoContorno(stringResource(R.string.rota_escolher_saida), aoTocar = acoes.mudarSaida)
         }
         dados.desenho != null -> Unit
         dados.escolhido != null -> CartaoDoLugar(dados.escolhido, dados, acoes)
@@ -403,8 +414,67 @@ private fun Transporte.nome() = when (this) { Transporte.PE -> R.string.transpor
 @DrawableRes
 private fun Transporte.icone() = when (this) { Transporte.PE -> R.drawable.ic_a_pe; Transporte.BICICLETA -> R.drawable.ic_bicicleta; Transporte.CARRO -> R.drawable.ic_carro }
 
+/** De onde a pessoa sai, que ela troca com um toque, e o botão que inverte a ida e a volta. */
 @Composable
-private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Folha(viagem.nome.ifEmpty { stringResource(R.string.rota_titulo) }, aoFechar = acoes.parar, fechar = R.string.cancelar) {
+private fun DeOnde(viagem: Viagem, acoes: AcoesMapa) = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val cores = MaterialTheme.colorScheme
+    Surface(onClick = acoes.mudarSaida, shape = MaterialTheme.shapes.medium, color = cores.surfaceContainerHighest, modifier = Modifier.weight(1f)) {
+        Row(Modifier.heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(if (viagem.deOnde == null) R.drawable.ic_posicao else R.drawable.ic_marcador), null, Modifier.size(22.dp), tint = cores.secondary)
+            Text(stringResource(R.string.rota_saindo, viagem.deOnde ?: stringResource(R.string.rota_onde_estou)), Modifier.padding(start = 12.dp))
+        }
+    }
+    BotaoRedondo(R.drawable.ic_trocar, stringResource(R.string.rota_inverter), aoTocar = acoes.inverter)
+}
+
+/** As curvas por escrito. Servem sem GPS, sem voz e, copiadas em papel, sem celular. */
+@Composable
+fun TelaCaminhoEscrito(viagem: Viagem?, voltar: () -> Unit, enviar: (String) -> Unit) {
+    val rota = viagem?.rota
+    val textos = LocalResources.current
+    val linhas = remember(rota, textos) { rota?.let { TextoDaRota(textos).porEscrito(it) }.orEmpty() }
+    Tela(titulo = stringResource(R.string.rota_escrita), aoVoltar = voltar) {
+        if (viagem == null || rota == null) { Text(stringResource(R.string.rota_escrita_vazia)); return@Tela }
+        val resumo = "${duracaoLegivel(rota.duracao)}, ${distanciaLegivel(rota.total)}"
+        val saida = stringResource(R.string.rota_saindo, viagem.deOnde ?: stringResource(R.string.rota_onde_estou))
+        val para = stringResource(R.string.rota_para, viagem.nome)
+        Text(para, style = MaterialTheme.typography.titleLarge)
+        Text("$saida. $resumo", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Grupo {
+            linhas.forEach { (instrucao, texto, depoisDe) ->
+                Surface(color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 10.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
+                        val seta = instrucao.manobra.seta()
+                        Icon(painterResource(seta.desenho), null, Modifier.size(26.dp).rotate(seta.graus), tint = MaterialTheme.colorScheme.secondary)
+                        Column(Modifier.padding(start = 14.dp)) {
+                            Text(depoisDe, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(texto, style = MaterialTheme.typography.titleMedium)
+                        }
+                    }
+                }
+            }
+        }
+        Text(stringResource(R.string.rota_escrita_dica), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        BotaoContorno(stringResource(R.string.rota_enviar), icone = R.drawable.ic_enviar) {
+            enviar((listOf(para, "$saida. $resumo") + linhas.mapIndexed { i, (_, texto, depoisDe) -> "${i + 1}. $depoisDe, ${texto.replaceFirstChar(Char::lowercase)}" }).joinToString("\n"))
+        }
+    }
+}
+
+@Composable
+private fun CartaoDoCaminho(viagem: Viagem, posicao: Lugar?, acoes: AcoesMapa) = Folha(
+    viagem.nome.ifEmpty { stringResource(R.string.rota_titulo) }, aoFechar = acoes.parar, fechar = R.string.cancelar,
+    botoes = if (!viagem.calculando && (viagem.falha != null || viagem.rota == null)) null else ({
+        // Enquanto calcula, o botão só guarda o lugar: o leitor de tela não o anuncia.
+        Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) {
+            LadoALado(
+                if (viagem.naSaida(posicao)) ({ BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, aoTocar = acoes.comecar) }) else null,
+                if (viagem.pelaTrilha) null else ({ BotaoContorno(stringResource(R.string.rota_escrita), icone = R.drawable.ic_lista, habilitado = !viagem.calculando, aoTocar = acoes.lerCaminho) }),
+            )
+        }
+    }),
+) {
+    if (viagem.saida != null) DeOnde(viagem, acoes)
     if (!viagem.pelaTrilha) Seletor(Transporte.entries.map { stringResource(it.nome()) }, viagem.transporte.ordinal, icones = Transporte.entries.map { it.icone() }) { acoes.transporte(Transporte.entries[it]) }
     val rota = viagem.rota
     when {
@@ -431,9 +501,8 @@ private fun CartaoDoCaminho(viagem: Viagem, acoes: AcoesMapa) = Folha(viagem.nom
                     if (rota.subida >= 30 && viagem.transporte != Transporte.CARRO) Text(stringResource(R.string.rota_subida, rota.subida), style = letras.bodyLarge)
                 }
             }
+            if (!viagem.naSaida(posicao)) Text(stringResource(R.string.rota_longe_da_saida))
             LembreteDeRiscos(R.string.riscos_rota, comAtalho = false)
-            // Enquanto calcula, o botão só guarda o lugar: o leitor de tela não o anuncia.
-            Box(if (viagem.calculando) Modifier.clearAndSetSemantics {} else Modifier) { BotaoCheio(stringResource(R.string.rota_comecar), !viagem.calculando, R.drawable.ic_norte, aoTocar = acoes.comecar) }
         }
     }
 }

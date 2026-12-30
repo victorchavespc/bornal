@@ -18,6 +18,7 @@ import io.github.victorchavespc.bornal.nucleo.RotaPronta
 import io.github.victorchavespc.bornal.nucleo.Roteirista
 import io.github.victorchavespc.bornal.nucleo.SituacaoNaRota
 import io.github.victorchavespc.bornal.nucleo.Transporte
+import io.github.victorchavespc.bornal.nucleo.metrosAte
 import io.github.victorchavespc.bornal.som.Fala
 import io.github.victorchavespc.bornal.tarefa.ServicoAtivo
 import io.github.victorchavespc.bornal.tarefa.TarefaAtiva
@@ -39,9 +40,17 @@ data class Viagem(
     val andando: Boolean = false, val andamento: Andamento? = null, val chegou: Boolean = false,
     /** Volta por uma trilha gravada: não há outro caminho para calcular. */
     val pelaTrilha: Boolean = false,
+    val saida: Lugar? = null,
+    /** O nome do lugar que a pessoa escolheu para sair. Nulo: sai de onde ela está. */
+    val deOnde: String? = null,
 ) {
     /** O que a pessoa precisa ver antes de sair: o caminho e o lugar, que pode ficar um pouco além do fim da rua. */
     val aVista: List<Lugar> get() = rota?.let { it.pontos + destino }.orEmpty()
+
+    /** Só dá para guiar quem está no começo do caminho. */
+    fun naSaida(posicao: Lugar?): Boolean = deOnde == null || saida == null || posicao != null && posicao.metrosAte(saida) < PERTO_DA_SAIDA
+
+    private companion object { const val PERTO_DA_SAIDA = 200.0 }
 }
 
 /** Calcula o caminho e guia a pessoa, com voz, tudo no aparelho. Continua com a tela apagada. */
@@ -63,9 +72,9 @@ class Navegador(
     }
 
     /** Mostra o caminho de [de] até [ate], sem começar. */
-    fun planejar(de: Lugar, ate: Lugar, nome: String, transporte: Transporte) {
+    fun planejar(de: Lugar, ate: Lugar, nome: String, transporte: Transporte, deOnde: String? = null) {
         parar()
-        _viagem.value = Viagem(ate, nome, transporte, calculando = true)
+        _viagem.value = Viagem(ate, nome, transporte, calculando = true, saida = de, deOnde = deOnde)
         calcular(de, null)
     }
 
@@ -91,7 +100,7 @@ class Navegador(
                 Result.failure(RotaImpossivel(FalhaDeRota.ERRO, detalhe = erro.toString()))
             }
             _viagem.update { atual ->
-                if (atual == null || atual.destino != pedido.destino || atual.transporte != pedido.transporte) atual
+                if (atual == null || atual.destino != pedido.destino || atual.saida != pedido.saida || atual.transporte != pedido.transporte) atual
                 else atual.copy(rota = resultado.getOrNull() ?: atual.rota, falha = resultado.exceptionOrNull() as? RotaImpossivel, calculando = false)
             }
         }

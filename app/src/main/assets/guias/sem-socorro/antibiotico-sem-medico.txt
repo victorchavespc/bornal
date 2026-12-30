@@ -40,7 +40,7 @@ fonte: Médicos Sem Fronteiras, Doxiciclina: quem não pode | https://medicalgui
 3. Olhe em 48 horas. Se piorou, o remédio não é esse ou é preciso cirurgia.
 4. Placa na pele, inchaço no rosto, falta de ar: pare na hora. Veja o guia de alergia grave.
 # Quem não pode
-- Doxiciclina: grávida, quem amamenta e menor de 8 anos.
+- Doxiciclina: grávida, quem amamenta e menor de 8 anos, salvo na febre maculosa. Veja o guia de carrapato.
 - Ciprofloxacino: evite na grávida.
 - Rim doente muda a dose de quase todos.
 # Não faça

@@ -1,11 +1,13 @@
 titulo: Carrapato e febre maculosa
 resumo: Tire com pinça, puxando reto. Febre nos 14 dias seguintes: posto de saúde já, e conte do carrapato.
 palavras: tirar carrapato, febre maculosa, micuim, capivara, cavalo, picada, mato, trilha, manchas, pinça
-veja: dor-e-febre animais
+veja: dor-e-febre animais antibiotico-sem-medico
 ligar: 192
 consulta: 2026-12-30
 fonte: Ministério da Saúde, Febre maculosa | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/f/febre-maculosa
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Tirar carrapato | https://medlineplus.gov/ency/article/007211.htm
+fonte: Ministério da Saúde, Nota Técnica 97/2022, doses na febre maculosa | https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2022/sei_ms-0029017249-nota-tecnica.pdf
+fonte: Ministério da Saúde, Nota Técnica 88/2025, febre maculosa | https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2025/nota-tecnica-no-88-2025-cgzv-dedt-svsa-ms.pdf
 ---
 # Tire agora
 1. Pegue o carrapato com pinça, bem rente à pele. Sem pinça, use papel ou pano, nunca o dedo nu.
@@ -33,3 +35,11 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Tirar carrapato | h
 4. Ponha a roupa em água fervente.
 # Onde existe
 - A forma que mais mata: Sudeste e norte do Paraná. Uma mais leve: Rio Grande do Sul, Santa Catarina, Bahia e Ceará.
+# Se o socorro não vem
+1. Febre até 14 dias depois do carrapato ou do mato: comece a doxiciclina no mesmo dia. Sem remédio, a forma grave mata até 8 em cada 10.
++ Depois do quinto dia de febre, ela quase não funciona mais. Por isso não se espera a mancha.
+2. Adulto: doxiciclina 100 mg de 12 em 12 horas.
+3. Criança com menos de 45 kg: doxiciclina 2,2 mg por quilo, de 12 em 12 horas. Criança de 20 kg: 44 mg.
++ Aqui ela vale em qualquer idade. A regra de não dar antes dos 8 anos é para as outras doenças.
+4. Continue por 7 dias e, no mínimo, até 3 dias depois de a febre acabar.
+5. Vomita o remédio, está confusa ou respira mal: precisa dele na veia. Vale qualquer viagem até um hospital.

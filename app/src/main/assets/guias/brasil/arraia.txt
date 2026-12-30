@@ -1,12 +1,13 @@
 titulo: Arraia, bagre e peixe de ferrão
 resumo: Saia da água, lave e ponha em água quente suportável. Depois, médico: pode haver ferrão lá dentro.
 palavras: arraia, raia, ferrada, ferroada, bagre, mandi, niquim, peixe-escorpião, espinho, ferrão, rio, pescador
-veja: ferida corrente-de-retorno pesca
+veja: ferida corrente-de-retorno pesca ferida-infectada
 ligar: 192
 consulta: 2026-12-30
 fonte: Instituto Butantan e Unesp, Peixes venenosos (revista da Fapesp) | https://revistapesquisa.fapesp.br/butantan-testa-soro-contra-peixes-venenosos/
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Arraia | https://medlineplus.gov/ency/article/002853.htm
 fonte: Centro de Intoxicações de Nova Gales do Sul (Austrália), Peixes venenosos | https://www.poisonsinfo.nsw.gov.au/bites-and-stings/venomous-fish
+fonte: Hesperian, Onde não há médico, Picadas e ferroadas | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Stings_and_Bites
 ---
 # Faça agora
 1. Saia da água.
@@ -33,3 +34,8 @@ fonte: Centro de Intoxicações de Nova Gales do Sul (Austrália), Peixes veneno
 - No raso, ande arrastando os pés: a arraia percebe e foge. Pisada, ela dá o golpe com o rabo.
 - Cuidado maior em julho e agosto, quando ela vem para o raso.
 - Use calçado de sola grossa em pedra e recife. Não toque em bicho nem em pedra que não conhece.
+# Se o socorro não vem
+1. A dor voltou: água quente de novo, quantas vezes precisar.
+2. Pedaço de ferrão solto e à vista: tire com pinça fervida. Enterrado e preso: não cave.
+3. Lave com água e sabão 2 vezes por dia e deixe a ferida aberta, com pano limpo por cima. Nunca costure.
+4. Vermelho que avança, pus ou febre: infeccionou. Veja o guia de ferida infeccionada.

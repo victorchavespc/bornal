@@ -18,7 +18,8 @@ object PorExtenso {
             val feminino = decimal.isEmpty() && ehFeminino(fala.substring(achado.range.last + 1))
             inteiro(valor, feminino) + if (decimal.isEmpty()) "" else " vírgula " + decimal.takeWhile { it == '0' }.map { "zero " }.joinToString("") + decimal.dropWhile { it == '0' }.let { if (it.isEmpty()) "" else inteiro(it.toInt()) }
         }
-        fala = LETRA.replace(fala) { LETRAS.getValue(it.value.single()) }
+        // "I" sozinho se confunde com "e", até de ouvido.
+        fala = LETRA.replace(fala) { if (it.value == "I") "letra i" else LETRAS.getValue(it.value.single()) }
         fala = SIGLAS.replace(fala) { sigla -> sigla.value.map { LETRAS.getValue(it) }.joinToString(" ") }
         return fala.replace(" x ", " vezes ").replace("%", " por cento").replace(Regex(" {2,}"), " ").trim().replaceFirstChar(Char::uppercase)
     }

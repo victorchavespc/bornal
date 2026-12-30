@@ -34,6 +34,8 @@ dependencies {
 }
 
 tasks.test {
+    // As gravações sem tratamento passam de 270 MB, e o teste que as junta segura duas cópias.
+    maxHeapSize = "2g"
     // Nome de arquivo com acento, como no Android, seja qual for o idioma da máquina.
     environment("LC_ALL", "C.UTF-8")
     // O teste de FAT32 depende de um disco de prova: mudar a variável tem de rodar os testes de novo.

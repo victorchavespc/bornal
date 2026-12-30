@@ -24,7 +24,7 @@ fonte: NHS (Reino Unido), Machucado no olho | https://www.nhs.uk/conditions/eye-
 - Vá ao hospital na hora.
 # Pancada ou corte
 - Ponha pano limpo e frio, sem apertar, e vá ao hospital.
-# Vá ao hospital na hora se
+# Corra para o hospital se
 - A vista mudou: embaçou, dobrou ou escureceu.
 - Algo bateu no olho em alta velocidade, como lasca de esmeril ou pedra de roçadeira.
 - Dor forte, sangue no olho, luz que incomoda muito, enjoo ou dor de cabeça.

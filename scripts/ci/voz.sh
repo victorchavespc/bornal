@@ -20,6 +20,20 @@ baixar_base() { # baixa para $1 as gravações mais novas desta voz; falha se n�
   [ -n "$nome" ] && gh release download "$ETIQUETA" --repo "$REPO" --pattern "$nome" --output "$1"
 }
 
+# A rodada que gravou e caiu antes de publicar não se perde: os sons dela, mais novos que a base no ar, entram na seguinte.
+aproveitar() { # põe em $1 os sons que ainda não estão lá, do mais novo para o mais velho
+  local base zips id
+  base="$(no_ar | tail -1 | sed -E 's/.*-([0-9]{12})\.voz/\1/')"; zips="$(mktemp -d)"; mkdir -p "$1"
+  for pagina in 1 2 3; do gh api "repos/$REPO/actions/artifacts?per_page=100&page=$pagina" --jq '.artifacts[]|select((.name|startswith("sons-")) and (.expired|not))|"\(.created_at|gsub("[-T:Z]";"")|.[0:12]) \(.id)"'; done >"$zips/lista"
+  while read -r quando id; do
+    [[ "$quando" > "${base:-0}" ]] || continue
+    gh api "repos/$REPO/actions/artifacts/$id/zip" >"$zips/$id.zip"
+    # Sons de outra voz não servem. Os anteriores a 30/12/2026 não dizem de quem são: são desta.
+    [ "$(unzip -p "$zips/$id.zip" voz.txt 2>/dev/null || echo "$VOZ")" = "$VOZ" ] && unzip -qn "$zips/$id.zip" '*.ogg' -d "$1" 2>/dev/null || true
+  done <"$zips/lista"
+  rm -rf "$zips"
+}
+
 enviar() { # envia e confere a soma que o GitHub calculou
   local vez
   for vez in 1 2 3; do gh release upload "$ETIQUETA" "$1" --repo "$REPO" --clobber && break; [ "$vez" -lt 3 ] || falha "Não enviou $1"; sleep 20; done
@@ -43,6 +57,11 @@ case "$1" in
     base=-
     if [ "${DO_ZERO:-}" != sim ] && baixar_base "$FRASES/base.voz"; then base="$FRASES/base.voz"; fi
     faltam="$(python3 -I "$FERRAMENTAS/pacote.py" falta "$base" "$FRASES/todas.tsv" "$FRASES/faltam.tsv")"
+    if [ "${DO_ZERO:-}" != sim ]; then
+      ja="$(mktemp -d)"; aproveitar "$ja"
+      while IFS= read -r linha; do [ -f "$ja/${linha%%$'\t'*}.ogg" ] || printf '%s\n' "$linha"; done <"$FRASES/faltam.tsv" >"$FRASES/novas.tsv"
+      mv "$FRASES/novas.tsv" "$FRASES/faltam.tsv"; rm -rf "$ja"; faltam="$(wc -l <"$FRASES/faltam.tsv")"
+    fi
     if [ -n "${QUANTAS:-}" ]; then shuf -n "$QUANTAS" --random-source=<(yes) "$FRASES/faltam.tsv" >"$FRASES/poucas.tsv"; mv "$FRASES/poucas.tsv" "$FRASES/faltam.tsv"; faltam="$(wc -l <"$FRASES/faltam.tsv")"; fi
     rm -f "$FRASES/base.voz"
     # Perto de 60 frases por máquina, porque a mais lenta faz 40 por hora; no máximo 14 das 20 que a conta tem ao mesmo tempo, para as rodadas do app não ficarem na fila.
@@ -51,6 +70,7 @@ case "$1" in
     echo "partes=$(python3 -c "import json;print(json.dumps([f'{i}/$partes' for i in range(1,$partes+1)]))")" >>"${GITHUB_OUTPUT:-/dev/stdout}" ;;
   gravar)
     if [ ! -s "$FRASES/faltam.tsv" ]; then echo '::notice::Nenhuma frase nova: só o tratamento e o pacote.'; exit 0; fi
+    mkdir -p "$SONS"; echo "$VOZ" >"$SONS/voz.txt"
     lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2
     pasta="$(mktemp -d)"
     aviso "Baixando os modelos"
@@ -70,6 +90,7 @@ case "$1" in
       || { tail -30 "$SAIDA/erros.txt"; falha "A gravação parou"; } ;;
   montar)
     scripts/ambiente.sh
+    [ "${DO_ZERO:-}" = sim ] || aproveitar "$SONS"
     if [ "${DO_ZERO:-}" != sim ] && baixar_base "$RAIZ/base.voz"; then python3 -I "$FERRAMENTAS/pacote.py" abrir "$RAIZ/base.voz" "$SONS"; fi
     cat "$SONS"/falhas-*.tsv 2>/dev/null >"$SAIDA/falhas.tsv" || true
     cut -f1,2 "$SAIDA/falhas.tsv" | head -50

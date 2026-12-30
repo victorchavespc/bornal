@@ -1060,7 +1060,7 @@ class BaixaPlantas {
         tocar("Entendi")
         ver("Foto engana")
         tocar("Escolher uma foto")
-        escolherAFoto("mamona")
+        escolherAFoto()
         fotografar("99-planta-enquadrar")
         tocar("Ver que planta é")
         verEm("venenosa", 240_000)

@@ -914,23 +914,21 @@ class Robo {
         esperarAVolta()
     }
 
-    /** Escolhe a única foto da galeria. O Android 10 abre a tela de arquivos; os novos, a grade de fotos. */
-    fun escolherAFoto(nome: String) {
-        val foto = By.desc(Pattern.compile("(?i)(photo|foto|media item)\\b.+"))
-        val fim = SystemClock.uptimeMillis() + 30_000
+    /** Escolhe a única foto da galeria. O Android 10 abre a tela de arquivos, que mostra só a miniatura; os novos, a grade de fotos. */
+    fun escolherAFoto() {
+        val naGrade = By.desc(Pattern.compile("(?i)(photo|foto|media item)\\b.+")); val noArquivo = By.pkg(Pattern.compile(".*documentsui")).res(Pattern.compile(".*:id/(icon_thumb|thumbnail)"))
+        val fim = SystemClock.uptimeMillis() + 60_000
         while (SystemClock.uptimeMillis() < fim) {
-            if (aparelho.hasObject(By.pkg(Pattern.compile(".*documentsui")))) return escolherNoAndroid(nome)
+            esquecerATela()
             // Fora do Bornal, para não tocar na foto da nossa própria tela.
-            val achada = try { aparelho.findObjects(foto).firstOrNull { it.applicationPackage != PACOTE } } catch (_: StaleObjectException) { null }
-            if (achada != null) {
-                fotografar("99-galeria")
-                achada.click()
-                check(aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains("Deixe no quadro")), ESPERA)) { "A foto não chegou ao Bornal" }
-                return
-            }
-            SystemClock.sleep(500)
+            val achada = try { (aparelho.findObjects(noArquivo) + aparelho.findObjects(naGrade)).firstOrNull { it.applicationPackage != PACOTE } } catch (_: StaleObjectException) { null }
+            if (achada == null) { SystemClock.sleep(500); continue }
+            aparelho.takeScreenshot(File(contexto.getExternalFilesDir(null), "99-galeria.png"))
+            try { achada.click() } catch (_: StaleObjectException) { continue }
+            // Um aviso do Google pode empurrar a foto bem na hora do toque: a pessoa tocaria de novo.
+            if (aparelho.wait(Until.hasObject(By.pkg(PACOTE).textContains("Deixe no quadro")), 5_000)) return
         }
-        fotografar("falhou-galeria"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-galeria.xml")); error("A foto não apareceu na galeria")
+        fotografar("falhou-galeria"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-galeria.xml")); error("A foto não chegou ao Bornal")
     }
 
     /** Aceita o lugar e o nome que o Android sugere. */
@@ -977,12 +975,15 @@ class Robo {
                     val desenho = Bitmap.createBitmap(folha.width * 2, folha.height * 2, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
                     folha.render(desenho, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
                     File(contexto.getExternalFilesDir(null), "$foto-pdf.png").outputStream().use { desenho.compress(Bitmap.CompressFormat.PNG, 90, it) }
-                    // 14 mm, para a margem de 16 mm ter folga no arredondamento.
-                    val beira = 80; var naBeira = 0; var dentro = 0
+                    // Onde a tinta começa e acaba, em milímetros. O navegador de 2019 do Android 10 usa a margem dele, de 10; os novos, os nossos 16.
+                    val tinta = Rect(desenho.width, desenho.height, 0, 0)
                     for (x in 0 until desenho.width) for (y in 0 until desenho.height) if (Color.red(desenho.getPixel(x, y)) < 128) {
-                        if (x < beira || y < beira || x >= desenho.width - beira || y >= desenho.height - beira) naBeira++ else dentro++
+                        tinta.left = minOf(tinta.left, x); tinta.top = minOf(tinta.top, y); tinta.right = maxOf(tinta.right, x); tinta.bottom = maxOf(tinta.bottom, y)
                     }
-                    check(naBeira == 0 && dentro > 2_000) { "Tinta na margem: $naBeira pontos; dentro: $dentro" }
+                    fun mm(pontos: Int) = pontos / 2 * 25.4 / 72
+                    val beiras = listOf(tinta.left, tinta.top, desenho.width - 1 - tinta.right, desenho.height - 1 - tinta.bottom).map(::mm)
+                    Log.i("Robo", "margens de $nome: $beiras")
+                    check(beiras.all { it >= 9.5 } && beiras[0] < 18 && beiras[1] < 22) { "Margens, em milímetros, da esquerda, de cima, da direita e de baixo: $beiras" }
                 }
                 pdf.pageCount
             }

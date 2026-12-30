@@ -61,7 +61,7 @@ internal fun resposta(roupa: RoupaDaPagina, pedido: WebResourceRequest): WebReso
     return WebResourceResponse(letra.tipo, null, letra.abrir(0))
 }
 
-/** O PDF do Android sai sem margem nenhuma, e o texto encostaria na beira da folha. [aoFim] solta a página, que precisa viver até a impressão acabar. */
+/** Sem isto o PDF sai sem margem nenhuma, e o texto encostaria na beira da folha. [aoFim] solta a página, que precisa viver até a impressão acabar. */
 private class ComMargem(private val pagina: PrintDocumentAdapter, private val aoFim: () -> Unit) : PrintDocumentAdapter() {
     override fun onStart() = pagina.onStart()
 
@@ -76,11 +76,14 @@ private class ComMargem(private val pagina: PrintDocumentAdapter, private val ao
 /** Margem em milésimos de polegada: 16 mm, que também deixam lugar para furar. Se a impressora pede mais, vale a dela. */
 private const val MARGEM = 630
 
+/** O navegador novo troca pontos da impressora por pontos de letra (72 por polegada) na conta da margem: a 300, os 16 mm viravam 67. Com 72 as duas contas dão igual, e letra e figura são traço, não foto: nada perde nitidez. */
+private const val PONTOS = 72
+
 internal fun comMargem(folha: PrintAttributes): PrintAttributes {
-    val medida = folha.mediaSize ?: return folha; val pontos = folha.resolution ?: return folha
+    val medida = folha.mediaSize ?: return folha
     val dela = folha.minMargins ?: PrintAttributes.Margins.NO_MARGINS
     val margem = PrintAttributes.Margins(maxOf(dela.leftMils, MARGEM), maxOf(dela.topMils, MARGEM), maxOf(dela.rightMils, MARGEM), maxOf(dela.bottomMils, MARGEM))
-    return PrintAttributes.Builder().setMediaSize(medida).setResolution(pontos).setMinMargins(margem).apply {
+    return PrintAttributes.Builder().setMediaSize(medida).setResolution(PrintAttributes.Resolution("bornal", "bornal", PONTOS, PONTOS)).setMinMargins(margem).apply {
         if (folha.colorMode != 0) setColorMode(folha.colorMode)
         if (folha.duplexMode != 0) setDuplexMode(folha.duplexMode)
     }.build()

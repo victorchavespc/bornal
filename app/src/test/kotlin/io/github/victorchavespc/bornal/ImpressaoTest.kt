@@ -92,7 +92,7 @@ class ImpressaoTest {
         fun folha(margem: PrintAttributes.Margins) = PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setResolution(PrintAttributes.Resolution("r", "r", 300, 300)).setMinMargins(margem).setColorMode(PrintAttributes.COLOR_MODE_MONOCHROME).build()
         val semMargem = comMargem(folha(PrintAttributes.Margins.NO_MARGINS))
         assertEquals(PrintAttributes.Margins(630, 630, 630, 630), semMargem.minMargins)
-        assertEquals(PrintAttributes.MediaSize.ISO_A4, semMargem.mediaSize); assertEquals(PrintAttributes.COLOR_MODE_MONOCHROME, semMargem.colorMode)
+        assertEquals(PrintAttributes.MediaSize.ISO_A4, semMargem.mediaSize); assertEquals(72, semMargem.resolution!!.horizontalDpi); assertEquals(PrintAttributes.COLOR_MODE_MONOCHROME, semMargem.colorMode)
         assertEquals(PrintAttributes.Margins(630, 900, 630, 630), comMargem(folha(PrintAttributes.Margins(100, 900, 0, 0))).minMargins)
     }
 

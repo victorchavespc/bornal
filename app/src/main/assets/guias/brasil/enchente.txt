@@ -2,10 +2,14 @@ titulo: Enchente, alagamento e enxurrada
 resumo: Saia cedo, não atravesse água e trate tudo o que ela tocou como contaminado.
 palavras: inundação, cheia, alagamento, enxurrada, chuva forte, água subindo, rio, lama
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Defesa Civil Nacional, Inundações | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/ComoagirInundaesMDR.pdf
 fonte: Defesa Civil Nacional, Enxurrada | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/enxurrada.pdf
 fonte: Ministério da Saúde, Orientações em situação de enchentes | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/e/enchentes/publicacoes/orientacoes-a-populacao-em-situacao-de-enchentes.pdf
+fonte: Ready.gov (Defesa Civil dos EUA), Enchente | https://www.ready.gov/floods
+fonte: Serviço de Meteorologia dos EUA, Durante a enchente | https://www.weather.gov/safety/flood-during
+fonte: Governo de Manitoba (Canadá), Carro na água | https://apps.mpi.mb.ca/comms/drivershandbook/vehicle-water.html
+fonte: EPA (governo dos EUA), Limpar a casa depois da enchente | https://www.epa.gov/indoor-air-quality-iaq/flood-cleanup-protect-indoor-air-and-your-health
 ---
 # Com a água subindo
 1. Salve pessoas primeiro. Ajude crianças, idosos e quem tem dificuldade para andar. Leve os animais.
@@ -15,6 +19,20 @@ fonte: Ministério da Saúde, Orientações em situação de enchentes | https:/
 5. Se estiver de carro, procure um ponto alto e espere a água baixar.
 6. Se não houver outro jeito e for preciso andar na água, vá por onde ela se move menos e teste o chão à frente com uma vara ou cabo de vassoura.
 7. Avise os bombeiros (193) ou a Defesa Civil (199) se alguém estiver ilhado.
+# Quanta água já é perigosa
+Debaixo dela não se vê buraco, bueiro aberto nem fio caído.
+| Água correndo | O que ela faz |
+| 15 cm, na canela | derruba um adulto |
+| 30 cm, no meio da roda | arrasta um carro |
+# A casa ficou cercada
+1. Suba para o andar mais alto. Leve água, remédio, celular, lanterna e algo claro para acenar.
+2. Não entre em forro ou sótão sem saída: a água sobe e prende você.
+3. Telhado só se não houver outro jeito. Lá em cima, acene com pano claro, luz ou apito.
+4. Não toque em nada elétrico molhado nem pise na água com tomada debaixo dela. Ouviu estalo ou zumbido? Saia.
+# O carro parou na água
+1. Não tente ligar de novo. Tire o cinto, solte as crianças e abra os vidros já: elétrico molhado não abre.
+2. Água parada e abaixo da porta: saia já e vá para o alto, com cuidado onde pisa.
+3. Água correndo forte: fique no carro e ligue 193. Entrou água? Suba no teto pela janela e espere. Não pule.
 # Antes da chuva
 - Guarde documentos em saco plástico bem fechado, fácil de pegar.
 - Separe água potável, roupa, remédios, lanterna e pilhas para sair rápido.

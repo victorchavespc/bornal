@@ -2,19 +2,31 @@ titulo: Primeiras 72 horas
 resumo: Gente primeiro, depois água, abrigo e notícia. Conte com você por três dias.
 palavras: desastre, emergência, começo, prioridade, sobreviver, três dias
 veja: primeiro-dia-ao-primeiro-ano ficar-ou-sair
-consulta: 2026-12-24
+ferramenta: plano mantimentos
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
+fonte: Parques e Vida Selvagem do Texas (EUA), Perdido: o que fazer | https://tpwd.texas.gov/education/hunter-education/online-course/preparation-and-survival/when-you-are-lost
 ---
+# O que resolver primeiro
+Regra de bolso, para escolher a ordem. Criança, idoso, calor e ferida encurtam tudo.
+| Sem isto | Você aguenta perto de |
+| Ar | 3 minutos |
+| Abrigo, no frio, na chuva ou no sol forte | 3 horas |
+| Água | 3 dias |
+| Comida | 3 semanas |
 # Na primeira hora
 1. Saia do perigo: fogo, água, fio, gás, parede rachada.
 2. Veja quem está ferido. Estanque sangue e ligue 192 ou 193.
 3. Feche gás, luz e água, se houver dano.
++ Aprenda hoje onde fica cada registro e deixe a chave do lado. No escuro e com medo, ninguém acha.
 4. Calce sapato fechado e vista calça.
 5. Mande mensagem curta para a família: onde está e como está.
++ Mensagem de texto passa quando a ligação não passa. Escreva: "Estamos bem, em casa, vamos ficar aqui".
 # No primeiro dia
 1. Encha tudo que guarda água, enquanto houver.
++ Panela, balde, banheira, máquina de lavar. Sem luz, a bomba da rua também pode parar.
 2. Coma primeiro o que estraga.
 3. Escolha o cômodo mais seguro para todos dormirem.
 4. Ouça o rádio e siga a Defesa Civil: 199.

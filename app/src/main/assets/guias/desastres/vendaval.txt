@@ -2,10 +2,11 @@ titulo: Vendaval, tornado e granizo
 resumo: Fique dentro de construção firme, longe de janelas. Ao ar livre, deite numa vala e proteja a cabeça.
 palavras: vento forte, ventania, tornado, ciclone, telhado, destelhamento, pedra de gelo, granizo, árvore caída
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Defesa Civil Nacional, Vendaval | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/vendaval.pdf
 fonte: Defesa Civil Nacional, Tornado | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/tornado.pdf
 fonte: Defesa Civil Nacional, Granizo | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/granizo.pdf
+fonte: Serviço de Meteorologia dos EUA, Durante o tornado | https://www.weather.gov/safety/tornado-during
 ---
 # Durante
 1. Entre em uma construção resistente e feche bem portas e janelas.
@@ -14,6 +15,11 @@ fonte: Defesa Civil Nacional, Granizo | https://www.gov.br/mdr/pt-br/assuntos/pr
 4. Ao ar livre e sem abrigo firme, deite em uma vala ou depressão do terreno e proteja a cabeça.
 5. Não se abrigue debaixo de árvore, cobertura metálica ou telhado frágil.
 6. Não pare o carro perto de árvore, torre de transmissão ou placa.
+# Tornado: nuvem em funil, estrondo de trem
+1. Vá para o cômodo mais baixo e mais de dentro, sem janela: banheiro, corredor, vão da escada.
+2. Agache-se e cubra a cabeça e a nuca com os braços.
+3. Barraca, galpão, trailer e quadra coberta não protegem: troque por prédio firme, se houver tempo.
+4. De carro: vá para o prédio mais perto. Não deu? Deite numa vala, longe do carro.
 # Depois
 - Não toque em fio caído nem em nada encostado nele. Avise a Defesa Civil (199) ou os bombeiros (193).
 - Se sentir cheiro de gás, saia de casa.

@@ -2,14 +2,16 @@ titulo: Incêndio em casa
 resumo: Saia abaixado, feche a porta e ligue 193 de fora. Não volte por nada.
 palavras: fogo, fumaça, panela, óleo, extintor, roupa pegando fogo, prédio
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Incêndio em casa | https://www.ready.gov/home-fires
 fonte: Corpo de Bombeiros da Bahia, Segurança em casa | https://www.ba.gov.br/bombeiros/ambientes-domesticos
 fonte: Corpo de Bombeiros de Massachusetts (EUA), Segurança ao cozinhar | https://www.mass.gov/doc/cooking-safety-portuguese/download
 fonte: Corpo de Bombeiros do Paraná, Uso de extintores | https://www.parana.pr.gov.br/aen/Noticia/Bombeiros-orientam-populacao-sobre-uso-correto-de-extintores-de-incendio
+fonte: Administração de Incêndios dos EUA (USFA), Rota de fuga | https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/
 ---
 # Faça agora
 1. Grite para todos saírem.
++ Você pode ter menos de 2 minutos. Não pegue roupa, documento nem celular que não esteja à mão.
 2. Ande abaixado, com a boca coberta: a fumaça sobe e mata antes do fogo.
 > fumaca: Pessoa engatinha com a boca coberta, abaixo da fumaça que ocupa o alto do cômodo.
 3. Encoste as costas da mão na porta. Quente? Use outra saída.
@@ -25,6 +27,10 @@ fonte: Corpo de Bombeiros do Paraná, Uso de extintores | https://www.parana.pr.
 > tampa: A mão desce a tampa sobre uma panela com fogo.
 2. Nunca jogue água: o fogo explode para cima.
 # Fogo pequeno
-- Só use extintor se a saída estiver às suas costas. Em fio ou aparelho, desligue a chave geral; não use água.
+- Só use extintor se o fogo é menor que você, a fumaça é pouca e a saída está às suas costas.
+- Puxe o pino, mire na base do fogo, aperte e varra de um lado para o outro. Não apagou logo? Saia e feche a porta.
+- Em fio ou aparelho, desligue a chave geral. Não use água.
 # Antes que aconteça
 - Combine duas saídas por cômodo e um ponto de encontro. Deixe a chave da grade à mão.
+- Treine 2 vezes por ano, uma delas no escuro, tateando a parede. Criança se esconde: ensine a ir até o bombeiro.
+- Durma de porta fechada: ela segura fogo e fumaça por minutos.

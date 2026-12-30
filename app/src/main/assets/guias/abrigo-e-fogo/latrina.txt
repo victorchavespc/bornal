@@ -2,10 +2,11 @@ titulo: Latrina
 resumo: Longe da água, funda, coberta a cada uso e com sabão ao lado. Evita mais doença que qualquer remédio.
 palavras: banheiro, fossa, fezes, cocô, buraco, privada, esgoto, acampamento, saneamento
 veja: higiene-sem-agua limpar-poco
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: OMS, Nota técnica 14: tipos de latrina | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-14-technical-options-for-excreta-disposal.pdf
 fonte: OMS, Nota técnica 13: planejar latrinas | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-13-planning-for-excreta-disposal-in-emergencies.pdf
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf
+fonte: Universidade do Estado do Oregon (EUA), Banheiro de dois baldes | https://extension.oregonstate.edu/catalog/em-9334-survival-basics-sanitation-waste-management
 ---
 # Onde
 1. A 15 metros ou mais de rio, açude e poço, e mais baixa que eles. Se houver espaço, 30.
@@ -23,6 +24,11 @@ fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/
 - Separe homem e mulher. Tranca por dentro e luz de noite.
 # Fechar
 - Encheu até 30 cm da boca: cubra com terra socada, marque o lugar e abra outra.
+# Em apartamento: dois baldes
+1. Um balde só para xixi, outro só para cocô. Separados, quase não cheiram.
+2. O do cocô leva saco grosso. Depois de cada uso, meio copo de serragem, terra seca, cinza ou papel picado.
+3. O do xixi: junte água e despeje na terra, cada dia num lugar, longe de poço e de horta.
+4. Saco pela metade: feche, ponha dentro de outro e guarde em lata com tampa, longe da comida, até poder enterrar.
 # Pedra ou alagado
 - Faça para cima: caixa de 1 metro a 1 metro e meio de altura, com degraus. Ou use saco forte, com terra e cinza, e enterre em lugar seco.
 # Criança e doente

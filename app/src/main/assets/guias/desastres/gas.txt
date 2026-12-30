@@ -2,7 +2,7 @@ titulo: Vazamento de gás
 resumo: Não acenda nem apague luz. Abra tudo, feche o registro, saia e ligue 193.
 palavras: botijão, cheiro de gás, GLP, mangueira, explosão, fogão, cozinha
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Corpo de Bombeiros de Minas Gerais, Uso do botijão de gás | https://www.bombeiros.mg.gov.br/storage/files/13/Cartilha%20de%20Dicas%20Preventivas%20-%20Botij%C3%A3o%20de%20G%C3%A1s%20-%20MOBILE.pdf
 fonte: Corpo de Bombeiros da Bahia, Segurança em casa | https://www.ba.gov.br/bombeiros/ambientes-domesticos
 ---
@@ -12,6 +12,7 @@ fonte: Corpo de Bombeiros da Bahia, Segurança em casa | https://www.ba.gov.br/b
 3. Feche o registro do botijão, se der para chegar sem risco.
 4. Abra portas e janelas.
 5. Tire todo mundo, vá para fora e ligue 193.
++ Prédio: avise os vizinhos batendo na porta, sem tocar a campainha. Desça de escada.
 # Se o gás estiver pegando fogo
 1. Afaste as pessoas e ligue 193.
 2. Feche o registro só se der para fazer sem se queimar.

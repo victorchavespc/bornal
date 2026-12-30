@@ -2,11 +2,16 @@ titulo: Explosão nuclear e usina
 resumo: Entre no prédio de concreto mais perto, fique no meio dele por 24 horas e ouça o rádio.
 palavras: radiação, bomba, Angra, usina, poeira radioativa, iodo, césio
 ligar: 199
-consulta: 2026-12-24
+ferramenta: radiacao
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Emergência nuclear | https://www.ready.gov/nuclear-power-plants
 fonte: CDC, Emergência com radiação | https://www.cdc.gov/radiation-emergencies/response/index.html
 fonte: CDC, Iodeto de potássio | https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html
 fonte: Ready.gov (Defesa Civil dos EUA), Explosão nuclear | https://www.ready.gov/nuclear-explosion
+fonte: Governo dos EUA (DHS), Regra 7 por 10 da poeira radioativa | https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html
+fonte: OMS, Iodeto de potássio na emergência nuclear | https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodide-for-thyroid-protection-during-nuclear-or-radiological-emergencies
+fonte: FDA (governo dos EUA), Doses de iodeto de potássio | https://www.fda.gov/drugs/bioterrorism-and-drug-preparedness/frequently-asked-questions-potassium-iodide-ki
+fonte: Governo do Reino Unido, Tirar material radioativo da pele | https://www.gov.uk/government/publications/radiation-emergencies-information-for-the-public/how-to-remove-radioactive-material-from-your-skin-and-clothes-self-decontamination-guidance
 ia: Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair. => Depois da onda de choque, corra para o prédio, sem esperar: a poeira cai em 10 minutos ou mais.
 ---
 # Se houver clarão ou aviso
@@ -15,15 +20,34 @@ ia: Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair. =
 3. Entre no prédio de tijolo ou concreto mais perto. Garagem de subsolo e metrô servem.
 4. Vá para o subsolo ou para o meio do prédio, longe de telhado, porta e janela.
 5. Desligue ventilação e fique pelo menos 24 horas, salvo ordem ou perigo maior.
+# Por que esperar dentro
+A cada 7 vezes mais tempo, a radiação da poeira cai 10 vezes.
+| Depois da explosão | Radiação que resta |
+| 1 hora | 100% |
+| 7 horas | 10% |
+| 2 dias | 1% |
+| 2 semanas | 0,1% |
 # Se você estava fora
 1. Tire a roupa de cima e o sapato na entrada: sai até 90% da sujeira radioativa.
++ Devagar, sem sacudir, de boca fechada. Camiseta: corte, em vez de passar pelo rosto.
 2. Ponha em saco fechado, longe das pessoas.
 3. Lave corpo e cabelo com água e sabão, sem esfregar forte.
++ Xampu pode. Condicionador não: ele gruda a poeira no cabelo.
 4. Sem banho, passe pano úmido na pele descoberta.
 # Comer e beber
 - Só o que estava dentro de casa ou em pacote fechado. Limpe a embalagem por fora.
+- Água da garrafa fechada e da geladeira pode. A da torneira serve para lavar o corpo.
+- Bicho que ficou fora: escove e lave antes de entrar.
 # Acidente em usina
 - Entre, feche tudo e siga a Defesa Civil: ela diz se é para ficar ou sair.
 - Iodo só com ordem das autoridades. Não protege contra toda radiação e pode fazer mal.
+# Se a autoridade mandar tomar iodeto de potássio
+Protege só a tireoide, e só do iodo radioativo. Uma dose vale 24 horas. Sal de cozinha e iodo de ferida não servem.
+| Idade | Dose |
+| Até 1 mês, uma única vez | 16 mg |
+| De 1 mês a 3 anos | 32 mg |
+| De 3 a 18 anos | 65 mg |
+| Adulto até 40 anos, grávida e quem amamenta | 130 mg |
+| Mais de 40 anos | em geral, não precisa |
 # Achou peça de metal estranha, pesada ou com o símbolo de radiação
 - Não toque nem abra. Afaste todos e ligue 193.

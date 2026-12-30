@@ -2,14 +2,22 @@ titulo: Fazer fogo
 resumo: Junte três tamanhos: mecha, gravetos e lenha. Acenda do lado de onde vem o vento.
 palavras: fogueira, isqueiro, fósforo, gravetos, lenha, pederneira, mecha
 veja: fogo-na-chuva fogao-de-tijolo cozinhar-sem-energia
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.seguranca.pr.gov.br/Noticia/Diversao-segura-saiba-o-que-fazer-para-trilha-ou-escalada-nao-virar-dor-de-cabeca
+fonte: Serviço Florestal dos EUA, Apagar a fogueira | https://smokeybear.com/campfire-safety/
 ---
 # Antes
 1. Fogueira só em necessidade real: mato seco vira incêndio.
 2. Limpe o chão até a terra em volta, longe de galhos, raízes e barraca. Tenha água ou terra à mão.
++ Um círculo de 3 metros sem nada que queime, e a 5 metros da barraca e do mato.
 3. Junte tudo antes de acender: mecha, gravetos finos e lenha grossa.
+# Três tamanhos de lenha
+Madeira seca estala ao quebrar. Se dobra, ainda tem água.
+| O quê | Grossura | Para quê |
+| Mecha | capim e folha secos, raspa, casca fina | pega com a faísca |
+| Gravetos | de palito até um dedo | seguram a chama |
+| Lenha | punho ou mais | vira brasa e dura |
 # Montar
 1. Mecha no centro: capim seco, casca fina, algodão, papel ou raspas de madeira.
 2. Gravetos em volta, em forma de cone, com espaço para o ar.
@@ -38,5 +46,7 @@ fonte: Corpo de Bombeiros do Paraná, Segurança em trilhas | https://www.segura
 - Fósforo e isqueiro em pote com tampa, em dois lugares. Lenha e mecha sempre debaixo de telhado.
 # Para apagar
 - Jogue água, mexa e jogue de novo, até poder encostar a mão.
+- Sem água: misture terra ou areia e mexa. Não enterre a brasa: ela queima por baixo, até a raiz.
+- Quente demais para tocar é quente demais para ir embora.
 # Nunca
 - Não acenda fogo dentro de barraca ou casa fechada.

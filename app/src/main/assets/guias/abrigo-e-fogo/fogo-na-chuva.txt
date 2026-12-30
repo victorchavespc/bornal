@@ -1,18 +1,21 @@
 titulo: Fogo na chuva
 resumo: Procure lenha morta em pé, tire a casca molhada e use o miolo seco. Faça uma base.
 palavras: lenha molhada, chuva, umidade, acender, mecha
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Revista Scouting (escoteiros dos EUA), Fogo na chuva | https://scoutingmagazine.org/2011/01/ground-rules-rainy-day-wisdom/
 ---
 # Achar lenha seca
 - Galho morto ainda preso na árvore ou apoiado, nunca o que está no chão.
 - Rache a madeira: o miolo costuma estar seco. Faça raspas finas com a faca.
++ Serre um galho da grossura do braço e encoste o miolo no rosto: se não está frio e úmido, serve.
 - Guarde mecha seca no caminho, dentro de saco fechado ou do bolso.
 # Montar
 1. Escolha lugar protegido do vento e da água, ou estique uma lona alta.
 2. Faça uma base de galhos lado a lado, para sair do chão molhado.
 > fogo_base: Embaixo de uma lona alta, galhos lado a lado no chão molhado. Em cima deles, capim seco e um cone de gravetos finos.
 3. Ponha bastante mecha e raspas, e um cone de gravetos bem finos.
++ Prepare o dobro do que faria no seco. Fogo que apaga leva a mecha com ele.
 > fogo_base: Embaixo de uma lona alta, galhos lado a lado no chão molhado. Em cima deles, capim seco e um cone de gravetos finos.
 4. Acenda por baixo e proteja com o corpo.
 5. Encoste a lenha úmida perto do fogo, para secar enquanto queima.

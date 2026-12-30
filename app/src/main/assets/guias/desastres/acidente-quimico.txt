@@ -3,12 +3,17 @@ resumo: Afaste-se contra o vento e para o alto. Sem saída, entre e feche tudo.
 palavras: caminhão tombado, vazamento, produto químico, amônia, cloro, nuvem, cheiro forte
 veja: vedar-comodo
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Emergência química | https://www.ready.gov/chemical
 fonte: CDC, Emergência química | https://www.cdc.gov/chemical-emergencies/response/index.html
+fonte: Ready.gov (Defesa Civil dos EUA), Produtos perigosos | https://www.ready.gov/hazmat
 ---
+# Desconfie
+- Nuvem rente ao chão, cheiro estranho, olho e garganta ardendo, muita gente tossindo, inseto e pássaro mortos.
+- Alguns gases não têm cheiro nem cor. Sem ter certeza, afaste-se.
 # Na rua
 1. Afaste-se logo, indo contra o vento ou de lado, e para lugar alto.
++ Olhe fumaça, bandeira ou folha para saber o vento. Se ele sopra da nuvem para você, corra de lado, e não para a frente dela.
 2. Não chegue perto do caminhão, da poça nem da nuvem, nem para filmar ou ajudar.
 3. Ligue 193. De longe, passe o número da placa laranja.
 4. De carro: vidros fechados e ventilação desligada.

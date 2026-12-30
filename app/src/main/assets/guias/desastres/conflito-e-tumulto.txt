@@ -3,17 +3,24 @@ resumo: Saia cedo e pelas beiradas. Com tiro: deite, longe da janela e atrás de
 palavras: tiroteio, protesto, multidão, pisoteamento, guerra, atirador, bala perdida
 veja: vigia-e-defesa hemorragia nao-chamar-atencao
 ligar: 190
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Ataque em lugar público | https://www.ready.gov/public-spaces
 fonte: Ready.gov (Defesa Civil dos EUA), Abrigo | https://www.ready.gov/shelter
 fonte: Comitê Internacional da Cruz Vermelha, Informações úteis para quem vive a guerra | https://www.icrc.org/pt/document/informacoes-uteis-pessoas-afetadas-ucrania
 fonte: Comitê Internacional da Cruz Vermelha, Segurança em zona de conflito | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc_002_0717.pdf
+fonte: CDC (governo dos EUA), Aglomerações | https://wwwnc.cdc.gov/travel/page/travel-to-mass-gatherings
+fonte: Universidade de Chernivtsi (Ucrânia), Regras durante bombardeio | https://www.chnu.edu.ua/en/university/the-important/security-in-a-time-of-war/bombing-and-shelling/
 ---
 # Multidão
 1. Ao chegar, veja duas saídas.
 2. Fique perto das beiradas e das saídas, longe do palco e das grades.
 3. Sentiu aperto? Saia logo. Não espere piorar.
 4. Combine um ponto de encontro fora do lugar.
+# Preso no aperto
+1. Pés firmes e mãos na frente do peito, como um boxeador: guarda espaço para respirar.
+2. Não lute contra a onda. Quando ela aliviar, ande em diagonal para a beirada.
+3. Caiu? Encolha-se, com os braços na cabeça, e levante assim que der.
+4. Celular ou sapato no chão: deixe.
 # Tiros
 1. Dá para fugir sem cruzar a linha de tiro? Fuja e largue as coisas.
 2. Não dá: deite atrás de parede grossa. Em casa, no chão do banheiro ou corredor, longe de janelas.
@@ -26,6 +33,9 @@ fonte: Comitê Internacional da Cruz Vermelha, Segurança em zona de conflito | 
 3. Abra a boca: diminui a pancada do ar dentro do corpo.
 4. Espere parar antes de mudar de lugar.
 5. Não toque em objeto estranho no chão, nem para tirar do caminho. Marque de longe e avise.
+- Regra das duas paredes: uma segura o impacto, a outra segura os estilhaços e o vidro. Corredor e banheiro sem janela.
+- Na rua: jogue-se no chão, numa vala ou junto ao meio-fio. Estilhaço voa para cima: em pé, você o encontra.
+- Não se esconda ao lado do carro: ele atrai tiro e pega fogo.
 # Ferido
 - Aperte o sangramento com força: veja o guia de hemorragia.
 # Se durar semanas

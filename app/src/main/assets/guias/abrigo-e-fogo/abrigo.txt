@@ -1,11 +1,12 @@
 titulo: Fazer um abrigo
 resumo: Lugar seco, alto e sem galho solto. Pequeno, com cama de folhas e a entrada contra o vento.
 palavras: barraca, lona, cabana, folhas, dormir no mato, rede, chuva
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 ---
 # Escolha o lugar
 - Seco e plano, com lenha perto e à vista de quem procura.
+- Comece cedo, com o dia claro: no escuro você erra o lugar e se machuca.
 - Fora de leito de rio, mesmo seco, de fundo de vale e de encosta que pode deslizar.
 - Olhe para cima: nada de galho morto, coco ou pedra solta.
 - Olhe para o chão: formigueiro, cobra, escorpião e marimbondo.

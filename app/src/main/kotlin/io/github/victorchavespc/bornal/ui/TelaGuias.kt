@@ -83,11 +83,12 @@ fun LinhaDeGuia(guia: Guia, aoTocar: () -> Unit) = Linha(guia.titulo, guia.resum
 
 /** O folheto aberto: a capa no alto e os guias embaixo. */
 @Composable
-fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aberto: String? = null, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
+fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aberto: String? = null, aoImprimir: (() -> Unit)? = null, aoAbrir: (Guia) -> Unit) = TelaLista(titulo = stringResource(tema.nome()), aoVoltar = aoVoltar, entre = 3.dp, grande = false) {
     item(contentType = "capa") { NaLargura(Modifier.zIndex(1f).padding(bottom = 11.dp)) { Capa(stringResource(tema.nome()), pluralStringResource(R.plurals.guias_quantos, guias.size, guias.size), tema.gravura(), tema.papel) } }
     itemsIndexed(guias, key = { _, guia -> guia.id }, contentType = { _, _ -> "guia" }) { i, guia ->
         NaLargura(LocalPassagemDaCapa.current?.resto() ?: Modifier) { Linha(guia.titulo, guia.resumo, forma = formaNaLista(i, guias.size), aberta = aberto?.let { it == guia.id }) { aoAbrir(guia) } }
     }
+    if (aoImprimir != null && guias.isNotEmpty()) item(contentType = "imprimir") { NaLargura(Modifier.padding(top = 13.dp)) { BotaoImprimir(stringResource(R.string.imprimir_assunto), aoImprimir) } }
 }
 
 /** O que se lembra a quem lê o guia, no app, no Farol e no texto enviado. */
@@ -115,6 +116,8 @@ fun TelaGuia(
     veja: List<Guia> = emptyList(), aoAbrirGuia: (Guia) -> Unit = {},
     /** Nulo onde não se salva nem se envia: com o celular bloqueado. */
     salvo: Boolean? = null, aoSalvar: () -> Unit = {}, aoEnviar: () -> Unit = {},
+    /** Nulo onde o aparelho não imprime. */
+    aoImprimir: (() -> Unit)? = null,
     /** Nulo com o celular bloqueado, onde as ferramentas não abrem. */
     aoFerramenta: ((Ferramenta) -> Unit)? = null,
 ) = Tela(
@@ -142,13 +145,13 @@ fun TelaGuia(
     val duas = cabemDuas()
     val aoLado = if (duas) guia.secoes.filter { it.titulo.proibe() } else emptyList()
     val secoes: @Composable (List<Secao>) -> Unit = { delas -> delas.forEach { secao -> if (secao === parte?.let(guia.secoes::getOrNull)) Citada { UmaSecao(secao, guia.tema.papel) } else UmaSecao(secao, guia.tema.papel) } }
-    val resto: @Composable () -> Unit = { DepoisDasSecoes(guia, veja, aoAbrirGuia, aoAbrirFonte, aoEnviar.takeIf { salvo != null }) }
+    val resto: @Composable () -> Unit = { DepoisDasSecoes(guia, veja, aoAbrirGuia, aoAbrirFonte, aoEnviar.takeIf { salvo != null }, aoImprimir.takeIf { salvo != null }) }
     if (duas) EmDuas({ secoes(guia.secoes - aoLado.toSet()) }, { secoes(aoLado); resto() }, parteDaPrimeira = 0.58f)
     else { secoes(guia.secoes); resto() }
 }
 
 @Composable
-private fun DepoisDasSecoes(guia: Guia, veja: List<Guia>, aoAbrirGuia: (Guia) -> Unit, aoAbrirFonte: (String) -> Unit, aoEnviar: (() -> Unit)?) {
+private fun DepoisDasSecoes(guia: Guia, veja: List<Guia>, aoAbrirGuia: (Guia) -> Unit, aoAbrirFonte: (String) -> Unit, aoEnviar: (() -> Unit)?, aoImprimir: (() -> Unit)?) {
     if (veja.isNotEmpty()) {
         Parte(stringResource(R.string.guia_veja))
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -160,6 +163,7 @@ private fun DepoisDasSecoes(guia: Guia, veja: List<Guia>, aoAbrirGuia: (Guia) ->
         guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }
     if (aoEnviar != null) BotaoContorno(stringResource(R.string.guia_enviar), icone = R.drawable.ic_enviar, aoTocar = aoEnviar)
+    if (aoImprimir != null) BotaoImprimir(aoTocar = aoImprimir)
 }
 
 /** O que não fazer vem num cartão de alerta, e o que fazer sem socorro, num de destaque: quem lê correndo não pode confundir com um passo. */

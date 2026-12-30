@@ -447,7 +447,8 @@ private fun UsarBaixarMapas(voltar: () -> Unit) {
 private fun UsarCaminhoEscrito(voltar: () -> Unit) {
     val contexto = LocalContext.current
     val viagem by contexto.servicos.navegador.viagem.collectAsStateWithLifecycle()
-    TelaCaminhoEscrito(viagem, voltar) { contexto.enviarTexto(it) }
+    val imprimir = lembrarImprimir()
+    TelaCaminhoEscrito(viagem, voltar, imprimir?.let { { titulo, resumo, linhas -> it { passos(titulo, resumo, linhas) } } }) { contexto.enviarTexto(it) }
 }
 
 @Composable

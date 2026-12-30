@@ -207,6 +207,7 @@ telas() {
   adb shell settings put global animator_duration_scale 1
   testar AbreAssunto
   adb shell settings put global animator_duration_scale 0
+  testar Imprime
   conferir_pasta "$APKS/nova/app.apk"
   # Tablet de 11 polegadas: 1280 por 800 dp.
   adb shell wm size 2560x1600; adb shell wm density 320; sleep 3

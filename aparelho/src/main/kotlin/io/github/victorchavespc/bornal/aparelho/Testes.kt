@@ -36,9 +36,12 @@ import org.junit.runner.RunWith
 
 /** Cada classe é chamada separadamente por scripts/ci/emulador.sh, na ordem certa e com as permissões certas. */
 
+/** O JUnit recusa a prova que devolve alguma coisa, e `ver` devolve o que achou. Aqui a última linha pode ser qualquer uma. */
+private fun prova(passos: Robo.() -> Unit) = Robo().passos()
+
 @RunWith(AndroidJUnit4::class)
 class SemPermissao {
-    @Test fun seguePelaAreaPropria() = Robo().run {
+    @Test fun seguePelaAreaPropria() = prova {
         abrir(sozinho = false)
         ver("Acabou a luz.")
         fotografar("00-apresentacao-1")
@@ -65,7 +68,7 @@ class SemPermissao {
 
 @RunWith(AndroidJUnit4::class)
 class PercorreTelas {
-    @Test fun todasAsTelas() = Robo().run {
+    @Test fun todasAsTelas() = prova {
         abrir()
         ver("Arquivos conferidos")
         fotografar("03-inicio")
@@ -124,7 +127,7 @@ class PercorreTelas {
 /** Em avião: cada função da Fase 1 abre, e SOCORRO chega à RCP em até 3 toques. */
 @RunWith(AndroidJUnit4::class)
 class KitSemInternet {
-    @Test fun socorroEFerramentas() = Robo().run {
+    @Test fun socorroEFerramentas() = prova {
         abrir()
         tocar("SOCORRO")
         fotografar("20-socorro")
@@ -178,7 +181,7 @@ class EmTablet {
         return ver(texto).visibleCenter
     }
 
-    @Test fun deitadoEEmPe() = Robo().run {
+    @Test fun deitadoEEmPe() = prova {
         abrir()
         ver("Buscar em tudo")
         assertTrue("os guias não estão ao lado de SOCORRO", meio("Primeiros socorros").x > aparelho.displayWidth / 2 && meio("SOCORRO").x < aparelho.displayWidth / 2)
@@ -215,7 +218,7 @@ class EmTablet {
 /** O mesmo passeio em qualquer versão. Quem lê a conta dos quadros é emulador.sh, para comparar a nova com a anterior na mesma máquina. */
 @RunWith(AndroidJUnit4::class)
 class Passeia {
-    @Test fun pelasAbas() = Robo().run {
+    @Test fun pelasAbas() = prova {
         abrir()
         ver("SOCORRO")
         SystemClock.sleep(3_000)
@@ -236,7 +239,7 @@ class Passeia {
 /** Com as animações ligadas: o cartão do assunto vira a tela dele, segue para um guia e, na volta, está de novo no lugar. */
 @RunWith(AndroidJUnit4::class)
 class AbreAssunto {
-    @Test fun idaEVolta() = Robo().run {
+    @Test fun idaEVolta() = prova {
         abrir()
         val papel = corAoLado("Abrigo e fogo")
         tocar("Abrigo e fogo")
@@ -272,7 +275,7 @@ class AbreAssunto {
 /** O widget é desenhado pela tela inicial, em outro programa, que só aceita parte das peças do Android: só ali se vê se ele abre. */
 @RunWith(AndroidJUnit4::class)
 class PoeWidget {
-    @Test fun naTelaInicial() = Robo().run {
+    @Test fun naTelaInicial() = prova {
         abrir()
         tocar("Ajustes")
         tocar("Pôr o widget na tela inicial")
@@ -295,7 +298,7 @@ class PoeWidget {
 /** "Fulano parou", o aviso do Android por cima de tudo: com ele na tela o robô não vê o app, e tem de dispensá-lo sozinho. Quem cai aqui é o Ajustes do Android. */
 @RunWith(AndroidJUnit4::class)
 class DispensaAviso {
-    @Test fun deOutroPrograma() = Robo().run {
+    @Test fun deOutroPrograma() = prova {
         val aviso = By.res("android", "aerr_close")
         abrir()
         ver("Ferramentas")
@@ -355,7 +358,7 @@ class LivroNoLeitorDeTela {
 /** O "voltar" dado logo depois de fechar a pergunta do link de fora volta uma página, sempre. Só repetindo se vê: o registro de teclas do Android diz quem ficou com ele. */
 @RunWith(AndroidJUnit4::class)
 class VoltaNoLivro {
-    @Test fun voltarDepoisDaPerguntaNuncaSePerde() = Robo().run {
+    @Test fun voltarDepoisDaPerguntaNuncaSePerde() = prova {
         abrir()
         ver("Arquivos conferidos")
         tocar("Biblioteca")
@@ -378,7 +381,7 @@ class VoltaNoLivro {
 /** Livro, PDF e projeto de prova, que emulador.sh põe na pasta como a pessoa faria pelo gerenciador de arquivos. */
 @RunWith(AndroidJUnit4::class)
 class LeBiblioteca {
-    @Test fun livroPdfEProjeto() = Robo().run {
+    @Test fun livroPdfEProjeto() = prova {
         abrir()
         ver("Arquivos conferidos")
         // Busca única: guia primeiro, livro e documento depois.
@@ -470,7 +473,7 @@ class LeBiblioteca {
      * No Android 15, a página às vezes chegava sem texto para o leitor de tela: uma vez em cada quatro quando ela vinha por um apelido, uma em cada dez quando vinha direto.
      * Só repetindo muito se vê, com o app recém-aberto e com ele já quente.
      */
-    @Test fun paginaInicialSempreChega() = Robo().run {
+    @Test fun paginaInicialSempreChega() = prova {
         repeat(3) {
             encerrar()
             abrir()
@@ -488,7 +491,7 @@ class LeBiblioteca {
     }
 
     /** Sem código nenhum, como a Wikipédia e quase todo livro do catálogo: a página vai até o pé da tela, e a última linha para acima da barra de gestos. */
-    @Test fun livroDeWiki() = Robo().run {
+    @Test fun livroDeWiki() = prova {
         abrir()
         ver("Arquivos conferidos")
         tocar("Biblioteca")
@@ -535,7 +538,7 @@ class LeBiblioteca {
 /** Só com o que vem no APK: o mapa-múndi aparece e a tela diz o que falta. */
 @RunWith(AndroidJUnit4::class)
 class AbreMapa {
-    @Test fun mundo() = Robo().run {
+    @Test fun mundo() = prova {
         abrir()
         tocar("Mapa")
         ver("Falta o mapa do seu estado")
@@ -551,7 +554,7 @@ class AbreMapa {
 /** Com os pacotes da Bahia na pasta e o GPS do emulador em Itaberaba: busca, soro, hospital mais perto e caminho até ele. */
 @RunWith(AndroidJUnit4::class)
 class UsaMapa {
-    @Test fun ateOHospital() = Robo().run {
+    @Test fun ateOHospital() = prova {
         abrir()
         ver("Arquivos conferidos")
         tocar("Mapa")
@@ -626,7 +629,7 @@ class UsaMapa {
 /** Na rede Wi-Fi do emulador. Depois disto, emulador.sh visita a página de fora, com a tela apagada. */
 @RunWith(AndroidJUnit4::class)
 class LigaFarol {
-    @Test fun naRedeAtual() = Robo().run {
+    @Test fun naRedeAtual() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Farol")
@@ -641,7 +644,7 @@ class LigaFarol {
 /** O recado deixado pela página aparece no app; o próprio aparelho se visita como se fosse outro Bornal; e o Farol desliga. */
 @RunWith(AndroidJUnit4::class)
 class UsaFarol {
-    @Test fun muralReceberEDesligar() = Robo().run {
+    @Test fun muralReceberEDesligar() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Farol")
@@ -692,7 +695,7 @@ class UsaConversa {
         throw AssertionError("Não chegou à outra pessoa: $oQue", ultimoErro)
     }
 
-    @Test fun comOutraPessoa() = Robo().run {
+    @Test fun comOutraPessoa() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Conversa por perto")
@@ -771,7 +774,7 @@ class UsaConversa {
 /** Modo Pane, Ensaio e Guardião, com os livros, o mapa e o modelo que os outros testes deixaram na pasta. */
 @RunWith(AndroidJUnit4::class)
 class UsaPreparo {
-    @Test fun paneEnsaioEGuardiao() = Robo().run {
+    @Test fun paneEnsaioEGuardiao() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Modo Pane")
@@ -815,7 +818,7 @@ class UsaPreparo {
 class UsaCofre {
     private val nome = "Apolice de prova.pdf"
 
-    @Test fun guardaMostraCopiaETraz() = Robo().run {
+    @Test fun guardaMostraCopiaETraz() = prova {
         val original = porNosDownloads(nome) { saida ->
             PdfDocument().run {
                 val folha = startPage(PdfDocument.PageInfo.Builder(300, 400, 1).create())
@@ -871,7 +874,7 @@ class UsaCofre {
 
 @RunWith(AndroidJUnit4::class)
 class CriaDados {
-    @Test fun notaESenha() = Robo().run {
+    @Test fun notaESenha() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Notas")
@@ -893,7 +896,7 @@ class CriaDados {
 
 @RunWith(AndroidJUnit4::class)
 class ConfereDados {
-    @Test fun depoisDeAtualizar() = Robo().run {
+    @Test fun depoisDeAtualizar() = prova {
         abrir()
         ver("Novidades da versão")
         ver("Arquivos conferidos")
@@ -913,7 +916,7 @@ class ConfereDados {
 /** Depois de desinstalar e instalar de novo: a pasta ficou, e a senha abre os dados. */
 @RunWith(AndroidJUnit4::class)
 class RestauraDados {
-    @Test fun comASenha() = Robo().run {
+    @Test fun comASenha() = prova {
         abrir()
         ver("Encontrei seus dados pessoais")
         // O primeiro campo da tela é a busca.
@@ -930,7 +933,7 @@ class RestauraDados {
 /** Android 10 e 11 sempre pedem confirmação: a pessoa toca no app e depois no aviso do sistema. */
 @RunWith(AndroidJUnit4::class)
 class ConfirmaAtualizacao {
-    @Test fun comUmToque() = Robo().run {
+    @Test fun comUmToque() = prova {
         abrir()
         tocar("Atualizar agora")
         val instalar = By.res("android:id/button1")
@@ -945,7 +948,7 @@ class ConfirmaAtualizacao {
 /** Pede um mapa e a versão nova, perde a internet, fecha o app e apaga a tela. Quem devolve a internet e confere se tudo chega é emulador.sh. */
 @RunWith(AndroidJUnit4::class)
 class PedeDownloadEFecha {
-    @Test fun eGuardaOCelular() = Robo().run {
+    @Test fun eGuardaOCelular() = prova {
         abrir()
         tocar("Ajustes")
         // Sem a busca automática, só o pedido da pessoa pode trazer a versão nova. A internet só chega depois disso.
@@ -975,7 +978,7 @@ class PedeDownloadEFecha {
 /** Fecha o app e apaga a tela com um download grande no meio. O resto dele chega sem ninguém olhando. */
 @RunWith(AndroidJUnit4::class)
 class FechaBaixando {
-    @Test fun eGuardaOCelular() = Robo().run {
+    @Test fun eGuardaOCelular() = prova {
         abrir()
         tocar("Mapa")
         tocar("Baixar mapas")
@@ -990,7 +993,7 @@ class FechaBaixando {
 /** O pacote de verdade, da Release "voz": baixa, passa a ser a voz em uso, dá a amostra e lê um passo de SOCORRO. */
 @RunWith(AndroidJUnit4::class)
 class BaixaVoz {
-    @Test fun eOuveUmPasso() = Robo().run {
+    @Test fun eOuveUmPasso() = prova {
         abrir()
         tocar("Ajustes")
         tocar("Voz")
@@ -1021,7 +1024,7 @@ class BaixaVoz {
  */
 @RunWith(AndroidJUnit4::class)
 class BaixaDitado {
-    @Test fun eAbreOMicrofone() = Robo().run {
+    @Test fun eAbreOMicrofone() = prova {
         abrir()
         tocar("Perguntar")
         tocar("Modelos de IA")
@@ -1044,7 +1047,7 @@ class BaixaDitado {
 /** O reconhecedor baixado de verdade abre no Android, olha uma foto de mamona e avisa que ela mata. A foto é posta na galeria pelo emulador.sh. */
 @RunWith(AndroidJUnit4::class)
 class BaixaPlantas {
-    @Test fun eConheceAMamona() = Robo().run {
+    @Test fun eConheceAMamona() = prova {
         abrir()
         tocar("Ferramentas")
         tocar("Que planta é esta?")
@@ -1070,10 +1073,36 @@ class BaixaPlantas {
     }
 }
 
+/** O papel de verdade: a impressão do Android abre com a folha do Bornal e salva o PDF, com margem e texto. */
+@RunWith(AndroidJUnit4::class)
+class Imprime {
+    @Test fun oGuiaEOAssuntoInteiro() = prova {
+        abrir()
+        tocar("Abrigo e fogo")
+        tocar("Fazer fogo")
+        tocar("Imprimir ou salvar em PDF")
+        val doGuia = salvarEmPdf("Fazer fogo", "31-papel-guia")
+        assertTrue("$doGuia folhas", doGuia in 1..4)
+        voltar()
+        tocar("Imprimir este assunto inteiro")
+        val doAssunto = salvarEmPdf("Abrigo e fogo", "32-papel-assunto")
+        assertTrue("$doAssunto folhas", doAssunto > doGuia + 4)
+    }
+
+    @Test fun oPlanoEmBranco() = prova {
+        abrir()
+        tocar("Ferramentas")
+        tocar("Plano de família")
+        tocar("Imprimir ou salvar em PDF")
+        assertEquals(1, salvarEmPdf("Plano de família", "33-papel-plano"))
+        ver("Começar o plano")
+    }
+}
+
 /** Um modelo minúsculo, que emulador.sh põe em ia/: prova que a biblioteca da IA abre, escreve e solta a memória. O que ele escreve não presta, e a conferência tem de barrar. */
 @RunWith(AndroidJUnit4::class)
 class UsaIa {
-    @Test fun perguntaTraduzEMede() = Robo().run {
+    @Test fun perguntaTraduzEMede() = prova {
         abrir()
         ver("Arquivos conferidos")
         tocar("Perguntar")
@@ -1123,7 +1152,7 @@ class UsaIa {
 /** Não reprova nada: deixa folhas de fotos para quem mexeu nas passagens olhar. Só roda quando pedida, com `[so telas mapas camera_lenta]`. */
 @RunWith(AndroidJUnit4::class)
 class FilmaPassagens {
-    @Test fun emCameraLenta() = Robo().run {
+    @Test fun emCameraLenta() = prova {
         abrir()
         filmar("90-kit-mapa") { tocarJa("Mapa") }
         filmar("91-mapa-baixar") { tocarJa("Baixar mapas") }

@@ -7,19 +7,16 @@ import io.github.victorchavespc.bornal.biblioteca.Biblioteca
 import io.github.victorchavespc.bornal.guias.GuiasDoApp
 import io.github.victorchavespc.bornal.nucleo.Endereco
 import io.github.victorchavespc.bornal.nucleo.Entrega
-import io.github.victorchavespc.bornal.nucleo.Figura
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.Mural
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.Pedido
 import io.github.victorchavespc.bornal.nucleo.Resposta
-import io.github.victorchavespc.bornal.nucleo.Tabela
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
 import io.github.victorchavespc.bornal.nucleo.noCelular
-import io.github.victorchavespc.bornal.nucleo.semRepetir
 import io.github.victorchavespc.bornal.ui.NA_FRENTE
 import io.github.victorchavespc.bornal.ui.PONTO
 import io.github.victorchavespc.bornal.ui.Papel
@@ -123,14 +120,7 @@ class PaginasDoFarol(
     private fun guia(guia: Guia) = pagina(guia.titulo, voltar = "/tema/${guia.tema.pasta}" to contexto.getString(guia.tema.nome()), corpo = buildString {
         append("<p class='resumo'>${guia.resumo.html()}</p><p class='nota'>${t(guia.lembrete)} <a href='/riscos'>${t(R.string.riscos_titulo)}</a></p>")
         guia.ligar?.let { append("<a class='botao socorro' href='tel:${it.html()}'>${roupa.desenho(R.drawable.ic_ligar)}${t(R.string.ligar_numero, it)}</a>") }
-        guia.secoes.forEach { secao ->
-            append(if (secao.sozinho) "<section class='sozinho'><h2>${secao.titulo.html()}</h2>" else "<h2>${secao.titulo.html()}</h2>")
-            secao.texto.forEach { append("<p>${it.html()}</p>") }
-            if (secao.passos.isNotEmpty()) append(linhas("ol", secao.passos, secao.explicaPassos, secao.dosPassos, guia.tema))
-            if (secao.itens.isNotEmpty()) append(linhas("ul", secao.itens, secao.explicaItens, secao.dosItens, guia.tema))
-            secao.tabela?.let { append(tabela(it)) }
-            if (secao.sozinho) append("</section>")
-        }
+        append(roupa.secoes(guia))
         append(lista(t(R.string.guia_veja), guias()?.ligados(guia).orEmpty().map(::linha)))
         append("<h2>${t(R.string.guia_fontes)}</h2><ul>")
         guia.fontes.forEach { append("<li><a href='${it.endereco.html()}'>${it.nome.html()}</a></li>") }
@@ -145,11 +135,6 @@ class PaginasDoFarol(
             texto.forEach { append("<p>${it.html()}</p>") }
         }
     })
-
-    private fun linhas(marca: String, textos: List<String>, explicacoes: Map<Int, String>, figuras: Map<Int, Figura>, tema: Tema) =
-        textos.withIndex().joinToString("", "<$marca>", "</$marca>") { (i, texto) -> "<li>${texto.html()}${explicacoes[i]?.let { "<small class='porque'>${it.html()}</small>" }.orEmpty()}${figuras.semRepetir(i)?.let { roupa.quadro(it, tema) }.orEmpty()}</li>" }
-
-    private fun tabela(tabela: Tabela) = tabela.linhas.joinToString("", "<table><thead><tr>${tabela.cabecalho.joinToString("") { "<th>${it.html()}</th>" }}</tr></thead><tbody>", "</tbody></table>") { linha -> "<tr>${linha.joinToString("") { "<td>${it.html()}</td>" }}</tr>" }
 
     private fun campoDeBusca(consulta: String) =
         "<form class='busca' action='/busca' role='search'>${roupa.desenho(R.drawable.ic_buscar)}<input name='q' type='search' value='${consulta.html()}' placeholder='${t(R.string.pagina_busca_dica)}' aria-label='${t(R.string.pagina_buscar)}'><button>${t(R.string.pagina_buscar)}</button></form>"

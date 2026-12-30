@@ -33,6 +33,7 @@ A sua fala vira texto no ditado do Bornal, se você o baixou, no reconhecimento 
 - Ficha na tela bloqueada: quem pegar o celular vê a ficha que você liberou.
 - Farol, Passar adiante e cópia entre aparelhos: levam o aplicativo, livros e mapas. Seus dados pessoais nunca vão junto.
 - Perfil de quem fez, no X: só abre se você tocar no botão, no navegador ou no aplicativo do X.
+- Impressão e PDF: a folha passa pela impressão do Android e vai para a impressora, ou para o lugar em que você salvar o PDF. O PDF não tem senha.
 - Ligação e mensagem: abrem o telefone ou o aplicativo que você escolher, e aí valem as regras dele.
 
 ## Permissões

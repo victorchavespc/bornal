@@ -146,12 +146,23 @@ class PessoalTelasTest {
     }
 
     @Test fun plano() {
-        var enviado = ""
-        val plano = Plano(encontroPerto = "Portão da escola", encontroLonge = "Casa da avó", deFora = Contato("Tia Lu", "11 90000-0000"), quemBusca = "José busca as crianças")
-        mostrar { TelaPlano(plano, {}, {}, { enviado = it }, {}, {}) }
+        var enviado = ""; var imprimiu = 0
+        val plano = Plano(encontroPerto = "Portão da escola", encontroLonge = "Casa da avó", deFora = Contato("Tia Lu", "11 90000-0000"), quemBusca = "José busca as crianças", radio = "Canal 8, a cada hora cheia")
+        mostrar { TelaPlano(plano, {}, {}, { enviado = it }, {}, { imprimiu++ }) {} }
         fotografar("plano")
         regra.onNodeWithText("Enviar").performClick()
-        assertTrue(enviado.startsWith("Plano de família\n\nEncontro perto de casa\nPortão da escola")); assertTrue("Tia Lu: 11 90000-0000" in enviado)
+        assertTrue(enviado.startsWith("Plano de família\n\nEncontro perto de casa\nPortão da escola")); assertTrue("Tia Lu: 11 90000-0000" in enviado && "Rádio: canal e horários\nCanal 8, a cada hora cheia" in enviado)
+        regra.onNodeWithText("Imprimir ou salvar em PDF").performScrollTo().performClick(); assertEquals(1, imprimiu)
+    }
+
+    /** Sem nada escrito, o plano sai em branco, para preencher à caneta. Sem impressão no aparelho, não há botão. */
+    @Test fun planoEmBrancoVaiAoPapel() {
+        var comImpressao by mutableStateOf(true)
+        mostrar { TelaPlano(Plano(), {}, {}, {}, {}, ({}).takeIf { comImpressao }) {} }
+        fotografar("plano-vazio")
+        aparece("Sai em branco, com linhas")
+        comImpressao = false; regra.waitForIdle()
+        regra.onAllNodesWithText("Imprimir ou salvar em PDF").assertCountEquals(0); regra.onAllNodesWithText("Sai em branco", substring = true).assertCountEquals(0)
     }
 
     private val hoje = 20_811L
@@ -374,7 +385,7 @@ class PessoalTelasTest {
         regra.setContent { TemaBornal(Aparencia.AUTOMATICA) { CompositionLocalProvider(LocalAbrirRiscos provides {}) { tela() } } }
         fun confere(texto: String, qual: @Composable () -> Unit) { tela = qual; regra.waitForIdle(); aparece(texto) }
         confere("deixe uma cópia em papel na carteira") { TelaMudarFicha(Ficha(), true, {}, {}, {}) }
-        confere("dê a cada pessoa uma cópia em papel") { TelaPlano(Plano(), {}, {}, {}, {}, {}) }
+        confere("dê a cada pessoa uma cópia em papel") { TelaPlano(Plano(), {}, {}, {}, {}, null) {} }
         confere("Conta aproximada") { TelaMantimentos(emptyList(), 2, 0, {}, {}, {}) }
         confere("Só ajuda se alguém notar") { TelaApito(null, {}, {}, {}) }
         for ((nome, texto) in listOf("Medicina, da Wikipédia" to "Não é consulta médica", "Guia de viagem, do Wikivoyage" to "Confira também em outro lugar"))

@@ -304,8 +304,8 @@ class SocorroTelasTest {
 
     @Test fun guiaInteiro() {
         val hemorragia = guias.guia("hemorragia")!!
-        var aberto = ""; var salvou = false; var enviou = false
-        mostrar { TelaGuia(hemorragia, false, {}, {}, {}, {}, {}, veja = guias.ligados(hemorragia), aoAbrirGuia = { aberto = it.id }, salvo = false, aoSalvar = { salvou = true }, aoEnviar = { enviou = true }) }
+        var aberto = ""; var salvou = false; var enviou = false; var imprimiu = false
+        mostrar { TelaGuia(hemorragia, false, {}, {}, {}, {}, {}, veja = guias.ligados(hemorragia), aoAbrirGuia = { aberto = it.id }, salvo = false, aoSalvar = { salvou = true }, aoEnviar = { enviou = true }, aoImprimir = { imprimiu = true }) }
         fotografar("guia")
         regra.onNodeWithContentDescription("Salvar no Início").performClick(); assertTrue(salvou)
         val sozinho = hemorragia.secoes.single { it.sozinho }
@@ -315,6 +315,7 @@ class SocorroTelasTest {
         regra.onNodeWithText("Veja também").performScrollTo(); regra.onNodeWithText("Ferida infectada", substring = true).performScrollTo().performClick()
         assertEquals("ferida-infectada", aberto)
         regra.onNodeWithText("Enviar este guia").performScrollTo().performClick(); assertTrue(enviou)
+        regra.onNodeWithText("Imprimir ou salvar em PDF").performScrollTo().performClick(); assertTrue(imprimiu)
         regra.onNodeWithText("Fontes").performScrollTo()
         fotografar("guia-fontes")
     }
@@ -371,7 +372,7 @@ class SocorroTelasTest {
     }
 
     @Test fun temaSemSocorro() {
-        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.SEM_SOCORRO, guias.doTema(Tema.SEM_SOCORRO), {}) {} }
+        mostrar(Aparencia.AUTOMATICA) { TelaTema(Tema.SEM_SOCORRO, guias.doTema(Tema.SEM_SOCORRO), {}, aoImprimir = {}) {} }
         fotografar("tema-sem-socorro")
         assertEquals("primeiro-dia-ao-primeiro-ano", guias.doTema(Tema.SEM_SOCORRO).first().id); assertEquals("primeiras-72-horas", guias.doTema(Tema.DESASTRES).first().id)
     }

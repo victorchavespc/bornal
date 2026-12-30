@@ -222,6 +222,7 @@ fun LerGuia(
     val estado by fala.estado.collectAsStateWithLifecycle()
     val falando by fala.falando.collectAsStateWithLifecycle()
     val ajustes = contexto.servicos.ajustes
+    val imprimir = lembrarImprimir()
     val assinatura = stringResource(guia.lembrete) + "\n" + stringResource(R.string.guia_assinatura)
     var salvo by remember(guia.id) { mutableStateOf(guia.id in ajustes.guiasSalvos) }
     DisposableEffect(guia.id) {
@@ -235,6 +236,6 @@ fun LerGuia(
         aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) }, parte = parte, veja = veja, aoAbrirGuia = abrirGuia,
         salvo = salvo.takeIf { podeSalvar },
         aoSalvar = { salvo = !salvo; ajustes.guiasSalvos = (if (salvo) listOf(guia.id) else emptyList()) + (ajustes.guiasSalvos - guia.id) },
-        aoEnviar = { contexto.enviarTexto(guia.paraEnviar(assinatura)) }, aoFerramenta = abrirFerramenta,
+        aoEnviar = { contexto.enviarTexto(guia.paraEnviar(assinatura)) }, aoImprimir = imprimir?.let { { it { guia(guia) } } }, aoFerramenta = abrirFerramenta,
     )
 }

@@ -85,6 +85,7 @@ private fun CamposDeContato(contatos: List<Contato>, aoMudar: (List<Contato>) ->
     BotaoContorno(stringResource(R.string.mais_contato), icone = R.drawable.ic_mais) { aoMudar(contatos + Contato()) }
 }
 
+private fun Contato.linha() = listOf(nome, telefone).filter(String::isNotBlank).joinToString(": ")
 private fun List<Contato>.preenchidos() = filter { it.nome.isNotBlank() || it.telefone.isNotBlank() }
 
 // Ficha médica
@@ -101,6 +102,13 @@ fun TelaFichas(fichas: List<Guardado<Ficha>>, aoVoltar: () -> Unit, aoAbrir: (St
     }
 }
 
+/** Todos os campos, para o papel: o que está em branco se completa à caneta. */
+@Composable
+private fun camposDaFicha(ficha: Ficha): List<Pair<String, String>> = listOf(
+    R.string.ficha_nome to ficha.nome, R.string.ficha_nascimento to ficha.nascimento, R.string.ficha_sangue to ficha.sangue, R.string.ficha_alergias to ficha.alergias, R.string.ficha_remedios to ficha.remedios,
+    R.string.ficha_doencas to ficha.doencas, R.string.ficha_observacoes to ficha.observacoes, R.string.ficha_contatos to ficha.contatos.preenchidos().joinToString("\n") { it.linha() },
+).map { (nome, valor) -> stringResource(nome) to valor }
+
 /** Como o socorrista vê: letra grande, o mais urgente primeiro. */
 @Composable
 fun FichaParaLer(ficha: Ficha, aoLigar: (String) -> Unit) {
@@ -109,12 +117,18 @@ fun FichaParaLer(ficha: Ficha, aoLigar: (String) -> Unit) {
     listOf(R.string.ficha_sangue to ficha.sangue, R.string.ficha_alergias to ficha.alergias, R.string.ficha_remedios to ficha.remedios, R.string.ficha_doencas to ficha.doencas, R.string.ficha_observacoes to ficha.observacoes)
         .filter { it.second.isNotBlank() }
         .forEach { (nome, valor) -> Cartao(stringResource(nome), if (nome == R.string.ficha_alergias) Tom.ERRO else Tom.NEUTRO) { Text(valor, style = MaterialTheme.typography.titleLarge) } }
-    ficha.contatos.preenchidos().forEach { BotaoSocorro(listOf(it.nome, it.telefone).filter(String::isNotBlank).joinToString(": ")) { aoLigar(it.telefone) } }
+    ficha.contatos.preenchidos().forEach { BotaoSocorro(it.linha()) { aoLigar(it.telefone) } }
 }
 
 @Composable
-fun TelaVerFicha(ficha: Ficha, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoLigar: (String) -> Unit) = Tela(
-    titulo = stringResource(R.string.ficha_titulo), aoVoltar = aoVoltar, rodape = { BotaoContorno(stringResource(R.string.mudar), icone = R.drawable.ic_editar, aoTocar = aoMudar) },
+fun TelaVerFicha(ficha: Ficha, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoImprimir: (() -> Unit)? = null, aoLigar: (String) -> Unit) = Tela(
+    titulo = stringResource(R.string.ficha_titulo), aoVoltar = aoVoltar,
+    rodape = {
+        LadoALado(
+            { BotaoContorno(stringResource(R.string.mudar), icone = R.drawable.ic_editar, aoTocar = aoMudar) },
+            aoImprimir?.let { { BotaoContorno(stringResource(R.string.imprimir_curto), icone = R.drawable.ic_imprimir, aoTocar = it) } },
+        )
+    },
 ) { FichaParaLer(ficha, aoLigar) }
 
 @Composable
@@ -166,7 +180,9 @@ fun UsarFicha(id: String?, aoVoltar: () -> Unit) {
     val fichas by remember { servicos.pessoais.observar(Tipo.FICHA) }.collectAsStateWithLifecycle(null)
     val ficha = if (id == null) Ficha() else fichas?.firstOrNull { it.id == id }?.valor ?: return
     var mudando by rememberSaveable { mutableStateOf(id == null) }
-    if (!mudando) TelaVerFicha(ficha, aoVoltar, { mudando = true }, contexto::discar)
+    val titulo = stringResource(R.string.ficha_titulo); val campos = camposDaFicha(ficha)
+    val imprimir = lembrarImprimir()?.let { { it { formulario(titulo, campos) } } }
+    if (!mudando) TelaVerFicha(ficha, aoVoltar, { mudando = true }, imprimir, contexto::discar)
     else TelaMudarFicha(
         ficha, nova = id == null, aoVoltar = { if (id == null) aoVoltar() else mudando = false },
         aoSalvar = { nova -> servicos.escopo.launch { servicos.pessoais.gravar(Tipo.FICHA, nova, id) }; if (id == null) aoVoltar() else mudando = false },
@@ -177,8 +193,8 @@ fun UsarFicha(id: String?, aoVoltar: () -> Unit) {
 // Plano de família
 
 @Composable
-fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar: (String) -> Unit, aoLigar: (String) -> Unit, aoGuia: () -> Unit) {
-    val partes = partesDoPlano(plano)
+fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar: (String) -> Unit, aoLigar: (String) -> Unit, aoImprimir: (() -> Unit)? = null, aoGuia: () -> Unit) {
+    val partes = partesDoPlano(plano).filter { it.second.isNotBlank() }
     val titulo = stringResource(R.string.plano_titulo)
     Tela(
         titulo = titulo, aoVoltar = aoVoltar,
@@ -193,6 +209,7 @@ fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar:
         if (partes.isEmpty()) Vazio(R.drawable.gravura_pessoas, stringResource(R.string.plano_vazio))
         partes.forEach { (nome, valor) -> Cartao(nome) { Text(valor, style = MaterialTheme.typography.titleMedium) } }
         (listOf(plano.deFora) + plano.pessoas).filter { it.telefone.isNotBlank() }.forEach { BotaoContorno(stringResource(R.string.ligar_para, it.nome.ifBlank { it.telefone }), icone = R.drawable.ic_ligar) { aoLigar(it.telefone) } }
+        if (aoImprimir != null) { BotaoImprimir(aoTocar = aoImprimir); if (partes.isEmpty()) Fraco(stringResource(R.string.imprimir_vazio)) }
         BotaoContorno(stringResource(R.string.plano_guia), icone = R.drawable.ic_biblioteca, aoTocar = aoGuia)
         LembreteDeRiscos(R.string.riscos_plano)
     }
@@ -200,12 +217,11 @@ fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar:
 
 @Composable
 private fun partesDoPlano(plano: Plano): List<Pair<String, String>> {
-    fun Contato.linha() = listOf(nome, telefone).filter(String::isNotBlank).joinToString(": ")
     return listOf(
         R.string.plano_perto to plano.encontroPerto, R.string.plano_longe to plano.encontroLonge, R.string.plano_de_fora to plano.deFora.linha(), R.string.plano_quem_busca to plano.quemBusca,
-        R.string.plano_caminhos to plano.caminhos, R.string.plano_desligar to plano.desligar, R.string.plano_pessoas to plano.pessoas.preenchidos().joinToString("\n") { it.linha() },
+        R.string.plano_caminhos to plano.caminhos, R.string.plano_desligar to plano.desligar, R.string.plano_radio to plano.radio, R.string.plano_pessoas to plano.pessoas.preenchidos().joinToString("\n") { it.linha() },
         R.string.plano_perigos to plano.perigos, R.string.plano_treino to plano.treino,
-    ).filter { it.second.isNotBlank() }.map { (nome, valor) -> stringResource(nome) to valor }
+    ).map { (nome, valor) -> stringResource(nome) to valor }
 }
 
 @Composable
@@ -221,6 +237,7 @@ fun TelaMudarPlano(inicial: Plano, aoVoltar: () -> Unit, aoSalvar: (Plano) -> Un
         Campo(R.string.plano_quem_busca, plano.quemBusca, 2) { plano = plano.copy(quemBusca = it) }
         Campo(R.string.plano_caminhos, plano.caminhos, 2) { plano = plano.copy(caminhos = it) }
         Campo(R.string.plano_desligar, plano.desligar, 2) { plano = plano.copy(desligar = it) }
+        Campo(R.string.plano_radio, plano.radio) { plano = plano.copy(radio = it) }
         Campo(R.string.plano_perigos, plano.perigos, 2) { plano = plano.copy(perigos = it) }
         Campo(R.string.plano_treino, plano.treino) { plano = plano.copy(treino = it) }
         Parte(stringResource(R.string.plano_pessoas))
@@ -235,7 +252,9 @@ fun UsarPlano(aoVoltar: () -> Unit, aoGuia: () -> Unit, aoEnviar: (String) -> Un
     val planos by remember { servicos.pessoais.observar(Tipo.PLANO) }.collectAsStateWithLifecycle(null)
     val plano = (planos ?: return).firstOrNull()?.valor ?: Plano()
     var mudando by rememberSaveable { mutableStateOf(false) }
-    if (!mudando) TelaPlano(plano, aoVoltar, { mudando = true }, aoEnviar, contexto::discar, aoGuia)
+    val titulo = stringResource(R.string.plano_titulo); val campos = partesDoPlano(plano); val nota = stringResource(R.string.riscos_plano)
+    val imprimir = lembrarImprimir()?.let { { it { formulario(titulo, campos, nota) } } }
+    if (!mudando) TelaPlano(plano, aoVoltar, { mudando = true }, aoEnviar, contexto::discar, imprimir, aoGuia)
     else {
         androidx.activity.compose.BackHandler { mudando = false }
         TelaMudarPlano(plano, { mudando = false }) { servicos.escopo.launch { servicos.pessoais.gravar(Tipo.PLANO, it, Tipo.PLANO.nome) }; mudando = false }

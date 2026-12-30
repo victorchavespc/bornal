@@ -26,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -222,11 +223,12 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }
             val doTema = guias?.doTema(tema).orEmpty()
             var aberto by rememberSaveable { mutableStateOf("") }
+            val nome = stringResource(tema.nome()); val imprimir = lembrarImprimir()?.let { { it { guias(nome, doTema) } } }
             CapaQueCresce(tema, navegacao) {
                 if (telaLarga() && guias != null && doTema.isNotEmpty()) {
                     val guia = doTema.firstOrNull { it.id == aberto } ?: doTema.first()
-                    ListaAoLado({ TelaTema(tema, doTema, voltar, guia.id) { aberto = it.id } }) { key(guia.id) { GuiaAoLado(guia, guias, abrir, { abrir(rotaDoSoro(it)) }) { aberto = it.id } } }
-                } else TelaTema(tema, doTema, voltar) { abrir("${Rota.GUIA}/${it.id}") }
+                    ListaAoLado({ TelaTema(tema, doTema, voltar, guia.id, imprimir) { aberto = it.id } }) { key(guia.id) { GuiaAoLado(guia, guias, abrir, { abrir(rotaDoSoro(it)) }) { aberto = it.id } } }
+                } else TelaTema(tema, doTema, voltar, aoImprimir = imprimir) { abrir("${Rota.GUIA}/${it.id}") }
             }
         }
         tela(Ferramenta.FRASES.rota) { UsarFrases(voltar) }

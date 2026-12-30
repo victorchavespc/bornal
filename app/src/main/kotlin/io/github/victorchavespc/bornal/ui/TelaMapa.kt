@@ -429,7 +429,7 @@ private fun DeOnde(viagem: Viagem, acoes: AcoesMapa) = Row(verticalAlignment = A
 
 /** As curvas por escrito. Servem sem GPS, sem voz e, copiadas em papel, sem celular. */
 @Composable
-fun TelaCaminhoEscrito(viagem: Viagem?, voltar: () -> Unit, enviar: (String) -> Unit) {
+fun TelaCaminhoEscrito(viagem: Viagem?, voltar: () -> Unit, imprimir: ((titulo: String, resumo: String, passos: List<String>) -> Unit)? = null, enviar: (String) -> Unit) {
     val rota = viagem?.rota
     val textos = LocalResources.current
     val linhas = remember(rota, textos) { rota?.let { TextoDaRota(textos).porEscrito(it) }.orEmpty() }
@@ -455,9 +455,9 @@ fun TelaCaminhoEscrito(viagem: Viagem?, voltar: () -> Unit, enviar: (String) -> 
             }
         }
         Text(stringResource(R.string.rota_escrita_dica), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        BotaoContorno(stringResource(R.string.rota_enviar), icone = R.drawable.ic_enviar) {
-            enviar((listOf(para, "$saida. $resumo") + linhas.mapIndexed { i, (_, texto, depoisDe) -> "${i + 1}. $depoisDe, ${texto.replaceFirstChar(Char::lowercase)}" }).joinToString("\n"))
-        }
+        val passos = linhas.map { (_, texto, depoisDe) -> "$depoisDe, ${texto.replaceFirstChar(Char::lowercase)}" }
+        BotaoContorno(stringResource(R.string.rota_enviar), icone = R.drawable.ic_enviar) { enviar((listOf(para, "$saida. $resumo") + passos.mapIndexed { i, passo -> "${i + 1}. $passo" }).joinToString("\n")) }
+        if (imprimir != null) BotaoImprimir { imprimir(para, "$saida. $resumo", passos) }
     }
 }
 

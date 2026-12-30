@@ -36,7 +36,7 @@ data class Ficha(
 @Serializable
 data class Plano(
     val perigos: String = "", val encontroPerto: String = "", val encontroLonge: String = "", val deFora: Contato = Contato(), val quemBusca: String = "",
-    val caminhos: String = "", val desligar: String = "", val pessoas: List<Contato> = emptyList(), val treino: String = "",
+    val caminhos: String = "", val desligar: String = "", val radio: String = "", val pessoas: List<Contato> = emptyList(), val treino: String = "",
 )
 
 /** [quantidade] em litros para água, em quilos para comida, em unidades para o resto. [validade] em dias desde 1970. */

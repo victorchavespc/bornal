@@ -12,11 +12,13 @@ import android.graphics.Color
 import android.graphics.Point
 import android.graphics.PointF
 import android.graphics.Rect
+import android.graphics.pdf.PdfRenderer
 import android.location.Criteria
 import android.location.Location
 import android.location.LocationManager
 import android.location.provider.ProviderProperties
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
@@ -931,6 +933,48 @@ class Robo {
         if (botao == null) { fotografar("falhou-salvar"); error("Não há botão de salvar") }
         botao.click()
         esperarAVolta()
+    }
+
+    /**
+     * Na impressão do Android, salva em PDF e confere a primeira folha: tamanho de carta ou A4, margem limpa dos quatro lados e texto dentro. Devolve quantas folhas saíram.
+     * O arquivo vai para Downloads, com o nome do que se imprimiu, e sai de lá no fim.
+     */
+    fun salvarEmPdf(nome: String, foto: String): Int {
+        // O Android 10 não dá à prova acesso ao que outro app salvou: quem lê é o próprio sistema. Sem espaço no comando, que o Android corta em pedaços sem olhar aspas.
+        val onde = "/sdcard/Download/${nome.replace(Regex("[^A-Za-z0-9]"), "*")}*.pdf"
+        aparelho.executeShellCommand("sh -c rm\${IFS}-f\${IFS}$onde")
+        val impressao = Pattern.compile(".*printspooler")
+        if (!aparelho.wait(Until.hasObject(By.pkg(impressao).depth(0)), ESPERA)) { fotografar("falhou-impressao"); error("A impressão do Android não abriu") }
+        val botao = aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/print_button")).enabled(true)), 90_000)
+        fotografar(foto)
+        if (botao == null) { aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-impressao.xml")); error("A folha não ficou pronta") }
+        botao.click()
+        salvarNoAndroid()
+        val copia = File(contexto.cacheDir, "folha.pdf")
+        val fim = SystemClock.uptimeMillis() + ESPERA
+        do {
+            SystemClock.sleep(500)
+            ParcelFileDescriptor.AutoCloseInputStream(automacao.executeShellCommand("sh -c cat\${IFS}$onde")).use { de -> copia.outputStream().use(de::copyTo) }
+        } while (copia.length() == 0L && SystemClock.uptimeMillis() < fim)
+        check(copia.length() > 0) { "O PDF não apareceu em Downloads: $nome" }
+        aparelho.executeShellCommand("sh -c rm\${IFS}-f\${IFS}$onde")
+        return ParcelFileDescriptor.open(copia, ParcelFileDescriptor.MODE_READ_ONLY).use { arquivo ->
+            PdfRenderer(arquivo).use { pdf ->
+                pdf.openPage(0).use { folha ->
+                    check(folha.width in 590..615 && folha.height in 785..845) { "Folha de ${folha.width} por ${folha.height} pontos" }
+                    val desenho = Bitmap.createBitmap(folha.width * 2, folha.height * 2, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+                    folha.render(desenho, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+                    File(contexto.getExternalFilesDir(null), "$foto-pdf.png").outputStream().use { desenho.compress(Bitmap.CompressFormat.PNG, 90, it) }
+                    // 14 mm, para a margem de 16 mm ter folga no arredondamento.
+                    val beira = 80; var naBeira = 0; var dentro = 0
+                    for (x in 0 until desenho.width) for (y in 0 until desenho.height) if (Color.red(desenho.getPixel(x, y)) < 128) {
+                        if (x < beira || y < beira || x >= desenho.width - beira || y >= desenho.height - beira) naBeira++ else dentro++
+                    }
+                    check(naBeira == 0 && dentro > 2_000) { "Tinta na margem: $naBeira pontos; dentro: $dentro" }
+                }
+                pdf.pageCount
+            }
+        }
     }
 
     /** Enquanto a tela de arquivos ainda está saindo, o Android joga fora os toques dados no app de baixo. */

@@ -171,11 +171,13 @@ class MapaTelasTest {
     }
 
     @Test fun caminhoEscrito() {
-        var mandado = ""
-        mostrar("caminho-escrito") { TelaCaminhoEscrito(deLonge, {}) { mandado = it } }
+        var mandado = ""; var noPapel = emptyList<String>()
+        mostrar("caminho-escrito") { TelaCaminhoEscrito(deLonge, {}, { titulo, resumo, passos -> noPapel = listOf(titulo, resumo) + passos }) { mandado = it } }
         regra.onNodeWithText("Vire à direita, Avenida do Exemplo", useUnmergedTree = true).assertIsDisplayed()
         regra.onNodeWithText("Enviar este caminho").performScrollTo().performClick()
         assertTrue(mandado, mandado.startsWith("Até Hospital Regional de Exemplo\nSaindo de Rodoviária de Salvador. ") && "\n1. Depois de " in mandado && "vire à direita, Avenida do Exemplo" in mandado)
+        regra.onNodeWithText("Imprimir ou salvar em PDF").performScrollTo().performClick()
+        assertEquals("Até Hospital Regional de Exemplo", noPapel.first()); assertTrue(noPapel.toString(), noPapel.any { it.startsWith("Depois de ") && it.endsWith("vire à direita, Avenida do Exemplo") })
     }
 
     @Test fun caminhoCabeEntreOsCartoes() {

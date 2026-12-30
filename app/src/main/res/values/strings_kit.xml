@@ -41,6 +41,12 @@
     <string name="guia_salvar">Salvar no Início</string>
     <string name="guia_dessalvar">Tirar do Início</string>
     <string name="guia_enviar">Enviar este guia</string>
+    <string name="imprimir">Imprimir ou salvar em PDF</string>
+    <string name="imprimir_curto">Imprimir</string>
+    <string name="imprimir_assunto">Imprimir este assunto inteiro</string>
+    <string name="imprimir_vazio">Sai em branco, com linhas para a família preencher à caneta.</string>
+    <string name="impresso_fontes">Fontes consultadas em %1$s:</string>
+    <string name="impresso_assinatura">Do Bornal, app de sobrevivência sem internet: github.com/victorchavespc/bornal</string>
     <string name="guia_assinatura">Do Bornal, app de sobrevivência sem internet. Fontes:</string>
     <string name="inicio_salvos">Guias salvos</string>
     <string name="guia_fontes">Fontes</string>

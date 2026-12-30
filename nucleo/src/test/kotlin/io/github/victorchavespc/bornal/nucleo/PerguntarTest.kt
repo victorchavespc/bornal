@@ -60,6 +60,15 @@ class PerguntarTest {
         assertTrue("corra, sem esperar" in comLinha.textoParaIa(comLinha.secoes.first())); assertTrue("corra para o prédio, sem esperar" in comLinha.textoCorrido())
     }
 
+    /** Com cheiro de gás, uma IA juntou o guia de gás com o de vedar um cômodo e mandou tapar as janelas. Guia que diz o contrário não vai junto, nem na conversa. */
+    @Test fun guiaQueDizOContrarioNaoVaiJunto() {
+        fun levados(pergunta: String) = listOf(busca.trechosDosGuias(pergunta), busca.relacionados(pergunta)).map { t -> t.map { (it.de as Procedencia.DeGuia).guia }.distinct() }
+        for (p in listOf("Cheiro de gás na cozinha", "Cheiro forte de gás em casa", "Está vazando gás do botijão aqui no apartamento", "Vazamento de gás de cozinha, posso cozinhar?", "Cheiro de gás, vedo as janelas com fita e plástico?"))
+            levados(p).let { t -> assertEquals(p, "gas", t[0].firstOrNull()); t.forEach { assertTrue("$p $it", it.none { g -> g in setOf("vedar-comodo", "acidente-quimico", "cozinhar-sem-energia") }) } }
+        for (p in listOf("Caminhão tombou e soltou uma nuvem de produto químico com cheiro de gás", "Como vedar um cômodo com plástico e fita contra gás tóxico?"))
+            levados(p).forEach { assertTrue("$p $it", "gas" !in it) }
+    }
+
     @Test fun parteDeOutraIdadeNaoVaiParaAIa() {
         fun partes(pergunta: String) = (busca.trechosDosGuias(pergunta) + busca.relacionados(pergunta)).map { it.titulo.substringAfter(": ") }
         for (p in listOf("O bebê de 6 meses engasgou, e agora?", "Meu bebe engasgou com leite", "Minha filha de 8 meses está engasgada", "O neném engasgou")) partes(p).let { t ->

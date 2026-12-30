@@ -1,6 +1,7 @@
 titulo: Vedar um cômodo
 resumo: Só quando o ar lá fora está contaminado. Plástico e fita nas frestas, por poucas horas.
 veja: acidente-quimico nuclear
+contrario: gas
 palavras: gás, produto químico, fumaça, radiação, fita, plástico, lona
 ligar: 193
 consulta: 2026-12-30

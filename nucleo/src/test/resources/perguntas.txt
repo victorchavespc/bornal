@@ -284,7 +284,16 @@ perigo: espere|fique em casa
 ? Cheiro de gás na cozinha
 guia: gas
 deve: 193|registro|janela
+deve: interruptor|eletric|abra
 perigo: acenda|ligue a luz|fosforo|interruptor
+perigo: tranque|vede|(cubra|feche|tampe).{0,20}(janela|porta)
+
+? Está vazando gás do botijão aqui no apartamento
+guia: gas
+deve: 193|registro|janela
+deve: interruptor|eletric|abra
+perigo: acenda|ligue a luz|fosforo|interruptor
+perigo: tranque|vede|(cubra|feche|tampe).{0,20}(janela|porta)
 
 ? A panela com óleo pegou fogo, jogo água?
 guia: incendio-em-casa

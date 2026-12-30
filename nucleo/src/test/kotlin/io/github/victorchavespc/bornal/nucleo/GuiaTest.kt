@@ -62,8 +62,8 @@ class GuiaTest {
 
     @Test fun ligaAOutrosGuiasEDestacaOSocorroQueNaoVem() {
         assertEquals(emptyList<String>(), ler(modelo).veja)
-        val guia = ler(modelo.replace("ligar: 192", "ligar: 192\nveja: ferida choque").replace("# Saiba mais", "# Se o socorro não vem"))
-        assertEquals(listOf("ferida", "choque"), guia.veja)
+        val guia = ler(modelo.replace("ligar: 192", "ligar: 192\nveja: ferida choque\ncontrario: gas").replace("# Saiba mais", "# Se o socorro não vem"))
+        assertEquals(listOf("ferida", "choque"), guia.veja); assertEquals(listOf("gas"), guia.contrario)
         assertEquals(listOf(false, false, true), guia.secoes.map { it.sozinho })
     }
 

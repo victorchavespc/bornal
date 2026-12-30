@@ -1,5 +1,6 @@
 titulo: Acidente químico
 resumo: Afaste-se contra o vento e para o alto. Sem saída, entre e feche tudo.
+contrario: gas
 palavras: caminhão tombado, vazamento, produto químico, amônia, cloro, nuvem, cheiro forte
 veja: vedar-comodo
 ligar: 193

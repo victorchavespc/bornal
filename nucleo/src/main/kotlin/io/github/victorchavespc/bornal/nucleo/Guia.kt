@@ -64,6 +64,8 @@ data class Guia(
     val paraIa: List<Pair<String, String>> = emptyList(),
     /** As ferramentas do app que servem a este assunto, pela rota. */
     val ferramentas: List<String> = emptyList(),
+    /** Os guias que mandam fazer o oposto deste, pelo nome do arquivo. Quando o assunto é este, a IA nunca os recebe: com cheiro de gás, "vede as janelas" mata. */
+    val contrario: List<String> = emptyList(),
 ) {
     val emergencia: Boolean get() = ligar != null
     private val principal: Secao? get() = secoes.firstOrNull { it.passos.isNotEmpty() }
@@ -105,7 +107,7 @@ data class Guia(
     companion object {
         private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
 
-        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia", "ferramenta")
+        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia", "ferramenta", "contrario")
         private val DATA = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PASSO = Regex("""^(\d+)\. (.+)$""")
         private val FIGURA = Regex("""^> ([a-z_]+): (.+)$""")
@@ -190,7 +192,7 @@ data class Guia(
             }
             return Guia(
                 id, tema, um("titulo") ?: erro("sem título"), um("resumo") ?: erro("sem resumo"),
-                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa, um("ferramenta")?.split(" ").orEmpty(),
+                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa, um("ferramenta")?.split(" ").orEmpty(), um("contrario")?.split(" ").orEmpty(),
             )
         }
     }

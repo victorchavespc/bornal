@@ -34,6 +34,8 @@ internal object Alarmes {
         "\\bquebr(ei|ou|ada|ado)\\b.{0,14}\\b(bracos?|pernas?|pe|dedos?|ossos?|tornozelo|punho|clavicula|costelas?|mao|joelho|ombro|femur)\\b(?!.*\\b(mesa|cadeira|sofa|cama|oculos|bonec[oa])\\b)|\\bosso\\b.{0,15}\\b(para fora|expost[oa]|aparecendo)|\\btorc(i|eu) (o|a) (tornozelo|pe|joelho|punho|dedo)|" +
             "\\bdesloc(ou|uei) (o|a) (ombro|joelho|dedo|cotovelo)" to "fratura",
         "\\b(bebe|nenem|crianca)\\b.{0,15}\\b(nascendo|esta vindo|vai nascer agora|saindo)\\b|\\bbolsa (dela )?(estourou|rompeu)|\\btrabalho de parto|\\btendo o (nenem|bebe)" to "parto",
+        // Antes do gás de cozinha, que manda abrir as janelas: com nuvem química na rua, o certo é fechar.
+        "\\b(caminhao|carreta|trem|vagao|fabrica|industria|refinaria|navio)\\b.{0,40}\\b(tomb\\w+|vaz(ou|a|am|aram|ando|amento)|explodi\\w+|descarril\\w+)\\b.{0,60}\\b(nuvem|cheiro|gas|produto|quimic\\w+|fumaca|amonia|cloro)\\b|\\b(vaz(ou|a|am|aram|ando|amento)|nuvem)\\b.{0,25}\\b(quimic\\w+|toxic\\w+|amonia|gas cloro)\\b" to "acidente-quimico",
         "\\bcheiro\\b.{0,12}\\bgas\\b|\\bvaza(mento de|ndo) gas\\b|\\bgas\\b.{0,12}\\bvazando" to "gas",
         "\\b(casa|apartamento|predio|cozinha|cortina|panela|frigideira|quarto|sofa|fogao|botijao)\\b.{0,20}\\b(pegou|pegando|em|esta com) (fogo|chamas)\\b" to "incendio-em-casa",
         "\\bagua\\b.{0,30}\\b(entrando|invadi\\w+)\\b.{0,12}\\b(casa|quintal|rua)\\b|\\bcercad[oa]s? (de|pela) agua|\\bcarro\\b.{0,20}\\b(enxurrada|enchente)" to "enchente",

@@ -142,7 +142,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         // O guia do alarme pode ter nota baixa: o corte dos outros é pelo que mais lembra a pergunta, ou entra guia sem relação.
         val corte = maxOf(melhor.nota, if (urgente != null) achados.maxOf { it.nota } else 0.0)
         val publico = Publico.da(pergunta)
-        for (achado in achados.filter { it === melhor || it.nota >= corte * if (it.noAssunto) (if (urgente != null) 0.5 else 0.35) else 0.6 }.take(3)) {
+        for (achado in achados.filter { it.guia.id !in melhor.guia.contrario }.filter { it === melhor || it.nota >= corte * if (it.noAssunto) (if (urgente != null) 0.5 else 0.35) else 0.6 }.take(3)) {
             val ficha = fichas.first { it.guia === achado.guia }; val outros = Publico.deOutraIdade(achado.guia, publico) + Doses.deOutroRemedio(achado.guia, pergunta)
             achado.guia.secoes.forEachIndexed { i, secao ->
                 if (secao in outros) return@forEachIndexed
@@ -173,8 +173,9 @@ class BuscaDeTrechos(guias: List<Guia>) {
         val curiosidade = Alarmes.guia(pergunta) == null && Alarmes.soCuriosidade(pergunta)
         val desconhecida = nomes.any { it !in emQuantos }
         // Título que fala da pergunta vale mais que palavra solta no meio de um guia comprido.
+        val contra = emergencia(pergunta)?.contrario.orEmpty()
         val achados = guias(pergunta, 20).map { it.copy(nota = it.nota * (1 + it.noTitulo)) }.sortedByDescending { it.nota }.filter { a ->
-            a.noAssunto && !(curiosidade && a.guia.emergencia) && (
+            a.guia.id !in contra && a.noAssunto && !(curiosidade && a.guia.emergencia) && (
                 a.nota >= FORTE * (1 + a.noTitulo) || a.parte >= 0.9 && a.nota >= FRACO || a.parte >= 0.7 && a.nota >= MEDIO || a.parte >= 0.4 && a.nota >= FRACO && principal in fichas.first { it.guia === a.guia }.fortes ||
                     !desconhecida && a.noTitulo >= 0.25 && a.nota >= 5
             )
@@ -182,7 +183,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         val melhor = achados.firstOrNull() ?: return emptyList()
         val espaco = if (melhor.nota >= FORTE) limite else limite / 2
         val publico = Publico.da(pergunta)
-        val partes = achados.filter { it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a ->
+        val partes = achados.filter { it.guia.id !in melhor.guia.contrario && it.nota >= melhor.nota * 0.6 }.take(3).flatMap { a ->
             val outros = Publico.deOutraIdade(a.guia, publico) + Doses.deOutroRemedio(a.guia, pergunta)
             a.guia.secoes.mapIndexed { i, s -> Triple(a, i, quanto(s, termos) * (if (a === melhor) 1.0 else 0.6) + if (s.titulo.palavras().firstOrNull() in PROIBIDO) 3.0 else 0.0) }
                 // "O que pôr na mochila?" só tem palavra do título: do guia que é mesmo sobre isso, vai também o que não repete a palavra, do começo em diante.

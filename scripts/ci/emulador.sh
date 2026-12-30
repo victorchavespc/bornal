@@ -159,8 +159,8 @@ liberar() {
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
-DADOS=() # o que mais a prova precisa saber: -e nome valor
-rodar() { PRAZO=600 adb shell am instrument -w "${DADOS[@]}" -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
+RECADO=() # o que mais a prova precisa saber: -e nome valor
+rodar() { PRAZO=600 adb shell am instrument -w "${RECADO[@]}" -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
 deu_certo() { grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$1"; }
 provas() { # nomes das provas de uma classe
   awk -v classe="^class $1 " '$0 ~ classe { dentro = 1; next } dentro && /^}/ { exit } dentro && match($0, /@Test fun [A-Za-z0-9_]+/) { print substr($0, RSTART + 10, RLENGTH - 10) }' \
@@ -250,9 +250,9 @@ cartao() {
   ate um_volume
   pasta="/storage/$nome/Bornal"; [ "$API" -ge 30 ] || pasta="/storage/$nome/Android/data/$PACOTE/files/Bornal"
   echo "cartão de prova: $volume em /storage/$nome"
-  DADOS=(-e volume "$volume" -e pasta "$pasta")
+  RECADO=(-e volume "$volume" -e pasta "$pasta")
   testar UsaCartao
-  DADOS=()
+  RECADO=()
   ! adb shell "[ -e $pasta/pessoal ]" || falha "Dado pessoal no cartão"
   adb shell am force-stop $PACOTE
   adb shell sm unmount "$volume" || true
@@ -464,6 +464,10 @@ plantas() {
   sleep 3
   adb shell content query --uri content://media/external/images/media --projection _display_name | grep -q mamona || falha "A galeria não viu a foto de prova"
   testar BaixaPlantas
+  # A foto é do teste, não do app: se fica, o Android faz a miniatura dela mais tarde e parece coisa do Bornal.
+  adb shell "rm -f $foto; content delete --uri content://media/external/images/media --where \"_display_name='mamona.jpg'\""
+  sleep 2
+  ! adb shell content query --uri content://media/external/images/media --projection _display_name | grep -q mamona || falha "A foto de prova ficou na galeria"
 }
 
 # Vem primeiro: sem arquivos na pasta nem versão instalada, só o download pode ter trazido o que aparecer nela.

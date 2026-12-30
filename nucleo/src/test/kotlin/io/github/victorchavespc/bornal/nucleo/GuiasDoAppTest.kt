@@ -98,6 +98,7 @@ class GuiasDoAppTest {
         assertTrue("$falhas", falhas.isEmpty())
         assertTrue(guias.filter { it.veja.size > 4 }.joinToString { it.id }, guias.none { it.veja.size > 4 })
         assertEquals(emptyList<String>(), guias.filter { it.tema == Tema.SEM_SOCORRO && it.veja.isEmpty() }.map { it.id })
+        assertEquals(emptyList<String>(), guias.flatMap { guia -> guia.contrario.filter { it !in ids || it == guia.id }.map { "${guia.id}: $it" } })
     }
 
     /** Quem lê o guia de emergência acha, no fim, o que fazer quando não há a quem chamar. */

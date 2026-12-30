@@ -1,6 +1,8 @@
 titulo: Vazamento de gás
 resumo: Não acenda nem apague luz. Abra tudo, feche o registro, saia e ligue 193.
 veja: incendio-em-casa queimadura cozinhar-sem-energia
+contrario: vedar-comodo acidente-quimico cozinhar-sem-energia
+ia: Desligue a luz pela chave geral => Corte a energia na chave geral
 palavras: botijão, cheiro de gás, GLP, mangueira, explosão, fogão, cozinha
 ligar: 193
 consulta: 2026-12-30

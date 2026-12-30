@@ -218,6 +218,10 @@ private fun Telas(navegacao: NavHostController, passagem: Passagem, inicio: Stri
         tela(Ferramenta.NIVEL.rota) { UsarNivel(voltar) }
         tela(Ferramenta.RADIACAO.rota) { UsarRadiacao(voltar) { abrir("${Rota.GUIA}/nuclear") } }
         tela(Ferramenta.CONVERSOR.rota) { TelaConversor(voltar) }
+        tela(Ferramenta.PACIENCIA.rota) { UsarPaciencia(voltar) }
+        tela(Ferramenta.SUDOKU.rota) { UsarSudoku(voltar) }
+        tela(Ferramenta.XADREZ.rota) { UsarXadrez(voltar) }
+        tela(Ferramenta.DAMAS.rota) { UsarDamas(voltar) }
 
         tela(ROTA_DO_TEMA) { entrada ->
             val tema = Tema.entries.first { it.pasta == entrada.arguments?.getString("tema") }

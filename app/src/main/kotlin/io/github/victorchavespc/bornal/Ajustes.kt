@@ -147,6 +147,13 @@ class Ajustes(contexto: Context) {
 
     /** Chave da cópia pessoal, já cifrada pelo Keystore; sal e repetições não são segredo. */
     var chaveCopia by Texto("copia_chave")
+    /** As partidas em curso, como cada jogo as escreve, e como as duas pessoas dividem o celular. */
+    var xadrez by Texto("jogo_xadrez")
+    var damas by Texto("jogo_damas")
+    var paciencia by Texto("jogo_paciencia")
+    var sudoku by Texto("jogo_sudoku")
+    var lugaresDoJogo by Texto("jogo_lugares")
+
     var salCopia by Texto("copia_sal")
     var repeticoesCopia by Numero("copia_repeticoes")
     var copiaFeitaEm by Numero("copia_feita_em")

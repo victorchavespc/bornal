@@ -68,11 +68,15 @@ enum class Ferramenta(
     PLANO("plano", R.string.plano_titulo, R.string.plano_palavras, R.drawable.ic_familia, Grupo.PESSOAL),
     MANTIMENTOS("mantimentos", R.string.mantimentos_titulo, R.string.mantimentos_palavras, R.drawable.ic_mantimentos, Grupo.PESSOAL),
     NOTAS("notas", R.string.notas_titulo, R.string.notas_palavras, R.drawable.ic_notas, Grupo.PESSOAL),
+    PACIENCIA("paciencia", R.string.paciencia_titulo, R.string.paciencia_palavras, R.drawable.ic_paciencia, Grupo.JOGOS),
+    SUDOKU("sudoku", R.string.sudoku_titulo, R.string.sudoku_palavras, R.drawable.ic_sudoku, Grupo.JOGOS),
+    XADREZ("xadrez", R.string.xadrez_titulo, R.string.xadrez_palavras, R.drawable.ic_xadrez, Grupo.JOGOS),
+    DAMAS("damas", R.string.damas_titulo, R.string.damas_palavras, R.drawable.ic_damas, Grupo.JOGOS),
     ;
 
     enum class Grupo(@param:StringRes val titulo: Int) {
         SOCORRO(R.string.grupo_socorro), SINAL(R.string.grupo_sinal), ORIENTACAO(R.string.grupo_orientacao),
-        AGUA_E_TEMPO(R.string.grupo_agua_e_tempo), PREPARO(R.string.grupo_preparo), COMPARTILHAR(R.string.grupo_compartilhar), PESSOAL(R.string.grupo_pessoal),
+        AGUA_E_TEMPO(R.string.grupo_agua_e_tempo), PREPARO(R.string.grupo_preparo), COMPARTILHAR(R.string.grupo_compartilhar), PESSOAL(R.string.grupo_pessoal), JOGOS(R.string.grupo_jogos),
     }
 
     companion object {
@@ -100,6 +104,7 @@ private val Ferramenta.Grupo.papel get() = when (this) {
     Ferramenta.Grupo.PREPARO -> Papel.MANDACARU
     Ferramenta.Grupo.COMPARTILHAR -> Papel.TEMPORAL
     Ferramenta.Grupo.PESSOAL -> Papel.FLOR
+    Ferramenta.Grupo.JOGOS -> Papel.COURO
 }
 
 @Composable

@@ -24,6 +24,14 @@ Preciso do meu remédio.
 Estou grávida.
 O bebê vai nascer agora.
 Minha criança está doente.
+Estou com muita dor.
+Eu me queimei.
+Acho que quebrei um osso.
+Estou com vômito e diarreia.
+Tenho asma.
+Tenho pressão alta.
+Preciso de insulina.
+Tenho alergia a penicilina.
 ## Socorrer alguém
 Vim ajudar.
 Não vou fazer mal a você.
@@ -36,6 +44,8 @@ Você toma algum remédio?
 Há alguém ferido?
 Há uma pessoa ferida.
 Uma pessoa está desmaiada.
+Esta pessoa não está respirando.
+O sangramento não para.
 Quantas pessoas estão com você?
 Não se mexa.
 Respire devagar.
@@ -50,11 +60,18 @@ Preciso de abrigo.
 Onde fica o abrigo?
 Preciso de um cobertor.
 Preciso carregar o celular.
+Estou com frio.
+Preciso de um lugar para dormir.
+Onde fica o banheiro?
+Preciso de combustível.
 ## Caminho
 Eu me perdi.
 Não encontro minha criança.
+Estou procurando a minha família.
 Este lugar é seguro?
 Qual caminho é seguro?
+A estrada está aberta?
+Onde fica a fronteira?
 Mostre no mapa, por favor.
 ## Conversar
 Sim.
@@ -66,6 +83,9 @@ Não entendi. Fale devagar, por favor.
 Escreva aqui, por favor.
 Alguém fala português?
 Posso usar um telefone?
+Não tenho arma.
+Quanto custa?
+Quero trocar uma coisa por outra.
 Venho do Brasil. Por favor, ligue para a embaixada do Brasil.
 # es Espanhol
 ¡Socorro!
@@ -91,6 +111,14 @@ Necesito mi medicamento.
 Estoy embarazada.
 El bebé va a nacer ahora.
 Mi niño está enfermo.
+Tengo mucho dolor.
+Me quemé.
+Creo que me rompí un hueso.
+Tengo vómitos y diarrea.
+Tengo asma.
+Tengo la presión alta.
+Necesito insulina.
+Tengo alergia a la penicilina.
 Vengo a ayudar.
 No le voy a hacer daño.
 ¿Cómo se llama?
@@ -102,6 +130,8 @@ No le voy a hacer daño.
 ¿Hay alguien herido?
 Hay una persona herida.
 Una persona está inconsciente.
+Esta persona no respira.
+El sangrado no para.
 ¿Cuántas personas están con usted?
 No se mueva.
 Respire despacio.
@@ -115,10 +145,17 @@ Necesito refugio.
 ¿Dónde está el refugio?
 Necesito una manta.
 Necesito cargar el teléfono.
+Tengo frío.
+Necesito un lugar para dormir.
+¿Dónde está el baño?
+Necesito combustible.
 Me perdí.
 No encuentro a mi niño.
+Estoy buscando a mi familia.
 ¿Este lugar es seguro?
 ¿Qué camino es seguro?
+¿La carretera está abierta?
+¿Dónde está la frontera?
 Muéstremelo en el mapa, por favor.
 Sí.
 No.
@@ -129,6 +166,9 @@ No entiendo. Hable despacio, por favor.
 Escríbalo aquí, por favor.
 ¿Alguien habla portugués?
 ¿Puedo usar un teléfono?
+No tengo armas.
+¿Cuánto cuesta?
+Quiero cambiar una cosa por otra.
 Vengo de Brasil. Por favor, llame a la embajada de Brasil.
 # en Inglês
 Help!
@@ -154,6 +194,14 @@ I need my medicine.
 I am pregnant.
 The baby is coming now.
 My child is sick.
+I am in a lot of pain.
+I burned myself.
+I think I broke a bone.
+I am vomiting and have diarrhea.
+I have asthma.
+I have high blood pressure.
+I need insulin.
+I am allergic to penicillin.
 I am here to help.
 I will not hurt you.
 What is your name?
@@ -165,6 +213,8 @@ Do you take any medicine?
 Is anyone injured?
 Someone is injured.
 Someone is unconscious.
+This person is not breathing.
+The bleeding will not stop.
 How many people are with you?
 Do not move.
 Breathe slowly.
@@ -178,10 +228,17 @@ I need shelter.
 Where is the shelter?
 I need a blanket.
 I need to charge my phone.
+I am cold.
+I need a place to sleep.
+Where is the toilet?
+I need fuel.
 I am lost.
 I can't find my child.
+I am looking for my family.
 Is this place safe?
 Which way is safe?
+Is the road open?
+Where is the border?
 Show me on the map, please.
 Yes.
 No.
@@ -192,6 +249,9 @@ I do not understand. Please speak slowly.
 Write it here, please.
 Does anyone speak Portuguese?
 May I use a phone?
+I do not have a weapon.
+How much does it cost?
+I want to trade one thing for another.
 I am from Brazil. Please call the Brazilian embassy.
 # fr Francês
 Au secours !
@@ -217,6 +277,14 @@ J'ai besoin de mon médicament.
 Je suis enceinte.
 Le bébé va naître maintenant.
 Mon enfant est malade.
+J'ai très mal.
+Je me suis brûlé.
+Je crois que je me suis cassé un os.
+J'ai des vomissements et de la diarrhée.
+J'ai de l'asthme.
+J'ai de l'hypertension.
+J'ai besoin d'insuline.
+Je suis allergique à la pénicilline.
 Je viens aider.
 Je ne vous ferai pas de mal.
 Comment vous appelez-vous ?
@@ -228,6 +296,8 @@ Prenez-vous un médicament ?
 Y a-t-il quelqu'un de blessé ?
 Une personne est blessée.
 Une personne est inconsciente.
+Cette personne ne respire pas.
+Le saignement ne s'arrête pas.
 Combien de personnes sont avec vous ?
 Ne bougez pas.
 Respirez lentement.
@@ -241,10 +311,17 @@ J'ai besoin d'un abri.
 Où est l'abri ?
 J'ai besoin d'une couverture.
 J'ai besoin de charger mon téléphone.
+J'ai froid.
+J'ai besoin d'un endroit pour dormir.
+Où sont les toilettes ?
+J'ai besoin de carburant.
 Je ne retrouve plus mon chemin.
 Je ne trouve pas mon enfant.
+Je cherche ma famille.
 Est-ce que cet endroit est sûr ?
 Quel chemin est sûr ?
+Est-ce que la route est ouverte ?
+Où est la frontière ?
 Montrez-moi sur la carte, s'il vous plaît.
 Oui.
 Non.
@@ -255,6 +332,9 @@ Je ne comprends pas. Parlez lentement, s'il vous plaît.
 Écrivez-le ici, s'il vous plaît.
 Est-ce que quelqu'un parle portugais ?
 Puis-je utiliser un téléphone ?
+Je n'ai pas d'arme.
+Combien ça coûte ?
+Je veux échanger une chose contre une autre.
 Je viens du Brésil. Appelez l'ambassade du Brésil, s'il vous plaît.
 # it Italiano
 Aiuto!
@@ -280,6 +360,14 @@ Ho bisogno della mia medicina.
 Sono incinta.
 Il bambino sta per nascere.
 Il mio bambino è malato.
+Ho molto dolore.
+Ho un'ustione.
+Credo di avere un osso rotto.
+Ho vomito e diarrea.
+Ho l'asma.
+Ho la pressione alta.
+Ho bisogno di insulina.
+Sono allergico alla penicillina.
 Sono qui per aiutare.
 Non le farò del male.
 Come si chiama?
@@ -291,6 +379,8 @@ Prende qualche medicina?
 C'è qualcuno ferito?
 C'è una persona ferita.
 Una persona è svenuta.
+Questa persona non respira.
+Il sanguinamento non si ferma.
 Quante persone sono con lei?
 Non si muova.
 Respiri lentamente.
@@ -304,10 +394,17 @@ Ho bisogno di un riparo.
 Dov'è il rifugio?
 Ho bisogno di una coperta.
 Devo caricare il telefono.
+Ho freddo.
+Ho bisogno di un posto per dormire.
+Dov'è il bagno?
+Ho bisogno di carburante.
 Non trovo più la strada.
 Non trovo il mio bambino.
+Sto cercando la mia famiglia.
 Questo posto è sicuro?
 Quale strada è sicura?
+La strada è aperta?
+Dov'è il confine?
 Me lo mostri sulla mappa, per favore.
 Sì.
 No.
@@ -318,6 +415,9 @@ Non capisco. Parli lentamente, per favore.
 Lo scriva qui, per favore.
 Qualcuno parla portoghese?
 Posso usare un telefono?
+Non ho armi.
+Quanto costa?
+Voglio scambiare una cosa con un'altra.
 Vengo dal Brasile. Per favore, chiami l'ambasciata del Brasile.
 # de Alemão
 Hilfe!
@@ -343,6 +443,14 @@ Ich brauche mein Medikament.
 Ich bin schwanger.
 Das Baby kommt jetzt.
 Mein Kind ist krank.
+Ich habe starke Schmerzen.
+Ich habe mich verbrannt.
+Ich glaube, ich habe mir einen Knochen gebrochen.
+Ich habe Erbrechen und Durchfall.
+Ich habe Asthma.
+Ich habe Bluthochdruck.
+Ich brauche Insulin.
+Ich bin allergisch gegen Penizillin.
 Ich möchte helfen.
 Ich tue Ihnen nichts.
 Wie heißen Sie?
@@ -354,6 +462,8 @@ Nehmen Sie Medikamente?
 Ist jemand verletzt?
 Eine Person ist verletzt.
 Eine Person ist bewusstlos.
+Diese Person atmet nicht.
+Die Blutung hört nicht auf.
 Wie viele Personen sind bei Ihnen?
 Bewegen Sie sich nicht.
 Atmen Sie langsam.
@@ -367,10 +477,17 @@ Ich brauche eine Unterkunft.
 Wo ist die Notunterkunft?
 Ich brauche eine Decke.
 Ich muss mein Handy aufladen.
+Mir ist kalt.
+Ich brauche einen Platz zum Schlafen.
+Wo ist die Toilette?
+Ich brauche Treibstoff.
 Ich habe mich verlaufen.
 Ich finde mein Kind nicht.
+Ich suche meine Familie.
 Ist dieser Ort sicher?
 Welcher Weg ist sicher?
+Ist die Straße offen?
+Wo ist die Grenze?
 Zeigen Sie es mir bitte auf der Karte.
 Ja.
 Nein.
@@ -381,6 +498,9 @@ Ich verstehe nicht. Bitte sprechen Sie langsam.
 Schreiben Sie es bitte hier auf.
 Spricht jemand Portugiesisch?
 Darf ich ein Telefon benutzen?
+Ich habe keine Waffe.
+Wie viel kostet das?
+Ich möchte etwas gegen etwas anderes tauschen.
 Ich komme aus Brasilien. Bitte rufen Sie die brasilianische Botschaft an.
 # nl Holandês
 Help!
@@ -406,6 +526,14 @@ Ik heb mijn medicijn nodig.
 Ik ben zwanger.
 De baby komt nu.
 Mijn kind is ziek.
+Ik heb veel pijn.
+Ik heb me verbrand.
+Ik denk dat ik een bot heb gebroken.
+Ik heb last van braken en diarree.
+Ik heb astma.
+Ik heb een hoge bloeddruk.
+Ik heb insuline nodig.
+Ik ben allergisch voor penicilline.
 Ik kom helpen.
 Ik doe u geen kwaad.
 Hoe heet u?
@@ -417,6 +545,8 @@ Gebruikt u medicijnen?
 Is er iemand gewond?
 Er is iemand gewond.
 Iemand is bewusteloos.
+Deze persoon ademt niet.
+Het bloeden stopt niet.
 Hoeveel mensen zijn er bij u?
 Beweeg niet.
 Adem langzaam.
@@ -430,10 +560,17 @@ Ik heb onderdak nodig.
 Waar is de schuilplaats?
 Ik heb een deken nodig.
 Ik moet mijn telefoon opladen.
+Ik heb het koud.
+Ik heb een slaapplaats nodig.
+Waar is het toilet?
+Ik heb brandstof nodig.
 Ik ben verdwaald.
 Ik kan mijn kind niet vinden.
+Ik zoek mijn familie.
 Is deze plek veilig?
 Welke weg is veilig?
+Is de weg open?
+Waar is de grens?
 Wijs het aan op de kaart, alstublieft.
 Ja.
 Nee.
@@ -444,6 +581,9 @@ Ik begrijp het niet. Praat langzaam, alstublieft.
 Schrijf het hier op, alstublieft.
 Spreekt iemand Portugees?
 Mag ik een telefoon gebruiken?
+Ik heb geen wapen.
+Hoeveel kost het?
+Ik wil iets ruilen voor iets anders.
 Ik kom uit Brazilië. Bel alstublieft de Braziliaanse ambassade.
 # pl Polonês
 Na pomoc!
@@ -469,6 +609,14 @@ Potrzebuję mojego leku.
 Jestem w ciąży.
 Dziecko zaraz się urodzi.
 Moje dziecko jest chore.
+Bardzo mnie boli.
+Mam oparzenie.
+Chyba mam złamaną kość.
+Mam wymioty i biegunkę.
+Mam astmę.
+Mam wysokie ciśnienie krwi.
+Potrzebuję insuliny.
+Mam uczulenie na penicylinę.
 Chcę pomóc.
 Nie zrobię ci krzywdy.
 Jak masz na imię?
@@ -480,6 +628,8 @@ Bierzesz jakieś leki?
 Czy ktoś jest ranny?
 Ktoś jest ranny.
 Ktoś jest nieprzytomny.
+Ta osoba nie oddycha.
+Krwawienie nie ustaje.
 Ile osób jest z tobą?
 Proszę się nie ruszać.
 Proszę oddychać powoli.
@@ -493,10 +643,17 @@ Potrzebuję schronienia.
 Gdzie jest schronienie?
 Potrzebuję koca.
 Muszę naładować telefon.
+Zimno mi.
+Potrzebuję miejsca do spania.
+Gdzie jest toaleta?
+Potrzebuję paliwa.
 Nie mogę znaleźć drogi.
 Nie mogę znaleźć mojego dziecka.
+Szukam mojej rodziny.
 Czy to miejsce jest bezpieczne?
 Która droga jest bezpieczna?
+Czy droga jest otwarta?
+Gdzie jest granica?
 Proszę pokazać na mapie.
 Tak.
 Nie.
@@ -507,6 +664,9 @@ Nie rozumiem. Proszę mówić powoli.
 Proszę to tutaj napisać.
 Czy ktoś mówi po portugalsku?
 Czy mogę skorzystać z telefonu?
+Nie mam broni.
+Ile to kosztuje?
+Chcę wymienić jedną rzecz na drugą.
 Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 # uk Ucraniano
 Допоможіть!
@@ -532,6 +692,14 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Я вагітна.
 Дитина зараз народиться.
 Моя дитина хвора.
+Мені дуже боляче.
+У мене опік.
+Здається, у мене зламана кістка.
+У мене блювання і пронос.
+У мене астма.
+У мене високий тиск.
+Мені потрібен інсулін.
+У мене алергія на пеніцилін.
 Я хочу допомогти.
 Я не зроблю вам шкоди.
 Як вас звати?
@@ -543,6 +711,8 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Є поранені?
 Людина поранена.
 Людина непритомна.
+Ця людина не дихає.
+Кровотеча не зупиняється.
 Скільки людей з вами?
 Не рухайтеся.
 Дихайте повільно.
@@ -556,10 +726,17 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Де укриття?
 Мені потрібна ковдра.
 Мені треба зарядити телефон.
+Мені холодно.
+Мені потрібне місце для ночівлі.
+Де туалет?
+Мені потрібне пальне.
 Я не можу знайти дорогу.
 Я не можу знайти свою дитину.
+Я шукаю свою сім'ю.
 Тут безпечно?
 Яка дорога безпечна?
+Дорога відкрита?
+Де кордон?
 Покажіть на карті, будь ласка.
 Так.
 Ні.
@@ -570,6 +747,9 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Напишіть тут, будь ласка.
 Хтось говорить португальською?
 Можна скористатися телефоном?
+У мене немає зброї.
+Скільки це коштує?
+Я хочу обміняти одну річ на іншу.
 Я з Бразилії. Будь ласка, зателефонуйте до посольства Бразилії.
 # ru Russo
 Помогите!
@@ -595,6 +775,14 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Я беременна.
 Ребёнок сейчас родится.
 Мой ребёнок болен.
+Мне очень больно.
+У меня ожог.
+Кажется, у меня сломана кость.
+У меня рвота и понос.
+У меня астма.
+У меня высокое давление.
+Мне нужен инсулин.
+У меня аллергия на пенициллин.
 Я хочу помочь.
 Я не причиню вам вреда.
 Как вас зовут?
@@ -606,6 +794,8 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Есть раненые?
 Человек ранен.
 Человек без сознания.
+Этот человек не дышит.
+Кровотечение не останавливается.
 Сколько людей с вами?
 Не двигайтесь.
 Дышите медленно.
@@ -619,10 +809,17 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Где убежище?
 Мне нужно одеяло.
 Мне нужно зарядить телефон.
+Мне холодно.
+Мне нужно место для ночлега.
+Где туалет?
+Мне нужно топливо.
 Я не могу найти дорогу.
 Я не могу найти своего ребёнка.
+Я ищу свою семью.
 Здесь безопасно?
 Какая дорога безопасна?
+Дорога открыта?
+Где граница?
 Покажите на карте, пожалуйста.
 Да.
 Нет.
@@ -633,6 +830,9 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Напишите здесь, пожалуйста.
 Кто-нибудь говорит по-португальски?
 Можно воспользоваться телефоном?
+У меня нет оружия.
+Сколько это стоит?
+Я хочу обменять одну вещь на другую.
 Я из Бразилии. Пожалуйста, позвоните в посольство Бразилии.
 # el Grego
 Βοήθεια!
@@ -658,6 +858,14 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Είμαι έγκυος.
 Το μωρό γεννιέται τώρα.
 Το παιδί μου είναι άρρωστο.
+Πονάω πολύ.
+Έχω έγκαυμα.
+Νομίζω ότι έσπασα ένα κόκαλο.
+Έχω εμετό και διάρροια.
+Έχω άσθμα.
+Έχω υψηλή πίεση.
+Χρειάζομαι ινσουλίνη.
+Έχω αλλεργία στην πενικιλίνη.
 Ήρθα να βοηθήσω.
 Δεν θα σας κάνω κακό.
 Πώς σας λένε;
@@ -669,6 +877,8 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Υπάρχει κάποιος τραυματίας;
 Κάποιος είναι τραυματισμένος.
 Κάποιος είναι αναίσθητος.
+Αυτό το άτομο δεν αναπνέει.
+Η αιμορραγία δεν σταματάει.
 Πόσα άτομα είναι μαζί σας;
 Μην κουνηθείτε.
 Αναπνεύστε αργά.
@@ -682,10 +892,17 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Πού είναι το καταφύγιο;
 Χρειάζομαι μια κουβέρτα.
 Πρέπει να φορτίσω το κινητό μου.
+Κρυώνω.
+Χρειάζομαι ένα μέρος για να κοιμηθώ.
+Πού είναι η τουαλέτα;
+Χρειάζομαι καύσιμα.
 Χάθηκα.
 Δεν βρίσκω το παιδί μου.
+Ψάχνω την οικογένειά μου.
 Είναι ασφαλές αυτό το μέρος;
 Ποιος δρόμος είναι ασφαλής;
+Είναι ανοιχτός ο δρόμος;
+Πού είναι τα σύνορα;
 Δείξτε μου στον χάρτη, παρακαλώ.
 Ναι.
 Όχι.
@@ -696,6 +913,9 @@ Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 Γράψτε το εδώ, παρακαλώ.
 Μιλάει κανείς πορτογαλικά;
 Μπορώ να χρησιμοποιήσω ένα τηλέφωνο;
+Δεν έχω όπλο.
+Πόσο κοστίζει;
+Θέλω να ανταλλάξω ένα πράγμα με ένα άλλο.
 Είμαι από τη Βραζιλία. Παρακαλώ, καλέστε την πρεσβεία της Βραζιλίας.
 # tr Turco
 İmdat!
@@ -721,6 +941,14 @@ Kalp hastasıyım.
 Hamileyim.
 Bebek şimdi doğuyor.
 Çocuğum hasta.
+Çok ağrım var.
+Yanık yaram var.
+Sanırım kemiğim kırıldı.
+Kusuyorum ve ishalim var.
+Astımım var.
+Yüksek tansiyonum var.
+İnsüline ihtiyacım var.
+Penisiline alerjim var.
 Yardım etmeye geldim.
 Size zarar vermeyeceğim.
 Adınız ne?
@@ -732,6 +960,8 @@ Kullandığınız bir ilaç var mı?
 Yaralı var mı?
 Yaralı biri var.
 Birisi bayıldı.
+Bu kişi nefes almıyor.
+Kanama durmuyor.
 Yanınızda kaç kişi var?
 Kıpırdamayın.
 Yavaş nefes alın.
@@ -745,10 +975,17 @@ Barınacak bir yere ihtiyacım var.
 Sığınak nerede?
 Battaniyeye ihtiyacım var.
 Telefonumu şarj etmem gerekiyor.
+Üşüyorum.
+Uyuyacak bir yere ihtiyacım var.
+Tuvalet nerede?
+Yakıta ihtiyacım var.
 Kayboldum.
 Çocuğumu bulamıyorum.
+Ailemi bulmaya çalışıyorum.
 Burası güvenli mi?
 Hangi yol güvenli?
+Yol açık mı?
+Sınır nerede?
 Haritada gösterin lütfen.
 Evet.
 Hayır.
@@ -759,6 +996,9 @@ Anlamadım. Lütfen yavaş konuşun.
 Lütfen buraya yazın.
 Portekizce bilen var mı?
 Bir telefon kullanabilir miyim?
+Silahım yok.
+Bu ne kadar?
+Bir şeyi başka bir şeyle takas etmek istiyorum.
 Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 # ar Árabe
 النجدة!
@@ -784,6 +1024,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 أنا حامل.
 الطفل سيولد الآن.
 طفلي مريض.
+عندي ألم شديد.
+عندي حرق.
+أظن أن عندي عظمًا مكسورًا.
+عندي قيء وإسهال.
+عندي ربو.
+عندي ارتفاع في ضغط الدم.
+أحتاج إلى الأنسولين.
+عندي حساسية من البنسلين.
 جئت للمساعدة.
 لن أؤذيك.
 ما اسمك؟
@@ -795,6 +1043,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 هل هناك جرحى؟
 هناك شخص مصاب.
 هناك شخص فاقد الوعي.
+هذا الشخص لا يتنفس.
+النزيف لا يتوقف.
 كم شخصًا معك؟
 لا تتحرك.
 تنفس ببطء.
@@ -808,10 +1058,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 أين الملجأ؟
 أحتاج إلى بطانية.
 أحتاج إلى شحن هاتفي.
+أشعر بالبرد.
+أحتاج إلى مكان للنوم.
+أين الحمام؟
+أحتاج إلى وقود.
 ضللت الطريق.
 لا أجد طفلي.
+أبحث عن عائلتي.
 هل هذا المكان آمن؟
 أي طريق آمن؟
+هل الطريق مفتوح؟
+أين الحدود؟
 أرني على الخريطة من فضلك.
 نعم.
 لا.
@@ -822,6 +1079,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 اكتب هنا من فضلك.
 هل يتكلم أحد البرتغالية؟
 هل يمكنني استخدام هاتف؟
+ليس معي سلاح.
+كم السعر؟
+أريد أن أبادل شيئًا بشيء آخر.
 أنا من البرازيل. من فضلكم اتصلوا بسفارة البرازيل.
 # he Hebraico
 הצילו!
@@ -847,6 +1107,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 אני בהיריון.
 התינוק נולד עכשיו.
 הילד שלי חולה.
+כואב לי מאוד.
+יש לי כוויה.
+נראה לי שנשברה לי עצם.
+יש לי הקאות ושלשולים.
+יש לי אסתמה.
+יש לי לחץ דם גבוה.
+דרוש לי אינסולין.
+יש לי אלרגיה לפניצילין.
 באתי לעזור.
 לא אפגע בכם.
 מה השם שלך?
@@ -858,6 +1126,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 יש פצועים?
 יש כאן פצוע.
 מישהו איבד את ההכרה.
+האדם הזה לא נושם.
+הדימום לא נפסק.
 כמה אנשים נמצאים איתכם?
 לא לזוז.
 לנשום לאט.
@@ -871,10 +1141,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 איפה המקלט?
 דרושה לי שמיכה.
 דרושה לי טעינה לטלפון.
+קר לי.
+דרוש לי מקום לישון.
+איפה השירותים?
+דרוש לי דלק.
 הלכתי לאיבוד.
 הילד שלי נעלם.
+אני בחיפוש אחרי המשפחה שלי.
 האם המקום הזה בטוח?
 איזו דרך בטוחה?
+האם הכביש פתוח?
+איפה הגבול?
 תראו לי במפה, בבקשה.
 כן.
 לא.
@@ -885,6 +1162,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 תכתבו כאן, בבקשה.
 מישהו מדבר פורטוגזית?
 אפשר להשתמש בטלפון?
+אין לי נשק.
+כמה זה עולה?
+אני רוצה להחליף דבר אחד בדבר אחר.
 הגעתי מברזיל. בבקשה תתקשרו לשגרירות ברזיל.
 # hi Híndi
 बचाओ!
@@ -910,6 +1190,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 मैं गर्भवती हूँ।
 बच्चा अभी पैदा होने वाला है।
 मेरा बच्चा बीमार है।
+मुझे बहुत दर्द हो रहा है।
+मेरी त्वचा जल गई है।
+मुझे लगता है कि मेरी हड्डी टूट गई है।
+मुझे उल्टी और दस्त हो रहे हैं।
+मुझे दमा है।
+मुझे हाई ब्लड प्रेशर है।
+मुझे इंसुलिन चाहिए।
+मुझे पेनिसिलिन से एलर्जी है।
 मैं मदद करने के लिए यहाँ हूँ।
 आपको मुझसे कोई ख़तरा नहीं है।
 आपका नाम क्या है?
@@ -921,6 +1209,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 क्या कोई घायल है?
 कोई घायल है।
 कोई बेहोश है।
+यह व्यक्ति साँस नहीं ले रहा है।
+खून बहना बंद नहीं हो रहा है।
 आपके साथ कितने लोग हैं?
 हिलिए मत।
 धीरे-धीरे साँस लीजिए।
@@ -934,10 +1224,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 राहत शिविर कहाँ है?
 मुझे कंबल चाहिए।
 मुझे फ़ोन चार्ज करना है।
+मुझे ठंड लग रही है।
+मुझे सोने की जगह चाहिए।
+शौचालय कहाँ है?
+मुझे ईंधन चाहिए।
 मुझे रास्ता नहीं मिल रहा है।
 मेरा बच्चा नहीं मिल रहा है।
+मेरा परिवार नहीं मिल रहा है।
 क्या यह जगह सुरक्षित है?
 कौन-सा रास्ता सुरक्षित है?
+क्या सड़क खुली है?
+सीमा कहाँ है?
 कृपया नक्शे पर दिखाइए।
 हाँ।
 नहीं।
@@ -948,6 +1245,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 कृपया यहाँ लिखिए।
 क्या कोई पुर्तगाली बोलता है?
 क्या मैं फ़ोन इस्तेमाल कर लूँ?
+मेरे पास हथियार नहीं है।
+इसकी क़ीमत कितनी है?
+मुझे एक चीज़ के बदले दूसरी चीज़ चाहिए।
 मैं ब्राज़ील से हूँ। कृपया ब्राज़ील के दूतावास को फ़ोन कीजिए।
 # bn Bengali
 বাঁচান!
@@ -973,6 +1273,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 আমি গর্ভবতী।
 বাচ্চা এখনই জন্ম নেবে।
 আমার বাচ্চা অসুস্থ।
+আমার খুব ব্যথা করছে।
+আমার শরীর পুড়ে গেছে।
+মনে হয় আমার হাড় ভেঙে গেছে।
+আমার বমি ও ডায়রিয়া হচ্ছে।
+আমার হাঁপানি আছে।
+আমার উচ্চ রক্তচাপ আছে।
+আমার ইনসুলিন দরকার।
+আমার পেনিসিলিনে অ্যালার্জি আছে।
 আমি সাহায্য করতে এসেছি।
 আমি আপনার কোনো ক্ষতি করব না।
 আপনার নাম কী?
@@ -984,6 +1292,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 কেউ কি আহত?
 একজন আহত হয়েছেন।
 একজন অজ্ঞান হয়ে গেছেন।
+এই মানুষটি শ্বাস নিচ্ছেন না।
+রক্ত পড়া বন্ধ হচ্ছে না।
 আপনার সঙ্গে কতজন আছেন?
 নড়বেন না।
 ধীরে ধীরে শ্বাস নিন।
@@ -997,10 +1307,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 আশ্রয়কেন্দ্র কোথায়?
 আমার একটা কম্বল দরকার।
 আমার ফোন চার্জ দিতে হবে।
+আমার ঠান্ডা লাগছে।
+আমার ঘুমানোর জায়গা দরকার।
+টয়লেট কোথায়?
+আমার জ্বালানি তেল দরকার।
 আমি পথ হারিয়ে ফেলেছি।
 আমার বাচ্চাকে খুঁজে পাচ্ছি না।
+আমি আমার পরিবারকে খুঁজছি।
 এই জায়গা কি নিরাপদ?
 কোন রাস্তা নিরাপদ?
+রাস্তা কি খোলা আছে?
+সীমান্ত কোথায়?
 দয়া করে মানচিত্রে দেখান।
 হ্যাঁ।
 না।
@@ -1011,6 +1328,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 দয়া করে এখানে লিখুন।
 কেউ কি পর্তুগিজ বলেন?
 আমি কি একটা ফোন ব্যবহার করতে পারি?
+আমার কাছে কোনো অস্ত্র নেই।
+এটার দাম কত?
+আমি একটা জিনিস দিয়ে আরেকটা জিনিস বদল করতে চাই।
 আমি ব্রাজিল থেকে এসেছি। দয়া করে ব্রাজিলের দূতাবাসে ফোন করুন।
 # zh Chinês
 救命！
@@ -1036,6 +1356,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 我怀孕了。
 孩子马上要出生了。
 我的孩子生病了。
+我很疼。
+我被烧伤了。
+我觉得我骨折了。
+我又吐又拉肚子。
+我有哮喘。
+我有高血压。
+我需要胰岛素。
+我对青霉素过敏。
 我是来帮忙的。
 我不会伤害你。
 你叫什么名字？
@@ -1047,6 +1375,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 有人受伤吗？
 有人受伤了。
 有人昏迷了。
+这个人没有呼吸。
+血止不住。
 有多少人和你在一起？
 不要动。
 慢慢呼吸。
@@ -1060,10 +1390,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 避难所在哪里？
 我需要一条毯子。
 我需要给手机充电。
+我很冷。
+我需要一个睡觉的地方。
+厕所在哪里？
+我需要燃料。
 我迷路了。
 我找不到我的孩子。
+我在找我的家人。
 这个地方安全吗？
 哪条路安全？
+这条路通吗？
+边境在哪里？
 请在地图上指给我看。
 是。
 不是。
@@ -1074,6 +1411,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 请写在这里。
 有人会说葡萄牙语吗？
 我可以用一下电话吗？
+我没有武器。
+这个多少钱？
+我想用东西换东西。
 我来自巴西。请给巴西大使馆打电话。
 # ja Japonês
 助けて！
@@ -1099,6 +1439,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 妊娠しています。
 赤ちゃんが今生まれそうです。
 私の子どもが病気です。
+とても痛いです。
+やけどをしました。
+骨が折れたと思います。
+吐き気と下痢があります。
+ぜんそくがあります。
+高血圧です。
+インスリンが必要です。
+ペニシリンのアレルギーがあります。
 助けに来ました。
 あなたを傷つけません。
 お名前は何ですか？
@@ -1110,6 +1458,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 けがをした人はいますか？
 けが人がいます。
 意識のない人がいます。
+この人は息をしていません。
+血が止まりません。
 何人と一緒にいますか？
 動かないでください。
 ゆっくり息をしてください。
@@ -1123,10 +1473,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 避難所はどこですか？
 毛布が必要です。
 携帯電話を充電したいです。
+寒いです。
+寝る場所が必要です。
+トイレはどこですか？
+燃料が必要です。
 道に迷いました。
 子どもが見つかりません。
+家族を探しています。
 ここは安全ですか？
 どの道が安全ですか？
+この道は通れますか？
+国境はどこですか？
 地図で教えてください。
 はい。
 いいえ。
@@ -1137,6 +1494,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 ここに書いてください。
 ポルトガル語を話せる人はいますか？
 電話を使ってもいいですか？
+武器は持っていません。
+いくらですか？
+物々交換をしたいです。
 ブラジルから来ました。ブラジル大使館に電話してください。
 # ko Coreano
 도와주세요!
@@ -1162,6 +1522,14 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 임신 중이에요.
 아기가 지금 나오려고 해요.
 제 아이가 아파요.
+너무 아파요.
+화상을 입었어요.
+뼈가 부러진 것 같아요.
+구토와 설사를 해요.
+천식이 있어요.
+고혈압이 있어요.
+인슐린이 필요합니다.
+페니실린 알레르기가 있어요.
 도와드리러 왔어요.
 해치지 않을게요.
 이름이 뭐예요?
@@ -1173,6 +1541,8 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 다친 사람이 있나요?
 다친 사람이 있어요.
 의식을 잃은 사람이 있어요.
+이 사람이 숨을 쉬지 않아요.
+피가 멈추지 않아요.
 몇 명이 함께 있어요?
 움직이지 마세요.
 천천히 숨 쉬세요.
@@ -1186,10 +1556,17 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 대피소가 어디예요?
 담요가 필요합니다.
 휴대폰을 충전해야 해요.
+추워요.
+잘 곳이 필요합니다.
+화장실이 어디예요?
+연료가 필요합니다.
 길을 잃었어요.
 제 아이를 못 찾겠어요.
+가족을 찾고 있어요.
 여기는 안전한가요?
 어느 길이 안전해요?
+도로가 열려 있어요?
+국경이 어디예요?
 지도에서 보여 주세요.
 네.
 아니요.
@@ -1200,6 +1577,9 @@ Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 여기에 써 주세요.
 포르투갈어 하는 분 있나요?
 전화를 써도 될까요?
+무기를 가지고 있지 않아요.
+얼마예요?
+물건을 다른 물건과 바꾸고 싶어요.
 저는 브라질에서 왔습니다. 브라질 대사관에 전화해 주세요.
 # vi Vietnamita
 Cứu tôi với!
@@ -1225,6 +1605,14 @@ Tôi cần thuốc của tôi.
 Tôi đang mang thai.
 Em bé sắp chào đời ngay bây giờ.
 Con tôi bị ốm.
+Tôi rất đau.
+Tôi bị bỏng.
+Tôi nghĩ tôi bị gãy xương.
+Tôi bị nôn và tiêu chảy.
+Tôi bị hen suyễn.
+Tôi bị cao huyết áp.
+Tôi cần insulin.
+Tôi bị dị ứng với penicillin.
 Tôi đến để giúp.
 Tôi sẽ không làm hại bạn.
 Bạn tên là gì?
@@ -1236,6 +1624,8 @@ Bạn có đang uống thuốc gì không?
 Có ai bị thương không?
 Có người bị thương.
 Có người bất tỉnh.
+Người này không thở.
+Máu không ngừng chảy.
 Có bao nhiêu người đi cùng bạn?
 Đừng cử động.
 Hãy thở chậm.
@@ -1249,10 +1639,17 @@ Tôi cần chỗ trú.
 Nơi trú ẩn ở đâu?
 Tôi cần một cái chăn.
 Tôi cần sạc điện thoại.
+Tôi bị lạnh.
+Tôi cần một chỗ ngủ.
+Nhà vệ sinh ở đâu?
+Tôi cần nhiên liệu.
 Tôi bị lạc đường.
 Tôi không tìm thấy con tôi.
+Tôi đang tìm gia đình tôi.
 Nơi này có an toàn không?
 Đường nào an toàn?
+Đường có đi được không?
+Biên giới ở đâu?
 Xin chỉ cho tôi trên bản đồ.
 Vâng.
 Không.
@@ -1263,6 +1660,9 @@ Tôi không hiểu. Xin nói chậm.
 Xin viết vào đây.
 Có ai nói tiếng Bồ Đào Nha không?
 Tôi có thể dùng điện thoại không?
+Tôi không có vũ khí.
+Cái này bao nhiêu tiền?
+Tôi muốn đổi một món đồ lấy một món đồ khác.
 Tôi đến từ Brazil. Xin gọi cho đại sứ quán Brazil.
 # id Indonésio
 Tolong!
@@ -1288,6 +1688,14 @@ Saya butuh obat saya.
 Saya sedang hamil.
 Bayinya akan lahir sekarang.
 Anak saya sakit.
+Saya sangat kesakitan.
+Saya terkena luka bakar.
+Saya rasa tulang saya patah.
+Saya muntah dan diare.
+Saya punya asma.
+Saya punya tekanan darah tinggi.
+Saya butuh insulin.
+Saya alergi penisilin.
 Saya datang untuk membantu.
 Saya tidak akan menyakiti Anda.
 Siapa nama Anda?
@@ -1299,6 +1707,8 @@ Apakah Anda sedang minum obat?
 Apakah ada yang terluka?
 Ada orang terluka.
 Ada orang pingsan.
+Orang ini tidak bernapas.
+Pendarahannya tidak berhenti.
 Ada berapa orang bersama Anda?
 Jangan bergerak.
 Bernapaslah pelan-pelan.
@@ -1312,10 +1722,17 @@ Saya butuh tempat berlindung.
 Di mana tempat pengungsian?
 Saya butuh selimut.
 Saya perlu mengisi baterai ponsel.
+Saya kedinginan.
+Saya butuh tempat untuk tidur.
+Di mana toilet?
+Saya butuh bahan bakar.
 Saya tersesat.
 Saya tidak menemukan anak saya.
+Saya sedang mencari keluarga saya.
 Apakah tempat ini aman?
 Jalan mana yang aman?
+Apakah jalannya dibuka?
+Di mana perbatasan?
 Tolong tunjukkan di peta.
 Ya.
 Tidak.
@@ -1326,6 +1743,9 @@ Saya tidak mengerti. Tolong bicara pelan-pelan.
 Tolong tulis di sini.
 Apakah ada yang bisa bahasa Portugis?
 Boleh saya memakai telepon?
+Saya tidak punya senjata.
+Berapa harganya?
+Saya ingin menukar satu barang dengan barang lain.
 Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 # th Tailandês
 ช่วยด้วย!
@@ -1351,6 +1771,14 @@ Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 ฉันตั้งครรภ์
 เด็กกำลังจะคลอดแล้ว
 ลูกของฉันป่วย
+ฉันเจ็บมาก
+ฉันมีแผลไหม้
+ฉันคิดว่ากระดูกของฉันหัก
+ฉันอาเจียนและท้องเสีย
+ฉันเป็นโรคหอบหืด
+ฉันเป็นโรคความดันโลหิตสูง
+ฉันต้องการอินซูลิน
+ฉันแพ้ยาเพนิซิลลิน
 ฉันมาช่วย
 ฉันจะไม่ทำร้ายคุณ
 คุณชื่ออะไร
@@ -1362,6 +1790,8 @@ Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 มีใครบาดเจ็บไหม
 มีคนบาดเจ็บ
 มีคนหมดสติ
+คนนี้ไม่หายใจ
+เลือดไม่หยุดไหล
 มีคนอยู่กับคุณกี่คน
 อย่าขยับ
 หายใจช้าๆ
@@ -1375,10 +1805,17 @@ Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 ที่หลบภัยอยู่ที่ไหน
 ฉันต้องการผ้าห่ม
 ฉันต้องชาร์จโทรศัพท์
+ฉันหนาว
+ฉันต้องการที่นอน
+ห้องน้ำอยู่ที่ไหน
+ฉันต้องการน้ำมันเชื้อเพลิง
 ฉันหลงทาง
 ฉันหาลูกไม่เจอ
+ฉันกำลังตามหาครอบครัวของฉัน
 ที่นี่ปลอดภัยไหม
 ทางไหนปลอดภัย
+ถนนเปิดอยู่ไหม
+ชายแดนอยู่ที่ไหน
 ช่วยชี้ในแผนที่ให้หน่อย
 ใช่
 ไม่ใช่
@@ -1389,6 +1826,9 @@ Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 กรุณาเขียนตรงนี้
 มีใครพูดภาษาโปรตุเกสได้ไหม
 ขอใช้โทรศัพท์ได้ไหม
+ฉันไม่มีอาวุธ
+ราคาเท่าไหร่
+ฉันอยากแลกของกัน
 ฉันมาจากบราซิล กรุณาโทรหาสถานทูตบราซิล
 # ht Crioulo haitiano
 Anmwe!
@@ -1414,6 +1854,14 @@ Mwen bezwen medikaman mwen.
 Mwen ansent.
 Ti bebe a ap fèt kounye a.
 Pitit mwen malad.
+Mwen gen anpil doulè.
+Mwen boule.
+Mwen panse mwen kase yon zo.
+M ap vomi epi mwen gen dyare.
+Mwen gen opresyon.
+Mwen gen tansyon wo.
+Mwen bezwen ensilin.
+Mwen fè alèji ak penisilin.
 Mwen vin ede.
 Mwen p ap fè ou mal.
 Kijan ou rele?
@@ -1425,6 +1873,8 @@ Ki kote l ap fè ou mal?
 Èske gen moun ki blese?
 Gen yon moun ki blese.
 Gen yon moun ki san konesans.
+Moun sa a pa respire.
+San an pa sispann koule.
 Konbyen moun ki avèk ou?
 Pa bouje.
 Respire dousman.
@@ -1438,10 +1888,17 @@ Mwen bezwen yon abri.
 Ki kote abri a ye?
 Mwen bezwen yon kouvèti.
 Mwen bezwen chaje telefòn mwen.
+Mwen frèt.
+Mwen bezwen yon kote pou m dòmi.
+Ki kote twalèt la ye?
+Mwen bezwen gaz.
 Mwen pèdi.
 Mwen pa jwenn pitit mwen.
+M ap chèche fanmi mwen.
 Èske kote sa a an sekirite?
 Ki chemen ki an sekirite?
+Èske wout la louvri?
+Ki kote fwontyè a ye?
 Montre m sou kat la, tanpri.
 Wi.
 Non.
@@ -1452,4 +1909,7 @@ Mwen pa konprann. Pale dousman, tanpri.
 Ekri l isit la, tanpri.
 Èske gen yon moun ki pale pòtigè?
 Èske mwen ka sèvi ak yon telefòn?
+Mwen pa gen zam.
+Konbyen li koute?
+Mwen vle twoke yon bagay pou yon lòt.
 Mwen soti nan peyi Brezil. Tanpri rele anbasad Brezil la.

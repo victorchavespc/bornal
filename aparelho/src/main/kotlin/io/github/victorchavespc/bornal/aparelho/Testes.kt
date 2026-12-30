@@ -168,6 +168,7 @@ class KitSemInternet {
         val FERRAMENTAS = listOf(
             "RCP", "Emergência em outros países", "Frases de emergência", "Respiração guiada", "Lanterna", "Apito", "Código Morse", "Bússola", "Sol e lua", "Mapa do céu",
             "Tratamento de água", "Distância do raio", "Barômetro", "Nível e altura", "Precipitação nuclear", "Conversor de unidades", "Farol", "Passar adiante", "Ficha médica", "Plano de família", "Mantimentos",
+            "Paciência", "Sudoku", "Xadrez", "Damas",
         )
     }
 }

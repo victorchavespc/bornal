@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Desenho próprio do Bornal. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M7.6 6.4a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"/>
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M2.6 13.2a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"/>
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M12.6 13.2a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0Z"/>
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M10 9H14V15H10Z"/>
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M12 12.5C12 17 11 19.6 8.4 21.4C8.1 21.6 8.2 22 8.6 22H15.4C15.8 22 15.9 21.6 15.6 21.4C13 19.6 12 17 12 12.5Z"/>
+</vector>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="grupo_jogos">Jogos para passar o tempo</string>
+    <string name="jogo_novo">Novo jogo</string>
+    <string name="jogo_desfazer">Desfazer</string>
+    <string name="jogo_dica">Dica</string>
+    <string name="jogo_outro">Jogar outra vez</string>
+    <string name="jogo_perde">O jogo de agora se perde.</string>
+    <string name="jogo_comecar">Começar</string>
+    <string name="jogo_como">Como se joga</string>
+    <string name="jogo_casa">%1$s, %2$s</string>
+    <string name="jogo_vazia">vazia</string>
+    <string name="jogo_pode_ir">Pode ir aqui</string>
+    <string name="jogo_das_brancas">%1$s das brancas</string>
+    <string name="jogo_das_pretas">%1$s das pretas</string>
+    <string name="jogo_vez_brancas">Vez das brancas</string>
+    <string name="jogo_vez_pretas">Vez das pretas</string>
+    <string name="jogo_venceram_brancas">As brancas venceram</string>
+    <string name="jogo_venceram_pretas">As pretas venceram</string>
+    <string name="jogo_empate">Empate</string>
+    <string name="jogo_repetiu">A mesma posição apareceu três vezes.</string>
+    <string name="jogo_a_dois">Joga-se a dois, no mesmo celular</string>
+    <string name="jogo_parado">Lado a lado</string>
+    <string name="jogo_de_frente">De frente</string>
+    <string name="jogo_vira">De mão em mão</string>
+    <string name="jogo_parado_texto">O tabuleiro fica parado.</string>
+    <string name="jogo_de_frente_texto">Com o celular na mesa, entre os dois: as pretas aparecem viradas para quem joga com elas.</string>
+    <string name="jogo_vira_texto">O tabuleiro gira para quem vai jogar. Passe o celular.</string>
+
+    <!-- Xadrez -->
+    <string name="xadrez_titulo">Xadrez</string>
+    <string name="xadrez_palavras">jogo tabuleiro peças rei dama a dois passatempo distrair criança</string>
+    <string name="xadrez_peao">Peão</string>
+    <string name="xadrez_torre">Torre</string>
+    <string name="xadrez_cavalo">Cavalo</string>
+    <string name="xadrez_bispo">Bispo</string>
+    <string name="xadrez_dama">Dama</string>
+    <string name="xadrez_rei">Rei</string>
+    <string name="xadrez_xeque">Xeque!</string>
+    <string name="xadrez_mate">Xeque-mate.</string>
+    <string name="xadrez_afogado">Quem joga não está em xeque, mas não tem lance.</string>
+    <string name="xadrez_cinquenta">Cinquenta lances de cada lado sem tomada nem peão movido.</string>
+    <string name="xadrez_sem_material">Com as peças que sobraram, ninguém dá mate.</string>
+    <string name="xadrez_promover">Trocar o peão por</string>
+    <string name="xadrez_tomadas_das_pretas">Peças pretas tomadas</string>
+    <string name="xadrez_tomadas_das_brancas">Peças brancas tomadas</string>
+    <string name="xadrez_regras">Vence quem ataca o rei do outro sem deixar saída: é o xeque-mate.\nPeão: anda uma casa para a frente, ou duas se ainda não saiu. Toma uma casa na diagonal.\nTorre: anda reto, quantas casas quiser. Bispo: anda na diagonal, quantas quiser.\nDama: anda reto ou na diagonal, quantas casas quiser. Rei: uma casa, para qualquer lado.\nCavalo: duas casas retas e uma para o lado. É o único que pula peça.\nRei atacado está em xeque: o lance tem de tirá-lo dali, proteger o rei ou tomar quem ataca.\nRoque: rei e torre que ainda não saíram, com o caminho livre. Mova o rei duas casas e a torre pula para o outro lado dele.\nPeão que chega ao fim do tabuleiro vira dama, torre, bispo ou cavalo.\nTomada de passagem: o peão que andou duas casas e parou ao lado de um peão do outro pode ser tomado por ele, só no lance seguinte.</string>
+
+    <!-- Damas -->
+    <string name="damas_titulo">Damas</string>
+    <string name="damas_palavras">jogo dama tabuleiro pedra a dois passatempo distrair criança</string>
+    <string name="damas_pedra">Pedra</string>
+    <string name="damas_dama">Dama</string>
+    <string name="damas_tomar">É obrigado a tomar</string>
+    <string name="damas_vinte">Vinte lances seguidos só de dama, sem nenhuma tomada.</string>
+    <string name="damas_final">Cinco lances de cada lado neste final, em que ninguém consegue vencer.</string>
+    <string name="damas_restam">Brancas: %1$d. Pretas: %2$d.</string>
+    <string name="damas_regras">Vence quem toma todas as pedras do outro ou o deixa sem lance.\nA pedra anda uma casa na diagonal, só para a frente.\nPara tomar, pule por cima da pedra do outro e pare na casa vazia logo depois. Vale para a frente e para trás.\nTomar é obrigatório. Se depois do pulo houver outra pedra para tomar, continue no mesmo lance.\nHavendo mais de um jeito, vale o que toma mais pedras.\nA pedra que termina o lance na última fila vira dama. Se só passa por ela no meio de uma tomada, não vira.\nA dama anda quantas casas quiser na diagonal e toma de longe.</string>
+
+    <!-- Paciência -->
+    <string name="paciencia_titulo">Paciência</string>
+    <string name="paciencia_palavras">jogo cartas baralho solitário sozinho passatempo distrair</string>
+    <string name="paciencia_vira_uma">Virar uma carta por vez</string>
+    <string name="paciencia_vira_tres">Virar três: mais difícil</string>
+    <string name="paciencia_carta">%1$s de %2$s</string>
+    <string name="paciencia_as">Ás</string>
+    <string name="paciencia_valete">Valete</string>
+    <string name="paciencia_dama">Dama</string>
+    <string name="paciencia_rei">Rei</string>
+    <string name="paciencia_espadas">espadas</string>
+    <string name="paciencia_copas">copas</string>
+    <string name="paciencia_paus">paus</string>
+    <string name="paciencia_ouros">ouros</string>
+    <string name="paciencia_na_coluna">%1$s, coluna %2$d</string>
+    <plurals name="paciencia_fechadas"><item quantity="one">%1$s, coluna %2$d, com %3$d carta fechada embaixo</item><item quantity="many">%1$s, coluna %2$d, com %3$d cartas fechadas embaixo</item><item quantity="other">%1$s, coluna %2$d, com %3$d cartas fechadas embaixo</item></plurals>
+    <string name="paciencia_coluna_vazia">Coluna %1$d, vazia</string>
+    <string name="paciencia_lugar">Lugar de %1$s</string>
+    <string name="paciencia_no_lugar">%1$s, no lugar</string>
+    <string name="paciencia_descarte">%1$s, no descarte</string>
+    <plurals name="paciencia_monte"><item quantity="one">Monte com %1$d carta. Toque para virar.</item><item quantity="many">Monte com %1$d cartas. Toque para virar.</item><item quantity="other">Monte com %1$d cartas. Toque para virar.</item></plurals>
+    <string name="paciencia_monte_volta">Monte vazio. Toque para voltar as cartas.</string>
+    <string name="paciencia_monte_vazio">Monte vazio</string>
+    <plurals name="paciencia_no_monte"><item quantity="one">%1$d carta no monte</item><item quantity="many">%1$d cartas no monte</item><item quantity="other">%1$d cartas no monte</item></plurals>
+    <string name="paciencia_para_naipe">Subir</string>
+    <string name="paciencia_para_coluna">Levar para a coluna %1$d</string>
+    <string name="paciencia_dica_naipe">%1$s já pode subir.</string>
+    <string name="paciencia_dica_coluna">%1$s vai na coluna %2$d.</string>
+    <string name="paciencia_dica_monte">Vire o monte.</string>
+    <string name="paciencia_dica_nada">Não achei saída. Tente passar cartas de uma coluna para outra, desfazer ou começar outro jogo.</string>
+    <string name="paciencia_terminar">Subir o que falta</string>
+    <string name="paciencia_venceu">Você venceu!</string>
+    <string name="paciencia_regras">O objetivo é subir os quatro naipes, cada um no seu lugar, do ás ao rei.\nToque numa carta e ela vai sozinha para onde cabe. Ou arraste para onde quiser.\nNas colunas, as cartas descem de uma em uma, alternando vermelho e preto: 7 vermelho embaixo de 8 preto.\nPode levar várias de uma vez, se já estiverem em ordem.\nSó o rei ocupa coluna vazia.\nSem lance nas colunas, toque no monte. Quando ele acaba, as cartas voltam na mesma ordem.</string>
+
+    <!-- Sudoku -->
+    <string name="sudoku_titulo">Sudoku</string>
+    <string name="sudoku_palavras">jogo números lógica sozinho passatempo distrair</string>
+    <string name="sudoku_facil">Fácil</string>
+    <string name="sudoku_medio">Médio</string>
+    <string name="sudoku_dificil">Difícil</string>
+    <plurals name="sudoku_faltam"><item quantity="one">%1$s: falta %2$d casa</item><item quantity="many">%1$s: faltam %2$d casas</item><item quantity="other">%1$s: faltam %2$d casas</item></plurals>
+    <string name="sudoku_cheio">%1$s: há número errado</string>
+    <string name="sudoku_casa">Linha %1$d, coluna %2$d, %3$s</string>
+    <string name="sudoku_anotados">anotados: %1$s</string>
+    <string name="sudoku_da_mesa">%1$d, da mesa</string>
+    <string name="sudoku_repetido">Repetido</string>
+    <string name="sudoku_errado">Errado</string>
+    <string name="sudoku_por">Pôr %1$d</string>
+    <string name="sudoku_anotar_numero">Anotar %1$d</string>
+    <string name="sudoku_apagar">Apagar</string>
+    <string name="sudoku_anotar">Anotar</string>
+    <string name="sudoku_conferir">Conferir</string>
+    <string name="sudoku_tudo_certo">Até aqui, tudo certo.</string>
+    <plurals name="sudoku_errados"><item quantity="one">%1$d número errado, marcado em vermelho.</item><item quantity="many">%1$d números errados, marcados em vermelho.</item><item quantity="other">%1$d números errados, marcados em vermelho.</item></plurals>
+    <string name="sudoku_venceu">Pronto, tudo certo!</string>
+    <plurals name="sudoku_dicas"><item quantity="one">Com %1$d dica.</item><item quantity="many">Com %1$d dicas.</item><item quantity="other">Com %1$d dicas.</item></plurals>
+    <string name="sudoku_regras">Complete as casas com os números de 1 a 9.\nEm cada linha, em cada coluna e em cada quadrado de três por três, nenhum número se repete.\nToque numa casa e depois no número. Tocar de novo no mesmo número tira.\nEm dúvida, ligue Anotar: os números pequenos marcam o que ainda pode ser.\nToda mesa tem uma solução só. No fácil e no médio, dá para terminar sem chutar.</string>
+</resources>

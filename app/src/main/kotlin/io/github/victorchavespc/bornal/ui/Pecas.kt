@@ -183,7 +183,7 @@ val LocalLarguraLivre = compositionLocalOf { Dp.Unspecified }
 @Composable
 fun cabemDuas(): Boolean = telaLarga() && LocalLarguraLivre.current.takeOrElse { LocalWindowInfo.current.containerDpSize.width } - LocalEspacoDoTrilho.current - 32.dp >= DUAS_COLUNAS * LocalDensity.current.fontScale.coerceIn(1f, 1.6f)
 
-private val DUAS_COLUNAS = 760.dp
+internal val DUAS_COLUNAS = 760.dp
 
 /** A coluna dos botões com o celular deitado. */
 private val LARGURA_DO_LADO = 296.dp

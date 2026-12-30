@@ -971,7 +971,8 @@ class Robo {
         while (!aparelho.hasObject(salvar)) {
             if (SystemClock.uptimeMillis() > prazo) { fotografar("falhou-impressao"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-impressao.xml")); error("A folha não ficou pronta") }
             // Sem impressora nenhuma, o Android espera a pessoa escolher onde. Da segunda vez em diante ele lembra, e aí é só esperar a folha.
-            if (aparelho.hasObject(By.pkg(impressao).text(Pattern.compile("Select a printer|Selecion.+"))) && !tocarDeFora(emPdf)) tocarDeFora(lista)
+            // Aberta, a lista esconde do robô o resto da tela, inclusive o botão que a abriu.
+            if (!aparelho.hasObject(lista)) tocarDeFora(emPdf) else if (aparelho.hasObject(By.pkg(impressao).text(Pattern.compile("Select a printer|Selecion.+")))) tocarDeFora(lista)
             SystemClock.sleep(1_000)
         }
         fotografar(foto)

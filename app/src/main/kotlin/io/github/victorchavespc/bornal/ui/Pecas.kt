@@ -875,11 +875,13 @@ private fun String.semPartirPalavra() = split(' ').joinToString(" ") { it.toList
 /** Árabe e hebraico começam pela direita, seja qual for o idioma do celular. */
 fun TextStyle.deQualquerLado(idioma: String) = copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start, localeList = LocaleList(idioma))
 
-/** O que não pode mudar de linha no meio: as palavras e o que o Android mantém junto, como "secours !" em francês, com espaço e tudo. */
+/** O que não pode mudar de linha no meio: as palavras e o que o Android mantém junto, como "secours !" e "appelez-vous ?" em francês, com espaço, hífen e tudo. */
 private fun String.inseparaveis(idioma: String): List<String> {
     val corte = BreakIterator.getLineInstance(ULocale.forLanguageTag(idioma)).also { it.setText(this) }
-    val juntos = generateSequence(corte.first()) { corte.next().takeIf { fim -> fim != BreakIterator.DONE } }.zipWithNext { inicio, fim -> substring(inicio, fim).trim() }.toList()
-    return if (idioma.substringBefore('-') in SEM_ESPACOS) juntos else juntos + split(' ')
+    val pedacos = generateSequence(corte.first()) { corte.next().takeIf { fim -> fim != BreakIterator.DONE } }.zipWithNext { inicio, fim -> substring(inicio, fim) }.toList()
+    if (idioma.substringBefore('-') in SEM_ESPACOS) return pedacos.map { it.trim() }
+    // Onde há espaço entre as palavras, só depois dele a linha muda: a regra também cortaria no hífen, e o Android, não.
+    return pedacos.fold(emptyList<String>()) { feitos, pedaco -> if (feitos.isEmpty() || feitos.last().last().isWhitespace()) feitos + pedaco else feitos.dropLast(1) + (feitos.last() + pedaco) }.map { it.trim() }
 }
 
 /** Chinês, japonês e tailandês não põem espaço entre as palavras: lá, a linha muda no meio da frase. */

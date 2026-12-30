@@ -22,8 +22,8 @@ object PacoteDePlantas {
 
     /** Montado e publicado por scripts/ci/plantas.sh, que diz o nome, o tamanho e a soma. */
     val ATUAL = Pacote(
-        "ia/plantas", "Reconhecedor de plantas", TipoItem.IA, "1", "https://github.com/victorchavespc/bornal/releases/download/plantas/brasil-6771dbb7$EXTENSAO", 355_537_793, CAMINHO,
-        sha256 = "6771dbb74601ab622a4e53a5467a948e253763aed4701f4bc18edfbcb1f59bcc",
+        "ia/plantas", "Reconhecedor de plantas", TipoItem.IA, "1", "https://github.com/victorchavespc/bornal/releases/download/plantas/brasil-070b3fe2$EXTENSAO", 355_544_756, CAMINHO,
+        sha256 = "070b3fe214b7f9e0b868ee07050c7bcc9ef7afad5df1ad92f05c890af70c715f",
     )
 
     fun ehPlantas(dados: Bytes): Boolean = formato.ehDeste(dados)

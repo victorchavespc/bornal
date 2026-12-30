@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -199,6 +200,19 @@ class PessoalTelasTest {
         aparece("não tem voz de Árabe")
     }
 
+    @Test fun frasesDeUmAssunto() {
+        val idiomas = Idioma.ler(asset("frases.txt"))
+        var mostrada = ""
+        mostrar { TelaFrases(idiomas, "es", {}, {}, { _, _ -> true }, { _, texto -> mostrada = texto }) }
+        aparece("Socorro!")
+        regra.onNodeWithText("Socorrer alguém").performScrollTo().performClick()
+        fotografar("frases-assunto")
+        regra.onAllNodesWithText("Socorro!").assertCountEquals(0)
+        aparece("Vim ajudar.")
+        regra.onAllNodesWithText("Mostrar").onFirst().performClick()
+        assertEquals("Vengo a ayudar.", mostrada)
+    }
+
     @Test fun fraseGrande() {
         var pedidos = 0
         var semVoz by mutableStateOf<String?>(null)
@@ -278,7 +292,7 @@ class PessoalTelasTest {
 
     @Test fun creditosTrazemTodasAsLicencas() {
         val creditos = Credito.ler(asset("licencas/creditos.txt"))
-        assertEquals(30, creditos.size)
+        assertEquals(33, creditos.size)
         creditos.mapNotNull { it.licenca }.forEach { assertTrue(it, asset("licencas/$it.txt").length > 600) }
         mostrar { TelaCreditos(creditos, {}, {}) }
         fotografar("creditos")

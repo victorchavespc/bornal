@@ -31,7 +31,7 @@ class ViagemEMantimentosTest {
         assertEquals(Idioma.PORTUGUES, idiomas.first().codigo)
         assertEquals(22, idiomas.drop(1).distinctBy { it.codigo }.size)
         val escrita = mapOf(
-            "uk" to 'А'..'ӿ', "ru" to 'А'..'ӿ', "el" to 'Ͱ'..'Ͽ', "ar" to '؀'..'ۿ', "he" to '֐'..'׿',
+            "uk" to 'Ѐ'..'ӿ', "ru" to 'А'..'ӿ', "el" to 'Ͱ'..'Ͽ', "ar" to '؀'..'ۿ', "he" to '֐'..'׿',
             "hi" to 'ऀ'..'ॿ', "bn" to 'ঀ'..'৿', "ko" to '가'..'힯', "th" to '฀'..'๿',
         )
         idiomas.forEach { idioma ->
@@ -41,7 +41,22 @@ class ViagemEMantimentosTest {
             }
         }
         // Pergunta continua pergunta em todos (o tailandês não usa o sinal).
-        idiomas.filter { it.codigo != "th" }.forEach { idioma -> listOf(6, 19, 20).forEach { assertTrue("${idioma.nome}: ${idioma.frases[it]}", idioma.frases[it].trim().last() in "?？؟;") } }
+        val perguntas = idiomas.first().frases.indices.filter { idiomas.first().frases[it].endsWith('?') }
+        assertEquals(16, perguntas.size)
+        idiomas.filter { it.codigo != "th" }.forEach { idioma ->
+            idioma.frases.forEachIndexed { i, frase -> assertEquals("${idioma.nome}, pergunta: $frase", i in perguntas, frase.trim().last() in "?？؟;") }
+        }
+    }
+
+    @Test fun frasesPorAssunto() {
+        val idiomas = Idioma.ler(asset("frases.txt"))
+        val portugues = idiomas.first()
+        assertEquals(62, portugues.frases.size)
+        // Os assuntos cobrem todas as frases, em ordem e sem buraco; os outros idiomas não os repetem.
+        assertEquals(portugues.frases.indices.toList(), portugues.assuntos.flatMap { it.frases })
+        assertTrue(portugues.assuntos.all { !it.frases.isEmpty() })
+        assertEquals("Socorro!", portugues.frases[portugues.assuntos.first { it.nome == "Urgente" }.frases.first])
+        assertTrue(idiomas.drop(1).all { it.assuntos.isEmpty() })
     }
 
     private val hoje = 20_000L

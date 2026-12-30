@@ -1,621 +1,1455 @@
 # pt Português
+## Urgente
 Socorro!
 Preciso de ajuda.
 Chame uma ambulância.
 Chame a polícia.
 Fogo! Chame os bombeiros.
+Cuidado! É perigoso.
+Precisamos sair daqui agora.
+A água está subindo.
+## Minha saúde
 Preciso de um médico.
 Onde fica o hospital mais próximo?
+Onde há uma farmácia?
 Dói aqui.
 Não consigo respirar.
+Estou sangrando.
+Uma cobra me picou.
+Estou com febre.
 Tenho uma alergia grave.
+Tenho diabetes.
+Tenho um problema no coração.
 Preciso do meu remédio.
-Uma pessoa está desmaiada.
-Há uma pessoa ferida.
 Estou grávida.
+O bebê vai nascer agora.
+Minha criança está doente.
+## Socorrer alguém
+Vim ajudar.
+Não vou fazer mal a você.
+Qual é o seu nome?
+Onde dói?
+Você consegue respirar bem?
+Você consegue andar?
+Você tem alergia a algum remédio?
+Você toma algum remédio?
+Há alguém ferido?
+Há uma pessoa ferida.
+Uma pessoa está desmaiada.
+Quantas pessoas estão com você?
+Não se mexa.
+Respire devagar.
+O socorro está vindo.
+Venha comigo.
+## Água, comida e abrigo
+Preciso de água para beber.
+Esta água é boa para beber?
+Preciso de comida.
+Preciso de leite para um bebê.
+Preciso de abrigo.
+Onde fica o abrigo?
+Preciso de um cobertor.
+Preciso carregar o celular.
+## Caminho
 Eu me perdi.
 Não encontro minha criança.
-Preciso de água para beber.
-Preciso de comida.
-Preciso de abrigo.
 Este lugar é seguro?
-Posso usar um telefone?
-Não falo a sua língua.
-Venho do Brasil. Por favor, ligue para a embaixada do Brasil.
+Qual caminho é seguro?
+Mostre no mapa, por favor.
+## Conversar
 Sim.
 Não.
+Por favor.
 Obrigado.
+Não falo a sua língua.
+Não entendi. Fale devagar, por favor.
+Escreva aqui, por favor.
+Alguém fala português?
+Posso usar um telefone?
+Venho do Brasil. Por favor, ligue para a embaixada do Brasil.
 # es Espanhol
 ¡Socorro!
 Necesito ayuda.
 Llame a una ambulancia.
 Llame a la policía.
 ¡Fuego! Llame a los bomberos.
+¡Cuidado! Es peligroso.
+Tenemos que salir de aquí ahora.
+El agua está subiendo.
 Necesito un médico.
 ¿Dónde está el hospital más cercano?
+¿Dónde hay una farmacia?
 Me duele aquí.
 No puedo respirar.
+Estoy sangrando.
+Me mordió una serpiente.
+Tengo fiebre.
 Tengo una alergia grave.
+Tengo diabetes.
+Tengo un problema del corazón.
 Necesito mi medicamento.
-Una persona está inconsciente.
-Hay una persona herida.
 Estoy embarazada.
+El bebé va a nacer ahora.
+Mi niño está enfermo.
+Vengo a ayudar.
+No le voy a hacer daño.
+¿Cómo se llama?
+¿Dónde le duele?
+¿Puede respirar bien?
+¿Puede caminar?
+¿Tiene alergia a algún medicamento?
+¿Toma algún medicamento?
+¿Hay alguien herido?
+Hay una persona herida.
+Una persona está inconsciente.
+¿Cuántas personas están con usted?
+No se mueva.
+Respire despacio.
+La ayuda está en camino.
+Venga conmigo.
+Necesito agua para beber.
+¿Esta agua se puede beber?
+Necesito comida.
+Necesito leche para un bebé.
+Necesito refugio.
+¿Dónde está el refugio?
+Necesito una manta.
+Necesito cargar el teléfono.
 Me perdí.
 No encuentro a mi niño.
-Necesito agua para beber.
-Necesito comida.
-Necesito refugio.
 ¿Este lugar es seguro?
-¿Puedo usar un teléfono?
-No hablo su idioma.
-Vengo de Brasil. Por favor, llame a la embajada de Brasil.
+¿Qué camino es seguro?
+Muéstremelo en el mapa, por favor.
 Sí.
 No.
+Por favor.
 Gracias.
+No hablo su idioma.
+No entiendo. Hable despacio, por favor.
+Escríbalo aquí, por favor.
+¿Alguien habla portugués?
+¿Puedo usar un teléfono?
+Vengo de Brasil. Por favor, llame a la embajada de Brasil.
 # en Inglês
 Help!
 I need help.
 Call an ambulance.
 Call the police.
 Fire! Call the fire department.
+Careful! It is dangerous.
+We need to leave here now.
+The water is rising.
 I need a doctor.
 Where is the nearest hospital?
+Where is there a pharmacy?
 It hurts here.
 I can't breathe.
+I am bleeding.
+A snake bit me.
+I have a fever.
 I have a severe allergy.
+I have diabetes.
+I have a heart condition.
 I need my medicine.
-Someone is unconscious.
-Someone is injured.
 I am pregnant.
+The baby is coming now.
+My child is sick.
+I am here to help.
+I will not hurt you.
+What is your name?
+Where does it hurt?
+Can you breathe well?
+Can you walk?
+Are you allergic to any medicine?
+Do you take any medicine?
+Is anyone injured?
+Someone is injured.
+Someone is unconscious.
+How many people are with you?
+Do not move.
+Breathe slowly.
+Help is on the way.
+Come with me.
+I need drinking water.
+Is this water safe to drink?
+I need food.
+I need milk for a baby.
+I need shelter.
+Where is the shelter?
+I need a blanket.
+I need to charge my phone.
 I am lost.
 I can't find my child.
-I need drinking water.
-I need food.
-I need shelter.
 Is this place safe?
-May I use a phone?
-I don't speak your language.
-I am from Brazil. Please call the Brazilian embassy.
+Which way is safe?
+Show me on the map, please.
 Yes.
 No.
+Please.
 Thank you.
+I don't speak your language.
+I do not understand. Please speak slowly.
+Write it here, please.
+Does anyone speak Portuguese?
+May I use a phone?
+I am from Brazil. Please call the Brazilian embassy.
 # fr Francês
 Au secours !
 J'ai besoin d'aide.
 Appelez une ambulance.
 Appelez la police.
 Au feu ! Appelez les pompiers.
+Attention ! C'est dangereux.
+Nous devons partir d'ici maintenant.
+L'eau monte.
 J'ai besoin d'un médecin.
 Où est l'hôpital le plus proche ?
+Où y a-t-il une pharmacie ?
 J'ai mal ici.
 Je n'arrive pas à respirer.
+Je saigne.
+Un serpent m'a mordu.
+J'ai de la fièvre.
 J'ai une allergie grave.
+J'ai du diabète.
+J'ai un problème au cœur.
 J'ai besoin de mon médicament.
-Une personne est inconsciente.
-Une personne est blessée.
 Je suis enceinte.
+Le bébé va naître maintenant.
+Mon enfant est malade.
+Je viens aider.
+Je ne vous ferai pas de mal.
+Comment vous appelez-vous ?
+Où avez-vous mal ?
+Arrivez-vous à bien respirer ?
+Pouvez-vous marcher ?
+Avez-vous une allergie à un médicament ?
+Prenez-vous un médicament ?
+Y a-t-il quelqu'un de blessé ?
+Une personne est blessée.
+Une personne est inconsciente.
+Combien de personnes sont avec vous ?
+Ne bougez pas.
+Respirez lentement.
+Les secours arrivent.
+Venez avec moi.
+J'ai besoin d'eau potable.
+Cette eau est-elle potable ?
+J'ai besoin de nourriture.
+J'ai besoin de lait pour un bébé.
+J'ai besoin d'un abri.
+Où est l'abri ?
+J'ai besoin d'une couverture.
+J'ai besoin de charger mon téléphone.
 Je ne retrouve plus mon chemin.
 Je ne trouve pas mon enfant.
-J'ai besoin d'eau potable.
-J'ai besoin de nourriture.
-J'ai besoin d'un abri.
 Est-ce que cet endroit est sûr ?
-Puis-je utiliser un téléphone ?
-Je ne parle pas votre langue.
-Je viens du Brésil. Appelez l'ambassade du Brésil, s'il vous plaît.
+Quel chemin est sûr ?
+Montrez-moi sur la carte, s'il vous plaît.
 Oui.
 Non.
+S'il vous plaît.
 Merci.
+Je ne parle pas votre langue.
+Je ne comprends pas. Parlez lentement, s'il vous plaît.
+Écrivez-le ici, s'il vous plaît.
+Est-ce que quelqu'un parle portugais ?
+Puis-je utiliser un téléphone ?
+Je viens du Brésil. Appelez l'ambassade du Brésil, s'il vous plaît.
 # it Italiano
 Aiuto!
 Ho bisogno di aiuto.
 Chiami un'ambulanza.
 Chiami la polizia.
 Al fuoco! Chiami i vigili del fuoco.
+Attenzione! È pericoloso.
+Dobbiamo andare via da qui subito.
+L'acqua sta salendo.
 Ho bisogno di un medico.
 Dov'è l'ospedale più vicino?
+Dove c'è una farmacia?
 Mi fa male qui.
 Non riesco a respirare.
+Sto sanguinando.
+Mi ha morso un serpente.
+Ho la febbre.
 Ho un'allergia grave.
+Ho il diabete.
+Ho un problema al cuore.
 Ho bisogno della mia medicina.
-Una persona è svenuta.
-C'è una persona ferita.
 Sono incinta.
+Il bambino sta per nascere.
+Il mio bambino è malato.
+Sono qui per aiutare.
+Non le farò del male.
+Come si chiama?
+Dove le fa male?
+Riesce a respirare bene?
+Riesce a camminare?
+Ha un'allergia a qualche medicina?
+Prende qualche medicina?
+C'è qualcuno ferito?
+C'è una persona ferita.
+Una persona è svenuta.
+Quante persone sono con lei?
+Non si muova.
+Respiri lentamente.
+I soccorsi stanno arrivando.
+Venga con me.
+Ho bisogno di acqua potabile.
+Quest'acqua si può bere?
+Ho bisogno di cibo.
+Ho bisogno di latte per un neonato.
+Ho bisogno di un riparo.
+Dov'è il rifugio?
+Ho bisogno di una coperta.
+Devo caricare il telefono.
 Non trovo più la strada.
 Non trovo il mio bambino.
-Ho bisogno di acqua potabile.
-Ho bisogno di cibo.
-Ho bisogno di un riparo.
 Questo posto è sicuro?
-Posso usare un telefono?
-Non parlo la sua lingua.
-Vengo dal Brasile. Per favore, chiami l'ambasciata del Brasile.
+Quale strada è sicura?
+Me lo mostri sulla mappa, per favore.
 Sì.
 No.
+Per favore.
 Grazie.
+Non parlo la sua lingua.
+Non capisco. Parli lentamente, per favore.
+Lo scriva qui, per favore.
+Qualcuno parla portoghese?
+Posso usare un telefono?
+Vengo dal Brasile. Per favore, chiami l'ambasciata del Brasile.
 # de Alemão
 Hilfe!
 Ich brauche Hilfe.
 Rufen Sie einen Krankenwagen.
 Rufen Sie die Polizei.
 Feuer! Rufen Sie die Feuerwehr.
+Vorsicht! Es ist gefährlich.
+Wir müssen sofort hier weg.
+Das Wasser steigt.
 Ich brauche einen Arzt.
 Wo ist das nächste Krankenhaus?
+Wo gibt es eine Apotheke?
 Hier tut es weh.
 Ich bekomme keine Luft.
+Ich blute.
+Eine Schlange hat mich gebissen.
+Ich habe Fieber.
 Ich habe eine schwere Allergie.
+Ich habe Diabetes.
+Ich habe ein Herzproblem.
 Ich brauche mein Medikament.
-Eine Person ist bewusstlos.
-Eine Person ist verletzt.
 Ich bin schwanger.
+Das Baby kommt jetzt.
+Mein Kind ist krank.
+Ich möchte helfen.
+Ich tue Ihnen nichts.
+Wie heißen Sie?
+Wo tut es weh?
+Können Sie gut atmen?
+Können Sie laufen?
+Sind Sie gegen ein Medikament allergisch?
+Nehmen Sie Medikamente?
+Ist jemand verletzt?
+Eine Person ist verletzt.
+Eine Person ist bewusstlos.
+Wie viele Personen sind bei Ihnen?
+Bewegen Sie sich nicht.
+Atmen Sie langsam.
+Hilfe ist unterwegs.
+Kommen Sie mit mir.
+Ich brauche Trinkwasser.
+Kann man dieses Wasser trinken?
+Ich brauche etwas zu essen.
+Ich brauche Milch für ein Baby.
+Ich brauche eine Unterkunft.
+Wo ist die Notunterkunft?
+Ich brauche eine Decke.
+Ich muss mein Handy aufladen.
 Ich habe mich verlaufen.
 Ich finde mein Kind nicht.
-Ich brauche Trinkwasser.
-Ich brauche etwas zu essen.
-Ich brauche eine Unterkunft.
 Ist dieser Ort sicher?
-Darf ich ein Telefon benutzen?
-Ich spreche Ihre Sprache nicht.
-Ich komme aus Brasilien. Bitte rufen Sie die brasilianische Botschaft an.
+Welcher Weg ist sicher?
+Zeigen Sie es mir bitte auf der Karte.
 Ja.
 Nein.
+Bitte.
 Danke.
+Ich spreche Ihre Sprache nicht.
+Ich verstehe nicht. Bitte sprechen Sie langsam.
+Schreiben Sie es bitte hier auf.
+Spricht jemand Portugiesisch?
+Darf ich ein Telefon benutzen?
+Ich komme aus Brasilien. Bitte rufen Sie die brasilianische Botschaft an.
 # nl Holandês
 Help!
 Ik heb hulp nodig.
 Bel een ambulance.
 Bel de politie.
 Brand! Bel de brandweer.
+Pas op! Het is gevaarlijk.
+We moeten hier nu weg.
+Het water stijgt.
 Ik heb een dokter nodig.
 Waar is het dichtstbijzijnde ziekenhuis?
+Waar is een apotheek?
 Het doet hier pijn.
 Ik krijg geen lucht.
+Ik bloed.
+Een slang heeft me gebeten.
+Ik heb koorts.
 Ik heb een ernstige allergie.
+Ik heb diabetes.
+Ik heb een hartprobleem.
 Ik heb mijn medicijn nodig.
-Iemand is bewusteloos.
-Er is iemand gewond.
 Ik ben zwanger.
+De baby komt nu.
+Mijn kind is ziek.
+Ik kom helpen.
+Ik doe u geen kwaad.
+Hoe heet u?
+Waar doet het pijn?
+Kunt u goed ademen?
+Kunt u lopen?
+Bent u allergisch voor een medicijn?
+Gebruikt u medicijnen?
+Is er iemand gewond?
+Er is iemand gewond.
+Iemand is bewusteloos.
+Hoeveel mensen zijn er bij u?
+Beweeg niet.
+Adem langzaam.
+Er is hulp onderweg.
+Kom met mij mee.
+Ik heb drinkwater nodig.
+Kan ik dit water drinken?
+Ik heb eten nodig.
+Ik heb melk nodig voor een baby.
+Ik heb onderdak nodig.
+Waar is de schuilplaats?
+Ik heb een deken nodig.
+Ik moet mijn telefoon opladen.
 Ik ben verdwaald.
 Ik kan mijn kind niet vinden.
-Ik heb drinkwater nodig.
-Ik heb eten nodig.
-Ik heb onderdak nodig.
 Is deze plek veilig?
-Mag ik een telefoon gebruiken?
-Ik spreek uw taal niet.
-Ik kom uit Brazilië. Bel alstublieft de Braziliaanse ambassade.
+Welke weg is veilig?
+Wijs het aan op de kaart, alstublieft.
 Ja.
 Nee.
+Alstublieft.
 Dank u wel.
+Ik spreek uw taal niet.
+Ik begrijp het niet. Praat langzaam, alstublieft.
+Schrijf het hier op, alstublieft.
+Spreekt iemand Portugees?
+Mag ik een telefoon gebruiken?
+Ik kom uit Brazilië. Bel alstublieft de Braziliaanse ambassade.
 # pl Polonês
 Na pomoc!
 Potrzebuję pomocy.
 Proszę wezwać karetkę.
 Proszę wezwać policję.
 Pożar! Proszę wezwać straż pożarną.
+Uwaga! To niebezpieczne.
+Musimy stąd natychmiast wyjść.
+Woda się podnosi.
 Potrzebuję lekarza.
 Gdzie jest najbliższy szpital?
+Gdzie jest apteka?
 Boli mnie tutaj.
 Nie mogę oddychać.
+Krwawię.
+Ukąsił mnie wąż.
+Mam gorączkę.
 Mam ciężką alergię.
+Mam cukrzycę.
+Mam chore serce.
 Potrzebuję mojego leku.
-Ktoś jest nieprzytomny.
-Ktoś jest ranny.
 Jestem w ciąży.
+Dziecko zaraz się urodzi.
+Moje dziecko jest chore.
+Chcę pomóc.
+Nie zrobię ci krzywdy.
+Jak masz na imię?
+Gdzie boli?
+Możesz dobrze oddychać?
+Możesz chodzić?
+Masz alergię na jakiś lek?
+Bierzesz jakieś leki?
+Czy ktoś jest ranny?
+Ktoś jest ranny.
+Ktoś jest nieprzytomny.
+Ile osób jest z tobą?
+Proszę się nie ruszać.
+Proszę oddychać powoli.
+Pomoc jest w drodze.
+Proszę iść ze mną.
+Potrzebuję wody do picia.
+Czy tę wodę można pić?
+Potrzebuję jedzenia.
+Potrzebuję mleka dla niemowlęcia.
+Potrzebuję schronienia.
+Gdzie jest schronienie?
+Potrzebuję koca.
+Muszę naładować telefon.
 Nie mogę znaleźć drogi.
 Nie mogę znaleźć mojego dziecka.
-Potrzebuję wody do picia.
-Potrzebuję jedzenia.
-Potrzebuję schronienia.
 Czy to miejsce jest bezpieczne?
-Czy mogę skorzystać z telefonu?
-Nie mówię w Państwa języku.
-Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
+Która droga jest bezpieczna?
+Proszę pokazać na mapie.
 Tak.
 Nie.
+Proszę.
 Dziękuję.
+Nie mówię w Państwa języku.
+Nie rozumiem. Proszę mówić powoli.
+Proszę to tutaj napisać.
+Czy ktoś mówi po portugalsku?
+Czy mogę skorzystać z telefonu?
+Jestem z Brazylii. Proszę zadzwonić do ambasady Brazylii.
 # uk Ucraniano
 Допоможіть!
 Мені потрібна допомога.
 Викличте швидку допомогу.
 Викличте поліцію.
 Пожежа! Викличте пожежників.
+Обережно! Це небезпечно.
+Нам треба негайно звідси йти.
+Вода піднімається.
 Мені потрібен лікар.
 Де найближча лікарня?
+Де є аптека?
 Болить тут.
 Мені важко дихати.
+У мене кровотеча.
+Мене вкусила змія.
+У мене гарячка.
 У мене сильна алергія.
+У мене діабет.
+У мене хворе серце.
 Мені потрібні мої ліки.
-Людина непритомна.
-Людина поранена.
 Я вагітна.
+Дитина зараз народиться.
+Моя дитина хвора.
+Я хочу допомогти.
+Я не зроблю вам шкоди.
+Як вас звати?
+Де болить?
+Вам легко дихати?
+Ви можете ходити?
+У вас є алергія на якісь ліки?
+Ви приймаєте якісь ліки?
+Є поранені?
+Людина поранена.
+Людина непритомна.
+Скільки людей з вами?
+Не рухайтеся.
+Дихайте повільно.
+Допомога вже їде.
+Ходіть зі мною.
+Мені потрібна питна вода.
+Цю воду можна пити?
+Мені потрібна їжа.
+Мені потрібне молоко для немовляти.
+Мені потрібне укриття.
+Де укриття?
+Мені потрібна ковдра.
+Мені треба зарядити телефон.
 Я не можу знайти дорогу.
 Я не можу знайти свою дитину.
-Мені потрібна питна вода.
-Мені потрібна їжа.
-Мені потрібне укриття.
 Тут безпечно?
-Можна скористатися телефоном?
-Я не розмовляю вашою мовою.
-Я з Бразилії. Будь ласка, зателефонуйте до посольства Бразилії.
+Яка дорога безпечна?
+Покажіть на карті, будь ласка.
 Так.
 Ні.
+Будь ласка.
 Дякую.
+Я не розмовляю вашою мовою.
+Я не розумію. Говоріть повільно, будь ласка.
+Напишіть тут, будь ласка.
+Хтось говорить португальською?
+Можна скористатися телефоном?
+Я з Бразилії. Будь ласка, зателефонуйте до посольства Бразилії.
 # ru Russo
 Помогите!
 Мне нужна помощь.
 Вызовите скорую помощь.
 Вызовите полицию.
 Пожар! Вызовите пожарных.
+Осторожно! Это опасно.
+Нам нужно немедленно уходить отсюда.
+Вода поднимается.
 Мне нужен врач.
 Где ближайшая больница?
+Где есть аптека?
 Болит здесь.
 Мне трудно дышать.
+У меня кровотечение.
+Меня укусила змея.
+У меня жар.
 У меня сильная аллергия.
+У меня диабет.
+У меня больное сердце.
 Мне нужно моё лекарство.
-Человек без сознания.
-Человек ранен.
 Я беременна.
+Ребёнок сейчас родится.
+Мой ребёнок болен.
+Я хочу помочь.
+Я не причиню вам вреда.
+Как вас зовут?
+Где болит?
+Вам легко дышать?
+Вы можете ходить?
+У вас есть аллергия на какое-нибудь лекарство?
+Вы принимаете какие-нибудь лекарства?
+Есть раненые?
+Человек ранен.
+Человек без сознания.
+Сколько людей с вами?
+Не двигайтесь.
+Дышите медленно.
+Помощь уже едет.
+Идите со мной.
+Мне нужна питьевая вода.
+Эту воду можно пить?
+Мне нужна еда.
+Мне нужно молоко для младенца.
+Мне нужно укрытие.
+Где убежище?
+Мне нужно одеяло.
+Мне нужно зарядить телефон.
 Я не могу найти дорогу.
 Я не могу найти своего ребёнка.
-Мне нужна питьевая вода.
-Мне нужна еда.
-Мне нужно укрытие.
 Здесь безопасно?
-Можно воспользоваться телефоном?
-Я не говорю на вашем языке.
-Я из Бразилии. Пожалуйста, позвоните в посольство Бразилии.
+Какая дорога безопасна?
+Покажите на карте, пожалуйста.
 Да.
 Нет.
+Пожалуйста.
 Спасибо.
+Я не говорю на вашем языке.
+Я не понимаю. Говорите медленно, пожалуйста.
+Напишите здесь, пожалуйста.
+Кто-нибудь говорит по-португальски?
+Можно воспользоваться телефоном?
+Я из Бразилии. Пожалуйста, позвоните в посольство Бразилии.
 # el Grego
 Βοήθεια!
 Χρειάζομαι βοήθεια.
 Καλέστε ασθενοφόρο.
 Καλέστε την αστυνομία.
 Φωτιά! Καλέστε την πυροσβεστική.
+Προσοχή! Είναι επικίνδυνο.
+Πρέπει να φύγουμε από εδώ τώρα.
+Το νερό ανεβαίνει.
 Χρειάζομαι γιατρό.
 Πού είναι το πλησιέστερο νοσοκομείο;
+Πού υπάρχει φαρμακείο;
 Πονάω εδώ.
 Δεν μπορώ να αναπνεύσω.
+Αιμορραγώ.
+Με δάγκωσε φίδι.
+Έχω πυρετό.
 Έχω σοβαρή αλλεργία.
+Έχω διαβήτη.
+Έχω πρόβλημα με την καρδιά μου.
 Χρειάζομαι το φάρμακό μου.
-Κάποιος είναι αναίσθητος.
-Κάποιος είναι τραυματισμένος.
 Είμαι έγκυος.
+Το μωρό γεννιέται τώρα.
+Το παιδί μου είναι άρρωστο.
+Ήρθα να βοηθήσω.
+Δεν θα σας κάνω κακό.
+Πώς σας λένε;
+Πού πονάτε;
+Μπορείτε να αναπνεύσετε καλά;
+Μπορείτε να περπατήσετε;
+Έχετε αλλεργία σε κάποιο φάρμακο;
+Παίρνετε κάποιο φάρμακο;
+Υπάρχει κάποιος τραυματίας;
+Κάποιος είναι τραυματισμένος.
+Κάποιος είναι αναίσθητος.
+Πόσα άτομα είναι μαζί σας;
+Μην κουνηθείτε.
+Αναπνεύστε αργά.
+Η βοήθεια έρχεται.
+Ελάτε μαζί μου.
+Χρειάζομαι πόσιμο νερό.
+Πίνεται αυτό το νερό;
+Χρειάζομαι φαγητό.
+Χρειάζομαι γάλα για ένα μωρό.
+Χρειάζομαι καταφύγιο.
+Πού είναι το καταφύγιο;
+Χρειάζομαι μια κουβέρτα.
+Πρέπει να φορτίσω το κινητό μου.
 Χάθηκα.
 Δεν βρίσκω το παιδί μου.
-Χρειάζομαι πόσιμο νερό.
-Χρειάζομαι φαγητό.
-Χρειάζομαι καταφύγιο.
 Είναι ασφαλές αυτό το μέρος;
-Μπορώ να χρησιμοποιήσω ένα τηλέφωνο;
-Δεν μιλάω τη γλώσσα σας.
-Είμαι από τη Βραζιλία. Παρακαλώ, καλέστε την πρεσβεία της Βραζιλίας.
+Ποιος δρόμος είναι ασφαλής;
+Δείξτε μου στον χάρτη, παρακαλώ.
 Ναι.
 Όχι.
+Παρακαλώ.
 Ευχαριστώ.
+Δεν μιλάω τη γλώσσα σας.
+Δεν καταλαβαίνω. Μιλήστε αργά, παρακαλώ.
+Γράψτε το εδώ, παρακαλώ.
+Μιλάει κανείς πορτογαλικά;
+Μπορώ να χρησιμοποιήσω ένα τηλέφωνο;
+Είμαι από τη Βραζιλία. Παρακαλώ, καλέστε την πρεσβεία της Βραζιλίας.
 # tr Turco
 İmdat!
 Yardıma ihtiyacım var.
 Ambulans çağırın.
 Polis çağırın.
 Yangın! İtfaiyeyi arayın.
+Dikkat! Tehlikeli.
+Buradan hemen çıkmamız gerekiyor.
+Su yükseliyor.
 Doktora ihtiyacım var.
 En yakın hastane nerede?
+Nerede eczane var?
 Burası ağrıyor.
 Nefes alamıyorum.
+Kanamam var.
+Beni yılan soktu.
+Ateşim var.
 Ciddi bir alerjim var.
+Şeker hastasıyım.
+Kalp hastasıyım.
 İlacıma ihtiyacım var.
-Birisi bayıldı.
-Yaralı biri var.
 Hamileyim.
+Bebek şimdi doğuyor.
+Çocuğum hasta.
+Yardım etmeye geldim.
+Size zarar vermeyeceğim.
+Adınız ne?
+Nereniz ağrıyor?
+Rahat nefes alabiliyor musunuz?
+Yürüyebiliyor musunuz?
+Herhangi bir ilaca alerjiniz var mı?
+Kullandığınız bir ilaç var mı?
+Yaralı var mı?
+Yaralı biri var.
+Birisi bayıldı.
+Yanınızda kaç kişi var?
+Kıpırdamayın.
+Yavaş nefes alın.
+Yardım yolda.
+Benimle gelin.
+İçme suyuna ihtiyacım var.
+Bu su içilir mi?
+Yiyeceğe ihtiyacım var.
+Bebek için süte ihtiyacım var.
+Barınacak bir yere ihtiyacım var.
+Sığınak nerede?
+Battaniyeye ihtiyacım var.
+Telefonumu şarj etmem gerekiyor.
 Kayboldum.
 Çocuğumu bulamıyorum.
-İçme suyuna ihtiyacım var.
-Yiyeceğe ihtiyacım var.
-Barınacak bir yere ihtiyacım var.
 Burası güvenli mi?
-Bir telefon kullanabilir miyim?
-Dilinizi bilmiyorum.
-Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
+Hangi yol güvenli?
+Haritada gösterin lütfen.
 Evet.
 Hayır.
+Lütfen.
 Teşekkür ederim.
+Dilinizi bilmiyorum.
+Anlamadım. Lütfen yavaş konuşun.
+Lütfen buraya yazın.
+Portekizce bilen var mı?
+Bir telefon kullanabilir miyim?
+Brezilyalıyım. Lütfen Brezilya Büyükelçiliğini arayın.
 # ar Árabe
 النجدة!
 أحتاج إلى مساعدة.
 اتصلوا بالإسعاف.
 اتصلوا بالشرطة.
 حريق! اتصلوا بالمطافئ.
+انتبه! هذا خطير.
+يجب أن نخرج من هنا الآن.
+الماء يرتفع.
 أحتاج إلى طبيب.
 أين أقرب مستشفى؟
+أين توجد صيدلية؟
 الألم هنا.
 لا أستطيع التنفس.
+أنا أنزف.
+لدغتني أفعى.
+عندي حمى.
 عندي حساسية شديدة.
+عندي مرض السكري.
+عندي مرض في القلب.
 أحتاج إلى دوائي.
-هناك شخص فاقد الوعي.
-هناك شخص مصاب.
 أنا حامل.
+الطفل سيولد الآن.
+طفلي مريض.
+جئت للمساعدة.
+لن أؤذيك.
+ما اسمك؟
+أين الألم؟
+هل تستطيع التنفس جيدًا؟
+هل تستطيع المشي؟
+هل عندك حساسية من أي دواء؟
+هل تأخذ أي دواء؟
+هل هناك جرحى؟
+هناك شخص مصاب.
+هناك شخص فاقد الوعي.
+كم شخصًا معك؟
+لا تتحرك.
+تنفس ببطء.
+المساعدة في الطريق.
+تعال معي.
+أحتاج إلى ماء للشرب.
+هل هذا الماء صالح للشرب؟
+أحتاج إلى طعام.
+أحتاج إلى حليب لرضيع.
+أحتاج إلى مأوى.
+أين الملجأ؟
+أحتاج إلى بطانية.
+أحتاج إلى شحن هاتفي.
 ضللت الطريق.
 لا أجد طفلي.
-أحتاج إلى ماء للشرب.
-أحتاج إلى طعام.
-أحتاج إلى مأوى.
 هل هذا المكان آمن؟
-هل يمكنني استخدام هاتف؟
-لا أتكلم لغتكم.
-أنا من البرازيل. من فضلكم اتصلوا بسفارة البرازيل.
+أي طريق آمن؟
+أرني على الخريطة من فضلك.
 نعم.
 لا.
+من فضلك.
 شكرًا.
+لا أتكلم لغتكم.
+لا أفهم. تكلم ببطء من فضلك.
+اكتب هنا من فضلك.
+هل يتكلم أحد البرتغالية؟
+هل يمكنني استخدام هاتف؟
+أنا من البرازيل. من فضلكم اتصلوا بسفارة البرازيل.
 # he Hebraico
 הצילו!
 דרושה לי עזרה.
 תזמינו אמבולנס.
 תתקשרו למשטרה.
 שריפה! תתקשרו לכבאות.
+זהירות! זה מסוכן.
+צריך לצאת מכאן עכשיו.
+המים עולים.
 דרוש לי רופא.
 איפה בית החולים הקרוב ביותר?
+איפה יש בית מרקחת?
 כואב לי כאן.
 קשה לי לנשום.
+יש לי דימום.
+נחש הכיש אותי.
+יש לי חום.
 יש לי אלרגיה קשה.
+יש לי סוכרת.
+יש לי בעיה בלב.
 דרושה לי התרופה שלי.
-מישהו איבד את ההכרה.
-יש כאן פצוע.
 אני בהיריון.
+התינוק נולד עכשיו.
+הילד שלי חולה.
+באתי לעזור.
+לא אפגע בכם.
+מה השם שלך?
+איפה כואב?
+אתם נושמים בלי קושי?
+אתם מסוגלים ללכת?
+יש אלרגיה לתרופה כלשהי?
+אתם לוקחים תרופות?
+יש פצועים?
+יש כאן פצוע.
+מישהו איבד את ההכרה.
+כמה אנשים נמצאים איתכם?
+לא לזוז.
+לנשום לאט.
+העזרה בדרך.
+בואו איתי.
+דרושים לי מי שתייה.
+אפשר לשתות את המים האלה?
+דרוש לי אוכל.
+דרוש לי חלב לתינוק.
+דרוש לי מחסה.
+איפה המקלט?
+דרושה לי שמיכה.
+דרושה לי טעינה לטלפון.
 הלכתי לאיבוד.
 הילד שלי נעלם.
-דרושים לי מי שתייה.
-דרוש לי אוכל.
-דרוש לי מחסה.
 האם המקום הזה בטוח?
-אפשר להשתמש בטלפון?
-השפה שלכם לא מוכרת לי.
-הגעתי מברזיל. בבקשה תתקשרו לשגרירות ברזיל.
+איזו דרך בטוחה?
+תראו לי במפה, בבקשה.
 כן.
 לא.
+בבקשה.
 תודה.
+השפה שלכם לא מוכרת לי.
+לא הבנתי. דברו לאט, בבקשה.
+תכתבו כאן, בבקשה.
+מישהו מדבר פורטוגזית?
+אפשר להשתמש בטלפון?
+הגעתי מברזיל. בבקשה תתקשרו לשגרירות ברזיל.
 # hi Híndi
 बचाओ!
 मुझे मदद चाहिए।
 एम्बुलेंस बुलाइए।
 पुलिस को बुलाइए।
 आग लगी है! दमकल को बुलाइए।
+सावधान! यहाँ ख़तरा है।
+हमें यहाँ से अभी निकलना होगा।
+पानी बढ़ रहा है।
 मुझे डॉक्टर चाहिए।
 सबसे नज़दीकी अस्पताल कहाँ है?
+दवा की दुकान कहाँ है?
 यहाँ दर्द है।
 मुझसे साँस नहीं ली जा रही है।
+मेरा खून बह रहा है।
+मुझे साँप ने काटा है।
+मुझे बुखार है।
 मुझे गंभीर एलर्जी है।
+मुझे मधुमेह है।
+मुझे दिल की बीमारी है।
 मुझे मेरी दवा चाहिए।
-कोई बेहोश है।
-कोई घायल है।
 मैं गर्भवती हूँ।
+बच्चा अभी पैदा होने वाला है।
+मेरा बच्चा बीमार है।
+मैं मदद करने के लिए यहाँ हूँ।
+आपको मुझसे कोई ख़तरा नहीं है।
+आपका नाम क्या है?
+कहाँ दर्द है?
+क्या आप ठीक से साँस ले पा रहे हैं?
+क्या आप चल सकते हैं?
+क्या आपको किसी दवा से एलर्जी है?
+क्या आप कोई दवा लेते हैं?
+क्या कोई घायल है?
+कोई घायल है।
+कोई बेहोश है।
+आपके साथ कितने लोग हैं?
+हिलिए मत।
+धीरे-धीरे साँस लीजिए।
+मदद आ रही है।
+मेरे साथ आइए।
+मुझे पीने का पानी चाहिए।
+क्या यह पानी पीने लायक है?
+मुझे खाना चाहिए।
+मुझे बच्चे के लिए दूध चाहिए।
+मुझे रहने की जगह चाहिए।
+राहत शिविर कहाँ है?
+मुझे कंबल चाहिए।
+मुझे फ़ोन चार्ज करना है।
 मुझे रास्ता नहीं मिल रहा है।
 मेरा बच्चा नहीं मिल रहा है।
-मुझे पीने का पानी चाहिए।
-मुझे खाना चाहिए।
-मुझे रहने की जगह चाहिए।
 क्या यह जगह सुरक्षित है?
-क्या मैं फ़ोन इस्तेमाल कर लूँ?
-मुझे आपकी भाषा नहीं आती।
-मैं ब्राज़ील से हूँ। कृपया ब्राज़ील के दूतावास को फ़ोन कीजिए।
+कौन-सा रास्ता सुरक्षित है?
+कृपया नक्शे पर दिखाइए।
 हाँ।
 नहीं।
+कृपया।
 धन्यवाद।
+मुझे आपकी भाषा नहीं आती।
+मुझे समझ नहीं आया। कृपया धीरे बोलिए।
+कृपया यहाँ लिखिए।
+क्या कोई पुर्तगाली बोलता है?
+क्या मैं फ़ोन इस्तेमाल कर लूँ?
+मैं ब्राज़ील से हूँ। कृपया ब्राज़ील के दूतावास को फ़ोन कीजिए।
 # bn Bengali
 বাঁচান!
 আমার সাহায্য দরকার।
 অ্যাম্বুলেন্স ডাকুন।
 পুলিশ ডাকুন।
 আগুন! দমকল ডাকুন।
+সাবধান! এটা বিপজ্জনক।
+আমাদের এখনই এখান থেকে বের হতে হবে।
+পানি বাড়ছে।
 আমার ডাক্তার দরকার।
 সবচেয়ে কাছের হাসপাতাল কোথায়?
+ওষুধের দোকান কোথায়?
 এখানে ব্যথা করছে।
 আমি শ্বাস নিতে পারছি না।
+আমার রক্ত পড়ছে।
+আমাকে সাপে কামড়েছে।
+আমার জ্বর হয়েছে।
 আমার গুরুতর অ্যালার্জি আছে।
+আমার ডায়াবেটিস আছে।
+আমার হার্টের সমস্যা আছে।
 আমার ওষুধ দরকার।
-একজন অজ্ঞান হয়ে গেছেন।
-একজন আহত হয়েছেন।
 আমি গর্ভবতী।
+বাচ্চা এখনই জন্ম নেবে।
+আমার বাচ্চা অসুস্থ।
+আমি সাহায্য করতে এসেছি।
+আমি আপনার কোনো ক্ষতি করব না।
+আপনার নাম কী?
+কোথায় ব্যথা?
+আপনি কি ঠিকমতো শ্বাস নিতে পারছেন?
+আপনি কি হাঁটতে পারবেন?
+কোনো ওষুধে কি আপনার অ্যালার্জি আছে?
+আপনি কি কোনো ওষুধ খান?
+কেউ কি আহত?
+একজন আহত হয়েছেন।
+একজন অজ্ঞান হয়ে গেছেন।
+আপনার সঙ্গে কতজন আছেন?
+নড়বেন না।
+ধীরে ধীরে শ্বাস নিন।
+সাহায্য আসছে।
+আমার সঙ্গে আসুন।
+আমার খাবার পানি দরকার।
+এই পানি কি খাওয়া যাবে?
+আমার খাবার দরকার।
+আমার বাচ্চার জন্য দুধ দরকার।
+আমার আশ্রয় দরকার।
+আশ্রয়কেন্দ্র কোথায়?
+আমার একটা কম্বল দরকার।
+আমার ফোন চার্জ দিতে হবে।
 আমি পথ হারিয়ে ফেলেছি।
 আমার বাচ্চাকে খুঁজে পাচ্ছি না।
-আমার খাবার পানি দরকার।
-আমার খাবার দরকার।
-আমার আশ্রয় দরকার।
 এই জায়গা কি নিরাপদ?
-আমি কি একটা ফোন ব্যবহার করতে পারি?
-আমি আপনার ভাষা জানি না।
-আমি ব্রাজিল থেকে এসেছি। দয়া করে ব্রাজিলের দূতাবাসে ফোন করুন।
+কোন রাস্তা নিরাপদ?
+দয়া করে মানচিত্রে দেখান।
 হ্যাঁ।
 না।
+দয়া করে।
 ধন্যবাদ।
+আমি আপনার ভাষা জানি না।
+আমি বুঝিনি। দয়া করে ধীরে বলুন।
+দয়া করে এখানে লিখুন।
+কেউ কি পর্তুগিজ বলেন?
+আমি কি একটা ফোন ব্যবহার করতে পারি?
+আমি ব্রাজিল থেকে এসেছি। দয়া করে ব্রাজিলের দূতাবাসে ফোন করুন।
 # zh Chinês
 救命！
 我需要帮助。
 请叫救护车。
 请报警。
 着火了！请叫消防队。
+小心！很危险。
+我们必须马上离开这里。
+水在上涨。
 我需要医生。
 最近的医院在哪里？
+哪里有药店？
 这里疼。
 我喘不过气来。
+我在流血。
+我被蛇咬了。
+我发烧了。
 我有严重过敏。
+我有糖尿病。
+我有心脏病。
 我需要我的药。
-有人昏迷了。
-有人受伤了。
 我怀孕了。
+孩子马上要出生了。
+我的孩子生病了。
+我是来帮忙的。
+我不会伤害你。
+你叫什么名字？
+哪里疼？
+你呼吸顺畅吗？
+你能走路吗？
+你对什么药过敏吗？
+你在吃什么药吗？
+有人受伤吗？
+有人受伤了。
+有人昏迷了。
+有多少人和你在一起？
+不要动。
+慢慢呼吸。
+救援正在路上。
+跟我来。
+我需要饮用水。
+这水可以喝吗？
+我需要食物。
+我需要给婴儿喝的奶。
+我需要避难的地方。
+避难所在哪里？
+我需要一条毯子。
+我需要给手机充电。
 我迷路了。
 我找不到我的孩子。
-我需要饮用水。
-我需要食物。
-我需要避难的地方。
 这个地方安全吗？
-我可以用一下电话吗？
-我不会说你们的语言。
-我来自巴西。请给巴西大使馆打电话。
+哪条路安全？
+请在地图上指给我看。
 是。
 不是。
+拜托了。
 谢谢。
+我不会说你们的语言。
+我听不懂。请说慢一点。
+请写在这里。
+有人会说葡萄牙语吗？
+我可以用一下电话吗？
+我来自巴西。请给巴西大使馆打电话。
 # ja Japonês
 助けて！
 助けが必要です。
 救急車を呼んでください。
 警察を呼んでください。
 火事です！消防車を呼んでください。
+気をつけて！危険です。
+今すぐここを出なければなりません。
+水が上がってきています。
 お医者さんが必要です。
 一番近い病院はどこですか？
+薬局はどこにありますか？
 ここが痛いです。
 息ができません。
+血が出ています。
+ヘビにかまれました。
+熱があります。
 重いアレルギーがあります。
+糖尿病があります。
+心臓の病気があります。
 私の薬が必要です。
-意識のない人がいます。
-けが人がいます。
 妊娠しています。
+赤ちゃんが今生まれそうです。
+私の子どもが病気です。
+助けに来ました。
+あなたを傷つけません。
+お名前は何ですか？
+どこが痛いですか？
+普通に息ができますか？
+歩けますか？
+薬のアレルギーはありますか？
+何か薬を飲んでいますか？
+けがをした人はいますか？
+けが人がいます。
+意識のない人がいます。
+何人と一緒にいますか？
+動かないでください。
+ゆっくり息をしてください。
+助けが向かっています。
+一緒に来てください。
+飲み水が必要です。
+この水は飲めますか？
+食べ物が必要です。
+赤ちゃんのミルクが必要です。
+避難する場所が必要です。
+避難所はどこですか？
+毛布が必要です。
+携帯電話を充電したいです。
 道に迷いました。
 子どもが見つかりません。
-飲み水が必要です。
-食べ物が必要です。
-避難する場所が必要です。
 ここは安全ですか？
-電話を使ってもいいですか？
-あなたの言葉が話せません。
-ブラジルから来ました。ブラジル大使館に電話してください。
+どの道が安全ですか？
+地図で教えてください。
 はい。
 いいえ。
+お願いします。
 ありがとうございます。
+あなたの言葉が話せません。
+わかりません。ゆっくり話してください。
+ここに書いてください。
+ポルトガル語を話せる人はいますか？
+電話を使ってもいいですか？
+ブラジルから来ました。ブラジル大使館に電話してください。
 # ko Coreano
 도와주세요!
 도움이 필요합니다.
 구급차를 불러 주세요.
 경찰을 불러 주세요.
 불이야! 소방서에 전화해 주세요.
+조심하세요! 위험해요.
+지금 여기서 나가야 해요.
+물이 차오르고 있어요.
 의사가 필요합니다.
 가장 가까운 병원이 어디예요?
+약국이 어디에 있어요?
 여기가 아파요.
 숨을 쉴 수가 없어요.
+피가 나요.
+뱀에 물렸어요.
+열이 나요.
 심한 알레르기가 있어요.
+당뇨병이 있어요.
+심장병이 있어요.
 제 약이 필요합니다.
-의식을 잃은 사람이 있어요.
-다친 사람이 있어요.
 임신 중이에요.
+아기가 지금 나오려고 해요.
+제 아이가 아파요.
+도와드리러 왔어요.
+해치지 않을게요.
+이름이 뭐예요?
+어디가 아프세요?
+숨쉬기 괜찮으세요?
+걸을 수 있으세요?
+약 알레르기가 있으세요?
+드시는 약이 있으세요?
+다친 사람이 있나요?
+다친 사람이 있어요.
+의식을 잃은 사람이 있어요.
+몇 명이 함께 있어요?
+움직이지 마세요.
+천천히 숨 쉬세요.
+구조대가 오고 있어요.
+저와 함께 가요.
+마실 물이 필요합니다.
+이 물을 마셔도 되나요?
+음식이 필요합니다.
+아기에게 먹일 우유가 필요합니다.
+대피할 곳이 필요합니다.
+대피소가 어디예요?
+담요가 필요합니다.
+휴대폰을 충전해야 해요.
 길을 잃었어요.
 제 아이를 못 찾겠어요.
-마실 물이 필요합니다.
-음식이 필요합니다.
-대피할 곳이 필요합니다.
 여기는 안전한가요?
-전화를 써도 될까요?
-저는 한국어를 못해요.
-저는 브라질에서 왔습니다. 브라질 대사관에 전화해 주세요.
+어느 길이 안전해요?
+지도에서 보여 주세요.
 네.
 아니요.
+부탁합니다.
 감사합니다.
+저는 한국어를 못해요.
+이해하지 못했어요. 천천히 말씀해 주세요.
+여기에 써 주세요.
+포르투갈어 하는 분 있나요?
+전화를 써도 될까요?
+저는 브라질에서 왔습니다. 브라질 대사관에 전화해 주세요.
 # vi Vietnamita
 Cứu tôi với!
 Tôi cần giúp đỡ.
 Xin gọi xe cấp cứu.
 Xin gọi công an.
 Cháy! Xin gọi cứu hỏa.
+Cẩn thận! Nguy hiểm.
+Chúng ta phải rời khỏi đây ngay.
+Nước đang dâng lên.
 Tôi cần bác sĩ.
 Bệnh viện gần nhất ở đâu?
+Ở đâu có nhà thuốc?
 Tôi đau ở đây.
 Tôi không thở được.
+Tôi đang chảy máu.
+Tôi bị rắn cắn.
+Tôi bị sốt.
 Tôi bị dị ứng nặng.
+Tôi bị tiểu đường.
+Tôi bị bệnh tim.
 Tôi cần thuốc của tôi.
-Có người bất tỉnh.
-Có người bị thương.
 Tôi đang mang thai.
+Em bé sắp chào đời ngay bây giờ.
+Con tôi bị ốm.
+Tôi đến để giúp.
+Tôi sẽ không làm hại bạn.
+Bạn tên là gì?
+Đau ở đâu?
+Bạn có thở được bình thường không?
+Bạn có đi bộ được không?
+Bạn có dị ứng với thuốc nào không?
+Bạn có đang uống thuốc gì không?
+Có ai bị thương không?
+Có người bị thương.
+Có người bất tỉnh.
+Có bao nhiêu người đi cùng bạn?
+Đừng cử động.
+Hãy thở chậm.
+Cứu hộ đang đến.
+Hãy đi với tôi.
+Tôi cần nước uống.
+Nước này có uống được không?
+Tôi cần thức ăn.
+Tôi cần sữa cho em bé.
+Tôi cần chỗ trú.
+Nơi trú ẩn ở đâu?
+Tôi cần một cái chăn.
+Tôi cần sạc điện thoại.
 Tôi bị lạc đường.
 Tôi không tìm thấy con tôi.
-Tôi cần nước uống.
-Tôi cần thức ăn.
-Tôi cần chỗ trú.
 Nơi này có an toàn không?
-Tôi có thể dùng điện thoại không?
-Tôi không nói được tiếng Việt.
-Tôi đến từ Brazil. Xin gọi cho đại sứ quán Brazil.
+Đường nào an toàn?
+Xin chỉ cho tôi trên bản đồ.
 Vâng.
 Không.
+Làm ơn.
 Cảm ơn.
+Tôi không nói được tiếng Việt.
+Tôi không hiểu. Xin nói chậm.
+Xin viết vào đây.
+Có ai nói tiếng Bồ Đào Nha không?
+Tôi có thể dùng điện thoại không?
+Tôi đến từ Brazil. Xin gọi cho đại sứ quán Brazil.
 # id Indonésio
 Tolong!
 Saya butuh bantuan.
 Tolong panggil ambulans.
 Tolong panggil polisi.
 Kebakaran! Tolong panggil pemadam kebakaran.
+Awas! Berbahaya.
+Kita harus pergi dari sini sekarang.
+Airnya naik.
 Saya butuh dokter.
 Di mana rumah sakit terdekat?
+Di mana ada apotek?
 Sakit di sini.
 Saya tidak bisa bernapas.
+Saya berdarah.
+Saya digigit ular.
+Saya demam.
 Saya punya alergi berat.
+Saya menderita diabetes.
+Saya punya penyakit jantung.
 Saya butuh obat saya.
-Ada orang pingsan.
-Ada orang terluka.
 Saya sedang hamil.
+Bayinya akan lahir sekarang.
+Anak saya sakit.
+Saya datang untuk membantu.
+Saya tidak akan menyakiti Anda.
+Siapa nama Anda?
+Di mana yang sakit?
+Apakah Anda bisa bernapas dengan baik?
+Apakah Anda bisa berjalan?
+Apakah Anda alergi terhadap obat tertentu?
+Apakah Anda sedang minum obat?
+Apakah ada yang terluka?
+Ada orang terluka.
+Ada orang pingsan.
+Ada berapa orang bersama Anda?
+Jangan bergerak.
+Bernapaslah pelan-pelan.
+Bantuan sedang datang.
+Ikut saya.
+Saya butuh air minum.
+Apakah air ini aman diminum?
+Saya butuh makanan.
+Saya butuh susu untuk bayi.
+Saya butuh tempat berlindung.
+Di mana tempat pengungsian?
+Saya butuh selimut.
+Saya perlu mengisi baterai ponsel.
 Saya tersesat.
 Saya tidak menemukan anak saya.
-Saya butuh air minum.
-Saya butuh makanan.
-Saya butuh tempat berlindung.
 Apakah tempat ini aman?
-Boleh saya memakai telepon?
-Saya tidak bisa bahasa Anda.
-Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
+Jalan mana yang aman?
+Tolong tunjukkan di peta.
 Ya.
 Tidak.
+Tolong bantu saya.
 Terima kasih.
+Saya tidak bisa bahasa Anda.
+Saya tidak mengerti. Tolong bicara pelan-pelan.
+Tolong tulis di sini.
+Apakah ada yang bisa bahasa Portugis?
+Boleh saya memakai telepon?
+Saya dari Brasil. Tolong telepon Kedutaan Besar Brasil.
 # th Tailandês
 ช่วยด้วย!
 ฉันต้องการความช่วยเหลือ
 ช่วยเรียกรถพยาบาล
 ช่วยเรียกตำรวจ
 ไฟไหม้! ช่วยเรียกดับเพลิง
+ระวัง! อันตราย
+เราต้องออกจากที่นี่เดี๋ยวนี้
+น้ำกำลังขึ้น
 ฉันต้องการหมอ
 โรงพยาบาลที่ใกล้ที่สุดอยู่ที่ไหน
+ร้านขายยาอยู่ที่ไหน
 เจ็บตรงนี้
 ฉันหายใจไม่ออก
+ฉันมีเลือดออก
+ฉันถูกงูกัด
+ฉันมีไข้
 ฉันแพ้อย่างรุนแรง
+ฉันเป็นเบาหวาน
+ฉันเป็นโรคหัวใจ
 ฉันต้องการยาของฉัน
-มีคนหมดสติ
-มีคนบาดเจ็บ
 ฉันตั้งครรภ์
+เด็กกำลังจะคลอดแล้ว
+ลูกของฉันป่วย
+ฉันมาช่วย
+ฉันจะไม่ทำร้ายคุณ
+คุณชื่ออะไร
+เจ็บตรงไหน
+คุณหายใจสะดวกไหม
+คุณเดินได้ไหม
+คุณแพ้ยาอะไรไหม
+คุณกินยาอะไรอยู่ไหม
+มีใครบาดเจ็บไหม
+มีคนบาดเจ็บ
+มีคนหมดสติ
+มีคนอยู่กับคุณกี่คน
+อย่าขยับ
+หายใจช้าๆ
+ความช่วยเหลือกำลังมา
+มากับฉัน
+ฉันต้องการน้ำดื่ม
+น้ำนี้ดื่มได้ไหม
+ฉันต้องการอาหาร
+ฉันต้องการนมสำหรับทารก
+ฉันต้องการที่พักพิง
+ที่หลบภัยอยู่ที่ไหน
+ฉันต้องการผ้าห่ม
+ฉันต้องชาร์จโทรศัพท์
 ฉันหลงทาง
 ฉันหาลูกไม่เจอ
-ฉันต้องการน้ำดื่ม
-ฉันต้องการอาหาร
-ฉันต้องการที่พักพิง
 ที่นี่ปลอดภัยไหม
-ขอใช้โทรศัพท์ได้ไหม
-ฉันพูดภาษาไทยไม่ได้
-ฉันมาจากบราซิล กรุณาโทรหาสถานทูตบราซิล
+ทางไหนปลอดภัย
+ช่วยชี้ในแผนที่ให้หน่อย
 ใช่
 ไม่ใช่
+ได้โปรด
 ขอบคุณ
+ฉันพูดภาษาไทยไม่ได้
+ฉันไม่เข้าใจ กรุณาพูดช้าๆ
+กรุณาเขียนตรงนี้
+มีใครพูดภาษาโปรตุเกสได้ไหม
+ขอใช้โทรศัพท์ได้ไหม
+ฉันมาจากบราซิล กรุณาโทรหาสถานทูตบราซิล
 # ht Crioulo haitiano
 Anmwe!
 Mwen bezwen èd.
 Rele yon anbilans.
 Rele lapolis.
 Dife! Rele ponpye.
+Atansyon! Li danjere.
+Nou dwe kite isit la kounye a.
+Dlo a ap monte.
 Mwen bezwen yon doktè.
 Ki kote lopital ki pi pre a ye?
+Ki kote ki gen yon famasi?
 Li fè m mal la a.
 Mwen pa ka respire.
+M ap senyen.
+Yon koulèv mode m.
+Mwen gen lafyèv.
 Mwen gen yon alèji grav.
+Mwen gen dyabèt.
+Mwen gen pwoblèm kè.
 Mwen bezwen medikaman mwen.
-Gen yon moun ki san konesans.
-Gen yon moun ki blese.
 Mwen ansent.
+Ti bebe a ap fèt kounye a.
+Pitit mwen malad.
+Mwen vin ede.
+Mwen p ap fè ou mal.
+Kijan ou rele?
+Ki kote l ap fè ou mal?
+Èske ou ka respire byen?
+Èske ou ka mache?
+Èske ou fè alèji ak yon medikaman?
+Èske ou pran yon medikaman?
+Èske gen moun ki blese?
+Gen yon moun ki blese.
+Gen yon moun ki san konesans.
+Konbyen moun ki avèk ou?
+Pa bouje.
+Respire dousman.
+Èd la ap vini.
+Vini avè m.
+Mwen bezwen dlo pou m bwè.
+Èske dlo sa a bon pou bwè?
+Mwen bezwen manje.
+Mwen bezwen lèt pou yon ti bebe.
+Mwen bezwen yon abri.
+Ki kote abri a ye?
+Mwen bezwen yon kouvèti.
+Mwen bezwen chaje telefòn mwen.
 Mwen pèdi.
 Mwen pa jwenn pitit mwen.
-Mwen bezwen dlo pou m bwè.
-Mwen bezwen manje.
-Mwen bezwen yon abri.
 Èske kote sa a an sekirite?
-Èske mwen ka sèvi ak yon telefòn?
-Mwen pa pale lang ou.
-Mwen soti nan peyi Brezil. Tanpri rele anbasad Brezil la.
+Ki chemen ki an sekirite?
+Montre m sou kat la, tanpri.
 Wi.
 Non.
+Tanpri.
 Mèsi.
+Mwen pa pale lang ou.
+Mwen pa konprann. Pale dousman, tanpri.
+Ekri l isit la, tanpri.
+Èske gen yon moun ki pale pòtigè?
+Èske mwen ka sèvi ak yon telefòn?
+Mwen soti nan peyi Brezil. Tanpri rele anbasad Brezil la.

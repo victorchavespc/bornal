@@ -18,19 +18,31 @@ data class PaisDeViagem(
     }
 }
 
-/** As mesmas frases, na mesma ordem, em um idioma. */
-data class Idioma(val codigo: String, val nome: String, val frases: List<String>) {
+/** As frases de um assunto, pela posição delas. */
+data class AssuntoDeFrases(val nome: String, val frases: IntRange)
+
+/** As mesmas frases, na mesma ordem, em um idioma. Só o português diz os [assuntos]: valem para todos. */
+data class Idioma(val codigo: String, val nome: String, val frases: List<String>, val assuntos: List<AssuntoDeFrases> = emptyList()) {
     companion object {
         const val PORTUGUES = "pt"
 
-        /** Cada idioma começa por `# código Nome`; depois, uma frase por linha. */
+        /** Cada idioma começa por `# código Nome`; depois, uma frase por linha. No português, `## Assunto` abre cada parte. */
         fun ler(texto: String): List<Idioma> {
             val idiomas = mutableListOf<Idioma>()
+            fun mudar(como: (Idioma) -> Idioma) { idiomas[idiomas.lastIndex] = como(idiomas.last()) }
             texto.lines().filter(String::isNotBlank).forEach { linha ->
-                if (linha.startsWith("# ")) {
-                    val (codigo, nome) = linha.removePrefix("# ").split(" ", limit = 2)
-                    idiomas += Idioma(codigo, nome, emptyList())
-                } else idiomas[idiomas.lastIndex] = idiomas.last().let { it.copy(frases = it.frases + linha) }
+                when {
+                    linha.startsWith("# ") -> {
+                        val (codigo, nome) = linha.removePrefix("# ").split(" ", limit = 2)
+                        idiomas += Idioma(codigo, nome, emptyList())
+                    }
+                    linha.startsWith("## ") -> mudar { it.copy(assuntos = it.assuntos + AssuntoDeFrases(linha.removePrefix("## "), it.frases.size until it.frases.size)) }
+                    else -> mudar { idioma ->
+                        val aberto = idioma.assuntos.lastOrNull()
+                        val assuntos = if (aberto == null) emptyList() else idioma.assuntos.dropLast(1) + aberto.copy(frases = aberto.frases.first..idioma.frases.size)
+                        idioma.copy(frases = idioma.frases + linha, assuntos = assuntos)
+                    }
+                }
             }
             require(idiomas.map { it.frases.size }.distinct().size == 1) { "Há idioma com frase faltando" }
             return idiomas

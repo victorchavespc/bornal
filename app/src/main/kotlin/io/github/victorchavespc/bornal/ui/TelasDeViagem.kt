@@ -24,11 +24,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Idioma
@@ -51,25 +55,39 @@ fun TelaFrases(idiomas: List<Idioma>, escolhido: String, aoVoltar: () -> Unit, a
     val portugues = idiomas.first { it.codigo == Idioma.PORTUGUES }
     val idioma = idiomas.firstOrNull { it.codigo == escolhido } ?: idiomas[1]
     var aberto by remember { mutableStateOf(false) }
-    var semVoz by remember(idioma) { mutableStateOf(false) }
-    val pares = portugues.frases.zip(idioma.frases)
+    // A frase em que o celular não tinha voz: o aviso sai nela, e não no alto da lista, onde ninguém veria.
+    var semVoz by remember(idioma) { mutableStateOf<Int?>(null) }
+    // Nulo mostra todas, cada assunto com seu título.
+    var assunto by rememberSaveable { mutableStateOf<String?>(null) }
     TelaLista(stringResource(R.string.frases_titulo), aoVoltar) {
         item { NaLargura { Box {
             BotaoContorno(stringResource(R.string.frases_idioma, idioma.nome), icone = R.drawable.ic_mundo) { aberto = true }
             DropdownMenu(aberto, { aberto = false }, shape = MaterialTheme.shapes.medium) { (idiomas - portugues).sortedBy { it.nome.semAcento() }.forEach { DropdownMenuItem({ Text(it.nome) }, { aoEscolher(it.codigo); aberto = false }) } }
         } } }
-        if (semVoz) item { NaLargura { Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.frases_sem_voz, idioma.nome)) } } }
-        items(pares) { (nossa, deles) ->
-            NaLargura { Surface({ aoMostrar(idioma, deles) }, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
-                Column(Modifier.padding(start = 18.dp, top = 14.dp, end = 10.dp, bottom = 4.dp)) {
-                    Text(nossa, Modifier.padding(end = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(deles, Modifier.fillMaxWidth().padding(top = 2.dp, end = 8.dp), style = MaterialTheme.typography.titleLarge.deQualquerLado(idioma.codigo))
-                    PeDoCartao {
-                        BotaoLeve(stringResource(R.string.frases_falar), icone = R.drawable.ic_voz) { semVoz = !aoFalar(idioma, deles) }
-                        BotaoLeve(stringResource(R.string.frases_mostrar), icone = R.drawable.ic_letra) { aoMostrar(idioma, deles) }
-                    }
+        item {
+            NaLargura {
+                FichasQueCorrem {
+                    Ficha(stringResource(R.string.frases_todas), assunto == null) { assunto = null }
+                    portugues.assuntos.forEach { a -> Ficha(a.nome, assunto == a.nome) { assunto = a.nome } }
                 }
-            } }
+            }
+        }
+        portugues.assuntos.filter { assunto == null || it.nome == assunto }.forEach { parte ->
+            if (assunto == null) item(contentType = "assunto") { NaLargura { Parte(parte.nome) } }
+            items(parte.frases.toList(), contentType = { "frase" }) { i ->
+                val nossa = portugues.frases[i]; val deles = idioma.frases[i]
+                NaLargura { Surface({ aoMostrar(idioma, deles) }, Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
+                    Column(Modifier.padding(start = 18.dp, top = 14.dp, end = 10.dp, bottom = 4.dp)) {
+                        Text(nossa, Modifier.padding(end = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(deles, Modifier.fillMaxWidth().padding(top = 2.dp, end = 8.dp), style = MaterialTheme.typography.titleLarge.deQualquerLado(idioma.codigo))
+                        if (semVoz == i) Text(stringResource(R.string.frases_sem_voz, idioma.nome), Modifier.padding(top = 8.dp, end = 8.dp).semantics { liveRegion = LiveRegionMode.Polite }, color = MaterialTheme.colorScheme.error)
+                        PeDoCartao {
+                            BotaoLeve(stringResource(R.string.frases_falar), icone = R.drawable.ic_voz) { semVoz = if (aoFalar(idioma, deles)) null else i }
+                            BotaoLeve(stringResource(R.string.frases_mostrar), icone = R.drawable.ic_letra) { aoMostrar(idioma, deles) }
+                        }
+                    }
+                } }
+            }
         }
         item { NaLargura { Miudo(stringResource(R.string.frases_podem_errar)) } }
     }
@@ -91,6 +109,8 @@ fun UsarFrases(aoVoltar: () -> Unit) {
     val idiomas = lerDosAssets("frases.txt", Idioma::ler) ?: return
     var escolhido by remember { mutableStateOf(servicos.ajustes.idiomaDasFrases ?: "es") }
     var grande by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Quem mostrou uma frase volta ao mesmo assunto e ao mesmo ponto da lista.
+    val lista = rememberSaveableStateHolder()
     LaunchedEffect(Unit) { servicos.fala.preparar() }
     fun falar(idioma: Idioma, texto: String) = servicos.fala.falarEm(Locale.forLanguageTag(idioma.codigo), texto)
     val qual = grande
@@ -100,10 +120,12 @@ fun UsarFrases(aoVoltar: () -> Unit) {
         BackHandler { grande = null }
         TelaAcesa()
         TelaFraseGrande(idiomas.first { it.codigo == Idioma.PORTUGUES }.frases[qual], idioma.frases[qual], idioma.codigo, if (semVoz) stringResource(R.string.frases_sem_voz, idioma.nome) else null, { grande = null }) { semVoz = !falar(idioma, idioma.frases[qual]) }
-    } else TelaFrases(
-        idiomas, escolhido, aoVoltar, aoEscolher = { escolhido = it; servicos.ajustes.idiomaDasFrases = it },
-        aoFalar = ::falar, aoMostrar = { la, texto -> grande = la.frases.indexOf(texto) },
-    )
+    } else lista.SaveableStateProvider("lista") {
+        TelaFrases(
+            idiomas, escolhido, aoVoltar, aoEscolher = { escolhido = it; servicos.ajustes.idiomaDasFrases = it },
+            aoFalar = ::falar, aoMostrar = { la, texto -> grande = la.frases.indexOf(texto) },
+        )
+    }
 }
 
 @Composable

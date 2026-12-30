@@ -1,6 +1,6 @@
-O Bornal agora funciona do Android 10 em diante, em celular de 64 bits. Antes, só do 15 em diante.
-Celular antigo da família também entra: passe o app pelo Farol ou em Passar adiante, sem internet.
-Em celular de tela pequena, a orientação da RCP, o ritmo e os botões do mapa aparecem inteiros, sem rolar.
-No Android 10 e no 11, cada versão nova pede um toque para confirmar. Do 12 em diante, ela continua entrando sozinha.
-O que o Android antigo não tem some da tela, e o resto segue igual: a procura dentro de PDF é só do 15 em diante, e o comando de voz no SOCORRO, do 12 em diante.
-No passo a passo da RCP, o botão do ritmo agora vem antes da gravura.
+Os guias estão bem mais completos, em todos os temas: tabelas com a medida certa, o porquê de cada passo e atalho para a ferramenta que ajuda ali. Há um guia novo, de código Morse.
+Mapa: escolha de onde sair, inverta a ida e a volta e leia as curvas por escrito, para copiar em papel ou enviar.
+Tablet e celular dobrável: as abas vão para a lateral, a tela se divide em duas e a lista fica ao lado do guia.
+Riscos e responsabilidade foram reescritos, mais diretos, e cada item traz o lembrete dele. O app pede o seu aceite de novo.
+A voz Companheira é a mesma, com as gravações que você já tinha. Só as frases novas dos guias foram gravadas, e o pacote pede um download.
+A foto do perfil no X foi atualizada no cartão "Feito por".

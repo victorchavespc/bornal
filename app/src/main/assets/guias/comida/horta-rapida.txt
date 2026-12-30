@@ -1,12 +1,14 @@
 titulo: Horta rápida
-resumo: Rúcula em 25 a 30 dias, rabanete em 30 a 35. Dá em vaso, balde ou garrafa PET.
-palavras: plantar, semente, rúcula, rabanete, coentro, alface, vaso, garrafa PET
+resumo: Broto em 3 a 7 dias, sem terra. Rúcula em 25 a 30, em vaso, balde ou garrafa PET.
+palavras: broto, moyashi, plantar, semente, rúcula, rabanete, coentro, alface, vaso, garrafa PET
 veja: plantar-para-viver plantas-do-quintal guardar-sementes
 consulta: 2026-12-30
-fonte: Embrapa, Horta em pequenos espaços | https://www.embrapa.br/busca-de-publicacoes/-/publicacao/busca/horta%20em%20pequenos%20espacos
+fonte: Embrapa, Produção de brotos (Comunicado Técnico 90) | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1042888/1/comunicadotecnico90OL.brotos.pdf
+fonte: Embrapa, Horta em pequenos espaços | https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/927690/1/HORTA-EM-PEQUENOS-ESPACOS-4-IMP-2017.pdf
 ---
 # Do plantio à colheita
 | Planta | Até colher |
+| Broto de feijão ou de soja | 3 a 7 dias, dentro de casa |
 | Rúcula | 25 a 30 dias, o ano todo |
 | Rabanete | 30 a 35 dias |
 | Coentro | 50 a 70 dias |
@@ -15,7 +17,15 @@ fonte: Embrapa, Horta em pequenos espaços | https://www.embrapa.br/busca-de-pub
 | Abobrinha | 60 a 90 dias |
 | Couve | 70 a 90 dias, e depois dá por meses |
 | Quiabo | 90 a 100 dias |
-# Faça assim
+# Broto: o mais rápido, sem terra e sem sol
+1. Use grão de comer: feijão-moyashi, lentilha ou soja miúda. Semente tratada para plantar, nunca.
+2. Lave por 4 minutos em 900 ml de água com 100 ml de água sanitária. Enxágue bem.
+3. Deixe de molho em água limpa por 4 horas.
+4. Espalhe numa peneira ou vasilha furada, tampada, no escuro.
+5. Molhe com água tratada e deixe escorrer, a cada 4 horas.
+6. Colha em 3 a 7 dias. Escalde em água fervente antes de comer.
++ Um quilo de grão rende de 2,5 quilos de broto, na soja, a 12, no moyashi. E ganha vitamina C.
+# Faça assim na terra
 1. Escolha lugar com sol e perto da água.
 2. Use vaso, balde, caixa ou garrafa PET com furos embaixo.
 3. Ponha no fundo uma camada de pedrinhas. Complete com terra misturada a esterco curtido ou composto.

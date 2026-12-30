@@ -6,6 +6,7 @@ ligar: 199
 ferramenta: plano hospital
 consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Evacuação | https://www.ready.gov/evacuation
+fonte: Ready.gov (Defesa Civil dos EUA), Abrigos | https://www.ready.gov/shelter
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 ---
 # Se tem 5 minutos
@@ -18,7 +19,8 @@ fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://
 # Se tem 1 hora
 - Avise o contato de fora da cidade para onde vai e por qual caminho.
 - Suba para o alto o que puder perder. Ajude o vizinho que precisa.
-- Deixe bilhete na porta com data e destino.
+- Deixe bilhete na porta com data, quem saiu e destino.
+- Bata no vizinho que não tem carro. Saiam num carro só por família: a estrada anda e ninguém se perde.
 # No caminho
 - Siga a rota da Defesa Civil. Atalho pode estar fechado.
 - De carro: tanque acima da metade sempre. Leve quem não tem carro e não pare em viaduto nem perto de fio.
@@ -27,7 +29,14 @@ fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://
 # Para onde
 - Casa de parente fora da área, primeiro. Depois, abrigo da prefeitura: ligue 199.
 # No abrigo
+- Leve remédio, sabão, álcool em gel e roupa de cama: o abrigo costuma ter comida, mas não o seu remédio.
 - Registre o nome de todos. Mantenha criança sempre à vista.
 - Lave as mãos, use máscara se houver doentes e guarde documento no corpo.
 # Voltar
-- Só quando liberarem. Entre de dia e procure rachadura, gás, fio e bicho.
+- Só quando liberarem. Leve água e comida, encha o tanque e avise que está indo.
+- Entre de dia e procure rachadura, gás, fio e bicho.
+# Combine hoje
+1. Dois destinos, em direções diferentes: se um caminho fecha, sobra o outro.
+2. Onde aceitam animais: muitos abrigos não aceitam. Pergunte à Defesa Civil.
+3. Quem não tem carro: com quem vai, e de onde sai.
+4. Onde fica a mochila e quem a leva.

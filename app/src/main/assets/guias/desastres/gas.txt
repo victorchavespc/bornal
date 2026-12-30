@@ -1,5 +1,6 @@
 titulo: Vazamento de gás
 resumo: Não acenda nem apague luz. Abra tudo, feche o registro, saia e ligue 193.
+veja: incendio-em-casa queimadura cozinhar-sem-energia
 palavras: botijão, cheiro de gás, GLP, mangueira, explosão, fogão, cozinha
 ligar: 193
 consulta: 2026-12-30
@@ -16,11 +17,18 @@ fonte: Corpo de Bombeiros da Bahia, Segurança em casa | https://www.ba.gov.br/b
 # Se o gás estiver pegando fogo
 1. Afaste as pessoas e ligue 193.
 2. Feche o registro só se der para fazer sem se queimar.
-3. Não deite o botijão.
+3. Desligue a luz pela chave geral, se ela fica do lado de fora.
+4. Fogo ainda pequeno: use extintor tipo B. Cresceu, saia.
+- Não deite o botijão.
 # Depois
 - Só volte quando não houver cheiro e a peça for trocada.
 # Para achar vazamento
-- Passe espuma de detergente na válvula e na mangueira: bolha é vazamento. Nunca use fósforo.
+- Faça espuma de detergente numa esponja e passe na válvula e na mangueira. Bolha é vazamento. Nunca use fósforo.
+- O gás de botijão é mais pesado que o ar: junta no chão, no ralo e no porão, longe do nariz.
+- Achou bolha: feche o registro, abra tudo e peça a troca à firma que vendeu.
 # Antes que aconteça
 - Botijão em pé, do lado de fora ou em lugar ventilado, longe de ralo e tomada.
-- Mangueira e regulador com selo do Inmetro e dentro da validade. Feche o registro ao viajar.
+- Nunca em armário, vão de escada ou porão, nem no sol e na chuva. Não guarde botijão de reserva dentro de casa.
+- Mangueira e regulador com selo do Inmetro e dentro da validade. A mangueira não passa atrás do forno: esquenta e rompe.
+- Na compra: revenda autorizada, lacre inteiro, sem ferrugem nem amassado. Depois de instalar, faça o teste da espuma.
+- Feche o registro ao viajar. Deixe pano e cortina longe do fogão.

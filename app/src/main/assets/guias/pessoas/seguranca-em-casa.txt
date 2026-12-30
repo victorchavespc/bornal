@@ -3,22 +3,28 @@ resumo: Ver e ser visto afasta ladrão. Porta firme, luz fora, mato baixo e vizi
 palavras: ladrão, assalto, furto, porta, fechadura, invasão, saque
 veja: vigia-e-defesa nao-chamar-atencao
 ligar: 190
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.pr.gov.br/sites/conseg/arquivos_restritos/files/migrados/File/CARTILHA_SEGURANCA_RESIDENCIAL.pdf
 fonte: Polícia Militar de São Paulo, Segurança em casa | https://www.policiamilitar.sp.gov.br/unidades/ccomsoc/pvs/uploads/pdfs/residencia.pdf
 fonte: Brigada Militar do Rio Grande do Sul, Segurança pessoal | https://bm.rs.gov.br/upload/arquivos/202212/28171137-cartilha-de-seguranca-15-bpm-14-12-20.pdf
 ---
 # Prepare
-1. Porta de fora firme, com boa fechadura e olho mágico.
+1. Porta de fora maciça, sem fresta, com boa fechadura, uma tranca a mais e olho mágico.
++ Bata na porta: som oco é madeira fraca. Correntinha não segura ninguém.
 2. Trava nas janelas, também no andar de cima.
 3. Luz na frente e nos fundos.
 4. Corte arbusto que esconde gente. Não deixe escada no quintal.
 5. Combine com vizinhos: um olha pelo outro.
 # No dia a dia
+- Portão e porta trancados também de dia. Muito ladrão só entra porque estava aberto.
 - Veja quem é antes de abrir. Peça o crachá e ligue para a empresa.
+- Não abra para entrega ou serviço que ninguém pediu.
+- Não guarde muito dinheiro nem conte onde está o cofre.
+- Faça a casa parecer ocupada mesmo quando está vazia.
 - Não conte na internet que viajou nem o que tem em casa.
 - Perdeu a chave: troque o segredo.
 # Chegando em casa
+- Venha com a chave na mão e olhe a rua, o portão e o quintal antes de entrar.
 - Alguém estranho por perto: não pare, dê a volta e ligue 190.
 - Porta arrombada: não entre. Ligue 190 de fora.
 # Se entrarem

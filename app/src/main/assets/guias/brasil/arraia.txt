@@ -1,0 +1,35 @@
+titulo: Arraia, bagre e peixe de ferrão
+resumo: Saia da água, lave e ponha em água quente suportável. Depois, médico: pode haver ferrão lá dentro.
+palavras: arraia, raia, ferrada, ferroada, bagre, mandi, niquim, peixe-escorpião, espinho, ferrão, rio, pescador
+veja: ferida corrente-de-retorno pesca
+ligar: 192
+consulta: 2026-12-30
+fonte: Instituto Butantan e Unesp, Peixes venenosos (revista da Fapesp) | https://revistapesquisa.fapesp.br/butantan-testa-soro-contra-peixes-venenosos/
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Arraia | https://medlineplus.gov/ency/article/002853.htm
+fonte: Centro de Intoxicações de Nova Gales do Sul (Austrália), Peixes venenosos | https://www.poisonsinfo.nsw.gov.au/bites-and-stings/venomous-fish
+---
+# Faça agora
+1. Saia da água.
+2. Se sangra, aperte com pano limpo.
+3. Lave com água limpa para tirar areia e pedaço solto de espinho.
+4. Ponha a parte ferida em água quente que dê para aguentar, de 40 a 45 graus, por 30 a 90 minutos.
++ O calor alivia a dor. Teste a água no braço ou na perna que não foi ferida. Troque quando esfriar.
+5. Lave com água e sabão e cubra com pano limpo.
+6. Vá ao serviço de saúde no mesmo dia, mesmo que a dor passe.
++ O ferrão é serrilhado, quebra fácil e pode ficar lá dentro. A ferida costuma ser funda.
+# Ligue 192
+- Falta de ar, desmaio, fraqueza, coração disparado ou falhando.
+- Ferrada no peito ou na barriga, ou inchaço que se espalha pelo corpo.
+# Não faça
+- Não enfaixe apertado nem amarre acima da ferida.
+- Não puxe à força um ferrão enterrado: ele é serrilhado. Deixe para o médico.
+# Quem fere
+| Peixe | Onde está |
+| Arraia de rio | no raso, sob a areia: Amazônia, Pantanal, Paraná e Tietê |
+| Bagre e mandi | em toda a costa e nos rios; os pequenos ficam largados na areia |
+| Niquim | enterrado no raso, no mar do Nordeste |
+| Peixe-escorpião | no recife, escondido. O veneno atinge a respiração e o coração |
+# Para evitar
+- No raso, ande arrastando os pés: a arraia percebe e foge. Pisada, ela dá o golpe com o rabo.
+- Cuidado maior em julho e agosto, quando ela vem para o raso.
+- Use calçado de sola grossa em pedra e recife. Não toque em bicho nem em pedra que não conhece.

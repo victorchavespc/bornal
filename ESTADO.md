@@ -354,7 +354,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Nível, altura e inclinação | parcial: testado sem aparelho; falta conferir no S26 |
 | Conversor de unidades | parcial: testado sem aparelho; falta conferir no S26 |
 | Que planta é esta?, pela foto, com aviso de veneno | parcial: 215 fotos de prova na nuvem (espécie certa de primeira em 157) e o emulador inteiro, do download à resposta, no Android 10, 15 e 17; falta a câmera no S26 |
-| Frases de emergência em 22 idiomas, por assunto | parcial: testado sem aparelho; falta conferir as vozes no S26 |
+| 82 frases de emergência em 22 idiomas, por assunto | parcial: testado sem aparelho; falta conferir as vozes no S26 |
 | Ficha médica | parcial: testado sem aparelho; falta conferir no S26 |
 | Plano de família | parcial: testado sem aparelho; falta conferir no S26 |
 | Imprimir ou salvar em PDF: guia, assunto, plano, ficha e caminho | parcial: provado no emulador, com o PDF medido em milímetros, no Android 10, 15 e 17; falta conferir no S26 e numa impressora |
@@ -364,7 +364,6 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Aparência automática, escura, sol forte e vermelha | parcial: visual novo em todas as telas, testado sem aparelho; falta conferir no S26 |
 | Bloco de Configurações Rápidas, widget e tela bloqueada | parcial: widget, em seis tamanhos, e janela testados sem aparelho; falta conferir no S26 com o celular bloqueado |
 | Jogos: xadrez e damas a dois, paciência e sudoku | parcial: regras e telas testadas sem aparelho; falta conferir no S26 |
-| 82 frases de emergência em 22 idiomas | parcial: testadas sem aparelho; falta conferir no S26 |
 
 ## Fase 2: biblioteca, Farol e Passar adiante
 | Função | Situação |

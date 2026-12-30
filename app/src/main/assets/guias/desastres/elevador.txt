@@ -1,0 +1,29 @@
+titulo: Preso no elevador
+resumo: Esperar é seguro. Aperte o alarme, peça ajuda e não force a porta.
+palavras: elevador parado, porta, alarme, interfone, prédio, condomínio, lugar fechado, faltou luz
+veja: panico falta-de-energia
+ferramenta: respiracao
+ligar: 193
+consulta: 2026-12-30
+fonte: Prefeitura de São Paulo, Manual do uso de elevadores | https://www.prefeitura.sp.gov.br/cidade/secretarias/upload/manual_do_uso_de_elevadores_setembro_2019(1).pdf
+---
+# Faça assim
+1. Fique calmo: parado entre dois andares, o elevador não oferece perigo.
+2. Aperte o botão de alarme e use o interfone.
+3. Peça que chamem a firma do elevador. O telefone dela está escrito na cabine. Ou ligue 193.
+4. Espere longe da porta.
+# Nunca
+- Não force a porta nem tente sair sozinho.
+- Não deixe porteiro nem vizinho puxar você para fora.
++ Só a firma e os bombeiros fazem o resgate seguro, com a energia do elevador desligada antes.
+# Você está do lado de fora
+1. Chame a firma do elevador. Ela não vem logo, ou alguém passa mal? Ligue 193.
+2. Diga em que andar parou e quantas pessoas estão dentro.
+3. Não abra a porta do andar com chave nem ferramenta.
+# Incêndio no prédio
+- Desça pela escada, nunca pelo elevador.
+# Para não acontecer
+- Antes de entrar, veja se a cabine está mesmo no andar.
+- Respeite o limite de pessoas e de peso. Nada de pular.
+- Criança com menos de 10 anos, só com adulto.
+- Para fora do nível, treme ou faz barulho: avise o zelador antes que ele pare.

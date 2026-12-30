@@ -1,20 +1,33 @@
 titulo: SOS por satélite
-resumo: Não conte com o celular. Quem vai longe do sinal precisa de um aparelho próprio.
-palavras: satélite, rastreador, PLB, mensageiro, mar, trilha, Galaxy, iPhone
-consulta: 2026-12-24
+resumo: No Brasil, não conte com o celular. Quem vai longe do sinal precisa de um aparelho próprio.
+palavras: satélite, rastreador, PLB, baliza, mensageiro, mar, trilha, Galaxy, iPhone, Pixel
+veja: contato-sem-rede sinalizar-resgate perdido-na-mata
+consulta: 2026-12-30
+fonte: Google, SOS por satélite no Pixel | https://support.google.com/pixelphone/answer/15254448
+fonte: Apple, SOS de Emergência via satélite no iPhone | https://support.apple.com/pt-br/101573
 fonte: Android Authority, Satélite no Galaxy S26 (março de 2026) | https://www.androidauthority.com/samsung-galaxy-s26-satellite-connectivity-3644898/
+fonte: Programa de resgate por satélite dos EUA (NOAA), Sinalizadores de 406 MHz | https://www.sarsat.noaa.gov/emergency-406-beacons/
 ---
-# No celular
-- Em março de 2026, a Samsung anunciou satélite na linha Galaxy S26 para América do Norte, Europa e Japão. O Brasil não estava na lista.
-- Depende da operadora e do país. Pergunte à sua e teste antes de viajar.
-# Se o seu aparelho tiver
-1. Vá para céu aberto, longe de árvore, prédio e paredão.
-2. Abra a função e siga a seta na tela para apontar.
-3. Escreva pouco: quem, onde, o que houve, quantos feridos.
-4. Fique parado até confirmar o envio. Pode levar minutos.
-# Aparelho próprio
+# Onde o celular funciona
+Consulta de dezembro de 2026: o Brasil não está em nenhuma das listas. Olhe de novo antes de viajar.
+| Celular | Onde pede socorro por satélite |
+| iPhone 14 e mais novos | EUA, Canadá, México, Japão, Austrália, Nova Zelândia e parte da Europa |
+| Pixel 9 e mais novos, menos o 9a | EUA, Canadá, Austrália e 30 países da Europa |
+| Galaxy S26 | anunciado para América do Norte, Europa e Japão |
+# Se o seu tiver, e o país também
+1. Ligue primeiro para o número de emergência: o celular tenta qualquer rede que houver.
+2. Vá para céu aberto, longe de árvore, prédio e paredão.
+3. Sem rede, toque na opção de satélite que aparece na tela de ligação.
+4. Responda curto: quem, onde, o que houve, quantos feridos.
+5. Siga a seta na tela para apontar o celular.
+6. Fique a céu aberto até chegar a resposta por texto. Leva minutos.
+# Aparelho próprio, que serve no Brasil
 - Mensageiro por satélite: manda texto e posição, e recebe resposta. Precisa de plano pago.
-- Sinalizador pessoal, o PLB: só pede socorro, sem mensalidade, mas precisa de registro.
-- Treine em casa e leve carregado.
-# Sem nada disso
-- Avise o caminho e a hora de volta a três pessoas. Se você não voltar, elas ligam 193.
+- Sinalizador pessoal, o PLB: do tamanho de um celular, só pede socorro. Ligado, avisa o resgate em minutos.
+- O PLB com GPS mostra você com erro de até 100 metros. A bateria aguenta 24 horas ligada e 5 anos guardada.
+- No barco: o sinalizador de bordo, a EPIRB, transmite por 48 horas. Deixe onde possa flutuar solto.
+- Só serve o de 406 MHz. Os antigos, de 121,5, o satélite não escuta desde 2009.
+# Antes de sair
+1. Registre o sinalizador: com o cadastro, o resgate sabe quem procura e acha mais rápido.
+2. Aprenda a ligar e leve onde a mão alcança. Só acione em perigo de verdade.
+3. Avise o caminho e a hora de volta a três pessoas. Se você não voltar, elas ligam 193.

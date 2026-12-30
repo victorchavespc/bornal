@@ -1,8 +1,10 @@
 titulo: Pescar para comer
 resumo: Poços fundos, sombra e remansos. De noite, use luz. Cozinhe sempre.
 palavras: peixe, anzol, linha, rede, rio, mar, baiacu, isca
-veja: caca-e-armadilha conservar
-consulta: 2026-12-24
+veja: caca-e-armadilha conservar arraia
+consulta: 2026-12-30
+fonte: FDA (governo dos EUA), Escolher e servir pescado | https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-fresh-and-frozen-seafood-safely
+fonte: Ministério da Saúde, Doença de Haff | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/doenca-de-haff
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 ---
 # Onde e quando
@@ -15,12 +17,18 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 - Isca: minhoca, inseto, tripa ou algo que brilha.
 - Rede: pano ou camisa. Garrafa PET cortada, com a boca virada para dentro, segura peixe miúdo.
 # Antes de comer
-1. Só coma peixe fresco: olho cheio, guelra vermelha, carne firme e cheiro limpo.
-2. Limpe logo e cozinhe bem. Peixe de rio cru tem vermes.
+1. Só coma peixe fresco: olho cheio e brilhante, guelra vermelha, carne firme que volta quando você aperta, cheiro limpo.
+2. Limpe logo e cozinhe até a carne se soltar em lascas. Peixe de rio cru tem vermes.
+3. Ostra e mexilhão: jogue fora o de casca quebrada e o que não abrir no cozimento.
+4. Sem gelo, coma em 2 horas. Em dia de mais de 32 graus, em 1 hora.
+5. Lave com sabão a tábua, a faca e a mão que tocaram no peixe cru.
 # Nunca coma
 - Baiacu, o peixe que incha: é venenoso.
-- Peixe de olho fundo, guelra pálida ou cheiro forte.
+- Peixe de olho fundo, guelra pálida, ou com cheiro azedo ou de amônia, cru ou cozido.
 - Marisco do verão em lugar quente ou de perto de esgoto: pode ter veneno. Os outros, cozinhe na casca.
+# Passou mal depois de comer
+- Dor forte e dureza nos músculos, urina cor de café, até 24 horas depois do peixe: hospital, já. Pode ser doença de Haff.
++ Ninguém sabe ainda qual é a causa. Beba bastante água no caminho: ela protege o rim.
 # Cuidado
 - Ferrão de bagre, mandi e arraia. Ande arrastando os pés no raso.
 - Respeite a época de reprodução dos peixes. Em emergência, pegue só o que vai comer.

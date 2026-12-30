@@ -1,9 +1,11 @@
 titulo: Morte sem socorro por perto
 resumo: Confirme que não respira, ligue 192, não mexa se for violenta e guarde a identidade.
+veja: cabeca-no-lugar tornar-potavel criancas
 palavras: óbito, corpo, falecimento, velório, enterro, declaração, luto
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Cartilha da declaração de óbito | https://portal.cfm.org.br/wp-content/uploads/2023/01/cartilha_declaracao_obito.pdf
+fonte: Cruz Vermelha, OMS e OPAS, Manejo de corpos em desastres (2016) | https://www.icrc.org/sites/default/files/topic/file_plus_list/0880_002_management-of-dead-bodies.pdf
 fonte: Organização Pan-Americana da Saúde, Manejo de corpos | https://www.paho.org/en/health-emergencies/frequently-asked-questions-management-cadavers
 ---
 # Primeiro
@@ -17,13 +19,23 @@ fonte: Organização Pan-Americana da Saúde, Manejo de corpos | https://www.pah
 - Sem médico: o Serviço de Verificação de Óbito, ou o posto ou hospital mais perto onde ele não existe.
 - Com a declaração, registre no cartório. É ela que permite o enterro.
 # Se ninguém puder chegar
-1. Use luvas ou sacos nas mãos. Lave com sabão depois.
-2. Enrole em lençol e depois em plástico ou lona.
-3. Prenda um papel protegido, com nome, data, hora e lugar. Fotografe o rosto e objetos.
-4. Deixe no lugar mais fresco e fechado, longe de água, comida e animais.
-5. Continue tentando avisar as autoridades. Não enterre por conta própria se houver outra saída.
+1. Use luvas ou sacos nas mãos e um avental de plástico. Não passe a mão no rosto. Lave tudo com sabão depois.
+2. Fotografe antes de cobrir: o rosto de frente, o corpo todo, a roupa, tatuagem, cicatriz e objetos.
+3. Escreva dois papéis iguais e feche cada um em plástico: nome, data, hora e lugar. Um amarrado ao corpo, outro por fora.
++ Não sabe o nome? Use o lugar e um número, como "Ponte velha 1", e ponha o mesmo código em cada foto.
+4. Enrole em lençol e depois em plástico ou lona. Guarde os objetos junto, com o mesmo código.
+5. Deixe no lugar mais fresco e fechado, longe de água, comida e animais. Não use gelo: derrete e espalha água suja.
+6. Continue tentando avisar as autoridades. Não enterre por conta própria se houver outra saída.
+# Cova provisória, só se ninguém chega por dias
+1. Longe da água: 200 metros de poço ou fonte de beber e 30 metros de rio.
+2. Cave 1,5 metro, em terra seca. Apareceu água no fundo, mude de lugar.
+3. Uma pessoa em cada cova, com o papel preso ao corpo.
+4. Marque em cima com algo que dure, com o mesmo código.
+5. Desenhe um mapa, anote a posição no GPS e guarde com as fotos.
+6. Avise a polícia e o cartório assim que der. O corpo ainda vai ser identificado e registrado.
 # Saiba
 - Corpo de vítima de desastre não causa epidemia. O risco é sujar a água de beber: trate a água.
-- Cal e desinfetante no corpo não ajudam.
+- Cal e desinfetante no corpo não ajudam. Máscara não é essencial.
+- Vala comum às pressas não protege ninguém e tira da família o direito de saber.
 # Quem ficou
 - Deixe a família se despedir. Para conversar: 188, o CVV, 24 horas.

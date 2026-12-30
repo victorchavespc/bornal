@@ -1,21 +1,33 @@
 titulo: Vulcão e cinzas
 resumo: Saia cedo se mandarem. Com cinza no ar: porta fechada, máscara e óculos.
 palavras: erupção, cinza vulcânica, lava, viagem, fumaça
-consulta: 2026-12-24
+veja: evacuacao tornar-potavel
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Vulcão | https://www.ready.gov/volcanoes
+fonte: Serviço Geológico dos EUA (USGS), O que fazer na chuva de cinza | https://volcanoes.usgs.gov/volcanic_ash/for_public.html
 fonte: CDC, Vulcões | https://www.cdc.gov/volcanoes/safety/index.html
 ---
 # Se mandarem sair
-1. Saia logo, para longe de vales e rios que descem do vulcão.
-2. Fuja do lado para onde sopra o vento.
+1. Saia logo. O que desce do vulcão pode correr a 160 km por hora.
+2. Fique longe dos vales e rios abaixo dele, e do lado para onde o vento leva a cinza.
 3. Leve água, comida, remédio, documentos, máscara e óculos.
+# Se a cinza vem vindo
+1. Vá para casa e recolha os animais.
+2. Solte o cano que leva água do telhado para a caixa ou cisterna, e tampe a caixa.
+3. Cubra carro e máquina com lona.
 # Com cinza caindo
-1. Entre e feche portas, janelas e entradas de ar. Pano úmido nas frestas.
-2. Se tiver de sair: máscara PFF2, óculos fechado, manga comprida e calça.
-3. Evite dirigir: a cinza tira a visão e entope o motor.
+1. Entre em casa, prédio ou carro. Feche portas, janelas e entradas de ar. Pano úmido nas frestas.
+2. Desligue ar-condicionado e exaustor que puxam ar de fora.
+3. Se tiver de sair: máscara PFF2 e óculos fechado, manga comprida e calça. Sem máscara, pano no nariz e na boca.
+4. Troque a lente de contato por óculos: cinza presa embaixo da lente fere o olho.
+5. Não dirija. Se for obrigado: devagar, vidro fechado e ar-condicionado desligado.
+# Água e comida
+- Caiu cinza na água: deixe assentar e use a de cima, tratada. O gosto fica ruim antes de ela fazer mal.
+- Verdura da horta: pode comer, depois de lavar bem.
 # Depois
+- Só saia quando as autoridades liberarem.
 - Use máscara e óculos também para limpar a cinza de dentro de casa.
-- Não suba no telhado sem ajuda: a cinza pesa e escorrega.
-- Quem tem asma ou bronquite deve ficar dentro até limpar.
+- Não suba no telhado para tirar cinza: ela pesa e escorrega.
+- Quem tem asma, bronquite ou doença do coração fica dentro, com o remédio à mão.
 # No Brasil
 - Não há vulcão ativo. O guia vale para viagem ao Chile, Equador, Itália, Indonésia e outros.

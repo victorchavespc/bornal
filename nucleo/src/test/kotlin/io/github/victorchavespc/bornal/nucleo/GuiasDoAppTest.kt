@@ -21,7 +21,7 @@ class GuiasDoAppTest {
             "grupo-e-regras troca buscar-recursos predio-danificado lei-na-crise cabeca-no-lugar ferida-infectada antibiotico-sem-medico " +
             "remedio-vencido remedio-continuo insulina osso-quebrado tiro-e-facada parto-sem-hospital recem-nascido febre-e-tosse " +
             "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado bebe-sem-leite parar-de-beber evitar-gravidez",
-        Tema.BRASIL to "jararaca cascavel surucucu coral escorpiao aranha lonomia abelhas agua-viva leptospirose dengue chagas barragem enchente " +
+        Tema.BRASIL to "jararaca cascavel surucucu coral escorpiao aranha lonomia abelhas agua-viva arraia corrente-de-retorno carrapato leptospirose dengue chagas barragem enchente " +
             "deslizamento seca-e-calor",
         Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco",
         Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida " +
@@ -29,7 +29,7 @@ class GuiasDoAppTest {
             "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo",
         Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
-            "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar",
+            "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar carro-na-agua elevador",
         Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia codigo-morse",
         Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel",
         Tema.PESSOAS to "plano-de-familia mochila-de-emergencia criancas idosos-e-pcd animais panico vizinhos seguranca-em-casa boatos-e-golpes " +
@@ -118,7 +118,8 @@ class GuiasDoAppTest {
             "tiro" to "tiro-e-facada", "saque" to "vigia-e-defesa", "banheiro" to "latrina", "sabão" to "sabao-de-cinza", "insulina" to "insulina",
             "carne seca" to "charque", "sementes" to "guardar-sementes", "febre" to "dor-e-febre", "hipertensão" to "remedio-continuo",
             "fórmula do bebê" to "bebe-sem-leite", "cachaça" to "parar-de-beber", "camisinha" to "evitar-gravidez", "gasolina" to "combustivel",
-            "painel solar" to "energia-solar", "nó" to "nos-e-cordas", "como dar um nó" to "nos-e-cordas", "fogão a lenha" to "fogao-de-tijolo",
+            "painel solar" to "energia-solar", "preso no elevador" to "elevador", "carro afundando" to "carro-na-agua", "arraia" to "arraia",
+            "tirar carrapato" to "carrapato", "mar puxando" to "corrente-de-retorno", "broto" to "horta-rapida", "escara" to "cuidar-de-doente", "nó" to "nos-e-cordas", "como dar um nó" to "nos-e-cordas", "fogão a lenha" to "fogao-de-tijolo",
         ).forEach { (consulta, esperado) ->
             val achados = busca.procurar(consulta).map { it.id }
             assertTrue("$consulta: $achados", esperado in achados.take(6))

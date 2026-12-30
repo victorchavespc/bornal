@@ -28,6 +28,8 @@ aranha | Aranha
 abelhas | Abelha, vespa ou marimbondo
 lonomia | Lagarta
 agua-viva | Água-viva
+arraia | Arraia, bagre ou peixe de ferrão
+carrapato | Carrapato
 mordida-e-raiva | Cachorro, gato, morcego ou macaco
 # Queda, batida ou pancada
 cabeca-e-coluna | Bateu a cabeça, o pescoço ou as costas
@@ -43,6 +45,8 @@ overdose | Exagerou em droga, remédio ou bebida
 monoxido-de-carbono | Respirou fumaça de motor, carvão ou aquecedor
 # Afogamento
 afogamento | Afogamento
+corrente-de-retorno | O mar está puxando
+carro-na-agua | O carro caiu na água
 # Calor ou frio demais
 insolacao | Passou mal no calor
 hipotermia | Ficou gelado e tremendo
@@ -66,3 +70,4 @@ barragem | Sirene de barragem
 tempestade-e-raio | Tempestade e raio
 acidente-quimico | Vazamento de produto químico
 perdido-na-mata | Perdido na mata
+elevador | Preso no elevador

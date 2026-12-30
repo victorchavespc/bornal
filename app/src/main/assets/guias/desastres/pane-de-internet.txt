@@ -1,11 +1,12 @@
 titulo: Pane de internet
 resumo: Sem rede, valem dinheiro vivo, rádio, papel e o que já está no celular.
-palavras: sem sinal, sem rede, pix fora, cartão, ataque, telefone mudo
+palavras: invasão, hacker, sem sinal, sem rede, pix fora, cartão, ataque, telefone mudo
 veja: primeiro-dia-ao-primeiro-ano contato-sem-rede
 ferramenta: ensaio modo-pane
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
+fonte: Ready.gov (Defesa Civil dos EUA), Ataque digital | https://www.ready.gov/cybersecurity
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
 ---
 # Faça agora
@@ -27,5 +28,12 @@ fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.go
 4. Remédio: leve a caixa e a receita em papel. A farmácia pode não ter o sistema.
 5. Mensageiro: duas pessoas, de dia, caminho combinado e hora de voltar.
 + Sem telefone, a polícia não sabe que você precisa. Combine sinal de apito ou sino com os vizinhos.
+# Se invadiram seu celular ou sua conta
+1. Desligue o aparelho da internet.
+2. Em outro aparelho, troque todas as senhas. Ligue a confirmação em duas etapas.
+3. Avise o banco e olhe a fatura e o extrato.
+4. Registre o boletim de ocorrência.
+- Empresa nenhuma liga pedindo para mexer no seu aparelho.
 # Antes que aconteça
+- Copie fotos e documentos para um disco que não fica ligado, com senha.
 - Baixe o mapa da região. Anote em papel os telefones importantes.

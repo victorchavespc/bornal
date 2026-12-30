@@ -1,0 +1,30 @@
+titulo: Corrente que puxa no mar
+resumo: Não nade contra. Boie, acene e nade de lado, acompanhando a areia, até ela perder a força.
+palavras: corrente de retorno, repuxo, puxando para o fundo, praia, mar, onda, vala, banhista, guarda-vidas, salva-vidas
+veja: afogamento arraia agua-viva
+ligar: 193
+consulta: 2026-12-30
+fonte: Bombeiros do Paraná, Correntes de retorno (dezembro de 2025) | https://www.parana.pr.gov.br/aen/Noticia/Verao-Maior-bombeiros-alertam-para-prevencao-de-afogamentos-nas-correntes-de-retorno
+fonte: Serviço de Meteorologia dos EUA, Correntes de retorno | https://www.weather.gov/safety/ripcurrent
+fonte: Bombeiros de Londres, Sobreviver e salvar na água | https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue/
+---
+# Está sendo puxado
+1. Fique calmo e não nade contra a corrente: ela é mais forte que você.
+2. Boie de costas e levante um braço para pedir ajuda.
+3. Deixe levar. Quando puder, nade de lado, acompanhando a areia, até sair da faixa que puxa.
+4. Só então volte para a praia.
++ É a água das ondas voltando para o mar, como um pequeno rio. De lado se sai dele; de frente, não.
+# Viu alguém sendo levado
+1. Chame o guarda-vidas. Sem ele por perto, ligue 193.
+2. Não entre atrás: muita gente se afoga tentando salvar.
+3. Jogue algo que boie: isopor, bola, galão ou garrafa vazia e tampada.
+# Como reconhecer
+- Um trecho sem onda quebrando, com onda dos dois lados. Parece o lugar mais calmo da praia.
+- Perto de pedra, morro e molhe é mais comum, mas aparece em qualquer ponto e muda durante o dia.
+- Mar agitado, vento forte, lua cheia e lua nova deixam a corrente mais forte.
+- Dia bonito e mar manso também têm.
+# Antes de entrar
+- Entre só perto de guarda-vidas, entre as bandeiras vermelha e amarela, e pergunte onde é seguro.
+- Água no umbigo já é sinal de perigo.
+- Criança no raso, sempre a um braço de distância do adulto.
+- Nada de álcool antes do mar.

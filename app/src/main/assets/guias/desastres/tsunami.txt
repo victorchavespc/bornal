@@ -1,25 +1,33 @@
 titulo: Tsunami
 resumo: Mar recuou de repente ou a terra tremeu na praia? Suba já, sem esperar aviso.
 palavras: maremoto, onda gigante, praia, litoral, mar recuou
+veja: terremoto evacuacao
 ligar: 193
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Tsunami | https://www.ready.gov/tsunamis
-fonte: Serviço Nacional de Meteorologia dos EUA, Tsunami | https://www.weather.gov/safety/tsunami-during
+fonte: Serviço Nacional de Meteorologia dos EUA, Durante o tsunami | https://www.weather.gov/safety/tsunami-during
+fonte: Serviço Nacional de Meteorologia dos EUA, Depois do tsunami | https://www.weather.gov/safety/tsunami-after
 ---
 # Sinais
-- Tremor forte ou longo perto do mar.
-- Mar que recua e mostra o fundo, ou que sobe de repente.
+- Tremor de terra perto do mar, forte ou longo.
+- Mar que recua e mostra o fundo, ou que sobe de repente como uma parede.
 - Barulho forte vindo do mar.
 # Faça agora
-1. Saia da praia na hora, a pé se houver trânsito.
-2. Suba: 30 metros de altura ou o mais longe do mar que der.
-3. Siga as placas de fuga, se houver.
-4. Leve só gente. Não volte para buscar nada.
-5. Fique no alto até as autoridades liberarem: vêm várias ondas, por horas, e a primeira pode não ser a maior.
+1. A terra está tremendo? Abaixe, cubra a cabeça e segure-se até parar.
+2. Saia da praia na hora, mesmo sem sirene: a onda pode chegar em minutos.
+3. Suba: 30 metros de altura, ou 1,5 km para longe do mar. Não dá? O mais alto e longe que conseguir.
+4. Siga as placas de fuga, se houver. São uma onda com uma seta.
+5. Leve só gente. Não volte para buscar nada.
+6. Fique no alto até as autoridades liberarem: vêm várias ondas, por horas ou dias, e a primeira pode não ser a maior.
++ Quem já está em lugar alto fica onde está.
 # Na água
-- Agarre algo que flutua.
-- De barco, em alto-mar: vá para mais longe da costa.
+- Agarre algo que flutua, como bote ou tronco.
+- De barco, em alto-mar: proa para as ondas e vá para mais longe da costa.
+- De barco, no porto: largue o barco e vá para terra alta.
 # Depois
-- Longe de água parada, fio caído e prédio danificado.
+- O alerta acabou? Ainda assim, só desça quando disserem que pode.
+- Não entre em prédio rachado ou com água em volta. Longe de fio caído, ponte e píer.
+- Água parada é mais funda do que parece e esconde entulho.
+- Mande mensagem em vez de ligar: a rede fica cheia.
 # No Brasil
-- É muito raro. Vale para o litoral e para viagem.
+- É muito raro. Vale para o litoral e para viagem ao Chile, Peru, Japão, Indonésia e outros.

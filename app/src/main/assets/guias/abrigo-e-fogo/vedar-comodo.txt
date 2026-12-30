@@ -1,5 +1,6 @@
 titulo: Vedar um cômodo
 resumo: Só quando o ar lá fora está contaminado. Plástico e fita nas frestas, por poucas horas.
+veja: acidente-quimico nuclear
 palavras: gás, produto químico, fumaça, radiação, fita, plástico, lona
 ligar: 193
 consulta: 2026-12-30
@@ -7,6 +8,10 @@ fonte: Ready.gov (Defesa Civil dos EUA), Abrigo | https://www.ready.gov/shelter
 fonte: Ready.gov (Defesa Civil dos EUA), Emergência química | https://www.ready.gov/chemical
 fonte: OSHA (governo dos EUA), Abrigo no local | https://www.osha.gov/etools/evacuation-plans-procedures/eap/shelter-in-place
 ---
+# Sinais de gás ou produto no ar
+- Falta de ar, olho e garganta ardendo, enjoo, tontura.
+- Muitos passarinhos ou insetos mortos no chão.
+- Alguns gases não têm cheiro: obedeça ao aviso mesmo sem sentir nada.
 # Quando
 - Se as autoridades mandarem, ou se você vir muita sujeira ou fumaça tóxica no ar e não der para sair a tempo.
 - Contra vazamento de gás de cozinha, não vede: saia.
@@ -17,10 +22,19 @@ fonte: OSHA (governo dos EUA), Abrigo no local | https://www.osha.gov/etools/eva
 + Prefira um andar acima do térreo. Porão, não.
 4. Cubra janelas, portas e saídas de ar com plástico grosso maior que o vão.
 5. Cole primeiro os cantos e depois as bordas com fita larga.
-6. Pano molhado embaixo da porta.
+6. Pano molhado embaixo da porta. Tampe também exaustor, ar-condicionado e coifa.
 7. Acompanhe as notícias.
++ Não coma nem beba o que ficou descoberto. Se o gás entrou, respire curto por um pano.
 # Por pouco tempo
 - O ar acaba. Saia ou abra assim que liberarem, ou se alguém tiver dor de cabeça, tontura ou sono.
 - Não acenda vela nem fogão lá dentro.
+# Se você está na rua
+- Ande contra o vento, para longe da nuvem, e entre no prédio mais perto.
+- No carro: feche vidros e saídas de ar, e desligue o ar-condicionado.
+# Encostou no produto
+1. Tire a roupa. A que sai pela cabeça, corte. Feche tudo num saco.
+2. Lave os olhos com água, e depois rosto, cabelo e corpo com água e sabão.
+3. Vá ao serviço de saúde assim que puder sair.
 # Deixe pronto
-- Corte e marque os plásticos de cada janela antes de precisar.
+- Corte os plásticos alguns centímetros maiores que cada vão e escreva em cada um de qual janela é.
+- Guarde junto: fita larga, tesoura, água, comida, rádio, lanterna, pilhas e saco de lixo.

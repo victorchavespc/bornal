@@ -1,0 +1,27 @@
+titulo: O carro caiu na água
+resumo: Cinto, vidro, fora. Você tem cerca de 1 minuto. Não ligue para ninguém antes de sair.
+palavras: carro afundando, submerso, rio, lagoa, represa, ponte, vidro, cinto, preso no carro, capotou na água
+veja: enchente afogamento
+ligar: 193
+consulta: 2026-12-30
+fonte: Governo de Manitoba (Canadá), Carro na água | https://apps.mpi.mb.ca/comms/drivershandbook/vehicle-water.html
+fonte: Polícia Montada do Canadá, Sair de um carro que afunda (2025) | https://rcmp.ca/en/saskatchewan/news/2025/09/dont-panic-saskatchewan-rcmps-underwater-recover-team-urt-shares-vehicle-submersion-survival-tips
+---
+# Faça agora
+1. Tire o cinto. Solte as crianças, da mais velha para a mais nova.
++ A maior já se vira sozinha enquanto você solta a menor.
+2. Abra os vidros já, antes que a água chegue neles.
++ Molhado, o vidro elétrico para. Com água do lado de fora, nenhum vidro desce mais.
+3. Não abriu? Quebre o vidro do lado: bata ou chute perto da borda da frente.
+4. Saia pela janela, com as crianças na sua frente.
+5. Fora do carro, ligue 193.
+# Por que tanta pressa
+- Com os vidros fechados, o carro boia de 30 segundos a poucos minutos.
+- Depois de mais ou menos 1 minuto, sair fica quase impossível.
+# Não faça
+- Não force a porta: a água de fora empurra mais que você.
+- Não espere o carro encher.
+- Não gaste o minuto no telefone.
+# Deixe combinado
+- Ensine a ordem à família e repitam em voz alta: cinto, vidro, fora, criança primeiro.
+- Rua com água correndo: não entre. Veja o guia de enchente.

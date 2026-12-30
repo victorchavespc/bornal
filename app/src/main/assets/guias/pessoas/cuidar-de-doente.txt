@@ -1,12 +1,17 @@
 titulo: Cuidar de doente em casa
-resumo: Um quarto, um cuidador, água aos poucos e anotação de hora em hora.
-palavras: acamado, febre, vômito, contágio, isolamento, enfermagem, escara
-veja: febre-e-tosse surto-e-isolamento
-consulta: 2026-12-24
+resumo: Um quarto, um cuidador, água aos poucos, anotação, e mudar de posição a cada 2 horas.
+palavras: acamado, febre, vômito, contágio, isolamento, enfermagem, escara, banho no leito, ferida nas costas
+veja: febre-e-tosse surto-e-isolamento obito-sem-socorro
+consulta: 2026-12-30
 fonte: CDC, Cuidados quando se está doente | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Defesa Civil Nacional, Doenças infecciosas virais | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/doenas_infecciosas_virais.pdf
 fonte: Ministério da Saúde, Meningite | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/m/meningite
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Evitar escaras | https://medlineplus.gov/ency/patientinstructions/000147.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Banho na cama | https://medlineplus.gov/ency/patientinstructions/000427.htm
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Puxar a pessoa na cama | https://medlineplus.gov/ency/patientinstructions/000429.htm
+fonte: NHS (Reino Unido), Infecção generalizada | https://www.nhs.uk/conditions/sepsis/
+fonte: NHS (Reino Unido), As últimas horas e dias | https://www.nhs.uk/conditions/end-of-life-care/changes-in-the-last-hours-and-days/
 ---
 # Prepare o quarto
 1. Quarto com janela aberta e, se der, banheiro só dele.
@@ -18,13 +23,30 @@ fonte: Ministério da Saúde, Meningite | https://www.gov.br/saude/pt-br/assunto
 2. Ofereça água, soro ou caldo em goles pequenos.
 3. Limpe com pano úmido e troque a roupa de cama suja.
 4. Dê comida leve, com a pessoa sentada.
-5. Quem não se mexe precisa mudar de posição várias vezes ao dia, também à noite.
+# Quem não sai da cama
+1. Mude de posição a cada 1 ou 2 horas, também à noite: um lado, costas, outro lado.
++ Parado, o peso corta o sangue da pele. A ferida, chamada escara, pode começar em horas.
+2. Travesseiro entre os joelhos e embaixo da batata da perna, para o calcanhar ficar no ar.
+3. Olhe a pele uma vez por dia: calcanhar, tornozelo, quadril, fim das costas, cotovelo, ombro, nuca e orelha.
+4. Mancha que não some quando você aperta é começo de escara. Tire todo o peso de cima dela.
+5. Limpe e seque logo xixi e fezes. Lençol liso, sem dobra, botão nem migalha.
+6. Para subir na cama: duas pessoas puxam o lençol dobrado que está embaixo dela. Nunca pelas axilas.
+# Banho na cama
+1. Feche porta e janela. Água morna, sabão, dois panos e toalha.
+2. Descubra só a parte que vai lavar. Comece pelo rosto e desça até o pé.
+3. Vire de lado e lave as costas.
+4. Troque a água e o pano para as partes íntimas, sempre da frente para trás.
+5. Seque encostando a toalha, sem esfregar, também nas dobras.
 # Depois de cada cuidado
 - Lave as mãos com sabão. Use luva ou saco plástico para vômito, fezes e sangue.
 - Limpe com água e sabão e depois com água sanitária diluída. Nunca misture com outro produto.
 # Ligue 192
-- Falta de ar, dor no peito, sono que não passa, confusão, convulsão.
-- Muito pouco xixi, vômito que não para, sangue nas fezes.
+- Falta de ar, dor no peito, sono que não passa, confusão, fala enrolada, convulsão.
+- Tremor sem controle, pele ou lábio azulado, pálido ou manchado.
+- Quase nenhum xixi em 18 horas, vômito que não para, sangue nas fezes.
 - Pescoço duro com febre ou manchas vermelhas ou roxas na pele.
 # Remédio
 - Só o receitado. Confira nome, dose e hora. Não use sobra de antibiótico.
+# Quando o fim está perto
+- Dorme quase o tempo todo, não quer comer nem beber, mãos e pés frios, respiração com pausas e ronco. É o esperado.
+- Não force comida. Molhe os lábios com água e cubra as mãos e os pés.

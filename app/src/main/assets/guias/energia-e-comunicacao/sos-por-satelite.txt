@@ -24,7 +24,7 @@ Consulta de dezembro de 2026: o Brasil não está em nenhuma das listas. Olhe de
 # Aparelho próprio, que serve no Brasil
 - Mensageiro por satélite: manda texto e posição, e recebe resposta. Precisa de plano pago.
 - Sinalizador pessoal, o PLB: do tamanho de um celular, só pede socorro. Ligado, avisa o resgate em minutos.
-- O PLB com GPS mostra você com erro de até 100 metros. A bateria aguenta 24 horas ligada e 5 anos guardada.
+- O modelo com GPS dá a sua posição com erro de até 100 metros. A bateria aguenta 24 horas ligada e 5 anos guardada.
 - No barco: o sinalizador de bordo, a EPIRB, transmite por 48 horas. Deixe onde possa flutuar solto.
 - Só serve o de 406 MHz. Os antigos, de 121,5, o satélite não escuta desde 2009.
 # Antes de sair

@@ -17,6 +17,8 @@ data class ItemIndice(
     val sha256: String,
     /** Nome do pacote no catálogo, para saber quando há versão nova. */
     val pacote: String = "",
+    /** O cartão de memória em que o arquivo está; vazio é o próprio celular. Sem o cartão, o item não faz falta: só está fora. */
+    val cartao: String = "",
 )
 
 enum class Defeito { AUSENTE, TAMANHO, CONTEUDO }

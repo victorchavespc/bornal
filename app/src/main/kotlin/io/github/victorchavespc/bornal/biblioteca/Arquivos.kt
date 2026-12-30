@@ -133,11 +133,12 @@ class Arquivos(private val contexto: Context, private val armazenamento: Armazen
 
     private suspend fun trazer(arquivo: String, pasta: String, nome: String, total: Long, tipo: TipoItem, aoAndar: (Float) -> Unit): String {
         val raiz = raiz()
-        if (raiz.raiz.usableSpace < total + FOLGA) throw SemEspaco()
         val limpo = nome.replace(Regex("[\\\\/:*?\"<>|\\p{Cntrl}]"), "_").trim('.', ' ').ifEmpty { "arquivo" }.takeLast(120)
         val destino = (0..999).map { n -> if (n == 0) "$pasta/$limpo" else "$pasta/$n-$limpo" }.first { !raiz.existe(it) }
+        val lugar = armazenamento.destinoDe(destino, total + FOLGA)
+        if (lugar.raiz.usableSpace < total + FOLGA) throw SemEspaco()
         val gravado = abrir(Origem(arquivo)).use { entrada ->
-            raiz.gravar(destino) { saida ->
+            lugar.gravar(destino) { saida ->
                 val bloco = ByteArray(1 shl 20)
                 var feito = 0L
                 while (true) {

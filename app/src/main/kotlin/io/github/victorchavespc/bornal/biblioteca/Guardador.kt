@@ -53,6 +53,18 @@ class Guardador(
         armazenamento.incluir(Mudanca(pastaDoDisco(disco), armazenamento.pasta()).copiar(caminho, cancelar, andar))
     }
 
+    /** Passa os arquivos, um de cada vez, do celular para o cartão de memória, ou de volta. */
+    fun mudarDeLugar(itens: List<ItemIndice>, paraOCartao: Boolean) {
+        val total = itens.sumOf { it.tamanho }.coerceAtLeast(1)
+        executar(itens.singleOrNull()?.caminho ?: TODOS, if (paraOCartao) R.string.cartao_levando else R.string.cartao_trazendo) { cancelar, andar ->
+            var feito = 0L
+            itens.forEach { item ->
+                armazenamento.mudarDeLugar(item.caminho, paraOCartao, cancelar) { parte -> andar(((feito + item.tamanho * parte) / total).coerceAtMost(1f)) }
+                feito += item.tamanho
+            }
+        }
+    }
+
     /** O que há na pasta Bornal do disco, sem criar nada nele. */
     suspend fun noDisco(disco: Disco): List<ItemIndice> = withContext(Dispatchers.IO) {
         runCatching { RaizSegura(File(disco.raiz)).takeIf { it.existe(PastaBornal.NOME) }?.let { PastaBornal(it.resolver(PastaBornal.NOME)).run { lerIndice().itens.filter { item -> arquivos.existe(item.caminho) } } } }.getOrNull().orEmpty()
@@ -95,7 +107,9 @@ class Guardador(
         }
     }
 
-    private companion object {
-        const val NOME = "guardar"
+    companion object {
+        private const val NOME = "guardar"
+        /** A chave de quando são vários arquivos de uma vez. */
+        const val TODOS = "*"
     }
 }

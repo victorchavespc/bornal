@@ -8,6 +8,7 @@ import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.Until
@@ -533,6 +534,53 @@ class LeBiblioteca {
             assertEquals("uma página do livro saiu para a rede", 1, chegadas.get())
         }
         voltar()
+    }
+}
+
+/** Um cartão de memória de mentira, feito pelo próprio Android. O livro passa para ele, abre de lá, sai com ele e volta com ele. */
+@RunWith(AndroidJUnit4::class)
+class UsaCartao {
+    @Test fun passaTiraEPoeDeVolta() = prova {
+        val volume = InstrumentationRegistry.getArguments().getString("volume")!!
+        val noCartao = InstrumentationRegistry.getArguments().getString("pasta")!! + "/biblioteca/prova.zim"
+        val noCelular = "/storage/emulated/0/Bornal/biblioteca/prova.zim"
+        abrir()
+        ver("Arquivos conferidos")
+        tocar("Biblioteca")
+        tocar("Espaço e discos")
+        ver("Cartão de memória")
+        tocar("No cartão")
+        tocarNoQueComeca("Passar tudo para o cartão")
+        verArquivo(noCartao, true)
+        verArquivo(noCelular, false)
+        verEm("Passar tudo para o celular", 60_000)
+        fotografar("69-cartao")
+        voltar()
+        tocar("Livro de prova")
+        tocar("Abrir a página inicial")
+        ver("Ferva a água.")
+        voltar()
+        voltar()
+        // Com o livro aberto há pouco e o app na tela, o cartão sai.
+        mudarOCartao(volume, por = false)
+        abrir()
+        tocar("Biblioteca")
+        tocar("Espaço e discos")
+        ver("O cartão não está no celular")
+        fotografar("69-cartao-fora")
+        mudarOCartao(volume, por = true)
+        verEm("Passar tudo para o celular", 60_000)
+        tocar("No celular")
+        tocarNoQueComeca("Passar tudo para o celular")
+        verArquivo(noCelular, true)
+        verArquivo(noCartao, false)
+        voltar()
+        tocar("Livro de prova")
+        tocar("Abrir a página inicial")
+        ver("Ferva a água.")
+        voltar()
+        voltar()
+        Unit
     }
 }
 

@@ -1,7 +1,5 @@
 package io.github.victorchavespc.bornal.nucleo
 
-import java.io.File
-
 /**
  * O que sobrou na pasta de versões antigas do app e dos pacotes.
  *
@@ -26,7 +24,8 @@ object Faxina {
     /** [conhecidos]: os pacotes que esta versão oferece hoje. [esperados]: caminhos com download em andamento ou na fila. */
     fun sobras(pasta: PastaBornal, conhecidos: List<Pacote>, esperados: Set<String>, agora: Long, aposentados: Set<String> = APOSENTADOS): Sobras {
         val indice = pasta.lerIndice().itens
-        val baixados = indice.filter { it.pacote.isNotEmpty() && ehDeDownload(it.caminho) && semAtalho(pasta, it.caminho) }
+        // O que está num cartão fora do celular espera o cartão voltar.
+        val baixados = indice.filter { it.pacote.isNotEmpty() && ehDeDownload(it.caminho) && !pasta.fora(it) && pasta.arquivos.semAtalho(it.caminho) }
         val (velhos, atuais) = baixados.partition { item -> aposentados.any { if (it.startsWith(".")) item.caminho.endsWith(it) else item.pacote == it } }
         val inteiros = atuais.filter { pasta.arquivos.existe(it.caminho) && pasta.arquivos.tamanho(it.caminho) == it.tamanho }
         // O antigo só sai se o que entrou no lugar dele está na pasta, e inteiro.
@@ -37,7 +36,7 @@ object Faxina {
         // O armazenamento do Android não distingue maiúsculas: dois nomes no índice podem ser o mesmo arquivo.
         val ficam = indice.filter { it !in saem }.map { it.caminho.lowercase() }.toSet()
         val pedacos = PASTAS.flatMap(pasta.arquivos::listar).filter { caminho ->
-            caminho.endsWith(RaizSegura.SUFIXO_PARCIAL) && caminho.removeSuffix(RaizSegura.SUFIXO_PARCIAL) !in esperados && semAtalho(pasta, caminho) && agora - data(pasta, caminho) > ABANDONADO
+            caminho.endsWith(RaizSegura.SUFIXO_PARCIAL) && caminho.removeSuffix(RaizSegura.SUFIXO_PARCIAL) !in esperados && pasta.arquivos.semAtalho(caminho) && agora - data(pasta, caminho) > ABANDONADO
         }
         return Sobras(saem.filter { it.caminho.lowercase() !in ficam }, pedacos)
     }
@@ -55,10 +54,6 @@ object Faxina {
 
     /** Só os lugares onde os downloads do app são gravados. */
     private fun ehDeDownload(caminho: String) = LUGARES.matches(caminho)
-
-    /** Um atalho no meio do caminho poderia levar aos dados pessoais. */
-    private fun semAtalho(pasta: PastaBornal, caminho: String): Boolean =
-        runCatching { pasta.arquivos.resolver(caminho).canonicalFile == File(pasta.arquivos.raiz, caminho) }.getOrDefault(false)
 
     private val PASTAS = PastaBornal.SUBPASTAS - setOf("exportados", PastaBornal.PESSOAL)
     private val LUGARES = Regex("biblioteca/[^/]+\\.zim|biblioteca/codigo/[^/]+\\.zip|(mapas|rotas|ia)/[^/]+")

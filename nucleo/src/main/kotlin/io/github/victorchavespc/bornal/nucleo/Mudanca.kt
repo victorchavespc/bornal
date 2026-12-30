@@ -42,7 +42,7 @@ class Mudanca(private val de: PastaBornal, private val para: PastaBornal) {
     }
 
     private fun incluir(item: ItemIndice): ItemIndice {
-        para.gravarIndice(para.lerIndice().com(item))
+        para.mudarIndice { it.com(item) }
         return item
     }
 

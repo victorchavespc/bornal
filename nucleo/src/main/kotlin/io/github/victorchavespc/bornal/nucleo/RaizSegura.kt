@@ -21,9 +21,15 @@ data class Gravado(val tamanho: Long, val sha256: String)
  * Toda leitura, gravação e exclusão recebe um caminho relativo e é recusada se sair de [raiz],
  * seja por "..", caminho absoluto ou atalho (link simbólico). A pasta Bornal é uma instância;
  * um arquivo ou disco que a pessoa escolheu é outra, com a própria raiz.
+ *
+ * Com [anexa], parte dos arquivos mora num segundo lugar, o cartão de memória: só o que está dentro das pastas [anexaveis].
+ * Para quem lê, os dois lugares são um só; o que existe nos dois vale o da [raiz], e o que ainda não existe nasce nela.
  */
-class RaizSegura(raiz: File) {
+class RaizSegura(raiz: File, anexa: File? = null, private val anexaveis: Set<String> = emptySet()) {
     val raiz: File = raiz.canonicalFile
+
+    /** O segundo lugar, sozinho. */
+    val anexa: RaizSegura? = anexa?.let { RaizSegura(it) }
 
     /**
      * O Android 17 devolve erro ao fechar, na pasta comum, um arquivo que foi trocado ou apagado enquanto era lido.
@@ -34,7 +40,25 @@ class RaizSegura(raiz: File) {
     }
 
     /** Converte um caminho relativo em arquivo, ou lança [CaminhoRecusado]. */
-    fun resolver(relativo: String): File {
+    fun resolver(relativo: String): File = lar(relativo).daqui(relativo)
+
+    /** Verdadeiro quando o arquivo está no segundo lugar. */
+    fun noAnexo(relativo: String): Boolean = lar(relativo) !== this
+
+    /** Verdadeiro se nenhum trecho do caminho é um atalho. */
+    fun semAtalho(relativo: String): Boolean = runCatching { lar(relativo).let { it.daqui(relativo).canonicalFile == File(it.raiz, relativo) } }.getOrDefault(false)
+
+    private fun anexavel(relativo: String) = anexa != null && validar(relativo).let { it.size > 1 && it[0] in anexaveis }
+
+    /** O pedaço de um download e o arquivo pronto ficam sempre no mesmo lugar: um vira o outro só trocando de nome. */
+    private fun lar(relativo: String): RaizSegura {
+        val outra = anexa
+        if (outra == null || !anexavel(relativo)) return this
+        val pronto = relativo.removeSuffix(SUFIXO_PARCIAL).takeIf { !it.endsWith("/") } ?: relativo
+        return listOf(pronto, "$pronto$SUFIXO_PARCIAL").firstNotNullOfOrNull { nome -> listOf(this, outra).firstOrNull { it.daqui(nome).exists() } } ?: this
+    }
+
+    private fun daqui(relativo: String): File {
         val partes = validar(relativo)
         val arquivo = File(raiz, partes.joinToString("/"))
         val real = arquivo.canonicalFile
@@ -119,19 +143,29 @@ class RaizSegura(raiz: File) {
         if (!de.renameTo(para)) throw java.io.IOException("Não foi possível concluir a gravação de ${para.name}")
     }
 
-    /** Apaga arquivo ou pasta. Um atalho é apagado, mas o que está do outro lado dele não. */
-    fun apagar(relativo: String): Boolean = apagarSemSeguirAtalho(resolverSemSeguir(relativo))
+    /** Apaga arquivo ou pasta, esteja onde estiver. Um atalho é apagado, mas o que está do outro lado dele não. */
+    fun apagar(relativo: String): Boolean {
+        val aqui = apagarSemSeguirAtalho(resolverSemSeguir(relativo))
+        return (if (anexavel(relativo)) anexa!!.apagar(relativo) else false) || aqui
+    }
 
-    /** Apaga a raiz inteira. Usado só por "Remover tudo". */
+    /** Apaga a raiz inteira, sem tocar no segundo lugar. Usado só por "Remover tudo". */
     fun apagarTudo(): Boolean = apagarSemSeguirAtalho(raiz)
 
     fun tamanho(relativo: String): Long = medir(resolver(relativo))
 
+    /** Sem contar o que está no segundo lugar. */
     fun tamanhoTotal(): Long = medir(raiz)
 
-    /** Caminhos relativos de todos os arquivos, sem seguir atalhos. */
+    /** Caminhos relativos de todos os arquivos, dos dois lugares, sem seguir atalhos. */
     fun listar(relativo: String? = null): List<String> {
-        val inicio = if (relativo == null) raiz else resolver(relativo)
+        val outra = anexa ?: return listarAqui(relativo)
+        val pastas = if (relativo == null) anexaveis else setOf(relativo).filter { validar(it)[0] in anexaveis }
+        return (listarAqui(relativo) + pastas.flatMap(outra::listarAqui)).distinct().sorted()
+    }
+
+    private fun listarAqui(relativo: String?): List<String> {
+        val inicio = if (relativo == null) raiz else daqui(relativo)
         val achados = mutableListOf<String>()
         percorrer(inicio) { achados += it.path.removePrefix(raiz.path).trimStart('/') }
         return achados.sorted()
@@ -156,7 +190,7 @@ class RaizSegura(raiz: File) {
     private fun resolverSemSeguir(relativo: String): File {
         val partes = validar(relativo)
         // A pasta que contém o item precisa estar dentro; o próprio item pode ser um atalho a apagar.
-        if (partes.size > 1) resolver(partes.dropLast(1).joinToString("/"))
+        if (partes.size > 1) daqui(partes.dropLast(1).joinToString("/"))
         return File(raiz, partes.joinToString("/"))
     }
 

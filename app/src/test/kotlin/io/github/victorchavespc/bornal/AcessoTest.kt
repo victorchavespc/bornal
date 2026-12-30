@@ -39,7 +39,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** O app inteiro. No Android o WorkManager já está pronto antes dele; aqui é preciso dizer como criá-lo. */
-class AppDeTeste : BornalApp(), Configuration.Provider {
+open class AppDeTeste : BornalApp(), Configuration.Provider {
     override val workManagerConfiguration: Configuration get() = Configuration.Builder().build()
 
     /** O Robolectric chama isto no fim de cada teste, antes de desmontar o Android. O que o app faz ao fundo termina aqui: solto, um erro dele cairia no teste seguinte. */

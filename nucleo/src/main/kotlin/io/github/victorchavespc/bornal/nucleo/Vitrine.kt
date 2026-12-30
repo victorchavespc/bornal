@@ -17,7 +17,7 @@ data class Vitrine(val formato: Int = 1, val versao: String, val codigo: Long, v
         const val MAIOR = 4 shl 20
 
         fun de(indice: Indice, versao: String, codigo: Long, mostrar: (ItemIndice) -> Boolean = { true }) =
-            Vitrine(versao = versao, codigo = codigo, instalador = indice.itens.firstOrNull { it.caminho == PastaBornal.INSTALADOR }, itens = indice.limpo().itens.filter { it.ehPacote() && mostrar(it) })
+            Vitrine(versao = versao, codigo = codigo, instalador = indice.itens.firstOrNull { it.caminho == PastaBornal.INSTALADOR }, itens = indice.limpo().itens.filter { it.ehPacote() && mostrar(it) }.map { it.copy(cartao = "") })
 
         fun ler(texto: String): Vitrine = FORMATO.decodeFromString(serializer(), texto).let { lida ->
             lida.copy(

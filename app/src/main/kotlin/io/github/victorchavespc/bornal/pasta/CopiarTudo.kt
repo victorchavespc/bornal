@@ -37,7 +37,7 @@ sealed interface EstadoCopia {
     data class Falhou(val motivo: String) : EstadoCopia
 }
 
-/** Copia a pasta inteira para um disco USB-C escolhido pela pessoa. */
+/** Copia a pasta inteira para um disco USB-C ou cartão de memória escolhido pela pessoa. */
 object CopiarTudo {
     private const val TRABALHO = "copiar-tudo"
     internal const val RAIZ = "raiz"
@@ -50,11 +50,12 @@ object CopiarTudo {
                 .filter { it.isRemovable && it.state == Environment.MEDIA_MOUNTED }
                 .mapNotNull { volume -> volume.directory?.let { volume.getDescription(contexto) to it } }
         } else {
-            contexto.getExternalFilesDirs(null).filterNotNull().drop(1)
-                .mapNotNull { pasta -> pasta.path.substringBefore("/Android/", "").takeIf(String::isNotEmpty)?.let(::File) }
-                .map { it.name to it }
+            // Fora da pasta que o sistema reserva para ele, o app só lê o cartão no Android 10.
+            contexto.getExternalFilesDirs(null).drop(1).filterNotNull().mapNotNull { pasta -> pasta.path.substringBefore("/Android/", "").takeIf(String::isNotEmpty)?.let { File(it).name to pasta } }
         }
-        return raizes.map { (nome, raiz) -> Disco(nome, raiz.path, raiz.usableSpace) }
+        // O cartão que já guarda parte da pasta não serve de cópia dela.
+        val emUso = contexto.servicos.armazenamento.estado.value?.pasta?.cartao?.id
+        return raizes.filter { (_, raiz) -> emUso == null || emUso !in raiz.path.split('/') }.map { (nome, raiz) -> Disco(nome, raiz.path, raiz.usableSpace) }
     }
 
     fun iniciar(contexto: Context, disco: Disco) {

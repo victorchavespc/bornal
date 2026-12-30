@@ -180,5 +180,32 @@
     <string name="espaco_trazendo">Trazendo para o celular</string>
     <string name="espaco_fat32">Este disco não aceita arquivo de 4 GB ou mais. Formate-o em exFAT no computador ou use outro.</string>
     <string name="espaco_cancelar">Parar</string>
+
+    <!-- Cartão de memória -->
+    <string name="cartao_titulo">Cartão de memória</string>
+    <string name="cartao_resumo">%1$s: %2$s do Bornal, %3$s livres.</string>
+    <string name="cartao_resumo_vazio">%1$s: %2$s livres.</string>
+    <string name="cartao_onde">Onde guardar o que for baixado</string>
+    <string name="cartao_onde_celular">No celular</string>
+    <string name="cartao_onde_cartao">No cartão</string>
+    <string name="cartao_o_que_vai">Vão para o cartão livros, mapas e IA. Dados pessoais, rotas e o que você exporta ficam sempre no celular.</string>
+    <string name="cartao_lento">O cartão é mais lento que o celular: a IA e os livros grandes demoram mais para abrir.</string>
+    <string name="cartao_android_10">Neste Android, desinstalar o Bornal apaga o que ele guardou no cartão.</string>
+    <string name="cartao_passar">Passar para o cartão</string>
+    <string name="cartao_passar_ao_celular">Passar para o celular</string>
+    <string name="cartao_passar_tudo">Passar tudo para o cartão (%1$s)</string>
+    <string name="cartao_trazer_tudo">Passar tudo para o celular (%1$s)</string>
+    <string name="cartao_no_cartao">%1$s, no cartão</string>
+    <string name="cartao_levando">Passando para o cartão de memória</string>
+    <string name="cartao_trazendo">Passando para o celular</string>
+    <string name="cartao_fora_titulo">O cartão não está no celular</string>
+    <plurals name="cartao_fora_itens">
+        <item quantity="one">%1$d arquivo (%2$s) está nele e volta a funcionar quando você o puser de novo.</item>
+        <item quantity="other">%1$d arquivos (%2$s) estão nele e voltam a funcionar quando você o puser de novo.</item>
+    </plurals>
+    <string name="cartao_fora_baixar">Enquanto isso, o que for baixado fica no celular.</string>
+    <string name="cartao_esquecer">Não usar mais esse cartão</string>
+    <string name="cartao_esquecer_pergunta">Não contar mais com esse cartão?</string>
+    <string name="cartao_esquecer_texto">Os arquivos dele saem da lista do Bornal e podem ser baixados de novo. No cartão, nada é apagado.</string>
     <string name="espaco_apagar_pergunta">Apagar “%1$s” do celular?</string>
 </resources>

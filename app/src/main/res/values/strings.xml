@@ -106,7 +106,7 @@
     <string name="remover_titulo">Remover tudo</string>
     <string name="remover_texto">Apaga a pasta e desinstala o app.</string>
     <string name="remover_pergunta">Apagar %1$s e desinstalar?</string>
-    <string name="remover_aviso">Livros, mapas, notas e a cópia protegida serão apagados. Não dá para desfazer.</string>
+    <string name="remover_aviso">Livros, mapas, notas e a cópia protegida serão apagados, também do cartão de memória, se houver. Não dá para desfazer.</string>
     <string name="remover_botao">Apagar tudo</string>
 
     <string name="bateria_titulo">Evitar que o celular suspenda o Bornal</string>

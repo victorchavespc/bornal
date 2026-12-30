@@ -1,8 +1,10 @@
 package io.github.victorchavespc.bornal.pasta
 
 import android.Manifest
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Environment
@@ -10,6 +12,7 @@ import android.provider.Settings
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
+import io.github.victorchavespc.bornal.Ajustes
 import io.github.victorchavespc.bornal.BuildConfig
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Faxina
@@ -17,12 +20,15 @@ import io.github.victorchavespc.bornal.nucleo.Indice
 import io.github.victorchavespc.bornal.nucleo.ItemIndice
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
+import io.github.victorchavespc.bornal.nucleo.RaizSegura
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -36,14 +42,20 @@ data class EstadoPasta(
     val tamanhoTotal: Long,
     val porTipo: Map<TipoItem, Long>,
     val problemas: Int,
-    /** Faz parte do estado: trocar um pacote por outro do mesmo tamanho também é mudança. */
+    /** Só o que se pode abrir agora. Faz parte do estado: trocar um pacote por outro do mesmo tamanho também é mudança. */
     val indice: Indice = Indice(),
     /** Muda quando entra, sai ou troca de nome qualquer arquivo. Um que acabou de ser gravado só troca de nome: o tamanho da pasta é o mesmo. */
     val marca: Int = 0,
+    /** Os cartões de memória que estão no celular; vazio se não há ou se a pasta única não foi liberada. */
+    val cartoes: List<CartaoPresente> = emptyList(),
+    /** O que está num cartão que saiu do celular: volta com ele. */
+    val fora: List<ItemIndice> = emptyList(),
+    /** O cartão escolhido para o que for baixado; nulo é o celular. */
+    val guardarNo: String? = null,
 )
 
 /** Decide onde fica a pasta Bornal e a mantém pronta. Todo acesso a arquivo parte de [EstadoPasta.pasta]. */
-class Armazenamento(private val contexto: Context) {
+class Armazenamento(private val contexto: Context, private val ajustes: Ajustes = Ajustes(contexto)) {
     private val trava = Mutex()
     private val _estado = MutableStateFlow<EstadoPasta?>(null)
     val estado: StateFlow<EstadoPasta?> = _estado
@@ -66,14 +78,75 @@ class Armazenamento(private val contexto: Context) {
         }
     }
 
-    suspend fun livre(): Long = withContext(Dispatchers.IO) { pasta().arquivos.raiz.usableSpace }
+    /** Espaço no lugar para onde vai o que for baixado. */
+    suspend fun livre(): Long = withContext(Dispatchers.IO) { pasta().run { arquivos.anexa?.takeIf { noCartao(this) } ?: arquivos }.raiz.usableSpace }
+
+    /** Onde gravar um arquivo que vai chegar: celular ou cartão, pela escolha da pessoa e pelo que cabe. */
+    suspend fun destinoDe(caminho: String, tamanho: Long): RaizSegura = withContext(Dispatchers.IO) { pasta().let { it.destinoDe(caminho, tamanho, noCartao(it)) } }
+
+    private fun noCartao(pasta: PastaBornal) = pasta.cartao != null && pasta.cartao?.id == ajustes.cartao
+
+    /** Cartão posto ou tirado com o app aberto. Ao tirar pelos Ajustes do Android, o aviso chega antes, e dá tempo de fechar o que estava aberto nele. */
+    fun vigiarCartao(escopo: CoroutineScope) {
+        val avisos = IntentFilter().apply {
+            listOf(Intent.ACTION_MEDIA_MOUNTED, Intent.ACTION_MEDIA_EJECT, Intent.ACTION_MEDIA_UNMOUNTED, Intent.ACTION_MEDIA_REMOVED, Intent.ACTION_MEDIA_BAD_REMOVAL).forEach(::addAction)
+            addDataScheme("file")
+        }
+        val ouvinte = object : BroadcastReceiver() { override fun onReceive(contexto: Context, aviso: Intent) { escopo.launch { medir() } } }
+        contexto.registerReceiver(ouvinte, avisos)
+    }
 
     suspend fun medir() = withContext(Dispatchers.IO) {
-        trava.withLock { _estado.value?.let { publicar(it.pasta, it.pastaUnica) } }
+        trava.withLock { _estado.value?.let { publicar(comOCartaoDeAgora(it.pasta, it.pastaUnica), it.pastaUnica) } }
+    }
+
+    private fun cartoes(unica: Boolean) = if (unica) Cartoes.presentes(contexto) else emptyList()
+
+    /** O cartão pode ter entrado ou saído. Vale o escolhido e, sem ele, o que guarda algum arquivo. A pasta só troca se ele mudou: quem a está usando não percebe nada. */
+    private fun comOCartaoDeAgora(pasta: PastaBornal, unica: Boolean): PastaBornal {
+        val presentes = cartoes(unica).map { it.cartao }
+        val cartao = if (presentes.isEmpty()) null else presentes.firstOrNull { it.id == ajustes.cartao } ?: pasta.lerIndice().itens.map { it.cartao }.toSet().let { usados -> presentes.firstOrNull { it.id in usados } }
+        if (cartao == pasta.cartao) return pasta
+        val semEle = PastaBornal(pasta.arquivos.raiz)
+        if (cartao == null) return semEle
+        return try { PastaBornal(pasta.arquivos.raiz, cartao).also(::preparar) } catch (erro: IOException) {
+            // Cartão protegido contra gravação ou com defeito: o app segue só com o celular.
+            Log.w(MARCA, "Cartão indisponível", erro)
+            semEle
+        }
+    }
+
+    /** [id] nulo: o que for baixado fica no celular. O que já está no cartão continua nele, e valendo. */
+    suspend fun guardarEm(id: String?) = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = _estado.value ?: return@withLock
+            // O pedaço de download que ficaria lá não continua no celular: recomeça.
+            if (id == null) atual.pasta.arquivos.anexa?.let { la -> PastaBornal.NO_CARTAO.flatMap(la::listar).filter { it.endsWith(RaizSegura.SUFIXO_PARCIAL) }.forEach(la::apagar) }
+            ajustes.cartao = id
+            publicar(comOCartaoDeAgora(atual.pasta, atual.pastaUnica), atual.pastaUnica)
+        }
+    }
+
+    /** O cartão se perdeu ou não volta mais: o que estava nele sai da lista. No próprio cartão, nada muda. */
+    suspend fun esquecerCartao() = withContext(Dispatchers.IO) {
+        trava.withLock {
+            val atual = _estado.value ?: return@withLock
+            ajustes.cartao = null
+            val pasta = comOCartaoDeAgora(atual.pasta, atual.pastaUnica)
+            pasta.lerIndice().itens.map { it.cartao }.filter(String::isNotEmpty).toSet().forEach(pasta::esquecerCartao)
+            publicar(pasta, atual.pastaUnica)
+        }
+    }
+
+    /** Passa um arquivo do celular para o cartão, ou de volta. Demora: o resto do app continua usando a pasta enquanto isso. */
+    suspend fun mudarDeLugar(caminho: String, paraOCartao: Boolean, cancelar: () -> Boolean, andar: (Float) -> Unit) = withContext(Dispatchers.IO) {
+        pasta().mudarDeLugar(caminho, paraOCartao, cancelar, andar)
+        medir()
     }
 
     private fun publicar(pasta: PastaBornal, unica: Boolean) {
-        val indice = pasta.lerIndice()
+        val (fora, itens) = pasta.lerIndice().itens.partition(pasta::fora)
+        val indice = Indice(itens = itens)
         _estado.value = EstadoPasta(
             pasta = pasta,
             pastaUnica = unica,
@@ -82,6 +155,9 @@ class Armazenamento(private val contexto: Context) {
             problemas = pasta.conferir(completo = false).size,
             indice = indice,
             marca = pasta.arquivos.listar().hashCode(),
+            cartoes = cartoes(unica),
+            fora = fora,
+            guardarNo = ajustes.cartao,
         )
     }
 
@@ -89,7 +165,7 @@ class Armazenamento(private val contexto: Context) {
         val pasta = PastaBornal(File(raizCompartilhada(), PastaBornal.NOME))
         preparar(pasta)
         trazerDaAreaPropria(pasta)
-        pasta
+        comOCartaoDeAgora(pasta, true)
     } catch (erro: IOException) {
         Log.w(MARCA, "Pasta compartilhada indisponível", erro)
         null
@@ -112,7 +188,7 @@ class Armazenamento(private val contexto: Context) {
             if (alvo != null) {
                 origem.arquivos.abrir(caminho).use { entrada -> destino.arquivos.gravar(alvo) { entrada.copyTo(it) } }
                 indiceDeOrigem.itens.firstOrNull { it.caminho == caminho }?.let {
-                    destino.gravarIndice(destino.lerIndice().com(it.copy(caminho = alvo)))
+                    destino.mudarIndice { indice -> indice.com(it.copy(caminho = alvo)) }
                 }
             }
             origem.arquivos.apagar(caminho)
@@ -147,7 +223,7 @@ class Armazenamento(private val contexto: Context) {
             val pasta = atual.pasta
             val antigos = pasta.lerIndice().itens.filter { item.pacote.isNotEmpty() && it.pacote == item.pacote && it.caminho != item.caminho }
             // O antigo só sai do índice depois de apagado: se o celular desligar no meio, a limpeza da próxima abertura termina.
-            pasta.gravarIndice(pasta.lerIndice().com(item))
+            pasta.mudarIndice { it.com(item) }
             tirar(pasta, antigos)
             publicar(pasta, atual.pastaUnica)
         }
@@ -156,7 +232,7 @@ class Armazenamento(private val contexto: Context) {
     private fun tirar(pasta: PastaBornal, itens: List<ItemIndice>) {
         if (itens.isEmpty()) return
         itens.forEach { pasta.arquivos.apagar(it.caminho) }
-        pasta.gravarIndice(itens.fold(pasta.lerIndice()) { indice, item -> indice.sem(item.caminho) })
+        pasta.mudarIndice { atual -> itens.fold(atual) { indice, item -> indice.sem(item.caminho) } }
     }
 
     /** Apaga o que [Faxina] aponta e devolve quantos bytes voltaram. [naFila]: caminhos que um download ainda espera. */
@@ -178,14 +254,14 @@ class Armazenamento(private val contexto: Context) {
     suspend fun apagar(caminho: String) = withContext(Dispatchers.IO) {
         trava.withLock {
             val atual = estado.value ?: return@withLock
-            atual.pasta.gravarIndice(atual.pasta.lerIndice().sem(caminho))
+            atual.pasta.mudarIndice { it.sem(caminho) }
             atual.pasta.arquivos.apagar(caminho)
             publicar(atual.pasta, atual.pastaUnica)
         }
     }
 
     suspend fun removerTudo(): Boolean = withContext(Dispatchers.IO) {
-        trava.withLock { pasta().arquivos.apagarTudo() }
+        trava.withLock { pasta().apagarTudo() }
     }
 
     companion object {

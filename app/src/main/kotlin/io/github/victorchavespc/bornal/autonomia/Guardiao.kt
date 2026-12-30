@@ -129,7 +129,7 @@ class Guardiao(
         val caminhos = indice.itens.map { it.caminho }.toSet()
         mudar { it.copy(conferidos = it.conferidos.filterKeys(caminhos::contains), datas = it.datas.filterKeys(caminhos::contains), estragados = it.estragados.filterKeys(caminhos::contains)) }
         val (mudados, faltando) = pasta.conferir(completo = false).partition { it.defeito == Defeito.TAMANHO && editado(it.item, dataDe(pasta, it.item.caminho)) }.run { first.map { it.item } to second.map { it.item }.toSet() }
-        val fila = ((if (tudo) indice.itens else Guarda.paraReler(indice, _estado.value.conferidos, agora())) + mudados).distinct().filter { it !in faltando }
+        val fila = ((if (tudo) pasta.aoAlcance().itens else Guarda.paraReler(pasta.aoAlcance(), _estado.value.conferidos, agora())) + mudados).distinct().filter { it !in faltando }
         val total = fila.sumOf { it.tamanho }.coerceAtLeast(1)
         var lidos = 0L
         val novos = mutableListOf<String>()

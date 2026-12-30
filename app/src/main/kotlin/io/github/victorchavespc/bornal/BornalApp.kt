@@ -100,7 +100,7 @@ class Servicos(app: Application) {
     val ajustes = Ajustes(app)
     val presenca = Presenca()
     val fluidez by lazy { Fluidez(app) }
-    val armazenamento = Armazenamento(app)
+    val armazenamento = Armazenamento(app, ajustes)
     private val cofre: Cofre by lazy { CofreDoAparelho() }
     private val banco by lazy { Banco.abrir(app) }
     val pessoais by lazy { DadosPessoais(banco.pessoal(), cofre) }
@@ -165,6 +165,7 @@ class Servicos(app: Application) {
             if (iaSobDemanda.isInitialized()) ia.saiuDaTela()
             escopo.launch { copiaPessoal.gravarSeMudou() }
         }
+        armazenamento.vigiarCartao(escopo)
         pane.aoAbrir()
         if (ajustes.conversaLigada) conversas.ligar()
         escopo.launch(Dispatchers.IO) { _guias.value = GuiasDoApp.ler(assets) }

@@ -240,6 +240,27 @@ class Robo {
         esperarAte(90_000, "O download não começou: $nome", "ls /storage/emulated/0/Bornal/$pasta") { nome in it && (pequeno || it.trim().endsWith(".parcial")) }
     }
 
+    /** Tira ou põe o cartão de memória, como nos Ajustes do Android. [volume]: o nome que o Android lhe deu. */
+    fun mudarOCartao(volume: String, por: Boolean) {
+        aparelho.executeShellCommand("sm ${if (por) "mount" else "unmount"} $volume")
+        esperarAte(60_000, "O cartão não ${if (por) "entrou" else "saiu"}", "sm list-volumes public") { volume in it && (" mounted " in it) == por }
+    }
+
+    /** Espera o arquivo aparecer ou sumir de um lugar da memória. */
+    fun verArquivo(caminho: String, existe: Boolean) {
+        val fim = SystemClock.uptimeMillis() + 60_000
+        while ((caminho in aparelho.executeShellCommand("ls -d $caminho")) != existe) {
+            if (SystemClock.uptimeMillis() > fim) { fotografar("falhou-arquivo"); error("${if (existe) "Não chegou" else "Não saiu"}: $caminho") }
+            SystemClock.sleep(200)
+        }
+    }
+
+    /** Botão com o tamanho no nome, que muda com os arquivos. */
+    fun tocarNoQueComeca(texto: String) {
+        achar(texto, true, By.pkg(PACOTE).textStartsWith(texto)).click()
+        aparelho.waitForIdle()
+    }
+
     fun cortarAInternet() { aparelho.executeShellCommand("svc wifi disable") }
 
     private fun esperarAte(prazo: Long, falha: String, comando: String = "dumpsys connectivity", certa: (String) -> Boolean) {

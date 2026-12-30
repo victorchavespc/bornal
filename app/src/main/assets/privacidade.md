@@ -38,7 +38,7 @@ A sua fala vira texto no ditado do Bornal, se você o baixou, no reconhecimento 
 
 ## Permissões
 Na primeira abertura o Bornal pede só a pasta e a instalação das próprias atualizações. As outras aparecem na hora do uso, e o aplicativo segue funcionando se você negar.
-- Todos os arquivos: para guardar tudo numa pasta só, a Bornal. O aplicativo não lê outras pastas, a não ser o arquivo ou disco que você escolher.
+- Todos os arquivos: para guardar tudo numa pasta só, a Bornal. O aplicativo não lê outras pastas, a não ser o arquivo ou disco que você escolher. No cartão de memória, se você quiser usá-lo, também há só uma pasta Bornal, com livros, mapas e IA. Seus dados pessoais nunca vão para ele.
 - Localização: mapa, trilha, bússola e posição da família. Fica no celular, a não ser que você mande a alguém.
 - Bluetooth, Wi-Fi por perto e NFC: conversas, Farol e etiqueta.
 - Câmera: código QR, documentos, foto para a IA e foto de planta.
@@ -46,7 +46,7 @@ Na primeira abertura o Bornal pede só a pasta e a instalação das próprias at
 - Notificações e alarmes: avisos que você ligou.
 
 ## Como apagar
-Cada nota, ficha, lugar ou pergunta tem um botão de apagar. Para apagar tudo, vá em Ajustes, Remover tudo: sai a pasta Bornal e o aplicativo, com todos os dados.
+Cada nota, ficha, lugar ou pergunta tem um botão de apagar. Para apagar tudo, vá em Ajustes, Remover tudo: sai a pasta Bornal, com o que o aplicativo guardou no cartão de memória, e o próprio aplicativo, com todos os dados.
 
 ## Crianças
 O Bornal não pede idade nem recolhe dado de ninguém, criança ou adulto.

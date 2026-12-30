@@ -1,12 +1,14 @@
 package io.github.victorchavespc.bornal
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -20,9 +22,11 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.biblioteca.Baixa
 import io.github.victorchavespc.bornal.biblioteca.Catalogo
 import io.github.victorchavespc.bornal.biblioteca.EstadoCatalogo
+import io.github.victorchavespc.bornal.biblioteca.Guardador
 import io.github.victorchavespc.bornal.biblioteca.Guardando
 import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.biblioteca.Situacao
+import io.github.victorchavespc.bornal.nucleo.CartaoSd
 import io.github.victorchavespc.bornal.nucleo.EstadoNoMapa
 import io.github.victorchavespc.bornal.nucleo.FalhaDeDownload
 import io.github.victorchavespc.bornal.nucleo.Faxina
@@ -35,11 +39,14 @@ import io.github.victorchavespc.bornal.nucleo.NoDoZip
 import io.github.victorchavespc.bornal.nucleo.Pacote
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoItem
+import io.github.victorchavespc.bornal.pasta.CartaoPresente
 import io.github.victorchavespc.bornal.pasta.Disco
 import io.github.victorchavespc.bornal.pasta.UltimaLimpeza
 import io.github.victorchavespc.bornal.ui.AcoesBiblioteca
+import io.github.victorchavespc.bornal.ui.AcoesDoCartao
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.DadosBiblioteca
+import io.github.victorchavespc.bornal.ui.DadosDoCartao
 import io.github.victorchavespc.bornal.ui.DadosEspaco
 import io.github.victorchavespc.bornal.ui.DadosLivro
 import io.github.victorchavespc.bornal.ui.DadosZip
@@ -221,5 +228,53 @@ class BibliotecaTelasTest {
         regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Trazer para o celular"))
         regra.onNodeWithText("Trazer para o celular").performClick()
         assertEquals(listOf("trazer Clássicos Pendrive"), pedidos)
+    }
+
+    private fun comCartao(nome: String, tipo: TipoItem, tamanho: Long, cartao: String = "") = ItemIndice((if (tipo == TipoItem.IA) "ia/" else if (tipo == TipoItem.MAPA) "mapas/" else if (tipo == TipoItem.ROTA) "rotas/" else "biblioteca/") + nome, tipo, "2026-05", nome, tamanho, "", cartao = cartao)
+    private val presente = CartaoPresente(CartaoSd("1A2B-3C4D", java.io.File("/storage/1A2B-3C4D/Bornal")), "Cartão SD", 96_000_000_000)
+
+    private fun espacoComCartao(nome: String, aparencia: Aparencia) = mostrar(nome, aparencia) {
+        TelaEspaco(
+            DadosEspaco(
+                7_400_000_000, 21_000_000_000,
+                listOf(comCartao("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000, "1A2B-3C4D"), comCartao("Bahia", TipoItem.MAPA, 1_100_000_000), comCartao("Rotas do Nordeste", TipoItem.ROTA, 210_000_000)),
+                cartao = DadosDoCartao(presente, escolhido = true),
+            ), {}, {}, { _, _ -> }, { _, _ -> }, {},
+        )
+    }
+    @Test fun espacoComCartaoEscura() = espacoComCartao("espaco-cartao", Aparencia.ESCURA)
+    @Test fun espacoComCartaoSol() = espacoComCartao("espaco-cartao-sol", Aparencia.SOL_FORTE)
+    @Test @Config(qualifiers = "pt-rBR-w360dp-h640dp-320dpi", sdk = [29]) fun espacoComCartaoAndroid10() = espacoComCartao("espaco-cartao-10", Aparencia.AUTOMATICA)
+
+    @Test fun cartaoEscolheEPassa() {
+        val pedidos = mutableListOf<String>()
+        val mapa = comCartao("Bahia", TipoItem.MAPA, 1_100_000_000); val rota = comCartao("Rotas do Nordeste", TipoItem.ROTA, 210_000_000); val livro = comCartao("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000, "1A2B-3C4D")
+        mostrar("espaco-cartao-celular") {
+            TelaEspaco(
+                DadosEspaco(7_400_000_000, 21_000_000_000, listOf(livro, mapa, rota), cartao = DadosDoCartao(presente, escolhido = false)), {}, {}, { _, _ -> }, { _, _ -> }, {},
+                AcoesDoCartao({ pedidos += "guardar $it" }, { itens, la -> pedidos += itens.joinToString { it.nome } + if (la) " vai" else " volta" }, { pedidos += "esquecer" }),
+            )
+        }
+        regra.onNodeWithText("No cartão").performClick()
+        regra.onNodeWithText("Passar tudo para o cartão", substring = true).performClick(); regra.onNodeWithText("Passar tudo para o celular", substring = true).performClick()
+        assertEquals("A rota não vai", listOf("guardar true", "Bahia vai", "Wikipédia volta"), pedidos); pedidos.clear()
+        regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Passar para o celular")); regra.onNodeWithText("Passar para o celular").performClick()
+        regra.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Passar para o cartão")); regra.onAllNodesWithText("Passar para o cartão").assertCountEquals(1)[0].performClick()
+        assertEquals(listOf("Wikipédia volta", "Bahia vai"), pedidos)
+    }
+
+    @Test fun cartaoForaDoCelular() {
+        val pedidos = mutableListOf<String>()
+        mostrar("espaco-cartao-fora", Aparencia.ESCURA) {
+            TelaEspaco(DadosEspaco(300_000_000, 21_000_000_000, listOf(comCartao("Rotas do Nordeste", TipoItem.ROTA, 210_000_000)), cartao = DadosDoCartao(null, true, listOf(comCartao("Wikipédia", TipoItem.BIBLIOTECA, 7_072_000_000, "1A2B-3C4D")))), {}, {}, { _, _ -> }, { _, _ -> }, {}, AcoesDoCartao(esquecer = { pedidos += "esquecer" }))
+        }
+        regra.onNodeWithText("1 arquivo (", substring = true).assertExists(); regra.onNodeWithText("Passar para o cartão").assertDoesNotExist()
+        regra.onNodeWithText("Não usar mais esse cartão").performClick(); assertTrue("Pergunta antes", pedidos.isEmpty())
+        regra.onAllNodesWithText("Não usar mais esse cartão")[1].performClick()
+        assertEquals(listOf("esquecer"), pedidos)
+    }
+
+    @Test fun passandoTudoParaOCartao() = mostrar("espaco-cartao-passando") {
+        TelaEspaco(DadosEspaco(7_400_000_000, 21_000_000_000, listOf(comCartao("Bahia", TipoItem.MAPA, 1_100_000_000)), copiando = Guardando(Guardador.TODOS, 0.4f), cartao = DadosDoCartao(presente, true)), {}, {}, { _, _ -> }, { _, _ -> }, {})
     }
 }

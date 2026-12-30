@@ -159,7 +159,8 @@ liberar() {
   adb shell appops set $PACOTE REQUEST_INSTALL_PACKAGES allow
 }
 sumir() { adb uninstall $PACOTE >/dev/null 2>&1 || true; }
-rodar() { PRAZO=600 adb shell am instrument -w -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
+DADOS=() # o que mais a prova precisa saber: -e nome valor
+rodar() { PRAZO=600 adb shell am instrument -w "${DADOS[@]}" -e class "$PACOTE.aparelho.$1" "$PACOTE.aparelho/androidx.test.runner.AndroidJUnitRunner" || echo "Passou do prazo de 10 minutos."; }
 deu_certo() { grep -q '^OK ([1-9][0-9]* tests\?)' <<<"$1"; }
 provas() { # nomes das provas de uma classe
   awk -v classe="^class $1 " '$0 ~ classe { dentro = 1; next } dentro && /^}/ { exit } dentro && match($0, /@Test fun [A-Za-z0-9_]+/) { print substr($0, RSTART + 10, RLENGTH - 10) }' \
@@ -232,6 +233,29 @@ biblioteca() {
   testar LeBiblioteca
   testar LivroNoLeitorDeTela
   testar VoltaNoLivro
+}
+
+# O próprio Android faz um cartão de memória de mentira, de 512 MB, para quem testa apps.
+cartao() {
+  local disco volume nome pasta
+  adb shell am force-stop $PACOTE
+  adb shell sm set-virtual-disk true
+  um_disco() { disco="$(adb shell sm list-disks | tr -d '\r' | head -1)"; [ -n "$disco" ]; }
+  um_volume() { read -r volume _ nome < <(adb shell sm list-volumes public | tr -d '\r' | grep ' mounted ') && [ -n "$nome" ]; }
+  ate() { local t; for t in $(seq 1 45); do if "$@"; then return 0; fi; sleep 2; done; adb shell sm list-volumes; falha "O cartão de prova não apareceu: $1"; }
+  ate um_disco
+  adb shell sm partition "$disco" public
+  ate um_volume
+  pasta="/storage/$nome/Bornal"; [ "$API" -ge 30 ] || pasta="/storage/$nome/Android/data/$PACOTE/files/Bornal"
+  echo "cartão de prova: $volume em /storage/$nome"
+  DADOS=(-e volume "$volume" -e pasta "$pasta")
+  testar UsaCartao
+  DADOS=()
+  ! adb shell "[ -e $pasta/pessoal ]" || falha "Dado pessoal no cartão"
+  adb shell am force-stop $PACOTE
+  adb shell sm unmount "$volume" || true
+  adb shell sm set-virtual-disk false
+  [ -z "$(adb shell "find $PASTA -name '*.parcial'")" ] || falha "A mudança de lugar deixou pedaço para trás"
 }
 
 mapas() {
@@ -450,6 +474,7 @@ acordar; adb shell svc wifi disable
 sumir; adb shell rm -rf $PASTA
 passo "1. Primeira abertura e todas as telas" telas
 passo "Biblioteca" biblioteca
+passo "Cartão de memória" cartao
 passo "Mapa e caminhos" mapas
 if curta; then passo "Passagens em câmera lenta" camera_lenta; fi
 passo "IA sem internet" inteligencia

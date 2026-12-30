@@ -158,7 +158,7 @@ class Downloads(
         fun atual() = _fila.value.firstOrNull { it.pacote.id == id }
         var ultimo = 0L
         try {
-            val gravado = criarBaixador(pasta.arquivos).baixar(pacote, parar = { parado() || atual()?.situacao != Situacao.BAIXANDO }) { feito, total ->
+            val gravado = criarBaixador(armazenamento.destinoDe(pacote.caminho, pacote.tamanho)).baixar(pacote, parar = { parado() || atual()?.situacao != Situacao.BAIXANDO }) { feito, total ->
                 val agora = System.nanoTime()
                 if (agora - ultimo > INTERVALO || feito == total) {
                     ultimo = agora
@@ -167,8 +167,8 @@ class Downloads(
                     atual()?.let(aoAndar)
                 }
             }
-            // A pasta mudou de lugar no meio do caminho: o arquivo ficou na antiga, então recomeça na certa.
-            if (armazenamento.pasta().arquivos.raiz != pasta.arquivos.raiz) throw IOException("A pasta mudou")
+            // A pasta mudou de lugar, ou o cartão saiu, no meio do caminho: o arquivo ficou lá, então recomeça no lugar certo.
+            if (armazenamento.pasta().arquivos.let { it.raiz != pasta.arquivos.raiz || !it.existe(pacote.caminho) }) throw IOException("A pasta mudou")
             // O GitHub não informa o SHA-256 do código: a prova é o ZIP abrir inteiro até a lista do fim.
             if (pacote.sha256 == null && pacote.urlDoSha256 == null && pacote.caminho.endsWith(".zip")) try {
                 Zip(pasta.arquivos.abrirBytes(pacote.caminho)).close()

@@ -61,7 +61,7 @@ class PaginasDoFarol(
 
     private fun t(texto: Int, vararg dados: Any) = contexto.getString(texto, *dados).html()
 
-    private fun vitrine() = Vitrine.de(pasta()?.lerIndice() ?: throw java.io.IOException("Sem pasta"), BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong()) { it.tipo != TipoItem.DOCUMENTO || comDocumentos() }
+    private fun vitrine() = Vitrine.de(pasta()?.aoAlcance() ?: throw java.io.IOException("Sem pasta"), BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toLong()) { it.tipo != TipoItem.DOCUMENTO || comDocumentos() }
 
     private fun itens(): List<ItemIndice> = vitrine().itens
 

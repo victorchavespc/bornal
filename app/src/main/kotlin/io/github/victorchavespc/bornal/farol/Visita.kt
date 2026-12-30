@@ -142,9 +142,8 @@ class Visita(
         while (true) {
             _copia.update { it?.copy(atual = item.caminho, feito = 0) }
             try {
-                val pasta = armazenamento.pasta()
                 var ultimo = 0L
-                Baixador(pasta.arquivos, conexao(endereco)).baixar(pacote, parar = { !isActive }) { feito, total ->
+                Baixador(armazenamento.destinoDe(item.caminho, item.tamanho), conexao(endereco)).baixar(pacote, parar = { !isActive }) { feito, total ->
                     val agora = System.nanoTime()
                     if (agora - ultimo > 300_000_000L || feito == total) { ultimo = agora; _copia.update { it?.copy(feito = feito, esperando = false) } }
                 }

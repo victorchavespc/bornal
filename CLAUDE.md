@@ -19,7 +19,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Nunca coloque no repositório (é público): APK, mapas, modelos, livros, chaves, senhas ou dados pessoais.
 - Nunca copie nome, ícone, textos, visual ou código do app Hardtack.
 - Nunca publique versão se o teste de atualização falhar.
-- Nunca grave fora da pasta `/storage/emulated/0/Bornal`, salvo o que o Android exige na área interna.
+- Nunca grave fora da pasta `/storage/emulated/0/Bornal`, salvo o que o Android exige na área interna e, se a pessoa escolher, livros, mapas e IA na pasta Bornal do cartão de memória. A pasta `pessoal`, o índice, as rotas e os exportados nunca vão para o cartão.
 - Nunca acesse arquivo sem passar pela classe única de acesso, que recusa caminho fora de Bornal.
 - Nunca entregue a pasta `pessoal` por Farol, Passar adiante ou cópia entre aparelhos.
 - Nunca ponha rastreamento, anúncio ou conta. Rede só em download, atualização e no que o usuário ligar.

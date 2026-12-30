@@ -144,6 +144,7 @@ Desempenho e bateria no S26 Ultra, acessibilidade (leitor de tela, fonte grande,
 - Fontes divergentes: use a brasileira e cite. Sem fonte, não publique o passo.
 - Mudado pelo usuário em 27/12/2026: não haverá revisão por profissional, então o app não mostra aviso de revisão. No lugar, mostra riscos e responsabilidade, com aceite na primeira abertura.
 - Mudado pelo usuário em 27/12/2026: os guias têm de servir também a um mundo parado por muito tempo, sem governo, hospital, luz, água encanada nem comércio, com informação completa, objetiva e prática.
+- Mudado pelo usuário em 30/12/2026: fonte oficial continua a primeira escolha, mas deixou de ser obrigatória. O importante é sobreviver: informação útil e aplicável entra também de manual de campo, especialista e prática difundida, com a origem à vista, texto próprio e o aceite dos riscos na primeira abertura. As informações do Hardtack podem vir todas.
 - Confirme cada telefone de emergência em fonte oficial.
 
 # PRIVACIDADE E SEGURANÇA

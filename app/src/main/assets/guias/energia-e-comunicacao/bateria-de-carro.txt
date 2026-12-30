@@ -1,0 +1,36 @@
+titulo: Bateria de carro acende a casa
+resumo: Uma bateria de 45 Ah dá luz de LED por umas 30 horas. Use só a metade, com fusível e longe de chama.
+palavras: bateria 12 volts, inversor, conversor, luz de carro, bateria estacionária, nobreak, ampère-hora, apagão
+veja: energia-solar carregar-sem-rede luz carro-parado
+consulta: 2026-12-30
+fonte: Logistics Cluster da ONU, Sistema de baterias | https://log.logcluster.org/sites/default/files/pages/144/es/sistema-de-bateria.pdf
+fonte: Guia do Hardware, Autonomia e inversores | https://www.hardware.com.br/guias/autonomia
+---
+# Ligar
+1. Bateria em lugar arejado, fora do quarto e longe de fogo e faísca. Tire anel e relógio.
+2. Fusível no fio vermelho, bem perto da bateria.
++ Fio encostado sem fusível fica em brasa e põe fogo na casa.
+3. Lâmpada de LED de 12 volts, rádio ou tomada USB de carro: vermelho no mais, preto no menos. Direto, sem perder nada.
+4. Só tem aparelho de tomada? Use um inversor de carro. Fio grosso e curto, e nada de extensão fina.
++ O inversor gasta uma parte da carga para funcionar. Desligue quando não estiver usando.
+5. Use só a metade da carga. Luz enfraquecendo ou inversor apitando: pare e recarregue.
++ Bateria de carro é feita para dar partida. Esvaziada até o fim algumas vezes, morre.
+# A conta
+A bateria de carro comum tem 45 Ah. Vezes 12 volts, dá 540 watts-hora. A metade que se usa: 270.
+- Com inversor, conte um quinto a menos.
+- Aparelho com motor puxa 3 vezes mais na partida. Geladeira e bomba não dão.
+| Aparelho | Quanto dura com a metade |
+| Lâmpada de LED de 9 watts | 30 horas |
+| Rádio de 5 watts | 54 horas |
+| Encher um celular (20) | 13 vezes |
+| Ventilador de 40 watts | 6 horas |
+| Notebook de 45 watts | 6 horas |
+# Recarregar
+- No carro: ponha de volta e rode, ou deixe o motor ligado ao ar livre, nunca em garagem.
+- Com placa solar de 50 watts e controlador de carga: uns 2 dias de sol para repor a metade.
+- Duas baterias juntas: mais com mais, menos com menos, do mesmo tipo e idade. Dobra o tempo, não a voltagem.
+- Quer ter sempre? Compre uma estacionária, feita para isso.
+# Cuidado
+- Carga demais solta gás que explode. Estufou, esquentou ou cheirou forte: desligue, saia de perto e não use mais.
+- O líquido é ácido: na pele ou no olho, muita água corrente.
+- Se o carro é a sua fuga, não gaste a bateria dele: sem ela, ele não pega.

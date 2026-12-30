@@ -1,0 +1,37 @@
+titulo: Puxar água sem bomba elétrica
+resumo: Sifão para descer, corda com borrachas para o poço, carneiro hidráulico para subir morro sem gastar nada.
+palavras: bomba manual, bomba de corda, bomba rosário, sifão, carneiro hidráulico, mangueira, tirar água do poço, subir água
+veja: poco-e-cisterna limpar-poco tornar-potavel latrina
+pratica: O sifão é prática difundida. As medidas da bomba de corda e do carneiro são de universidades e de um ministério da Saúde.
+consulta: 2026-12-30
+fonte: Ministério da Saúde da Costa Rica, Bomba manual de rosário | https://www.ministeriodesalud.go.cr/index.php/biblioteca-de-archivos-left/documentos-ministerio-de-salud/tecno-ciencia/inventario-tecn-de-agua-de-consumo-humano-tecno-ciencia/almacenamiento-y-distribucion-del-agua-para-consumo-tecno-ciencia/documento-tecnico-tecno-ciencia/1379-bomba-manual-de-rosario-para-pequenas-profundidades/file
+fonte: UDESC, Bomba de corda movida a vento | https://www.udesc.br/arquivos/ceplan/id_cpmenu/1590/5538_1667500811277_1590.pdf
+fonte: UFES, Carneiro hidráulico | https://petengenhariamecanica.ufes.br/sites/petengenhariamecanica.ufes.br/files/field/anexo/jornal_pet_carneiro_hidraulico_compressed.pdf
+fonte: Wikipédia em inglês, Carneiro hidráulico | https://en.wikipedia.org/wiki/Hydraulic_ram
+fonte: wikiHow, Fazer um sifão | https://www.wikihow.com/Siphon-Water
+---
+# Sifão: de cima para baixo, com uma mangueira
+1. O lugar para onde a água vai tem de ficar mais baixo que o lugar de onde ela sai.
+2. Afunde a mangueira inteira na água, devagar, até parar de sair bolha.
+3. Tape uma ponta com o dedo e leve até embaixo. A outra fica no fundo da água, presa com um peso.
+4. Solte o dedo: ela corre sozinha, até secar em cima ou entrar ar.
+- Mangueira comprida: encha por uma torneira, tape as duas pontas e só então ponha no lugar.
+- Nunca puxe gasolina com a boca. Nem água suja.
+# Bomba de corda: para poço raso
+1. Tubo de PVC de 40 a 50 mm, em pé, com a ponta de baixo perto do fundo do poço.
+2. Corda que não apodrece, de 3 mm ou mais, em volta fechada: sobe por dentro do tubo e desce por fora.
+3. Rodelas de borracha de pneu a cada 25 cm, um pouco mais estreitas que o tubo, com um nó de cada lado.
+4. Em cima, uma roda com manivela puxa a corda. Serve roda de bicicleta aro 20 sem o pneu.
+5. No alto do tubo, um T ou um funil joga a água no balde.
++ Cada rodela empurra uma coluna de água. Dá de 20 a 50 litros por minuto, conforme a fundura e o tubo.
+- Tampe a boca do poço e deixe só o buraco da corda e do tubo: balde e bicho sujam a água.
+- Corda e borracha gastam, e a corda raspa na boca de baixo do tubo: lixe essa borda e tenha outras prontas.
+# Carneiro hidráulico: sobe morro dia e noite
+- É uma bomba movida pela própria água que desce. Não usa luz nem combustível.
+- Precisa de água correndo com queda de 1,5 a 9 metros até ele, por um cano reto de 8 a 15 metros.
+- Duas válvulas e uma câmara de ar: uma válvula deixa a água correr e bate fechada; o golpe empurra um pouco pela outra, para cima.
+- A maior parte da água se perde na válvula: é assim mesmo. Leve de volta ao riacho.
+- Ponha uma tela na entrada do cano. Areia e folha travam as válvulas.
+- A câmara de ar pode ser um tubo tampado. Garrafa pet serve, mas é mole e rende menos.
+# Antes de beber
+- Água que sobe fácil não é água limpa. Trate do mesmo jeito.

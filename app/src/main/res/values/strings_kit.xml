@@ -32,6 +32,7 @@
     <string name="tema_desastres">Desastres</string>
     <string name="tema_orientacao">Orientação</string>
     <string name="tema_energia_e_comunicacao">Energia e comunicação</string>
+    <string name="tema_oficios">Fazer e consertar</string>
     <string name="tema_pessoas">Pessoas</string>
 
     <string name="ler_em_voz_alta">Ler em voz alta</string>
@@ -50,6 +51,7 @@
     <string name="guia_assinatura">Do Bornal, app de sobrevivência sem internet. Fontes:</string>
     <string name="inicio_salvos">Guias salvos</string>
     <string name="guia_fontes">Fontes</string>
+    <string name="guia_pratica">Da prática, sem órgão oficial que confirme: %1$s</string>
     <string name="guia_consulta">Fontes consultadas em %1$s. Toque para abrir, com internet.</string>
 
     <string name="socorro_titulo">SOCORRO</string>

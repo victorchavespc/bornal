@@ -1,0 +1,47 @@
+titulo: Plantas que tratam
+resumo: Chás e lavagens com dose da Anvisa: barriga, enjoo, catarro, boca, pele. Alívio leve, não cura de caso grave.
+palavras: chá, erva, fitoterápico, remédio caseiro, camomila, boldo, goiabeira, guaco, babosa, romã, barbatimão, hortelã, gengibre
+veja: diarreia-e-desidratacao dor-de-barriga ferida-infectada febre-e-tosse
+consulta: 2026-12-30
+fonte: Anvisa, Formulário de Fitoterápicos da Farmacopeia Brasileira, 3ª edição, 2026 | https://bibliotecadigital.anvisa.gov.br/jspui/bitstream/anvisa/21045/3/FFFB3%2010%20jun%202026%20c%20ficha%20e%20capa.pdf
+fonte: Anvisa, RDC 10/2010: medida em colher e xícara | https://www.normasbrasil.com.br/norma/resolucao-10-2010_113301.html
+---
+# Antes de tudo
+- Só use planta que você conhece com certeza. Folha parecida mata.
+- Grávida, quem amamenta e menor de 18 anos: não use, salvo onde este guia disser que pode.
+- Febre alta, sangue, dor forte ou piora: é outro guia. O chá não segura.
+# Medida
+- Tudo aqui é para 1 xícara de chá: 150 ml, com a planta seca e picada.
+- Colher de chá, 1 g. De sobremesa, 2 g. De sopa, 3 g. Todas rasas.
+- Abafar: jogue água fervendo por cima, tampe por 5 a 10 minutos e coe. Ferver: 5 minutos no fogo baixo, para casca e folha dura.
+- Faça e tome no mesmo dia.
+# Barriga e enjoo
+- Com diarreia, o soro caseiro vem antes de qualquer chá. O chá, por 5 dias no máximo.
+- Pitangueira se toma aos poucos: 2 colheres de sopa do chá após cada ida ao banheiro, até 10 vezes ao dia.
+| Problema | Planta e dose |
+| Diarreia leve | Folha de goiabeira: 1 colher de sopa, ferver. 2 a 4 vezes ao dia |
+| Diarreia leve | Folha de pitangueira: 1 colher de sopa, abafar. Veja abaixo |
+| Azia | Espinheira-santa: 1 colher de chá, ferver. Até 4 vezes ao dia |
+| Comida pesada | Boldo-do-chile: 1 colher de chá, abafar. 2 a 3 vezes ao dia |
+| Gases e cólica | Hortelã-pimenta: 1 colher de sobremesa, abafar. 3 vezes ao dia |
+| Cólica e má digestão | Macela: 1 colher de chá da flor, abafar. 2 a 3 vezes ao dia |
+| Enjoo de viagem | Gengibre seco: 1 colher de chá rasa, 30 minutos antes de sair |
+# Nervoso, sono e catarro
+- Camomila bem fraca pode a partir de 6 meses: 1 colher de café da flor, 2 vezes ao dia.
+| Problema | Planta e dose |
+| Nervoso, cólica | Camomila: 1 colher de sopa da flor, abafar. 3 vezes ao dia |
+| Nervoso, sono ruim | Capim-limão: 1 colher de sobremesa, abafar. 3 vezes ao dia |
+| Catarro no peito | Guaco: 1 colher de sopa da folha, abafar. 3 vezes ao dia |
+# Boca e garganta: bocheche e cuspa
+- Casca seca de romã: 1 colher de chá, 3 vezes ao dia.
+- Folha de tanchagem: 1 a 2 colheres de sopa, 3 vezes ao dia.
+- Entrecasca de barbatimão: 1 colher de sopa, ferver. 2 a 3 vezes ao dia. Também lava ferida.
+# Pele
+- Babosa: só o gel transparente, em ferida leve e queimadura vermelha ou com bolha pequena. 1 a 3 vezes ao dia.
++ Lave antes. A parte amarela debaixo da casca irrita: deixe escorrer e jogue fora.
+- Calêndula: 1 colher de chá, abafar. Pano molhado no lugar por 30 minutos, 2 a 4 vezes ao dia.
+- Camomila forte: 2 a 3 colheres de sopa. Pano frio para queimadura de sol.
+# Quem não pode
+- Toma remédio para afinar o sangue: camomila, guaco e gengibre, não.
+- Pedra na vesícula ou fígado doente: boldo, hortelã-pimenta e gengibre, não.
+- Goiabeira: a partir de 12 anos. Não para quem tem diabetes ou doença do coração.

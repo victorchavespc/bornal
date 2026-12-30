@@ -1,0 +1,38 @@
+titulo: Tirar o sal da água
+resumo: Ferver e filtrar não tiram sal. Junte o vapor: ele sai doce. Com panela e fogo, ou com plástico e sol.
+palavras: água do mar, água salgada, salobra, destilar, destilador, alambique, dessalinizar, praia, evaporar
+veja: tornar-potavel chuva achar-no-mato sal
+pratica: O jeito da panela é prática difundida, igual em mais de uma fonte. O destilador de sol é do manual do Exército dos EUA.
+consulta: 2026-12-30
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: wikiHow, Transformar água salgada em potável | https://www.wikihow.com/Turn-Salt-Water-Into-Drinking-Water
+fonte: wikiHow, Fazer água destilada | https://www.wikihow.com/Make-Distilled-Water
+fonte: Wikilivros, Destilação da água | https://en.wikibooks.org/wiki/Drinking_Water/Distillation
+fonte: Primal Survivor, Destilador de sol | https://www.primalsurvivor.net/diy-solar-still/
+---
+# Com panela e fogo
+1. Ponha um copo de metal no meio da panela grande. Ele tem de ser mais baixo que a borda. Pedra limpa dentro, se boiar.
+2. Despeje a água salgada em volta, bem abaixo da boca do copo.
+3. Vire a tampa de cabeça para baixo, com o puxador bem em cima do copo, sem encostar nele.
++ Sem tampa que sirva, use papel-alumínio preso na borda, com uma barriga no meio.
+4. Fogo baixo, só tremendo. Fervura forte joga sal dentro do copo.
+5. Ponha gelo ou água fria em cima da tampa, e troque quando esquentar.
++ O vapor vira água ao bater no frio e escorre até o puxador, de onde pinga no copo.
+6. Apague antes de secar o fundo. Espere 30 minutos para mexer.
+7. Prove: não pode ter gosto de sal. Se tiver, respingou: comece de novo com fogo mais baixo.
+# Com plástico e sol
+1. Cave um buraco redondo de 1 metro de largura e 60 cm de fundo, onde bate sol quase o dia todo.
+2. No meio, um buraco menor com um pote em pé dentro.
+3. Cubra com plástico transparente e prenda a borda toda com terra.
+4. Pedra no meio do plástico, para ele descer uns 40 cm, em bico, bem em cima do pote. Sem encostar na terra.
+5. Água salgada ou suja vai numa valeta do lado de fora, a 25 cm da borda, com 25 cm de fundo e 8 de largura.
++ A terra filtra, o sol evapora, e a água doce pinga do bico do plástico.
+- Uma mangueirinha do pote até fora deixa beber sem desmanchar.
+- Folha verde dentro do buraco ajuda. Nunca planta venenosa.
+# Quanto rende
+- O de sol dá de meio a 1 litro por dia, e muitas vezes menos. Uma pessoa gasta 2 litros ou mais: faça vários.
+- Cavar no calor gasta mais água do que ele devolve. Cave cedo ou à noite.
+- Com fogo rende bem mais, mas leva muita lenha. Chuva é sempre melhor: arme a lona antes.
+# O que não sai
+- Gasolina, solvente e outros que evaporam sobem junto com o vapor. Água com cheiro de combustível não serve.
+- Nunca beba água do mar, nem pouca, nem misturada.

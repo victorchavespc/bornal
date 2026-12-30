@@ -41,6 +41,7 @@ internal class Impressos(private val contexto: Context) {
         guia.ligar?.let { append("<p class='ligar'>${contexto.getString(R.string.ligar_numero, it).html()}</p>") }
         append(roupa.secoes(guia))
         append("<footer><p>${contexto.getString(guia.lembrete).html()}</p>")
+        guia.pratica?.let { append("<p>${contexto.getString(R.string.guia_pratica, it).html()}</p>") }
         append("<p>${contexto.getString(R.string.impresso_fontes, guia.consulta.split("-").reversed().joinToString("/")).html()}</p><ul>")
         guia.fontes.forEach { append("<li>${it.nome.html()}: ${it.endereco.html()}</li>") }
         append("</ul></footer>")

@@ -1,0 +1,39 @@
+titulo: Afiar faca, facão, machado e enxada
+resumo: Faca na pedra molhada, a 20 graus. Machado, foice e enxada na lima, sempre com luva e nunca contra o fio.
+palavras: amolar, afiar, faca cega, pedra de amolar, chaira, lima, machado, foice, facão, enxada, rebarba, gume
+veja: abater-e-limpar buscar-recursos horta-rapida
+pratica: O ângulo e o jeito vêm de fabricantes de facas e do SENAR do Paraná. Afiar na caneca é prática difundida.
+consulta: 2026-12-30
+fonte: SENAR Paraná, Machado e foice | https://www.sistemafaep.org.br/wp-content/uploads/2021/11/PR.0251-Machado-Foice_web.pdf
+fonte: Tramontina, Afiação | https://www.tramontina.com.br/on/demandware.static/-/Library-Sites-TramontinaSharedLibrary/default/dw2b036977/landingPages/churrasco/Afiacao-Portugues.pdf
+fonte: Outdoor Life, Afiar machado com lima | https://www.outdoorlife.com/gear/how-to-sharpen-an-axe/
+fonte: This Old House, Afiar machado | https://www.thisoldhouse.com/tools/22779103/how-to-sharpen-an-axe
+fonte: Victorinox, Como afiar a faca | https://www.victorinox.com/pt-BR/cms/how-to-sharpen-your-kitchen-knife/
+---
+# Faca na pedra
+1. Pedra de molho por 10 minutos e com pano molhado embaixo, para não andar. Mantenha sempre molhada.
+2. Encoste a lâmina a 20 graus. Numa faca de 5 cm de largura, as costas ficam a 1,7 cm da pedra: um dedo.
+3. Passe do cabo à ponta, com o mesmo ângulo, sempre do mesmo lado, até aparecer uma rebarba no outro.
++ Rebarba é um fiapo de metal na beira. Ela diz que aquele lado já chegou.
+4. Vire e faça igual, até a rebarba mudar de lado.
+5. Passe para o lado fino da pedra e vá aliviando a mão, um lado de cada vez.
+6. Lave, seque e teste: ela corta folha de papel ou tomate sem apertar.
+# Sem pedra
+- O anel áspero do fundo de caneca ou prato de louça serve: 5 a 10 passadas de cada lado, no mesmo ângulo.
+- Chaira não afia, acerta o fio: ponta apoiada num pano, 5 passadas de cada lado, da base à ponta.
+# Machado
+1. Luva na mão e lima com cabo.
+2. Deite o machado no chão, com um pau entre o cabo e a lâmina, para o fio ficar levantado.
+3. Lime do corpo para fora, acompanhando a curva. Nunca contra o fio: a mão escorrega nele.
+4. Deixe o chanfro com 1 cm de largura. Vire e faça o outro lado igual.
+# Foice, facão e enxada
+- Mesma lima, mesma luva. Foice para mato grosso: chanfro de 1,5 cm; para mato fino, 2,5.
+- Lima só corta na ida. Na volta, levante. Limpe os dentes dela com escova de aço.
+- Pinte o chanfro com caneta: onde a tinta ficou, a lima não pegou.
+# Para durar
+- Machado e foice: afie todo dia de uso. Pouco e sempre é mais fácil que muito de uma vez.
+- Guarde seco, com capa no fio.
+- Não use machado como marreta.
+# Cuidado
+- Faca cega fere mais: pede força e escorrega.
+- Carregue o machado com capa, segurando perto da lâmina. Ao usar, ninguém dentro do alcance do cabo.

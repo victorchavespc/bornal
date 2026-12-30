@@ -1,0 +1,41 @@
+titulo: Forno de sol
+resumo: Caixa de papelão, alumínio e vidro cozinham arroz e feijão sem lenha nem gás, das 9h às 15h.
+palavras: forno solar, fogão solar, cozinhar com sol, papelão, papel-alumínio, sem gás, sem lenha, semiárido
+veja: cozinhar-sem-energia fogao-de-tijolo tornar-potavel
+pratica: Montagem e tempos vêm de associações e universidade que ensinam o forno no semiárido.
+consulta: 2026-12-30
+fonte: Associação Caatinga, Cartilha do forno solar | https://www.acaatinga.org.br/wp-content/uploads/cartilha-forno-solar.pdf
+fonte: Brasil Solidário, Forno de papelão | https://www.brasilsolidario.org.br/wp-content/uploads/kit_P2.pdf
+---
+# Montar
+1. Duas caixas de papelão, uma dentro da outra. Papelão grosso no fundo e uma folga em toda a volta.
+2. Encha a folga com jornal amassado, palha ou lã. Embaixo também, sem deixar buraco.
+3. Forre por dentro com papel-alumínio ou caixa de leite aberta, lado brilhante para dentro.
+4. No fundo, uma chapa ou assadeira pintada de preto.
+5. Por cima, vidro. Sem vidro, papel filme esticado ou plástico próprio para forno, colado em toda a borda.
+6. Uma aba de papelão forrada de alumínio, presa atrás, joga mais sol para dentro. Escore com uma vareta.
++ O preto vira calor, o vidro não deixa sair e o jornal segura. Chega perto de 150 graus.
+# Cozinhar
+1. Das 9h às 15h, com céu aberto. Se a sua sombra é mais comprida que você, o sol está fraco.
+2. Aponte para o sol e acerte a cada 30 a 40 minutos.
+3. Panela preta, fina, com tampa. Melhor duas pequenas que uma grande.
+4. Não abra para espiar: cada vez que abre, perde calor.
+5. Pegue a panela com pano e tire o rosto de cima quando abrir: o vapor queima.
+# Tempo e água
+- Demora mais que no fogão, mas não queima: dá para sair e voltar.
+- Nuvem passageira não estraga: bastam 20 minutos de sol em cada hora.
+| Comida | Como |
+| Arroz | água de costume, umas 2 horas |
+| Feijão | de molho na véspera, 3 a 5 horas |
+| Peixe | sem água, 1 a 2 horas |
+| Frango e carne em pedaço pequeno | sem água, 2 horas |
+| Carne em pedaço grande | sem água, 3 a 5 horas |
+| Legume | sem água, com tampa |
+| Pão e bolo | esquente o forno vazio por 30 minutos antes |
+# Serve também para
+- Tratar água: a 65 graus ela está pasteurizada, e o forno passa disso. Sem termômetro, deixe até soltar bolha.
+- Secar fruta, erva e carne fina, com o vidro um pouco aberto para sair a umidade.
+- Guardar quente: fechado e na sombra, vira caixa térmica.
+# Cuidado
+- Comida morna por mais de 3 horas estraga. Se o sol sumiu no meio, termine no fogo ou coma já.
+- O brilho do alumínio faz mal aos olhos: não olhe para ele. Criança longe.

@@ -8,7 +8,7 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Português do Brasil, curto, sem jargão. O usuário lê em tela de celular e só tem o celular.
 - Decisão técnica é sua: escolha, registre o motivo em uma linha em `ESTADO.md` (seção Decisões) e siga.
 - Só pare para o que apenas o usuário pode fazer (segredo, permissão, gasto). Enquanto espera, avance em outra parte.
-- Fim de fase: publique a versão, diga em até 8 itens o que testar no aparelho e siga para a próxima.
+- Ao publicar: diga em poucas linhas o que mudou e siga para a próxima. Sem lista de testes: o usuário não tem como testar tudo (30/12/2026) e avisa se achar defeito. A prova é a sua, nas simulações; o que elas não provam, diga.
 
 ## Honestidade
 - Só marque como pronto o que foi testado. Parcial: diga o que falta. Função inexistente não aparece na tela.
@@ -25,9 +25,13 @@ Quando o usuário disser "continue", retome pelo item "Próximo passo" de `ESTAD
 - Nunca ponha rastreamento, anúncio ou conta. Rede só em download, atualização e no que o usuário ligar.
 
 ## Conteúdo de saúde e segurança
-- Só fonte oficial ou diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR; onde elas param, Cruz Vermelha, Médicos Sem Fronteiras, Projeto Esfera, Embrapa, FAO e órgãos de governo de outros países).
-- Cada guia traz fontes com link e data da consulta. Fontes divergentes: use a brasileira e cite.
-- Sem fonte, não publique o passo. Confirme cada telefone de emergência em fonte oficial.
+- O importante é sobreviver (usuário, 30/12/2026): informação útil e aplicável entra mesmo quando nenhum órgão oficial a dá. Fonte de governo costuma supor que o governo vai continuar funcionando: onde ela para, siga adiante.
+- Procure nesta ordem: 1. órgão oficial e diretriz reconhecida (Ministério da Saúde, Anvisa, Butantan, Fiocruz, Bombeiros, Defesa Civil, OMS, CDC, ILCOR, Cruz Vermelha, Médicos Sem Fronteiras, Projeto Esfera, Embrapa, FAO, governos); 2. manual de campo, universidade, extensão rural, entidade técnica, livro ou artigo de especialista; 3. prática difundida, igual em pelo menos duas fontes que não se copiam.
+- Cada guia traz fontes com link e data da consulta. O que veio dos níveis 2 e 3 e nenhum órgão oficial confirma vai na linha `pratica:`, que o app mostra junto das fontes: a pessoa sabe em que está confiando.
+- Fontes divergentes: use a brasileira e cite; se ela só vale havendo socorro, diga também o que fazer sem ele.
+- Nunca invente: passo sem nenhuma fonte não entra. Remédio, dose, corte e o que mata se estiver errado pedem fonte do nível 1 ou manual de medicina de campo. Conselho que circula e faz mal vira aviso de "nunca".
+- Confirme cada telefone de emergência em fonte oficial.
+- Do Hardtack podem vir todas as informações, sempre com texto, desenho e código próprios.
 - Não haverá revisão por profissional: os revisores são o usuário e a IA. O app não diz que houve, e o texto de `riscos.md` deixa isso claro. Mudou `riscos.md` no que importa? Aumente `Ajustes.RISCOS`: o app pede o aceite de novo.
 - Guia serve a dois mundos: com socorro (chame, faça até chegar) e sem ele (seção "Se o socorro não vem" e tema `sem-socorro`). Passo curto, com número e medida; o porquê vai na linha `+`.
 - Sem instrução de arma, explosivo ou armadilha para gente.

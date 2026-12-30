@@ -5,7 +5,7 @@ import java.util.Locale
 
 enum class Tema(val pasta: String) {
     PRIMEIROS_SOCORROS("primeiros-socorros"), SEM_SOCORRO("sem-socorro"), BRASIL("brasil"), AGUA("agua"), COMIDA("comida"), ABRIGO_E_FOGO("abrigo-e-fogo"),
-    DESASTRES("desastres"), ORIENTACAO("orientacao"), ENERGIA_E_COMUNICACAO("energia-e-comunicacao"), PESSOAS("pessoas"),
+    DESASTRES("desastres"), ORIENTACAO("orientacao"), ENERGIA_E_COMUNICACAO("energia-e-comunicacao"), OFICIOS("oficios"), PESSOAS("pessoas"),
 }
 
 data class Fonte(val nome: String, val endereco: String)
@@ -66,6 +66,8 @@ data class Guia(
     val ferramentas: List<String> = emptyList(),
     /** Os guias que mandam fazer o oposto deste, pelo nome do arquivo. Quando o assunto é este, a IA nunca os recebe: com cheiro de gás, "vede as janelas" mata. */
     val contrario: List<String> = emptyList(),
+    /** O que neste guia vem de manual de campo, especialista ou prática, sem órgão oficial que confirme. Aparece junto das fontes. */
+    val pratica: String? = null,
 ) {
     val emergencia: Boolean get() = ligar != null
     private val principal: Secao? get() = secoes.firstOrNull { it.passos.isNotEmpty() }
@@ -100,14 +102,14 @@ data class Guia(
             s.itens.indices.forEach { appendLine("- ${s.itemInteiro(it)}") }
             s.tabela?.emLinhas()?.forEach { appendLine("- $it") }
         }
-        appendLine(); appendLine(assinatura)
+        appendLine(); pratica?.let(::appendLine); appendLine(assinatura)
         fontes.forEach { appendLine("${it.nome}: ${it.endereco}") }
     }.trim()
 
     companion object {
         private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
 
-        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia", "ferramenta", "contrario")
+        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia", "ferramenta", "contrario", "pratica")
         private val DATA = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PASSO = Regex("""^(\d+)\. (.+)$""")
         private val FIGURA = Regex("""^> ([a-z_]+): (.+)$""")
@@ -192,7 +194,7 @@ data class Guia(
             }
             return Guia(
                 id, tema, um("titulo") ?: erro("sem título"), um("resumo") ?: erro("sem resumo"),
-                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa, um("ferramenta")?.split(" ").orEmpty(), um("contrario")?.split(" ").orEmpty(),
+                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa, um("ferramenta")?.split(" ").orEmpty(), um("contrario")?.split(" ").orEmpty(), um("pratica"),
             )
         }
     }

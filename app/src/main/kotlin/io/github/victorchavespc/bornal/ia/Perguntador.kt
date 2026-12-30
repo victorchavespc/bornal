@@ -145,7 +145,7 @@ class Perguntador(
 
         val modelo = (ia.estado.value as? EstadoDaIa.Pronta)?.modelo
         mudar { it.copy(passo = Passo.PENSANDO, falaDepoisDoGuia = ModelosDeIa.alcance(modelo?.pacote) == Alcance.TUDO) }
-        // Em emergência médica só valem os guias, feitos de fonte oficial. Enciclopédia e memória da IA ficam de fora.
+        // Em emergência médica só valem os guias, conferidos com as fontes que citam. Enciclopédia e memória da IA ficam de fora.
         val aoVivo = RespostaAoVivo(Conferente(dosGuias, pergunta))
         ia.responder(Tarefa(PedidoDaIa.REGRAS, PedidoDaIa.montar(pergunta, dosGuias))).collect { pedaco -> aoVivo.juntar(pedaco).let { conferida -> mudar { it.copy(resposta = conferida) } } }
         mudar { it.copy(resposta = aoVivo.terminar(), passo = Passo.PRONTA) }

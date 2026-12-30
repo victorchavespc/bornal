@@ -1,0 +1,52 @@
+titulo: Dor de dente sem dentista
+resumo: Aliviar a dor, tampar o buraco, tratar o inchaço e, no último caso, tirar o dente mole.
+palavras: cárie, buraco no dente, abscesso, dente inflamado, massa, obturação, extração, cravo, gengiva inchada
+veja: dente antibiotico-sem-medico remedio-vencido
+pratica: A massa caseira e a retirada do dente vêm de um manual feito para lugares sem dentista. Só faça se não houver nenhum.
+consulta: 2026-12-30
+fonte: Hesperian, Onde não há dentista: problemas comuns | https://hesperian.org/wp-content/uploads/pdf/en_dent_2024/en_dent_2024_07.pdf
+fonte: Hesperian, Onde não há dentista: tratar a cárie | https://hesperian.org/wp-content/uploads/pdf/en_dent_2024/en_dent_2024_10.pdf
+fonte: Hesperian, Onde não há dentista: tirar um dente | https://hesperian.org/wp-content/uploads/pdf/en_dent_2024/en_dent_2024_11.pdf
+fonte: Médicos Sem Fronteiras, Infecção de dente | https://medicalguidelines.msf.org/en/viewport/CG/english/dental-infections-18482435.html
+---
+# Perigo de morte
+- Não abre a boca, não engole a saliva, inchaço embaixo do queixo, no pescoço ou no olho: pode fechar a garganta. Vale qualquer viagem até um hospital.
+# Descubra o que é
+| Sinal | O que é |
+| Dói com frio ou doce e passa logo | Buraco raso: tampe |
+| Dói sozinho e acorda à noite | Infecção na raiz |
+| Dói ao bater de leve, dente parece mais alto | Infecção na raiz |
+| Bolinha de pus na gengiva, rosto inchado | Abscesso |
+| Gengiva sangra, sem dor num dente só | Sujeira: escove bem 2 vezes ao dia |
+# Alívio
+1. Tire a comida presa com linha ou palito e bocheche água morna.
+2. Adulto: paracetamol, 500 mg a 1 g, de 6 em 6 horas. No máximo 4 g por dia.
++ Ou ibuprofeno, 200 a 400 mg de 6 em 6 horas, com comida. Não na suspeita de dengue nem na gravidez.
+3. Mastigue do outro lado. Nada muito quente, gelado ou apimentado.
+# Tampar o buraco
+1. Só tampe dente que não dói sozinho nem tem inchaço. Fechar pus lá dentro piora.
+2. Boa luz, mãos lavadas, algodão entre a bochecha e a gengiva para secar.
+3. Raspe o que estiver mole nas bordas, com instrumento fervido por 20 minutos. No fundo, não cave: ali está o nervo.
+4. Seque o buraco com algodão.
+5. Misture óxido de zinco em pó com gotas de óleo de cravo até virar massa que não gruda no dedo.
++ Vende em farmácia e em loja de material de dentista. Tenha os dois no kit.
+6. Aperte em camadas até encher e alise a borda.
+7. Morda de leve. Se a massa encosta antes dos outros dentes, raspe o excesso. Dura alguns meses.
+# Rosto inchado ou pus
+1. Pano morno por fora e água morna parada na boca, muitas vezes ao dia. O pus procura a saída.
+2. Bolinha mole de pus na gengiva: fure com agulha fervida, aperte de leve e bocheche.
+3. Rosto inchado ou febre: amoxicilina, se não há alergia. Dose no guia de antibiótico.
+4. O dente continua lá, e a infecção volta. A cura é canal ou tirar.
+# Dá para tirar?
+- Só o que já está mole e dói ao mexer. Dente firme precisa de anestesia e alicate próprio: sem isso, quebra e piora.
+- Não tire de quem sangra fácil, toma anticoagulante ou está com o rosto muito inchado.
+# Tirar o dente, último caso
+1. Lave as mãos, ferva a gaze e o que for usar por 20 minutos.
+2. Segure com gaze, o mais perto da gengiva que der.
+3. Balance devagar para fora e para dentro, cada vez um pouco mais, como quem tira um poste do chão. Sem puxar de uma vez.
+4. Saiu: aperte os lados do buraco com os dedos e morda uma gaze dobrada por 30 minutos.
+5. Confira se a raiz veio inteira.
+# Depois de tirar
+- Primeiro dia: não bocheche, não cuspa com força, não fume, nada quente. O sangue coalhado é o curativo.
+- Do segundo dia em diante: água morna com sal, de leve, e escova.
+- Dor forte 2 ou 3 dias depois: o buraco secou. Lave com água morna e ponha uma bolinha de algodão úmida de óleo de cravo. Troque todo dia.

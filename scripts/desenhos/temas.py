@@ -370,7 +370,25 @@ def mandacaru():
     return une([corpo.difference(une(veios)), chao.difference(rachas)]), une([flores, sol, raios]).difference(corpo.buffer(1.2))
 
 
+def bigorna():
+    """O martelo sobre a bigorna, com a faísca saltando."""
+    antes = sorte.getstate()
+    sorte.seed(56)
+    topo = Polygon([(10, 52), (28, 49.5), (80, 49.5), (86, 53), (86, 60), (66, 62.5), (59, 68), (59, 74), (70, 79), (75, 87), (25, 87), (30, 79), (41, 74), (41, 68), (33, 62.5), (22, 59.5)])
+    ferro = faca(topo, 6, 0.35)
+    veios = une([corte(24 + i * 3.4, 55.4, 45 + i * 9, 55.6 + i * 1.7, 1.7) for i in range(3)] + [corte(45.5 + i * 4.6, 65.5, 45.5 + i * 4.6, 77, 1.7) for i in range(3)]
+                + [corte(34 + i * 7, 83.6, 39 + i * 7, 83.4, 1.7) for i in range(4)])
+    cabo = affinity.rotate(faca(box(46, 24.4, 91, 30.4), 9, 0.3), -24, origin=(46, 27.4))
+    malho = affinity.rotate(faca(une([box(36, 14, 50, 41), box(34, 35, 52, 43)]), 6, 0.3), -24, origin=(46, 27.4))
+    fio = affinity.rotate(une([corte(54, 27.4, 72, 27.2, 1.6), corte(75, 27.6, 88, 27.4, 1.6)]), -24, origin=(46, 27.4))
+    risco = affinity.rotate(une([corte(40 + i * 3.6, 18, 40 + i * 3.6, 31 - i, 1.6) for i in range(3)]), -24, origin=(46, 27.4))
+    faiscas = une([corte_ponta(46 + 11 * math.cos(a), 47 + 9 * math.sin(a), a, r, 2.4) for a, r in ((math.radians(g), 9 if k % 2 else 13) for k, g in enumerate((-176, -160, -143, -126, -22, -6)))])
+    martelo = une([cabo.difference(malho.buffer(1.3)).difference(fio), malho.difference(risco)])
+    sorte.setstate(antes)
+    return une([ferro.difference(veios), martelo.difference(ferro.buffer(1.6))]), faiscas.difference(une([ferro, martelo]).buffer(1.5))
+
+
 DESENHOS = dict(
-    farol=farol, chave=chave, socorros=coracao, brasil=cobra, agua=agua, comida=milho, abrigo=fogo, desastre=tempestade, orientacao=rosa, energia=radio, pessoas=gente,
+    farol=farol, chave=chave, socorros=coracao, brasil=cobra, agua=agua, comida=milho, abrigo=fogo, desastre=tempestade, orientacao=rosa, energia=radio, pessoas=gente, oficios=bigorna,
     livros=livros, bornal=bornal, lampiao=lampiao, pombo=pombo, sozinho=mandacaru,
 )

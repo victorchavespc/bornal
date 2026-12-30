@@ -122,7 +122,7 @@ class PaginasDoFarol(
         guia.ligar?.let { append("<a class='botao socorro' href='tel:${it.html()}'>${roupa.desenho(R.drawable.ic_ligar)}${t(R.string.ligar_numero, it)}</a>") }
         append(roupa.secoes(guia))
         append(lista(t(R.string.guia_veja), guias()?.ligados(guia).orEmpty().map(::linha)))
-        append("<h2>${t(R.string.guia_fontes)}</h2><ul>")
+        append("<h2>${t(R.string.guia_fontes)}</h2>${guia.pratica?.let { "<p>${t(R.string.guia_pratica, it)}</p>" }.orEmpty()}<ul>")
         guia.fontes.forEach { append("<li><a href='${it.endereco.html()}'>${it.nome.html()}</a></li>") }
         append("</ul>")
     })

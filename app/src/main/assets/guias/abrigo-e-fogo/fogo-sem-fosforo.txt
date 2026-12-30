@@ -1,0 +1,44 @@
+titulo: Fogo sem fósforo nem isqueiro
+resumo: Sol com lente, pilha com palha de aço, faísca de pedra e aço. Esfregar madeira é o último, e pede treino.
+palavras: acender fogo, lupa, lente, pilha, palha de aço, bombril, pederneira, sílex, garrafa de água, arco, fricção
+veja: fogo fogo-na-chuva sinalizar-resgate
+pratica: Pilha com palha de aço, garrafa e lata são prática difundida e testada por quem ensina. O arco é do manual militar.
+consulta: 2026-12-30
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Art of Manliness, 9 jeitos sem fósforo | https://www.artofmanliness.com/skills/outdoors/9-ways-to-start-a-fire-without-matches/
+fonte: Outdoor Life, Jeitos estranhos que funcionam | https://www.outdoorlife.com/survival/surprising-firestarting-tricks/
+fonte: Universidade Rutgers, Jeitos de acender fogo | https://recreation.rutgers.edu/node/141
+---
+# Antes de qualquer um
+1. Faça um ninho do tamanho da mão: capim seco, casca desfiada, algodão. Fofo, com um buraco no meio.
+2. Deixe os gravetos prontos ao lado. A brasa dura pouco.
+3. Pegou fumaça? Dobre o ninho em volta da brasa e sopre devagar, até virar chama.
++ O que pega faísca melhor é pano de algodão tostado até ficar preto. O guia Fazer fogo diz como fazer.
+# Pilha e palha de aço
+1. Palha de aço fina, esticada em tira de 15 cm por 1 de largura, dentro do ninho.
+2. Esfregue nela os dois polos de uma bateria de 9 volts. Acende na hora.
+- Pilha comum: duas lado a lado, uma de cabeça para baixo. Encoste palha de aço nas duas pontas ao mesmo tempo.
++ Uma pilha sozinha é fraca: precisa de 3 volts ou mais. Quanto mais fina a palha, melhor.
+- Guarde bateria de 9 volts longe de palha de aço, moeda e chave: ela põe fogo na gaveta.
+# Sol e lente
+1. Lupa, lente de binóculo ou de câmera: ache a distância que dá o menor ponto de luz.
+2. Segure parado sobre algo escuro e seco até sair fumaça. Sopre.
+- Garrafa lisa e transparente, cheia de água limpa e tampada: deitada, o ombro dela junta o sol. Melhor cedo e à tarde.
+- Fundo de lata de bebida bem polido, com chocolate ou pasta de dente, é um espelho curvo. Procure com a mecha o ponto mais claro.
++ Precisa de sol forte e de paciência. Nuvem fina já impede.
+# Pedra e aço
+1. Aço de faca ou lima velha, que não seja inox, contra a quina viva de uma pedra dura.
+2. Bata raspando, com o pulso solto e a mecha segura junto da pedra.
+3. A faísca que cair na mecha vira um ponto vermelho. Sopre de leve.
+- Pederneira de acampar solta faísca muito mais quente e funciona molhada: raspe com as costas da faca.
+# Arco e broca
+1. Tábua de madeira mole e seca, de 2,5 cm de grossura. Perto da beira, um furo raso; embaixo dele, um corte em V.
+2. Broca de madeira dura e reta: 2 cm de grossura, 25 de comprimento.
+3. Arco de galho verde com um cordão bem esticado, enrolado uma volta na broca.
+4. Pé na tábua. Por cima da broca, uma pedra com um buraquinho, para apertar.
+5. Vá e venha com o arco, liso; depois mais rápido e com mais força, até a fumaça sair do V.
+6. O pó preto do V vira brasa: passe para o ninho e sopre.
++ Cansa muito e quase ninguém acerta de primeira. Treine antes de precisar.
+# Nunca
+- Gasolina ou álcool para ajudar a pegar: a chama volta pelo vapor e queima você.
+- Lente, garrafa ou espelho no sol, em cima do mato: esqueceu, vira incêndio.

@@ -6,15 +6,17 @@ ligar: 190
 consulta: 2026-12-30
 fonte: Polícia Militar do Paraná, Segurança residencial | https://www.conseg.pr.gov.br/sites/conseg/arquivos_restritos/files/migrados/File/CARTILHA_SEGURANCA_RESIDENCIAL.pdf
 fonte: Polícia Militar de São Paulo, Segurança em casa | https://www.policiamilitar.sp.gov.br/unidades/ccomsoc/pvs/uploads/pdfs/residencia.pdf
+fonte: Serasa, Reforçar a porta | https://www.serasa.com.br/seguros/blog/como-evitar-arrombamento-de-porta/
 fonte: Brigada Militar do Rio Grande do Sul, Segurança pessoal | https://bm.rs.gov.br/upload/arquivos/202212/28171137-cartilha-de-seguranca-15-bpm-14-12-20.pdf
 ---
 # Prepare
 1. Porta de fora maciça, sem fresta, com boa fechadura, uma tranca a mais e olho mágico.
 + Bata na porta: som oco é madeira fraca. Correntinha não segura ninguém.
 2. Trava nas janelas, também no andar de cima.
-3. Luz na frente e nos fundos.
-4. Corte arbusto que esconde gente. Não deixe escada no quintal.
-5. Combine com vizinhos: um olha pelo outro.
+3. Luz na frente e nos fundos. Dê duas voltas na chave, mesmo com gente em casa.
+4. Reforço barato: chapa de aço no batente, na altura da fechadura, e parafuso mais comprido nela e nas dobradiças.
+5. Corte arbusto que esconde gente. Não deixe escada no quintal.
+6. Combine com vizinhos: um olha pelo outro.
 # No dia a dia
 - Portão e porta trancados também de dia. Muito ladrão só entra porque estava aberto.
 - Veja quem é antes de abrir. Peça o crachá e ligue para a empresa.

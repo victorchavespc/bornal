@@ -16,24 +16,26 @@ class GuiasDoAppTest {
     private val pedidos = mapOf(
         Tema.PRIMEIROS_SOCORROS to "parada-cardiaca engasgo hemorragia choque queimadura infarto avc convulsao alergia-grave asma posicao-de-recuperacao " +
             "cabeca-e-coluna fratura torax hipotermia congelamento insolacao afogamento intoxicacao overdose monoxido-de-carbono choque-eletrico ferida " +
-            "mordida-e-raiva diarreia-e-desidratacao parto dente olhos hipoglicemia dor-e-febre kit",
+            "mordida-e-raiva diarreia-e-desidratacao parto dente olhos hipoglicemia dor-e-febre kit farpa-anzol-e-anel",
         Tema.SEM_SOCORRO to "primeiro-dia-ao-primeiro-ano ficar-ou-sair viajar-a-pe nao-chamar-atencao vigia-e-defesa encontro-com-estranhos " +
             "grupo-e-regras troca buscar-recursos predio-danificado lei-na-crise cabeca-no-lugar ferida-infectada antibiotico-sem-medico " +
             "remedio-vencido remedio-continuo insulina osso-quebrado tiro-e-facada parto-sem-hospital recem-nascido febre-e-tosse " +
-            "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado bebe-sem-leite parar-de-beber evitar-gravidez",
+            "dor-de-barriga surto-e-isolamento sarna-piolho-micose carregar-ferido curativo-improvisado bebe-sem-leite parar-de-beber evitar-gravidez " +
+            "dor-de-dente plantas-que-tratam xixi-ardendo",
         Tema.BRASIL to "jararaca cascavel surucucu coral escorpiao aranha lonomia abelhas agua-viva arraia corrente-de-retorno carrapato leptospirose dengue chagas barragem enchente " +
-            "deslizamento seca-e-calor",
-        Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco",
+            "deslizamento seca-e-calor onca-e-bicho-grande",
+        Tema.AGUA to "tornar-potavel quanto-guardar armazenar escondida-em-casa achar-no-mato achar-no-semiarido chuva poco-e-cisterna filtro-de-areia limpar-poco mar-e-destilar puxar-sem-bomba",
         Tema.COMIDA to "sem-geladeira estoque-de-2-semanas cozinhar-sem-energia racionar coleta pesca conservar horta-rapida " +
             "plantar-para-viver guardar-sementes graos-por-meses galinhas caca-e-armadilha abater-e-limpar charque mandioca-brava " +
-            "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo",
-        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas",
+            "plantas-do-quintal adubo-de-resto fome-longa fogao-de-tijolo forno-solar sal",
+        Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas fogo-sem-fosforo",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
-            "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar carro-na-agua elevador",
-        Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia codigo-morse",
-        Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel",
+            "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar carro-na-agua elevador multidao predio-sem-luz",
+        Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia codigo-morse a-deriva carro-parado",
+        Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel bateria-de-carro",
+        Tema.OFICIOS to "afiar",
         Tema.PESSOAS to "plano-de-familia mochila-de-emergencia criancas idosos-e-pcd animais panico vizinhos seguranca-em-casa boatos-e-golpes " +
-            "evacuacao cuidar-de-doente obito-sem-socorro",
+            "evacuacao cuidar-de-doente obito-sem-socorro cachorro-bravo assalto-e-sequestro",
     ).mapValues { (_, nomes) -> nomes.split(" ").toSet() }
 
     @Test fun temTodosOsTemasDaEspecificacao() {
@@ -121,9 +123,14 @@ class GuiasDoAppTest {
             "fórmula do bebê" to "bebe-sem-leite", "cachaça" to "parar-de-beber", "camisinha" to "evitar-gravidez", "gasolina" to "combustivel",
             "painel solar" to "energia-solar", "preso no elevador" to "elevador", "carro afundando" to "carro-na-agua", "arraia" to "arraia",
             "tirar carrapato" to "carrapato", "mar puxando" to "corrente-de-retorno", "broto" to "horta-rapida", "escara" to "cuidar-de-doente", "nó" to "nos-e-cordas", "como dar um nó" to "nos-e-cordas", "fogão a lenha" to "fogao-de-tijolo",
-        ).forEach { (consulta, esperado) ->
-            val achados = busca.procurar(consulta).map { it.id }
-            assertTrue("$consulta: $achados", esperado in achados.take(6))
-        }
+            "pisoteado" to "multidao", "dor de dente" to "dor-de-dente", "onça" to "onca-e-bicho-grande", "cachorro atacando" to "cachorro-bravo",
+            "naufrágio" to "a-deriva", "chá" to "plantas-que-tratam", "infecção urinária" to "xixi-ardendo", "anzol" to "farpa-anzol-e-anel",
+            "água salgada" to "mar-e-destilar", "bomba manual" to "puxar-sem-bomba", "apartamento" to "predio-sem-luz", "forno solar" to "forno-solar",
+            "fazer sal" to "sal", "amolar faca" to "afiar", "sequestro" to "assalto-e-sequestro", "carro atolado" to "carro-parado",
+            "chupeta" to "carro-parado", "acender fogo sem fósforo" to "fogo-sem-fosforo", "bateria de carro" to "bateria-de-carro",
+        ).mapNotNull { (consulta, esperado) ->
+            val achados = busca.procurar(consulta).map { it.id }.take(6)
+            "$consulta: $achados".takeIf { esperado !in achados }
+        }.let { assertTrue(it.joinToString("\n"), it.isEmpty()) }
     }
 }

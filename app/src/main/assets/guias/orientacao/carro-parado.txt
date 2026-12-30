@@ -1,0 +1,59 @@
+titulo: Carro parado, atolado ou sem bateria
+resumo: Tire todos do carro, sinalize a 50 metros e espere longe da pista. No deserto de gente, fique junto dele.
+palavras: carro quebrado, pane, atolado, lama, areia, chupeta, bateria arriada, pneu furado, estepe, triângulo, macaco, motor fervendo
+veja: carro-na-agua viajar-a-pe sinalizar-resgate combustivel
+pratica: Sinalizar é orientação da Polícia Rodoviária Federal. Desatolar, chupeta e pneu vêm de quem conserta e testa carros.
+consulta: 2026-12-30
+fonte: Portal do Trânsito, com o DNIT e a PRF, Pane na viagem | https://www.portaldotransito.com.br/noticias/atente-aos-cuidados-quando-seu-carro-der-pane-durante-a-viagem-2/
+fonte: Jovem Pan, Carro quebrado na estrada | https://jovempan.com.br/brasil/passo-a-passo-o-que-fazer-se-o-carro-quebrar-na-estrada-nas-ferias/
+fonte: AutoPapo, Atolado na areia | https://autopapo.com.br/noticia/carro-atolado-areia/
+fonte: AutoPapo, Sete saídas para encrenca | https://autopapo.com.br/noticia/7-truques-infaliveis-motorista-safar-encrenca-carro/
+fonte: RAC (Reino Unido), Atolado na lama | https://www.rac.co.uk/breakdown-cover/how-to-free-a-car-stuck-in-mud
+fonte: CNN Brasil, Boris Feldman, Chupeta | https://www.cnnbrasil.com.br/blogs/boris-feldman/auto/como-fazer-chupeta-em-seu-carro-processo-e-simples-mas-pede-cuidado/
+fonte: AutoPapo, Bateria acabou | https://autopapo.com.br/noticia/10-coisas-fazer-bateria-carro-acabar/
+fonte: Doutor Multas, Motor superaquecido | https://doutormultas.com.br/superaquecimento-motor/
+fonte: wikiHow, Trocar o pneu | https://www.wikihow.com/Change-a-Tire
+fonte: Médicos Voadores da Austrália, Carro parado no deserto | https://flyingdoctor.org.au/news/outback-survival-safe-motoring
+---
+# Quebrou na estrada
+1. Pisca-alerta e acostamento, o mais à direita que der. Fuja de curva e de subida.
+2. Saiam todos pelo lado contrário ao dos carros.
+3. Triângulo a 50 metros atrás do carro. Estrada rápida, chuva ou noite: 100.
++ Sem triângulo, galho de árvore no chão, espalhado depois dele. Nunca pneu nem pedra: derrubam moto.
+4. Espere longe da pista, atrás da mureta. Nunca dentro do carro, nem na frente ou atrás dele.
+5. Ligue 191, Polícia Rodoviária Federal, ou para a empresa que cuida da estrada.
+# Longe de tudo
+- Fique junto do carro: ele é visto de longe, uma pessoa a pé não. Muita gente morre tentando andar.
+- Capô aberto e pano claro em cima. Fique na sombra dele, do lado de fora se dentro estiver quente.
+- Guarde água e força. Mexa no carro só cedo ou à noite.
+- Só saia se dali der para ver casa ou gente. Deixe um bilhete com a hora e o rumo.
+# Atolado
+1. Pare de acelerar: a roda cava e afunda.
+2. Tire gente e bagagem.
+3. Cave na frente das rodas que puxam, em rampa. Ponha tapete, tábua ou galho debaixo delas.
+4. Esvazie um pouco os pneus. Ele fica mais largo e agarra mais.
+5. Saia devagar, em segunda marcha, com o pé leve. Não pare até o chão firme.
+6. Não foi? Balance para a frente e para trás, no máximo 8 vezes. Depois, reboque pelo gancho.
+- Ninguém atrás nem na frente das rodas: tapete e pedra voam.
+- Areia seca: molhe na frente das rodas, ela endurece. Encha os pneus de novo antes de correr.
+- Ladeira de terra que não sobe: carro de tração na frente sobe de ré.
+# Bateria arriada
+1. Carro bom perto, sem encostar. Os dois desligados, tudo apagado.
+2. Fio vermelho: do mais da bateria boa ao mais da arriada.
+3. Fio preto: do menos da boa a uma parte de metal do motor do outro carro, longe da bateria.
++ A última ponta solta faísca, e a bateria solta gás que explode. Por isso, longe dela.
+4. Ligue o carro bom por alguns minutos. Depois, dê partida no outro.
+5. Pegou: tire os fios ao contrário e rode com ele, sem desligar.
+- Trocar mais por menos queima os dois carros. Bateria rachada ou vazando: não faça.
+- Câmbio manual pega no tranco: chave ligada, segunda marcha, embreagem no fundo. Empurrem até correr, e solte o pedal.
+# Pneu furado
+1. Chão plano e firme, freio de mão puxado, um calço na roda do outro lado.
+2. Afrouxe as porcas com o carro ainda no chão, meia volta cada.
+3. Macaco no ponto certo da lataria, perto da roda. Suba até ela sair do chão.
+4. Tire as porcas e a roda. Ponha o estepe e as porcas, com a mão.
+5. Baixe e aperte em cruz: uma, depois a do lado oposto.
+- Nem perna nem braço debaixo de carro que está só no macaco.
+# Motor fervendo
+- Pare, desligue e espere 40 minutos. Nunca abra a tampa quente: a água pula e queima o rosto.
+- Frio, complete com água. Continua baixando? Tem vazamento: leve água e pare para completar.
+- Esquentou de novo e não dá para parar ali? Ar quente no máximo, janela aberta: ele tira calor do motor.

@@ -5,7 +5,7 @@ Vale a partir de 30 de dezembro de 2026. Leia uma vez, com calma, antes de preci
 ## Em resumo
 - Havendo socorro, chame primeiro: SAMU 192, Bombeiros 193, Polícia 190. O Bornal é para enquanto a ajuda não chega, ou quando ela não vem.
 - O Bornal é um livro de bolso com ferramentas. Não é médico nem serviço de emergência, e não substitui nenhum deles.
-- Guias, mapas, contas e respostas da inteligência artificial podem ter erro. O aplicativo está em beta e pode falhar.
+- Há guia baseado em prática, e não só em órgão oficial: ele avisa. Guias, mapas, contas e respostas da inteligência artificial podem ter erro. O aplicativo está em beta e pode falhar.
 - O que você faz com o que lê aqui é decisão sua, por sua conta e risco.
 
 ## Chame socorro primeiro
@@ -14,6 +14,7 @@ Se um telefone de emergência atende, ligue antes de qualquer outra coisa. O Bor
 ## Isto não é atendimento médico
 O Bornal traz informação geral. Ele não examina, não dá diagnóstico, não receita e não substitui médico, curso de primeiros socorros nem serviço de emergência.
 Os guias seguem as fontes citadas no fim de cada um, mas são resumos escritos por quem faz o Bornal. Nenhum médico, hospital ou órgão público revisou ou aprovou o texto. Confira na fonte sempre que puder.
+Nem tudo vem de órgão oficial. Governo costuma parar em "chame socorro". Onde ele não diz o que fazer, o guia usa manual de campo, especialista e a prática de quem faz, e avisa isso junto das fontes. Essa parte tem menos prova e mais chance de estar errada. Usar é decisão sua.
 O seu caso pode ser diferente. Idade, peso, gravidez, alergia, doença e outros remédios mudam o que é seguro.
 As partes sobre remédio, dose, ferida, parto e doença sem hospital são para quando não há mesmo quem atenda. Com médico, enfermeiro ou farmacêutico ao alcance, siga o que ele disser.
 

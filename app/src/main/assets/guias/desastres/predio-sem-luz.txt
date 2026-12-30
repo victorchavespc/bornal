@@ -1,0 +1,41 @@
+titulo: Prédio alto sem luz
+resumo: Sem bomba, a caixa do prédio esvazia em horas. Encha tudo já, organize a escada e cuide de quem não desce.
+palavras: apartamento, condomínio, apagão, elevador parado, bomba do prédio, síndico, escada, andar alto, caixa d'água
+veja: falta-de-energia elevador escondida-em-casa carregar-ferido
+pratica: Várias dicas são de quem viveu apagão em apartamento. Escada, vela e quem não desce são dos bombeiros de Nova York.
+consulta: 2026-12-30
+fonte: Bombeiros de Nova York, Emergência em prédio | https://www.nyc.gov/assets/fdny/downloads/pdf/codes/nyc-apartment-building-emergency-guide.pdf
+fonte: Budget Prepped, Apagão em apartamento | https://budgetprepped.pages.dev/blog/apartment-blackout-guide/
+fonte: SíndicoNet, Plano para quedas longas de energia | https://www.sindiconet.com.br/informese/predio-6-dias-sem-luz-sp-noticias-ambiente
+---
+# Na primeira hora
+1. Encha panelas, baldes, garrafas e tudo o que tiver. A água da torneira é só o que sobrou na caixa lá em cima.
++ A bomba do prédio é elétrica. Com todo mundo enchendo, a caixa acaba em horas.
+2. Veja se foi só você, o prédio ou a rua. Só você: disjuntor. Só o prédio: síndico ou zelador.
+3. Tire os aparelhos da tomada e deixe uma lâmpada ligada, para avisar quando voltar.
+4. Escute o elevador: gente presa bate na porta. Fale com ela e ligue 193. Não force a porta.
+5. Lanterna de cabeça para a escada, com as mãos livres. Nada de vela.
+# A escada manda em tudo
+- Desça uma vez e resolva tudo: lixo, água, compra e bicho. Suba com peso dividido em duas mochilas.
+- Uma mão sempre no corrimão, luz na cabeça. Nada guardado na escada nem na porta: é a saída de todos.
+# Quem não desce
+- Bata na porta de idoso, de quem usa cadeira de rodas, oxigênio ou insulina. Hoje, não amanhã.
+- Combinem quem ajuda quem, antes de precisar.
+- Carregar gente pela escada é difícil e perigoso. Aprendam antes, com quem vai ser carregado dizendo como prefere.
+- Aparelho que mantém a vida: saia antes de a bateria acabar.
+# Água e banheiro
+- Descarga: um balde jogado de uma vez no vaso. Só se o esgoto ainda desce.
+- Voltou água pelo ralo ou pelo vaso: ninguém mais dá descarga, e use saco no vaso.
+- Saco dentro do vaso, um pouco de areia, terra ou serragem por cima, amarre bem.
+- Pergunte ao zelador se há torneira no térreo ligada direto à rua: ela não depende da bomba.
+# Comida e calor
+- Geladeira fechada segura 4 horas. Congelador cheio, 48; pela metade, 24.
+- Viva em um cômodo só: o do lado da sombra no calor, o menor no frio.
+- Varanda não é quintal: gerador e churrasqueira ali matam pela fumaça, você e o vizinho de cima.
+# O prédio junto
+- Reunião no térreo no primeiro dia: água, lixo, portão, quem é enfermeiro, quem tem fogareiro, quem mora só.
+- Portão e portaria: abram à mão e façam turno. Prédio aberto e escuro chama ladrão.
+- Quadro de avisos no térreo, com hora em cada recado.
+# Quando sair
+- Calor ou frio que não passa, água no fim, esgoto subindo, ou aparelho médico que vai ficar sem bateria.
+- Combine já com alguém de casa térrea. Vá de dia, antes de a água acabar.

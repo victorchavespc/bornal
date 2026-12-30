@@ -171,7 +171,7 @@ class Ajustes(contexto: Context) {
     companion object {
         private const val PRIMEIRO_MODO = "ia_primeiro_modo:"
         /** Sobe quando `riscos.md` muda no que importa, e aí o aceite é pedido de novo. */
-        const val RISCOS = 4L
+        const val RISCOS = 5L
         private const val PDFS_LEMBRADOS = 200
         /** Preferências que alguma versão já gravou e esta não lê mais: saem na abertura. */
         val APOSENTADAS = listOf("ditado_do_aparelho", "ia_primeiro_modo")

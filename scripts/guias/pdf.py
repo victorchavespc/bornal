@@ -16,7 +16,7 @@ DESENHOS = RAIZ / "app/src/main/res/drawable"
 TEMAS = [
     ("primeiros-socorros", "Primeiros socorros"), ("sem-socorro", "Quando o socorro não vem"), ("brasil", "Brasil: bichos, doenças e enchentes"),
     ("agua", "Água"), ("comida", "Comida"), ("abrigo-e-fogo", "Abrigo e fogo"), ("desastres", "Desastres"), ("orientacao", "Orientação"),
-    ("energia-e-comunicacao", "Energia e comunicação"), ("pessoas", "Pessoas"),
+    ("energia-e-comunicacao", "Energia e comunicação"), ("oficios", "Fazer e consertar"), ("pessoas", "Pessoas"),
 ]
 CROMOS = ["/opt/pw-browsers/chromium", "chromium", "chromium-browser", "google-chrome"]
 e = html.escape

@@ -61,6 +61,7 @@ fun Tema.nome() = when (this) {
     Tema.DESASTRES -> R.string.tema_desastres
     Tema.ORIENTACAO -> R.string.tema_orientacao
     Tema.ENERGIA_E_COMUNICACAO -> R.string.tema_energia_e_comunicacao
+    Tema.OFICIOS -> R.string.tema_oficios
     Tema.PESSOAS -> R.string.tema_pessoas
 }
 
@@ -75,6 +76,7 @@ fun Tema.icone() = when (this) {
     Tema.DESASTRES -> R.drawable.ic_desastre
     Tema.ORIENTACAO -> R.drawable.ic_bussola
     Tema.ENERGIA_E_COMUNICACAO -> R.drawable.ic_raio
+    Tema.OFICIOS -> R.drawable.ic_oficios
     Tema.PESSOAS -> R.drawable.ic_pessoas
 }
 
@@ -159,6 +161,7 @@ private fun DepoisDasSecoes(guia: Guia, veja: List<Guia>, aoAbrirGuia: (Guia) ->
         }
     }
     Cartao(stringResource(R.string.guia_fontes)) {
+        guia.pratica?.let { Text(stringResource(R.string.guia_pratica, it), style = MaterialTheme.typography.bodyMedium) }
         Text(stringResource(R.string.guia_consulta, guia.consulta.split("-").reversed().joinToString("/")), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         guia.fontes.forEach { fonte -> Ligacao(fonte.nome) { aoAbrirFonte(fonte.endereco) } }
     }

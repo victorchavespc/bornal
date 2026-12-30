@@ -1,0 +1,52 @@
+titulo: À deriva no mar
+resumo: Fique no que flutua. Não beba água do mar nem coma sem ter água. Sombra, vigia e sinal.
+palavras: náufrago, naufrágio, barco virou, balsa, jangada, bote, mar aberto, colete, motor parado, pescador
+veja: afogamento sinalizar-resgate mar-e-destilar insolacao
+pratica: Os sinais de terra vêm de navegadores e de quem ensina sobrevivência no mar. O resto é da Sobrasa e de manual militar.
+consulta: 2026-12-30
+fonte: Sobrasa e instrutor da Marinha do Brasil, Naufrágio | https://sobrasa.org/wp-content/uploads/2024/05/NAUFRAGIO-RECOMENDACAO.pdf
+fonte: AMSEA (EUA), Sobrevivência em balsa | https://www.amsea.org/life-raft-survival
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Marinha dos EUA na Segunda Guerra, A bordo da balsa | https://www.artofmanliness.com/skills/survival/wwii-watermanship-week-surviving-aboard-a-life-raft/
+fonte: Curso de segurança para barcos do Canadá, Posições na água fria | https://www.boat-ed.com/canada/studyGuide/The-HELP-and-Huddle-Positions/101199_115995/
+fonte: Universidade de Waikato (Nova Zelândia), Achar terra no mar | https://www.sciencelearn.org.nz/resources/629-locating-land
+---
+# O barco vai afundar
+1. Coletes em todos, já. Peça socorro no rádio, canal 16, ou no celular: diga onde está e quantos são.
++ No Brasil, 185 é a emergência da Marinha, no mar e nos rios.
+2. Junte num saco que flutue: água, lanterna, espelho, faca, corda, chapéu, lona e remédio.
+3. Fique no barco, ou preso a ele por uma corda, enquanto for seguro.
++ Ele é maior que você: é o que se vê de longe.
+4. Pule só se precisar, do lado de onde vem o vento: em pé, pernas juntas, braços cruzados sobre o colete. Roupa e sapato, no corpo.
+# Na água
+1. Boie de costas. Não nade sem destino: cansa e esfria.
+2. Agarre o que flutua: galão, madeira, garrafa pet dentro da camisa.
+3. Sem nada: dê um nó na ponta de cada perna da calça, feche a braguilha e bata a cintura na água, por cima da cabeça. As pernas enchem de ar e viram boia.
+4. Em grupo, fiquem abraçados, crianças no meio. Sozinho, encolha os joelhos no peito.
+5. Óleo na água: nade de costas, contra o vento. Se houver fogo, passe por baixo.
+# Na balsa ou no barco sem motor
+1. Primeiro o ferido. Depois, tire a água de dentro e amarre tudo.
+2. Jogue um balde ou lona amarrada na proa: freia, evita virar e mantém você perto de onde pediu socorro.
+3. Faça sombra e use roupa e chapéu. De dia, no calor, molhe a roupa no mar e torça.
+4. Um vigia sempre, em turnos, com espelho e apito na mão.
+5. Remédio de enjoo antes de enjoar: vômito gasta a água do corpo.
+6. Mão e pé dentro. Nada que fure solto no chão.
+# Água
+- Nas primeiras 24 horas, água só para ferido, doente e criança. Depois, divida: cerca de meio litro por pessoa, por dia.
+- Chuva é a sua fonte. Lave o sal da lona com a primeira água e guarde o resto em tudo o que tiver. Beba o máximo enquanto chove.
+- Nunca beba água do mar nem urina. Aumentam a sede, dão delírio e matam.
+- Não beba líquido de peixe.
+# Comida
+- Sem água, não coma. A digestão gasta a água do corpo, e dá para viver semanas sem comer.
+- Peixe de mar aberto, fresco e com escama comum, pode ser comido cru. Peixe que incha ou tem espinho mole, não.
+- A sombra do barco atrai peixe. À noite, a lanterna atrai mais. Não amarre a linha no bote nem na mão.
+# Terra perto
+- Nuvem parada, com o resto do céu limpo ou andando, costuma estar em cima de terra.
+- Bando de aves ao entardecer voa para a terra. De manhã, vem dela.
+- Água que clareia está mais rasa. Galho e folha boiando também indicam costa.
+- À noite ou com neblina, escute a arrebentação e sinta o cheiro de mangue: chegam antes da vista.
+- Só reme com a terra à vista. Antes disso, poupe força.
+# Chegar à praia
+1. Fique de sapato, roupa e colete: protegem da pedra.
+2. Em praia, entre onde a onda quebra. O trecho liso entre duas ondas é corrente que puxa para fora.
+3. Em pedra, procure onde a onda sobe sem estourar. Agarre, espere ela descer e suba depressa.

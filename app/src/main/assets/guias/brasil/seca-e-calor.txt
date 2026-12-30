@@ -1,19 +1,32 @@
 titulo: Seca e calor no semiárido
 resumo: Água a cada 2 horas, sombra nas horas quentes e nada de queimada.
 palavras: sertão, caatinga, estiagem, carro-pipa, umidade baixa, onda de calor
-veja: insolacao achar-no-semiarido
-consulta: 2026-12-24
+veja: insolacao achar-no-semiarido escondida-em-casa tornar-potavel
+consulta: 2026-12-30
 fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
 fonte: Defesa Civil Nacional, Baixa umidade do ar | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/baixa_umidade_ar.pdf
+fonte: Organização Mundial da Saúde, Calor e saúde | https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health
+fonte: Ready.gov (Defesa Civil dos EUA), Seca | https://www.ready.gov/drought
 fonte: Funasa, Manual de Saneamento (2019) | https://lacen.saude.pr.gov.br/sites/lacen/arquivos_restritos/files/documento/2025-09/manual_de_saneamento_funasa_5_edicao_2019.pdf
 ---
 # Faça assim
 1. Beba água a cada 2 horas, mesmo sem sede.
++ No calor forte, um adulto precisa de 2 a 3 litros por dia.
 2. Evite sol e esforço das 10 às 17 horas.
 3. Use roupa leve, clara e folgada, e chapéu.
-4. Cubra as janelas de dia e ventile a casa nas horas frescas.
+4. Cubra as janelas de dia e abra tudo à noite, quando lá fora está mais fresco que dentro.
 5. Nunca deixe criança, idoso ou animal em carro parado.
 6. Veja mais vezes como estão idosos, crianças e doentes.
+# Refrescar sem ar-condicionado
+- Molhe a pele e a roupa com pano ou borrifador. Banho frio curto ajuda mais.
+- Passe de 2 a 3 horas do dia num lugar fresco: posto, igreja, biblioteca, sombra de árvore.
+- Ventilador só até 40 graus. Acima disso ele esquenta o corpo.
+- Carrinho de bebê: nunca cubra com pano seco, que vira forno. Pano fino e molhado, sim.
+# Fazer a água durar
+1. Conserte pingo e vazamento primeiro. Uma gota por segundo perde uns 28 litros por dia.
+2. Banho: molhe, feche, ensaboe, abra só para tirar.
+3. Água de lavar roupa serve para o chão e a descarga.
+4. Na horta, cubra a terra com palha e regue cedo ou à noite.
 # Água de carro-pipa, açude, poço ou cacimba
 - Coe e trate sempre antes de beber: 2 gotas de hipoclorito a 2,5% por litro e 30 minutos de espera.
 - Ferver por 5 minutos também serve.

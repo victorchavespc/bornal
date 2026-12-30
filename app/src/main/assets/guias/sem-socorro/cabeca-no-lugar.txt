@@ -2,6 +2,7 @@ titulo: Cabeça no lugar por meses
 resumo: Medo e tristeza são normais. Rotina, tarefa, sono e conversa seguram. Morte na cabeça é emergência.
 palavras: medo, tristeza, depressão, ansiedade, luto, suicídio, solidão, estresse, trauma, desânimo, esperança
 veja: panico grupo-e-regras
+ferramenta: respiracao paciencia
 consulta: 2026-12-27
 fonte: OMS, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf
 fonte: Médicos Sem Fronteiras, Ansiedade | https://medicalguidelines.msf.org/en/viewport/CG/english/anxiety-18482437.html

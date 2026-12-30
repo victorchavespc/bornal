@@ -10,6 +10,8 @@ fonte: Secretaria da Saúde do Rio Grande do Sul, Criança com diarreia | https:
 fonte: Secretaria da Saúde do Rio Grande do Sul, Caderneta da criança | https://saude.rs.gov.br/upload/arquivos/202304/10162629-rs-nova-caderneta-da-crianca-2022-menina-rs-miolo.pdf
 fonte: Médicos Sem Fronteiras, Diarreia aguda | https://medicalguidelines.msf.org/en/viewport/CG/english/acute-diarrhoea-16689593.html
 fonte: Médicos Sem Fronteiras, Desidratação | https://medicalguidelines.msf.org/en/viewport/CG/english/dehydration-62194197.html
+fonte: Ministério da Saúde, Cólera | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/colera
+fonte: Organização Mundial da Saúde, Cólera (2026) | https://www.who.int/news-room/fact-sheets/detail/cholera
 fonte: NHS (Reino Unido), Diarreia e vômito | https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
 ---
 # Faça assim
@@ -28,6 +30,11 @@ fonte: NHS (Reino Unido), Diarreia e vômito | https://www.nhs.uk/symptoms/diarr
 - Vômitos repetidos, sangue nas fezes, febre alta, recusa de comida.
 - Muito sono ou moleza, sem conseguir beber: é grave, ligue 192.
 - Criança e idoso desidratam depressa: procure atendimento com urgência.
+# Pode ser cólera
+- Começa de repente, muito líquida, uma vez atrás da outra, com vômito e câimbra. Quase nunca dá febre.
+- Pode tirar de 1 a 2 litros por hora e matar em horas. Comece o soro já e vá ao hospital.
+- Vem de água suja e de peixe ou marisco cru. Trate a água, lave as mãos e cozinhe tudo.
++ Sem sintoma também passa, por até 10 dias. Avise a vigilância: um caso pede cuidado na água de todos.
 # Quanto falta de água no corpo
 | Sinal | Falta pouca | Falta muita |
 | Olhos | um pouco fundos | muito fundos |

@@ -42,7 +42,7 @@ class ViagemEMantimentosTest {
         }
         // Pergunta continua pergunta em todos (o tailandês não usa o sinal).
         val perguntas = idiomas.first().frases.indices.filter { idiomas.first().frases[it].endsWith('?') }
-        assertEquals(16, perguntas.size)
+        assertEquals(20, perguntas.size)
         idiomas.filter { it.codigo != "th" }.forEach { idioma ->
             idioma.frases.forEachIndexed { i, frase -> assertEquals("${idioma.nome}, pergunta: $frase", i in perguntas, frase.trim().last() in "?？؟;") }
         }
@@ -51,7 +51,7 @@ class ViagemEMantimentosTest {
     @Test fun frasesPorAssunto() {
         val idiomas = Idioma.ler(asset("frases.txt"))
         val portugues = idiomas.first()
-        assertEquals(62, portugues.frases.size)
+        assertEquals(82, portugues.frases.size)
         // Os assuntos cobrem todas as frases, em ordem e sem buraco; os outros idiomas não os repetem.
         assertEquals(portugues.frases.indices.toList(), portugues.assuntos.flatMap { it.frases })
         assertTrue(portugues.assuntos.all { !it.frases.isEmpty() })

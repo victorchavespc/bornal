@@ -21,6 +21,8 @@ internal object Alarmes {
             "\\b(dedos?|mao|braco|perna|pe)\\b.{0,25}\\b(cortad[oa] fora|decepad[oa]|arrancad[oa]|amputad[oa])" to "hemorragia",
         "\\bconvuls(ao|oes|ionando|ionou)\\b|\\bataque epile\\w+|\\bse debatendo\\b|\\bespum\\w+ (pela|na) boca" to "convulsao",
         "\\b(teve|tendo|ter|sofreu|e|um) (um )?(avc|derrame)\\b|\\b(boca|rosto|face|cara)\\b.{0,15}\\b(tort[oa]|paralisad[oa]|caid[oa])\\b|\\bmetade do (rosto|corpo)\\b|\\bfala\\b.{0,20}\\benrolad[oa]" to "avc",
+        "\\b(carro|caminhonete|caminhao|onibus)\\b.{0,25}\\b(afundando|afundou|submers[oa]|(caiu|dentro) (n[oa]|d[oa]) (rio|lago|lagoa|acude|represa|mar|agua|canal))\\b" to "carro-na-agua",
+        "\\b(mar|repuxo)\\b.{0,15}\\b((me|nos) (puxando|levando|arrastando)|(puxando|levando|arrastando) (o |a |um |uma |meu |minha )*$GENTE)\\b" to "corrente-de-retorno",
         "\\binfart(o|ando|ou|e)\\b|\\b(dor|aperto|pressao|queimacao)\\b.{0,15}\\bno peito" to "infarto",
         "\\bcrise de asma|\\basma\\b.{0,30}\\b(bombinha|ataque|respirar)|\\bchiado\\b.{0,8}\\bno peito" to "asma",
         "\\banafila\\w+|\\bgarganta (esta |ta )?fechando|\\b(comeu|comi|tomou|tomei|picad[oa]|ferroada|abelhas?|vespas?|remedio|camarao|amendoim)\\b.{0,60}\\b(rosto|labios?|lingua|garganta|cara|boca)\\b.{0,20}\\binch\\w+" to "alergia-grave",

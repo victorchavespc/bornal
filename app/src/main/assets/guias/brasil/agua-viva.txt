@@ -1,18 +1,30 @@
 titulo: Água-viva e caravela
 resumo: Saia da água, use vinagre e compressa fria. Nada de água doce, urina ou esfregar.
 palavras: caravela, queimadura no mar, praia, tentáculo, medusa
+veja: arraia alergia-grave corrente-de-retorno
 ligar: 192
-consulta: 2026-12-24
-fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+consulta: 2026-12-30
+fonte: Ministério da Saúde, Águas-vivas e caravelas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aguas-vivas-e-caravelas
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Água-viva | https://medlineplus.gov/ency/article/002845.htm
 ---
 # Faça agora
 1. Saia da água.
 2. Aplique bastante vinagre por pelo menos 30 segundos. Sem vinagre, lave com água do mar.
-3. Tire com cuidado os tentáculos que sobraram, sem esfregar nem raspar.
-4. Não encoste neles com a mão nua.
-5. Ponha compressa fria, sem encostar gelo na pele.
-6. Falta de ar, vômito, desmaio, dor no peito ou área grande queimada: ligue 192.
+3. Tire com cuidado os tentáculos que sobraram, com pinça ou luva, sem esfregar. Nunca com a mão nua.
++ O fio solto ainda tem milhares de células que não dispararam. O vinagre trava essas células.
+4. Passe vinagre de novo onde estavam os tentáculos.
+5. Ponha compressa gelada: água do mar gelada, ou gelo dentro de saco e pano.
++ Guia de fora manda água quente. Aqui vale o Ministério da Saúde: compressa fria, e nunca de água doce.
+6. Vá ao serviço de saúde se a dor não ceder, se pegou o olho ou a boca, ou se é criança.
+# Ligue 192
+- Falta de ar, vômito, desmaio, dor no peito, coração descompassado, câimbra pelo corpo ou área grande queimada.
 # Não faça
 - Não use água doce, urina, álcool nem gelo direto na pele.
 - Não esfregue areia nem toalha.
+# O que esperar
+- Arde ou dói de 30 minutos a 24 horas. Ficam riscos inchados na pele, às vezes com bolha.
+- Bolha ou pele escura no dia seguinte: mostre ao médico. A mancha pode durar meses.
+# Para evitar
+- Bandeira lilás no posto do guarda-vidas avisa que há água-viva. Sem bandeira, pergunte.
+- Viu alguma na areia: há outras no mar. Não toque, nem na morta: ela ainda queima.
+- Ande calçado na beira do mar.

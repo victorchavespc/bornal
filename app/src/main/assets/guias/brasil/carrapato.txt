@@ -1,6 +1,6 @@
 titulo: Carrapato e febre maculosa
 resumo: Tire com pinça, puxando reto. Febre nos 14 dias seguintes: posto de saúde já, e conte do carrapato.
-palavras: tirar carrapato, febre maculosa, carrapato-estrela, micuim, capivara, cavalo, picada, mato, trilha, manchas, pinça
+palavras: tirar carrapato, febre maculosa, micuim, capivara, cavalo, picada, mato, trilha, manchas, pinça
 veja: dor-e-febre animais
 ligar: 192
 consulta: 2026-12-30

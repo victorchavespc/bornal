@@ -2,7 +2,7 @@ titulo: Crianças
 resumo: Fique calmo, diga a verdade com palavras simples e mantenha comida, sono e brincadeira.
 palavras: filho, bebê, medo, perdida, escola, desastre, choro
 veja: diarreia-e-desidratacao recem-nascido bebe-sem-leite cabeca-no-lugar
-ferramenta: plano
+ferramenta: plano damas
 consulta: 2026-12-30
 fonte: CDC, Ajudar a criança depois de um desastre | https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html
 fonte: Organização Mundial da Saúde, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf

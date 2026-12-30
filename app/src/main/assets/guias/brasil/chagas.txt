@@ -1,8 +1,10 @@
 titulo: Doença de Chagas
 resumo: Achou barbeiro em casa? Não esmague: guarde em pote e leve ao serviço de saúde.
 palavras: barbeiro, chupão, procotó, bicudo, inseto, casa de taipa, açaí, caldo de cana
-consulta: 2026-12-24
+veja: dor-e-febre
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Doença de Chagas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/doenca-de-chagas
+fonte: Organização Mundial da Saúde, Doença de Chagas (2026) | https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)
 ---
 # Achou um barbeiro
 1. Não esmague nem aperte: a doença está nas fezes dele.
@@ -14,12 +16,23 @@ fonte: Ministério da Saúde, Doença de Chagas | https://www.gov.br/saude/pt-br
 - As fezes do barbeiro entram na picada, em ferida, no olho ou na boca.
 - Por comida ou bebida contaminada.
 - Da mãe para o bebê.
+# Quanto tempo depois
+| Como pegou | Os sinais aparecem em |
+| Picada do barbeiro | 4 a 15 dias |
+| Comida ou bebida | 3 a 22 dias |
 # Sinais do começo
 - Febre por mais de 7 dias, dor de cabeça e muita fraqueza.
 - Inchaço no rosto e nas pernas.
 - Ferida parecida com furúnculo onde o barbeiro picou.
-- Procure o médico logo: o remédio é grátis e funciona melhor no início.
+- Procure o médico logo: o remédio é de graça no SUS e, tomado no começo, cura.
++ Vários da mesma casa ou da mesma festa com febre longa: avise a vigilância. Pode ter sido a comida.
 # Anos depois
-- Pode atingir o coração, o esôfago e o intestino. Quem morou em área com barbeiro deve pedir o exame, mesmo sem sintoma.
+- Pode atingir o coração, o esôfago e o intestino, de 10 a 30 anos depois.
+- Peça o exame de sangue, de graça, mesmo sem sentir nada, se você:
+- Morou em área com barbeiro ou em casa de parede com fresta.
+- Tem pai, mãe ou irmão com Chagas.
+- Recebeu sangue antes de 1992.
+- Está grávida: entra no pré-natal.
 # Para evitar
 - Tela em portas e janelas ou mosquiteiro. Guarde alimentos em recipiente fechado.
+- O barbeiro se esconde de dia em fresta de parede e telhado, galinheiro, curral e depósito. Tape frestas e olhe esses lugares.

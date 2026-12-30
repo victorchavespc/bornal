@@ -155,6 +155,17 @@ class PerguntarTest {
         assertEquals("quem bate na porta não bateu a cabeça", null, busca.emergencia("Estranhos bateram na porta pedindo ajuda, abro?"))
     }
 
+    /** "Cheiro de gás na cozinha" levava junto o forno de sol, e a IA leve respondia que não achou nada. */
+    @Test fun naEmergenciaSoEntraGuiaLigadoAEla() {
+        val soltos = frases("emergencias").map { it.substringBefore(" => ") }.flatMap { pergunta ->
+            val urgente = busca.emergencia(pergunta) ?: return@flatMap emptyList()
+            busca.trechosDosGuias(pergunta).map { (it.de as Procedencia.DeGuia).guia }.distinct().map { id -> guias.first { it.id == id } }
+                .filter { it != urgente && !it.emergencia && it.id !in urgente.veja && urgente.id !in it.veja }.map { "$pergunta: ${it.id}" }
+        }
+        assertEquals(emptyList<String>(), soltos)
+        assertEquals(setOf("gas"), busca.trechosDosGuias("Cheiro de gás na cozinha").map { (it.de as Procedencia.DeGuia).guia }.toSet())
+    }
+
     /** Com socorro, a resposta manda chamar. A parte de quem está só entra quando a pessoa conta que está, com o Modo Pane, ou quando só ela responde. */
     @Test fun oQueFazerSemSocorroSoEntraQuandoNaoHaSocorro() {
         fun leva(pergunta: String, semAjuda: Boolean? = null) =

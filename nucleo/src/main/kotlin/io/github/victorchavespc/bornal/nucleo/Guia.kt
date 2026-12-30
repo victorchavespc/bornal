@@ -39,7 +39,7 @@ data class Secao(
     fun itemInteiro(i: Int) = listOfNotNull(itens[i], explicaItens[i]).joinToString(" ")
 
     /** O que fazer quando não há a quem chamar: sai em destaque. */
-    val sozinho: Boolean get() = titulo == SEM_NINGUEM
+    val sozinho: Boolean get() = titulo.startsWith(SEM_NINGUEM)
 }
 
 private const val SEM_NINGUEM = "Se o socorro não vem"

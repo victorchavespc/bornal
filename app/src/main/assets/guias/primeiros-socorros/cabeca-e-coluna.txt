@@ -53,7 +53,7 @@ fonte: Hesperian, Onde não há médico, Pancada na cabeça | https://en.hesperi
 3. Coluna: faça as cinco perguntas abaixo. Só deixe levantar se todas derem certo.
 4. Uma deu errado: fica deitada, com a cabeça parada, e só sai carregada em tábua, em bloco.
 5. Dias deitada: vire o corpo todo em bloco a cada 2 horas, para não abrir ferida.
-# Sem socorro: cinco perguntas antes de levantar
+# Se o socorro não vem: cinco perguntas
 1. Está bem acordada, sóbria e sem outra dor forte que distraia?
 2. Sente e mexe as mãos e os pés, sem formigar?
 3. Aperta a sua mão com força e levanta as pernas contra a sua?

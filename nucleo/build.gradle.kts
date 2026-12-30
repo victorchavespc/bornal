@@ -55,6 +55,8 @@ tasks.test {
     val avaliacao = providers.environmentVariable("BORNAL_AVALIACAO").orElse("")
     inputs.property("avaliacao", avaliacao)
     outputs.upToDateWhen { avaliacao.get().isEmpty() }
+    // Lida já aqui: a configuração guardada do Gradle repetia a pasta da avaliação anterior.
+    if (avaliacao.get().isNotEmpty()) environment("BORNAL_AVALIACAO", avaliacao.get())
     val perfis = rootProject.layout.projectDirectory.dir("app/src/main/assets/rotas/perfis")
     inputs.dir(perfis).withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("bornal.perfis", perfis.asFile.path)

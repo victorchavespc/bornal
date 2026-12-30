@@ -133,6 +133,8 @@ class BuscaDeTrechos(guias: List<Guia>) {
         if (urgente != null && falaEmMorrer(pergunta)) return urgente.secoes.mapIndexed { i, secao -> Passagem(Procedencia.DeGuia(urgente.id, i), "${urgente.titulo}: ${secao.titulo}", urgente.textoParaIa(secao)) }
         // Com socorro a chamar, alinhar osso ou costurar não é conselho: os guias de quem está sem ninguém ficam de fora da emergência.
         val lembrados = guias(pergunta, 5).filter { it.parte >= if (it.noAssunto) 0.2 else 0.3 }.filter { urgente == null || semAjuda || it.guia === urgente || it.guia.tema != Tema.SEM_SOCORRO }
+            // "Cheiro de gás na cozinha" lembra o forno de sol, e "meu braço quebrou", o conserto da bicicleta: na emergência só entra outra emergência ou guia ligado a ela.
+            .filter { urgente == null || it.guia === urgente || it.guia.emergencia || it.guia.id in urgente.veja || urgente.id in it.guia.veja }
         // O guia do alarme pode ter pouca palavra em comum com a pergunta: vai inteiro mesmo assim.
         val achados = (if (urgente != null && lembrados.none { it.guia === urgente }) lembrados + Achado(urgente, lembrados.maxOfOrNull { it.nota } ?: 1.0, 1.0, true) else lembrados)
             .sortedWith(compareByDescending<Achado> { it.guia === urgente }.thenByDescending { if (it.noAssunto) it.nota * 1.5 else it.nota })

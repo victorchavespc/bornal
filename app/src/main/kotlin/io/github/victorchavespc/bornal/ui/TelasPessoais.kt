@@ -1,5 +1,6 @@
 package io.github.victorchavespc.bornal.ui
 
+import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +51,7 @@ import io.github.victorchavespc.bornal.dados.Mantimento
 import io.github.victorchavespc.bornal.dados.Plano
 import io.github.victorchavespc.bornal.dados.Tipo
 import io.github.victorchavespc.bornal.ferramentas.VigiaDeValidade
+import io.github.victorchavespc.bornal.impressao.Campo
 import io.github.victorchavespc.bornal.nucleo.Alimento
 import io.github.victorchavespc.bornal.nucleo.Estoque
 import io.github.victorchavespc.bornal.nucleo.TipoDeMantimento
@@ -103,11 +105,13 @@ fun TelaFichas(fichas: List<Guardado<Ficha>>, aoVoltar: () -> Unit, aoAbrir: (St
 }
 
 /** Todos os campos, para o papel: o que está em branco se completa à caneta. */
-@Composable
-private fun camposDaFicha(ficha: Ficha): List<Pair<String, String>> = listOf(
-    R.string.ficha_nome to ficha.nome, R.string.ficha_nascimento to ficha.nascimento, R.string.ficha_sangue to ficha.sangue, R.string.ficha_alergias to ficha.alergias, R.string.ficha_remedios to ficha.remedios,
-    R.string.ficha_doencas to ficha.doencas, R.string.ficha_observacoes to ficha.observacoes, R.string.ficha_contatos to ficha.contatos.preenchidos().joinToString("\n") { it.linha() },
-).map { (nome, valor) -> stringResource(nome) to valor }
+internal fun Ficha.campos(contexto: Context): List<Campo> {
+    fun campo(nome: Int, valor: String, linhas: Int) = Campo(contexto.getString(nome), valor, linhas)
+    return listOf(
+        campo(R.string.ficha_nome, nome, 1), campo(R.string.ficha_nascimento, nascimento, 1), campo(R.string.ficha_sangue, sangue, 1), campo(R.string.ficha_alergias, alergias, 2), campo(R.string.ficha_remedios, remedios, 4),
+        campo(R.string.ficha_doencas, doencas, 2), campo(R.string.ficha_observacoes, observacoes, 2), campo(R.string.ficha_contatos, contatos.preenchidos().joinToString("\n") { it.linha() }, 3),
+    )
+}
 
 /** Como o socorrista vê: letra grande, o mais urgente primeiro. */
 @Composable
@@ -180,7 +184,7 @@ fun UsarFicha(id: String?, aoVoltar: () -> Unit) {
     val fichas by remember { servicos.pessoais.observar(Tipo.FICHA) }.collectAsStateWithLifecycle(null)
     val ficha = if (id == null) Ficha() else fichas?.firstOrNull { it.id == id }?.valor ?: return
     var mudando by rememberSaveable { mutableStateOf(id == null) }
-    val titulo = stringResource(R.string.ficha_titulo); val campos = camposDaFicha(ficha)
+    val titulo = stringResource(R.string.ficha_titulo); val campos = ficha.campos(LocalContext.current)
     val imprimir = lembrarImprimir()?.let { { it { formulario(titulo, campos) } } }
     if (!mudando) TelaVerFicha(ficha, aoVoltar, { mudando = true }, imprimir, contexto::discar)
     else TelaMudarFicha(
@@ -194,7 +198,7 @@ fun UsarFicha(id: String?, aoVoltar: () -> Unit) {
 
 @Composable
 fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar: (String) -> Unit, aoLigar: (String) -> Unit, aoImprimir: (() -> Unit)? = null, aoGuia: () -> Unit) {
-    val partes = partesDoPlano(plano).filter { it.second.isNotBlank() }
+    val partes = plano.campos(LocalContext.current).filter { it.valor.isNotBlank() }
     val titulo = stringResource(R.string.plano_titulo)
     Tela(
         titulo = titulo, aoVoltar = aoVoltar,
@@ -215,13 +219,13 @@ fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar:
     }
 }
 
-@Composable
-private fun partesDoPlano(plano: Plano): List<Pair<String, String>> {
+internal fun Plano.campos(contexto: Context): List<Campo> {
+    fun campo(nome: Int, valor: String, linhas: Int = 2) = Campo(contexto.getString(nome), valor, linhas)
     return listOf(
-        R.string.plano_perto to plano.encontroPerto, R.string.plano_longe to plano.encontroLonge, R.string.plano_de_fora to plano.deFora.linha(), R.string.plano_quem_busca to plano.quemBusca,
-        R.string.plano_caminhos to plano.caminhos, R.string.plano_desligar to plano.desligar, R.string.plano_radio to plano.radio, R.string.plano_pessoas to plano.pessoas.preenchidos().joinToString("\n") { it.linha() },
-        R.string.plano_perigos to plano.perigos, R.string.plano_treino to plano.treino,
-    ).map { (nome, valor) -> stringResource(nome) to valor }
+        campo(R.string.plano_perto, encontroPerto), campo(R.string.plano_longe, encontroLonge), campo(R.string.plano_de_fora, deFora.linha(), 1), campo(R.string.plano_quem_busca, quemBusca),
+        campo(R.string.plano_caminhos, caminhos), campo(R.string.plano_desligar, desligar), campo(R.string.plano_radio, radio, 1), campo(R.string.plano_pessoas, pessoas.preenchidos().joinToString("\n") { it.linha() }, 3),
+        campo(R.string.plano_perigos, perigos), campo(R.string.plano_treino, treino, 1),
+    )
 }
 
 @Composable
@@ -252,7 +256,7 @@ fun UsarPlano(aoVoltar: () -> Unit, aoGuia: () -> Unit, aoEnviar: (String) -> Un
     val planos by remember { servicos.pessoais.observar(Tipo.PLANO) }.collectAsStateWithLifecycle(null)
     val plano = (planos ?: return).firstOrNull()?.valor ?: Plano()
     var mudando by rememberSaveable { mutableStateOf(false) }
-    val titulo = stringResource(R.string.plano_titulo); val campos = partesDoPlano(plano); val nota = stringResource(R.string.riscos_plano)
+    val titulo = stringResource(R.string.plano_titulo); val campos = plano.campos(contexto); val nota = stringResource(R.string.riscos_plano)
     val imprimir = lembrarImprimir()?.let { { it { formulario(titulo, campos, nota) } } }
     if (!mudando) TelaPlano(plano, aoVoltar, { mudando = true }, aoEnviar, contexto::discar, imprimir, aoGuia)
     else {

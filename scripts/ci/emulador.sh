@@ -172,12 +172,20 @@ testar() { # classe; cada prova dela roda sozinha, com o próprio prazo
   [ ${#nomes[@]} -gt 0 ] || { anotar "Nenhuma prova em $1"; return 0; }
   for nome in "${nomes[@]}"; do testar_uma "$1#$nome"; done
 }
+# "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.
+# O sinal 35 não é queda: é o Android anotando um descuido do navegador de 2019 do Android 10 ao gerar o PDF, e o app segue aberto.
+travou() {
+  adb logcat -d -b crash | awk -v p="$PACOTE" '
+    index($0, "Process: " p) && substr($0, index($0, "Process: " p) + length("Process: " p), 1) !~ /[.A-Za-z0-9_]/ { achou = 1 }
+    index($0, ">>> " p " <<<") { nativa = 1; next }
+    nativa && / signal [0-9]+ / { if ($0 !~ / signal 35 \(<debuggerd signal>\)/) achou = 1; nativa = 0 }
+    END { exit !(achou || nativa) }'
+}
 testar_uma() { # Classe#prova
   local texto
   texto="$(rodar "$1")"
   if deu_certo "$texto"; then echo "passou: $1 (aos $((SECONDS / 60)) min)"; else echo "$texto" | head -40; anotar "Falhou no aparelho: $1"; fi
-  # "Process:" é queda do Kotlin; ">>> <<<" é queda do código nativo (mapa, livros), que não passa por ali.
-  if adb logcat -d -b crash | grep "Process: $PACOTE\b[^.]\|>>> $PACOTE <<<" >/dev/null; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
+  if travou; then adb logcat -d -b crash | tail -40; adb logcat -c -b crash; anotar "O app travou durante $1"; fi
 }
 conferir_pasta() { # apk que deve estar guardado nela
   local item
@@ -417,7 +425,9 @@ ditado() {
 
 # O reconhecedor de plantas, com uma foto de verdade na galeria. A resposta tem de vir com o aviso de veneno.
 plantas() {
+  # O Android 10 abre a escolha de fotos nos downloads; os novos mostram a galeria inteira.
   local foto=/storage/emulated/0/Pictures/mamona.jpg
+  [ "$API" -ge 30 ] || foto=/storage/emulated/0/Download/mamona.jpg
   acordar; sumir; adb shell rm -rf $PASTA
   instalar "$APKS/nova/app.apk"; instalar "$APKS/nova/testes.apk"; liberar
   adb shell dumpsys deviceidle disable >/dev/null; adb shell svc wifi enable

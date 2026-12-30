@@ -1,19 +1,29 @@
 package io.github.victorchavespc.bornal
 
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.print.PrintAttributes
+import android.webkit.WebResourceRequest
+import androidx.core.net.toUri
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.victorchavespc.bornal.dados.Ficha
+import io.github.victorchavespc.bornal.dados.Plano
+import io.github.victorchavespc.bornal.farol.RoupaDaPagina
+import io.github.victorchavespc.bornal.impressao.Campo
 import io.github.victorchavespc.bornal.impressao.Impressora
 import io.github.victorchavespc.bornal.impressao.Impressos
 import io.github.victorchavespc.bornal.impressao.comMargem
+import io.github.victorchavespc.bornal.impressao.resposta
 import io.github.victorchavespc.bornal.nucleo.Tema
+import io.github.victorchavespc.bornal.ui.campos
 import java.io.File
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -54,11 +64,28 @@ class ImpressaoTest {
     }
 
     @Test fun formularioDeixaLinhasNoQueFalta() {
-        val pagina = impressos.formulario("Plano de família", listOf("Encontro perto de casa" to "Portão da <escola>\nou a praça", "Rádio" to " ", "Quem busca" to ""), "Mantenha em dia.").pagina
+        val pagina = impressos.formulario("Plano de família", listOf(Campo("Encontro perto de casa", "Portão da <escola>\nou a praça"), Campo("Rádio", " ", 1), Campo("Quem busca", "")), "Mantenha em dia.").pagina
         assertTrue("Portão da &lt;escola&gt;<br>ou a praça" in pagina)
-        assertEquals(4, Regex("<div class='linha'>").findAll(pagina).count())
-        guardar("plano", pagina)
+        assertEquals(3, Regex("<div class='linha'>").findAll(pagina).count())
+        guardar("plano-preenchido", pagina)
+        guardar("plano", impressos.formulario(app.getString(R.string.plano_titulo), Plano().campos(app), app.getString(R.string.riscos_plano)).pagina)
+        guardar("ficha", impressos.formulario(app.getString(R.string.ficha_titulo), Ficha().campos(app)).pagina)
         guardar("caminho", impressos.passos("Até o hospital", "Saindo de casa. 12 min, 3 km", listOf("Depois de 200 m, vire à direita", "Depois de 1 km, siga em frente")).pagina)
+    }
+
+    /** O navegador novo pergunta também pela própria página: responder "não existe" punha no papel a página de erro dele. */
+    @Test fun soAsLetrasSaemDoApp() {
+        fun pedir(endereco: String, principal: Boolean = false) = resposta(RoupaDaPagina(app), object : WebResourceRequest {
+            override fun getUrl(): Uri = endereco.toUri()
+            override fun isForMainFrame() = principal
+            override fun isRedirect() = false
+            override fun hasGesture() = false
+            override fun getMethod() = "GET"
+            override fun getRequestHeaders() = emptyMap<String, String>()
+        })
+        assertNull(pedir("data:text/html;charset=utf-8;base64,", principal = true))
+        assertEquals(200, pedir("https://bornal.invalid/letras/texto.ttf")!!.run { data.use { assertTrue(it.read() >= 0) }; statusCode.takeIf { it != 0 } ?: 200 })
+        listOf("https://bornal.invalid/favicon.ico", "https://bornal.invalid/letras/../segredo", "https://example.org/x.png").forEach { assertEquals(it, 404, pedir(it)!!.statusCode) }
     }
 
     @Test fun aFolhaTemMargemEAImpressoraPodePedirMais() {

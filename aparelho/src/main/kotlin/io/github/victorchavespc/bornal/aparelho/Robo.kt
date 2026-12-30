@@ -442,6 +442,13 @@ class Robo {
         aparelho.swipe(meio, (aparelho.displayHeight * de).toInt(), meio, (aparelho.displayHeight * ate).toInt(), 20)
     }
 
+    /** Até o pé de uma página comprida, com o dedo rápido: um guia passa de dez telas. */
+    fun irAoFim() {
+        val meio = aparelho.displayWidth / 2
+        repeat(12) { aparelho.swipe(meio, aparelho.displayHeight * 7 / 10, meio, aparelho.displayHeight * 2 / 10, 5) }
+        aparelho.waitForIdle()
+    }
+
     /** Aberto, ele cobre metade da tela, e o dedo que rola cairia nas teclas: a pessoa o fecharia antes. */
     private fun fecharTeclado() {
         fun aberto() = automacao.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
@@ -909,7 +916,7 @@ class Robo {
 
     /** Escolhe a única foto da galeria. O Android 10 abre a tela de arquivos; os novos, a grade de fotos. */
     fun escolherAFoto(nome: String) {
-        val foto = By.desc(Pattern.compile("(?i)(photo|foto|media item).*")).clickable(true)
+        val foto = By.desc(Pattern.compile("(?i)(photo|foto|media item)\\b.+"))
         val fim = SystemClock.uptimeMillis() + 30_000
         while (SystemClock.uptimeMillis() < fim) {
             if (aparelho.hasObject(By.pkg(Pattern.compile(".*documentsui")))) return escolherNoAndroid(nome)
@@ -945,6 +952,11 @@ class Robo {
         aparelho.executeShellCommand("sh -c rm\${IFS}-f\${IFS}$onde")
         val impressao = Pattern.compile(".*printspooler")
         if (!aparelho.wait(Until.hasObject(By.pkg(impressao).depth(0)), ESPERA)) { fotografar("falhou-impressao"); error("A impressão do Android não abriu") }
+        // Sem impressora nenhuma, o Android espera a pessoa escolher onde.
+        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/destination_spinner"))), ESPERA)?.click()
+        val emPdf = aparelho.wait(Until.findObject(By.pkg(impressao).text(Pattern.compile("Save as PDF|Salvar (como|em) PDF"))), ESPERA)
+        if (emPdf == null) { fotografar("falhou-destino"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-destino.xml")); error("A impressão não oferece o PDF") }
+        emPdf.click()
         val botao = aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/print_button")).enabled(true)), 90_000)
         fotografar(foto)
         if (botao == null) { aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-impressao.xml")); error("A folha não ficou pronta") }

@@ -37,11 +37,7 @@ internal object Impressora {
         pagina.webViewClient = object : WebViewClient() {
             private var pedida = false
 
-            /** Só as letras do app saem daqui; o resto não existe, e nada vai à internet. */
-            override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest): WebResourceResponse {
-                val letra = pedido.url.path.orEmpty().removePrefix("/letras/").let(roupa::letra) ?: return WebResourceResponse("text/plain", "utf-8", 404, "Nada", emptyMap(), ByteArray(0).inputStream())
-                return WebResourceResponse(letra.tipo, null, letra.abrir(0))
-            }
+            override fun shouldInterceptRequest(vista: WebView, pedido: WebResourceRequest) = resposta(roupa, pedido)
 
             override fun shouldOverrideUrlLoading(vista: WebView, pedido: WebResourceRequest) = true
 
@@ -56,6 +52,13 @@ internal object Impressora {
         emUso += pagina
         pagina.loadDataWithBaseURL(LUGAR, impresso.pagina, "text/html", "utf-8", null)
     }.onFailure { Log.w("Impressora", "Não deu para imprimir", it) }.isSuccess
+}
+
+/** Só as letras do app saem daqui; o resto não existe, e nada vai à internet. Nulo deixa passar a própria página: o navegador antigo não pergunta por ela, o novo pergunta. */
+internal fun resposta(roupa: RoupaDaPagina, pedido: WebResourceRequest): WebResourceResponse? {
+    if (pedido.isForMainFrame) return null
+    val letra = pedido.url.path.orEmpty().removePrefix("/letras/").let(roupa::letra) ?: return WebResourceResponse("text/plain", "utf-8", 404, "Nada", emptyMap(), ByteArray(0).inputStream())
+    return WebResourceResponse(letra.tipo, null, letra.abrir(0))
 }
 
 /** O PDF do Android sai sem margem nenhuma, e o texto encostaria na beira da folha. [aoFim] solta a página, que precisa viver até a impressão acabar. */

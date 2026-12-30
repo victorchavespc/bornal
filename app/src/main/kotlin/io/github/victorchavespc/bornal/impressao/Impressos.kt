@@ -11,6 +11,9 @@ import io.github.victorchavespc.bornal.ui.lembrete
 /** Uma página pronta para o papel. [nome] é o que aparece na fila da impressora e no arquivo PDF. */
 class Impresso(val nome: String, val pagina: String)
 
+/** Uma parte de um formulário. Vazia, sai com tantas [linhas] para escrever à mão. */
+data class Campo(val nome: String, val valor: String, val linhas: Int = 2)
+
 /**
  * O que o Bornal põe no papel: guia, assunto inteiro, plano de família, ficha médica e caminho.
  * Preto no branco e sem fundo pintado: gasta pouca tinta, e a cópia da cópia continua legível.
@@ -24,9 +27,9 @@ internal class Impressos(private val contexto: Context) {
     fun guias(titulo: String, guias: List<Guia>) = folha(titulo, "<h1>${titulo.html()}</h1><ul>${guias.joinToString("") { "<li>${it.titulo.html()}</li>" }}</ul>" + guias.joinToString("") { "<article>${umGuia(it)}</article>" })
 
     /** Um formulário: o que está preenchido sai escrito, e o que falta sai com linhas, para completar à caneta. */
-    fun formulario(titulo: String, campos: List<Pair<String, String>>, nota: String? = null) = folha(
+    fun formulario(titulo: String, campos: List<Campo>, nota: String? = null) = folha(
         titulo, "<h1>${titulo.html()}</h1>" + nota?.let { "<p class='nota'>${it.html()}</p>" }.orEmpty() +
-            campos.joinToString("") { (nome, valor) -> "<div class='campo'><h2>${nome.html()}</h2>${if (valor.isBlank()) "<div class='linha'></div><div class='linha'></div>" else "<p>${valor.comLinhas()}</p>"}</div>" },
+            campos.joinToString("") { (nome, valor, linhas) -> "<div class='campo'><h2>${nome.html()}</h2>${if (valor.isBlank()) "<div class='linha'></div>".repeat(linhas) else "<p>${valor.comLinhas()}</p>"}</div>" },
     )
 
     /** Uma lista em ordem, como as curvas de um caminho. */
@@ -68,7 +71,7 @@ internal class Impressos(private val contexto: Context) {
             .sozinho{margin:14pt 0 8pt;padding:0 0 0 10pt;border-left:3pt solid #000}.sozinho h2{margin-top:0}
             footer{margin-top:16pt;padding-top:6pt;border-top:.6pt solid #000;font-size:8.5pt;line-height:1.35;overflow-wrap:anywhere}footer li{margin:0 0 2pt}footer ul li::before{top:5pt;border-top-width:1.2pt}
             .nota,.assinatura{font-size:9pt}.assinatura{margin-top:12pt}article{break-before:page;page-break-before:always}
-            .campo{break-inside:avoid;page-break-inside:avoid}.campo p{font-size:13pt}.linha{height:22pt;border-bottom:.6pt solid #000}
+            .campo{break-inside:avoid;page-break-inside:avoid}.campo h2{margin:9pt 0 0}.campo p{font-size:13pt}.linha{height:22pt;border-bottom:.6pt solid #000}
         """.replace(Regex("\n\\s*"), "")
     }
 }

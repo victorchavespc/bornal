@@ -3,9 +3,11 @@ resumo: Encostou em lagarta com espinhos em forma de pinheirinho? Vá ao hospita
 palavras: taturana, lagarta, queimadura de lagarta, marandová, bicho cabeludo, sangramento
 ligar: 192
 ferramenta: soro hospital
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Acidentes por lagartas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-lagartas
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Ministério da Saúde, Guia de Vigilância, Acidentes por lagartas (cópia da Prefeitura de Arapiraca) | https://web.arapiraca.al.gov.br/wp-content/uploads/2025/03/AcidenteporLonomiaeoutraslagartasInformaesGuiadeVigilnciaemSadeMinistriodaSade.pdf
+fonte: Governo de Goiás, Manual de acidentes por Lonomia | https://goias.gov.br/saude/wp-content/uploads/sites/34/2019/12/MANUAL-DIAGNOSTICO-E-TRATAMENTO-POR-LONOMIA-ac7.pdf
 ---
 # Faça agora
 1. Afaste-se da árvore: essas lagartas vivem em grupo no tronco.
@@ -24,3 +26,9 @@ fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.g
 - Olhe troncos e folhas antes de pôr a mão. Use luvas para colher frutas e cuidar do jardim.
 # Onde tem soro
 O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.
+# Se o socorro não vem
+1. Repouso, sem batida, corte, agulha nem depilação: qualquer machucado pode não parar de sangrar.
+2. Vigie por 72 horas: gengiva, nariz, urina e manchas roxas. O sangramento costuma vir depois do primeiro dia.
++ Passaram 72 horas sem nada disso: não foi grave.
+3. Para dor, pano frio e paracetamol. Nunca AAS nem ibuprofeno: pioram o sangramento.
+4. Sangrou: só o soro resolve, e ainda ajuda. Vale qualquer viagem até ele.

@@ -8,6 +8,8 @@ fonte: CDC, Prevenir hipotermia e congelamento | https://www.cdc.gov/winter-weat
 fonte: NHS (Reino Unido), Hipotermia | https://www.nhs.uk/conditions/hypothermia/
 fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 fonte: Healthdirect (governo da Austrália), Hipotermia | https://www.healthdirect.gov.au/hypothermia
+fonte: Cruz Vermelha Americana, Primeiros socorros em lugar remoto | https://www.redcross.org/content/dam/redcross/training-services/no-index/wilderness-remote-first-aid-erg.pdf
+fonte: Federação Internacional da Cruz Vermelha, Diretrizes de primeiros socorros 2020 | https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf
 ---
 # Faça agora
 1. Confusão, fala enrolada ou muito sono: ligue 192.
@@ -28,3 +30,11 @@ fonte: Healthdirect (governo da Austrália), Hipotermia | https://www.healthdire
 - Não use calor direto, como água quente, bolsa elétrica ou fogo perto da pele.
 - Não dê bebida alcoólica.
 - Não esfregue braços e pernas.
+# Se o socorro não vem
+1. Faça um casulo: cobertor seco em volta e, por fora, plástico, lona ou saco de lixo. Só boca e nariz de fora.
++ Embaixo também: papelão, folhas ou mochila entre o corpo e o chão.
+2. Parou de tremer: garrafa de água quente enrolada em pano, junto do peito, nas axilas e na virilha. Nunca direto na pele.
++ Pedra morna enrolada em pano também serve.
+3. Mexa com todo o cuidado, sem tranco: um coração gelado para com um solavanco.
+4. Não parece respirar: RCP. Não dê por morto quem ainda está gelado: aqueça e continue.
+5. Só volte a andar quando ela estiver normal e mexendo bem os braços e as pernas.

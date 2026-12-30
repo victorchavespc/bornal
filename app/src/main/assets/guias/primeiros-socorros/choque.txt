@@ -3,9 +3,11 @@ resumo: Pele pálida, fria e suada, pulso rápido e fraco, confusão: ligue 192,
 palavras: choque circulatório, pressão baixa, pálido, suor frio, queda de pressão, fraqueza
 veja: hemorragia carregar-ferido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Choque | https://medlineplus.gov/ency/article/000039.htm
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: Cruz Vermelha Americana, Primeiros socorros em lugar remoto | https://www.redcross.org/content/dam/redcross/training-services/no-index/wilderness-remote-first-aid-erg.pdf
+fonte: Hesperian, Onde não há médico, Choque | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Shock
 ---
 # Faça agora
 1. Ligue 192.
@@ -28,3 +30,10 @@ fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https:/
 - Não espere piorar para pedir ajuda.
 # O que costuma causar
 Sangramento por fora ou por dentro, desidratação, infecção grave, alergia grave e problema no coração.
+# Se o socorro não vem
+1. Ache a causa e trate já: é ela que mata. Sangue: aperte. Diarreia ou vômito: soro. Alergia: adrenalina. Infecção: antibiótico.
+2. Isole também do chão, com cobertor, papelão ou folhas.
+3. Socorro a mais de 2 horas, pessoa acordada e sem vomitar: um gole de água ou soro a cada 5 minutos.
++ Nada de beber se há pancada forte na cabeça ou na barriga.
+4. Conte o pulso e anote com a hora. Subindo sempre: está piorando.
+5. Se for levar, leve deitada e carregada. Nunca andando.

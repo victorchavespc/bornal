@@ -7,6 +7,8 @@ fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/ind
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
 fonte: NHS (Reino Unido), Envenenamento por monóxido de carbono | https://www.nhs.uk/conditions/carbon-monoxide-poisoning/
 fonte: EPA (governo dos EUA), Proteja-se do monóxido de carbono | https://www.epa.gov/indoor-air-quality-iaq/carbon-monoxide-poisoning-protect-your-family-and-yourself-factsheet
+fonte: Manual MSD, Intoxicação por monóxido de carbono | https://www.msdmanuals.com/pt-br/casa/les%C3%B5es-e-envenenamentos/envenenamento/intoxica%C3%A7%C3%A3o-por-mon%C3%B3xido-de-carbono
+fonte: Manual MSD para profissionais, Monóxido de carbono | https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/carbon-monoxide-poisoning
 ---
 # Faça agora
 1. Saia para o ar livre e leve todos, inclusive animais.
@@ -25,3 +27,8 @@ fonte: EPA (governo dos EUA), Proteja-se do monóxido de carbono | https://www.e
 - Gerador só do lado de fora, a mais de 6 metros de portas e janelas.
 - Nunca use carvão, churrasqueira ou fogareiro dentro de casa, barraca ou carro fechado.
 - Não deixe motor ligado em garagem, mesmo com a porta aberta.
+# Se o socorro não vem
+1. Ar livre e repouso, deitada, o dia todo. No ar comum, metade do gás leva umas 4 horas e meia para sair.
+2. Desmaiou, teve convulsão ou dor no peito, ficou confusa ou está grávida: precisa de oxigênio. Vale qualquer viagem até um hospital.
+3. Só volte para dentro depois de apagar o que queimava e abrir tudo.
+4. Nas semanas seguintes, repare: memória ruim, tremor, tristeza ou jeito diferente ainda podem ser do gás.

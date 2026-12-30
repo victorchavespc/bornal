@@ -1,7 +1,7 @@
 titulo: Pancada na cabeça e lesão na coluna
 resumo: Não mova a pessoa. Segure a cabeça parada na posição em que está e ligue 192.
 palavras: traumatismo, batida na cabeça, queda, pescoço, coluna, acidente de carro, moto, capacete, concussão
-veja: carregar-ferido
+veja: carregar-ferido cuidar-de-doente
 ligar: 192
 consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Trauma na cabeça | https://medlineplus.gov/ency/article/000028.htm
@@ -9,6 +9,8 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Lesão na coluna | 
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: NHS (Reino Unido), Pancada na cabeça e concussão | https://www.nhs.uk/conditions/head-injury-and-concussion/
 fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
+fonte: Cruz Vermelha Americana, Primeiros socorros em lugar remoto | https://www.redcross.org/content/dam/redcross/training-services/no-index/wilderness-remote-first-aid-erg.pdf
+fonte: Hesperian, Onde não há médico, Pancada na cabeça | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Head_Injuries
 ---
 # Faça agora
 1. Ligue 192. Só mova a pessoa se houver perigo no lugar, como fogo.
@@ -44,3 +46,17 @@ fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socor
 - Não tire o capacete se a pancada foi forte e a pessoa respira.
 - Não tire objeto cravado.
 - Não sacuda e não levante do chão criança que bateu a cabeça e está estranha.
+# Se o socorro não vem
+1. Cabeça: nas primeiras 24 horas, acorde a cada 2 horas. Pergunte o nome e onde está.
++ Piora, não acorda direito ou tem convulsão: sangra por dentro do crânio, e só cirurgia resolve. Vale qualquer viagem.
+2. Para dor, paracetamol. Nunca AAS nem ibuprofeno: pioram o sangramento.
+3. Coluna: faça as cinco perguntas abaixo. Só deixe levantar se todas derem certo.
+4. Uma deu errado: fica deitada, com a cabeça parada, e só sai carregada em tábua, em bloco.
+5. Dias deitada: vire o corpo todo em bloco a cada 2 horas, para não abrir ferida.
+# Sem socorro: cinco perguntas antes de levantar
+1. Está bem acordada, sóbria e sem outra dor forte que distraia?
+2. Sente e mexe as mãos e os pés, sem formigar?
+3. Aperta a sua mão com força e levanta as pernas contra a sua?
+4. Aperte osso por osso, do pescoço à cintura. Nenhum dói?
+5. Vira o pescoço sozinha, sem dor?
+- Cinco vezes sim: solte a cabeça e deixe sentar devagar. Doeu ou formigou: deita de novo.

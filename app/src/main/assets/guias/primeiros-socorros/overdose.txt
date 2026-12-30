@@ -1,6 +1,7 @@
 titulo: Overdose
 resumo: Não acorda e respira pouco: ligue 192, vire de lado e fique junto. Sem respirar, RCP.
 palavras: droga, opioide, morfina, fentanil, calmante, álcool, bebida demais, naloxona
+veja: panico
 ligar: 192
 consulta: 2026-12-30
 fonte: CDC, Como reverter overdose | https://www.cdc.gov/overdose-prevention/reversing-overdose/about-naloxone.html
@@ -8,6 +9,8 @@ fonte: CDC, Naloxona | https://www.cdc.gov/stop-overdose/caring/naloxone.html
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
 fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 fonte: SAMHSA (governo dos EUA), Prevenir e responder à overdose | https://library.samhsa.gov/sites/default/files/overdose-prevention-response-kit-pep23-03-00-001.pdf
+fonte: Governo dos EUA (SAMHSA), Prevenção de overdose | https://nj.gov/education/safety/sandp/atd/docs/SAMHSAOpiodOverdosePreventionToolkit.pdf
+fonte: NHS (Reino Unido), Intoxicação por álcool | https://www.nhs.uk/conditions/alcohol-poisoning/
 ---
 # Faça agora
 1. Ligue 192 e diga o que a pessoa usou, se souber.
@@ -29,3 +32,10 @@ fonte: SAMHSA (governo dos EUA), Prevenir e responder à overdose | https://libr
 - Não provoque vômito nem dê comida, café ou bebida.
 - Não deixe dormindo sozinho para ver se passa.
 - Não ponha no banho frio e não dê tapas: não acorda e pode machucar.
+# Se o socorro não vem
+1. Não acorda e respira pouco ou parou, mas o coração bate: sopre 1 vez a cada 5 segundos, até o peito subir.
++ Incline a cabeça para trás e feche o nariz. Quem mata é a falta de ar: o sopro segura a vida até o efeito passar.
+2. Respira sozinha: de lado, coberta, com alguém acordado do lado o tempo todo.
+3. Usou naloxona: vigie por 4 horas ou mais depois da última dose. O efeito dela acaba antes do da droga.
+4. Bebeu demais: acordada, sente e dê goles de água. Apagada, de lado. Nunca sozinha.
+5. Foi de propósito? Tire remédio e droga de perto e não a deixe só.

@@ -4,12 +4,15 @@ palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, coral v
 veja: carregar-ferido
 ligar: 192
 ferramenta: soro hospital
-consulta: 2026-12-24
+pratica: Soprar em turnos durante a viagem vem de relatos de médicos que ventilaram a pessoa à mão até o hospital.
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
 fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
 fonte: Ministério da Saúde, Acidentes ofídicos, perguntas frequentes | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/faq
 fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-bites/
+fonte: Médicos Sem Fronteiras, Picadas de animais | https://medicalguidelines.msf.org/en/viewport/CG/english/venomous-bites-and-stings-18482425.html
+fonte: Revista brasileira de toxinas (JVATiTD), Picada de coral na Colômbia | https://jvat.biomedcentral.com/articles/10.1186/s40409-017-0100-4
 ---
 # Faça agora
 1. Afaste-se da cobra. Não tente matar nem capturar.
@@ -33,3 +36,11 @@ fonte: NHS (Reino Unido), Picada de cobra | https://www.nhs.uk/conditions/snake-
 Não tente descobrir pela ordem dos anéis. Trate toda coral como verdadeira.
 # Onde tem soro
 O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.
+# Se o socorro não vem
+1. Repouso total. Prenda o braço ou a perna numa tala, sem apertar.
+2. Vigie por 24 horas: pálpebra caída, vista dupla, fala enrolada, baba, dificuldade de engolir e de respirar.
+3. Engole mal: deite de lado, nada pela boca.
+4. Apareceu sinal: o soro ainda ajuda, mesmo com horas de atraso. Continue tentando chegar.
+5. Parou de respirar, mas o coração bate: sopre 1 vez a cada 5 segundos, em turnos, a viagem inteira.
++ O veneno paralisa o corpo, mas a pessoa pode estar ouvindo. Gente mantida respirando se recuperou, até sem soro.
+- Para dor, paracetamol. Nunca AAS.

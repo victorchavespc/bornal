@@ -1,12 +1,15 @@
 titulo: Picada de aranha
 resumo: Armadeira dói na hora; marrom só aparece horas depois. Compressa morna e atendimento.
 palavras: aranha marrom, armadeira, viúva negra, caranguejeira, picada, ferida que escurece
+veja: ferida-infectada
 ligar: 192
 ferramenta: soro hospital
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Acidentes por aranhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aranhas
 fonte: Ministério da Saúde, Acidentes por aranhas, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-aranhas/sintomas
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
+fonte: Ministério da Saúde, Guia de Vigilância, Acidentes por aranhas (cópia da Prefeitura de Arapiraca) | https://web.arapiraca.al.gov.br/wp-content/uploads/2025/03/AranesmoInformaesGuiadeVigilnciaemSadeMinistriodaSade.pdf
+fonte: Manual MSD, Picadas de aranha | https://www.msdmanuals.com/pt-br/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/mordidas-e-picadas/picadas-de-aranha
 ---
 # Faça agora
 1. Lave com água e sabão.
@@ -31,3 +34,10 @@ fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.g
 - Não ponha álcool, pó de café nem outra coisa no local.
 # Onde tem soro
 O SUS dá o soro de graça nos hospitais de referência. Ligue antes para confirmar. O Disque-Intoxicação da Anvisa, 0800 722 6001, atende 24 horas e orienta.
+# Se o socorro não vem
+1. Armadeira: compressa morna de novo sempre que a dor voltar, e paracetamol na dose da bula.
+2. Viúva-negra: gelo no começo, compressa morna depois. Repouso.
+3. Marrom: lave, deixe levantado e ponha gelo enrolado num pano. Curativo limpo todo dia.
++ A mancha escurece e abre ferida. Quase sempre fecha em 2 a 6 semanas. Não corte nem arranque a parte preta: espere soltar.
+4. Febre, pele amarela ou urina escura até 3 dias depois: o veneno está destruindo o sangue. Muita água, e vale qualquer viagem até o soro.
+5. Vermelho que avança, quente e com pus: infeccionou. Veja o guia de ferida infeccionada.

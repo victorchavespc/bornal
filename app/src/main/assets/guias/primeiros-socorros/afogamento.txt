@@ -1,6 +1,7 @@
 titulo: Afogamento
 resumo: Jogue algo que boie, não entre na água. Fora dela, se não respira, comece com sopros e RCP.
 palavras: afogado, piscina, rio, mar, açude, praia, água
+veja: antibiotico-sem-medico
 ligar: 193
 ferramenta: rcp
 consulta: 2026-12-30
@@ -10,6 +11,9 @@ fonte: OMS, Afogamento | https://www.who.int/news-room/fact-sheets/detail/drowni
 fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 fonte: Bombeiros do Paraná, Correntes de retorno | https://www.seguranca.pr.gov.br/Noticia/Corpo-de-Bombeiros-reforca-orientacoes-para-banhistas-sobre-correntes-de-retorno-no-mar
 fonte: Bombeiros de Londres, Sobreviver e salvar na água | https://www.london-fire.gov.uk/safety/water-safety/survival-and-rescue/
+fonte: Comissão Internacional de Resgate Alpino, Quando parar a RCP (2023) | https://ikar-cisa.org/system/production/article/documents/file/004/694/0ae4f914123ec427176d8abad4a8e9ec638cd4d07dedb293c3df4f79267c14e3/2023%20Final%20ICAR%20Termination%20of%20Resuscitation%20%E2%80%93%20an%20updated%20recommendation.pdf
+fonte: Federação Internacional da Cruz Vermelha, Diretrizes de primeiros socorros 2020 | https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf
+fonte: Manual MSD, Afogamento | https://www.msdmanuals.com/pt-br/profissional/les%C3%B5es-intoxica%C3%A7%C3%A3o/afogamento/afogamento
 ---
 # Faça agora
 1. Peça ajuda e ligue 193. Não entre na água se não for treinado em salvamento.
@@ -34,3 +38,10 @@ fonte: Bombeiros de Londres, Sobreviver e salvar na água | https://www.london-f
 # Não faça
 - Não aperte a barriga para tirar água: atrasa a respiração e pode fazer vomitar.
 - Se mergulhou em lugar raso ou bateu a cabeça, não dobre o pescoço.
+# Se o socorro não vem
+1. Não respira: RCP com sopros por muito mais de 20 minutos. Afogado às vezes volta tarde, criança mais ainda.
++ Mais de 30 minutos debaixo de água que não é gelada: já não volta.
+2. Voltou: de lado, seca e aquecida. Não a deixe sozinha.
+3. Vigie por 8 horas, mesmo que pareça bem: a falta de ar pode chegar atrasada.
+4. Respira rápido, espuma ou lábio roxo: sente a pessoa e saia em busca de um hospital, qualquer que seja a distância.
+5. Febre e catarro nos dias seguintes: pode ser pneumonia. Veja o guia de antibiótico.

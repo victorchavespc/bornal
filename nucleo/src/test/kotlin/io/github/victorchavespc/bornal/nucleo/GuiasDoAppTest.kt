@@ -108,7 +108,8 @@ class GuiasDoAppTest {
     @Test fun emergenciasDizemOQueFazerSemSocorro() {
         val comSaida = guias.filter { guia -> guia.secoes.any { it.sozinho } }.map { it.id }.toSet()
         val esperados = ("hemorragia queimadura ferida fratura parto torax diarreia-e-desidratacao dor-e-febre dente asma convulsao infarto avc mordida-e-raiva " +
-            "alergia-grave olhos hipoglicemia jararaca cascavel escorpiao leptospirose dengue").split(" ").toSet()
+            "alergia-grave olhos hipoglicemia jararaca cascavel escorpiao leptospirose dengue parada-cardiaca choque hipotermia insolacao overdose " +
+            "intoxicacao afogamento choque-eletrico monoxido-de-carbono cabeca-e-coluna coral surucucu aranha abelhas lonomia").split(" ").toSet()
         assertEquals(esperados, comSaida)
     }
 

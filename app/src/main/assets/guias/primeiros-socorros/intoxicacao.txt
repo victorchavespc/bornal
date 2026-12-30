@@ -10,6 +10,9 @@ fonte: NHS (Reino Unido), Envenenamento | https://www.nhs.uk/conditions/poisonin
 fonte: NHS (Reino Unido), Queimadura por ácido e produto químico | https://www.nhs.uk/conditions/acid-and-chemical-burns/
 fonte: Centro de Controle de Intoxicações dos EUA, Pilha engolida | https://www.poison.org/battery
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Excesso de paracetamol | https://medlineplus.gov/ency/article/002598.htm
+fonte: Hesperian, Onde não há médico, Envenenamento | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Poison
+fonte: Manual MSD, Princípios gerais da intoxicação | https://www.msdmanuals.com/professional/injuries-poisoning/poisoning/general-principles-of-poisoning
+fonte: Federação Internacional da Cruz Vermelha, Diretrizes de primeiros socorros 2020 | https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf
 ---
 # Faça agora
 1. Desmaio, falta de ar ou convulsão: ligue 192.
@@ -35,3 +38,11 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Excesso de paraceta
 - Não dê leite, limão, vinagre nem outra coisa para cortar o veneno.
 - Não dê nada pela boca a quem está desacordado.
 - Não espere aparecer sintoma para pedir ajuda.
+# Se o socorro não vem
+1. A respiração vem antes do veneno. Engole mal ou está apagando: de lado, nada pela boca.
++ Veneno de lavoura ou produto que queima na boca dela: não encoste a sua. Faça só as compressões.
+2. Acordada: enxágue a boca com água e cuspa.
+3. Remédio ou planta, há menos de 1 hora, engolindo bem: carvão ativado de farmácia, misturado em água.
++ Adulto: 50 a 100 g. Criança até 5 anos: 10 a 25 g. Não serve para soda, ácido, gasolina, álcool nem ferro.
+4. Gasolina, querosene ou solvente: vigie a respiração por 2 dias. Tosse e febre: foi para o pulmão.
+5. Veneno de lavoura: vigie por dias. A fraqueza e a falta de ar podem voltar.

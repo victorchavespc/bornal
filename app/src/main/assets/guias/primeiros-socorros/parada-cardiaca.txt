@@ -1,13 +1,17 @@
 titulo: Parada cardíaca (RCP)
 resumo: Não responde e não respira normalmente: ligue 192 e comprima o centro do peito, rápido e forte.
 palavras: RCP, massagem cardíaca, coração parou, não respira, inconsciente, desmaiou, DEA, desfibrilador, morte súbita, reanimação
+veja: obito-sem-socorro posicao-de-recuperacao
 ligar: 192
-consulta: 2026-12-26
+consulta: 2026-12-30
 fonte: Hospitais Universitários Federais, Suporte básico de vida no adulto (2024) | https://www.gov.br/hubrasil/pt-br/hospitais-universitarios/regiao-nordeste/hu-ufs/ensino-e-pesquisa-1/unidade-de-telessaude/SUPORTEBASICODEVIDA2024.pdf
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em adulto | https://medlineplus.gov/ency/article/000013.htm
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em criança | https://medlineplus.gov/ency/article/000012.htm
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em bebê | https://medlineplus.gov/ency/article/000011.htm
+fonte: Federação Internacional da Cruz Vermelha, Diretrizes de primeiros socorros 2020 | https://www.ifrc.org/sites/default/files/2022-02/EN_GFARC_GUIDELINES_2020.pdf
+fonte: Comissão Internacional de Resgate Alpino, Quando parar a RCP (2023) | https://ikar-cisa.org/system/production/article/documents/file/004/694/0ae4f914123ec427176d8abad4a8e9ec638cd4d07dedb293c3df4f79267c14e3/2023%20Final%20ICAR%20Termination%20of%20Resuscitation%20%E2%80%93%20an%20updated%20recommendation.pdf
+fonte: Cruz Vermelha Americana, Primeiros socorros em lugar remoto | https://www.redcross.org/content/dam/redcross/training-services/no-index/wilderness-remote-first-aid-erg.pdf
 ---
 # Adulto
 1. Veja se o lugar é seguro. Toque os ombros e pergunte alto: "Você está bem?"
@@ -38,3 +42,11 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), RCP em bebê | http
 # Não faça
 - Não perca tempo procurando pulso: isso é só para profissional.
 - Não comprima o peito de quem respira normalmente, tosse ou se mexe.
+# Se o socorro não vem
+1. Comprima por 20 minutos sem parar, trocando com quem estiver junto.
++ Só com as mãos, sem desfibrilador, o coração poucas vezes volta. Esses 20 minutos são a chance que existe.
+2. Passaram 20 minutos e nada mudou: pode parar. Você fez o que dava para fazer.
+3. Afogado, gelado de frio ou atingido por raio: passe muito dos 20 minutos. Esses às vezes voltam tarde.
++ Quem está gelado só se dá por morto depois de aquecido.
+4. Voltou a respirar: vire de lado, cubra e olhe a cada minuto. Pode parar de novo.
+5. Não voltou: anote a hora, cubra o corpo e cuide de quem ficou.

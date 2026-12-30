@@ -1,6 +1,7 @@
 titulo: Insolação e exaustão pelo calor
 resumo: Pele muito quente e confusão: ligue 192 e esfrie o corpo agora, com água e vento.
 palavras: calor, sol, desidratação, golpe de calor, desmaio no calor, cãibra, febre pelo sol
+veja: diarreia-e-desidratacao
 ligar: 192
 consulta: 2026-12-30
 fonte: CDC, Doenças do calor | https://www.cdc.gov/niosh/heat-stress/about/illnesses.html
@@ -8,6 +9,8 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Emergências do cal
 fonte: Defesa Civil Nacional, Onda de calor | https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/saiba_como_agir_onde_calor.pdf
 fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 fonte: NHS (Reino Unido), Exaustão pelo calor e insolação | https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/
+fonte: Cruz Vermelha Americana, Primeiros socorros em lugar remoto | https://www.redcross.org/content/dam/redcross/training-services/no-index/wilderness-remote-first-aid-erg.pdf
+fonte: Hesperian, Onde não há médico, Calor | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Heat_Emergencies
 ---
 # Faça agora
 1. Confusão, fala enrolada, desmaio ou convulsão: ligue 192. É insolação e pode matar.
@@ -36,3 +39,9 @@ Exaustão melhora com sombra e água em 30 minutos. Insolação é emergência.
 - Não dê remédio para febre: não ajuda e pode fazer mal.
 - Não passe álcool na pele. Não dê bebida alcoólica nem café.
 - Não dê nada pela boca a quem vomita ou está desacordado.
+# Se o socorro não vem
+1. Esfriar é o tratamento, e quem faz é você. Encharque e abane sem parar até ela responder direito.
++ Rio, açude ou tanque: água até o pescoço, com alguém segurando. Idoso ou doente: não mergulhe em água gelada, só molhe e abane.
+2. Voltou a si: pare de esfriar e fique olhando. É comum piorar de novo. Piorou: esfrie outra vez.
+3. Acordada e engolindo bem: soro de reidratação em goles, aos poucos.
+4. Repouso na sombra e nada de sol ou esforço, mesmo parecendo curada.

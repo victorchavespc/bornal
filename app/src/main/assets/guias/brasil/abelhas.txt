@@ -3,10 +3,12 @@ resumo: Vá para um lugar fechado e feche tudo. Raspe os ferrões, não use pin�
 palavras: enxame, ferroada, marimbondo, vespa, picada de abelha, alergia
 veja: alergia-grave
 ligar: 193
-consulta: 2026-12-24
+pratica: Beber muita água por dias poupa o rim: no hospital ela vai pela veia, e sem hospital a boca é o que resta.
+consulta: 2026-12-30
 fonte: Ministério da Saúde, Acidentes por abelhas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-abelhas
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos
 fonte: Corpo de Bombeiros do Paraná, Ataques de abelhas | https://www.parana.pr.gov.br/aen/Noticia/Com-primavera-Bombeiros-alertam-sobre-cuidados-para-evitar-ataques-de-abelhas
+fonte: Ministério da Saúde, Guia de Vigilância, Acidentes por abelhas (cópia da Prefeitura de Arapiraca) | https://web.arapiraca.al.gov.br/wp-content/uploads/2025/03/AcidenteporhimenpterosInformaesGuiadeVigilnciaemSadeMinistriodaSade-1.pdf
 ---
 # Faça agora
 1. Afaste-se rápido e entre em lugar fechado, como casa ou carro. Feche portas e janelas.
@@ -25,3 +27,8 @@ fonte: Corpo de Bombeiros do Paraná, Ataques de abelhas | https://www.parana.pr
 - Não mexa na colmeia. Chame os bombeiros (193) ou um apicultor.
 # Para evitar
 - Cuidado ao cortar grama ou podar árvore: barulho de motor, perfume forte e roupa preta ou azul-marinho irritam as abelhas.
+# Se o socorro não vem
+1. Vigie a respiração por 6 horas, mesmo que pareça bem. Inchou ou chiou: veja o guia de alergia grave.
+2. Tire todos os ferrões e conte as picadas. Acima de 500, o veneno sozinho já é grave.
+3. Muitas picadas: água ou soro o dia todo, por dias. O veneno destrói músculo e sangue, e o rim entope.
+4. Urina vermelha, marrom ou muito pouca: o rim está falhando. Vale qualquer viagem até um hospital.

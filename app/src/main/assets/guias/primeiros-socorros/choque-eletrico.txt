@@ -1,13 +1,17 @@
 titulo: Choque elétrico
 resumo: Não toque na pessoa. Desligue a energia primeiro.
 palavras: eletrocutado, fio, tomada, alta tensão, rede elétrica, descarga
+veja: queimadura
 ligar: 193
 ferramenta: rcp
+pratica: Beber muita água até a urina clarear: no hospital ela vai pela veia, e sem hospital a boca é o que resta.
 consulta: 2026-12-30
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Lesão elétrica | https://medlineplus.gov/ency/article/000053.htm
 fonte: Healthdirect (governo da Austrália), Choque elétrico e queimadura | https://www.healthdirect.gov.au/electric-shocks-and-burns
 fonte: Serviço de Meteorologia dos EUA, Mitos sobre raios | https://www.weather.gov/safety/lightning-myths
+fonte: Comissão Internacional de Resgate Alpino, Quando parar a RCP (2023) | https://ikar-cisa.org/system/production/article/documents/file/004/694/0ae4f914123ec427176d8abad4a8e9ec638cd4d07dedb293c3df4f79267c14e3/2023%20Final%20ICAR%20Termination%20of%20Resuscitation%20%E2%80%93%20an%20updated%20recommendation.pdf
+fonte: Hesperian, Onde não há médico, Choque elétrico | https://en.hesperian.org/hhg/New_Where_There_Is_No_Doctor:Electric_shock
 ---
 # Faça agora
 1. Não toque na pessoa enquanto ela estiver em contato com a energia.
@@ -30,3 +34,8 @@ fonte: Serviço de Meteorologia dos EUA, Mitos sobre raios | https://www.weather
 # Não faça
 - Não use nada molhado nem de metal para afastar a pessoa.
 - Não dê nada para comer ou beber.
+# Se o socorro não vem
+1. Sem respirar: RCP, com sopros se souber, por muito mais de 20 minutos. Choque e raio às vezes soltam o coração tarde.
+2. Choque de tomada e nada de errado depois de algumas horas: deve ficar bem.
+3. Fio de rua, torre ou raio: repouso e vigia por dias. A queimadura maior é por dentro e demora a aparecer.
+4. Urina vermelha ou marrom: é músculo morto entupindo o rim. Muita água ou soro, o dia todo, até clarear.

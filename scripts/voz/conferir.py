@@ -10,7 +10,7 @@ NUMEROS = set("zero um dois tres quatro cinco seis sete oito nove dez onze doze 
 IGUAIS = {"bb": "bebe", "honda": "ronda", "uma": "um", "duas": "dois", "catorze": "quatorze", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
           "gps": "ge pe esse", "aas": "a a esse", "usb": "u esse be", "oms": "o eme esse", "nph": "ene pe aga", "sms": "esse eme esse", "sos": "esse o esse", "fm": "efe eme", "am": "a eme", "vhf": "ve aga efe", "rg": "erre ge",
           "plb": "pe ele be", "hiv": "aga i ve", "cpf": "ce pe efe", "cd": "ce de", "px": "pe xis", "mah": "miliampere hora", "poe": "ponha", "pff": "pe efe efe", "ha": "a", "as": "a esse",
-          "b": "be", "c": "ce", "d": "de", "f": "efe", "g": "ge", "h": "aga", "l": "ele", "m": "eme", "n": "ene", "p": "pe", "q": "que", "r": "erre", "s": "esse", "t": "te", "v": "ve", "x": "xis", "z": "ze"}
+          "b": "be", "c": "ce", "d": "de", "f": "efe", "g": "ge", "h": "aga", "j": "jota", "k": "ca", "l": "ele", "m": "eme", "n": "ene", "p": "pe", "q": "que", "r": "erre", "s": "esse", "t": "te", "v": "ve", "w": "dablio", "x": "xis", "y": "ipsilon", "z": "ze"}
 MEDIDAS = {"km": "quilometros", "cm": "centimetros", "mm": "milimetros", "mg": "miligramas", "ml": "mililitros", "kg": "quilos", "g": "gramas", "l": "litros", "m": "metros", "h": "horas", "min": "minutos", "mcg": "microgramas", "kcal": "calorias", "v": "volts", "w": "watts", "mah": "miliampere hora"}
 
 

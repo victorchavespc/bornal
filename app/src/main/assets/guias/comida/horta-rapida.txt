@@ -6,15 +6,15 @@ consulta: 2026-12-30
 fonte: Embrapa, Horta em pequenos espaços | https://www.embrapa.br/busca-de-publicacoes/-/publicacao/busca/horta%20em%20pequenos%20espacos
 ---
 # Do plantio à colheita
-| Planta | Dias até colher |
-| Rúcula | 25 a 30, o ano todo |
-| Rabanete | 30 a 35 |
-| Coentro | 50 a 70 |
-| Espinafre | 60 a 70 |
-| Alface | 60 a 90, mais 20 a 25 da muda |
-| Abobrinha | 60 a 90 |
-| Couve | 70 a 90, e depois dá por meses |
-| Quiabo | 90 a 100 |
+| Planta | Até colher |
+| Rúcula | 25 a 30 dias, o ano todo |
+| Rabanete | 30 a 35 dias |
+| Coentro | 50 a 70 dias |
+| Espinafre | 60 a 70 dias |
+| Alface | 60 a 90 dias, mais 20 a 25 de muda |
+| Abobrinha | 60 a 90 dias |
+| Couve | 70 a 90 dias, e depois dá por meses |
+| Quiabo | 90 a 100 dias |
 # Faça assim
 1. Escolha lugar com sol e perto da água.
 2. Use vaso, balde, caixa ou garrafa PET com furos embaixo.

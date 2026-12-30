@@ -14,12 +14,12 @@ fonte: OMS, Quanta água é preciso na emergência | https://cdn.who.int/media/d
 - 4 litros por pessoa por dia, para beber, cozinhar e higiene básica.
 - 3 dias: 12 litros por pessoa. 2 semanas: 56 litros por pessoa.
 # Quanto dá para a sua casa
-| Pessoas | 3 dias | 2 semanas |
-| 1 | 12 litros | 56 litros |
-| 2 | 24 litros | 112 litros |
-| 3 | 36 litros | 168 litros |
-| 4 | 48 litros | 224 litros |
-| 6 | 72 litros | 336 litros |
+| Casa com | 3 dias | 2 semanas |
+| 1 pessoa | 12 litros | 56 litros |
+| 2 pessoas | 24 litros | 112 litros |
+| 3 pessoas | 36 litros | 168 litros |
+| 4 pessoas | 48 litros | 224 litros |
+| 6 pessoas | 72 litros | 336 litros |
 # Se durar meses
 - 15 litros por pessoa por dia é o que a ajuda humanitária usa como mínimo: beber, cozinhar, lavar corpo, louça e roupa.
 - Só para beber e na comida: de 2,5 a 3 litros. Cozinhar: de 3 a 6. Banho de caneca e mãos: de 2 a 6.

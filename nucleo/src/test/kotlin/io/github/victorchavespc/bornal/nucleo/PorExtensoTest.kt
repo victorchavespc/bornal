@@ -26,7 +26,7 @@ class PorExtensoTest {
             "Hipoclorito a 2,5% para 1.000 litros" to "Hipoclorito a dois vírgula cinco por cento para mil litros", "0,15 mililitro" to "zero vírgula quinze mililitro", "2,05 litros" to "dois vírgula zero cinco litros",
             "entre o 3º e o 7º dia" to "entre o terceiro e o sétimo dia", "1:50.000 quer dizer" to "um para cinquenta mil quer dizer", "máscara PFF2" to "máscara pê éfe éfe dois", "vitamina B1, tiamina" to "vitamina bê um, tiamina",
             "1 por 1 x 3 por 0,8 = 2,4 mil litros" to "um por um vezes três por zero vírgula oito dá dois vírgula quatro mil litros", "clavulanato 500/125 miligramas" to "clavulanato quinhentos mais cento e vinte e cinco miligramas",
-            "875 + 125 miligramas" to "oitocentos e setenta e cinco mais cento e vinte e cinco miligramas", "Mande SMS e ouça FM" to "Mande ésse ême ésse e ouça éfe ême", "garrafa PET" to "garrafa PET",
+            "875 + 125 miligramas" to "oitocentos e setenta e cinco mais cento e vinte e cinco miligramas", "K: longo, curto, longo." to "Cá: longo, curto, longo.", "Letras de A a M" to "Letras de á a ême", "A casa" to "A casa", "Mande SMS e ouça FM" to "Mande ésse ême ésse e ouça éfe ême", "garrafa PET" to "garrafa PET",
             "é a distância em km." to "é a distância em quilômetros.", "em cada gota ou ml." to "em cada gota ou mililitro.",
         ).forEach { (de, para) -> assertEquals(para.replaceFirstChar(Char::uppercase), PorExtenso.de(de)) }
     }

@@ -18,6 +18,7 @@ object PorExtenso {
             val feminino = decimal.isEmpty() && ehFeminino(fala.substring(achado.range.last + 1))
             inteiro(valor, feminino) + if (decimal.isEmpty()) "" else " vírgula " + decimal.takeWhile { it == '0' }.map { "zero " }.joinToString("") + decimal.dropWhile { it == '0' }.let { if (it.isEmpty()) "" else inteiro(it.toInt()) }
         }
+        fala = LETRA.replace(fala) { LETRAS.getValue(it.value.single()) }
         fala = SIGLAS.replace(fala) { sigla -> sigla.value.map { LETRAS.getValue(it) }.joinToString(" ") }
         return fala.replace(" x ", " vezes ").replace("%", " por cento").replace(Regex(" {2,}"), " ").trim().replaceFirstChar(Char::uppercase)
     }
@@ -47,11 +48,13 @@ object PorExtenso {
     private val CENTENAS = "x cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split(' ')
     private val ORDINAIS = "zero primeiro segundo terceiro quarto quinto sexto sétimo oitavo nono décimo".split(' ').withIndex().associate { it.index to it.value }
     private val LETRAS = mapOf(
-        'A' to "á", 'B' to "bê", 'C' to "cê", 'D' to "dê", 'E' to "é", 'F' to "éfe", 'G' to "gê", 'H' to "agá", 'I' to "i", 'L' to "éle", 'M' to "ême", 'N' to "ene", 'O' to "ó", 'P' to "pê",
-        'Q' to "quê", 'R' to "érre", 'S' to "ésse", 'T' to "tê", 'U' to "u", 'V' to "vê", 'X' to "xis", 'Z' to "zê",
+        'A' to "á", 'B' to "bê", 'C' to "cê", 'D' to "dê", 'E' to "é", 'F' to "éfe", 'G' to "gê", 'H' to "agá", 'I' to "i", 'J' to "jota", 'K' to "cá", 'L' to "éle", 'M' to "ême", 'N' to "ene", 'O' to "ó", 'P' to "pê",
+        'Q' to "quê", 'R' to "érre", 'S' to "ésse", 'T' to "tê", 'U' to "u", 'V' to "vê", 'W' to "dáblio", 'X' to "xis", 'Y' to "ípsilon", 'Z' to "zê",
     )
     /** As que se leem letra por letra. LED, PET, SUS, SAMU, DIU e CEP se leem como palavra. */
     private val SIGLAS = Regex("""\b(NPH|SMS|SOS|FM|AM|VHF|RG|PLB|HIV|CPF|CD)\b""")
+    /** A letra que abre a linha de uma tabela, "B: longo, curto", e as do título "Letras de A a M". */
+    private val LETRA = Regex("""^[A-Z](?=: )|(?<=^Letras de )[A-Z]|(?<=^Letras de [A-Z] a )[A-Z]$""")
     private val CONTAS = listOf(" mg/ml" to " miligrama por mililitro", " miligrama/ml" to " miligrama por mililitro", " = " to " dá ", " + " to " mais ", "500/125" to "500 mais 125", " mAh" to " miliampère-hora", "1 mg" to "1 miligrama", " mg" to " miligramas")
     /** Medida sem número antes: "a distância em km", "em cada gota ou ml". */
     private val SOLTA = mapOf("km" to "quilômetro", "cm" to "centímetro", "mm" to "milímetro", "ml" to "mililitro", "kg" to "quilo")

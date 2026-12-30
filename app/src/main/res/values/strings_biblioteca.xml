@@ -182,6 +182,7 @@
     <string name="espaco_cancelar">Parar</string>
 
     <!-- Cartão de memória -->
+    <string name="espaco_no_cartao">Livros, mapas e IA estão no cartão de memória.</string>
     <string name="cartao_titulo">Cartão de memória</string>
     <string name="cartao_resumo">%1$s: %2$s do Bornal, %3$s livres.</string>
     <string name="cartao_resumo_vazio">%1$s: %2$s livres.</string>

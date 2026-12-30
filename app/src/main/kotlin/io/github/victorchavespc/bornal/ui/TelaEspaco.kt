@@ -72,7 +72,7 @@ fun TelaEspaco(dados: DadosEspaco, aoVoltar: () -> Unit, aoApagar: (ItemIndice) 
         item {
             NaLargura {
                 Cartao(stringResource(R.string.espaco_resumo, contexto.tamanhoLegivel(dados.usado), contexto.tamanhoLegivel(dados.livre))) {
-                    if (dados.itens.isEmpty()) Text(stringResource(R.string.espaco_vazio)) else Ocupado(noCelular.groupBy { it.tipo }.mapValues { (_, itens) -> itens.sumOf { it.tamanho } })
+                    if (noCelular.isEmpty()) Text(stringResource(if (noCartao.isEmpty() && dados.cartao?.fora.isNullOrEmpty()) R.string.espaco_vazio else R.string.espaco_no_cartao)) else Ocupado(noCelular.groupBy { it.tipo }.mapValues { (_, itens) -> itens.sumOf { it.tamanho } })
                     Miudo(stringResource(R.string.espaco_limpeza), R.drawable.ic_certo, Modifier.padding(top = 14.dp))
                     dados.limpeza?.let { Miudo(stringResource(R.string.espaco_limpeza_ultima, DateFormat.getDateInstance(DateFormat.LONG).format(Date(it.em)), contexto.tamanhoLegivel(it.liberado)), R.drawable.ic_historico, Modifier.padding(top = 8.dp)) }
                 }

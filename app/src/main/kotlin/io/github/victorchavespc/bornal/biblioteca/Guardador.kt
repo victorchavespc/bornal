@@ -75,22 +75,24 @@ class Guardador(
     fun parar() { trabalho?.cancel() }
 
     private fun executar(chave: String, @StringRes titulo: Int, tarefa: suspend (cancelar: () -> Boolean, andar: (Float) -> Unit) -> Unit) {
-        if (trabalho?.isActive == true) return
+        // O trabalho ainda conta como ativo por um instante depois de dizer que acabou, e o pedido feito aí não pode se perder.
+        if (trabalho?.isActive == true && _estado.value?.parte != null) return
         _estado.value = Guardando(chave, 0f)
         presenca.ocupar(Ocupacao.COPIA)
         ServicoAtivo.ligar(contexto, NOME, TarefaAtiva(titulo, comSom = false) { trabalho?.cancel() })
         trabalho = escopo.launch(Dispatchers.IO) {
             val eu = coroutineContext[Job]
             val cancelado = { eu?.isActive == false }
+            var fim: Guardando? = null
             try {
                 tarefa(cancelado) { parte ->
                     if (cancelado()) throw IOException("Interrompido")
                     _estado.value = Guardando(chave, parte)
                 }
-                _estado.value = Guardando(chave, pronto = true)
+                fim = Guardando(chave, pronto = true)
             } catch (erro: IOException) {
                 Log.w("BornalGuarda", "Cópia não terminou", erro)
-                _estado.value = if (cancelado()) null else Guardando(
+                fim = if (cancelado()) null else Guardando(
                     chave,
                     erro = when (erro) {
                         is Arquivos.SemEspaco, is FaltaEspaco -> R.string.arquivo_sem_espaco
@@ -100,9 +102,10 @@ class Guardador(
                     },
                 )
             } finally {
-                if (_estado.value?.parte != null) _estado.value = null
                 presenca.liberar(Ocupacao.COPIA)
                 ServicoAtivo.desligar(contexto, NOME)
+                // Por último: quem vê o fim já pode pedir outra cópia.
+                _estado.value = fim
             }
         }
     }

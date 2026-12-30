@@ -40,6 +40,9 @@ class Ajustes(contexto: Context) {
     /** O cartão de memória para onde vai o que for baixado; nulo é o próprio celular. */
     var cartao by Texto("cartao")
 
+    /** O cartão que recebeu arquivos, mesmo que o que for baixado fique no celular. Nulo quando não sobra nada nele. */
+    var cartaoComArquivos by Texto("cartao_com_arquivos")
+
     /** Documentos podem ser particulares: só aparecem no Farol se a pessoa quiser. */
     private val _farolDocumentos = MutableStateFlow(guardado.getBoolean("farol_documentos", false))
     val farolDocumentos: StateFlow<Boolean> = _farolDocumentos

@@ -102,10 +102,10 @@ class Armazenamento(private val contexto: Context, private val ajustes: Ajustes 
 
     private fun cartoes(unica: Boolean) = if (unica) Cartoes.presentes(contexto) else emptyList()
 
-    /** O cartão pode ter entrado ou saído. Vale o escolhido e, sem ele, o que guarda algum arquivo. A pasta só troca se ele mudou: quem a está usando não percebe nada. */
+    /** O cartão pode ter entrado ou saído. Vale o escolhido e, sem ele, o que recebeu ou guarda algum arquivo. A pasta só troca se ele mudou: quem a está usando não percebe nada. */
     private fun comOCartaoDeAgora(pasta: PastaBornal, unica: Boolean): PastaBornal {
         val presentes = cartoes(unica).map { it.cartao }
-        val cartao = if (presentes.isEmpty()) null else presentes.firstOrNull { it.id == ajustes.cartao } ?: pasta.lerIndice().itens.map { it.cartao }.toSet().let { usados -> presentes.firstOrNull { it.id in usados } }
+        val cartao = if (presentes.isEmpty()) null else presentes.firstOrNull { it.id == ajustes.cartao } ?: presentes.firstOrNull { it.id == ajustes.cartaoComArquivos } ?: pasta.lerIndice().itens.map { it.cartao }.toSet().let { usados -> presentes.firstOrNull { it.id in usados } }
         if (cartao == pasta.cartao) return pasta
         val semEle = PastaBornal(pasta.arquivos.raiz)
         if (cartao == null) return semEle
@@ -123,15 +123,22 @@ class Armazenamento(private val contexto: Context, private val ajustes: Ajustes 
             // O pedaço de download que ficaria lá não continua no celular: recomeça.
             if (id == null) atual.pasta.arquivos.anexa?.let { la -> PastaBornal.NO_CARTAO.flatMap(la::listar).filter { it.endsWith(RaizSegura.SUFIXO_PARCIAL) }.forEach(la::apagar) }
             ajustes.cartao = id
+            if (id != null) ajustes.cartaoComArquivos = id else soltarCartaoVazio(atual.pasta)
             publicar(comOCartaoDeAgora(atual.pasta, atual.pastaUnica), atual.pastaUnica)
         }
+    }
+
+    /** Cartão sem nenhum arquivo, e que a pessoa não escolheu, volta a ser um cartão qualquer. */
+    private fun soltarCartaoVazio(pasta: PastaBornal) {
+        val la = pasta.arquivos.anexa ?: return
+        if (ajustes.cartao == null && PastaBornal.NO_CARTAO.all { la.listar(it).isEmpty() }) ajustes.cartaoComArquivos = null
     }
 
     /** O cartão se perdeu ou não volta mais: o que estava nele sai da lista. No próprio cartão, nada muda. */
     suspend fun esquecerCartao() = withContext(Dispatchers.IO) {
         trava.withLock {
             val atual = _estado.value ?: return@withLock
-            ajustes.cartao = null
+            ajustes.cartao = null; ajustes.cartaoComArquivos = null
             val pasta = comOCartaoDeAgora(atual.pasta, atual.pastaUnica)
             pasta.lerIndice().itens.map { it.cartao }.filter(String::isNotEmpty).toSet().forEach(pasta::esquecerCartao)
             publicar(pasta, atual.pastaUnica)
@@ -140,7 +147,15 @@ class Armazenamento(private val contexto: Context, private val ajustes: Ajustes 
 
     /** Passa um arquivo do celular para o cartão, ou de volta. Demora: o resto do app continua usando a pasta enquanto isso. */
     suspend fun mudarDeLugar(caminho: String, paraOCartao: Boolean, cancelar: () -> Boolean, andar: (Float) -> Unit) = withContext(Dispatchers.IO) {
-        pasta().mudarDeLugar(caminho, paraOCartao, cancelar, andar)
+        // Quem deixa os downloads no celular também pode passar um arquivo ao cartão: é aqui que ele entra em uso.
+        if (paraOCartao) trava.withLock {
+            val atual = _estado.value
+            if (atual != null && atual.pasta.cartao == null) {
+                ajustes.cartaoComArquivos = cartoes(atual.pastaUnica).firstOrNull()?.cartao?.id
+                publicar(comOCartaoDeAgora(atual.pasta, atual.pastaUnica), atual.pastaUnica)
+            }
+        }
+        try { pasta().mudarDeLugar(caminho, paraOCartao, cancelar, andar) } finally { soltarCartaoVazio(pasta()) }
         medir()
     }
 

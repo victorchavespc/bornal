@@ -549,6 +549,13 @@ class UsaCartao {
         tocar("Biblioteca")
         tocar("Espaço e discos")
         ver("Cartão de memória")
+        // Como o app vem, com "No celular" marcado, passar um arquivo ao cartão também tem de valer.
+        tocarNoQueComeca("Passar tudo para o cartão")
+        verArquivo(noCartao, true)
+        verEm("Passar tudo para o celular", 60_000)
+        tocarNoQueComeca("Passar tudo para o celular")
+        verArquivo(noCelular, true)
+        verEm("Passar tudo para o cartão", 60_000)
         tocar("No cartão")
         tocarNoQueComeca("Passar tudo para o cartão")
         verArquivo(noCartao, true)

@@ -19,8 +19,10 @@ import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
 import io.github.victorchavespc.bornal.pasta.CopiarTudo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -140,6 +142,42 @@ class CartaoSdAppTest {
         guardador.mudarDeLugar(listOf(item("ia/a.bin")), paraOCartao = false)
         withTimeout(20_000) { guardador.estado.first { it?.pronto == true && it.chave == "ia/a.bin" } }
         assertEquals("", item("ia/a.bin").cartao); assertFalse(File(noCartao, "ia/a.bin").exists()); assertEquals(0, estado.problemas)
+    }
+
+    /** O segundo pedido chega no mesmo instante em que o primeiro diz que acabou, na mesma linha de execução: tem de valer. */
+    @Test fun pedidoFeitoAssimQueOOutroAcabaNaoSePerde() = runBlocking<Unit> {
+        baixar("ia/a.bin", "mapas/m.pmtiles"); pasta.guardarEm(id)
+        val guardador = servicos.guardador
+        guardador.mudarDeLugar(listOf(item("ia/a.bin")), paraOCartao = true)
+        withContext(Dispatchers.Unconfined) {
+            withTimeout(20_000) { guardador.estado.first { it?.pronto == true } }
+            guardador.mudarDeLugar(listOf(item("mapas/m.pmtiles")), paraOCartao = true)
+        }
+        withTimeout(20_000) { guardador.estado.first { it?.pronto == true && it.chave == "mapas/m.pmtiles" } }
+        assertEquals(listOf(id, id), listOf("ia/a.bin", "mapas/m.pmtiles").map { item(it).cartao })
+        assertTrue(servicos.presenca.ocupacoes.value.isEmpty())
+    }
+
+    /** O botão "Passar para o cartão" aparece com "No celular" marcado, que é como o app vem. */
+    @Test fun passaParaOCartaoSemMudarOndeSeBaixa() = runBlocking<Unit> {
+        baixar("ia/a.bin", "mapas/m.pmtiles")
+        File(estado.pasta.arquivos.raiz, "biblioteca/meu.pdf").writeText("da pessoa"); pasta.medir()
+        assertNull(estado.guardarNo); assertNull(estado.pasta.cartao)
+        suspend fun passar(caminho: String, tipo: TipoItem, paraOCartao: Boolean) {
+            servicos.guardador.mudarDeLugar(listOf(ItemIndice(caminho, tipo, "", caminho, 9, "")), paraOCartao)
+            withTimeout(20_000) { servicos.guardador.estado.first { it?.chave == caminho && it.parte == null } }
+            assertNull(servicos.guardador.estado.value!!.erro)
+        }
+        passar("biblioteca/meu.pdf", TipoItem.BIBLIOTECA, true)
+        // Arquivo da pessoa não está no índice, e mesmo assim continua à vista, também depois de fechar e abrir o app.
+        assertTrue(File(noCartao, "biblioteca/meu.pdf").isFile); pasta.reavaliar(); assertTrue(estado.pasta.arquivos.existe("biblioteca/meu.pdf"))
+        passar("ia/a.bin", TipoItem.IA, true)
+        assertEquals(id, item("ia/a.bin").cartao); assertNull(estado.guardarNo)
+        baixar("ia/b.bin"); assertEquals("", item("ia/b.bin").cartao)
+        pasta.guardarEm(null); assertEquals(id, estado.pasta.cartao?.id)
+        passar("ia/a.bin", TipoItem.IA, false); assertEquals(id, estado.pasta.cartao?.id)
+        passar("biblioteca/meu.pdf", TipoItem.BIBLIOTECA, false)
+        assertNull(estado.pasta.cartao); assertEquals("da pessoa", File(estado.pasta.arquivos.raiz, "biblioteca/meu.pdf").readText()); assertEquals(0, estado.problemas)
     }
 
     @Test fun cartaoEmUsoNaoSeOfereceParaACopia() = runBlocking<Unit> {

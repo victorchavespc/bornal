@@ -46,7 +46,7 @@ class SemPermissao {
             tocar("Continuar")
             ver(folha)
             if (i == 1) { tocarNoIcone("Hospital"); ver("Caminho até o hospital") }
-            if (i == 2) { tocar("Quanta água guardar para 4 pessoas?"); ver("48 litros") }
+            if (i == 2) { tocar("Quanta água guardar por pessoa?"); ver("12 litros") }
             fotografar("00-apresentacao-${i + 2}")
         }
         tocar("Começar")
@@ -582,6 +582,7 @@ class UsaMapa {
         tocarNoIcone("Inverter a ida e a volta")
         ver("Ponto de partida")
         ver("Você não está no começo")
+        verCaminhoInteiro()
         fotografar("84-volta")
         tocarNoIcone("Inverter a ida e a volta")
         ver("Saindo de onde estou")

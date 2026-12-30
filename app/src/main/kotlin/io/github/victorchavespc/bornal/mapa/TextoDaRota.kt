@@ -52,12 +52,14 @@ class TextoDaRota(private val textos: Resources) {
         return if (i.rua.isEmpty() || i.manobra == Manobra.CHEGADA) base else textos.getString(R.string.manobra_na_rua, base, i.rua)
     }
 
-    /** Cada curva com o quanto se anda até ela, para ler sem GPS. */
+    /** Cada curva com o quanto se anda até ela, para ler sem GPS. Seguir em frente na mesma rua não é notícia: a distância passa para a curva seguinte. */
     fun porEscrito(rota: RotaPronta): List<Triple<Instrucao, String, String>> {
         var antes = 0.0
-        return rota.instrucoes.map { i ->
+        var rua: String? = null
+        return rota.instrucoes.mapNotNull { i ->
+            if (i.manobra == Manobra.SEGUIR && i.rua == rua) return@mapNotNull null
             val metros = rota.metros[i.ponto]
-            Triple(i, instrucao(i), textos.getString(R.string.rota_escrita_depois, distancia(metros - antes))).also { antes = metros }
+            Triple(i, instrucao(i), textos.getString(R.string.rota_escrita_depois, distancia(metros - antes))).also { antes = metros; rua = i.rua }
         }
     }
 

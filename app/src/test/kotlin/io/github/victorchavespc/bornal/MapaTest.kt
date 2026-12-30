@@ -27,6 +27,7 @@ import io.github.victorchavespc.bornal.nucleo.Lugar
 import io.github.victorchavespc.bornal.nucleo.Manobra
 import io.github.victorchavespc.bornal.nucleo.Ocupacao
 import io.github.victorchavespc.bornal.nucleo.PontoDeTrilha
+import io.github.victorchavespc.bornal.nucleo.RotaPronta
 import io.github.victorchavespc.bornal.nucleo.Transporte
 import io.github.victorchavespc.bornal.nucleo.Trilha
 import io.github.victorchavespc.bornal.nucleo.comoRota
@@ -135,6 +136,16 @@ class MapaTest {
         assertTrue(mapas.ruas.isEmpty())
         assertEquals(emptyList<Any>(), app.servicos.lugares.procurar("itaberaba", null))
         assertEquals(emptyList<Any>(), app.servicos.lugares.comSoro())
+    }
+
+    /** Seguir em frente na mesma rua não vira linha, mas a distância dela não se perde. */
+    @Test fun caminhoEscritoSoTemCurva() {
+        val pontos = (0..4).map { Lugar(-12.9 - it * 0.001, -38.5) }
+        val rota = RotaPronta(Transporte.CARRO, pontos, listOf(Instrucao(1, Manobra.DIREITA, rua = "Rua A"), Instrucao(2, Manobra.SEGUIR, rua = "Rua A"), Instrucao(3, Manobra.SEGUIR, rua = "Rua B"), Instrucao(4, Manobra.CHEGADA)), FloatArray(5), 0)
+        assertEquals(
+            listOf("Vire à direita, Rua A" to "Depois de 100 metros", "Siga em frente, Rua B" to "Depois de 200 metros", "Chegada" to "Depois de 100 metros"),
+            TextoDaRota(app.resources).porEscrito(rota).map { (_, frase, quanto) -> frase to quanto },
+        )
     }
 
     @Test fun oQueAVozDiz() {

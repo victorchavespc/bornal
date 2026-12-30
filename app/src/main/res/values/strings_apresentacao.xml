@@ -38,11 +38,11 @@
     <string name="apresentacao_toque_pergunta">Toque numa pergunta.</string>
     <string name="apresentacao_fonte">Guia: %1$s</string>
     <string-array name="apresentacao_perguntas">
-        <item>Quanta água guardar para 4 pessoas?</item>
+        <item>Quanta água guardar por pessoa?</item>
         <item>Como achar o sul de noite?</item>
     </string-array>
     <string-array name="apresentacao_respostas">
-        <item>Uma família de 4 pessoas precisa de 48 litros para 3 dias e de 224 litros para 2 semanas.</item>
+        <item>3 dias: 12 litros por pessoa. 2 semanas: 56 litros por pessoa.</item>
         <item>Estique o braço maior da cruz 4 vezes e meia na direção do pé e desça reto até o horizonte.</item>
     </string-array>
     <string-array name="apresentacao_fontes">

@@ -7,7 +7,7 @@ from num2words import num2words
 CRITICAS = {"nao", "nunca", "jamais", "sem", "nem", "so", "antes", "depois", "mais", "menos", "ate"}
 NUMEROS = set("zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove vinte trinta quarenta cinquenta sessenta setenta oitenta noventa "
               "cem cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos mil virgula primeiro segundo terceiro quarto quinto sexto setimo oitavo nono decimo meio".split())
-IGUAIS = {"bb": "bebe", "honda": "ronda", "uma": "um", "duas": "dois", "catorze": "quatorze", "shampoo": "xampu", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
+IGUAIS = {"bb": "bebe", "honda": "ronda", "uma": "um", "duas": "dois", "catorze": "quatorze", "umi": "ume", "hume": "ume", "shampoo": "xampu", "primeira": "primeiro", "meia": "meio", "pra": "para", "pro": "para", "ta": "esta", "rcp": "erre ce pe", "dea": "de e a", "avc": "a ve ce", "cvv": "ce ve ve", "ucvv": "o ce ve ve", "ocvv": "o ce ve ve",
           "gps": "ge pe esse", "aas": "a a esse", "usb": "u esse be", "oms": "o eme esse", "nph": "ene pe aga", "sms": "esse eme esse", "sos": "esse o esse", "fm": "efe eme", "am": "a eme", "vhf": "ve aga efe", "rg": "erre ge",
           "plb": "pe ele be", "hiv": "aga i ve", "cpf": "ce pe efe", "cd": "ce de", "px": "pe xis", "mah": "miliampere hora", "poe": "ponha", "pff": "pe efe efe", "ha": "a", "as": "a esse",
           "b": "be", "c": "ce", "d": "de", "f": "efe", "g": "ge", "h": "aga", "j": "jota", "k": "ca", "l": "ele", "m": "eme", "n": "ene", "p": "pe", "q": "que", "r": "erre", "s": "esse", "t": "te", "v": "ve", "w": "dablio", "x": "xis", "y": "ipsilon", "z": "ze"}
@@ -51,6 +51,13 @@ def palavras(texto, um_a_um=()):
 
 def confere(devia, ouviu):
     """Devolve (passou, motivo)."""
+    passou, motivo = confere_escrito(devia, ouviu)
+    # "Dois quilos e meio" o transcritor escreve "2,5 kg".
+    e_meio = re.sub(r"(\d+),5\s?(kg|quilos?|litros?|l|metros?|m|horas?|h)\b", r"\1 \2 e meio", ouviu, flags=re.I)
+    return (True, "") if not passou and e_meio != ouviu and confere_escrito(devia, e_meio)[0] else (passou, motivo)
+
+
+def confere_escrito(devia, ouviu):
     certo = palavras(devia)
     melhor = None
     quantos = len(re.findall(NUMERO, ouviu))
@@ -81,9 +88,10 @@ if __name__ == "__main__":
               ("Hipoclorito a dois vírgula cinco por cento para mil litros", "Hipoclorito a 2,5% para 1.000 litros."), ("Faça a erre cê pê.", "Faça a RCP."), ("Passo três. Dê duzentas gramas.", "Passo 3, dê 200 gramas."),
               ("Nunca á á ésse nem ibuprofeno: pioram o sangramento.", "Nunca há A, S nem ibuprofeno, pioram o sangramento."), ("Dê cinco mililitros", "Dê 5 ml"), ("Ou amoxicilina, de oito em oito horas.", "O amoxicilina, de 8 em 8 horas."),
               ("Ligue um oito oito, o cê vê vê, de graça e vinte e quatro horas.", "Ligue 188-UCVV, de graça e 24 horas."), ("Sacuda e ponha ao sol.", "Sacuda e ponha o sol."), ("O que vale quando dinheiro não vale", "O que vale quando o dinheiro não vale?"),
-              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Água sanitária também vence", "Água sanitária também vem se..."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh."), ("De sessenta a oitenta por cento.", "De 60% a 80%.")]
+              ("Mecha no centro.", "Mexa no centro."), ("Meça a temperatura.", "Messa a temperatura."), ("Água sanitária também vence", "Água sanitária também vem se..."), ("Ponha compressa fria.", "Põe a compressa fria."), ("Lâmpada de doze volts.", "Lâmpada de 12V."), ("Um de dez mil miliampère-hora", "Um de 10.000 mAh."), ("De sessenta a oitenta por cento.", "De 60% a 80%."), ("Curtir com pedra-ume", "Curtir com pedra UMI."),
+              ("Chega a dois quilos e meio com cerca de seis meses.", "Chega a 2,5 kg com cerca de 6 meses."), ("Cloro a dois vírgula cinco litros", "Cloro a 2,5 litros.")]
     errados = [("Se não respirar, ligue.", "Se respirar, ligue."), ("Dê dez gotas.", "Dê 2 gotas."), ("Ferva por um minuto.", "Ferva por 11 minutos."), ("Lave com água e sabão.", "Lave com água."), ("Nunca faça vomitar.", "Faça vomitar."), ("Lave ou seque.", "Lave e seque."),
-               ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água."), ("Lave a casa.", "Lave a calça."), ("Ferva a água.", "Beba a água."), ("Água sanitária também vence", "Água sanitária também vem.")]
+               ("Ligue um oito oito, vinte e quatro horas.", "Ligue 188, 22 horas."), ("Ligue um nove dois.", "Ligue 193."), ("Dê vinte e quatro gotas.", "Dê 2, 4 gotas."), ("Dê a água.", "Dê sem água."), ("Lave a casa.", "Lave a calça."), ("Ferva a água.", "Beba a água."), ("Água sanitária também vence", "Água sanitária também vem."), ("Dê dois quilos e meio.", "Dê 3,5 kg."), ("Dê dois quilos.", "Dê 2,5 kg.")]
     for d, o in certos: assert confere(d, o)[0], (d, o, confere(d, o))
     for d, o in errados: assert not confere(d, o)[0], (d, o)
     print("conferência certa")

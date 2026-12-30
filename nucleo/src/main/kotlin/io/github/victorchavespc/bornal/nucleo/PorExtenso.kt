@@ -70,5 +70,5 @@ object PorExtenso {
         "atadura ataduras aplicação aplicações compressão compressões caloria calorias mão mãos folha folhas camada camadas tora toras gaze gazes fralda fraldas luz luzes lata latas batida batidas " +
         "galinha galinhas gema gemas semente sementes mulher mulheres contração contrações árvore árvores garrafa garrafas gravura páginas tampa tampas").split(' ').toSet()
     internal val MASCULINAS = ("metro metros miligrama miligramas dia dias mililitro mililitros litro litros minuto minutos ano anos mês meses quilo quilos grama gramas centímetro centímetros sopro sopros segundo segundos " +
-        "micrograma microgramas jato jatos rolo quilômetro quilômetros palmo palmos pacote milímetro milímetros grau graus fio fios dedo dedos copo copos companheiro ovo ovos volt volts watt watts").split(' ').toSet()
+        "micrograma microgramas jato jatos rolo quilômetro quilômetros palmo palmos pacote milímetro milímetros grau graus fio fios dedo dedos copo copos companheiro ovo ovos volt volts watt watts carrinho carrinhos nó nós").split(' ').toSet()
 }

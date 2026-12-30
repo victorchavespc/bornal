@@ -30,7 +30,7 @@ internal object Termos {
     fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
 
     /** Palavra de título que não diz do que é o guia: "trocar o pneu" não é "troca e escambo", nem "sem hospital" é osso quebrado. */
-    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa", "pessoas", "caseiro").map(Radical::portugues).toSet()
+    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa", "pessoas", "caseiro", "criar").map(Radical::portugues).toSet()
 
     /** As palavras da pergunta que não são verbo no infinitivo: em "como montar um abrigo", só "abrigo". */
     fun nomes(texto: String): List<String> = uteis(texto).filterNot { INFINITIVO.matches(it) }.flatMap(::de)
@@ -116,7 +116,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
         Alarmes.guia(pergunta)?.let { id -> fichas.firstOrNull { it.guia.id == id } }?.let { return it.guia }
         if (Alarmes.soCuriosidade(pergunta)) return null
         val achados = guias(pergunta)
-        val melhor = achados.firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.noAssunto && it.parte >= 0.34 } ?: return null
+        val melhor = achados.firstOrNull { it.guia.tema != Tema.SEM_SOCORRO }?.takeIf { it.guia.emergencia && it.guia.id !in SO_PELO_SINAL && it.noAssunto && it.parte >= 0.34 } ?: return null
         // Uma palavra solta em comum não faz emergência: "me conta uma história para criança dormir" não é picada de cobra.
         if (melhor.nota * (1 + melhor.noTitulo) < POUCO) return null
         // "Bateram na porta" lembra "bateu a cabeça", mas o guia de estranhos diz muito mais sobre a pergunta.
@@ -216,6 +216,8 @@ class BuscaDeTrechos(guias: List<Guia>) {
         private const val MUITO_MAIS = 1.8
         private val PROIBIDO = setOf("nao", "nunca")
         private const val POUCO = 6.7
+        /** "Multidão" sozinha é festa, não aperto: quem reconhece o perigo são só os sinais de [Alarmes]. */
+        private val SO_PELO_SINAL = setOf("multidao")
         private const val FORTE = 12.0
         private const val MEDIO = 10.0
         private const val FRACO = 6.5
@@ -239,7 +241,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
 
         private const val HOJE = "(hoje|agora|amanha|ontem|(esta|essa|desta|dessa|nesta|nessa) (semana|noite|tarde|manha)|fim de semana|neste momento)"
         /** Gente, data e lugar: "Quem foi Lampião?" não pergunta de lampião. */
-        private val DE_ALMANAQUE = Regex("\\bbolsa de valores\\b|^\\W*(quem (foi (?!picad|mordid|queimad|balead|esfaquead|ferid|expost|contaminad|envenenad|atropelad|atingid|infectad)|e|era|sao|foram|matou|inventou|descobriu|ganhou|venceu|escreveu|pintou|criou|fundou)|em que ano|o que (foi (?!que)|foram)|quando (foi|nasceu|morreu|aconteceu|comecou|terminou)|qual (e )?a capital)\\b")
+        private val DE_ALMANAQUE = Regex("\\bbolsa de valores\\b|^\\W*(quem (foi (?!picad|mordid|queimad|balead|esfaquead|ferid|expost|contaminad|envenenad|atropelad|atingid|infectad)|e|era|sao|foram|matou|inventou|descobriu|ganhou|venceu|escreveu|pintou|criou|fundou)|em que ano|o que (foi (?!que)|foram)|quando (foi|nasceu|morreu|aconteceu|comecou|terminou)|qual (e )?a capital|por ?que (o|a) (mar|ceu|lua|sol) e)\\b")
         /** Só a pergunta sobre o céu: "o rio está subindo agora com a chuva" é pedido de ajuda. */
         private val DO_DIA = Regex(
             "\\bprevisao (do tempo|de chuva|para)\\b|\\b(vai|deve) (chover|esfriar|esquentar|gear|fazer (sol|frio|calor))\\b.{0,40}\\b$HOJE\\b|\\bcomo (esta|ta|vai estar|fica) o (tempo|clima)\\b|" +

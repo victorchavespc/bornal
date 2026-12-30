@@ -1,6 +1,6 @@
 titulo: Latrina
 resumo: Longe da água, funda, coberta a cada uso e com sabão ao lado. Evita mais doença que qualquer remédio.
-palavras: banheiro, fossa, fezes, cocô, buraco, privada, esgoto, acampamento, saneamento
+palavras: banheiro, banheiro com balde, apartamento, fossa, fezes, cocô, buraco, privada, esgoto, acampamento, saneamento
 veja: higiene-sem-agua limpar-poco
 consulta: 2026-12-30
 fonte: OMS, Nota técnica 14: tipos de latrina | https://cdn.who.int/media/docs/default-source/wash-documents/who-tn-14-technical-options-for-excreta-disposal.pdf

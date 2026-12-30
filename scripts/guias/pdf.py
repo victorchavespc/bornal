@@ -84,8 +84,9 @@ def guia_em_html(numero, guia):
             quadro = "".join("<tr>" + "".join(f"<{marca}>{e(celula.strip())}</{marca}>" for celula in celulas) + "</tr>" for marca, celulas in zip(["th"] + ["td"] * len(tabela), tabela))
             partes.append(f'<div class="linha"><span class="n">{numero}.{conta}</span><table>{quadro}</table></div>')
     fontes = "".join(f'<li>{e(nome.strip())}<br><a href="{e(url.strip())}">{e(url.strip())}</a></li>' for nome, url in (f.split("|") for f in c["fonte"]))
+    pratica = f'<p>Da prática, sem órgão oficial que confirme: {e(c["pratica"][0])}</p>' if c.get("pratica") else ""
     return f'''<article id="g{numero}"><h3>{numero}. {e(c["titulo"][0])} {ligar}</h3><p class="resumo">{e(c["resumo"][0])}</p>{"".join(partes)}
-<div class="fontes"><b>Fontes, consultadas em {data(c["consulta"][0])}</b><ol>{fontes}</ol></div></article>'''
+<div class="fontes"><b>Fontes, consultadas em {data(c["consulta"][0])}</b>{pratica}<ol>{fontes}</ol></div></article>'''
 
 
 ESTILO = '''

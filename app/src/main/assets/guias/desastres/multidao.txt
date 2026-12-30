@@ -1,6 +1,6 @@
 titulo: Multidão que esmaga
 resumo: Braços na frente do peito, pés firmes, vá com a onda e saia pela beirada. O que mata é a falta de ar.
-palavras: show, estádio, carnaval, trio elétrico, aglomeração, pisoteamento, esmagado, pisoteado, empurra-empurra, tumulto, festa
+palavras: aglomeração, pisoteamento, esmagado, pisoteado, empurra-empurra, tumulto, aperto
 veja: conflito-e-tumulto parada-cardiaca panico criancas
 ligar: 193
 pratica: Quanta gente por metro é demais, e por que fugir da parede e não empurrar de volta. Vem de quem estuda multidões.
@@ -29,7 +29,7 @@ fonte: G. Keith Still, Universidade de Suffolk (Reino Unido), Por que a multidã
 # Quanto é gente demais
 | O que você sente | O que fazer |
 | Ninguém encosta em você | Pode ficar. Saiba por onde sair. |
-| Esbarra em 1 ou 2 sem querer | Já são 4 ou 5 por metro quadrado. Saia do meio. |
+| Esbarra em 1 ou 2 pessoas sem querer | Já são 4 ou 5 por metro quadrado. Saia do meio. |
 | Encostam nos dois ombros ao mesmo tempo | São 6 ou mais. Saia agora, enquanto anda. |
 | Não consegue levar a mão ao rosto | Perigo de morte. Braços no peito. |
 | A multidão anda, para, anda, para | A onda está se formando. Saia. |

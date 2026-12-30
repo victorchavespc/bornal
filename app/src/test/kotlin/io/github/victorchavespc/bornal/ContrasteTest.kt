@@ -6,10 +6,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.CorDeSocorro
 import io.github.victorchavespc.bornal.ui.LocalCorDeSocorro
+import io.github.victorchavespc.bornal.ui.Paleta
+import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.TemaBornal
+import io.github.victorchavespc.bornal.ui.papel
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -41,6 +45,19 @@ class ContrasteTest {
         }
         assertEquals(Aparencia.entries.size, temas.size)
         assertEquals("", fracos.joinToString("\n"))
+    }
+
+    /** As capas dos assuntos: o nome e a contagem de guias, escritos na cor da tinta. */
+    @Test fun capaDosAssuntosSeLe() {
+        val fracas = Paleta.entries.flatMap { paleta ->
+            val minimo = if (paleta == Paleta.SOL) 7.0 else 4.5
+            Papel.entries.flatMap { papel ->
+                val cores = papel.cores(paleta)
+                listOf("nome" to cores.texto, "contagem" to cores.tinta).mapNotNull { (qual, cor) -> contraste(cor, cores.papel).takeIf { it < minimo }?.let { "$paleta, $papel, $qual: %.1f".format(it) } }
+            }
+        }
+        assertEquals("", fracas.joinToString("\n"))
+        assertEquals("um papel para cada assunto", Tema.entries.size, Tema.entries.map { it.papel }.toSet().size)
     }
 
     private fun contraste(a: Color, b: Color): Double {

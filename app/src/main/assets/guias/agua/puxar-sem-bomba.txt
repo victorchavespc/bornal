@@ -1,6 +1,6 @@
 titulo: Puxar água sem bomba elétrica
 resumo: Sifão para descer, corda com borrachas para o poço, carneiro hidráulico para subir morro sem gastar nada.
-palavras: bomba manual, bomba de corda, bomba rosário, sifão, carneiro hidráulico, mangueira, tirar água do poço, subir água
+palavras: bomba manual, bomba de corda, bomba rosário, sifão, carneiro hidráulico, mangueira, tirar água do poço, poço sem energia, subir água
 veja: poco-e-cisterna limpar-poco tornar-potavel latrina
 pratica: O sifão é prática difundida. As medidas da bomba de corda e do carneiro são de universidades e de um ministério da Saúde.
 consulta: 2026-12-30

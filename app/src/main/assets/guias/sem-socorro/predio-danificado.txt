@@ -1,7 +1,7 @@
 titulo: Prédio danificado e escombros
 resumo: Olhe por fora antes. Dano pesado, não entre. Para tirar alguém preso: alavanca, calço, centímetro por centímetro.
 palavras: desabamento, soterrado, escombro, preso, resgate, terremoto, rachadura, alavanca, busca
-veja: carregar-ferido buscar-recursos
+veja: carregar-ferido buscar-recursos esmagado
 consulta: 2026-12-27
 fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/default/files/2019.CERT_.Basic_.IG_.FINAL_.508c.pdf
 ---
@@ -20,6 +20,7 @@ fonte: FEMA (EUA), Busca e resgate leve (CERT) | https://www.ready.gov/sites/def
 7. Porta quente ou fumaça: volte.
 # Tirar quem está preso
 1. Pare o sangue e fale com a pessoa. Diga cada coisa que vai fazer.
++ Perna ou braço preso há 1 hora ou mais: veja antes o guia de esmagado.
 2. Ponha um apoio firme perto do peso e uma alavanca comprida por cima dele.
 + A alavanca tem de ficar reta, em ângulo de 90 graus com a beira do que se levanta.
 3. Levante um dedo. Calce com madeira, dois a dois, cruzados como fogueira. Levante mais um dedo. Calce de novo.

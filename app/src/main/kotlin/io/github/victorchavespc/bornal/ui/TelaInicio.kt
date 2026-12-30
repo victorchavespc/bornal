@@ -407,7 +407,9 @@ private fun Folhetos(guias: GuiasDoApp?, aoAbrir: (Tema) -> Unit) = Column(verti
     val outros = Tema.entries - NA_FRENTE
     if (umPorLinha) outros.forEach { tema -> CapaLarga(tema, guias?.doTema(tema)?.size) { aoAbrir(tema) } }
     else outros.chunked(2).forEach { par ->
-        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        // Número ímpar de assuntos: o último ocupa a linha, deitado, sem deixar buraco.
+        if (par.size == 1) par.single().let { tema -> CapaLarga(tema, guias?.doTema(tema)?.size) { aoAbrir(tema) } }
+        else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             par.forEach { tema -> Capa(tema, guias?.doTema(tema)?.size, Modifier.weight(1f).fillMaxHeight()) { aoAbrir(tema) } }
         }
     }

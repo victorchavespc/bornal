@@ -39,6 +39,13 @@ class DosesTest {
         assertEquals(erradas.joinToString("\n"), 0, erradas.size)
     }
 
+    /** Dose sem dono serve para qualquer um: a de adulto num guia novo já liberou 500 mg para uma criança de 10 kg. */
+    @Test fun todaDoseDizParaQuemE() {
+        val soltas = guias.flatMap { g -> g.secoes.flatMap { s -> s.emTexto().lines().filter { Doses.remediosEm(s.titulo + " " + it).isNotEmpty() && Doses.temDose(it) && !PARA_QUEM.containsMatchIn((s.titulo + " " + it).semAcento()) }.map { "${g.id}: ${s.titulo}: $it" } } }
+        assertEquals(soltas.joinToString("\n"), 0, soltas.size)
+    }
+    private val PARA_QUEM = Regex("\\b(adulto|crianca|bebe|recem.nascido|gravida|gestante|kg|quilos?|anos|mes|meses)s?\\b")
+
     @Test fun naConversaADoseErradaViraAviso() {
         val leitor = LeitorLivre(emptyList(), "Qual a dose de paracetamol para uma criança de 10 kg?", doses)
         val lidas = leitor.ler("Para criança:\n- Dê 375 mg a cada 12 horas.\n- Ou 500 mg de 8 em 8 horas.\n- São 150 mg por vez.\nPese a criança.")

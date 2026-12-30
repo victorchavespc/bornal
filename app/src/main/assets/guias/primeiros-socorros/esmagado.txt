@@ -1,0 +1,33 @@
+titulo: Perna ou braço esmagado, preso há horas
+resumo: Solte assim que for seguro. Antes e depois, soro na boca: o rim é o que falha dias depois.
+palavras: esmagado, perna esmagada, esmagamento, soterrado, preso, escombro, peso em cima, parede caiu, perna presa, urina escura, rim
+veja: predio-danificado diarreia-e-desidratacao osso-quebrado tiro-e-facada
+ligar: 193
+consulta: 2026-12-30
+fonte: Forças Armadas britânicas, Esmagamento (2026) | https://cgo.mod.uk/clinical-guidelines-for-operations/treatment-guidelines/urgent-and-emergency-care-guidelines/crush-injury/
+fonte: Exército dos EUA, Esmagamento em cuidado prolongado | https://jts.health.mil/assets/docs/cpgs/Crush_Syndrome_PFC_28_Dec_2016_ID58.pdf
+fonte: Ambulâncias de Camberra (Austrália), Esmagamento | https://www.esa.act.gov.au/sites/default/files/2021-07/Upload%20-%20Crush%20Syndrome.pdf
+---
+# Antes de soltar
+1. Há bombeiro ou SAMU? Chame 193 ou 192 já: eles põem soro na veia antes de tirar o peso.
+2. Sangrando muito: aperte com força. Não parou: torniquete, bem apertado.
+3. Sem sangramento: deixe um torniquete frouxo acima do machucado, só de prontidão.
++ O peso pode estar segurando o sangue. Apertar sem sangramento não protege o rim.
+4. Preso há 1 hora ou mais, acordado e sem vomitar: comece o soro de reidratação, em goles.
++ Músculo esmagado morre e, ao soltar, joga no sangue o que entope o rim e desregula o coração.
+5. Aqueça a pessoa com o que houver.
+6. Solte assim que for seguro para todos. Não segure o peso para esperar o soro.
+# Depois de soltar
+1. Sangrou: aperte o torniquete na hora.
+2. Continue o soro com hora marcada, mesmo sem sede. Só água, em litros, tira o sal do sangue e pode matar.
+3. Junte a urina num pote com medida. A meta é de 100 a 200 ml por hora, por 1 a 2 dias.
+4. Ponha tala. Refresque com pano úmido e vento, sem gelo.
+5. Procure hospital, mesmo que a pessoa pareça bem. O rim falha horas ou dias depois.
+# Sinais de perigo
+| Você vê | Quer dizer |
+| Urina vermelha, marrom ou preta | Músculo no rim: mais soro |
+| Quase não urina, mesmo bebendo | O rim parou: só hospital resolve |
+| Coração falhando | Sal do músculo no sangue: hospital já |
+| Perna dura, inchada, fria, sem sentir | Está morrendo por dentro: só cirurgia |
+# Nunca
+- Não corte a pele para aliviar o inchaço.

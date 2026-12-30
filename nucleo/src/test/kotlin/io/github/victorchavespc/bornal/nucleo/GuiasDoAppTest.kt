@@ -16,7 +16,7 @@ class GuiasDoAppTest {
     private val pedidos = mapOf(
         Tema.PRIMEIROS_SOCORROS to "parada-cardiaca engasgo hemorragia choque queimadura infarto avc convulsao alergia-grave asma posicao-de-recuperacao " +
             "cabeca-e-coluna fratura torax hipotermia congelamento insolacao afogamento intoxicacao overdose monoxido-de-carbono choque-eletrico ferida " +
-            "mordida-e-raiva diarreia-e-desidratacao parto dente olhos hipoglicemia dor-e-febre kit farpa-anzol-e-anel",
+            "mordida-e-raiva diarreia-e-desidratacao parto dente olhos hipoglicemia dor-e-febre kit farpa-anzol-e-anel esmagado",
         Tema.SEM_SOCORRO to "primeiro-dia-ao-primeiro-ano ficar-ou-sair viajar-a-pe nao-chamar-atencao vigia-e-defesa encontro-com-estranhos " +
             "grupo-e-regras troca buscar-recursos predio-danificado lei-na-crise cabeca-no-lugar ferida-infectada antibiotico-sem-medico " +
             "remedio-vencido remedio-continuo insulina osso-quebrado tiro-e-facada parto-sem-hospital recem-nascido febre-e-tosse " +
@@ -129,7 +129,7 @@ class GuiasDoAppTest {
             "água salgada" to "mar-e-destilar", "bomba manual" to "puxar-sem-bomba", "apartamento" to "predio-sem-luz", "forno solar" to "forno-solar",
             "fazer sal" to "sal", "amolar faca" to "afiar", "sequestro" to "assalto-e-sequestro", "carro atolado" to "carro-parado",
             "chupeta" to "carro-parado", "acender fogo sem fósforo" to "fogo-sem-fosforo", "bateria de carro" to "bateria-de-carro",
-            "roupa rasgada" to "costurar", "zíper" to "costurar", "sola solta" to "sapato", "pneu furado" to "bicicleta", "fazer carvão" to "carvao",
+            "perna esmagada" to "esmagado", "roupa rasgada" to "costurar", "zíper" to "costurar", "sola solta" to "sapato", "pneu furado" to "bicicleta", "fazer carvão" to "carvao",
             "fazer vela" to "vela-e-lamparina", "curtir couro" to "couro", "tijolo de barro" to "casa-de-barro", "chucrute" to "fermentar",
             "comer inseto" to "insetos", "criar coelho" to "criar-coelhos", "cabra" to "porco-e-cabra", "milho seco" to "milho-com-cinza",
         ).mapNotNull { (consulta, esperado) ->

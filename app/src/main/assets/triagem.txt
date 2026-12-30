@@ -35,6 +35,7 @@ mordida-e-raiva | Cachorro, gato, morcego ou macaco
 cabeca-e-coluna | Bateu a cabeça, o pescoço ou as costas
 fratura | Osso quebrado ou fora do lugar
 torax | Pancada ou furo no peito
+esmagado | Preso embaixo de um peso
 choque | Pele fria e pálida, suor, fraqueza
 # Queimadura ou choque elétrico
 queimadura | Queimadura
@@ -71,3 +72,4 @@ tempestade-e-raio | Tempestade e raio
 acidente-quimico | Vazamento de produto químico
 perdido-na-mata | Perdido na mata
 elevador | Preso no elevador
+multidao | Aperto de multidão

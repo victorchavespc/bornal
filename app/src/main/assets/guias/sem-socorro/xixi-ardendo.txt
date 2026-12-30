@@ -1,6 +1,6 @@
 titulo: Xixi ardendo e dor no rim
 resumo: Ardor sem febre é na bexiga. Com febre e dor nas costas subiu para o rim, e aí é antibiótico já.
-palavras: infecção de urina, infecção urinária, cistite, pielonefrite, bexiga, rim, pedra no rim, cálculo renal, ardor, urina com sangue
+palavras: infecção de urina, infecção urinária, cistite, pielonefrite, bexiga, rim, pedra no rim, cálculo renal, ardor, ardência, urinar, dor para urinar, urina com sangue
 veja: antibiotico-sem-medico dor-de-barriga dor-e-febre
 consulta: 2026-12-30
 fonte: Médicos Sem Fronteiras, Cistite | https://medicalguidelines.msf.org/en/viewport/CG/english/acute-cystitis-18482337.html
@@ -19,23 +19,23 @@ fonte: NHS (Reino Unido), Pedra no rim | https://www.nhs.uk/conditions/kidney-st
 # Vale qualquer viagem até um médico
 - Febre com dor nas costas em grávida, criança, homem, idoso ou diabético.
 - Vomita tudo, está confuso, ou tem febre junto com dor de pedra.
-# Bexiga, sem febre
+# Bexiga, sem febre: dose de adulto
 1. Beba até a urina ficar clara. Evite café, álcool e suco ácido.
 2. Paracetamol para a dor: 500 mg a 1 g, de 6 em 6 horas.
 3. Mulher jovem e saudável: espere 48 horas. Muitas saram só com isso.
 4. Não passou: nitrofurantoína 100 mg de 12 em 12 horas por 5 dias, na cápsula de liberação prolongada.
 + A comum é 50 mg de 6 em 6 horas. Outra opção é fosfomicina, um envelope de 3 g, uma vez só. As duas valem na gravidez, mas nitrofurantoína não no último mês.
 5. O ardor pode durar 2 ou 3 dias mesmo com o remédio certo.
-# Rim, sem ter como chegar ao médico
+# Rim, sem médico: dose de adulto
 1. Comece o antibiótico na primeira hora: ciprofloxacino 500 mg de 12 em 12 horas, por 7 dias.
 + No hospital, começa com uma injeção. Sem ela, o comprimido é o que resta. Grávida e criança: não ciprofloxacino.
-2. Não tem? Amoxicilina com clavulanato 875/125 mg de 12 em 12 horas, por 10 a 14 dias.
+2. Não tem? Amoxicilina com clavulanato 875 + 125 mg de 12 em 12 horas, por 10 a 14 dias.
 3. Nitrofurantoína e fosfomicina não servem aqui: não chegam ao rim.
 4. Beba aos goles o dia todo. Deite e controle a febre.
 5. Sem melhora em 24 horas, saia em busca de socorro.
-# Pedra
+# Pedra: dose de adulto
 1. Beba bastante água, o dia inteiro.
-2. Para a dor, ibuprofeno 400 mg de 8 em 8 horas, com comida, ou paracetamol.
+2. Para a dor, ibuprofeno 400 mg de 8 em 8 horas, com comida, ou paracetamol. Ibuprofeno não na suspeita de dengue nem na gravidez.
 3. Ande, se conseguir. Pode levar semanas para sair.
 4. Urine num pano ou coador: ver a pedra confirma que acabou.
 # Para não voltar

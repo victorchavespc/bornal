@@ -1,7 +1,8 @@
 titulo: Guardar documentos
 resumo: Originais em saco plástico fechado, cópia no celular com senha e outra com um parente.
 palavras: RG, CPF, escritura, cópia, foto, saco plástico, identidade, cartão do SUS
-consulta: 2026-12-27
+ferramenta: cofre
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Documentos e dinheiro | https://www.ready.gov/financial-preparedness
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

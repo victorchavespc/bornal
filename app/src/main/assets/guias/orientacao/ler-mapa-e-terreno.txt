@@ -1,9 +1,11 @@
 titulo: Ler mapa e terreno
 resumo: Vire o mapa para o norte, ache dois pontos que você enxerga e confira a escala.
 palavras: curva de nível, escala, legenda, bússola, azimute, carta topográfica
-consulta: 2026-12-24
+ferramenta: bussola
+consulta: 2026-12-30
 fonte: IBGE, Noções básicas de cartografia | https://biblioteca.ibge.gov.br/visualizacao/livros/liv8595_v1.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Serviço Geológico dos EUA (USGS), Símbolos dos mapas | https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf
 ---
 # Comece assim
 1. Leia o título, a data, a escala e a legenda.
@@ -11,14 +13,26 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 3. Ache no mapa duas coisas que você vê: torre, igreja, serra, curva de rio.
 4. Sua posição é onde as direções se cruzam.
 # Escala
-- 1:50.000 quer dizer que 1 cm no mapa são 500 metros no chão.
-- 1:100.000: 1 cm é 1 km. 1:250.000: 1 cm são 2,5 km.
+| Escala | 1 cm no mapa | 4 cm no mapa |
+| 1:25.000 | 250 metros | 1 km |
+| 1:50.000 | 500 metros | 2 km |
+| 1:100.000 | 1 km | 4 km |
+| 1:250.000 | 2,5 km | 10 km |
+# Cores
+| Cor | O que é |
+| Azul | água: rio, lagoa, brejo |
+| Verde | mato |
+| Marrom | curva de nível, a altura do chão |
+| Preto | casa, trilha, linha de trem, nomes |
+| Vermelho | estrada boa, área com muita casa |
 # Curvas de nível
 - Cada linha liga pontos da mesma altitude.
 > curvas_de_nivel: O mesmo morro no mapa e de lado. Onde as linhas ficam juntas, a subida é forte; onde se afastam, é suave.
 - Linhas juntas: subida forte. Linhas afastadas: terreno quase plano.
 > curvas_de_nivel: O mesmo morro no mapa e de lado. Onde as linhas ficam juntas, a subida é forte; onde se afastam, é suave.
 - Linhas em V que apontam para o alto: vale, com possível água. Que apontam para baixo: crista.
+- Círculo fechado, um dentro do outro: morro. O menor é o topo.
+- A diferença de altura entre duas linhas vem escrita na margem. Conte as linhas e multiplique.
 # No terreno
 - Rio, estrada, cerca e linha de energia são bons corrimões: siga por eles.
 - Confira o mapa a cada ponto que reconhecer, não só quando estiver perdido.

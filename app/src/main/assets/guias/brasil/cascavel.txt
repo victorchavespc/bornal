@@ -3,6 +3,7 @@ resumo: Quase não dói no local, mas é grave. Vá ao hospital com soro mesmo s
 palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, guizo, chocalho, boicininga, maracá
 veja: carregar-ferido
 ligar: 192
+ferramenta: soro hospital
 consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
 fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento

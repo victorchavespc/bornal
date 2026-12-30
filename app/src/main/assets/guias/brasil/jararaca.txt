@@ -3,6 +3,7 @@ resumo: A cobra que mais pica no Brasil: a picada dói, incha e pode sangrar. V�
 palavras: cobra, serpente, picada, mordida de cobra, cobra me mordeu, cobra desconhecida, soro, antiofídico, jararacuçu, urutu, caiçaca, malha de sapo
 veja: ferida-infectada carregar-ferido
 ligar: 192
+ferramenta: soro hospital
 consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
 fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento

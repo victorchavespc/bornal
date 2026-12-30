@@ -3,17 +3,24 @@ resumo: Sente, sinta os pés no chão, respire devagar e olhe em volta. Não fiq
 palavras: ansiedade, medo, crise, falta de ar, coração acelerado, nervoso, tristeza
 veja: cabeca-no-lugar
 ligar: 188
-consulta: 2026-12-24
+ferramenta: respiracao
+consulta: 2026-12-30
 fonte: Organização Mundial da Saúde, Primeiros cuidados psicológicos | https://www.cosemssp.org.br/wp-content/uploads/2020/03/GUIA_PCP_portugues_WEB.pdf
 fonte: Ministério da Saúde, Primeiros cuidados psicológicos em desastres | https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/cartilhas/2026/respostas-emocionais-e-primeiros-cuidados-psicologicos-em-desastres-e-emergencias
 fonte: CVV, Apoio emocional pelo 188 | https://cvv.org.br/
 fonte: Fiocruz e Ministério da Saúde, Suicídio: saber agir e prevenir | https://www.icict.fiocruz.br/sites/www.icict.fiocruz.br/files/Campanha%20Suic%C3%ADdio%20-%20Saber%20agir%20e%20prevenir.pdf
+fonte: NHS (Reino Unido), Respirar contra o pânico | https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/
+fonte: NHS (Reino Unido), Crise de pânico | https://www.nhs.uk/mental-health/conditions/panic-disorder/
 ---
 # Se é com você
 1. Saia do perigo, sente e apoie os pés no chão.
 2. Preste atenção na respiração e respire devagar. A respiração guiada do Bornal ajuda.
++ Puxe pelo nariz contando até 5, solte pela boca contando até 5. Sem prender. Faça por 5 minutos.
 3. Repare em coisas em volta que você vê, ouve e pode tocar.
++ Diga em voz alta o nome de cada uma. Isso traz a cabeça de volta para agora.
 4. Escolha uma tarefa pequena e faça.
+# Saiba
+- A crise assusta, mas passa: quase sempre em 5 a 20 minutos. Ela sozinha não machuca o corpo.
 # Se é com outra pessoa
 1. Chegue com calma, diga seu nome e pergunte se pode ajudar.
 2. Fique junto, na altura dela, com voz baixa.

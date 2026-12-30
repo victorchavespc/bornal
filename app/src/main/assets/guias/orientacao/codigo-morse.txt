@@ -1,0 +1,68 @@
+titulo: Código Morse
+resumo: Letra por letra com luz, som ou batida. Curto vale 1, longo vale 3. SOS é o que todos conhecem.
+palavras: morse, telégrafo, ponto e traço, sos, batida, piscar, lanterna, apito, sinal de luz, alfabeto
+veja: sinalizar-resgate radio contato-sem-rede
+ferramenta: morse
+consulta: 2026-12-30
+fonte: União Internacional de Telecomunicações, Código Morse internacional | https://www.itu.int/rec/R-REC-M.1677-1-200910-I/
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+---
+# O ritmo
+1. Curto: conte 1. Longo: conte 3.
+2. Entre sinais da mesma letra, pausa de 1.
+3. Entre letras, pausa de 3. Entre palavras, pausa de 7.
+4. Devagar e igual vale mais que rápido: quem recebe precisa de tempo para anotar.
+# Socorro
+- SOS: 3 curtos, 3 longos, 3 curtos, tudo junto, sem pausa entre as letras. Espere e repita.
+- Quem ouve batida não separa curto de longo. Em cano ou parede, use 3 batidas, pausa, 3 batidas.
+# Letras de A a M
+| Letra | Sinal |
+| A | curto, longo |
+| B | longo, curto, curto, curto |
+| C | longo, curto, longo, curto |
+| D | longo, curto, curto |
+| E | curto |
+| F | curto, curto, longo, curto |
+| G | longo, longo, curto |
+| H | curto, curto, curto, curto |
+| I | curto, curto |
+| J | curto, longo, longo, longo |
+| K | longo, curto, longo |
+| L | curto, longo, curto, curto |
+| M | longo, longo |
+# Letras de N a Z
+| Letra | Sinal |
+| N | longo, curto |
+| O | longo, longo, longo |
+| P | curto, longo, longo, curto |
+| Q | longo, longo, curto, longo |
+| R | curto, longo, curto |
+| S | curto, curto, curto |
+| T | longo |
+| U | curto, curto, longo |
+| V | curto, curto, curto, longo |
+| W | curto, longo, longo |
+| X | longo, curto, curto, longo |
+| Y | longo, curto, longo, longo |
+| Z | longo, longo, curto, curto |
+# Números
+| Número | Sinal |
+| 1 | 1 curto, 4 longos |
+| 2 | 2 curtos, 3 longos |
+| 3 | 3 curtos, 2 longos |
+| 4 | 4 curtos, 1 longo |
+| 5 | 5 curtos |
+| 6 | 1 longo, 4 curtos |
+| 7 | 2 longos, 3 curtos |
+| 8 | 3 longos, 2 curtos |
+| 9 | 4 longos, 1 curto |
+| 0 | 5 longos |
+# Conversar por luz ou som
+1. Chame: vários curtos seguidos, até o outro responder com um longo.
+2. Mande uma palavra e espere. Um longo quer dizer entendi. Nada: repita.
+3. Fale pouco: ferido, água, venha, espere, número de pessoas.
+4. Um manda, outro anota. Quem recebe não tira o olho da luz.
+- Estas respostas são combinado de vocês: escrevam em papel e treinem antes.
+# Com o quê
+- Lanterna: tape e destape com a mão, sem ligar e desligar. Espelho no sol. Apito. Buzina.
+- O Morse do Bornal pisca e toca o que você escrever.

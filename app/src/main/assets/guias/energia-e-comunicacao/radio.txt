@@ -2,7 +2,8 @@ titulo: Rádio
 resumo: O rádio a pilha funciona quando tudo cai. AM vai longe à noite; FM serve para a cidade.
 palavras: AM, FM, PX, radioamador, walkie-talkie, pilha, notícias, frequência, escutar
 veja: contato-sem-rede sos-por-satelite bateria-por-dias
-consulta: 2026-12-27
+ferramenta: sinal-por-radio
+consulta: 2026-12-30
 fonte: Anatel, Rádio do Cidadão | https://www.gov.br/pt-br/servicos/obter-servico-radio-do-cidadao
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Kit de emergência | https://www.ready.gov/kit

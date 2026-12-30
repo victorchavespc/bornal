@@ -2,7 +2,8 @@ titulo: Plano de família
 resumo: Dois pontos de encontro, um contato de longe e quem busca cada criança. No papel.
 palavras: combinar, encontro, telefones, treino, emergência, casa
 veja: contato-sem-rede mochila-de-emergencia ficar-ou-sair grupo-e-regras
-consulta: 2026-12-27
+ferramenta: plano
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 ---

@@ -3,6 +3,7 @@ resumo: Parece picada de jararaca, com cólica, vômito e queda de pressão. É 
 palavras: cobra, serpente, picada, mordida de cobra, soro, antiofídico, pico de jaca, surucucu-pico-de-jaca
 veja: ferida-infectada carregar-ferido
 ligar: 192
+ferramenta: soro hospital
 consulta: 2026-12-24
 fonte: Ministério da Saúde, Acidentes ofídicos, sintomas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/sintomas
 fonte: Ministério da Saúde, Acidentes ofídicos, tratamento | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-ofidicos/tratamento

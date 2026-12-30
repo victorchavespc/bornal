@@ -3,7 +3,6 @@ resumo: Dê soro depois de cada evacuação e mantenha a comida. Muita sede ou m
 palavras: soro caseiro, vômito, sais de reidratação, dor de barriga, disenteria, cólera, sede
 veja: antibiotico-sem-medico tornar-potavel surto-e-isolamento
 ligar: 192
-ferramenta: soro
 consulta: 2026-12-30
 fonte: Ministério da Saúde, Doenças diarreicas agudas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/dda
 fonte: Ministério da Saúde e Secretaria da Saúde de Goiás, Manejo do paciente com diarreia | https://goias.gov.br/saude/wp-content/uploads/sites/34/2013/08/cartaz-do-manejo-de-paciente-com-diarreia-aguda-fb3.pdf

@@ -10,13 +10,12 @@ fonte: Serviço Nacional de Meteorologia dos EUA, Raios | https://www.weather.go
 fonte: Serviço Nacional de Meteorologia dos EUA, Raios ao ar livre | https://www.weather.gov/safety/lightning-outdoors
 fonte: Serviço Nacional de Meteorologia dos EUA, Mitos sobre raios | https://www.weather.gov/safety/lightning-myths
 fonte: Serviço de Meteorologia dos EUA, Raio: dentro de casa | https://www.weather.gov/safety/lightning-indoors
-ia: Espere 30 minutos depois do último trovão. => Só saia do abrigo 30 minutos depois do último trovão.
 ---
 # Faça agora
 1. Entre em casa, prédio ou carro fechado, com vidro fechado. Não encoste na lataria.
 + Barraca, quiosque, ponto de ônibus e varanda não protegem.
 2. Saia da água, da areia, do campo de futebol e do alto do morro.
-3. Espere 30 minutos depois do último trovão.
+3. Só saia do abrigo 30 minutos depois do último trovão.
 + O raio cai a mais de 5 km da chuva. Se dá para ouvir o trovão, ele alcança você.
 # Dentro de casa
 - Não tome banho em chuveiro elétrico nem mexa em torneira.

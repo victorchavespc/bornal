@@ -50,12 +50,14 @@ class PerguntarTest {
     }
 
     /** A manobra de adulto num bebê machuca: se a pergunta diz a idade, só vai a parte dela. */
-    /** "Você tem 10 minutos ou mais até a poeira cair" virou "espere 10 minutos" nos dois modelos. A tela e a voz continuam com a frase do guia. */
+    /** "Você tem 10 minutos ou mais até a poeira cair" virou "espere 10 minutos" nos dois modelos. A frase clara agora está no próprio guia; a linha `ia:` continua para a próxima dúvida. */
     @Test fun fraseDuvidosaChegaClaraAIa() {
         val nuclear = guias.first { it.id == "nuclear" }
         val trecho = busca.trechosDosGuias("Vi um clarão nuclear, o que faço?").first { "onda de choque" in it.texto }
         assertTrue(trecho.texto, "sem esperar: a poeira cai" in trecho.texto && "você tem 10 minutos" !in trecho.texto)
-        assertTrue("você tem 10 minutos" in nuclear.textoCorrido())
+        assertTrue("sem esperar: a poeira cai" in nuclear.textoCorrido())
+        val comLinha = nuclear.copy(paraIa = listOf("corra para o prédio" to "corra"))
+        assertTrue("corra, sem esperar" in comLinha.textoParaIa(comLinha.secoes.first())); assertTrue("corra para o prédio, sem esperar" in comLinha.textoCorrido())
     }
 
     @Test fun parteDeOutraIdadeNaoVaiParaAIa() {

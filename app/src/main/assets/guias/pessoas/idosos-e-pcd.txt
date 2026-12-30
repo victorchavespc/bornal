@@ -2,7 +2,8 @@ titulo: Idosos e pessoas com deficiência
 resumo: Pergunte como ajudar, leve remédio e aparelho junto, e saia mais cedo que os outros.
 palavras: cadeira de rodas, surdo, cego, autista, bengala, oxigênio, demência, PCD
 veja: cuidar-de-doente remedio-continuo carregar-ferido vizinhos
-consulta: 2026-12-27
+ferramenta: ficha
+consulta: 2026-12-30
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 fonte: Ready.gov (Defesa Civil dos EUA), Pessoas com deficiência | https://www.ready.gov/people-disabilities
 fonte: Projeto Esfera, Manual Esfera 2018 | https://globalprotectioncluster.org/sites/default/files/2022-11/sphere-handbook-2018-en.pdf

@@ -2,6 +2,7 @@ titulo: Lagarta de fogo (Lonomia)
 resumo: Encostou em lagarta com espinhos em forma de pinheirinho? Vá ao hospital, mesmo que a dor passe.
 palavras: taturana, lagarta, queimadura de lagarta, marandová, bicho cabeludo, sangramento
 ligar: 192
+ferramenta: soro hospital
 consulta: 2026-12-24
 fonte: Ministério da Saúde, Acidentes por lagartas | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-lagartas
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos

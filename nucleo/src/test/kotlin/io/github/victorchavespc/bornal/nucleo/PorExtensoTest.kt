@@ -40,7 +40,7 @@ class PorExtensoTest {
         assertEquals(emptyList<String>(), frases.filter { Regex("""\d por 1\d\d\b""").containsMatchIn(it) && "%" !in it })
         // "1", "2" e as centenas mudam com o nome: todo nome que vem logo depois tem de estar numa das listas.
         val nome = Regex("""(?<![\d.,:/])(?:\d*[02-9]?[12]|[2-9]\d\d)(?: (?:em|ou|a|e|por|para|até) \d+)* ([a-zà-ú]{3,})""")
-        val livres = setOf("por", "fora", "não", "para", "mil", "até", "que", "com", "são", "dos", "das", "longos", "curtos")
+        val livres = setOf("por", "fora", "não", "para", "mil", "até", "que", "com", "são", "dos", "das", "longos", "curtos", "longo", "curto")
         val novos = frases.map { it.replace(Regex("^Passo \\d+\\. "), "") }.flatMap { nome.findAll(it).map { m -> m.groupValues[1] } }.toSet() - PorExtenso.FEMININAS - PorExtenso.MASCULINAS - livres
         assertEquals(emptySet<String>(), novos)
         assertFalse(PorExtenso.FEMININAS.any { it in PorExtenso.MASCULINAS })

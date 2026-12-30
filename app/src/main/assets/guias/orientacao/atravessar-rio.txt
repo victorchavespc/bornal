@@ -1,9 +1,18 @@
 titulo: Atravessar rio a pé
 resumo: Na dúvida, não atravesse. Água acima do joelho e com força derruba qualquer um.
 palavras: correnteza, travessia, córrego, enchente, vau, tromba d'água
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Serviço Nacional de Parques dos EUA, Travessia de rios | https://www.nps.gov/articles/safe-river-crossings.htm
+fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Departamento de Conservação da Nova Zelândia, Travessia de rios | https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/river-crossing-safety/
 ---
+# Não atravesse se o rio está
+Basta um destes sinais.
+| Sinal | O que você vê |
+| Rápido | corre mais que uma pessoa andando |
+| Turvo | marrom, não dá para ver o fundo |
+| Sujo | passa galho, mato, espuma |
+| Barulhento | ronco, ou pedra rolando no fundo |
 # Vale a pena?
 1. Jogue um graveto: se ele anda mais rápido que você a pé, não atravesse.
 2. Água acima do joelho e correndo: procure outro ponto ou espere baixar.
@@ -20,6 +29,10 @@ fonte: Serviço Nacional de Parques dos EUA, Travessia de rios | https://www.nps
 4. Olhe para a outra margem, de frente para a correnteza, e ande de lado, arrastando os pés, um pouco rio abaixo.
 > atravessar_rio: Pessoa dentro do rio, com água abaixo do joelho, de frente para a correnteza. As duas mãos seguram um cajado fincado adiante.
 5. Em grupo, vão juntos e agarrados, com o mais forte do lado de onde vem a água.
++ Passem os braços por trás, segurando a mochila do outro, em linha paralela à corrente. Ninguém solta.
+# Esperar também é saída
+- Rio de cabeceira sobe rápido e baixa rápido depois da chuva. Espere no alto, seco, até ver o fundo de novo.
 # Se cair
 - Largue a mochila antes que ela vire você de rosto para baixo ou prenda em galhos.
+- De costas, pés para a frente, rio abaixo, e reme com os braços na diagonal até a margem. Não tente ficar em pé na força da água.
 - Antes de entrar, já saiba onde dá para sair rio abaixo.

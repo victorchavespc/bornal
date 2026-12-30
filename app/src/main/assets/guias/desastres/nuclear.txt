@@ -12,11 +12,10 @@ fonte: Governo dos EUA (DHS), Regra 7 por 10 da poeira radioativa | https://cdp.
 fonte: OMS, Iodeto de potássio na emergência nuclear | https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodide-for-thyroid-protection-during-nuclear-or-radiological-emergencies
 fonte: FDA (governo dos EUA), Doses de iodeto de potássio | https://www.fda.gov/drugs/bioterrorism-and-drug-preparedness/frequently-asked-questions-potassium-iodide-ki
 fonte: Governo do Reino Unido, Tirar material radioativo da pele | https://www.gov.uk/government/publications/radiation-emergencies-information-for-the-public/how-to-remove-radioactive-material-from-your-skin-and-clothes-self-decontamination-guidance
-ia: Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair. => Depois da onda de choque, corra para o prédio, sem esperar: a poeira cai em 10 minutos ou mais.
 ---
 # Se houver clarão ou aviso
 1. Não olhe para o clarão. Jogue-se atrás de algo firme, de bruços, e cubra a cabeça.
-2. Depois da onda de choque, você tem 10 minutos ou mais até a poeira cair.
+2. Depois da onda de choque, corra para o prédio, sem esperar: a poeira cai em 10 minutos ou mais.
 3. Entre no prédio de tijolo ou concreto mais perto. Garagem de subsolo e metrô servem.
 4. Vá para o subsolo ou para o meio do prédio, longe de telhado, porta e janela.
 5. Desligue ventilação e fique pelo menos 24 horas, salvo ordem ou perigo maior.

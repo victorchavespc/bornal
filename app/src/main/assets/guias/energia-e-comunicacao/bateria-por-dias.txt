@@ -2,7 +2,8 @@ titulo: Bateria por dias
 resumo: Modo avião, tela escura e apagada, e ligue o sinal só de hora em hora.
 palavras: celular, economizar, carga, powerbank, descarregando, modo economia
 veja: carregar-sem-rede energia-solar contato-sem-rede
-consulta: 2026-12-27
+ferramenta: modo-pane
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Tempestade solar | https://www.ready.gov/space-weather
 fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.gov/plan
 ---
@@ -18,8 +19,17 @@ fonte: Ready.gov (Defesa Civil dos EUA), Plano de família | https://www.ready.g
 3. Marque três usos por dia, de 5 minutos: notícia, mensagem, guia.
 4. Copie em papel o que consulta sempre: dose, receita, mapa do bairro.
 5. Lanterna, rádio e relógio separados do celular. Ele fica para o que só ele faz.
-# O que mais gasta
-- Tela acesa, procurar sinal onde não há, GPS contínuo, lanterna, vídeo e câmera.
+# O que ligar e o que desligar
+| Função | Gasto | O que fazer |
+| Tela clara e brilhante | alto | tema escuro, brilho no mínimo |
+| Procurar sinal onde não há | alto | modo avião |
+| Vídeo, câmera, jogo | alto | deixe para depois |
+| GPS ligado sem parar | alto | ligue, veja onde está, desligue |
+| Lanterna do celular | médio | lanterna de pilha |
+| Ler guia em tela escura | baixo | pode |
+| Alarme e relógio | quase nada | pode |
+# Marcas de carga
+- Com 50%: só mensagem, notícia e guia. Com 20%: guarde para uma emergência e não abra mais nada.
 # Cuide da bateria
 - Calor estraga e gasta: sombra, nunca no painel do carro.
 - Frio forte derruba a carga: leve no bolso de dentro.

@@ -1,11 +1,11 @@
 titulo: Achar o sul pelo Cruzeiro do Sul
 resumo: Estique o braço maior da cruz 4 vezes e meia na direção do pé e desça reto até o horizonte.
 palavras: estrelas, noite, constelação, céu, crux, sem bússola, estrela polar
-consulta: 2026-12-28
+ferramenta: ceu
+consulta: 2026-12-30
 fonte: Universidade Federal do Pampa, Produto educacional de Astronomia | https://repositorio.unipampa.edu.br/bitstream/riu/8364/2/produtoeducacionalamj__1___2_.pdf
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
 fonte: União Astronômica Internacional, Escritório de Astronomia para a Educação (Estrela Polar só no Hemisfério Norte) | https://astro4edu.org/pt-br/resources/glossary/term/56/
-ia: Marque um ponto no chão ou na paisagem, para usar de dia. => Marque um ponto no chão ou na paisagem, para usar de dia. O norte é o lado oposto ao sul. A Estrela Polar só aparece no Hemisfério Norte: no Brasil, não conte com ela.
 ---
 # Faça assim
 1. Ache a cruz: quatro estrelas fortes e uma quinta mais fraca. Perto dela, duas estrelas muito brilhantes apontam para o topo da cruz.
@@ -16,6 +16,7 @@ ia: Marque um ponto no chão ou na paisagem, para usar de dia. => Marque um pont
 4. Desse ponto, desça reto até o horizonte. Ali é o sul.
 > cruzeiro: Cruzeiro do Sul, com as duas guias por perto. A linha sai do pé da cruz, mede 4 braços e meio e, no fim dela, desce reto até o horizonte: ali é o sul.
 5. Marque um ponto no chão ou na paisagem, para usar de dia.
++ O norte é o lado oposto ao sul. A Estrela Polar só aparece no Hemisfério Norte: no Brasil, não conte com ela.
 # Cuidado com a falsa cruz
 - É maior, mais fraca, não tem a quinta estrela nem as duas guias ao lado.
 # Se não achar

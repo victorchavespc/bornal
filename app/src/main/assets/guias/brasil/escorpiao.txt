@@ -2,6 +2,7 @@ titulo: Picada de escorpião
 resumo: Compressa morna alivia a dor. Criança picada vai para o hospital na hora.
 palavras: escorpião amarelo, ferroada, lacrau, criança picada, soro antiescorpiônico
 ligar: 192
+ferramenta: soro hospital
 consulta: 2026-12-27
 fonte: Ministério da Saúde, Acidentes por escorpiões | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-escorpioes
 fonte: Ministério da Saúde, Acidentes por animais peçonhentos | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/acidentes-por-animais-peconhentos

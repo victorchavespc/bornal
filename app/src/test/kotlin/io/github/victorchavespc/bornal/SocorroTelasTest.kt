@@ -355,7 +355,7 @@ class SocorroTelasTest {
     @Test fun gravurasDaAgua() = comGravura("tornar-potavel", 0)
     @Test fun gravurasDoAbrigo() = comGravura("abrigo", 1)
     @Test fun gravurasDoResgate() = comGravura("sinalizar-resgate", 1)
-    @Test fun gravurasDoMapa() = comGravura("ler-mapa-e-terreno", 2)
+    @Test fun gravurasDoMapa() = comGravura("ler-mapa-e-terreno", 3)
 
     private fun comGravura(id: String, secao: Int) {
         val guia = guias.guia(id)!!

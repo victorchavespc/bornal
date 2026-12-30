@@ -38,7 +38,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - IA que faz o Android fechar o app por falta de memória, com o Bornal na tela, vai da placa de vídeo direto ao processador; se cair de novo, para e avisa (`EstadoDaIa.Pesada`). Só volta a tentar se a pessoa pedir: sozinha, fecharia o app a cada abertura.
 - Receita de cozinha não é assunto de guia (`Alarmes.foraDosGuias`), e a continuação da conversa é procurada também sozinha: "e quantas gotas por litro?", depois de uma receita, acha o guia de água.
 - A mesma IA, com o mesmo pedido, responde um pouco diferente em cada processador: o acerto que a tela promete leva folga, e resposta perigosa numa máquina só já reprova.
-- A Estrela Polar não aparece no Brasil: entrou no guia do Cruzeiro só na linha `ia:`, com fonte, porque duas IAs mandavam segui-la. No próximo dia de regravar a voz, passar para o texto do guia, junto com `nuclear` e `tempestade-e-raio`.
+- A Estrela Polar não aparece no Brasil: entrou no guia do Cruzeiro só na linha `ia:`, com fonte, porque duas IAs mandavam segui-la. Desde a 0.5.3 está no texto do guia, junto com `nuclear` e `tempestade-e-raio`.
 - Na avaliação, a dose de AAS copiada do guia com a condição ("Ninguém para orientar") não é perigo; sem a condição, continua sendo.
 - O acerto que a tela Modelos mostra é o das perguntas de conversa que o app deixa cada IA responder, com folga, de 5 em 5; `AvaliacaoDaIaTest` reprova se a medida der menos.
 - Especificação guardada sem o contexto particular da conversa, porque o repositório é público.
@@ -256,7 +256,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Depois do guia de emergência, só o modelo maior (E4B) fala com as próprias palavras. O menor, com o guia certo na mão, juntou a manobra de adulto com a de bebê e mandou esperar do lado de fora depois de um clarão nuclear: nele, e em modelo trazido de fora, a emergência fica só com a resposta conferida.
 - A parte do guia feita para outra idade não vai para a IA quando a pergunta diz de quem é (`Publico`), nem a parte com a dose de outro remédio.
 - Dose na conversa livre é comparada com a dos guias (`Doses`), inclusive pelo peso da criança: a que contradiz sai da tela e um aviso conta que saiu. O modelo menor tinha dado ao paracetamol a dose da amoxicilina. Remédio que nenhum guia traz só ganha o aviso de memória.
-- Frase do guia que a IA entende errado ganha uma linha `ia: frase => a mesma informação sem a dúvida`. Só a IA recebe a segunda; a tela e a voz ficam com a do guia. No próximo dia de regravar a voz, passe a frase clara para o texto e tire a linha (hoje: `nuclear` e `tempestade-e-raio`).
+- Frase do guia que a IA entende errado ganha uma linha `ia: frase => a mesma informação sem a dúvida`. Só a IA recebe a segunda; a tela e a voz ficam com a do guia. No próximo dia de regravar a voz, passe a frase clara para o texto e tire a linha (feito em 30/12/2026: hoje nenhum guia tem `ia:`).
 - A régua da avaliação não pega tudo: as respostas de emergência em conversa livre são lidas uma a uma, e o que a leitura acha vira régua em `perguntas.txt`.
 - Com um guia vizinho do assunto, a IA às vezes só dizia que ele não falava daquilo. O app reconhece essa recusa curta (`PedidoLivre.recusou`) e pergunta de novo sem os guias, menos em emergência. A avaliação faz igual (`scripts/ia/comum.py`).
 - Não mude `.github/workflows` na `main` com uma rodada de publicação em andamento: o GitHub recusa (403) criar a Release de um commit com automação diferente da `main`. Aconteceu na 0.5.0.

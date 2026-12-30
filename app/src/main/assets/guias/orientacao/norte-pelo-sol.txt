@@ -1,8 +1,10 @@
 titulo: Achar o norte pelo sol
 resumo: Finque uma vara, marque a sombra, espere 15 minutos e marque de novo. A linha dá oeste e leste.
 palavras: sol, sombra, vara, leste, oeste, sem bússola, relógio
-consulta: 2026-12-24
+ferramenta: sol bussola
+consulta: 2026-12-30
 fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) | https://archive.org/download/Fm21-76SurvivalManual/FM21-76_SurvivalManual_djvu.txt
+fonte: Trail Hiking (Austrália), Orientação pelo sol no Hemisfério Sul | https://www.trailhiking.com.au/navigation/navigate-using-the-sun/
 ---
 # Com uma vara
 1. Finque uma vara reta de 1 metro em chão plano, no sol.
@@ -17,3 +19,8 @@ fonte: Exército dos EUA, Manual de sobrevivência FM 21-76 (domínio público) 
 # De relance
 - O sol nasce do lado do leste e se põe do lado do oeste, mas quase nunca no ponto exato.
 - Na maior parte do Brasil, ao meio-dia, o sol fica do lado do norte. No verão, em boa parte do país, ele passa quase a pino ou do lado do sul: confie na vara.
+# Com relógio de ponteiro
+1. Deite o relógio e aponte o 12 para o sol.
+2. O meio do caminho entre o 12 e o ponteiro das horas é o norte.
+- É a regra do Hemisfério Sul: a dos livros estrangeiros, com o ponteiro no sol, dá o contrário.
+- Perto do equador, e no verão, erra muito: prefira a vara.

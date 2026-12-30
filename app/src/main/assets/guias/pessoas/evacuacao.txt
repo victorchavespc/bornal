@@ -3,13 +3,15 @@ resumo: Mandaram sair, saia. Gente, animais, remédio, documento e mochila. Nada
 palavras: evacuação, abrigo, fugir, enchente, Defesa Civil, sirene, rota
 veja: ficar-ou-sair viajar-a-pe
 ligar: 199
-consulta: 2026-12-24
+ferramenta: plano hospital
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Evacuação | https://www.ready.gov/evacuation
 fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://www.gov.br/mdh/pt-br/navegue-por-temas/pessoa-idosa/publicacoes/guia_de_orientacao_para_pessoa_idosa.pdf
 ---
 # Se tem 5 minutos
 1. Junte todos e os animais.
 2. Pegue a mochila, remédios, documentos, celular e carregador.
++ Se ela já está pronta na porta, 5 minutos sobram. Se não está, monte hoje.
 3. Calce sapato fechado e vista calça e manga comprida.
 4. Desligue a luz geral, a água e o gás.
 5. Tranque a porta e saia.
@@ -19,6 +21,7 @@ fonte: Governo Federal, Orientação para a pessoa idosa em desastres | https://
 - Deixe bilhete na porta com data e destino.
 # No caminho
 - Siga a rota da Defesa Civil. Atalho pode estar fechado.
+- De carro: tanque acima da metade sempre. Leve quem não tem carro e não pare em viaduto nem perto de fio.
 - Não atravesse água correndo nem passe sobre fio.
 - A pé: grupo junto, o mais lento na frente.
 # Para onde

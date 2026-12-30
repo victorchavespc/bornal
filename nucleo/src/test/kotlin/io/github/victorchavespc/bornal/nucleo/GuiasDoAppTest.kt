@@ -30,7 +30,7 @@ class GuiasDoAppTest {
         Tema.ABRIGO_E_FOGO to "frio calor fogo fogo-na-chuva abrigo dormir-no-frio vedar-comodo higiene-sem-agua lixo-e-pragas latrina sabao-de-cinza nos-e-cordas",
         Tema.DESASTRES to "primeiras-72-horas falta-de-energia pane-de-internet tempestade-e-raio vendaval terremoto tsunami vulcao incendio-em-casa " +
             "incendio-florestal gas acidente-quimico nuclear pandemia conflito-e-tumulto tempestade-solar",
-        Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia",
+        Tema.ORIENTACAO to "norte-pelo-sol sul-pelo-cruzeiro ler-mapa-e-terreno perdido-na-mata sinalizar-resgate atravessar-rio distancia-e-luz-do-dia codigo-morse",
         Tema.ENERGIA_E_COMUNICACAO to "bateria-por-dias carregar-sem-rede gerador radio contato-sem-rede sos-por-satelite luz guardar-documentos energia-solar combustivel",
         Tema.PESSOAS to "plano-de-familia mochila-de-emergencia criancas idosos-e-pcd animais panico vizinhos seguranca-em-casa boatos-e-golpes " +
             "evacuacao cuidar-de-doente obito-sem-socorro",
@@ -75,7 +75,7 @@ class GuiasDoAppTest {
 
     /** O guia só pode citar ferramenta do Bornal que existe na tela. */
     @Test fun naoPrometeFerramentaQueNaoExiste() {
-        val existem = listOf("ficha médica", "Mantimentos", "bússola", "SOS em luz", "mapa do céu", "respiração guiada", "Luz vermelha", "guias do Bornal", "relógio")
+        val existem = listOf("ficha médica", "Mantimentos", "bússola", "SOS em luz", "mapa do céu", "respiração guiada", "Luz vermelha", "guias do Bornal", "relógio", "Morse", "conversa do Bornal")
         val falhas = guias.flatMap { guia -> guia.textoCorrido().lines().filter { l -> "Bornal" in l && existem.none { it in l } }.map { "${guia.id}: $it" } }
         assertTrue(falhas.joinToString("\n"), falhas.isEmpty())
     }

@@ -1,8 +1,8 @@
 titulo: Usar gerador
 resumo: Só ao ar livre, a 6 metros de porta e janela. Dentro de casa, mata sem cheiro.
-palavras: gerador, gasolina, monóxido de carbono, extensão, luz
+palavras: ligar gerador, usar gerador, gerador, gasolina, monóxido de carbono, extensão, luz
 veja: monoxido-de-carbono combustivel energia-solar
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Ready.gov (Defesa Civil dos EUA), Falta de energia | https://www.ready.gov/power-outages
 fonte: CDC, Monóxido de carbono | https://www.cdc.gov/carbon-monoxide/about/index.html
 ---

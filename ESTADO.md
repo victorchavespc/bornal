@@ -20,6 +20,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O usuário não testa por lista (30/12/2026): ele usa e avisa se algo falhar. A prova é das simulações daqui, e nenhum item espera teste dele para seguir.
 - Fontes em três níveis (30/12/2026): oficial, manual ou especialista, prática igual em duas fontes que não se copiam. A linha `pratica:` diz, junto das fontes, o que nenhum órgão oficial confirma. Remédio, dose e corte continuam pedindo fonte oficial ou manual de medicina de campo.
 - Na emergência, a IA só recebe outra emergência ou guia ligado pelo `veja`: com os guias novos, "cheiro de gás na cozinha" levava o forno de sol, e a IA leve respondia que não achou nada.
+- O conferente da voz aceita "2,5 kg" ouvido no lugar de "2 quilos e meio" dito: é a mesma quantidade, e só a escrita do transcritor muda. Frase que nem o transcritor entende se reescreve no guia, não se afrouxa a conferência.
 - Até quando fazer RCP sem socorro: 20 minutos, como dizem a Cruz Vermelha internacional e o resgate alpino; afogado, gelado e atingido por raio, muito mais. Não parar nunca, como manda quem conta com ambulância, esgota quem ficou.
 - Coral: não enfaixar apertado. O manual Hesperian manda, o Ministério da Saúde proíbe qualquer garrote, e a brasileira vale. O que entrou foi soprar em turnos: o veneno paralisa a respiração, e há quem tenha vivido sem soro.
 - Febre maculosa: doxiciclina em qualquer idade, dose da Nota Técnica 97/2022 do Ministério da Saúde. O guia de antibiótico abre essa exceção à regra dos 8 anos.

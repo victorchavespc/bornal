@@ -24,6 +24,7 @@ Linha com número saiu de um guia, livro ou documento seu, e o número abre a fo
 
 ## Mapas e ferramentas erram
 O mapa pode estar velho, incompleto ou errado. Uma rota não promete que a rua ou a trilha é segura, está aberta ou é permitida. Ponto de água pode ter secado ou não ser de beber.
+O nome de uma planta pela foto pode estar errado, e o aviso de veneno pode faltar. Nunca coma nem faça chá por causa dele.
 Bússola, posição, barômetro, nível, tempo, água, radiação e as outras contas dependem do seu celular e do que você digita. Havendo muito em jogo, confira também de outro jeito.
 
 ## Mensagem e sinal podem não chegar

@@ -20,6 +20,8 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - O aviso de responsabilidade fica em cada item, curto e com o risco daquele item, além do texto inteiro na primeira abertura: o usuário preferiu assim, e aviso genérico ninguém lê.
 - Rota com partida escolhida: quem está a mais de 200 m da saída lê o caminho e o passo a passo, mas não é guiado, porque a voz mandaria virar numa rua onde a pessoa não está.
 - O passo a passo por escrito junta os trechos em que se segue na mesma rua: no papel, só interessa onde virar e quantos metros andar até lá.
+- A linha sobre plantas em `riscos.md` (0.5.4) não pede novo aceite geral: a ferramenta tem aceite próprio antes da primeira foto, com o que ela erra.
+- A folha é pedida ao navegador em 72 pontos por polegada: o novo confunde ponto de impressora com ponto de letra na margem, e a 300 os 16 mm viravam 67.
 - Impressão pela tela do próprio Android, que também salva em PDF: o Bornal não grava nada fora da pasta, quem escolhe o lugar é a pessoa. Preto no branco, para gastar pouca tinta. No formulário, campo vazio sai com linhas para preencher à caneta.
 - O corpo do guia no papel é o mesmo do Farol (`CorpoDoGuia.kt`), com outra folha de estilo: assim um não esquece o que o outro traz.
 - Tablet: acima de 600 por 480 dp as abas ficam de pé na lateral; quando há 760 dp livres, a tela se reparte em duas colunas (`EmDuas`, em `Pecas.kt`), e a lista de um assunto fica ao lado do guia. Quem decide é a largura livre, não o modelo: vale também para dobrável aberto e janela dividida. O PDF continua ocupando a largura toda: num tablet de 11 polegadas, isso é o tamanho do papel.
@@ -230,7 +232,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 - Sem revisão por profissional, por decisão do usuário (27/12/2026): os revisores são ele e a IA. Saiu o aviso de cada guia, e o app não diz em lugar nenhum que houve revisão.
 - Riscos e responsabilidade em `assets/riscos.md`, texto próprio: aceite na primeira abertura, guardado com a versão do texto (`Ajustes.RISCOS`). SOCORRO, RCP e ficha com o celular bloqueado abrem sem o aceite: ninguém lê contrato com alguém sangrando.
 - Comparação com o Hardtack (27/12/2026) só pelas páginas públicas: o APK dele só sai com convite. A quantidade de guias era parecida; faltavam aqui profundidade para um mundo parado por muito tempo, o porquê de cada passo e o aviso de riscos. Nada de texto, desenho ou código veio de lá.
-- O que o Hardtack ainda tem a mais, pelas páginas dele: 82 frases traduzidas em 22 idiomas (aqui são 62 em 23 desde a 0.5.4), app em 16 idiomas, jogos e guardar livros, mapas e IA em cartão SD (o S26 Ultra não tem cartão).
+- O que o Hardtack ainda tem a mais, pelas páginas dele: 82 frases traduzidas em 22 idiomas (aqui são 62, nos mesmos 22, desde a 0.5.4), app em 16 idiomas, jogos e guardar livros, mapas e IA em cartão SD (o S26 Ultra não tem cartão).
 - Tema `sem-socorro` e, nos guias de emergência, a parte "Se o socorro não vem", em cartão de destaque: o guia normal continua mandando chamar ajuda, e a parte de quem está sozinho não se confunde com ele.
 - Linha `+` no guia: o porquê, a medida ou o jeito de um passo, em letra menor. O passo continua curto para SOCORRO e voz.
 - Guias comuns ganharam a parte do que fazer quando dura semanas ou meses: só com número achado em fonte. Ficaram de fora, por falta de fonte: forno de sol, duração do botijão, misturar gasolina velha com nova, peso de mochila em porcentagem.
@@ -346,6 +348,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Barômetro, alerta de tempestade e altitude | parcial: testado sem aparelho; falta conferir o sensor e o alerta no S26 |
 | Nível, altura e inclinação | parcial: testado sem aparelho; falta conferir no S26 |
 | Conversor de unidades | parcial: testado sem aparelho; falta conferir no S26 |
+| Que planta é esta?, pela foto, com aviso de veneno | parcial: 215 fotos de prova na nuvem (espécie certa de primeira em 157); falta a câmera no S26 |
 | Frases de emergência em 22 idiomas, por assunto | parcial: testado sem aparelho; falta conferir as vozes no S26 |
 | Ficha médica | parcial: testado sem aparelho; falta conferir no S26 |
 | Plano de família | parcial: testado sem aparelho; falta conferir no S26 |

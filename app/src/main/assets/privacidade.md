@@ -1,6 +1,6 @@
 # Privacidade no Bornal
 
-Vale a partir de 28 de dezembro de 2026.
+Vale a partir de 30 de dezembro de 2026.
 
 ## Resumo
 O Bornal não tem conta, anúncio nem rastreamento. O que você escreve fica no seu celular. Quem faz o Bornal não recebe nenhum dado seu e não tem servidor para isso.

@@ -1,6 +1,4 @@
-Os guias estão bem mais completos, em todos os temas: tabelas com a medida certa, o porquê de cada passo e atalho para a ferramenta que ajuda ali. Há um guia novo, de código Morse.
-Mapa: escolha de onde sair, inverta a ida e a volta e leia as curvas por escrito, para copiar em papel ou enviar.
-Tablet e celular dobrável: as abas vão para a lateral, a tela se divide em duas e a lista fica ao lado do guia.
-Riscos e responsabilidade foram reescritos, mais diretos, e cada item traz o lembrete dele. O app pede o seu aceite de novo.
-A voz Companheira é a mesma, com as gravações que você já tinha. Só as frases novas dos guias foram gravadas, e o pacote pede um download.
-A foto do perfil no X foi atualizada no cartão "Feito por".
+Novo em Ferramentas, "Que planta é esta?": fotografe a flor, o fruto ou a folha, e o Bornal compara com mais de 39 mil espécies do Brasil, sem internet. Diz o nome e avisa se pode ser venenosa. Ele erra às vezes: nunca coma nem faça chá por causa da resposta. Pede um download de 356 MB.
+Frases de emergência: agora são 62, separadas por assunto e traduzidas para 22 idiomas, para mostrar na tela ou ouvir.
+Imprimir ou salvar em PDF: um guia, um assunto inteiro, o plano de família, a ficha médica e o caminho do mapa. O plano sai com linhas em branco no que falta, para preencher à caneta.
+O plano de família ganhou o canal e os horários de rádio.

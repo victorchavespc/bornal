@@ -2,6 +2,7 @@ titulo: Intoxicação
 resumo: Não provoque vômito. Ligue 192 em caso grave e 0800 722 6001 para orientação, 24 horas.
 palavras: veneno, envenenamento, produto de limpeza, soda, remédio, agrotóxico, chumbinho, planta, gás, água sanitária, bebeu, engoliu
 ligar: 192
+ferramenta: planta
 consulta: 2026-12-30
 fonte: Anvisa, Disque-Intoxicação | https://www.gov.br/anvisa/pt-br/assuntos/agrotoxicos/disque-intoxicacao
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm

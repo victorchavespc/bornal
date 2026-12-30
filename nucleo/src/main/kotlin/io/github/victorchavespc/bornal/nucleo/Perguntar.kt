@@ -30,7 +30,7 @@ internal object Termos {
     fun de(texto: String): List<String> = uteis(texto).map { if (it.startsWith("derram") && !it.startsWith("derrame")) "derramar" else Radical.portugues(it).let { r -> IGUAIS[r] ?: r } }
 
     /** Palavra de título que não diz do que é o guia: "trocar o pneu" não é "troca e escambo", nem "sem hospital" é osso quebrado. */
-    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa", "pessoas", "caseiro", "criar").map(Radical::portugues).toSet()
+    val COMUNS: Set<String> = setOf("trocar", "troca", "sair", "usar", "guardar", "hospital", "médico", "casa", "pessoas", "caseiro", "criar", "consertar", "conserto").map(Radical::portugues).toSet()
 
     /** As palavras da pergunta que não são verbo no infinitivo: em "como montar um abrigo", só "abrigo". */
     fun nomes(texto: String): List<String> = uteis(texto).filterNot { INFINITIVO.matches(it) }.flatMap(::de)
@@ -167,7 +167,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
     private fun doAssunto(pergunta: String, limite: Int = PedidoLivre.LETRAS_DOS_TRECHOS): List<Passagem> {
         if (DE_ALMANAQUE.containsMatchIn(pergunta.semAcento()) || Alarmes.ficcao(pergunta) || Alarmes.foraDosGuias(pergunta)) return emptyList()
         val termos = Termos.de(pergunta).toSet()
-        // A palavra mais rara diz do que se fala. Se nenhum guia a conhece ("pneu", "planilha"), só serve guia que cubra bem o resto.
+        // A palavra mais rara diz do que se fala. Se nenhum guia a conhece ("torneira", "planilha"), só serve guia que cubra bem o resto.
         val nomes = Termos.nomes(pergunta)
         val principal = nomes.ifEmpty { termos }.maxByOrNull { emQuantos[it]?.let { _ -> peso(it) } ?: Double.MAX_VALUE } ?: return emptyList()
         val curiosidade = Alarmes.guia(pergunta) == null && Alarmes.soCuriosidade(pergunta)

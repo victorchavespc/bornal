@@ -1,5 +1,5 @@
 titulo: Bateria de carro acende a casa
-resumo: Uma bateria de 45 Ah dá luz de LED por umas 30 horas. Use só a metade, com fusível e longe de chama.
+resumo: A bateria de um carro comum dá luz de LED por umas 30 horas. Use só a metade, com fusível e longe de chama.
 palavras: bateria 12 volts, inversor, conversor, luz de carro, bateria estacionária, nobreak, ampère-hora, apagão
 veja: energia-solar carregar-sem-rede luz carro-parado
 consulta: 2026-12-30
@@ -16,7 +16,7 @@ fonte: Guia do Hardware, Autonomia e inversores | https://www.hardware.com.br/gu
 5. Use só a metade da carga. Luz enfraquecendo ou inversor apitando: pare e recarregue.
 + Bateria de carro é feita para dar partida. Esvaziada até o fim algumas vezes, morre.
 # A conta
-A bateria de carro comum tem 45 Ah. Vezes 12 volts, dá 540 watts-hora. A metade que se usa: 270.
+A bateria de carro comum tem 45 ampères-hora, escritos na etiqueta. Vezes 12 volts, dá 540 watts-hora. A metade que se usa: 270.
 - Com inversor, conte um quinto a menos.
 - Aparelho com motor puxa 3 vezes mais na partida. Geladeira e bomba não dão.
 | Aparelho | Quanto dura com a metade |

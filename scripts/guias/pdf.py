@@ -70,12 +70,19 @@ def guia_em_html(numero, guia):
     ligar = f'<span class="ligar">Ligue {e(c["ligar"][0])}</span>' if c.get("ligar", [""])[0] else ""
     for titulo, linhas in guia["secoes"]:
         partes.append(f"<h4>{e(titulo)}</h4>")
+        tabela = [linha.strip("|").split("|") for linha in linhas if linha.startswith("|")]
         for i, texto in enumerate(linhas):
+            if texto.startswith("|"):
+                continue
             # Passos seguidos com o mesmo desenho: um só basta, como no aplicativo.
             if texto.startswith("> ") and i >= 2 and linhas[i - 2] == texto:
                 continue
             conta += 1
             partes.append(linha_do_guia(f"{numero}.{conta}", texto))
+        if tabela:
+            conta += 1
+            quadro = "".join("<tr>" + "".join(f"<{marca}>{e(celula.strip())}</{marca}>" for celula in celulas) + "</tr>" for marca, celulas in zip(["th"] + ["td"] * len(tabela), tabela))
+            partes.append(f'<div class="linha"><span class="n">{numero}.{conta}</span><table>{quadro}</table></div>')
     fontes = "".join(f'<li>{e(nome.strip())}<br><a href="{e(url.strip())}">{e(url.strip())}</a></li>' for nome, url in (f.split("|") for f in c["fonte"]))
     return f'''<article id="g{numero}"><h3>{numero}. {e(c["titulo"][0])} {ligar}</h3><p class="resumo">{e(c["resumo"][0])}</p>{"".join(partes)}
 <div class="fontes"><b>Fontes, consultadas em {data(c["consulta"][0])}</b><ol>{fontes}</ol></div></article>'''

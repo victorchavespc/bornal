@@ -51,6 +51,15 @@ class GuiaTest {
         assertTrue("busca, voz e IA leem o porquê junto", guia.textoCorrido().contains("2. Segundo. Porque sim.") && guia.secoes[1].emTexto().contains("Item. Vinte minutos."))
     }
 
+    @Test fun tabelaFechaASecaoEVaiEmPalavras() {
+        val guia = ler(modelo.replace("- Item.", "- Item.\n| Idade | Quanto |\n| Adulto | 130 mg |\n| De 3 a 12 anos | 65 mg |").replace("ligar: 192", "ligar: 192\nferramenta: radiacao mapa"))
+        assertEquals(Tabela(listOf("Idade", "Quanto"), listOf(listOf("Adulto", "130 mg"), listOf("De 3 a 12 anos", "65 mg"))), guia.secoes[1].tabela)
+        assertEquals("- Item.\n- Adulto: 130 mg\n- De 3 a 12 anos: 65 mg", guia.secoes[1].emTexto())
+        assertTrue(guia.textoCorrido().contains("\nAdulto: 130 mg.\n") && guia.paraEnviar("Fim").contains("\n- Adulto: 130 mg\n"))
+        assertEquals(listOf("1 cm: solta, 2 dias; prensada, 5 dias", "2 cm: prensada, 9 dias"), Tabela(listOf("Camada", "Solta", "Prensada"), listOf(listOf("1 cm", "2 dias", "5 dias"), listOf("2 cm", "–", "9 dias"))).emLinhas())
+        assertEquals(listOf("radiacao", "mapa"), guia.ferramentas); assertNull(ler(modelo).secoes[1].tabela)
+    }
+
     @Test fun ligaAOutrosGuiasEDestacaOSocorroQueNaoVem() {
         assertEquals(emptyList<String>(), ler(modelo).veja)
         val guia = ler(modelo.replace("ligar: 192", "ligar: 192\nveja: ferida choque").replace("# Saiba mais", "# Se o socorro não vem"))
@@ -81,6 +90,11 @@ class GuiaTest {
             modelo.replace("1. Primeiro.", "+ Antes do passo.\n1. Primeiro."),
             modelo.replace("2. Segundo.", "2. Segundo.\n+ Uma.\n+ Outra."),
             modelo.replace("Texto.", "Texto.\n+ Num parágrafo."),
+            modelo.replace("Texto.", "| Só | Cabeçalho |"),
+            modelo.replace("Texto.", "| A | B |\n| 1 | 2 | 3 |"),
+            modelo.replace("Texto.", "| A | B |\n| 1 |  |"),
+            modelo.replace("Texto.", "| A | B |\n| 1 | 2"),
+            modelo.replace("Texto.", "| A | B |\n| 1 | 2 |\nTexto depois."),
             modelo.replace("ligar: 192", "ligar: 192\nia: Frase que não está no guia. => Outra."),
         ).forEachIndexed { i, ruim -> assertThrows("caso $i", IllegalArgumentException::class.java) { ler(ruim) } }
     }

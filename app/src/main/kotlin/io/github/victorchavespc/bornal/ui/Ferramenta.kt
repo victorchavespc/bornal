@@ -75,6 +75,9 @@ enum class Ferramenta(
     }
 
     companion object {
+        /** A que um guia cita. O teste cobra que exista. */
+        fun daRota(nome: String) = entries.first { it.rota.substringBefore('?') == nome || it.name.lowercase() == nome }
+
         val ATALHOS = listOf(LANTERNA, BUSSOLA, AGUA, HOSPITAL, FRASES)
 
         fun procurar(consulta: String, nomes: Map<Ferramenta, String>): List<Ferramenta> {

@@ -3,16 +3,20 @@ resumo: Pare o sangue, lave com água limpa, cubra. Ferida suja ou funda precisa
 palavras: corte, machucado, arranhão, pus, tétano, curativo, prego, infeccionou
 veja: ferida-infectada curativo-improvisado antibiotico-sem-medico
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: NHS (Reino Unido), Cortes e arranhões | https://www.nhs.uk/conditions/cuts-and-grazes/
 fonte: Ministério da Saúde, Tétano acidental | https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/t/tetano-acidental
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.org/en/viewport/CG/english/treatment-of-a-simple-wound-18482379.html
+fonte: NHS (Reino Unido), Tétano | https://www.nhs.uk/conditions/tetanus/
+fonte: NHS (Reino Unido), Sepse | https://www.nhs.uk/conditions/sepsis/
+fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Cortes e furos | https://medlineplus.gov/ency/article/000043.htm
 ---
 # Faça assim
 1. Lave as mãos. Use luvas, se tiver.
 2. Aperte com pano limpo até parar de sangrar. Se encharcar, ponha outro por cima, sem tirar o primeiro.
 3. Corte pequeno: lave com água limpa e sabão até sair a sujeira.
++ Água de beber, à vontade. Furo de prego: 5 minutos embaixo da torneira, depois sabão.
 4. Seque em volta e cubra com gaze ou pano limpo.
 5. Troque o curativo sempre que molhar ou sujar.
 6. Vá ao serviço de saúde para avaliar vacina ou soro contra tétano.
@@ -22,9 +26,17 @@ fonte: Médicos Sem Fronteiras, Ferida simples | https://medicalguidelines.msf.o
 - Tem algo cravado: não tire. Firme com panos em volta.
 - Foi mordida de gente ou de animal.
 # Sinais de infecção
-- Inchaço, vermelhidão, dor que aumenta, pus, febre.
+- Inchaço, calor, vermelhidão, dor que aumenta, pus, febre.
+- A mancha vermelha cresce de um dia para o outro: está piorando.
+- Risco vermelho que sobe pelo braço ou pela perna: vá ao hospital no mesmo dia.
+# Infecção que foi para o sangue: ligue 192
+- Confusão, fala enrolada ou muito sono.
+- Falta de ar ou respiração muito rápida.
+- Pele, lábios ou língua azulados, pálidos ou manchados.
+- Muito quente ou muito frio ao toque, tremendo.
+- Quase nenhuma urina no dia inteiro.
 # Sinais de tétano
-- Rigidez no rosto, no pescoço ou no corpo e espasmos, dias depois do ferimento: vá à emergência.
+- Boca que não abre, rigidez no rosto, no pescoço ou no corpo e espasmos, quase sempre de 4 a 21 dias depois do ferimento: vá à emergência.
 # Parte do corpo cortada fora
 - Primeiro pare o sangue. Ponha a parte em saco plástico limpo, o saco dentro de outro com gelo, sem encostar no gelo. Anote a hora e leve junto.
 # Se o socorro não vem

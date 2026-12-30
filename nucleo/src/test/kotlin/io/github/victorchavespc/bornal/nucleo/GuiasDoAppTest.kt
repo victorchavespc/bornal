@@ -51,7 +51,7 @@ class GuiasDoAppTest {
                 "sem palavras de busca".takeIf { guia.palavras.size < 3 },
                 "sem passo a passo".takeIf { guia.passos.isEmpty() && guia.emergencia },
                 "passos demais (${guia.passos.size})".takeIf { guia.passos.size > 11 },
-            ).map { "${guia.id}: $it" } + linhas.filter { it.length > 190 }.map { "${guia.id}: linha longa: $it" }
+            ).map { "${guia.id}: $it" } + guia.secoes.mapNotNull { it.tabela }.flatMap { t -> (t.linhas + listOf(t.cabecalho)).flatten().filter { it.length > 70 } }.map { "${guia.id}: célula longa: $it" } + linhas.filter { it.length > 190 }.map { "${guia.id}: linha longa: $it" }
         }
         assertTrue(falhas.joinToString("\n"), falhas.isEmpty())
     }

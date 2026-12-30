@@ -43,6 +43,7 @@ import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.DadosInicio
 import io.github.victorchavespc.bornal.ui.EstadoPassos
 import io.github.victorchavespc.bornal.ui.EstadoRcp
+import io.github.victorchavespc.bornal.ui.Ferramenta
 import io.github.victorchavespc.bornal.ui.Paleta
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.Quadro
@@ -87,6 +88,36 @@ class SocorroTelasTest {
     @Test fun opcoesDePicada() {
         mostrar { TelaOpcoes(guias.triagem.first { it.titulo.startsWith("Picada") }, {}, {}) }
         fotografar("socorro-picada")
+    }
+
+    /** Todo atalho citado num guia existe, e nenhum guia oferece mais que dois: a barra é para o que se usa na hora. */
+    @Test fun atalhosDosGuiasExistem() {
+        val citados = guias.todos.filter { it.ferramentas.isNotEmpty() }
+        assertTrue(citados.isNotEmpty())
+        citados.forEach { guia -> guia.ferramentas.forEach(Ferramenta::daRota); assertTrue(guia.id, guia.ferramentas.size <= 2) }
+    }
+
+    @Test fun guiaComTabela() {
+        mostrar(Aparencia.AUTOMATICA) { TelaGuia(guias.guia("insolacao")!!, false, {}, {}, {}, {}, {}) }
+        regra.onNodeWithText("confusão, fala enrolada, desmaio ou convulsão", substring = true).performScrollTo()
+        fotografar("guia-tabela")
+    }
+
+    /** Com letra enorme a tabela vira blocos, com o nome da coluna em cada linha. */
+    @Test fun tabelaComLetraEnorme() {
+        mostrar(Aparencia.ESCURA, fonte = 2f) { TelaGuia(guias.guia("insolacao")!!, false, {}, {}, {}, {}, {}) }
+        regra.onNodeWithText("Insolação: confusão, fala enrolada, desmaio ou convulsão", substring = true).performScrollTo()
+        fotografar("guia-tabela-letra-enorme")
+    }
+
+    @Test fun guiaLevaAFerramenta() {
+        var aberta: Ferramenta? = null
+        mostrar { TelaGuia(guias.guia("afogamento")!!, false, {}, {}, {}, {}, {}, aoFerramenta = { aberta = it }) }
+        val rotulo = ApplicationProvider.getApplicationContext<Context>().getString(Ferramenta.RCP.titulo)
+        regra.onNodeWithText(rotulo).performScrollTo()
+        fotografar("guia-ferramenta")
+        regra.onNodeWithText(rotulo).performClick()
+        assertEquals(Ferramenta.RCP, aberta)
     }
 
     @Test fun passoAPassoAvancaELiga() {

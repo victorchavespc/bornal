@@ -13,6 +13,16 @@ data class Fonte(val nome: String, val endereco: String)
 /** O desenho que mostra como se faz um passo. A descrição diz o mesmo a quem não vê a tela. */
 data class Figura(val nome: String, val descricao: String)
 
+/** Números lado a lado, para achar de relance o seu caso. A primeira coluna diz de quem ou do que é a linha. */
+data class Tabela(val cabecalho: List<String>, val linhas: List<List<String>>) {
+    /** Cada linha em palavras, para busca, voz e IA: "Adulto: 130 mg", ou "1 ano: fervida, 5 min; coada, 10 min" com mais de duas colunas. */
+    fun emLinhas(): List<String> = linhas.map { l ->
+        l[0] + ": " + if (l.size == 2) l[1] else (1..l.lastIndex).filter { l[it] != VAZIA }.joinToString("; ") { cabecalho[it].replaceFirstChar(Char::lowercase) + ", " + l[it] }
+    }
+
+    companion object { const val VAZIA = "–" }
+}
+
 /**
  * Trecho de um guia: passos em ordem (um por tela em SOCORRO), itens soltos ou texto. A figura e a explicação (o porquê, o como, a medida)
  * ficam guardadas na posição do passo ou do item delas.
@@ -21,6 +31,8 @@ data class Secao(
     val titulo: String, val passos: List<String>, val itens: List<String>, val texto: List<String>,
     val dosPassos: Map<Int, Figura> = emptyMap(), val dosItens: Map<Int, Figura> = emptyMap(),
     val explicaPassos: Map<Int, String> = emptyMap(), val explicaItens: Map<Int, String> = emptyMap(),
+    /** Fecha a seção: vem depois dos passos e dos itens. */
+    val tabela: Tabela? = null,
 ) {
     /** O passo com a explicação na mesma linha, para busca, voz e IA. */
     fun passoInteiro(i: Int) = listOfNotNull(passos[i], explicaPassos[i]).joinToString(" ")
@@ -50,6 +62,8 @@ data class Guia(
     val veja: List<String> = emptyList(),
     /** Frase do guia que a IA entendeu errado, e a mesma informação sem a dúvida. Na tela e na voz fica a do guia. */
     val paraIa: List<Pair<String, String>> = emptyList(),
+    /** As ferramentas do app que servem a este assunto, pela rota. */
+    val ferramentas: List<String> = emptyList(),
 ) {
     val emergencia: Boolean get() = ligar != null
     private val principal: Secao? get() = secoes.firstOrNull { it.passos.isNotEmpty() }
@@ -70,6 +84,7 @@ data class Guia(
             s.texto.forEach(::appendLine)
             s.passos.indices.forEach { appendLine("${it + 1}. ${s.passoInteiro(it)}") }
             s.itens.indices.forEach { appendLine(s.itemInteiro(it)) }
+            s.tabela?.emLinhas()?.forEach { appendLine("$it.") }
         }
     }
 
@@ -81,6 +96,7 @@ data class Guia(
             s.texto.forEach(::appendLine)
             s.passos.indices.forEach { appendLine("${it + 1}. ${s.passoInteiro(it)}") }
             s.itens.indices.forEach { appendLine("- ${s.itemInteiro(it)}") }
+            s.tabela?.emLinhas()?.forEach { appendLine("- $it") }
         }
         appendLine(); appendLine(assinatura)
         fontes.forEach { appendLine("${it.nome}: ${it.endereco}") }
@@ -89,7 +105,7 @@ data class Guia(
     companion object {
         private data class Vaga(val figuras: MutableMap<Int, Figura>, val explicacoes: MutableMap<Int, String>, val posicao: Int)
 
-        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia")
+        private val CAMPOS = setOf("titulo", "resumo", "palavras", "ligar", "consulta", "fonte", "veja", "ia", "ferramenta")
         private val DATA = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PASSO = Regex("""^(\d+)\. (.+)$""")
         private val FIGURA = Regex("""^> ([a-z_]+): (.+)$""")
@@ -98,6 +114,7 @@ data class Guia(
          * Lê um guia em texto simples: campos no alto, uma linha "---" e as seções ("# Título", "1. passo", "- item").
          * A explicação vem logo abaixo do passo ou do item: "+ por que, como, quanto".
          * A figura vem logo abaixo do passo ou do item que ela mostra: "> nome: o que se vê nela".
+         * A tabela fecha a seção, uma linha por linha, e a primeira é o cabeçalho: "| Idade | Quanto |".
          * Qualquer descuido vira erro, para um guia malformado nunca chegar ao aparelho.
          */
         fun ler(id: String, tema: Tema, texto: String): Guia {
@@ -128,21 +145,25 @@ data class Guia(
             var dosItens = mutableMapOf<Int, Figura>()
             var explicaPassos = mutableMapOf<Int, String>()
             var explicaItens = mutableMapOf<Int, String>()
+            var tabela = mutableListOf<List<String>>()
             // Onde entram a explicação e a figura que venham nas linhas seguintes.
             var vaga: Vaga? = null
             fun fechar() {
                 titulo?.let {
-                    if (passos.isEmpty() && itens.isEmpty() && paragrafos.isEmpty()) erro("seção vazia: $it")
-                    secoes += Secao(it, passos, itens, paragrafos, dosPassos, dosItens, explicaPassos, explicaItens)
+                    if (passos.isEmpty() && itens.isEmpty() && paragrafos.isEmpty() && tabela.isEmpty()) erro("seção vazia: $it")
+                    if (tabela.size == 1 || tabela.any { l -> l.size !in 2..4 || l.size != tabela[0].size || l.any(String::isEmpty) }) erro("tabela malformada: $it")
+                    secoes += Secao(it, passos, itens, paragrafos, dosPassos, dosItens, explicaPassos, explicaItens, tabela.takeIf { t -> t.isNotEmpty() }?.let { t -> Tabela(t[0], t.drop(1)) })
                 }
                 passos = mutableListOf(); itens = mutableListOf(); paragrafos = mutableListOf(); dosPassos = mutableMapOf(); dosItens = mutableMapOf()
-                explicaPassos = mutableMapOf(); explicaItens = mutableMapOf(); vaga = null
+                explicaPassos = mutableMapOf(); explicaItens = mutableMapOf(); tabela = mutableListOf(); vaga = null
             }
             linhas.drop(divisa + 1).map(String::trim).filter(String::isNotEmpty).forEach { linha ->
                 val passo = PASSO.matchEntire(linha)
                 when {
                     linha.startsWith("# ") -> { fechar(); titulo = linha.drop(2) }
                     titulo == null -> erro("texto antes da primeira seção: $linha")
+                    linha.startsWith("|") -> { tabela += (linha.takeIf { it.length > 2 && it.endsWith("|") } ?: erro("linha de tabela sem fim: $linha")).drop(1).dropLast(1).split("|").map(String::trim); vaga = null }
+                    tabela.isNotEmpty() -> erro("a tabela fecha a seção: $linha")
                     passo != null -> {
                         if (passo.groupValues[1].toInt() != passos.size + 1) erro("numeração errada: $linha")
                         // As telas mostram os passos antes dos itens: o que vem antes deles é parágrafo.
@@ -169,7 +190,7 @@ data class Guia(
             }
             return Guia(
                 id, tema, um("titulo") ?: erro("sem título"), um("resumo") ?: erro("sem resumo"),
-                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa,
+                um("palavras")?.split(",")?.map(String::trim).orEmpty(), um("ligar"), consulta, fontes, secoes, um("veja")?.split(" ").orEmpty(), paraIa, um("ferramenta")?.split(" ").orEmpty(),
             )
         }
     }

@@ -77,14 +77,14 @@ fun NavGraphBuilder.telasDeSocorro(guias: () -> GuiasDoApp?, voltar: () -> Unit,
     tela(Ferramenta.TELEFONES.rota) { UsarTelefones(voltar) }
     tela("${Rota.GUIA}/{guia}?parte={parte}") { entrada ->
         val guia = guias()?.guia(entrada.arguments?.getString("guia")) ?: return@tela
-        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull(), guias()?.ligados(guia).orEmpty(), { abrir(rotaDoGuia(it.id)) }, podeSalvar = sinal) { abrir("${Rota.PASSOS}/${guia.id}") }
+        LerGuia(guia, voltar, guia.soro(verSoro), entrada.arguments?.getString("parte")?.toIntOrNull(), guias()?.ligados(guia).orEmpty(), { abrir(rotaDoGuia(it.id)) }, podeSalvar = sinal, abrirFerramenta = { f: Ferramenta -> abrir(f.rota) }.takeIf { sinal }) { abrir("${Rota.PASSOS}/${guia.id}") }
     }
 }
 
 /** O guia aberto ao lado da lista do assunto, no tablet. Guia ligado do mesmo assunto troca aqui mesmo; de outro, abre tela. */
 @Composable
 fun GuiaAoLado(guia: Guia, guias: GuiasDoApp, abrir: (String) -> Unit, verSoro: (TipoDeSoro) -> Unit, trocar: (Guia) -> Unit) =
-    LerGuia(guia, null, guia.soro(verSoro), null, guias.ligados(guia), { if (it.tema == guia.tema) trocar(it) else abrir(rotaDoGuia(it.id)) }) { abrir("${Rota.PASSOS}/${guia.id}") }
+    LerGuia(guia, null, guia.soro(verSoro), null, guias.ligados(guia), { if (it.tema == guia.tema) trocar(it) else abrir(rotaDoGuia(it.id)) }, abrirFerramenta = { abrir(it.rota) }) { abrir("${Rota.PASSOS}/${guia.id}") }
 
 /** O botão dos hospitais com soro, só nos guias de picada que têm soro. */
 private fun Guia.soro(abrir: ((TipoDeSoro) -> Unit)?): (() -> Unit)? {
@@ -215,7 +215,7 @@ fun Rcp(voltar: () -> Unit, abrirPassos: () -> Unit) {
 @Composable
 fun LerGuia(
     guia: Guia, voltar: (() -> Unit)?, verSoro: (() -> Unit)?, parte: Int? = null, veja: List<Guia> = emptyList(), abrirGuia: (Guia) -> Unit = {}, podeSalvar: Boolean = true,
-    seguirPassos: () -> Unit,
+    abrirFerramenta: ((Ferramenta) -> Unit)? = null, seguirPassos: () -> Unit,
 ) {
     val contexto = LocalContext.current
     val fala = contexto.servicos.fala
@@ -235,6 +235,6 @@ fun LerGuia(
         aoAbrirFonte = { contexto.abrir(Intent(Intent.ACTION_VIEW, it.toUri())) }, parte = parte, veja = veja, aoAbrirGuia = abrirGuia,
         salvo = salvo.takeIf { podeSalvar },
         aoSalvar = { salvo = !salvo; ajustes.guiasSalvos = (if (salvo) listOf(guia.id) else emptyList()) + (ajustes.guiasSalvos - guia.id) },
-        aoEnviar = { contexto.enviarTexto(guia.paraEnviar(assinatura)) },
+        aoEnviar = { contexto.enviarTexto(guia.paraEnviar(assinatura)) }, aoFerramenta = abrirFerramenta,
     )
 }

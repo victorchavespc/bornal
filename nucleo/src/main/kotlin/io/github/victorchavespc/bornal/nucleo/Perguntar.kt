@@ -268,7 +268,7 @@ class BuscaDeTrechos(guias: List<Guia>) {
 }
 
 /** A seção como a IA e a conferência a leem. */
-fun Secao.emTexto(): String = (texto + passos.indices.map { "${it + 1}. ${passoInteiro(it)}" } + itens.indices.map { "- ${itemInteiro(it)}" }).joinToString("\n")
+fun Secao.emTexto(): String = (texto + passos.indices.map { "${it + 1}. ${passoInteiro(it)}" } + itens.indices.map { "- ${itemInteiro(it)}" } + tabela?.emLinhas().orEmpty().map { "- $it" }).joinToString("\n")
 
 /** O que se manda para a IA. */
 object PedidoDaIa {

@@ -2,6 +2,7 @@ package io.github.victorchavespc.bornal.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -37,11 +39,14 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.victorchavespc.bornal.R
 import io.github.victorchavespc.bornal.nucleo.Guia
 import io.github.victorchavespc.bornal.nucleo.Secao
+import io.github.victorchavespc.bornal.nucleo.Tabela
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.semRepetir
 
@@ -110,6 +115,8 @@ fun TelaGuia(
     veja: List<Guia> = emptyList(), aoAbrirGuia: (Guia) -> Unit = {},
     /** Nulo onde não se salva nem se envia: com o celular bloqueado. */
     salvo: Boolean? = null, aoSalvar: () -> Unit = {}, aoEnviar: () -> Unit = {},
+    /** Nulo com o celular bloqueado, onde as ferramentas não abrem. */
+    aoFerramenta: ((Ferramenta) -> Unit)? = null,
 ) = Tela(
     titulo = guia.titulo, aoVoltar = aoVoltar, largura = if (cabemDuas()) LARGURA_LARGA else LARGURA_MAXIMA,
     acoes = {
@@ -130,6 +137,7 @@ fun TelaGuia(
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
     LembreteDeRiscos(guia.lembrete)
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
+    if (aoFerramenta != null) guia.ferramentas.map(Ferramenta::daRota).forEach { BotaoContorno(stringResource(it.titulo), icone = it.icone) { aoFerramenta(it) } }
     // Com duas colunas, o que não fazer fica à vista ao lado dos passos.
     val duas = cabemDuas()
     val aoLado = if (duas) guia.secoes.filter { it.titulo.proibe() } else emptyList()
@@ -162,10 +170,34 @@ private fun UmaSecao(secao: Secao, papel: Papel) = Column(verticalArrangement = 
         secao.texto.forEach { Text(it.comTelefoneInteiro(), style = MaterialTheme.typography.bodyLarge) }
         secao.passos.forEachIndexed { i, passo -> Numerado(i + 1, passo, explicacao = secao.explicaPassos[i]); secao.dosPassos.semRepetir(i)?.let { Quadro(it, papel) } }
     }
+    val tabela: @Composable () -> Unit = { secao.tabela?.let { NaTabela(it) } }
     when {
-        secao.titulo.proibe() -> Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEachIndexed { i, item -> Vetado(item, secao.explicaItens[i]) } }
-        secao.sozinho -> Cartao(secao.titulo, Tom.AVISO) { corpo(); itens() }
-        else -> { Parte(secao.titulo); corpo(); itens() }
+        secao.titulo.proibe() -> Cartao(secao.titulo, Tom.ERRO) { corpo(); secao.itens.forEachIndexed { i, item -> Vetado(item, secao.explicaItens[i]) }; tabela() }
+        secao.sozinho -> Cartao(secao.titulo, Tom.AVISO) { corpo(); itens(); tabela() }
+        else -> { Parte(secao.titulo); corpo(); itens(); tabela() }
+    }
+}
+
+/** Uma linha por caso, listrada para o olho não pular. Com letra enorme, cada linha vira um bloco, com o nome da coluna antes do valor. */
+@Composable
+private fun NaTabela(tabela: Tabela) {
+    val cores = MaterialTheme.colorScheme
+    val emBloco = LocalDensity.current.fontScale > (if (tabela.cabecalho.size > 2) 1.3f else 1.6f)
+    // A coluna de texto comprido leva mais espaço, sem espremer as outras.
+    val pesos = tabela.cabecalho.indices.map { c -> (tabela.linhas.map { it[c].length } + tabela.cabecalho[c].length).max().coerceIn(6, 26).toFloat() }
+    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
+        if (!emBloco) Row(Modifier.fillMaxWidth().background(cores.surfaceContainerHighest).padding(horizontal = 16.dp, vertical = 10.dp).clearAndSetSemantics { }, Arrangement.spacedBy(12.dp)) {
+            tabela.cabecalho.forEachIndexed { c, nome -> Text(nome, Modifier.weight(pesos[c]), style = MaterialTheme.typography.labelLarge, color = cores.onSurfaceVariant) }
+        }
+        tabela.linhas.forEachIndexed { i, linha ->
+            val fundo = Modifier.fillMaxWidth().background(if (i % 2 == 0) cores.surfaceContainer else cores.surfaceContainerHigh).padding(horizontal = 16.dp, vertical = 12.dp).semantics(mergeDescendants = true) { }
+            if (emBloco) Column(fundo, Arrangement.spacedBy(2.dp)) {
+                Text(linha[0], style = MaterialTheme.typography.titleMedium, color = cores.onSurface)
+                (1..linha.lastIndex).forEach { c -> Text(if (linha.size > 2) "${tabela.cabecalho[c]}: ${linha[c]}" else linha[c], style = MaterialTheme.typography.bodyLarge, color = cores.onSurface) }
+            } else Row(fundo, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                linha.forEachIndexed { c, valor -> Text(valor, Modifier.weight(pesos[c]), style = if (c == 0) MaterialTheme.typography.titleSmall else MaterialTheme.typography.bodyLarge, color = cores.onSurface) }
+            }
+        }
     }
 }
 

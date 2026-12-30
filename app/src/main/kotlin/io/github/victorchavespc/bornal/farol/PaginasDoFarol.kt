@@ -14,6 +14,7 @@ import io.github.victorchavespc.bornal.nucleo.Mural
 import io.github.victorchavespc.bornal.nucleo.PastaBornal
 import io.github.victorchavespc.bornal.nucleo.Pedido
 import io.github.victorchavespc.bornal.nucleo.Resposta
+import io.github.victorchavespc.bornal.nucleo.Tabela
 import io.github.victorchavespc.bornal.nucleo.Tema
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Vitrine
@@ -127,6 +128,7 @@ class PaginasDoFarol(
             secao.texto.forEach { append("<p>${it.html()}</p>") }
             if (secao.passos.isNotEmpty()) append(linhas("ol", secao.passos, secao.explicaPassos, secao.dosPassos, guia.tema))
             if (secao.itens.isNotEmpty()) append(linhas("ul", secao.itens, secao.explicaItens, secao.dosItens, guia.tema))
+            secao.tabela?.let { append(tabela(it)) }
             if (secao.sozinho) append("</section>")
         }
         append(lista(t(R.string.guia_veja), guias()?.ligados(guia).orEmpty().map(::linha)))
@@ -146,6 +148,8 @@ class PaginasDoFarol(
 
     private fun linhas(marca: String, textos: List<String>, explicacoes: Map<Int, String>, figuras: Map<Int, Figura>, tema: Tema) =
         textos.withIndex().joinToString("", "<$marca>", "</$marca>") { (i, texto) -> "<li>${texto.html()}${explicacoes[i]?.let { "<small class='porque'>${it.html()}</small>" }.orEmpty()}${figuras.semRepetir(i)?.let { roupa.quadro(it, tema) }.orEmpty()}</li>" }
+
+    private fun tabela(tabela: Tabela) = tabela.linhas.joinToString("", "<table><thead><tr>${tabela.cabecalho.joinToString("") { "<th>${it.html()}</th>" }}</tr></thead><tbody>", "</tbody></table>") { linha -> "<tr>${linha.joinToString("") { "<td>${it.html()}</td>" }}</tr>" }
 
     private fun campoDeBusca(consulta: String) =
         "<form class='busca' action='/busca' role='search'>${roupa.desenho(R.drawable.ic_buscar)}<input name='q' type='search' value='${consulta.html()}' placeholder='${t(R.string.pagina_busca_dica)}' aria-label='${t(R.string.pagina_buscar)}'><button>${t(R.string.pagina_buscar)}</button></form>"

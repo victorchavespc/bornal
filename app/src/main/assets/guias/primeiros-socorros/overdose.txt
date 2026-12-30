@@ -2,17 +2,22 @@ titulo: Overdose
 resumo: Não acorda e respira pouco: ligue 192, vire de lado e fique junto. Sem respirar, RCP.
 palavras: droga, opioide, morfina, fentanil, calmante, álcool, bebida demais, naloxona
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: CDC, Como reverter overdose | https://www.cdc.gov/overdose-prevention/reversing-overdose/about-naloxone.html
 fonte: CDC, Naloxona | https://www.cdc.gov/stop-overdose/caring/naloxone.html
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | https://medlineplus.gov/ency/article/007579.htm
+fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
+fonte: SAMHSA (governo dos EUA), Prevenir e responder à overdose | https://library.samhsa.gov/sites/default/files/overdose-prevention-response-kit-pep23-03-00-001.pdf
 ---
 # Faça agora
 1. Ligue 192 e diga o que a pessoa usou, se souber.
 2. Tente mantê-la acordada e respirando.
++ Chame alto pelo nome e aperte o ombro.
 3. Vire de lado, para não engasgar.
++ Boca virada para o chão, para o vômito sair. Confira a respiração a cada minuto.
 > de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 4. Se houver naloxona, use. Espere 2 a 3 minutos e dê outra dose se a respiração não voltar ao normal.
++ Sem resposta em 2 a 3 minutos, dê outra dose. O efeito passa em 30 a 90 minutos e a pessoa pode parar de respirar de novo: não deixe ir embora.
 5. Se não respira, faça RCP.
 6. Fique junto até o socorro chegar.
 # Sinais
@@ -23,3 +28,4 @@ fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Envenenamento | htt
 # Não faça
 - Não provoque vômito nem dê comida, café ou bebida.
 - Não deixe dormindo sozinho para ver se passa.
+- Não ponha no banho frio e não dê tapas: não acorda e pode machucar.

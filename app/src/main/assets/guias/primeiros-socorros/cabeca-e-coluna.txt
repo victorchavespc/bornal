@@ -3,23 +3,40 @@ resumo: Não mova a pessoa. Segure a cabeça parada na posição em que está e 
 palavras: traumatismo, batida na cabeça, queda, pescoço, coluna, acidente de carro, moto, capacete, concussão
 veja: carregar-ferido
 ligar: 192
-consulta: 2026-12-24
+consulta: 2026-12-30
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Trauma na cabeça | https://medlineplus.gov/ency/article/000028.htm
 fonte: Institutos Nacionais de Saúde dos EUA (MedlinePlus), Lesão na coluna | https://medlineplus.gov/ency/article/000029.htm
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
+fonte: NHS (Reino Unido), Pancada na cabeça e concussão | https://www.nhs.uk/conditions/head-injury-and-concussion/
+fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 ---
 # Faça agora
 1. Ligue 192. Só mova a pessoa se houver perigo no lugar, como fogo.
++ Desconfie da coluna em queda ou mergulho de lugar alto, batida de carro ou moto e quando algo pesado caiu em cima.
 2. Segure a cabeça com as duas mãos, na posição em que está. Não tente endireitar o pescoço.
++ Ajoelhe atrás da cabeça e apoie os cotovelos no chão. Se a pessoa não deixa, não force: peça que ela mesma fique parada.
 3. Não deixe levantar nem andar.
 4. Ferimento sangrando: aperte com pano limpo. Se o osso parecer afundado ou quebrado, só cubra, sem apertar.
 5. Se vomitar, vire cabeça, pescoço e corpo juntos, em bloco, de preferência com ajuda.
 6. Se não responde e não respira, comece a RCP só com compressões, sem mexer no pescoço.
-# Sinais de perigo na cabeça, na hora ou até dias depois
+# Ligue 192 se, na hora ou até dias depois, houver
 - Desmaio, mesmo rápido, muito sono ou confusão.
 - Mais de um vômito, convulsão ou dor de cabeça que piora.
 - Pupilas de tamanhos diferentes.
+- Líquido claro ou sangue saindo do ouvido ou do nariz.
+- Olho roxo ou mancha atrás da orelha sem ter batido ali.
+- Fala enrolada, vista ou ouvido piores, andar torto, jeito diferente do normal.
+- Queda de mais de 1 metro ou de 5 degraus, ou pancada em alta velocidade.
 - Braço ou perna sem força.
+# Pancada leve: como cuidar em casa
+1. Um adulto fica junto pelas primeiras 24 horas e olha se aparece algum dos sinais acima.
++ Dormir pode: não precisa manter a pessoa acordada à força.
+2. Gelo enrolado num pano, por pouco tempo e várias vezes ao dia.
+3. Dor de cabeça: paracetamol, na dose da bula.
+4. Repouso. Nada de álcool, remédio para dormir, direção ou esforço até se sentir bem de novo.
+5. Nada de esporte com pancada por 3 semanas.
+- Toma remédio que afina o sangue, bebeu ou usou droga antes da pancada: vá ao hospital mesmo parecendo bem.
+- Tontura e dor de cabeça podem durar até 2 semanas. Passou disso: procure o posto.
 # Sinais de lesão na coluna
 - Dor no pescoço ou nas costas, dormência, formigamento ou fraqueza.
 - Não segura urina ou fezes.

@@ -3,22 +3,28 @@ resumo: Furo no peito que suga ar: cubra com plástico preso em 3 lados e corra 
 palavras: tórax, facada, tiro, perfuração, pulmão, costela quebrada, pneumotórax
 veja: tiro-e-facada osso-quebrado
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: Corpo de Bombeiros de Goiás, Manual de Resgate Pré-Hospitalar | https://www.bombeiros.go.gov.br/wp-content/uploads/2015/12/MANUAL-DE-RESGATE-PR%C3%89-HOSPITALAR.pdf
 fonte: Ministério da Justiça, Atendimento pré-hospitalar tático (2025) | https://www.gov.br/mj/pt-br/assuntos/sua-seguranca/seguranca-publica/aph-tatico/manual_aluno_aph_tatico_mjsp_13-04-2025_compressed.pdf
 fonte: Cruz Vermelha (CICV), Primeiros socorros em conflitos armados | https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc-002-0870.pdf
+fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
+fonte: NHS (Reino Unido), Costela quebrada ou machucada | https://www.nhs.uk/conditions/broken-or-bruised-ribs/
 ---
 # Faça agora
 1. Ligue 192. É caso de hospital com urgência.
 2. Cubra o furo com plástico limpo e prenda só 3 lados com fita: o ar sai, mas não entra.
++ Assim manda o manual brasileiro. Sem plástico limpo e fita à mão, deixe o furo descoberto: fechar mal é pior que não fechar.
 3. Procure outro furo, também nas costas, e cubra.
 4. Deixe na posição em que respire melhor.
 5. Se a falta de ar piorar, avise o 192 na hora.
++ Pode ser ar preso no peito. Solte um lado do plástico enquanto a pessoa solta o ar, e prenda de novo.
 6. Se parar de respirar, comece a RCP.
 # Objeto cravado
 - Não tire. Firme com panos em volta para não mexer.
 # Pancada ou costela quebrada
 - Dor ao respirar, falta de ar ou parte do peito que se mexe ao contrário do resto: ligue 192.
+- Sem falta de ar: a costela sara sozinha em 2 a 6 semanas. Remédio para dor na dose da bula.
+- Várias vezes ao dia, respire fundo e devagar. Tussa quando precisar, com um travesseiro apertado no peito: evita pneumonia.
 # Se o socorro não vem
 - Veja o guia de tiro e facada: posição, curativo, o que dar de beber e o que vigiar nos dias seguintes.
 - Costela quebrada: veja o guia de osso quebrado sem hospital.

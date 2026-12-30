@@ -3,16 +3,20 @@ resumo: Suor frio e tremor em quem tem diabetes: dê algo doce, se estiver acord
 palavras: diabetes, insulina, glicose, tremor, suor frio, desmaio, açúcar
 veja: insulina
 ligar: 192
-consulta: 2026-12-27
+consulta: 2026-12-30
 fonte: NHS (Reino Unido), Açúcar baixo no sangue | https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/
 fonte: Médicos Sem Fronteiras, Açúcar baixo | https://medicalguidelines.msf.org/en/viewport/CG/english/hypoglycaemia-16689019.html
 fonte: Boletim da OMS, Açúcar embaixo da língua na hipoglicemia | https://pmc.ncbi.nlm.nih.gov/articles/PMC8640691/
+fonte: Conselho de Ressuscitação do Reino Unido, Diretrizes de primeiros socorros (2025) | https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines
 ---
 # Faça agora
 1. Acordado e engolindo bem: dê um copo pequeno de suco ou refrigerante comum, com açúcar.
++ São 15 a 20 gramas de açúcar: de 50 a 100 ml de suco ou refrigerante comum, um punhado de balas ou 1 colher de sopa de açúcar.
 2. Meça a glicose, se puder. Abaixo de 70 é baixa.
 3. Espere 10 a 15 minutos. Se não melhorou, repita.
++ Repetiu e não melhorou: ligue 192.
 4. Quando melhorar, dê um lanche, como pão ou biscoito.
++ O açúcar rápido acaba logo. O lanche segura.
 5. Desacordado: não dê nada pela boca, vire de lado e ligue 192.
 > de_lado: Pessoa deitada de lado, vista de cima. A mão de cima fica perto do rosto, e o joelho de cima, dobrado em ângulo reto.
 # Sinais

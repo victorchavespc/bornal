@@ -206,6 +206,8 @@ telas() {
   [[ "$compilado" == status=speed-profile* ]] || echo "::warning::O Android API $API não usou o perfil embutido"
   testar SemPermissao
   adb shell am force-stop $PACOTE
+  # O próprio Android cria uns .nomedia vazios ao preparar a memória. Se a marca vier antes, parecem coisa do Bornal.
+  adb shell "for i in \$(seq 30); do [ -e /storage/emulated/0/Android/data/.nomedia ] && [ -e /storage/emulated/0/Pictures/.thumbnails/.nomedia ] && break; sleep 1; done"
   adb shell touch /data/local/tmp/marca; sleep 1
   liberar
   testar PercorreTelas

@@ -965,15 +965,16 @@ class Robo {
         aparelho.executeShellCommand("sh -c rm\${IFS}-f\${IFS}$onde")
         val impressao = Pattern.compile(".*printspooler")
         if (!aparelho.wait(Until.hasObject(By.pkg(impressao).depth(0)), ESPERA)) { fotografar("falhou-impressao"); error("A impressão do Android não abriu") }
-        // Sem impressora nenhuma, o Android espera a pessoa escolher onde.
-        aparelho.wait(Until.findObject(By.res(Pattern.compile(".*:id/destination_spinner"))), ESPERA)?.click()
-        val emPdf = aparelho.wait(Until.findObject(By.pkg(impressao).text(Pattern.compile("Save as PDF|Salvar (como|em) PDF"))), ESPERA)
-        if (emPdf == null) { fotografar("falhou-destino"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-destino.xml")); error("A impressão não oferece o PDF") }
-        emPdf.click()
         val salvar = By.res(Pattern.compile(".*:id/print_button")).enabled(true)
-        val pronta = aparelho.wait(Until.hasObject(salvar), 90_000)
+        val lista = By.res(Pattern.compile(".*:id/destination_spinner")); val emPdf = By.pkg(impressao).text(Pattern.compile("Save as PDF|Salvar (como|em) PDF"))
+        val prazo = SystemClock.uptimeMillis() + 90_000
+        while (!aparelho.hasObject(salvar)) {
+            if (SystemClock.uptimeMillis() > prazo) { fotografar("falhou-impressao"); aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-impressao.xml")); error("A folha não ficou pronta") }
+            // Sem impressora nenhuma, o Android espera a pessoa escolher onde. Da segunda vez em diante ele lembra, e aí é só esperar a folha.
+            if (aparelho.hasObject(By.pkg(impressao).text(Pattern.compile("Select a printer|Selecion.+"))) && !tocarDeFora(emPdf)) tocarDeFora(lista)
+            SystemClock.sleep(1_000)
+        }
         fotografar(foto)
-        if (!pronta) { aparelho.dumpWindowHierarchy(File(contexto.getExternalFilesDir(null), "falhou-impressao.xml")); error("A folha não ficou pronta") }
         val limite = SystemClock.uptimeMillis() + ESPERA
         while (!tocarDeFora(salvar)) { check(SystemClock.uptimeMillis() < limite) { "O botão de salvar não recebeu o toque" }; SystemClock.sleep(200) }
         salvarNoAndroid()

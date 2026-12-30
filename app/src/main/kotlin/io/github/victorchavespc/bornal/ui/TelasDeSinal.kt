@@ -68,6 +68,7 @@ fun TelaLanterna(estado: EstadoLanterna, aoVoltar: () -> Unit, aoLigar: (Lantern
         } else {
             Text(stringResource(R.string.lanterna_sem_flash))
         }
+        LembreteDeRiscos(R.string.riscos_sinal)
         Parte(stringResource(R.string.lanterna_tela))
         Grupo {
             Linha(stringResource(R.string.lanterna_tela_branca), icone = R.drawable.ic_sol) { aoUsarTela(Color.White) }
@@ -118,6 +119,7 @@ fun TelaApito(tocando: Apito?, aoVoltar: () -> Unit, aoTocar: (Apito) -> Unit, a
         }
     }
     Fraco(stringResource(R.string.apito_aviso))
+    LembreteDeRiscos(R.string.riscos_sinal)
 }
 
 @Composable
@@ -149,6 +151,8 @@ fun TelaMorse(transmitindo: Boolean, temLuz: Boolean, acoes: AcoesMorse) {
         }
         if (transmitindo) GrandeBotao(stringResource(R.string.parar), cheio = false, icone = R.drawable.ic_parar, aoTocar = acoes.parar)
         else GrandeBotao(stringResource(R.string.morse_transmitir), habilitado = codigo.isNotEmpty() && (luz || som), icone = R.drawable.ic_morse) { acoes.transmitir(texto, luz, som, repetir) }
+
+        LembreteDeRiscos(R.string.riscos_sinal)
 
         Parte(stringResource(R.string.morse_ler))
         Fraco(stringResource(R.string.morse_ler_texto))

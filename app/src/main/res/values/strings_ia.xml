@@ -142,7 +142,7 @@
     <string name="tradutor_ouvir">Ouvir a tradução</string>
     <string name="tradutor_sem_voz">O aparelho não tem voz sem internet neste idioma. Mostre a tela à pessoa.</string>
     <string name="tradutor_numeros">Confira os números: os da tradução não são iguais aos do texto.</string>
-    <string name="tradutor_aviso">Tradução feita pela IA: pode errar. Em emergência, use as frases prontas.</string>
+    <string name="tradutor_aviso">Tradução feita pela IA: pode errar ou trocar o sentido. Em emergência ou assunto de saúde, use as frases prontas.</string>
     <string name="tradutor_frases">Frases de emergência</string>
     <string name="tradutor_falhou">A tradução foi interrompida. Tente de novo.</string>
     <string name="tradutor_sem_ia">O tradutor precisa da IA. Baixe um modelo primeiro.</string>

@@ -115,7 +115,7 @@ fun TelaTelefones(paises: List<PaisDeViagem>, aqui: String?, aoVoltar: () -> Uni
     val procurado = consulta.semAcento().trim()
     val lista = remember(nomes, procurado) { nomes.filter { procurado.isEmpty() || it.second.semAcento().contains(procurado) }.sortedByDescending { it.first.codigo == aqui } }
     TelaLista(stringResource(R.string.telefones_titulo), aoVoltar, entre = 3.dp) {
-        item { NaLargura { Text(stringResource(R.string.telefones_brasil), style = MaterialTheme.typography.titleMedium) } }
+        item { NaLargura { Text(stringResource(R.string.telefones_brasil), style = MaterialTheme.typography.titleMedium); LembreteDeRiscos(R.string.riscos_telefones) } }
         item { NaLargura(Modifier.padding(vertical = 9.dp)) { CampoDeBusca(consulta, stringResource(R.string.telefones_procurar)) { consulta = it } } }
         if (lista.isEmpty()) item { NaLargura { Vazio(R.drawable.gravura_pombo, stringResource(R.string.telefones_nada)) } }
         itemsIndexed(lista, { _, (pais, _) -> pais.codigo }, { _, (pais, _) -> pais.codigo == aberto }) { i, (pais, nome) ->

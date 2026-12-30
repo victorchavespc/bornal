@@ -138,6 +138,7 @@ fun TelaMudarFicha(inicial: Ficha, nova: Boolean, aoVoltar: () -> Unit, aoSalvar
         Parte(stringResource(R.string.ficha_contatos))
         CamposDeContato(ficha.contatos) { ficha = ficha.copy(contatos = it) }
         Grupo { Chave(stringResource(R.string.ficha_bloqueada), stringResource(R.string.ficha_bloqueada_texto), ficha.naTelaBloqueada) { ficha = ficha.copy(naTelaBloqueada = it) } }
+        LembreteDeRiscos(R.string.riscos_ficha)
     }
     if (perguntando) Confirmar(stringResource(R.string.ficha_apagar_pergunta), stringResource(R.string.notas_apagar), { perguntando = false }, aoConfirmar = aoApagar)
 }
@@ -193,6 +194,7 @@ fun TelaPlano(plano: Plano, aoVoltar: () -> Unit, aoMudar: () -> Unit, aoEnviar:
         partes.forEach { (nome, valor) -> Cartao(nome) { Text(valor, style = MaterialTheme.typography.titleMedium) } }
         (listOf(plano.deFora) + plano.pessoas).filter { it.telefone.isNotBlank() }.forEach { BotaoContorno(stringResource(R.string.ligar_para, it.nome.ifBlank { it.telefone }), icone = R.drawable.ic_ligar) { aoLigar(it.telefone) } }
         BotaoContorno(stringResource(R.string.plano_guia), icone = R.drawable.ic_biblioteca, aoTocar = aoGuia)
+        LembreteDeRiscos(R.string.riscos_plano)
     }
 }
 
@@ -260,6 +262,7 @@ fun TelaMantimentos(itens: List<Guardado<Mantimento>>, pessoas: Int, hoje: Long,
         val m = guardado.valor
         Linha(m.nome, listOfNotNull(quantidade(m), m.validade?.let { prazo(it, hoje) }, m.lugar.ifBlank { null }).joinToString(" · "), icone(m.tipo), papel(m.tipo)) { aoAbrir(guardado.id) }
     } }
+    LembreteDeRiscos(R.string.riscos_conta)
 }
 
 private fun papel(tipo: TipoDeMantimento) = when (tipo) {

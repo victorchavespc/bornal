@@ -157,7 +157,7 @@
     <string name="radiacao_7h">7 horas</string>
     <string name="radiacao_2d">2 dias</string>
     <string name="radiacao_2s">2 semanas</string>
-    <string name="radiacao_limite">É uma estimativa para uma explosão só, depois que a poeira parou de cair. Não vale para acidente em usina.</string>
+    <string name="radiacao_limite">Estimativa para uma explosão só, depois que a poeira parou de cair. Não vale para acidente em usina. Se as autoridades derem outra ordem pelo rádio, siga a delas.</string>
     <string name="radiacao_guia">Ver o guia de explosão nuclear</string>
 
     <string name="raio_titulo">Distância do raio</string>

@@ -85,6 +85,10 @@ fun TelaTema(tema: Tema, guias: List<Guia>, aoVoltar: () -> Unit, aberto: String
     }
 }
 
+/** O que se lembra a quem lê o guia, no app, no Farol e no texto enviado. */
+@get:StringRes
+val Guia.lembrete: Int get() = if (tema == Tema.PRIMEIROS_SOCORROS || tema == Tema.SEM_SOCORRO || tema == Tema.BRASIL) R.string.riscos_guia_de_saude else R.string.riscos_guia
+
 /** No tablet deitado, a lista fica à esquerda e o que ela abre, à direita. */
 @Composable
 fun ListaAoLado(lista: @Composable () -> Unit, aberto: @Composable () -> Unit) = Row(Modifier.fillMaxSize()) {
@@ -124,7 +128,7 @@ fun TelaGuia(
     },
 ) {
     Text(guia.resumo, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
-    LembreteDeRiscos(if (guia.tema == Tema.PRIMEIROS_SOCORROS || guia.tema == Tema.SEM_SOCORRO) R.string.riscos_guia_de_saude else R.string.riscos_guia)
+    LembreteDeRiscos(guia.lembrete)
     aoVerSoro?.let { BotaoContorno(stringResource(R.string.soro_titulo), icone = R.drawable.ic_soro, aoTocar = it) }
     // Com duas colunas, o que não fazer fica à vista ao lado dos passos.
     val duas = cabemDuas()

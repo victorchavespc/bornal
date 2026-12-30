@@ -362,6 +362,7 @@ fun TelaLivro(dados: DadosLivro, consulta: String, aoVoltar: () -> Unit, aoProcu
         itemsIndexed(dados.marcadas, contentType = { _, _ -> "marca" }) { i, marca -> NaLargura { Linha(marca.titulo, icone = R.drawable.ic_marcador, forma = formaNaLista(i, dados.marcadas.size)) { aoAbrir(marca.caminho) } } }
         item {
             NaLargura(Modifier.padding(top = 14.dp)) {
+                LembreteDeRiscos(if (livro.deSaude) R.string.riscos_livro_de_saude else R.string.riscos_livro)
                 Miudo(listOfNotNull(if (dados.artigos > 0 && livro.versao.isNotEmpty()) stringResource(R.string.livro_quantos, java.text.NumberFormat.getIntegerInstance().format(dados.artigos), livro.versao.mesEAno()) else null, livro.detalhe()).joinToString("\n"))
             }
         }

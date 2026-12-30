@@ -40,6 +40,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import io.github.victorchavespc.bornal.acesso.TelaFichasLiberadas
+import io.github.victorchavespc.bornal.biblioteca.Livro
 import io.github.victorchavespc.bornal.dados.Contato
 import io.github.victorchavespc.bornal.dados.Ficha
 import io.github.victorchavespc.bornal.dados.Guardado
@@ -60,6 +61,7 @@ import io.github.victorchavespc.bornal.ui.AcoesVoz
 import io.github.victorchavespc.bornal.ui.Aparencia
 import io.github.victorchavespc.bornal.ui.CartaoDeQuemFez
 import io.github.victorchavespc.bornal.ui.Credito
+import io.github.victorchavespc.bornal.ui.DadosLivro
 import io.github.victorchavespc.bornal.ui.DadosVoz
 import io.github.victorchavespc.bornal.ui.ENDERECO_DO_PERFIL
 import io.github.victorchavespc.bornal.ui.Ferramenta
@@ -69,11 +71,13 @@ import io.github.victorchavespc.bornal.ui.PacoteNaTela
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.Tela
 import io.github.victorchavespc.bornal.ui.TelaAceite
+import io.github.victorchavespc.bornal.ui.TelaApito
 import io.github.victorchavespc.bornal.ui.TelaApresentacao
 import io.github.victorchavespc.bornal.ui.TelaCreditos
 import io.github.victorchavespc.bornal.ui.TelaFerramentas
 import io.github.victorchavespc.bornal.ui.TelaFraseGrande
 import io.github.victorchavespc.bornal.ui.TelaFrases
+import io.github.victorchavespc.bornal.ui.TelaLivro
 import io.github.victorchavespc.bornal.ui.TelaMantimento
 import io.github.victorchavespc.bornal.ui.TelaMantimentos
 import io.github.victorchavespc.bornal.ui.TelaMudarFicha
@@ -294,10 +298,10 @@ class PessoalTelasTest {
         var aceitou = false; var socorro = false
         mostrar { TelaAceite(partes, { aceitou = true }, { socorro = true }) }
         fotografar("aceite")
-        regra.onNodeWithText("Garantia e responsabilidade").assertDoesNotExist()
+        regra.onNodeWithText("Isto não é atendimento médico").assertDoesNotExist()
         regra.onNodeWithText("É emergência agora").assertIsDisplayed().performClick(); assertTrue(socorro)
         regra.onNodeWithText("Ler tudo").performScrollTo().performClick()
-        aparece("Garantia e responsabilidade")
+        aparece("Você decide, por sua conta e risco")
         regra.onNodeWithText("Entendi e aceito").assertIsDisplayed().performClick(); assertTrue(aceitou)
     }
 
@@ -306,7 +310,7 @@ class PessoalTelasTest {
         mostrar(Aparencia.SOL_FORTE, fonte = 2f) { TelaAceite(ParteDaPolitica.ler(asset("riscos.md")), {}, {}) }
         fotografar("aceite-letra-enorme")
         regra.onNodeWithText("Entendi e aceito").assertIsDisplayed(); regra.onNodeWithText("É emergência agora").assertIsDisplayed()
-        aparece("Quem decide o que fazer é você")
+        aparece("por sua conta e risco")
     }
 
     /** A primeira abertura inteira: acender o lampião, treinar o toque nos lados e chegar ao aceite. */
@@ -347,7 +351,20 @@ class PessoalTelasTest {
         regra.setContent { TemaBornal(Aparencia.ESCURA) { CompositionLocalProvider(LocalAbrirRiscos provides { abriu++ }) { Tela("Sangramento forte") { LembreteDeRiscos(R.string.riscos_guia_de_saude); LembreteDeRiscos(R.string.riscos_guia); LembreteDeRiscos(R.string.riscos_resposta, alerta = true) } } } }
         fotografar("lembrete")
         regra.onNodeWithText("Não é consulta médica", substring = true).performClick(); assertEquals(1, abriu)
-        regra.onNodeWithText("A IA erra", substring = true).performClick(); assertEquals(2, abriu)
+        regra.onNodeWithText("A IA inventa", substring = true).performClick(); assertEquals(2, abriu)
+    }
+
+    /** Cada item lembra, onde a pessoa vai agir, até onde vai o que ele diz. */
+    @Test fun cadaItemTemOSeuLembrete() {
+        var tela by mutableStateOf<@Composable () -> Unit>({})
+        regra.setContent { TemaBornal(Aparencia.AUTOMATICA) { CompositionLocalProvider(LocalAbrirRiscos provides {}) { tela() } } }
+        fun confere(texto: String, qual: @Composable () -> Unit) { tela = qual; regra.waitForIdle(); aparece(texto) }
+        confere("deixe uma cópia em papel na carteira") { TelaMudarFicha(Ficha(), true, {}, {}, {}) }
+        confere("dê a cada pessoa uma cópia em papel") { TelaPlano(Plano(), {}, {}, {}, {}, {}) }
+        confere("Conta aproximada") { TelaMantimentos(emptyList(), 2, 0, {}, {}, {}) }
+        confere("Só ajuda se alguém notar") { TelaApito(null, {}, {}, {}) }
+        for ((nome, texto) in listOf("Medicina, da Wikipédia" to "Não é consulta médica", "Guia de viagem, do Wikivoyage" to "Confira também em outro lugar"))
+            confere(texto) { TelaLivro(DadosLivro(Livro("biblioteca/a.zim", nome, "2026-05", 9_000_000)), "", {}, {}, {}, {}, null) }
     }
 
     /** O que a apresentação promete é o que o app tem: as respostas do exemplo estão nos guias citados, e o número de guias é verdadeiro. */
@@ -390,7 +407,7 @@ class PessoalTelasTest {
     @Test fun riscosInteiros() {
         mostrar { TelaRiscos(ParteDaPolitica.ler(asset("riscos.md"))) {} }
         fotografar("riscos")
-        listOf("Em resumo", "Garantia e responsabilidade", "Inteligência artificial").forEach { aparece(it) }
+        listOf("Em resumo", "Chame socorro primeiro", "Isto não é atendimento médico", "A inteligência artificial erra", "Mapas e ferramentas erram", "Você decide, por sua conta e risco").forEach { aparece(it) }
     }
 
     @Test fun ferramentas() {

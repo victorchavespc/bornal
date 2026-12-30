@@ -106,6 +106,7 @@ class FarolTest {
         // O que fazer sem socorro vem à parte, e o porquê de cada passo, em letra menor.
         assertTrue(Regex("<section class='sozinho'><h2>Se o socorro não vem</h2>.+</section>").containsMatchIn(pegar("/guia/hemorragia").second)); assertTrue("<small class='porque'>" in pegar("/guia/insulina").second)
         assertTrue("href='/riscos'" in pegar("/").second)
+        pegar("/guia/hemorragia").second.let { assertTrue("Não é consulta médica nem substitui o socorro" in it && "href='/riscos'" in it) }
         // As mesmas gravuras do app, com a descrição para quem não vê a tela.
         val rcp = servicos.guias.value!!.guia("parada-cardiaca")!!
         val figuras = rcp.secoes.flatMap { it.dosPassos.values + it.dosItens.values }

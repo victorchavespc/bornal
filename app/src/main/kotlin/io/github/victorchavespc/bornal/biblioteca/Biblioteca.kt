@@ -6,6 +6,7 @@ import io.github.victorchavespc.bornal.nucleo.LivroAberto
 import io.github.victorchavespc.bornal.nucleo.ResultadoDeLivro
 import io.github.victorchavespc.bornal.nucleo.TipoItem
 import io.github.victorchavespc.bornal.nucleo.Zim
+import io.github.victorchavespc.bornal.nucleo.semAcento
 import io.github.victorchavespc.bornal.pasta.Armazenamento
 import io.github.victorchavespc.bornal.pasta.EstadoPasta
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +26,10 @@ import kotlinx.coroutines.withContext
 import java.io.IOException
 
 /** Algo da biblioteca: livro, documento ou código. [pacote] vazio quando a pessoa pôs o arquivo na pasta por conta própria. */
-data class Livro(val caminho: String, val nome: String, val versao: String, val tamanho: Long, val pacote: String = "", val tipo: TipoItem = TipoItem.BIBLIOTECA)
+data class Livro(val caminho: String, val nome: String, val versao: String, val tamanho: Long, val pacote: String = "", val tipo: TipoItem = TipoItem.BIBLIOTECA) {
+    /** Livro só de medicina e saúde. Na Wikipédia inteira também há, mas ela não se apresenta assim. */
+    val deSaude get() = listOf("medic", "saude", "health", "socorro", "first aid", "first-aid", "medline", "doctor").let { palavras -> (pacote + " " + nome).semAcento().lowercase().let { onde -> palavras.any { it in onde } } }
+}
 
 data class AchadosNoLivro(val livro: Livro, val resultados: List<ResultadoDeLivro>)
 

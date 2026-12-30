@@ -24,6 +24,7 @@ import io.github.victorchavespc.bornal.ui.PONTO
 import io.github.victorchavespc.bornal.ui.Papel
 import io.github.victorchavespc.bornal.ui.ParteDaPolitica
 import io.github.victorchavespc.bornal.ui.RISCOS
+import io.github.victorchavespc.bornal.ui.lembrete
 import io.github.victorchavespc.bornal.ui.nome
 import io.github.victorchavespc.bornal.ui.tamanhoLegivel
 import java.security.MessageDigest
@@ -119,7 +120,7 @@ class PaginasDoFarol(
     }
 
     private fun guia(guia: Guia) = pagina(guia.titulo, voltar = "/tema/${guia.tema.pasta}" to contexto.getString(guia.tema.nome()), corpo = buildString {
-        append("<p class='resumo'>${guia.resumo.html()}</p>")
+        append("<p class='resumo'>${guia.resumo.html()}</p><p class='nota'>${t(guia.lembrete)} <a href='/riscos'>${t(R.string.riscos_titulo)}</a></p>")
         guia.ligar?.let { append("<a class='botao socorro' href='tel:${it.html()}'>${roupa.desenho(R.drawable.ic_ligar)}${t(R.string.ligar_numero, it)}</a>") }
         guia.secoes.forEach { secao ->
             append(if (secao.sozinho) "<section class='sozinho'><h2>${secao.titulo.html()}</h2>" else "<h2>${secao.titulo.html()}</h2>")

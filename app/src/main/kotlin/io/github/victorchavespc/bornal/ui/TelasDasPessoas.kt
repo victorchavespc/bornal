@@ -130,6 +130,7 @@ fun TelaConversas(dados: DadosConversas, acoes: AcoesConversas) = Tela(titulo = 
         Grupo { bloqueadas.forEach { (id, pessoa) -> Linha(pessoa.nome, icone = R.drawable.ic_bloquear) { acoes.abrir(id) } } }
     }
     if (!dados.estado.ligada) Miudo(stringResource(R.string.conversas_como), R.drawable.ic_tranca)
+    LembreteDeRiscos(R.string.riscos_mensagem)
 }
 
 @Composable

@@ -387,6 +387,7 @@ fun ColumnScope.DadosDoLugar(lugar: LugarNoMapa, de: Lugar?) {
     listOfNotNull(tipo, lugar.cidade.ifBlank { null }).joinToString(", ").ifEmpty { null }?.let { Text(it, color = fraco) }
     if (lugar.endereco.isNotBlank()) Text(lugar.endereco)
     if (lugar.telefone.isNotBlank()) Text(stringResource(R.string.lugar_telefone, listOfNotNull(lugar.telefone, lugar.soro?.segundoTelefone?.ifBlank { null }).joinToString(" / ")))
+    if (lugar.tipo == TipoDeLugar.AGUA) LembreteDeRiscos(R.string.riscos_agua, comAtalho = false)
     if (lugar.horario.isNotBlank()) Text(stringResource(R.string.lugar_horario, lugar.horario), color = fraco)
     when (lugar.soro?.precisao) {
         Precisao.ENDERECO -> Text(stringResource(R.string.soro_aproximada), color = fraco)

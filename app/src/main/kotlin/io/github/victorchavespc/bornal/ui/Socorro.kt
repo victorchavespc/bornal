@@ -222,7 +222,7 @@ fun LerGuia(
     val estado by fala.estado.collectAsStateWithLifecycle()
     val falando by fala.falando.collectAsStateWithLifecycle()
     val ajustes = contexto.servicos.ajustes
-    val assinatura = stringResource(R.string.guia_assinatura)
+    val assinatura = stringResource(guia.lembrete) + "\n" + stringResource(R.string.guia_assinatura)
     var salvo by remember(guia.id) { mutableStateOf(guia.id in ajustes.guiasSalvos) }
     DisposableEffect(guia.id) {
         fala.preparar()

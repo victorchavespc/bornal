@@ -88,7 +88,7 @@ class PercorreTelas {
         ver("/storage/emulated/0/Bornal")
         fotografar("06-ajustes")
         tocar("Riscos e responsabilidade")
-        ver("Garantia e responsabilidade")
+        ver("Isto não é atendimento médico")
         fotografar("06-riscos")
         voltar()
         tocar("Copiar tudo")

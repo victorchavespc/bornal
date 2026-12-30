@@ -131,6 +131,7 @@ fun TelaBussola(estado: EstadoBussola, aoVoltar: () -> Unit, aoLiberar: () -> Un
         else if (!estado.confiavel) Cartao(tom = Tom.AVISO) { Text(stringResource(R.string.bussola_calibrar)) }
     }
     CartaoDePosicao(estado.local, aoLiberar, aoCopiar, aoEnviar)
+    LembreteDeRiscos(R.string.riscos_sensor)
 }
 
 @Composable

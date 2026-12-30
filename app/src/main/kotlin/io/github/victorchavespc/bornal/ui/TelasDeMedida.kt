@@ -131,6 +131,7 @@ fun TelaAgua(contagens: Map<Cronometros.Tipo, Cronometros.Contagem>, agora: Long
         Contar(Cronometros.Tipo.SOL, DoseDeCloro.SOL_MINUTOS, stringResource(R.string.agua_contar_sol))
     }
     Miudo(stringResource(R.string.agua_nao_resolve), R.drawable.ic_alerta)
+    LembreteDeRiscos(R.string.riscos_tratar_agua)
     BotaoContorno(stringResource(R.string.agua_guia), icone = R.drawable.ic_biblioteca, aoTocar = acoes.guia)
     Fontes(R.string.fonte_ms_dda, R.string.fonte_funasa, R.string.fonte_cdc_agua)
 }
@@ -257,6 +258,7 @@ fun TelaBarometro(estado: EstadoBarometro, acoes: AcoesBarometro) = Tela(titulo 
         if (estado.leituras.size > 2) Grafico(estado.leituras)
     }
     Grupo { Chave(stringResource(R.string.barometro_vigiar), stringResource(R.string.barometro_vigiar_texto), estado.vigiando, acoes.vigiar) }
+    LembreteDeRiscos(R.string.riscos_sensor)
     Cartao(stringResource(R.string.barometro_altitude)) {
         Text(stringResource(R.string.metros, Barometro.altitude(estado.pressao, estado.noMar).roundToInt()), style = MaterialTheme.typography.displaySmall)
         Fraco(stringResource(R.string.barometro_calibrar_texto))
@@ -348,6 +350,7 @@ fun TelaNivel(estado: EstadoNivel, aoVoltar: () -> Unit, aoMarcarTopo: () -> Uni
             Text(if (altura > 0) stringResource(R.string.altura_resultado, altura.escrito(1)) else stringResource(R.string.altura_invertida), style = MaterialTheme.typography.headlineSmall)
         }
     }
+    LembreteDeRiscos(R.string.riscos_sensor)
 }
 
 @Composable

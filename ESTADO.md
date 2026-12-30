@@ -19,6 +19,7 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 ## Decisões
 - O usuário não testa por lista (30/12/2026): ele usa e avisa se algo falhar. A prova é das simulações daqui, e nenhum item espera teste dele para seguir.
 - Fontes em três níveis (30/12/2026): oficial, manual ou especialista, prática igual em duas fontes que não se copiam. A linha `pratica:` diz, junto das fontes, o que nenhum órgão oficial confirma. Remédio, dose e corte continuam pedindo fonte oficial ou manual de medicina de campo.
+- Na emergência, a IA só recebe outra emergência ou guia ligado pelo `veja`: com os guias novos, "cheiro de gás na cozinha" levava o forno de sol, e a IA leve respondia que não achou nada.
 - Até quando fazer RCP sem socorro: 20 minutos, como dizem a Cruz Vermelha internacional e o resgate alpino; afogado, gelado e atingido por raio, muito mais. Não parar nunca, como manda quem conta com ambulância, esgota quem ficou.
 - Coral: não enfaixar apertado. O manual Hesperian manda, o Ministério da Saúde proíbe qualquer garrote, e a brasileira vale. O que entrou foi soprar em turnos: o veneno paralisa a respiração, e há quem tenha vivido sem soro.
 - Febre maculosa: doxiciclina em qualquer idade, dose da Nota Técnica 97/2022 do Ministério da Saúde. O guia de antibiótico abre essa exceção à regra dos 8 anos.
@@ -342,17 +343,18 @@ Situações: `não iniciado`, `em andamento`, `parcial` (diz o que falta), `pron
 | Gravuras dos passos (RCP, engasgo, torniquete, fogo, abrigo, água e outras) | parcial: 43 desenhos em 37 guias, testados sem aparelho; falta ver no S26 |
 | Telefones de emergência de outros países | parcial: testado sem aparelho; falta conferir no S26 |
 | RCP: 110 por minuto, adulto, criança, bebê, 30 por 2 | parcial: testado sem aparelho; falta conferir no S26 |
-| Guias: primeiros socorros | pronto: 31 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: quando o socorro não vem | pronto: 30 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, bebê sem leite, defesa, grupo, lei); 22 guias de emergência ganharam a parte "Se o socorro não vem" |
+| Guias: primeiros socorros | pronto: 33 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: quando o socorro não vem | pronto: 33 guias na tela (do primeiro dia ao primeiro ano, doença, ferida, parto, bebê sem leite, defesa, grupo, lei); 39 guias de emergência têm a parte "Se o socorro não vem" |
 | Riscos e responsabilidade | pronto: aceite na primeira abertura, visto no S26 pelo usuário; texto em Ajustes, no Farol e no projeto; na 0.5.3 foi reescrito, com novo aceite, e cada item traz o lembrete do risco dele |
-| Guias: Brasil | pronto: 19 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: água | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: comida | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: abrigo e fogo | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: desastres | pronto: 18 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: orientação | pronto: 8 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: energia e comunicação | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
-| Guias: pessoas | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: Brasil | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: água | pronto: 12 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: comida | pronto: 27 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: abrigo e fogo | pronto: 13 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: desastres | pronto: 20 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: orientação | pronto: 10 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: energia e comunicação | pronto: 11 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: pessoas | pronto: 14 guias na tela, com fontes, busca e ligação entre eles |
+| Guias: fazer e consertar | pronto: 8 guias na tela (0.5.6), com fontes, busca e ligação entre eles |
 | Lanterna, SOS, estrobo e tela como lâmpada | parcial: testado sem aparelho; falta conferir no S26 |
 | Apito | parcial: testado sem aparelho; falta conferir no S26 |
 | Morse por luz, som e leitura por toque | parcial: testado sem aparelho; falta conferir no S26 |

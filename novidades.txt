@@ -1,5 +1,7 @@
-Guias novos: corrente que puxa no mar, arraia e peixe de ferrão, carrapato e febre maculosa, o carro caiu na água e preso no elevador. Outros 20 guias ficaram mais completos, como cuidar de doente em casa, água-viva, gás, horta rápida, cólera, seca e calor e SOS por satélite.
-Novo em Ferramentas, Jogos: xadrez e damas para duas pessoas no mesmo aparelho, paciência e sudoku. Tudo sem internet, e a partida fica guardada.
-Cartão de memória: em Espaço e discos, passe livros, mapas e IA para o cartão, e traga de volta quando quiser. Seus dados pessoais nunca vão para ele.
-Frases de emergência: agora são 82, por assunto, em 22 idiomas.
-A voz dos guias pede um download novo, de cerca de 65 MB. As frases que já existiam continuam iguais.
+Emergência sem socorro: mais 17 guias dizem o que fazer quando ninguém vem. Até quando fazer a RCP, choque, insolação, overdose, afogamento, coluna, cobra coral, aranha, febre do carrapato e outros.
+31 guias novos: multidão que esmaga, perna presa há horas, à deriva no mar, dor de dente sem dentista, dor de rim, plantas que tratam, bicho grande, cachorro bravo, assalto, sequestro e mais.
+Assunto novo, Fazer e consertar: afiar, costurar, sapato, bicicleta, carvão, vela e lamparina, couro e parede de barro.
+Água, comida e energia: tirar o sal da água, puxar água sem bomba, fogo sem fósforo, forno de sol, conserva, criar coelho, porco e cabra, prédio sem luz e bateria de carro.
+Cada guia mostra, junto das fontes, o que vem da prática e nenhum órgão oficial confirma. O aviso de riscos mudou por isso, e o app pede o aceite de novo.
+IA: nas emergências, ela lê só os guias ligados ao caso e se confunde menos.
+A voz dos guias pede um download novo. As frases que já existiam continuam iguais.

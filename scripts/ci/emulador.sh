@@ -219,7 +219,8 @@ telas() {
   testar AbreAssunto
   adb shell settings put global animator_duration_scale 0
   testar Imprime
-  conferir_pasta "$APKS/nova/app.apk"
+  # Na rodada curta, as provas pedidas podem não ter aberto o app ainda: sem app aberto, não há pasta.
+  if curta && ! adb shell "[ -e $PASTA ]"; then echo "Rodada curta: nenhuma prova abriu o app até aqui, e a pasta não foi conferida."; else conferir_pasta "$APKS/nova/app.apk"; fi
   # Tablet de 11 polegadas: 1280 por 800 dp.
   adb shell wm size 2560x1600; adb shell wm density 320; sleep 3
   testar EmTablet

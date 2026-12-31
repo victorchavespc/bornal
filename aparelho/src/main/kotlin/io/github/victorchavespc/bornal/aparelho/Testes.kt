@@ -192,7 +192,7 @@ class EmTablet {
         tocar("Primeiros socorros")
         verTela("Primeiros socorros")
         // A lista rola sozinha, sem mexer no guia aberto ao lado.
-        repeat(8) { if (!aparelho.hasObject(By.pkg(PACOTE).text("Queimadura"))) { aparelho.swipe(aparelho.displayWidth / 6, aparelho.displayHeight * 3 / 4, aparelho.displayWidth / 6, aparelho.displayHeight / 3, 40); aparelho.waitForIdle() } }
+        repeat(16) { if (!aparelho.hasObject(By.pkg(PACOTE).text("Queimadura"))) { aparelho.swipe(aparelho.displayWidth / 6, aparelho.displayHeight * 3 / 4, aparelho.displayWidth / 6, aparelho.displayHeight / 3, 40); aparelho.waitForIdle() } }
         assertTrue("o guia rolou junto com a lista", meio("Boca torta").x > aparelho.displayWidth / 3)
         tocar("Queimadura")
         assertTrue("o guia não abriu ao lado da lista", meio("Não faça").x > aparelho.displayWidth / 2)

@@ -969,10 +969,13 @@ class Robo {
 
     /** Aceita o lugar e o nome que o Android sugere. */
     fun salvarNoAndroid() {
-        val salvar = By.res("android:id/button1")
-        val botao = aparelho.wait(Until.findObject(salvar), ESPERA)
-        if (botao == null) { fotografar("falhou-salvar"); error("Não há botão de salvar") }
-        botao.click()
+        val salvar = By.res("android:id/button1").enabled(true)
+        if (!aparelho.wait(Until.hasObject(salvar), ESPERA)) { fotografar("falhou-salvar"); error("Não há botão de salvar") }
+        // Antes de a pasta carregar, o Android 10 mostra o botão e joga o toque fora: a pessoa tocaria de novo.
+        for (vez in 1..3) {
+            tocarDeFora(salvar)
+            if (aparelho.wait(Until.gone(By.pkg(Pattern.compile(".*documentsui"))), ESPERA)) break
+        }
         esperarAVolta()
     }
 

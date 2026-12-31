@@ -4,4 +4,4 @@ Assunto novo, Fazer e consertar: afiar, costurar, sapato, bicicleta, carvão, ve
 Água, comida e energia: tirar o sal da água, puxar água sem bomba, fogo sem fósforo, forno de sol, conserva, criar coelho, porco e cabra, prédio sem luz e bateria de carro.
 Cada guia mostra, junto das fontes, o que vem da prática e nenhum órgão oficial confirma. O aviso de riscos mudou por isso, e o app pede o aceite de novo.
 IA: nas emergências, ela lê só os guias ligados ao caso e se confunde menos.
-A voz dos guias pede um download novo. As frases que já existiam continuam iguais.
+A voz dos guias pede um download novo, de cerca de 82 MB. As frases que já existiam continuam iguais.

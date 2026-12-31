@@ -25,13 +25,13 @@ class VozGravada private constructor(private val chaves: LongArray, private val 
         const val EXTENSAO = ".voz"
         const val CAMINHO = "${ModelosDeIa.PASTA}/voz-natural$EXTENSAO"
 
-        private const val ARQUIVO = "bornal-fd5e164f-a93d-202612301336$EXTENSAO"
+        private const val ARQUIVO = "bornal-fd5e164f-a93d-202612310059$EXTENSAO"
 
         /** O pacote que esta versão do app baixa. Gravou de novo? Troque o arquivo, o tamanho e a soma, que o fim do fluxo Voz imprime: quem já tem o antigo recebe o novo. */
         val ATUAL: Pacote? = Pacote(
-            "ia/voz-natural", "Companheira, a voz que lê os guias", TipoItem.IA, "202612301336",
-            "https://github.com/victorchavespc/bornal/releases/download/voz/$ARQUIVO", 65_147_774, CAMINHO,
-            idioma = "por", sha256 = "fa401ef500116c2cf63f1225cee59853e06d2bc28ec7bf08075cfab1f235b686",
+            "ia/voz-natural", "Companheira, a voz que lê os guias", TipoItem.IA, "202612310059",
+            "https://github.com/victorchavespc/bornal/releases/download/voz/$ARQUIVO", 82_123_055, CAMINHO,
+            idioma = "por", sha256 = "3e29ab502b022b1c2da09e169e621eafb69c8de08b9626d6a5a53d8143716372",
         )
 
         /** O que a pessoa ouve ao escolher a voz. */
